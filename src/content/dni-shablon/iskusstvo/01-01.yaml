@@ -1,5 +1,49 @@
 muzei: iskusstvo
 key: 01-01
+data_sobytiya: '1918-01-01'
+data_staryj_stil: '1917-12-19'
+chto_sluchilos: 'Борис Кустодиев написал «Ёлочный торг» («Ёлочный базар») — самую весёлую ярмарку русской живописи.'
+god: 1918
+god_tochnost: tochno
+god_pokaza: 2027
+ves: glavnoe
+tyazhelaya_tema: net
+istochniki:
+  - id: ar-yolochnyy-torg
+    baza: ar_culture
+    nazvanie: 'Artefact · «Ёлочный торг» (карточка картины)'
+    ssylka: 'https://ar.culture.ru/ru/subject/yolochnyy-torg'
+  - id: kovalenko
+    baza: muzej-rf
+    nazvanie: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
+    ssylka: 'https://kovalenkomuseum.ru/'
+  - id: radiovera
+    baza: sajt-organizacii
+    nazvanie: 'Радио ВЕРА · Борис Кустодиев, «Ёлочный торг»'
+    ssylka: 'https://radiovera.ru/boris-kustodiev-jolochnyj-torg.html'
+  - id: culture-kustodiev
+    baza: culture_rf
+    nazvanie: 'Культура.РФ · Несравнимый изобразитель русского быта'
+    ssylka: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+citaty: []
+velichina_chislo: 98
+velichina_edinica: см
+velichina_chto: 'сторона почти квадратного холста «Ёлочный торг» — 98 на 98 сантиметров'
+etiketka_oblozhki:
+  - 'Борис Кустодиев, «Ёлочный торг» («Ёлочный базар»), 1918'
+  - 'Холст, масло, 98 × 98 см'
+slovar:
+  - lyudi:boris-kustodiev
+  - lyudi:ilya-repin
+  - mesto:sankt-peterburg
+mesto_sobytiya: mesto:sankt-peterburg
+podskazki_igry: net
+togda_sejchas: net
+skvoznye_linii: net
+predmet_3d: net
+panorama_360: net
+staraya_karta: net
+marshrut: net
 head:
   title: «Ёлочный базар» · Борис Кустодиев — Музей русского искусства
   description: '«Ёлочный базар» Бориса Кустодиева (1918): самую весёлую ярмарку русской живописи написал человек, прикованный к инвалидному креслу. История картины, факты, викторина и разговор с художником.'
@@ -35,6 +79,28 @@ oblozhka:
   width: 600
   height: 589
   hint: 'Картина · 1918'
+  vid: kartina
+  prava:
+    avtor: 'Борис Кустодиев'
+    god_sozdaniya: 1918
+    god_smerti_avtora: 1927
+    god_reabilitacii: net
+    anonim: false
+    sdelano_mashinoj: false
+    otkuda: 'Artefact · карточка «Ёлочный торг»'
+    baza: ar_culture
+    ssylka: 'https://ar.culture.ru/ru/subject/yolochnyy-torg'
+  nomer_predmeta: net
+  nomer_snimka: net
+  hranitel: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
+  podpis_chto: '«Ёлочный торг» («Ёлочный базар») Бориса Кустодиева'
+  podpis_gde: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
+  podpis_kogda: '1918'
+  podlinnik:
+    gde: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
+    otkuda: 'https://ar.culture.ru/ru/subject/yolochnyy-torg'
+  svyashchennoe: false
+  glavnoe_na_kartinke: net
 kroshka: '1 января · «Ёлочный базар» Кустодиева'
 lead:
   data: '1 января · Новый год'
@@ -87,6 +153,28 @@ fakty:
           podpis: 'Борис Кустодиев, «Ёлочный торг» («Ёлочный базар»), 1918. Холст, масло. 98 × 98 см. Краснодарский краевой художественный музей имени Ф. А. Коваленко.'
           width: 600
           height: 589
+          vid: kartina
+          prava:
+            avtor: 'Борис Кустодиев'
+            god_sozdaniya: 1918
+            god_smerti_avtora: 1927
+            god_reabilitacii: net
+            anonim: false
+            sdelano_mashinoj: false
+            otkuda: 'Artefact · карточка «Ёлочный торг»'
+            baza: ar_culture
+            ssylka: 'https://ar.culture.ru/ru/subject/yolochnyy-torg'
+          nomer_predmeta: net
+          nomer_snimka: net
+          hranitel: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
+          podpis_chto: '«Ёлочный торг» («Ёлочный базар») Бориса Кустодиева'
+          podpis_gde: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
+          podpis_kogda: '1918'
+          podlinnik:
+            gde: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
+            otkuda: 'https://ar.culture.ru/ru/subject/yolochnyy-torg'
+          svyashchennoe: false
+          glavnoe_na_kartinke: net
       - summary: 'Эту ярмарку писал человек, прикованный к инвалидному креслу.'
         det:
           - 'В 1916 году у Кустодиева нашли опухоль спинного мозга. После операции он перестал ходить — нижняя часть тела была парализована. Дальше он писал только сидя, а то и лёжа, с холстом, подвешенным наклонно. Именно прикованным к креслу он создал самые весёлые, самые праздничные свои полотна — «Масленицу», «Ёлочный торг», «Купчиху за чаем».'
@@ -99,6 +187,28 @@ fakty:
           podpis: 'Борис Кустодиев. Автопортрет (эскиз).'
           width: 1200
           height: 1187
+          vid: risunok
+          prava:
+            avtor: 'Борис Кустодиев'
+            god_sozdaniya: net
+            god_smerti_avtora: 1927
+            god_reabilitacii: net
+            anonim: false
+            sdelano_mashinoj: false
+            otkuda: 'Культура.РФ · биография Бориса Кустодиева'
+            baza: culture_rf
+            ssylka: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          nomer_predmeta: net
+          nomer_snimka: net
+          hranitel: net
+          podpis_chto: 'Автопортрет (эскиз) Бориса Кустодиева'
+          podpis_gde: net
+          podpis_kogda: net
+          podlinnik:
+            gde: net
+            otkuda: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          svyashchennoe: false
+          glavnoe_na_kartinke: net
       - summary: 'Он создал «кустодиевскую Россию» — яркий, декоративный, праздничный образ русской жизни.'
         det:
           - 'Кустодиев — ученик Ильи Репина, академик живописи. В историю он вошёл как певец русского быта: пышные купчихи, провинциальные ярмарки, масленичные гулянья, балаганы, чаепития. Его нарядная, звонкая, декоративная манера стала настолько узнаваемой, что говорят о целой «кустодиевской России» — образе страны-праздника, который он противопоставил суровой реальности. Именно этим Кустодиев и знаменит.'
@@ -111,6 +221,28 @@ fakty:
           podpis: 'Борис Кустодиев, «Купчиха за чаем», 1918. Государственный Русский музей.'
           width: 1200
           height: 1196
+          vid: kartina
+          prava:
+            avtor: 'Борис Кустодиев'
+            god_sozdaniya: 1918
+            god_smerti_avtora: 1927
+            god_reabilitacii: net
+            anonim: false
+            sdelano_mashinoj: false
+            otkuda: 'Культура.РФ · биография Бориса Кустодиева'
+            baza: culture_rf
+            ssylka: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          nomer_predmeta: net
+          nomer_snimka: net
+          hranitel: 'Государственный Русский музей'
+          podpis_chto: '«Купчиха за чаем» Бориса Кустодиева'
+          podpis_gde: 'Государственный Русский музей'
+          podpis_kogda: '1918'
+          podlinnik:
+            gde: 'Государственный Русский музей'
+            otkuda: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          svyashchennoe: false
+          glavnoe_na_kartinke: net
       - summary: 'Он умел писать и совсем другое — как гигант «Большевик» шагает над городом.'
         det:
           - 'В 1920 году, уже будучи парализованным, Кустодиев написал «Большевика» — огромную фигуру с красным знаменем, шагающую над городом, выше домов и церквей. Это был отклик на революцию, понятую как стихия. Картина показывает, что художник не замыкался в праздничных сюжетах — он искал образ и для новой эпохи.'
@@ -123,6 +255,28 @@ fakty:
           podpis: 'Борис Кустодиев, «Большевик», 1920. Государственная Третьяковская галерея.'
           width: 1024
           height: 732
+          vid: kartina
+          prava:
+            avtor: 'Борис Кустодиев'
+            god_sozdaniya: 1920
+            god_smerti_avtora: 1927
+            god_reabilitacii: net
+            anonim: false
+            sdelano_mashinoj: false
+            otkuda: 'Культура.РФ · Третьяковская галерея («Большевик»)'
+            baza: culture_rf
+            ssylka: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          nomer_predmeta: net
+          nomer_snimka: net
+          hranitel: 'Государственная Третьяковская галерея'
+          podpis_chto: '«Большевик» Бориса Кустодиева'
+          podpis_gde: 'Государственная Третьяковская галерея'
+          podpis_kogda: '1920'
+          podlinnik:
+            gde: 'Государственная Третьяковская галерея'
+            otkuda: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          svyashchennoe: false
+          glavnoe_na_kartinke: net
       - summary: 'Его «Масленица» — самая знаменитая русская зима.'
         det:
           - '«Масленицу» Кустодиев писал в 1916 году, в год, когда его приковала болезнь. Ярмарка, тройки, карусели, румяные лица, звонкий мороз — картина стала олицетворением русской зимы. Есть несколько вариантов «Масленицы», но все они — гимн тому празднику, который художник так любил и которого ему самому уже не хватало.'
@@ -135,6 +289,28 @@ fakty:
           podpis: 'Борис Кустодиев, «Масленица», 1916. Государственный Русский музей.'
           width: 1200
           height: 698
+          vid: kartina
+          prava:
+            avtor: 'Борис Кустодиев'
+            god_sozdaniya: 1916
+            god_smerti_avtora: 1927
+            god_reabilitacii: net
+            anonim: false
+            sdelano_mashinoj: false
+            otkuda: 'Культура.РФ · Русский музей («Масленица»)'
+            baza: culture_rf
+            ssylka: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          nomer_predmeta: net
+          nomer_snimka: net
+          hranitel: 'Государственный Русский музей'
+          podpis_chto: '«Масленица» Бориса Кустодиева'
+          podpis_gde: 'Государственный Русский музей'
+          podpis_kogda: '1916'
+          podlinnik:
+            gde: 'Государственный Русский музей'
+            otkuda: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          svyashchennoe: false
+          glavnoe_na_kartinke: net
       - summary: 'Портрет Шаляпина он дописывал почти не двигаясь — и создал один из лучших портретов русской живописи.'
         det:
           - 'В 1922 году Кустодиев написал знаменитый портрет Фёдора Шаляпина — певец стоит на снежной ярмарке в распахнутой шубе, на фоне нарядной толпы. Художник был настолько слаб, что работал над большим холстом лёжа, а картину к нему поворачивали. Шаляпин позировал, приходя в мастерскую. Портрет стал одной из вершин русской портретной живописи.'
@@ -147,6 +323,28 @@ fakty:
           podpis: 'Борис Кустодиев, «Портрет Ф. И. Шаляпина», 1922. Государственный Русский музей.'
           width: 978
           height: 1200
+          vid: kartina
+          prava:
+            avtor: 'Борис Кустодиев'
+            god_sozdaniya: 1922
+            god_smerti_avtora: 1927
+            god_reabilitacii: net
+            anonim: false
+            sdelano_mashinoj: false
+            otkuda: 'Культура.РФ · Русский музей (портрет Фёдора Шаляпина)'
+            baza: culture_rf
+            ssylka: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          nomer_predmeta: net
+          nomer_snimka: net
+          hranitel: 'Государственный Русский музей'
+          podpis_chto: '«Портрет Ф. И. Шаляпина» Бориса Кустодиева'
+          podpis_gde: 'Государственный Русский музей'
+          podpis_kogda: '1922'
+          podlinnik:
+            gde: 'Государственный Русский музей'
+            otkuda: 'https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva'
+          svyashchennoe: false
+          glavnoe_na_kartinke: net
 razdely:
   - posle: fakty
     html: |
@@ -354,3 +552,4 @@ skripty:
       document.getElementById('chatin').addEventListener('keydown',function(e){if(e.key==='Enter'){document.getElementById('chatgo').click();}});
       })();
 proof: {}
+nomer_dnya: isk-0101-kustodiev-elochnyy-bazar
