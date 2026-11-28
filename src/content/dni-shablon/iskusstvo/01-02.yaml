@@ -1,6 +1,60 @@
 muzei: iskusstvo
 key: 01-02
 nomer_dnya: "isk-0102-perov-troyka"
+pokazan_sergeyu:
+  data: '2026-11-28'
+data_sobytiya: '1834-01-02'
+data_staryj_stil: '1833-12-21'
+chto_sluchilos: родился Василий Перов
+god: 1834
+god_tochnost: tochno
+god_pokaza: 2027
+ves: glavnoe
+tyazhelaya_tema: [gibel]
+istochniki:
+  - id: culture-rf
+    baza: culture_rf
+    nazvanie: 'Культура.РФ — Василий Перов'
+    ssylka: 'https://www.culture.ru/persons/8740/vasilii-perov'
+  - id: tretyakov
+    baza: tretyakov
+    nazvanie: 'Третьяковская галерея — Василий Перов, «Тройка»'
+    ssylka: 'https://my.tretyakov.ru/app/masterpiece/8400'
+  - id: perov-rasskazy
+    baza: kniga
+    nazvanie: 'В. Г. Перов, «Рассказы художника» (рассказ «Тётушка Марья»)'
+    avtor: Василий Григорьевич Перов
+  - id: diletant
+    baza: periodika
+    nazvanie: 'Дилетант — о «Тройке» и «тётушке Марье»'
+    ssylka: 'https://diletant.media/articles/31990653/'
+citaty:
+  - kto: Тётушка Марья
+    gde: 'Рассказ В. Г. Перова «Тётушка Марья»'
+    tekst: 'Батюшка ты мой! Родной ты мой, вот и зубик-то твой выбитый!'
+    istochnik: perov-rasskazy
+velichina_chislo: 3
+velichina_edinica: ребёнка
+velichina_chto: впряжены в тройку вместо лошадей
+etiketka_oblozhki:
+  - 'Василий Перов, «Тройка», 1866'
+  - 'Холст, масло. 124 × 168,5 см'
+  - Третьяковская галерея
+slovar:
+  - lyudi:vasiliy-perov
+  - mesto:tobolsk
+  - mesto:moskva
+podskazki_igry:
+  - 'Сначала — встреча у Тверской заставы: тётушка Марья привела сына Васю позировать.'
+  - 'Картину купили в 1867 году — прямо у автора.'
+  - 'Сегодня «Тройка» — в Третьяковской галерее.'
+togda_sejchas: net
+skvoznye_linii: net
+mesto_sobytiya: mesto:tobolsk
+predmet_3d: net
+panorama_360: net
+staraya_karta: net
+marshrut: net
 head:
   title: «Тройка» · Василий Перов — Музей русского искусства
   description: '«Тройка» Василия Перова: трое детей вместо лошадей, мать узнала сына по выбитому зубу. История картины, разбор, викторина и разговор с художником.'
@@ -36,6 +90,28 @@ oblozhka:
   width: 2048
   height: 1482
   hint: 'Картина · 1866'
+  glavnoe_na_kartinke: {x: 0.44, y: 0.50, w: 0.24, h: 0.26}
+  vid: kartina
+  prava:
+    avtor: Василий Григорьевич Перов
+    god_sozdaniya: 1866
+    god_smerti_avtora: 1882
+    god_reabilitacii: net
+    anonim: false
+    sdelano_mashinoj: false
+    otkuda: 'Третьяковская галерея, «Тройка», инв. 364'
+    baza: tretyakov
+    ssylka: https://my.tretyakov.ru/app/masterpiece/8400
+  nomer_predmeta: 'инв. 364'
+  nomer_snimka: net
+  hranitel: Третьяковская галерея (Москва)
+  podpis_chto: 'Василий Перов, «Тройка»'
+  podpis_gde: 'Третьяковская галерея, Москва'
+  podpis_kogda: '1866'
+  podlinnik:
+    gde: Третьяковская галерея (Москва)
+    otkuda: https://my.tretyakov.ru/app/masterpiece/8400
+  svyashchennoe: false
 zum:
   src: /muzei/iskusstvo/media/troyka.jpg
   width: 2048
@@ -66,7 +142,7 @@ lead:
   privyazka: '2 января 1834 года родился Василий Перов. К этому дню — его «Тройка» (1866), о которой эта страница.'
   kto: 'Василий Григорьевич Перов · художник'
   h1: '«Тройка»'
-  hook: 'Это не лошади: в упряжку впряжены трое детей, и перед картиной однажды стояли на коленях, как перед иконой.'
+  hook: '«Тройка» — это три лошади, а у Перова в тройку запряжены трое детей'
 stamp:
   - v: '1866'
     k: год картины
