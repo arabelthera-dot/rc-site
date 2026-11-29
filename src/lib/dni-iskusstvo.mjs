@@ -28,11 +28,18 @@ export const skhemaIskusstvo = z.object({
   sudba: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
     geroi: z.array(z.object({ imya: str, kto: str, x: z.number().min(0).max(1).optional(), y: z.number().min(0).max(1).optional(),
       kartochki: z.array(z.object({ kogda: str, t: str })).min(2).max(8) })).min(1).max(4) }).optional(),
+  // M-29 «Композиция» (схема поверх полотна): слои — линия, область, точки или рама; x/y — доли ширины/высоты холста зума.
+  // Слой — только то, что видно на картине и подтверждено фактом карточки (istochnik — id факта или поле карточки).
+  kompoziciya: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
+    sloi: z.array(z.object({ n: str, t: str, vid: z.enum(['liniya', 'oblast', 'tochki', 'rama']), istochnik: z.string(),
+      tochki: z.array(z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])).default([]) })).min(2).max(6) }).optional(),
 }).strict().superRefine((d, ctx) => {
   zamokObshchiy(d, ctx, {});
   if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.shtorka?.eskiz && !fs.existsSync(`public${d.shtorka.eskiz.src}`)) ctx.addIssue({ code: 'custom', path: ['shtorka', 'eskiz', 'src'], message: `нет файла эскиза public${d.shtorka.eskiz.src}` });
   d.sudba?.geroi.forEach((h, i) => { if ((h.x == null) !== (h.y == null) || (h.x != null && !d.zum)) ctx.addIssue({ code: 'custom', path: ['sudba', 'geroi', i], message: 'точка героя — x и y вместе и только при zum' }); });
+  if (d.kompoziciya && !d.zum) ctx.addIssue({ code: 'custom', path: ['kompoziciya'], message: 'схема ложится на холст зума — нет zum' });
+  d.kompoziciya?.sloi.forEach((s, i) => { const nado = { liniya: 2, oblast: 3, tochki: 1, rama: 0 }[s.vid]; if (s.tochki.length < nado) ctx.addIssue({ code: 'custom', path: ['kompoziciya', 'sloi', i, 'tochki'], message: `слою «${s.vid}» нужно точек не меньше ${nado}` }); });
   if (d.pazl && !d.zum) ctx.addIssue({ code: 'custom', path: ['pazl'], message: 'пазл режет холст зума — нет zum' });
   if (d.igra?.imya) {
     const html = `src/data/igry/${d.muzei}/${d.igra.imya}.html`, js = `public/muzei/${d.muzei}/igry/${d.igra.imya}.js`;
