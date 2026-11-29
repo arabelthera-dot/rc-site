@@ -45,6 +45,8 @@ export const skhemaIskusstvo = z.object({
     istochniki: z.array(z.object({ t: str, href: z.string().url() })).min(1) }).optional(),
 }).strict().superRefine((d, ctx) => {
   zamokObshchiy(d, ctx, {});
+  // Р879: лента картин художника (блок #kadry) не пуста на любом адресе; собирает scripts/lenta-iskusstvo.py из карточек музея-хранителя.
+  if (!d.figures.length) ctx.addIssue({ code: 'custom', path: ['figures'], message: `лента картин пуста (Р879) — собрать: python3 scripts/lenta-iskusstvo.py ${d.key}` });
   if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && d.sravnenie.verno >= d.sravnenie.varianty.length) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && !fs.existsSync(`public${d.sravnenie.zapad.src}`)) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'zapad', 'src'], message: `нет файла public${d.sravnenie.zapad.src}` });
