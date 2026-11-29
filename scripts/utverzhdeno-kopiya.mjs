@@ -127,7 +127,10 @@ export function kopiyaMuzeya(muzey, dniArg = [], iz = IZ) {
     if (!poryadok) { console.log(`::error::utverzhdeno-kopiya: ${muzey} ${key} — «Порядок на странице» (${k.poryadok.join(', ')}) не совпадает с номерами фактов карточки (${nomera.join(', ')})`); osh++; continue; }
     const zapis = { key, zagolovok: k.zagolovok, poryadok, fakty: k.fakty, kadry,
       ...(prezhnij.ne_povtory ? { ne_povtory: prezhnij.ne_povtory } : {}),
-      iz: { kartochka: `knowledge/${kp}`, material: kadry.length ? (mp ? `knowledge/${mp}` : `knowledge/${kp}#КАДРЫ`) : null } };
+      iz: { kartochka: `knowledge/${kp}`, material: kadry.length ? (mp ? `knowledge/${mp}` : `knowledge/${kp}#КАДРЫ`) : null },
+      // tema и glavnyyKadr (Р878 ч.2) карточка не несёт — переносятся из прежней записи, как ne_povtory
+      ...(prezhnij.tema ? { tema: prezhnij.tema } : {}),
+      ...(prezhnij.glavnyyKadr ? { glavnyyKadr: prezhnij.glavnyyKadr } : {}) };
     fs.writeFileSync(staryj, `${JSON.stringify(zapis, null, 1)}\n`);
     n++;
   }

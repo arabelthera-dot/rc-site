@@ -2,6 +2,8 @@
 // Отправка дня одной командой (Р784, мера 5): node tools/otpravka-dnya.mjs <музей> <ММ-ДД> [--proba].
 // Собирает в одну команду шаги, которые помощники делали руками и забывали (knowledge/brak-stranic.md):
 //   1) git fetch origin && git rebase origin/main — конфликт: стоп, решать по п. 8/21 (п. 8);
+//      копия утверждённого: node scripts/utverzhdeno-kopiya.mjs --muzey <музей> <ММ-ДД> — карточка из workspace в
+//      src/data/utverzhdeno/<музей>/ММ-ДД.json, изменилась — коммит этого файла (Р906, шаг 10: 01-02 копия только 29.11, dcd39b2);
 //   2) node tools/proverka-dnya.mjs <музей> <ММ-ДД> — есть ошибка: стоп (п. 16);
 //   3) есть public/ — npm run build, по дню ни «нет пункта N», ни [ERROR]; лёгкая копия без public/ —
 //      kartochkaUtv.safeParse по всем копиям утверждённого музея (п. 9, 11);
@@ -14,8 +16,12 @@
 //   7) avto.yml rc-rolik по этому дню сразу (Р789): сигнал rolik-signal.yml не доходит (нет секрета ROLIK_SIGNAL),
 //      а расписание «раз в 5 мин» GitHub пускает раз в 4–8 ч; avto.py доставит то, что шаг 6 не поставил;
 //   8) итог: номер заявки и ссылки на прогоны. Прогоны не ждёт (Р686 п.3).
-// День уже влит в main (шаги 1–6 не нужны): node tools/otpravka-dnya.mjs <музей> <ММ-ДД> --avto — только шаг 7.
-// Новых проверок нет: только существующие шаги в правильном порядке (заморозка Р783).
+//   9) живой адрес дня (Р906, шаг 9): при adres: den страница /muzei/<музей>/den/<ММ-ДД>/ — больше каркаса 626 байт
+//      и с блоками BLOKI_ISKUSSTVO, что есть в карточке (у «готов 7/7» живой /den/ был каркасом); до выкладки адрес старый —
+//      в отправке только строка, проверка — --avto или --zhivoj после rolik-na-sait.yml.
+// День уже влит в main (шаги 1–6 не нужны): node tools/otpravka-dnya.mjs <музей> <ММ-ДД> --avto — шаги 7 и 9;
+// --zhivoj — только шаг 9.
+// Новых проверок нет: только существующие шаги в правильном порядке (заморозка Р783); живой адрес (шаг 9) — по Р906.
 // --proba — без rebase, push, заявки и запусков: шаги 2–4 выполняет, остальное печатает «сделал бы».
 // Откат: удалить файл; шаги снова делаются руками по brak-stranic.md.
 import fs from 'node:fs';
@@ -31,7 +37,7 @@ const argi = process.argv.slice(2);
 const PROBA = argi.includes('--proba');
 const [muzei, key] = argi.filter((a) => !a.startsWith('--'));
 if (!muzei || !/^\d\d-\d\d$/.test(key ?? '')) {
-  console.error('запуск: node tools/otpravka-dnya.mjs <музей> <ММ-ДД> [--proba] [--avto]');
+  console.error('запуск: node tools/otpravka-dnya.mjs <музей> <ММ-ДД> [--proba] [--avto] [--zhivoj]');
   process.exit(1);
 }
 
@@ -48,7 +54,38 @@ const avto = () => {
   if (r.status !== 0) console.error(`  ✗ gh ${komanda.join(' ')}: ${r.stderr.trim()}`);
   else console.log(`  ✓ avto.yml запущен по ${muzei}/${key}: gh run list -R ${ROLIK} --workflow avto.yml --event workflow_dispatch`);
 };
-if (argi.includes('--avto')) { shag(7, `avto.yml rc-rolik по ${muzei}/${key} (день уже в main)`); avto(); process.exit(0); }
+// 9. живой адрес (Р906, шаг 9): каркас без adres: den — 626 байт; блок шаблона — id раздела; у игры — id games,
+// у daynav — class daynav или id secnav, как навигация в src/lib/anketa.mjs (на живом сайте daynav — это secnav)
+const KARKAS = 626;
+const metkaBloka = { daynav: ['class="daynav"', 'id="secnav"'], igra: ['id="games"'] };
+async function zhivoj() {
+  const put = `src/content/dni-shablon/${muzei}/${key}.yaml`;
+  const yaml = fs.existsSync(put) ? fs.readFileSync(put, 'utf8') : '';
+  if (!/^adres:[ \t]*['"]?den['"]?[ \t]*$/m.test(yaml)) { console.log(`  в ${put} нет adres: den — день не на общем шаблоне, живой /den/ не проверяю`); return true; }
+  const url = `https://russian-civilization.ru/muzei/${muzei}/den/${key}/`;
+  let kod, html;
+  try { const r = await fetch(url); kod = r.status; html = await r.text(); } catch (e) { console.error(`  ✗ ${url}: ${e.cause?.code ?? e.message}`); return false; }
+  const bajt = Buffer.byteLength(html);
+  const net = [];
+  if (muzei === 'iskusstvo') {  // блоки шаблона Музея русского искусства, что рисует DenIskusstvo.astro по этой карточке
+    const { BLOKI_ISKUSSTVO } = await import('../src/lib/dni-iskusstvo.mjs');
+    const { bezOchkov } = await import('../src/lib/vozrast.mjs');
+    const d = (await import('js-yaml')).default.load(yaml) ?? {};
+    const est = { video: d.video, audioguide: d.audioguide, igra: d.igra?.imya, kadry: d.figures?.length, result: !bezOchkov(muzei, key) };
+    for (const b of BLOKI_ISKUSSTVO) if ((!(b in est) || est[b]) && !(metkaBloka[b] ?? [`id="${b}"`]).some((m) => html.includes(m))) net.push(b);
+  }
+  if (kod !== 200 || bajt <= KARKAS || net.length) {
+    console.error(`  ✗ ${url}: код ${kod}, ${bajt} байт${bajt <= KARKAS ? ` — каркас (≤ ${KARKAS})` : ''}${net.length ? `, нет блоков: ${net.join(', ')}` : ''}`);
+    return false;
+  }
+  console.log(`  ✓ ${url}: ${bajt} байт${muzei === 'iskusstvo' ? ', блоки BLOKI_ISKUSSTVO карточки на месте' : ''}`);
+  return true;
+}
+if (argi.includes('--zhivoj')) { shag(9, `живой адрес ${muzei}/${key}`); process.exit(await zhivoj() ? 0 : 1); }
+if (argi.includes('--avto')) {
+  shag(7, `avto.yml rc-rolik по ${muzei}/${key} (день уже в main)`); avto();
+  shag(9, `живой адрес ${muzei}/${key}`); process.exit(await zhivoj() ? 0 : 1);
+}
 
 const vetka = vyvod('git', ['rev-parse', '--abbrev-ref', 'HEAD']);
 if (!vetka || vetka === 'HEAD') stop(0, 'не на ветке (detached HEAD) — перейди в ветку дня');
@@ -73,6 +110,23 @@ else {
   }
   console.log(`  ✓ ветка на origin/main (было позади на ${pozadi})`);
 }
+
+// 1. копия утверждённого (Р906, шаг 10): шаг 3 и ключ ролика читают её, а не workspace
+const kopiya = `src/data/utverzhdeno/${muzei}/${key}.json`;
+console.log(`  node scripts/utverzhdeno-kopiya.mjs --muzey ${muzei} ${key}`);
+if (run('node', ['scripts/utverzhdeno-kopiya.mjs', '--muzey', muzei, key], { stdio: 'inherit' }).status !== 0)
+  stop(1, `копия утверждённого не записана — карточка knowledge/utverzhdeno/${muzei}/${key}.md в workspace (стандарт — knowledge/utverzhdeno/README.md)`);
+if (vyvod('git', ['status', '--porcelain', '--', kopiya])) {
+  if (PROBA) {
+    run('git', ['--no-pager', 'diff', '--stat', '--', kopiya], { stdio: 'inherit' });
+    proba(`git commit -- ${kopiya} (копия отличается от ветки)`);
+    run('git', ['checkout', '-q', '--', kopiya]);  // вхолостую: ветка как была, шаг 2 проверяет её
+  }
+  else if (run('git', ['add', '--', kopiya]).status !== 0
+    || run('git', ['commit', '-q', '-m', `${muzei} ${key}: копия утверждённого (utverzhdeno-kopiya.mjs)`, '--', kopiya]).status !== 0)
+    stop(1, `коммит ${kopiya} не прошёл`);
+  else console.log(`  ✓ ${kopiya} изменилась — закоммичена`);
+} else console.log(`  ✓ ${kopiya} совпадает с карточкой`);
 
 // 2. проверка дня (п. 16)
 shag(2, `node tools/proverka-dnya.mjs ${muzei} ${key}`);
@@ -233,3 +287,4 @@ avto();
 // 8. итог
 console.log(`\nИТОГ ${muzei}/${key}${PROBA ? ' (проба)' : ''}: заявка ${pr ? `№${pr.number} ${pr.url}` : 'ещё нет'}; прогоны: ${ssylki.length ? ssylki.join(' ') : 'нет'}`);
 console.log('Прогоны не жду (Р686 п.3): ролик и гид на сайт приносит rolik-na-sait.yml. Проверки заявки — gh pr checks один раз.');
+console.log(`9. живой адрес — после выкладки: node tools/otpravka-dnya.mjs ${muzei} ${key} --zhivoj (до неё адрес старый)`);
