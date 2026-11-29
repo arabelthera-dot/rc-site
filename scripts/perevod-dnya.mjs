@@ -82,7 +82,7 @@ const gotovo = zadachi.length
 for (const { code } of zadachi) {
   let i = 0;
   for (const x of dni) for (const k of x.nado[code]) {
-    zapisatPerevod(x.fayl, code, k, kuskiStroki(x, k).map((c) => (c.p ? gotovo[kodPerevodchika(code)][i++] : c.t)).join(''));
+    zapisatPerevod(x.fayl, code, k, kuskiStroki(x, k).map((c) => (!c.p ? c.t : c.a ? gotovo[kodPerevodchika(code)][i++].replaceAll('"', '&quot;') : gotovo[kodPerevodchika(code)][i++])).join(''));
   }
 }
 for (const x of dni) {

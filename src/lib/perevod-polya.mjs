@@ -5,8 +5,9 @@
 // (z.record/z.unknown — head.ld), служебные ключи NE_PEREVODIT_KLYUCHI (пути к файлам, id блоков, ссылки на факт), строки
 // без букв (даты и числа), цитата не на русском (yazyk, п.43). Внутри строки шифры (инв., ф., оп., д., л., №, КП)
 // и слова поля карточки ne_perevodit (п.41) остаются дословно — переводятся куски между ними; у html — только текст между
-// тегами, <style> и <script> не трогаются. Как в мире: «translatable fields» из схемы содержимого —
-// https://docs.weblate.org/en/latest/formats/json.html , https://developer.mozilla.org/docs/Web/HTML/Global_attributes/translate
+// тегами и в переводимых атрибутах (alt, title, placeholder, aria-label), <style> и <script> не трогаются. Как в мире: «translatable fields» из схемы содержимого —
+// https://docs.weblate.org/en/latest/formats/json.html , https://developer.mozilla.org/docs/Web/HTML/Global_attributes/translate ,
+// переводимые атрибуты — https://html.spec.whatwg.org/multipage/dom.html#translatable-attributes
 import fs from 'node:fs';
 
 const KIR = /[а-яё]/i;
@@ -67,23 +68,28 @@ export async function skhemaMuzeya(muzei) {
 
 const ekran = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Строка → куски [{ t, p }]: p — переводить ли кусок. Шифры и слова spisok (ne_perevodit) — p:false,
- *  у html теги, <style>/<script> — p:false. Куски без букв — p:false. Склеить обратно — kuski.map(t).join(''). */
+ *  у html теги, <style>/<script> — p:false, текст атрибута — a:true (перевод — без прямых кавычек). Куски без букв — p:false. Склеить обратно — kuski.map(t).join(''). */
 export function kuski(tekst, spisok = []) {
   const slova = [...new Set(spisok.filter((s) => typeof s === 'string' && s.trim()))].sort((a, b) => b.length - a.length);
   const ne = new RegExp([...(slova.length ? [`(?:${slova.map(ekran).join('|')})`] : []), SHIFRY.source].join('|'), 'giu');
   const out = [];
-  const tekstovyy = (t) => {
+  const tekstovyy = (t, a = false) => {
     let i = 0;
-    for (const m of t.matchAll(ne)) { out.push({ t: t.slice(i, m.index), p: true }, { t: m[0], p: false }); i = m.index + m[0].length; }
-    out.push({ t: t.slice(i), p: true });
+    for (const m of t.matchAll(ne)) { out.push({ t: t.slice(i, m.index), p: true, a }, { t: m[0], p: false }); i = m.index + m[0].length; }
+    out.push({ t: t.slice(i), p: true, a });
   };
   const html = /<[a-z][^>]*>/i.test(tekst);
   if (!html) tekstovyy(tekst);
-  else for (const k of tekst.split(/(<style\b[\s\S]*?<\/style>|<script\b[\s\S]*?<\/script>|<[^>]*>)/i)) k.startsWith('<') ? out.push({ t: k, p: false }) : tekstovyy(k);
+  else for (const k of tekst.split(/(<style\b[\s\S]*?<\/style>|<script\b[\s\S]*?<\/script>|<[^>]*>)/i)) {
+    if (!k.startsWith('<')) tekstovyy(k);
+    else if (/^<(style|script)\b/i.test(k)) out.push({ t: k, p: false });
+    // в теге текст для читателя — только переводимые атрибуты (alt, title, placeholder, aria-label, label): остальное дословно
+    else k.split(/(\b(?:alt|title|placeholder|aria-label|label)=")([^"]*)(")/i).forEach((x, i) => (i % 4 === 2 ? tekstovyy(x, true) : out.push({ t: x, p: false })));
+  }
   // края куска (пробелы, знаки) — не в модель: обрывок «галерея,» модель додумывает, «галерея» — нет
   return out.flatMap((k) => {
     if (!k.p || !BUKVA.test(k.t)) return [{ t: k.t, p: false }];
     const m = k.t.match(/^([\s,;:·—–-]*)([\s\S]*?)([\s,;:·—–(-]*)$/u);
-    return [{ t: m[1], p: false }, { t: m[2], p: true }, { t: m[3], p: false }].filter((x) => x.t);
+    return [{ t: m[1], p: false }, { t: m[2], p: true, a: k.a }, { t: m[3], p: false }].filter((x) => x.t);
   });
 }

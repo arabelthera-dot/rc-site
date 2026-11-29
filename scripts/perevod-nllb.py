@@ -46,8 +46,10 @@ def perevesti(teksty, s, t):
         for k in KONEC.split(tekst.strip().translate(KAVYCHKI)):
             gde.append(i); kuski.append(k)
     src = [[KODY[s]] + tok.encode(k, add_special_tokens=False).tokens + ['</s>'] for k in kuski]
-    out = model.translate_batch(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=1024, batch_type='tokens',
-                                beam_size=4, max_decoding_length=512, repetition_penalty=1.1)
+    # translate_iterable — пачками по ~256 токенов, а не весь день разом: одним translate_batch на 400 кусков 3.3B съедает
+    # больше 9 ГБ и падает по памяти (OOM на пробе 01-02, 29.11.2026); у раннера GitHub памяти 7–16 ГБ
+    out = model.translate_iterable(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=256, batch_type='tokens',
+                                   beam_size=4, max_decoding_length=256, repetition_penalty=1.1)
     gotovo = [[] for _ in teksty]
     for i, r in zip(gde, out):
         ids = [tok.token_to_id(x) for x in r.hypotheses[0][1:]]
