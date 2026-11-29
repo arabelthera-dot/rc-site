@@ -2,7 +2,9 @@
  * M-16 «Найди деталь» — поиск на холсте зума (window.RC_ZV — вьюер OpenSeadragon) с таймером; без мыши — сетка 3×3 зон.
  * M-130 «Собери пазл» — плитки холста меняются местами: тап/Enter по двум плиткам или перетаскивание.
  * M-30 «Ставка до ответа» — выбор до рассказа, сверка после него.
- * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka. */
+ * Ярус 2: «Судьба героя» — кто изображён и что с ним было потом; карточки открываются по одной, точка героя — на холсте зума.
+ *   (Шторка эскиз→полотно M-47 — общий движок museum-firstlook.js, не здесь.)
+ * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka, sudba. */
 (function () {
   var M = window.RC_MEH || {};
   var $ = function (id) { return document.getElementById(id); };
@@ -142,6 +144,52 @@
       $('stavka-otvet').hidden = false;
       $('stavka-otvet').querySelector('b').textContent = ok ? 'Ставка сыграла — +5 баллов. ' : 'Ставка не сыграла. Верно: ' + S.varianty[S.verno] + '. ';
       this.hidden = true;
+    });
+  }
+  /* ─ Судьба героя ─ без скрипта видны все карточки; со скриптом — первая, остальные по кнопке «Что было потом» */
+  var SB = M.sudba, sbBox = $('sudba');
+  if (SB && sbBox) {
+    var paneli = sbBox.querySelectorAll('.sudba-geroy'), taby = sbBox.querySelectorAll('[role="tab"]');
+    var vseOtkryty = function () {
+      var ok = true;
+      paneli.forEach(function (p) { if (p.querySelector('.sudba-k[hidden]')) ok = false; });
+      if (ok) dat(['sudba', 5]);
+    };
+    paneli.forEach(function (p) {
+      var kk = p.querySelectorAll('.sudba-k'), btn = p.querySelector('.sudba-dalshe'), n = 1;
+      kk.forEach(function (k, i) { if (i > 0) k.hidden = true; });
+      if (kk.length > 1) btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var k = kk[n++]; k.hidden = false; k.classList.add('nov');
+        if (n >= kk.length) { btn.hidden = true; vseOtkryty(); }
+        else btn.focus();
+      });
+    });
+    var vybrat = function (i) {
+      taby.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      paneli.forEach(function (p, k) { p.hidden = k !== i; });
+    };
+    taby.forEach(function (t, i) {
+      t.addEventListener('click', function () { vybrat(i); });
+      t.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+        if (j < 0 || j >= taby.length) return;
+        e.preventDefault(); taby[j].focus(); vybrat(j);
+      });
+    });
+    if (taby.length) vybrat(0);
+    // «Показать на холсте»: к зуму, приблизить героя, обвести кольцом
+    sbBox.querySelectorAll('.sudba-holst').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var h = SB.geroi[Number(b.dataset.i)], v = window.RC_ZV, AR = M.ar;
+        if (!v || h.x == null) return;
+        $('zoomwrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var pt = new OpenSeadragon.Point(h.x, h.y * AR);
+        document.querySelectorAll('#viewer .ring.geroy').forEach(function (e) { v.removeOverlay(e); });
+        var r = document.createElement('div'); r.className = 'ring geroy';
+        v.addOverlay({ element: r, location: pt });
+        v.viewport.panTo(pt, false); v.viewport.zoomTo(2.4);
+      });
     });
   }
 })();
