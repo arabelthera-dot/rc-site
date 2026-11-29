@@ -1,0 +1,65 @@
+# Машинный перевод строк дня — NLLB-200 (Р885: бесплатно, лучшего качества; Р603, Р686 п.8): модель Meta на 200 языков,
+# ru→X напрямую, без промежуточного английского. Модель — OpenNMT/nllb-200-3.3B-ct2-int8 (самая крупная NLLB-200, сжата в int8
+# для CTranslate2 — бегает на обычном процессоре), качается с Hugging Face сама и лежит в кэше. Другая модель — переменная NLLB_MODEL.
+# Как в мире: https://github.com/facebookresearch/fairseq/tree/nllb ; запуск — https://opennmt.net/CTranslate2/guides/transformers.html#nllb
+# Зовёт scripts/perevod-dnya.mjs: stdin {"zadachi": [{"code", "teksty": [...], "s"?}]} → stdout {"<code>": [...]} в том же порядке;
+# "s" — язык подлинника (по умолчанию ru), code — основной подтег языка сайта (zh, не zh-Hans). scripts/perevod-obratno.py
+# берёт perevesti() отсюда (import), модель грузится один раз.
+import json, os, re, sys
+import ctranslate2, tokenizers
+from huggingface_hub import snapshot_download
+
+# коды src/data/yazyki.json → коды FLORES-200 модели (https://github.com/facebookresearch/flores/blob/main/flores200/README.md)
+KODY = {
+    'ru': 'rus_Cyrl', 'en': 'eng_Latn', 'zh': 'zho_Hans', 'es': 'spa_Latn', 'ar': 'arb_Arab', 'fr': 'fra_Latn', 'de': 'deu_Latn',
+    'pt': 'por_Latn', 'hi': 'hin_Deva', 'he': 'heb_Hebr', 'fa': 'pes_Arab', 'bn': 'ben_Beng', 'ur': 'urd_Arab', 'id': 'ind_Latn',
+    'ja': 'jpn_Jpan', 'ko': 'kor_Hang', 'vi': 'vie_Latn', 'tr': 'tur_Latn', 'it': 'ita_Latn', 'pl': 'pol_Latn', 'uk': 'ukr_Cyrl',
+    'nl': 'nld_Latn', 'th': 'tha_Thai', 'ta': 'tam_Taml', 'te': 'tel_Telu', 'mr': 'mar_Deva', 'gu': 'guj_Gujr', 'kn': 'kan_Knda',
+    'pa': 'pan_Guru', 'sw': 'swh_Latn', 'ms': 'zsm_Latn', 'uz': 'uzn_Latn', 'az': 'azj_Latn', 'kk': 'kaz_Cyrl', 'my': 'mya_Mymr',
+    'am': 'amh_Ethi', 'ro': 'ron_Latn', 'ha': 'hau_Latn', 'ps': 'pbt_Arab', 'km': 'khm_Khmr',
+}
+# модель учили на предложениях: длинный абзац режется по концам предложений и собирается обратно через пробел
+KONEC = re.compile(r'(?<=[.!?…])(?<!\b[A-ZА-ЯЁ]\.)\s+(?=[«"„(\[—A-ZА-ЯЁ])')  # «В. Г. Перова» — не конец
+# «ёлочек», „лапок“ и тире нет в словаре модели (<unk> — знак пропадает): в модель идут " и -, тире в переводе возвращается
+KAVYCHKI = str.maketrans({'«': '"', '»': '"', '„': '"', '“': '"', '”': '"', '—': '-', '–': '-'})
+KONEC_ZNAK = re.compile(r'[.!?…:;]\s*$')
+
+
+def pochistit(ru, t):
+    # NLLB дописывает точку там, где её не было («Читать» → «Read it .»), и ставит пробел перед знаком — убрать
+    t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'\s+([.,%)])', r'\1', t)
+    t = t.replace(' - ', ' — ')
+    t = re.sub(r"(\w) '(s|re|ll|ve|d|m|t)\b", r"\1'\2", t)  # «It 's» → «It's»
+    if not KONEC_ZNAK.search(ru):
+        t = re.sub(r'\s*[.。।۔።]$', '', t)
+    return t
+
+papka = snapshot_download(os.environ.get('NLLB_MODEL', 'OpenNMT/nllb-200-3.3B-ct2-int8'))
+tok = tokenizers.Tokenizer.from_file(os.path.join(papka, 'tokenizer.json'))
+model = ctranslate2.Translator(papka, device='cpu', compute_type='int8', inter_threads=1, intra_threads=os.cpu_count() or 4)
+
+
+def perevesti(teksty, s, t):
+    kuski, gde = [], []
+    for i, tekst in enumerate(teksty):
+        for k in KONEC.split(tekst.strip().translate(KAVYCHKI)):
+            gde.append(i); kuski.append(k)
+    src = [[KODY[s]] + tok.encode(k, add_special_tokens=False).tokens + ['</s>'] for k in kuski]
+    out = model.translate_batch(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=1024, batch_type='tokens',
+                                beam_size=4, max_decoding_length=512, repetition_penalty=1.1)
+    gotovo = [[] for _ in teksty]
+    for i, r in zip(gde, out):
+        ids = [tok.token_to_id(x) for x in r.hypotheses[0][1:]]
+        gotovo[i].append(tok.decode(ids, skip_special_tokens=True))
+    return [pochistit(ru, ' '.join(g)) for ru, g in zip(teksty, gotovo)]
+
+
+if __name__ == '__main__':
+    zadachi = json.load(sys.stdin)['zadachi']
+    out = {}
+    for z in zadachi:
+        s = z.get('s', 'ru')
+        print(f"perevod: {s}→{z['code']}, строк {len(z['teksty'])}", file=sys.stderr)
+        out[z['code']] = perevesti(z['teksty'], s, z['code']) if z['teksty'] else []
+    json.dump(out, sys.stdout, ensure_ascii=False)
