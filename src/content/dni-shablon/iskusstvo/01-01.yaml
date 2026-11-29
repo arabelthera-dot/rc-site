@@ -457,6 +457,30 @@ figures:
   svyashchennoe: false
   glavnoe_na_kartinke: net
 razdely:
+  - posle: kadry
+    html: |
+      <style>
+      #galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+      #galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}
+      #galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}
+      #galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}
+      #galereya .gal figcaption span{opacity:.6;font-size:11.5px}
+      </style>
+      <section class="block" id="galereya">
+        <div class="wrap">
+          <div class="kicker">Галерея художника</div>
+          <h2>Картины Кустодиева</h2>
+          <p style="color:var(--muted);max-width:62ch">Листайте вбок. Чем тяжелее становилось тело художника, тем звонче и наряднее были краски — здесь его главные полотна.</p>
+          <div class="gal-row">
+            <figure class="gal"><img src="/muzei/iskusstvo/img/01-01-elka.jpg" width="600" height="589" loading="lazy" decoding="async" alt="«Ёлочный торг» Бориса Кустодиева" data-source="https://ar.culture.ru/ru/subject/yolochnyy-torg" data-license="общественное достояние (автор умер в 1927 году)"><figcaption><b>«Ёлочный торг»</b>, 1918<br><span>Краснодарский краевой художественный музей им. Ф. А. Коваленко</span></figcaption></figure>
+            <figure class="gal"><img src="/muzei/iskusstvo/img/01-01-maslenica.jpg" width="1200" height="698" loading="lazy" decoding="async" alt="«Масленица» Бориса Кустодиева" data-source="https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva" data-license="общественное достояние (автор умер в 1927 году)"><figcaption><b>«Масленица»</b>, 1916<br><span>Государственный Русский музей</span></figcaption></figure>
+            <figure class="gal"><img src="/muzei/iskusstvo/img/01-01-kupchiha-za-chaem.jpg" width="1200" height="1196" loading="lazy" decoding="async" alt="«Купчиха за чаем» Бориса Кустодиева" data-source="https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva" data-license="общественное достояние (автор умер в 1927 году)"><figcaption><b>«Купчиха за чаем»</b>, 1918<br><span>Государственный Русский музей</span></figcaption></figure>
+            <figure class="gal"><img src="/muzei/iskusstvo/img/01-01-bolshevik.jpg" width="1024" height="732" loading="lazy" decoding="async" alt="«Большевик» Бориса Кустодиева" data-source="https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva" data-license="общественное достояние (автор умер в 1927 году)"><figcaption><b>«Большевик»</b>, 1920<br><span>Государственная Третьяковская галерея</span></figcaption></figure>
+            <figure class="gal"><img src="/muzei/iskusstvo/img/01-01-shalyapin.jpg" width="978" height="1200" loading="lazy" decoding="async" alt="«Портрет Ф. И. Шаляпина» кисти Бориса Кустодиева" data-source="https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva" data-license="общественное достояние (автор умер в 1927 году)"><figcaption><b>«Портрет Ф. И. Шаляпина»</b>, 1922<br><span>Государственный Русский музей</span></figcaption></figure>
+            <figure class="gal"><img src="/muzei/iskusstvo/img/01-01-avtoportret-eskiz.jpg" width="1200" height="1187" loading="lazy" decoding="async" alt="Борис Кустодиев — автопортрет (эскиз)" data-source="https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva" data-license="общественное достояние (автор умер в 1927 году)"><figcaption><b>Автопортрет</b> (эскиз)<br><span>Культура.РФ</span></figcaption></figure>
+          </div>
+        </div>
+      </section>
   - posle: fakty
     html: |
       <section class="block" id="razbor">
