@@ -17,6 +17,8 @@ import { titleVkladki } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
+import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
+import mehaniki from '../data/mehaniki-iskusstvo.json';
 const { d, museum } = Astro.props;
 const vspomni = vspomniOn();
 const rolik = rolikRyadom(d.video);
@@ -46,14 +48,15 @@ const faktyHtmlD = (b) => nePerevodit(faktyHtml(b), d.ne_perevodit);
 const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => r.html)].map((h) => `\n${h}`).join('');
 const o = d.oblozhka;
 const chrome = chromeJs(d, muzeyName);
-// Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — public/assets/iskusstvo-mehaniki.js
+// Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — у каждой свой файл public/assets/iskusstvo-mehaniki/<поле>.js и .css;
+// номер и файлы — реестр src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs), строки — src/data/stroki-mehanik/ru.json (Р902)
 const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
-// Ярус 2 (Р889): судьба героя (sudba) — тоже iskusstvo-mehaniki.js; шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
+// Ярус 2 (Р889): M-136 судьба героя (sudba); шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
 const sb = d.sudba, esk = d.shtorka?.eskiz;
-// M-134 «Расставь по порядку» (poryadok) — iskusstvo-mehaniki.js; на странице пункты в перемешанном порядке, проверка — по индексу
+// M-134 «Расставь по порядку» (poryadok); на странице пункты в перемешанном порядке, проверка — по индексу
 const por = d.poryadok;
-// M-29 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками — iskusstvo-mehaniki.js
-// «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор — iskusstvo-mehaniki.js
+// M-135 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками
+// M-137 «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор
 const sr = d.sravnenie, srRu = sr && (d.zum ? { src: d.zum.src, width: d.zum.width, height: d.zum.height } : { src: o.src, width: o.width, height: o.height });
 const km = d.kompoziciya, kmH = d.zum ? Math.round(1000 * d.zum.height / d.zum.width) : 1000;
 const kmPt = (t) => t.map(([x, y]) => `${Math.round(x * 1000)},${Math.round(y * kmH)}`).join(' ');
@@ -62,6 +65,8 @@ const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="$
   : s.vid === 'oblast' ? `<polygon points="${kmPt(s.tochki)}"/>`
   : s.tochki.map(([x, y]) => `<circle cx="${Math.round(x * 1000)}" cy="${Math.round(y * kmH)}" r="28"/>`).join('');
 const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
+// Механики страницы — только те, что заданы в карточке дня, в порядке реестра
+const mehAkt = meh ? mehaniki.filter((m) => meh[m.pole]) : [];
 const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || 'Эскиз и полотно', title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
   states: [{ date: 'Эскиз', img: esk.src, w: esk.width, h: esk.height, alt: esk.alt, caption: esk.podpis, source: esk.data_source },
     { date: 'Полотно', img: o.src, w: o.width, h: o.height, alt: o.alt, caption: o.podpis, source: o.data_source }] }];
@@ -89,6 +94,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
 {(d.zum || meh || shtorka) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
+{mehAkt.map((m) => <link rel="stylesheet" href={`../../assets/${m.css}`}>)}
 </head>
 <body>
 
@@ -362,8 +368,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 {d.zum && <script is:inline src={`/muzei/${d.muzei}/vendor/openseadragon/openseadragon.min.js`}></script>}
 {d.zum && <script is:inline set:html={`window.RC_ZOOM=${json({src:d.zum.src,w:d.zum.width,h:d.zum.height,prefix:"/muzei/"+d.muzei+"/vendor/openseadragon/images/",sparks:d.zum.sparks||[]})};`}></script>}
 {d.zum && <script is:inline set:html={ZUM_JS}></script>}
-{meh && <script is:inline set:html={`window.RC_MEH=${json(meh)};`}></script>}
-{meh && <script is:inline src="../../assets/iskusstvo-mehaniki.js"></script>}
+{meh && <script is:inline set:html={`window.RC_MEH=${json(meh)};window.RC_MEH_STROKI=${json(strokiMehanik('iskusstvo', mehAkt.map((m) => m.pole)))};`}></script>}
+{meh && <script is:inline src="../../assets/iskusstvo-mehaniki/obshchee.js"></script>}
+{mehAkt.map((m) => <script is:inline src={`../../assets/${m.js}`}></script>)}
 {shtorka && <script is:inline set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
 {shtorka && <script is:inline src="../../assets/museum-firstlook.js"></script>}
 </body>

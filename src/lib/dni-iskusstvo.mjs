@@ -31,7 +31,7 @@ export const skhemaIskusstvo = z.object({
   sudba: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
     geroi: z.array(z.object({ imya: str, kto: str, x: z.number().min(0).max(1).optional(), y: z.number().min(0).max(1).optional(),
       kartochki: z.array(z.object({ kogda: str, t: str })).min(2).max(8) })).min(1).max(4) }).optional(),
-  // M-29 «Композиция» (схема поверх полотна): слои — линия, область, точки или рама; x/y — доли ширины/высоты холста зума.
+  // M-135 «Композиция» (схема поверх полотна): слои — линия, область, точки или рама; x/y — доли ширины/высоты холста зума.
   // Слой — только то, что видно на картине и подтверждено фактом карточки (istochnik — id факта или поле карточки).
   kompoziciya: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
     sloi: z.array(z.object({ n: str, t: str, vid: z.enum(['liniya', 'oblast', 'tochki', 'rama']), istochnik: z.string(),
