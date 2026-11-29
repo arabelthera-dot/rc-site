@@ -53,13 +53,15 @@ const sb = d.sudba, esk = d.shtorka?.eskiz;
 // M-134 «Расставь по порядку» (poryadok) — iskusstvo-mehaniki.js; на странице пункты в перемешанном порядке, проверка — по индексу
 const por = d.poryadok;
 // M-29 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками — iskusstvo-mehaniki.js
+// «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор — iskusstvo-mehaniki.js
+const sr = d.sravnenie, srRu = sr && (d.zum ? { src: d.zum.src, width: d.zum.width, height: d.zum.height } : { src: o.src, width: o.width, height: o.height });
 const km = d.kompoziciya, kmH = d.zum ? Math.round(1000 * d.zum.height / d.zum.width) : 1000;
 const kmPt = (t) => t.map(([x, y]) => `${Math.round(x * 1000)},${Math.round(y * kmH)}`).join(' ');
 const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="${kmH - 12}"/>`
   : s.vid === 'liniya' ? `<polyline points="${kmPt(s.tochki)}"/>`
   : s.vid === 'oblast' ? `<polygon points="${kmPt(s.tochki)}"/>`
   : s.tochki.map(([x, y]) => `<circle cx="${Math.round(x * 1000)}" cy="${Math.round(y * kmH)}" r="28"/>`).join('');
-const meh = (dt || pz || st || sb || por || km) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length } };
+const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
 const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || 'Эскиз и полотно', title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
   states: [{ date: 'Эскиз', img: esk.src, w: esk.width, h: esk.height, alt: esk.alt, caption: esk.podpis, source: esk.data_source },
     { date: 'Полотно', img: o.src, w: o.width, h: o.height, alt: o.alt, caption: o.podpis, source: o.data_source }] }];
@@ -253,6 +255,22 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <p id="km-itog" role="status" style="color:var(--gold)" hidden>Все слои схемы открыты — +5 баллов.</p>
 </div></section>)}
 {shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
+{sr && (<section class="block" id="sravnenie"><div class="wrap">
+  <div class="kicker">{sr.kicker || 'Сравнение с мировой живописью'}</div>
+  <h2>{sr.h2}</h2>
+  {sr.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={sr.lead} /></p>}
+  <div class="sr-para">
+    <figure class="sr-k sr-ru"><img src={srRu.src} width={srRu.width} height={srRu.height} loading="lazy" decoding="async" alt={o?.alt ?? sr.h2} data-source={o?.data_source} data-license={o?.license}><figcaption><Fragment set:html={o?.podpis ?? ''} /></figcaption></figure>
+    <figure class="sr-k sr-zapad"><img src={sr.zapad.src} width={sr.zapad.width} height={sr.zapad.height} loading="lazy" decoding="async" alt={sr.zapad.alt} data-source={sr.zapad.data_source} data-license={sr.zapad.license}><figcaption><Fragment set:html={sr.zapad.podpis} /> <span class="sr-lic">Изображение: <a href={sr.zapad.data_source} rel="noopener" target="_blank">{sr.zapad.muzei}</a>, {sr.zapad.license}.</span></figcaption></figure>
+  </div>
+  <h3 class="sr-vopros">{sr.vopros}</h3>
+  <div class="sr-varianty" id="sr-varianty" role="group" aria-label="Варианты ответа">{sr.varianty.map((v) => <button type="button" class="btn ghost">{v}</button>)}</div>
+  <div class="sr-razbor" id="sr-razbor" aria-live="polite">
+    <p class="sr-itog" id="sr-itog"></p>
+    <Fragment set:html={sr.razbor.map((a) => `<p>${a}</p>`).join('')} />
+    <p class="sr-src">Источники: {sr.istochniki.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener" target="_blank">{s.t}</a></>)}</p>
+  </div>
+</div></section>)}
 {g && (<section class="block" id="games" data-igra={g.imya}>
   <div class="wrap">
     {g.kicker && <div class="kicker">{g.kicker}</div>}

@@ -36,9 +36,19 @@ export const skhemaIskusstvo = z.object({
   kompoziciya: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
     sloi: z.array(z.object({ n: str, t: str, vid: z.enum(['liniya', 'oblast', 'tochki', 'rama']), istochnik: z.string(),
       tochki: z.array(z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])).default([]) })).min(2).max(6) }).optional(),
+  // «Сравнение с мировой живописью»: одна западная работа близкого сюжета и времени рядом с русской (полотно — zum или oblozhka).
+  // Сначала вопрос «чем русская иначе» (verno — индекс), потом разбор 2–3 предложения; каждое утверждение — из istochniki
+  // (музей, Культура.РФ, искусствоведческое издание). Картинка — только с сайта музея-хранителя, PD/CC0.
+  sravnenie: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
+    zapad: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: str, podpis: str, muzei: str, data_source: z.string().url(), license: str }),
+    vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: z.array(str).min(2).max(3),
+    istochniki: z.array(z.object({ t: str, href: z.string().url() })).min(1) }).optional(),
 }).strict().superRefine((d, ctx) => {
   zamokObshchiy(d, ctx, {});
   if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
+  if (d.sravnenie && d.sravnenie.verno >= d.sravnenie.varianty.length) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'verno'], message: 'номер верного варианта вне списка' });
+  if (d.sravnenie && !fs.existsSync(`public${d.sravnenie.zapad.src}`)) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'zapad', 'src'], message: `нет файла public${d.sravnenie.zapad.src}` });
+  if (d.sravnenie && !d.zum && !d.oblozhka) ctx.addIssue({ code: 'custom', path: ['sravnenie'], message: 'нет русского полотна — нужен zum или oblozhka' });
   if (d.shtorka?.eskiz && !fs.existsSync(`public${d.shtorka.eskiz.src}`)) ctx.addIssue({ code: 'custom', path: ['shtorka', 'eskiz', 'src'], message: `нет файла эскиза public${d.shtorka.eskiz.src}` });
   d.sudba?.geroi.forEach((h, i) => { if ((h.x == null) !== (h.y == null) || (h.x != null && !d.zum)) ctx.addIssue({ code: 'custom', path: ['sudba', 'geroi', i], message: 'точка героя — x и y вместе и только при zum' }); });
   if (d.kompoziciya && !d.zum) ctx.addIssue({ code: 'custom', path: ['kompoziciya'], message: 'схема ложится на холст зума — нет zum' });

@@ -33,7 +33,7 @@ export const ballyDnya = (d) => {
   if (pobeda) a[`${d.igra.mehanika}:pobeda`] = Number(pobeda.ochki) || 0;
   const kod = [...(d.skripty ?? []).map((s) => s.js ?? ''), ...(d.razdely ?? []).map((r) => r.html)].join('\n');
   for (const [, k, n] of kod.matchAll(/award\(\s*['"](\w+)['"]\s*,\s*(\d+)\s*\)/g)) a[k] = Number(n);
-  // механики искусства (iskusstvo-mehaniki.js): ключи award dt0…, pazl, stavka, shtorka, sudba
+  // механики искусства (iskusstvo-mehaniki.js): ключи award dt0…, pazl, stavka, shtorka, sudba, sravnenie
   if (d.zum?.detali) a.dt = [d.zum.detali.celi.length, 5];
   if (d.pazl) a.pazl = 15;
   if (d.stavka) a.stavka = 5;
@@ -44,6 +44,8 @@ export const ballyDnya = (d) => {
   if (d.poryadok) a.poryadok = 10;
   // M-29 композиция — все слои схемы открыты
   if (d.kompoziciya) a.kompoziciya = 5;
+  // «Сравнение с мировой живописью» — верный ответ до разбора (как ставка M-30)
+  if (d.sravnenie) a.sravnenie = 5;
   a.q = [d.quiz.voprosy.length, d.quiz.ball];
   return a;
 };

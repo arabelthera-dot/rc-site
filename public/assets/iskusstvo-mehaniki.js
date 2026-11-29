@@ -6,7 +6,8 @@
  *   (Шторка эскиз→полотно M-47 — общий движок museum-firstlook.js, не здесь.)
  * M-134 «Расставь по порядку» — события в верную хронологию: тап по двум (палец, мышь), перетаскивание, Alt+стрелки; «Проверить».
  * M-29 «Композиция» — схема поверх полотна: слои (линии, центр, рама) включаются кнопкой, тапом по схеме, стрелками ←/→.
- * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka, sudba, poryadok, kompoziciya. */
+ * «Сравнение с мировой живописью» — русская картина рядом с западной: сначала ответ «чем иначе», потом разбор (+5 за верный).
+ * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka, sudba, poryadok, kompoziciya, sravnenie. */
 (function () {
   var M = window.RC_MEH || {};
   var $ = function (id) { return document.getElementById(id); };
@@ -271,6 +272,28 @@
         if ($('por-itog')) $('por-itog').hidden = false;
         this.hidden = true;
       } else $('por-schet').textContent = 'На своём месте: ' + verno + ' из ' + li.length + '. Поменяйте остальные и проверьте снова.';
+    });
+  }
+
+  /* ─ Сравнение с мировой живописью ─ без скрипта разбор виден сразу; со скриптом — после ответа */
+  var SR = M.sravnenie, srBox = $('sravnenie');
+  if (SR && srBox) {
+    srBox.classList.add('sr-js');
+    var srV = $('sr-varianty'), srOtv = null;
+    srV.querySelectorAll('button').forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        if (srOtv !== null) return;
+        srOtv = i;
+        var ok = i === SR.verno;
+        srV.querySelectorAll('button').forEach(function (x, k) {
+          x.disabled = true;
+          if (k === SR.verno) x.classList.add('verno');
+          else if (k === i) x.classList.add('neverno');
+        });
+        if (ok) dat(['sravnenie', 5]);
+        $('sr-itog').textContent = ok ? 'Верно — +5 баллов.' : 'Не совсем. Верно: ' + SR.varianty[SR.verno] + '.';
+        $('sr-razbor').classList.add('on');
+      });
     });
   }
 })();
