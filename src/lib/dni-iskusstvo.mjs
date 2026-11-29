@@ -12,9 +12,17 @@ export const BLOKI_ISKUSSTVO = ['daynav', 'video', 'audioguide', 'story', 'fakty
 export const skhemaIskusstvo = z.object({
   ...obshchiePolya(BLOKI_ISKUSSTVO),
   igra: z.object({ imya: z.string().regex(/^[a-z0-9-]+$/).optional(), kicker: str.optional(), h2: str.optional(), lead: str.optional() }).optional(),
-  zum: z.object({ src: z.string(), width: z.number(), height: z.number(), kicker: str.optional(), h2: str.optional(), intro: str.optional(), sparks: z.array(z.object({ x: z.number(), y: z.number(), t: z.string(), d: z.string() })).optional() }).optional(),
+  zum: z.object({ src: z.string(), width: z.number(), height: z.number(), kicker: str.optional(), h2: str.optional(), intro: str.optional(), sparks: z.array(z.object({ x: z.number(), y: z.number(), t: z.string(), d: z.string() })).optional(),
+    // M-16 «Найди деталь» (Р889 ярус 1): цели на холсте зума, x/y — доли ширины/высоты; d — пояснение после находки
+    detali: z.object({ sekund: z.number().int().min(20).max(180).default(60), celi: z.array(z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1), n: z.string(), d: str.optional() })).min(2).max(6) }).optional() }).optional(),
+  // M-130 «Собери пазл картины»: холст зума режется на setka×setka; собрал — открывается деталь (t/d)
+  pazl: z.object({ setka: z.number().int().min(3).max(5).default(3), kicker: str.optional(), h2: str, lead: str.optional(), t: str, d: str }).optional(),
+  // M-30 «Ставка до ответа»: вопрос — до рассказа, сверка — после него
+  stavka: z.object({ vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: str }).optional(),
 }).strict().superRefine((d, ctx) => {
   zamokObshchiy(d, ctx, {});
+  if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
+  if (d.pazl && !d.zum) ctx.addIssue({ code: 'custom', path: ['pazl'], message: 'пазл режет холст зума — нет zum' });
   if (d.igra?.imya) {
     const html = `src/data/igry/${d.muzei}/${d.igra.imya}.html`, js = `public/muzei/${d.muzei}/igry/${d.igra.imya}.js`;
     for (const f of [html, js]) if (!fs.existsSync(f)) ctx.addIssue({ code: 'custom', path: ['igra', 'imya'], message: `игры ${d.muzei}/${d.igra.imya} нет: ${f}` });
