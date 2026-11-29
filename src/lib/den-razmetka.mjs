@@ -33,6 +33,10 @@ export const ballyDnya = (d) => {
   if (pobeda) a[`${d.igra.mehanika}:pobeda`] = Number(pobeda.ochki) || 0;
   const kod = [...(d.skripty ?? []).map((s) => s.js ?? ''), ...(d.razdely ?? []).map((r) => r.html)].join('\n');
   for (const [, k, n] of kod.matchAll(/award\(\s*['"](\w+)['"]\s*,\s*(\d+)\s*\)/g)) a[k] = Number(n);
+  // механики искусства (iskusstvo-mehaniki.js): ключи award dt0…, pazl, stavka
+  if (d.zum?.detali) a.dt = [d.zum.detali.celi.length, 5];
+  if (d.pazl) a.pazl = 15;
+  if (d.stavka) a.stavka = 5;
   a.q = [d.quiz.voprosy.length, d.quiz.ball];
   return a;
 };

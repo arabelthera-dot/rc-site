@@ -10,3 +10,20 @@
 #zcard p{font-size:13.5px;line-height:1.5}
 #zcard .x{position:absolute;top:7px;right:12px;font-size:17px;opacity:.6;cursor:pointer}
 #zhint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:15;background:rgba(18,21,28,.85);border:1px solid var(--line);border-radius:20px;padding:6px 15px;font-size:12px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+/* Механики яруса 1 (iskusstvo-mehaniki.js): M-16 найди деталь, M-130 пазл, M-30 ставка */
+#gamebar{position:absolute;top:10px;left:10px;right:10px;z-index:25;display:none;justify-content:space-between;align-items:center;gap:10px;background:rgba(18,21,28,.92);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+#gamebar .tm{color:var(--gold);font-size:16px;min-width:44px;text-align:right}
+.ring{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ffdf70;box-shadow:0 0 18px 4px rgba(212,175,55,.8);pointer-events:none}
+#gkbd{padding:14px 0}
+#gkbd select{margin-left:6px;padding:6px;border-radius:8px}
+.gkbd-zony{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;max-width:520px}
+.gkbd-zony .btn{font-size:13px;padding:8px}
+.pazl-doska{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);gap:2px;max-width:720px;width:100%;background:var(--line);border-radius:10px;overflow:hidden;margin:14px 0 8px}
+.pz{border:0;padding:0;cursor:pointer;background-repeat:no-repeat;outline-offset:-3px;transition:filter .2s}
+.pz.vybran{outline:3px solid var(--gold);filter:brightness(1.15)}
+.pz:focus-visible{outline:3px solid #ffdf70}
+.pazl-doska.sobran{gap:0}
+.pazl-doska.sobran .pz{cursor:default}
+.stavka-varianty{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stavka-varianty .btn.vybran{background:var(--gold-g);color:var(--gold);border-color:var(--gold)}
+.stavka-varianty .btn:disabled{cursor:default;opacity:.85}
