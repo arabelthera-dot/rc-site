@@ -40,6 +40,8 @@ export const ballyDnya = (d) => {
   // ярус 2: шторка эскиз→полотно (museum-firstlook.js, оба края увидены), судьба героя — все карточки открыты
   if (d.shtorka?.eskiz) a.shtorka = 5;
   if (d.sudba) a.sudba = 5;
+  // M-134 «Расставь по порядку» — весь порядок верен
+  if (d.poryadok) a.poryadok = 10;
   a.q = [d.quiz.voprosy.length, d.quiz.ball];
   return a;
 };

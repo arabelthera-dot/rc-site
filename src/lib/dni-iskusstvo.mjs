@@ -19,6 +19,9 @@ export const skhemaIskusstvo = z.object({
   pazl: z.object({ setka: z.number().int().min(3).max(5).default(3), kicker: str.optional(), h2: str, lead: str.optional(), t: str, d: str }).optional(),
   // M-30 «Ставка до ответа»: вопрос — до рассказа, сверка — после него
   stavka: z.object({ vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: str }).optional(),
+  // M-134 «Расставь по порядку» (Р889 ярус 2): события жизни художника/картины в верном порядке (порядок в yaml — верный),
+  // на странице перемешаны; kogda открывается после сборки. Факты — только из утверждённых текстов дня.
+  poryadok: z.object({ kicker: str.optional(), h2: str, lead: str.optional(), punkty: z.array(z.object({ kogda: str, t: str })).min(3).max(8), itog: str.optional() }).optional(),
   // M-47 «Шторка эскиз → полотно» (Р889 ярус 2): движок public/assets/museum-firstlook.js (mode shutter), полотно — oblozhka.
   // eskiz пуст (нет поля или null) — механика выключена; картинка эскиза — только музейная, источник в data_source.
   shtorka: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),

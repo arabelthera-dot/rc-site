@@ -50,7 +50,9 @@ const chrome = chromeJs(d, muzeyName);
 const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
 // Ярус 2 (Р889): судьба героя (sudba) — тоже iskusstvo-mehaniki.js; шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
 const sb = d.sudba, esk = d.shtorka?.eskiz;
-const meh = (dt || pz || st || sb) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) } };
+// M-134 «Расставь по порядку» (poryadok) — iskusstvo-mehaniki.js; на странице пункты в перемешанном порядке, проверка — по индексу
+const por = d.poryadok;
+const meh = (dt || pz || st || sb || por) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length } };
 const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || 'Эскиз и полотно', title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
   states: [{ date: 'Эскиз', img: esk.src, w: esk.width, h: esk.height, alt: esk.alt, caption: esk.podpis, source: esk.data_source },
     { date: 'Полотно', img: o.src, w: o.width, h: o.height, alt: o.alt, caption: o.podpis, source: o.data_source }] }];
@@ -220,6 +222,16 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <div class="pazl-doska" id="pazl-doska" style={`--n:${pz.setka};aspect-ratio:${d.zum.width}/${d.zum.height}`}></div>
   <p id="pazl-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   <div id="pazl-itog" hidden><h3 style="color:var(--gold)">✦ {pz.t}</h3><p><Fragment set:html={pz.d} /></p></div>
+</div></section>)}
+{por && (<section class="block" id="poryadok"><div class="wrap">
+  {por.kicker && <div class="kicker">{por.kicker}</div>}
+  <h2>{por.h2}</h2>
+  {por.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={por.lead} /></p>}
+  <p class="por-podskazka" style="color:var(--muted);font-size:14px">Нажмите на два события — они поменяются местами. Мышью можно перетаскивать, с клавиатуры — Alt + стрелка вверх/вниз.</p>
+  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={p.t} /></span></button></li>)}</ol>
+  <button class="btn gold" id="por-proverit" type="button">Проверить порядок</button>
+  <p id="por-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
+  {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
 </div></section>)}
 {shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
 {g && (<section class="block" id="games" data-igra={g.imya}>
