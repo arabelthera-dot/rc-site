@@ -42,6 +42,8 @@ export const ballyDnya = (d) => {
   if (d.sudba) a.sudba = 5;
   // M-134 «Расставь по порядку» — весь порядок верен
   if (d.poryadok) a.poryadok = 10;
+  // M-29 композиция — все слои схемы открыты
+  if (d.kompoziciya) a.kompoziciya = 5;
   a.q = [d.quiz.voprosy.length, d.quiz.ball];
   return a;
 };

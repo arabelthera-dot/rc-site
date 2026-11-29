@@ -52,7 +52,14 @@ const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
 const sb = d.sudba, esk = d.shtorka?.eskiz;
 // M-134 «Расставь по порядку» (poryadok) — iskusstvo-mehaniki.js; на странице пункты в перемешанном порядке, проверка — по индексу
 const por = d.poryadok;
-const meh = (dt || pz || st || sb || por) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length } };
+// M-29 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками — iskusstvo-mehaniki.js
+const km = d.kompoziciya, kmH = d.zum ? Math.round(1000 * d.zum.height / d.zum.width) : 1000;
+const kmPt = (t) => t.map(([x, y]) => `${Math.round(x * 1000)},${Math.round(y * kmH)}`).join(' ');
+const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="${kmH - 12}"/>`
+  : s.vid === 'liniya' ? `<polyline points="${kmPt(s.tochki)}"/>`
+  : s.vid === 'oblast' ? `<polygon points="${kmPt(s.tochki)}"/>`
+  : s.tochki.map(([x, y]) => `<circle cx="${Math.round(x * 1000)}" cy="${Math.round(y * kmH)}" r="28"/>`).join('');
+const meh = (dt || pz || st || sb || por || km) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length } };
 const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || 'Эскиз и полотно', title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
   states: [{ date: 'Эскиз', img: esk.src, w: esk.width, h: esk.height, alt: esk.alt, caption: esk.podpis, source: esk.data_source },
     { date: 'Полотно', img: o.src, w: o.width, h: o.height, alt: o.alt, caption: o.podpis, source: o.data_source }] }];
@@ -232,6 +239,17 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <button class="btn gold" id="por-proverit" type="button">Проверить порядок</button>
   <p id="por-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
+{km && (<section class="block" id="kompoziciya"><div class="wrap">
+  <div class="kicker">{km.kicker || 'Композиция'}</div>
+  <h2>{km.h2}</h2>
+  {km.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={km.lead} /></p>}
+  <div class="km-sloi" role="group" aria-label="Слои схемы">{km.sloi.map((s, i) => <button type="button" class="btn ghost" aria-pressed="false" aria-controls={`km-t-${i}`} data-sloy={i}>{s.n}</button>)}</div>
+  <div class="km-holst" style={`aspect-ratio:${d.zum.width}/${d.zum.height}`}>
+    <img src={d.zum.src} width={d.zum.width} height={d.zum.height} loading="lazy" decoding="async" alt={`Схема композиции: ${o?.podpis_chto ?? d.zum.h2}`}>
+    <svg viewBox={`0 0 1000 ${kmH}`} preserveAspectRatio="none" aria-hidden="true">{km.sloi.map((s, i) => <g class={`km-g km-${s.vid}`} data-sloy={i}><Fragment set:html={kmSvg(s)} /></g>)}</svg>
+  </div>
+  <div class="km-teksty" aria-live="polite">{km.sloi.map((s, i) => <p class="km-t" id={`km-t-${i}`} data-sloy={i}><b>{s.n}.</b> <Fragment set:html={s.t} /></p>)}</div>
+  <p id="km-itog" role="status" style="color:var(--gold)" hidden>Все слои схемы открыты — +5 баллов.</p>
 </div></section>)}
 {shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
 {g && (<section class="block" id="games" data-igra={g.imya}>
