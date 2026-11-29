@@ -5,17 +5,17 @@
 .spark{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;cursor:pointer;background:radial-gradient(circle,#ffdf70 0 60%,#c9a227 100%);border:2px solid rgba(11,13,17,.9);box-shadow:0 0 0 2px rgba(255,246,214,.95),0 0 16px 5px rgba(212,175,55,.8);display:flex;align-items:center;justify-content:center;color:#1a1508;font-size:14px;font-weight:bold;font-family:Georgia,serif;animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.spark{animation:none}}
-#zcard{position:absolute;left:10px;right:10px;bottom:12px;z-index:30;display:none;background:rgba(18,21,28,.97);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#zcard{position:absolute;inset-inline:10px;bottom:12px;z-index:30;display:none;background:rgba(18,21,28,.97);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #zcard h3{font-size:14px;color:var(--gold);margin-bottom:5px}
 #zcard p{font-size:13.5px;line-height:1.5}
-#zcard .x{position:absolute;top:7px;right:12px;font-size:17px;opacity:.6;cursor:pointer}
+#zcard .x{position:absolute;top:7px;inset-inline-end:12px;font-size:17px;opacity:.6;cursor:pointer}
 #zhint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:15;background:rgba(18,21,28,.85);border:1px solid var(--line);border-radius:20px;padding:6px 15px;font-size:12px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
 /* Механики яруса 1 (iskusstvo-mehaniki.js): M-16 найди деталь, M-130 пазл, M-30 ставка */
-#gamebar{position:absolute;top:10px;left:10px;right:10px;z-index:25;display:none;justify-content:space-between;align-items:center;gap:10px;background:rgba(18,21,28,.92);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
-#gamebar .tm{color:var(--gold);font-size:16px;min-width:44px;text-align:right}
+#gamebar{position:absolute;top:10px;inset-inline:10px;z-index:25;display:none;justify-content:space-between;align-items:center;gap:10px;background:rgba(18,21,28,.92);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+#gamebar .tm{color:var(--gold);font-size:16px;min-width:44px;text-align:end}
 .ring{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ffdf70;box-shadow:0 0 18px 4px rgba(212,175,55,.8);pointer-events:none}
 #gkbd{padding:14px 0}
-#gkbd select{margin-left:6px;padding:6px;border-radius:8px}
+#gkbd select{margin-inline-start:6px;padding:6px;border-radius:8px}
 .gkbd-zony{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;max-width:520px}
 .gkbd-zony .btn{font-size:13px;padding:8px}
 .pazl-doska{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);gap:2px;max-width:720px;width:100%;background:var(--line);border-radius:10px;overflow:hidden;margin:14px 0 8px}
@@ -34,8 +34,8 @@
 .sudba-geroi .btn[aria-selected="true"]{background:var(--gold-g);color:var(--gold);border-color:var(--gold)}
 .sudba-kto{color:var(--muted);max-width:62ch}
 .sudba-lenta{list-style:none;padding:0;margin:14px 0 6px;max-width:680px;counter-reset:sk}
-.sudba-k{position:relative;padding:10px 14px 12px 44px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:rgba(233,227,211,.04);counter-increment:sk}
-.sudba-k::before{content:counter(sk);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:12px;line-height:22px;text-align:center}
+.sudba-k{position:relative;padding-block:10px 12px;padding-inline:44px 14px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:rgba(233,227,211,.04);counter-increment:sk}
+.sudba-k::before{content:counter(sk);position:absolute;inset-inline-start:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:12px;line-height:22px;text-align:center}
 .sudba-k b{display:block;color:var(--gold);font-size:13px;letter-spacing:.04em;margin-bottom:3px}
 .sudba-k.nov{animation:sudba-in .45s ease}
 @keyframes sudba-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -43,8 +43,8 @@
 /* M-134 «Расставь по порядку» (iskusstvo-mehaniki.js) */
 .por-spisok{list-style:none;padding:0;margin:14px 0 10px;max-width:680px;counter-reset:pk}
 .por-p{counter-increment:pk;margin-bottom:8px}
-.por-b{position:relative;display:block;width:100%;text-align:left;padding:10px 14px 12px 44px;border:1px solid var(--line);border-radius:12px;background:rgba(233,227,211,.04);color:inherit;font:inherit;cursor:grab;touch-action:manipulation}
-.por-b::before{content:counter(pk);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:12px;line-height:22px;text-align:center}
+.por-b{position:relative;display:block;width:100%;text-align:start;padding-block:10px 12px;padding-inline:44px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(233,227,211,.04);color:inherit;font:inherit;cursor:grab;touch-action:manipulation}
+.por-b::before{content:counter(pk);position:absolute;inset-inline-start:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:12px;line-height:22px;text-align:center}
 .por-b:focus-visible{outline:3px solid #ffdf70}
 .por-p.vybran .por-b{border-color:var(--gold);background:var(--gold-g)}
 .por-p.verno .por-b{border-color:#6fbf73}
@@ -67,7 +67,7 @@
 .km-g.akcent{stroke:#fff}
 .km-js .km-t{display:none}
 .km-js .km-t.on{display:block}
-.km-t.akcent{border-left:3px solid var(--gold);padding-left:10px}
+.km-t.akcent{border-inline-start:3px solid var(--gold);padding-inline-start:10px}
 @media (prefers-reduced-motion:reduce){.km-g{transition:none}}
 
 /* «Сравнение с мировой живописью» (iskusstvo-mehaniki.js): две картины рядом, вопрос, разбор после ответа; без скрипта разбор виден */
@@ -80,11 +80,11 @@
 .sr-lic{display:block;font-size:12px;opacity:.85}
 .sr-vopros{margin:18px 0 8px}
 .sr-varianty{display:flex;flex-direction:column;gap:8px;max-width:680px;margin-bottom:12px}
-.sr-varianty .btn{text-align:left;white-space:normal}
+.sr-varianty .btn{text-align:start;white-space:normal}
 .sr-varianty .btn:disabled{cursor:default;opacity:.85}
 .sr-varianty .btn.verno{border-color:#6fbf73;background:rgba(111,191,115,.14);opacity:1}
 .sr-varianty .btn.neverno{border-color:#c0574f;background:rgba(192,87,79,.14)}
-.sr-razbor{max-width:680px;border-left:3px solid var(--gold);padding-left:14px}
+.sr-razbor{max-width:680px;border-inline-start:3px solid var(--gold);padding-inline-start:14px}
 .sr-itog{color:var(--gold);font-weight:600}
 .sr-itog:empty{display:none}
 .sr-src{font-size:12.5px;color:var(--muted)}
