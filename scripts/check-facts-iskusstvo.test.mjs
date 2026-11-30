@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { godyUNazvaniya, godSobytiyaVSkobkah, drugieImena, pervenstvo, proveritDen, proveritShablon } from './check-facts-iskusstvo.mjs';
 import { godNameka } from '../src/lib/kalendar-v2.mjs';
+import { standartDnya } from '../src/lib/standart-dnya.mjs';
 
 // а. Год у названия.
 assert.equal(godyUNazvaniya('Завтра: «Тройка» (1834)', ['Тройка'], [1866]).length, 1);
@@ -40,5 +41,13 @@ assert.ok(proveritDen('01-02', { shablon, perevod: {} }).osh.some((x) => x.vid =
 const per = { ru: { ru: { 'story.abzacy.0': 'Перов первым сказал правду.' } } };
 assert.ok(proveritDen('01-02', { shablon: { story: { abzacy: ['Перов сказал правду.'] } }, perevod: per }).pred.some((x) => x.vid === 'перевод'));
 assert.ok(proveritDen('01-02', { shablon: { story: { abzacy: ['Перов первым сказал правду.'] } }, perevod: per }).osh.some((x) => x.vid === 'в'));
+
+// Р937: п.5 стандарта дня — у условной даты (известен только год, «Ёлочный торг» 01-01) старого стиля нет.
+const p5 = (d) => standartDnya(d).filter((x) => x.includes('нет пункта 5 '));
+const ny = { muzei: 'iskusstvo', key: '01-01', nomer_dnya: 1, data_sobytiya: '1918-01-01', god: 1918 };
+assert.equal(p5(ny).length, 1);
+assert.equal(p5({ ...ny, data_staryj_stil: '1917-12-19' }).length, 0);
+assert.equal(p5({ ...ny, data_uslovnaya: 'известен только год' }).length, 0);
+assert.equal(p5({ ...ny, data_uslovnaya: 'известен только год', data_staryj_stil: '1917-12-19' }).length, 1);
 
 console.log('✓ check-facts-iskusstvo.test: все случаи f1b ловятся');
