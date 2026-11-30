@@ -30,6 +30,7 @@ import { tifloDnya } from '../lib/tifloopisanie.mjs';
 import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
+import DenGlossariy from '../components/den/DenGlossariy.astro';
 // Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
 const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
@@ -419,6 +420,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {sled && <Fragment set:html={vzhivuyuHtml(d) + oboiHtml(d)} />}
 <Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
+<DenGlossariy d={d} />
 <section class="block" id="sources">
   <div class="wrap">
     <div class="kicker">{s('denIstochnikiKicker')}</div>
