@@ -30,6 +30,7 @@ import { tifloDnya } from '../lib/tifloopisanie.mjs';
 import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
+import DenGlossariy from '../components/den/DenGlossariy.astro';
 import { kartinaLd } from '../lib/razmetka.mjs';
 import { redakciyaLd, zhurnal } from '../lib/redakciya.mjs';
 // Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
@@ -136,7 +137,7 @@ const ZONY = s('iskZony');
 const POZZHE = { zum: '#zoom,#zoomwrap,#stavka,#story,#sudba,#pazl,#poryadok,#kompoziciya,#sravnenie,#games', kal: '#calendar,#return,#kuda-dalshe' };
 const POZZHE_JS = `(function(){var D=document,ochered=[],idyot=0;function dalshe(){var s=ochered.shift();if(!s){idyot=0;return;}idyot=1;var n=D.createElement('script');for(var i=0;i<s.attributes.length;i++){var a=s.attributes[i];if(a.name!=='type'&&a.name!=='data-pozzhe')n.setAttribute(a.name,a.value);}if(s.src){n.onload=n.onerror=dalshe;n.async=false;}else n.text=s.text;s.parentNode.replaceChild(n,s);if(!s.src)dalshe();}function gruppa(k){var v=[].slice.call(D.querySelectorAll('script[type="text/plain"][data-pozzhe]')).filter(function(s){return s.getAttribute('data-pozzhe')===k;});v.forEach(function(s){s.removeAttribute('data-pozzhe');ochered.push(s);});if(!idyot)dalshe();}var gr={};[].forEach.call(D.querySelectorAll('script[type="text/plain"][data-pozzhe]'),function(s){gr[s.getAttribute('data-pozzhe')]=1;});Object.keys(gr).forEach(function(k){var el=[].slice.call(D.querySelectorAll(k));if(!el.length||!('IntersectionObserver' in window)){gruppa(k);return;}var io=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting;}))return;io.disconnect();gruppa(k);},{rootMargin:'400px 0px'});el.forEach(function(x){io.observe(x);});});})();`;
 // Зум картины (single-image OpenSeadragon + золотые точки): данные из d.zum, логика — ниже, разметка — в теле.
-const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:new OpenSeadragon.Point(s.x,s.y*AR)});});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
+const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(Z.t)for(var k in Z.t)OpenSeadragon.setString('Tooltips.'+k,Z.t[k]);var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;var fs=document.getElementById('zfs');if(fs){fs.hidden=false;fs.addEventListener('click',function(){v.setFullScreen(true);});}function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:new OpenSeadragon.Point(s.x,s.y*AR)});});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
 ---
 <!DOCTYPE html>
 <html lang={lang.code} dir={lang.dir} data-museum={d.muzei} data-shablon="den-iskusstvo" data-lupa-vse data-rc-lichnyy={sled ? '' : undefined}>
@@ -226,6 +227,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
     {d.zum.kicker && <div class="kicker">{d.zum.kicker}</div>}
     <h2>{d.zum.h2}</h2>
     {d.zum.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.zum.intro} /></p>}
+    <p><button class="btn ghost" id="zfs" type="button" hidden>{s('iskZumVesEkran')}</button></p>
     {dt && <p><button class="btn gold" id="gstart" type="button">{s('iskNaydiDetal').replace('{n}', dt.celi.length).replace('{s}', dt.sekund)}</button></p>}
     {dt && <p id="gres" style="color:var(--muted);max-width:62ch" hidden></p>}
   </div>
@@ -428,6 +430,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 
 {sled && <Fragment set:html={vzhivuyuHtml(d) + oboiHtml(d)} />}
 <Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
+<DenGlossariy d={d} />
 <section class="block" id="sources">
   <div class="wrap">
     <div class="kicker">{s('denIstochnikiKicker')}</div>
@@ -486,7 +489,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 {d.video && <script is:inline type="text/plain" data-pozzhe="#video" src={K + 'assets/museum-video.js'}></script>}
 {d.audioguide && <script is:inline src={K + 'assets/museum-audioguide.js'}></script>}
 {d.zum && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={`/muzei/${d.muzei}/vendor/openseadragon/openseadragon.min.js`}></script>}
-{d.zum && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={`window.RC_ZOOM=${json({src:d.zum.src,w:d.zum.width,h:d.zum.height,prefix:"/muzei/"+d.muzei+"/vendor/openseadragon/images/",sparks:d.zum.sparks||[]})};`}></script>}
+{d.zum && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={`window.RC_ZOOM=${json({src:d.zum.src,w:d.zum.width,h:d.zum.height,prefix:"/muzei/"+d.muzei+"/vendor/openseadragon/images/",sparks:d.zum.sparks||[],t:{ZoomIn:s('iskZumBlizhe'),ZoomOut:s('iskZumDalshe'),Home:s('iskZumVsya'),FullPage:s('iskZumVesEkran')}})};`}></script>}
 {d.zum && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={ZUM_JS}></script>}
 {meh && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={`window.RC_MEH=${json(meh)};window.RC_MEH_STROKI=${json(strokiMehanik('iskusstvo', mehAkt.map((m) => m.pole)))};`}></script>}
 {meh && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={K + 'assets/iskusstvo-mehaniki/obshchee.js'}></script>}
