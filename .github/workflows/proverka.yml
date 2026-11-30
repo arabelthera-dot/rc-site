@@ -122,6 +122,12 @@ jobs:
         run: |
           python3 -m venv /tmp/kd && /tmp/kd/bin/pip install -q --disable-pip-version-check pillow imagehash pyyaml
           /tmp/kd/bin/python scripts/kadry-dnya.py zamok --proba && /tmp/kd/bin/python scripts/kadry-dnya.py zamok все
+      # Сторож раскраски (Р909 п.19): у каждого дня iskusstvo с картиной (zum.src, иначе oblozhka.src) есть
+      # public/muzei/iskusstvo/raskraska/ММ-ДД.{png,json}, собранные из нынешнего скана (sha256) нынешней версией
+      # scripts/raskraska.py. Нет или устарела — лечит машина: python3 scripts/raskraska.py --den ММ-ДД. Откат — удалить этот шаг.
+      - name: raskraska — раскраска дня собрана из скана картины
+        timeout-minutes: 1
+        run: /tmp/kd/bin/python scripts/raskraska.py --proverka
   sborka:
     needs: filtr
     if: needs.filtr.outputs.sborka == 'true'
