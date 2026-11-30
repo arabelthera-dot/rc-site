@@ -108,7 +108,7 @@
         if (!zachteno) { zachteno = true; dat(['pazl', 15]); }
         doska.classList.add('sobran');
         $('pazl-itog').hidden = false;
-        if (peredach && $('pazl-vmeste-msg')) { $('pazl-vmeste-msg').textContent = 'Собрали вместе: ' + hody + ' ходов, передач ' + peredach + '.'; $('pazl-vmeste-msg').hidden = false; }
+        if (peredach && $('pazl-vmeste-msg')) { $('pazl-vmeste-msg').textContent = 'Собрали вместе. Ходов: ' + hody + ', передач: ' + peredach + '.'; $('pazl-vmeste-msg').hidden = false; }
       }
     };
     var sobrat = function (u, rasklad) {
@@ -177,7 +177,7 @@
       var z = izKoda(location.hash);
       if (!z) return false;
       vybratKnopku(z.u.n); sobrat(z.u, z.r); hody = z.hody; peredach = z.peredach;
-      soobshchit('Вам передали пазл: ходов сделано ' + hody + ', передач ' + peredach + '. Ваш ход.');
+      soobshchit('Вам передали пазл. Ходов: ' + hody + ', передач: ' + peredach + '. Ваш ход.');
       if (poryadok.every(function (v, k) { return v === k; })) { sobran = true; doska.classList.add('sobran'); $('pazl-itog').hidden = false; }
       $('pazl').scrollIntoView();
       return true;
