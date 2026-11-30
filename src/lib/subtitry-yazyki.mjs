@@ -62,15 +62,16 @@ function predlozheniyaKuska(repliki) {
     for (let k = 0; k < r.t.length; k++) tochki.push(r.start + Math.round(((r.end - r.start) * k) / r.t.length));
     vse += r.t;
   });
-  const konecRepliki = []; // знак → конец его реплики (последний знак предложения кончается вместе с репликой, а не раньше)
-  repliki.forEach((r, n) => { for (let k = 0; k <= r.t.length; k++) konecRepliki.push(r.end); });
+  // предложение кончается на последнем знаке строки — до конца строки; посреди строки — там, где начинается следующее
+  const konecRepliki = [];
+  repliki.forEach((r) => { for (let k = 0; k <= r.t.length; k++) konecRepliki.push(k >= r.t.length - 1 ? r.end : null); });
   const out = [];
   let ot = 0;
   for (const m of [...vse.matchAll(KONEC), { index: vse.length, 0: '' }]) {
     const t = vse.slice(ot, m.index).trim();
     if (t) {
       const posl = ot + vse.slice(ot, m.index).trimEnd().length - 1;
-      out.push({ t, start: tochki[ot], end: konecRepliki[posl] });
+      out.push({ t, start: tochki[ot], end: konecRepliki[posl] ?? tochki[m.index + m[0].length] });
     }
     ot = m.index + m[0].length;
   }
