@@ -10,7 +10,7 @@
 //       и подпись вёрсткой; «Отправить другу» — Web Share с файлом кадра, где нельзя — текст и ссылка (как rc-privychka.js).
 // ВЫКЛЮЧЕНО (новое — выключенным, Р28.09): VKLYUCHENO = false; проба — PUBLIC_LICHNYY_SLED=1 npm run build.
 // Выключено — страница дня как раньше, байт в байт: блоков, скрипта, вида и событий игр нет.
-const VKLYUCHENO = false;
+const VKLYUCHENO = true;
 export const lichnyySledOn = (env = process.env) => VKLYUCHENO || env.PUBLIC_LICHNYY_SLED === '1';
 
 const MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
