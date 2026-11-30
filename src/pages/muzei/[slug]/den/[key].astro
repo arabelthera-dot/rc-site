@@ -20,6 +20,7 @@ import DenIzobreteniya from '../../../../layouts/DenIzobreteniya.astro';
 import DenNeSdayutsya from '../../../../layouts/DenNeSdayutsya.astro';
 import DenIskusstvo from '../../../../layouts/DenIskusstvo.astro';
 import { kartochki } from '../../../../lib/dni-shablon.mjs';
+import { chernovikDnya, tolkoSsylki } from '../../../../lib/bolshie-dni.mjs';
 import { YEAR_KEYS, isDated, isReady, nearestReady, srcHtml } from '../../../../lib/kalendar';
 import { yazyk, razobratPut, stroka, strelkaVpered, strelkaNazad } from '../../../../lib/yazyki.mjs';
 import { zhurnal, zhurnalHtml } from '../../../../lib/redakciya.mjs';
@@ -90,6 +91,10 @@ const when = whenOf(d.key);
 // «День готовится» (Сергей 17.10): даты без карточки и карточки с одним названием (без хука и текста) —
 // строка-заглушка и ближайший готовый день музея вперёд по году; такие страницы не для поисковиков (noindex).
 const soon = empty || !isReady(d);
+// Черновик (Р937): в музее из tolko_bolshie (src/data/karta-sayta.json) готов только день с большой страницей;
+// остальные — noindex и вне карты, «Источник» — только ссылками, без заметок редакции (src/lib/bolshie-dni.mjs).
+const chernovik = !soon && chernovikDnya(m.slug, d);
+const zakryt = soon || chernovik;
 // Ежедневная привычка (Р289 п.1): «Завтра в музеях» и серия — только у готового дня и при включённом флаге.
 const privychka = !soon && privychkaOn() ? blokZavtra(base, d.key) : '';
 const near = soon ? nearestReady(own, d.key) : undefined;
@@ -160,7 +165,7 @@ const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, pa
 <Base ownStyle title={titleVkladki(`${dateTitle}: ${title}`, m.title_ru)} ogTitle={`${dateTitle}: ${title}`}
   description={d.hook ?? `${title} — ${m.title_ru}`} museum={m.slug}
   image={ogCover?.src ?? ogCard} imageAlt={ogCover?.caption ?? (ogCard && `${dateTitle}: ${title} — ${m.title_ru}`)} type="article"
-  museumTitle={m.title_ru} here={when} noindex={soon} schema={soon ? 'page' : undefined}
+  museumTitle={m.title_ru} here={when} noindex={zakryt} schema={zakryt ? 'page' : undefined}
   about={soon ? undefined : d.title} modified={zh?.modified} published={zh?.published} temporal={!soon && d.year != null && d.year !== '' ? String(d.year) : undefined}
   den={soon ? undefined : { key: d.key, year: d.year, images: d.images, dated }}>
   <Fragment slot="head">
@@ -250,7 +255,9 @@ const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, pa
     {d.source && (
       <section class="block" id="istochnik">
         <h2>Источник</h2>
-        <p set:html={srcHtml(d.source)} />
+        {chernovik
+          ? <p>{tolkoSsylki(d.source).map((u, i) => <>{i > 0 && ', '}<a href={u} rel="noopener">{new URL(u).hostname.replace(/^www\./, '')}</a></>)}</p>
+          : <p set:html={srcHtml(d.source)} />}
       </section>
     )}
     <DenSlovar ids={d.slovar} />
