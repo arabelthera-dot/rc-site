@@ -36,4 +36,9 @@ const tekst = 'Мать продала всё имущество, купила �
 const shablon = { fakty: [{ udary: [{ summary: 'Факт', det: [tekst] }] }], sudba: { geroi: [{ imya: 'Мать', kartochki: [{ kogda: 'Потом', t: tekst }] }] } };
 assert.ok(proveritDen('01-02', { shablon, perevod: {} }).osh.some((x) => x.vid === 'г'));
 
+// Перевод: строка, чей русский текст разошёлся с карточкой, — предупреждение (её пересоберёт perevod.yml), свежая — проверяется.
+const per = { ru: { ru: { 'story.abzacy.0': 'Перов первым сказал правду.' } } };
+assert.ok(proveritDen('01-02', { shablon: { story: { abzacy: ['Перов сказал правду.'] } }, perevod: per }).pred.some((x) => x.vid === 'перевод'));
+assert.ok(proveritDen('01-02', { shablon: { story: { abzacy: ['Перов первым сказал правду.'] } }, perevod: per }).osh.some((x) => x.vid === 'в'));
+
 console.log('✓ check-facts-iskusstvo.test: все случаи f1b ловятся');

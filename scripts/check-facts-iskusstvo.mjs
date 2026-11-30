@@ -136,9 +136,16 @@ export function proveritDen(key, fajly, dolg = new Set()) {
     obshchee(gde, fajly.utv); pervoe(gde, fajly.utv);
     if (!norm(fajly.utv.zagolovok).includes(norm(z.title))) osh.push({ vid: 'б', gde: `${gde}:zagolovok`, m: `«${fajly.utv.zagolovok}» — нет названия v2 «${z.title}»` });
   }
+  // Перевод — машинная копия карточки (perevod-dnya.mjs, «руками не правится»): строку, чей русский текст уже не совпадает
+  // с карточкой, пересоберёт perevod.yml после слияния — она в предупреждениях, проверяется сама карточка.
+  const ruPer = fajly.perevod?.ru?.ru ?? {};
+  const svezhaya = (p) => !fajly.shablon || ruPer[p] == null || String(vzyat(fajly.shablon, p) ?? '') === String(ruPer[p]);
   for (const [yaz, o] of Object.entries(fajly.perevod || {})) {
     const gde = `perevod/${yaz}/iskusstvo-${key}.json`; const telo = o[yaz] ?? o;
-    if (yaz === 'ru') { obshchee(gde, telo); pervoe(gde, telo); } else for (const [p, t] of tekstyFajla(telo)) plyus(osh, 'а', `${gde}:${p}`, godSobytiyaVSkobkah(t, godSob, godyOk));
+    const st = Object.keys(telo).filter((p) => !svezhaya(p));
+    if (st.length) pred.push({ vid: 'перевод', gde, m: `строк устарело ${st.length} — ждут пересборки perevod.yml` });
+    const svezhee = Object.fromEntries(Object.entries(telo).filter(([p]) => svezhaya(p)));
+    if (yaz === 'ru') { obshchee(gde, svezhee); pervoe(gde, svezhee); } else for (const [p, t] of tekstyFajla(svezhee)) plyus(osh, 'а', `${gde}:${p}`, godSobytiyaVSkobkah(t, godSob, godyOk));
   }
   return { osh, pred };
 }
