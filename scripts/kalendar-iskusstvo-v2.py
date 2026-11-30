@@ -73,6 +73,8 @@ def lyudi():
 
 
 def zagolovok(d, hud):
+    # школа — отдельное поле календаря (CCO: creator и culture порознь), в заголовке — после автора
+    hud = hud + [d['shkola']] if d.get('shkola') else hud
     if d['mechanic'] == 'День-направление':
         return f"{d['title']} — {', '.join(hud)}"
     return f"«{d['title'].replace('«', '„').replace('»', '“')}» — {', '.join(hud)}"
