@@ -1,37 +1,4 @@
 {
   "_opisanie": "Адреса источников, которые не открылись при scripts/proverki-kachestva.mjs --seti --zapis (Р909 п.30). Пишет машина, руками не править.",
-  "mertvye": {
-    "https://artmuseumnn.ru/": {
-      "kod": "ECONNREFUSED",
-      "proveren": "2026-11-30"
-    },
-    "https://radiovera.ru/boris-kustodiev-jolochnyj-torg.html": {
-      "kod": "403",
-      "proveren": "2026-11-30"
-    },
-    "https://rusmuseumvrm.ru/data/collections/engraving/gr.pl.-1587/index.php": {
-      "kod": "404",
-      "proveren": "2026-11-30"
-    },
-    "https://www.artic.edu/artworks/109780/love-of-winter": {
-      "kod": "TypeError",
-      "proveren": "2026-11-30"
-    },
-    "https://www.artic.edu/artworks/94841/the-song-of-the-lark": {
-      "kod": "TimeoutError",
-      "proveren": "2026-11-30"
-    },
-    "https://www.culture.ru/materials/257627/nesravnimyi-izobrazitel-russkogo-byta-k-145-letiyu-borisa-kustodieva": {
-      "kod": "UND_ERR_CONNECT_TIMEOUT",
-      "proveren": "2026-11-30"
-    },
-    "https://www.culture.ru/persons/8740/vasilii-perov": {
-      "kod": "UND_ERR_CONNECT_TIMEOUT",
-      "proveren": "2026-11-30"
-    },
-    "https://www.nkj.ru/archive/articles/12680/": {
-      "kod": "TimeoutError",
-      "proveren": "2026-11-30"
-    }
-  }
+  "mertvye": {}
 }
