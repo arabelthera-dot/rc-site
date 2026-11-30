@@ -90,3 +90,8 @@
 .sr-src{font-size:12.5px;color:var(--muted)}
 .sr-js .sr-razbor{display:none}
 .sr-js .sr-razbor.on{display:block}
+/* три уровня пазла (Р909 п.20): переключатель над доской */
+.pazl-urovni{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pazl-urovni .btn{padding:8px 14px;font-size:14px}
+.pazl-urovni .btn[aria-pressed="true"]{background:var(--gold-g);color:var(--gold);border-color:var(--gold)}
+.pazl-doska.melko{gap:1px}

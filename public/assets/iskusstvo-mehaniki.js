@@ -1,6 +1,6 @@
 /* Механики дня искусства (Р889, ярус 1) — DenIskusstvo; данные из карточки дня в window.RC_MEH.
  * M-16 «Найди деталь» — поиск на холсте зума (window.RC_ZV — вьюер OpenSeadragon) с таймером; без мыши — сетка 3×3 зон.
- * M-130 «Собери пазл» — плитки холста меняются местами: тап/Enter по двум плиткам или перетаскивание.
+ * M-130 «Собери пазл» — плитки холста меняются местами: тап/Enter по двум плиткам или перетаскивание; уровни 3×3/4×4/6×6 — кнопками.
  * M-30 «Ставка до ответа» — выбор до рассказа, сверка после него.
  * Ярус 2: «Судьба героя» — кто изображён и что с ним было потом; карточки открываются по одной, точка героя — на холсте зума.
  *   (Шторка эскиз→полотно M-47 — общий движок museum-firstlook.js, не здесь.)
@@ -85,14 +85,11 @@
     }
   }
 
-  /* ─ M-130 Пазл ─ */
+  /* ─ M-130 Пазл ─ три уровня 3×3 / 4×4 / 6×6 (Р909 п.20): кнопки #pazl-urovni пересобирают доску; баллы — один раз за день */
   var P = M.pazl, doska = $('pazl-doska');
   if (P && doska) {
-    var n = P.setka, kl = [], poryadok = [], vybr = null, sobran = false;
-    for (var i = 0; i < n * n; i++) poryadok.push(i);
-    // перемешивание Фишера–Йетса; собранный с первого раза расклад перемешивается заново
-    do { for (var j = poryadok.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = poryadok[j]; poryadok[j] = poryadok[r]; poryadok[r] = t; } }
-    while (poryadok.every(function (v, k) { return v === k; }));
+    var n, kl, poryadok, vybr, sobran, zachteno = false;
+    var urovni = P.urovni || [{ n: P.setka, h2: P.h2 }];
     var risovat = function () {
       kl.forEach(function (b, mesto) {
         var kus = poryadok[mesto];
@@ -106,25 +103,45 @@
     var obmen = function (a, b) {
       var t = poryadok[a]; poryadok[a] = poryadok[b]; poryadok[b] = t; vybr = null; risovat();
       if (!sobran && poryadok.every(function (v, k) { return v === k; })) {
-        sobran = true; dat(['pazl', 15]);
+        sobran = true;
+        if (!zachteno) { zachteno = true; dat(['pazl', 15]); }
         doska.classList.add('sobran');
         $('pazl-itog').hidden = false;
       }
     };
-    poryadok.forEach(function (x, mesto) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'pz'; b.draggable = true;
-      b.style.backgroundImage = 'url(' + P.src + ')'; b.style.backgroundSize = n * 100 + '% ' + n * 100 + '%';
-      b.addEventListener('click', function () {
-        if (sobran) return;
-        if (vybr === null) { vybr = mesto; risovat(); } else if (vybr === mesto) { vybr = null; risovat(); } else obmen(vybr, mesto);
+    var sobrat = function (u) {
+      n = u.n; kl = []; poryadok = []; vybr = null; sobran = false;
+      doska.innerHTML = ''; doska.classList.remove('sobran'); doska.classList.toggle('melko', n >= 6);
+      doska.style.setProperty('--n', n);
+      if ($('pazl-h2') && u.h2) $('pazl-h2').textContent = u.h2;
+      $('pazl-itog').hidden = true;
+      for (var i = 0; i < n * n; i++) poryadok.push(i);
+      // перемешивание Фишера–Йетса; собранный с первого раза расклад перемешивается заново
+      do { for (var j = poryadok.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = poryadok[j]; poryadok[j] = poryadok[r]; poryadok[r] = t; } }
+      while (poryadok.every(function (v, k) { return v === k; }));
+      poryadok.forEach(function (x, mesto) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pz'; b.draggable = true;
+        b.style.backgroundImage = 'url(' + P.src + ')'; b.style.backgroundSize = n * 100 + '% ' + n * 100 + '%';
+        b.addEventListener('click', function () {
+          if (sobran) return;
+          if (vybr === null) { vybr = mesto; risovat(); } else if (vybr === mesto) { vybr = null; risovat(); } else obmen(vybr, mesto);
+        });
+        b.addEventListener('dragstart', function (e) { vybr = mesto; e.dataTransfer.setData('text/plain', String(mesto)); });
+        b.addEventListener('dragover', function (e) { e.preventDefault(); });
+        b.addEventListener('drop', function (e) { e.preventDefault(); var ot = Number(e.dataTransfer.getData('text/plain')); if (!sobran && ot !== mesto) obmen(ot, mesto); });
+        doska.appendChild(b); kl.push(b);
       });
-      b.addEventListener('dragstart', function (e) { vybr = mesto; e.dataTransfer.setData('text/plain', String(mesto)); });
-      b.addEventListener('dragover', function (e) { e.preventDefault(); });
-      b.addEventListener('drop', function (e) { e.preventDefault(); var ot = Number(e.dataTransfer.getData('text/plain')); if (!sobran && ot !== mesto) obmen(ot, mesto); });
-      doska.appendChild(b); kl.push(b);
+      risovat();
+    };
+    var knopki = $('pazl-urovni') ? $('pazl-urovni').querySelectorAll('button') : [];
+    Array.prototype.forEach.call(knopki, function (k, i) {
+      k.addEventListener('click', function () {
+        Array.prototype.forEach.call(knopki, function (x) { x.setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
+        sobrat(urovni[i]);
+      });
     });
-    risovat();
+    sobrat(urovni.filter(function (u) { return u.vybran; })[0] || urovni[0]);
   }
 
   /* ─ M-30 Ставка до ответа ─ */

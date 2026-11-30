@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
+import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
 import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
@@ -48,6 +49,7 @@ const o = d.oblozhka;
 const chrome = chromeJs(d, muzeyName);
 // Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — public/assets/iskusstvo-mehaniki.js
 const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
+const pzU = pz && urovniPazla(pz); // три уровня пазла (Р909 п.20) — машиной из setka и h2
 // Ярус 2 (Р889): судьба героя (sudba) — тоже iskusstvo-mehaniki.js; шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
 const sb = d.sudba, esk = d.shtorka?.eskiz;
 // M-134 «Расставь по порядку» (poryadok) — iskusstvo-mehaniki.js; на странице пункты в перемешанном порядке, проверка — по индексу
@@ -61,7 +63,7 @@ const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="$
   : s.vid === 'liniya' ? `<polyline points="${kmPt(s.tochki)}"/>`
   : s.vid === 'oblast' ? `<polygon points="${kmPt(s.tochki)}"/>`
   : s.tochki.map(([x, y]) => `<circle cx="${Math.round(x * 1000)}" cy="${Math.round(y * kmH)}" r="28"/>`).join('');
-const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
+const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src, urovni: pzU }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
 const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || 'Эскиз и полотно', title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
   states: [{ date: 'Эскиз', img: esk.src, w: esk.width, h: esk.height, alt: esk.alt, caption: esk.podpis, source: esk.data_source },
     { date: 'Полотно', img: o.src, w: o.width, h: o.height, alt: o.alt, caption: o.podpis, source: o.data_source }] }];
@@ -226,8 +228,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 
 {pz && (<section class="block" id="pazl"><div class="wrap">
   {pz.kicker && <div class="kicker">{pz.kicker}</div>}
-  <h2>{pz.h2}</h2>
+  <h2 id="pazl-h2">{pz.h2}</h2>
   {pz.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={pz.lead} /></p>}
+  <div class="pazl-urovni" id="pazl-urovni" role="group" aria-label="Уровень пазла">{pzU.map((u) => <button type="button" class="btn ghost" data-n={u.n} aria-pressed={u.vybran ? 'true' : 'false'}>{u.imya}</button>)}</div>
   <div class="pazl-doska" id="pazl-doska" style={`--n:${pz.setka};aspect-ratio:${d.zum.width}/${d.zum.height}`}></div>
   <p id="pazl-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   <div id="pazl-itog" hidden><h3 style="color:var(--gold)">✦ {pz.t}</h3><p><Fragment set:html={pz.d} /></p></div>
