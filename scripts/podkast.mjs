@@ -4,12 +4,17 @@
 // Заголовок — название дня, описание — хук, enclosure — mp3 гида с длиной файла, guid — адрес страницы дня,
 // pubDate — дата дня в 2027 (09:00 по Москве). Обложка 3000×3000 — знак проекта public/icon-512.png, увеличенный sharp.
 // Флаг podkast в src/data/nastroyki.json: false — шаг спит, ленты в dist нет (откат = false).
+// Дни из карточек dni-shablon (адрес den, Р909 п.27: страницы без full-pages, напр. искусство 01-01) — при флаге
+// podkast_kartochki: тот же отбор kartochki() (схема + выход дня), что у сайта; название и хук — из ядра days/*.json,
+// mp3 — audioguide.audioSrc карточки, длительность — mp3Sek по самому файлу. День уже из full-pages второй раз не берётся.
 // Запуск после astro build: node scripts/podkast.mjs --proba && node scripts/podkast.mjs --dist dist
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { proverit } from './media-dnya.mjs';
+import { failPublic } from '../src/lib/den-obshchee.mjs';
+import { mp3Sek } from '../src/lib/mp3-sek.mjs';
 
 const args = process.argv.slice(2);
 const DIST = args.includes('--dist') ? args[args.indexOf('--dist') + 1] : 'dist';
@@ -21,28 +26,48 @@ const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, ']]]]><![CDATA[>')}]]
 const MAIN = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 const LEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-// Выпуски: full — src/data/full-pages, days — src/content/days, root — public/ (там mp3 гидов).
-export function vypuski({ full, days, root }) {
+const vypusk = (muzey, key, d, sek, rel, root) => {
+  const m = +key.slice(0, 2) - 1;
+  const den = Math.min(+key.slice(3), LEN[m]);
+  return {
+    muzey, key, title: d.title, hook: d.hook || d.gist, sek,
+    url: `/${rel}`, dlina: fs.statSync(path.join(root, rel)).size,
+    link: `${SITE}/muzei/${muzey}/den/${key}/`,
+    date: new Date(Date.UTC(2027, m, den, 6, 0, 0)),
+  };
+};
+const yadro = (days, muzey, key) => {
+  const dj = path.join(days, muzey, `${key}.json`);
+  if (!fs.existsSync(dj)) return null;
+  const d = JSON.parse(fs.readFileSync(dj, 'utf8'));
+  return (d.hook || d.gist) && d.title ? d : null;
+};
+
+// Выпуски: full — src/data/full-pages, days — src/content/days, root — public/ (там mp3 гидов),
+// kartochki — карточки dni-shablon (kartochki() из src/lib/dni-shablon.mjs) или [] при выключенном podkast_kartochki.
+export function vypuski({ full, days, root, kartochki = [] }) {
   const out = [];
   for (const muzey of fs.readdirSync(full).sort()) {
     for (const f of fs.readdirSync(path.join(full, muzey)).filter((x) => /^\d\d-\d\d\.html$/.test(x)).sort()) {
       const key = f.slice(0, 5);
-      const dj = path.join(days, muzey, `${key}.json`);
-      if (!fs.existsSync(dj)) continue;
-      const d = JSON.parse(fs.readFileSync(dj, 'utf8'));
-      if (!(d.hook || d.gist) || !d.title) continue;
+      const d = yadro(days, muzey, key);
+      if (!d) continue;
       const html = fs.readFileSync(path.join(full, muzey, f), 'utf8');
       const r = proverit(html, muzey, root);
       if (r.ag.length || !r.agFayl) continue;
-      const m = +key.slice(0, 2) - 1;
-      const den = Math.min(+key.slice(3), LEN[m]);
-      out.push({
-        muzey, key, title: d.title, hook: d.hook || d.gist, sek: r.agSek,
-        url: `/${r.agFayl}`, dlina: fs.statSync(path.join(root, r.agFayl)).size,
-        link: `${SITE}/muzei/${muzey}/den/${key}/`,
-        date: new Date(Date.UTC(2027, m, den, 6, 0, 0)),
-      });
+      out.push(vypusk(muzey, key, d, r.agSek, r.agFayl, root));
     }
+  }
+  const est = new Set(out.map((v) => `${v.muzey}/${v.key}`));
+  for (const k of kartochki.filter((k) => k.adres === 'den' && k.audioguide?.audioSrc && !est.has(`${k.muzei}/${k.key}`))) {
+    const d = yadro(days, k.muzei, k.key);
+    if (!d) continue;
+    const rel = path.posix.relative('public', failPublic(k.muzei, k.audioguide.audioSrc));
+    const f = path.join(root, rel);
+    if (!fs.existsSync(f)) { console.log(`::warning::podkast ${k.muzei}/${k.key}: нет файла гида ${rel} — выпуска нет`); continue; }
+    const sek = mp3Sek(fs.readFileSync(f));
+    if (!sek) { console.log(`::warning::podkast ${k.muzei}/${k.key}: ${rel} не mp3 — выпуска нет`); continue; }
+    out.push(vypusk(k.muzei, k.key, d, sek, rel, root));
   }
   return out.sort((a, b) => b.date - a.date || a.link.localeCompare(b.link));
 }
@@ -121,11 +146,20 @@ if (MAIN && args.includes('--proba')) {
   den('01-06', ag('net.mp3'), { title: 'Нет файла', hook: 'Хук' });
   den('01-07', ag('audio-guide-a-ru.mp3'), { title: 'Не готов' });
   den('01-08', '<section id="games"><audio data-guide-audio data-src="audio-guide-a-ru.mp3"></audio></section>', { title: 'Гид в игре', hook: 'Хук' });
+  // Карточки dni-shablon: гид есть → выпуск; день уже из full-pages → не второй раз; нет файла, не адрес den → не выпуск.
+  for (const key of ['01-09', '01-10', '01-11']) fs.writeFileSync(path.join(days, `${key}.json`), JSON.stringify({ title: `Карточка ${key}`, hook: 'Хук' }));
+  const kart = [{ muzei: 'proba', key: '01-09', adres: 'den', audioguide: { audioSrc: 'audio-guide-a-ru.mp3' } },
+    { muzei: 'proba', key: '01-05', adres: 'den', audioguide: { audioSrc: 'audio-guide-a-ru.mp3' } },
+    { muzei: 'proba', key: '01-10', adres: 'den', audioguide: { audioSrc: 'net.mp3' } },
+    { muzei: 'proba', key: '01-11', adres: 'den-shablon', audioguide: { audioSrc: 'audio-guide-a-ru.mp3' } }];
   const v = vypuski({ full: path.join(tmp, 'full'), days: path.join(tmp, 'days'), root: path.join(tmp, 'public') });
+  const vk = vypuski({ full: path.join(tmp, 'full'), days: path.join(tmp, 'days'), root: path.join(tmp, 'public'), kartochki: kart });
   const xml = lenta(v);
   const bez = xmlOk(lenta([]));
   const oshibki = [];
   if (v.length !== 2) oshibki.push(`выпусков ${v.length}, ждали 2`);
+  if (vk.length !== 3 || !vk.some((x) => x.key === '01-09' && x.sek > 59 && x.url === '/muzei/proba/audio-guide-a-ru.mp3')) oshibki.push(`с карточками выпусков ${vk.length}, ждали 3 (+01-09)`);
+  if (xmlOk(lenta(vk))) oshibki.push(`XML с карточками: ${xmlOk(lenta(vk))}`);
   if ((xml.match(/<item>/g) || []).length !== v.length) oshibki.push('item не равно выпускам');
   if (xmlOk(xml)) oshibki.push(`XML: ${xmlOk(xml)}`);
   if (bez) oshibki.push(`XML пустой ленты: ${bez}`);
@@ -134,14 +168,15 @@ if (MAIN && args.includes('--proba')) {
   if (xmlOk('<a><b></a></b>') === '' || xmlOk('<a>&</a>') === '') oshibki.push('проверка XML не ловит брак');
   fs.rmSync(tmp, { recursive: true, force: true });
   if (oshibki.length) { console.log(`::error::podkast: проба — ${oshibki.join('; ')}`); process.exit(1); }
-  console.log(`podkast: проба зелёная (выпусков ${v.length} из 2, XML цел)`);
+  console.log(`podkast: проба зелёная (выпусков ${v.length} из 2, с карточками ${vk.length} из 3, XML цел)`);
   process.exit(0);
 }
 
 if (MAIN) {
-  const flag = JSON.parse(fs.readFileSync('src/data/nastroyki.json', 'utf8')).podkast === true;
-  if (!flag) { console.log('podkast: флаг podkast выключен (src/data/nastroyki.json) — ленты нет'); process.exit(0); }
-  const items = vypuski({ full: 'src/data/full-pages', days: 'src/content/days', root: 'public' });
+  const nastroyki = JSON.parse(fs.readFileSync('src/data/nastroyki.json', 'utf8'));
+  if (nastroyki.podkast !== true) { console.log('podkast: флаг podkast выключен (src/data/nastroyki.json) — ленты нет'); process.exit(0); }
+  const kartochki = nastroyki.podkast_kartochki === true ? (await import('../src/lib/dni-shablon.mjs')).kartochki() : [];
+  const items = vypuski({ full: 'src/data/full-pages', days: 'src/content/days', root: 'public', kartochki });
   const xml = lenta(items);
   const bad = xmlOk(xml);
   if (bad) { console.log(`::error::podkast: лента не XML — ${bad}`); process.exit(1); }
