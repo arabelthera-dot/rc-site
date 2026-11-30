@@ -1,0 +1,61 @@
+// Блок «Учителю» (Р909, перечень п.18): 3 вопроса классу, возраст и план урока на 15 минут — собирает машина при сборке
+// из уже утверждённых полей дня (quiz, stavka, sudba, fakty, lead.hook); своего поля в карточке нет, руками не пишется.
+// Образец: Лаврус Третьяковки — вход «Педагогам» (https://lavrus.tretyakov.ru/), детский аудиогид Пушкинского для 3–6 классов.
+// Правила детерминированы: один и тот же день — один и тот же урок. Чего в дне нет — тот шаг выпадает, минуты уходят фактам.
+// Выключатель — PUBLIC_UCHITELYU=0 (по умолчанию блок есть: он только добавляется, старые блоки не трогает).
+export const uchitelyuOn = () => process.env.PUBLIC_UCHITELYU !== '0';
+
+const bezTegov = (s) => String(s ?? '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const voprosov = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'вопрос' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'вопроса' : 'вопросов'}`;
+const sVoprosom = (s) => (/[?？]$/.test(s) ? s : `${s.replace(/[.!…]+$/, '')}?`);
+// Тяжёлая тема: в карточке tyazhelaya_tema (≠ net) или в истории, с которой учитель ведёт урок (ставка, судьба), — смерть.
+const NA_KARTINE = /на (?:картин|полотн|холст|«)|изображ|видн/i;
+const TYAZH = /умер|умерл|погиб|смерт|казн|убит|расстрел/i;
+
+export function vozrastUroka(d) {
+  const tekst = [d.stavka?.vopros, d.stavka?.razbor, ...(d.sudba?.geroi ?? []).flatMap((h) => h.kartochki.map((k) => k.t))].map(bezTegov).join(' ');
+  const tyazh = (d.tyazhelaya_tema && d.tyazhelaya_tema !== 'net') || TYAZH.test(tekst);
+  return tyazh
+    ? { klassy: '7–9 классы', let: '13–15 лет', zametka: 'В истории дня есть смерть. Начните с сочувствия к герою и закончите тем, что его помнят.' }
+    : { klassy: '5–7 классы', let: '11–13 лет', zametka: '' };
+}
+
+export function uchitelyuDnya(d) {
+  const voprosy = [];
+  // 1. На глаз — вопрос викторины с вопросительным знаком (утверждения «верю/не верю» не берём): сначала тот, что про видимое
+  // на картине («на картине», «на полотне», «на «Тройке»»), иначе первый. Ответ — объяснение викторины (оно начинается с ответа).
+  const sVopr = (d.quiz?.voprosy ?? []).filter((v) => /\?$/.test(bezTegov(v.q)));
+  const q = sVopr.find((v) => NA_KARTINE.test(bezTegov(v.q))) || sVopr[0];
+  if (q) voprosy.push({ vid: 'Рассмотрите', q: bezTegov(q.q), otvet: bezTegov(q.e), naGlaz: NA_KARTINE.test(bezTegov(q.q)) });
+  // 2. Догадка — ставка до рассказа: класс голосует, ответ открывается после фактов.
+  if (d.stavka) voprosy.push({ vid: 'Угадайте', q: bezTegov(d.stavka.vopros), otvet: bezTegov(d.stavka.razbor), varianty: d.stavka.varianty.map(bezTegov) });
+  // 3. Чувство — судьба героя: чем кончилась история (последняя карточка последнего героя, кроме «Сегодня» — где картина, это не судьба).
+  const geroi = d.sudba?.geroi ?? [];
+  const posl = geroi.length ? geroi[geroi.length - 1].kartochki.filter((k) => !/^сегодня/i.test(bezTegov(k.kogda))).at(-1) : null;
+  if (posl) voprosy.push({ vid: 'Подумайте', q: sVoprosom(bezTegov(d.sudba.h2)), otvet: bezTegov(posl.t) });
+  // Недостающие — из фактов по порядку: «Верите ли вы, что…», ответ — первая строка подробности.
+  const udary = [d.fakty ?? []].flat().flatMap((b) => b.udary ?? []);
+  for (const u of udary) {
+    if (voprosy.length >= 3) break;
+    voprosy.push({ vid: 'Верите ли вы', q: `Верите ли вы: ${bezTegov(u.summary).replace(/[.!]+$/, '')}?`, otvet: `Правда. ${bezTegov(u.det?.[0])}` });
+  }
+  // Три факта для чтения вслух — первые три удара первого блока фактов.
+  const tri = udary.slice(0, 3).map((u) => bezTegov(u.summary));
+  const hook = bezTegov(d.lead?.hook);
+  const v1 = voprosy[0], v2 = d.stavka && voprosy.find((v) => v.vid === 'Угадайте'), v3 = voprosy.find((v) => v.vid === 'Подумайте') || voprosy[2];
+  // План по минутам: показ 2 · рассмотреть 3 · ставка 2 · факты 3 (+ минуты выпавших шагов) · судьба 3 · итог 2 = 15.
+  const shagi = [
+    { min: 2, t: 'Показать', chto: 'Откройте картину на весь экран и прочитайте вслух первую фразу дня.', citata: hook },
+    v1 && { min: 3, t: 'Рассмотреть', chto: v1.naGlaz ? 'Вопрос 1. Ученики ищут ответ на самой картине, учитель приближает её в блоке «Рассмотрите».' : 'Вопрос 1. Ученики отвечают сами, потом откройте ответ.', citata: v1.q },
+    v2 && { min: 2, t: 'Угадать', chto: 'Вопрос 2. Класс голосует поднятой рукой за вариант, ответ — после фактов.', citata: v2.q },
+    tri.length && { min: 3, t: 'Узнать', chto: `Прочитайте ${tri.length === 3 ? 'три факта' : 'факты'} дня.${v2 ? ' Откройте ответ на вопрос 2.' : ''}`, spisok: tri },
+    v3 && { min: 3, t: 'Почувствовать', chto: `Вопрос 3. Выслушайте двух-трёх учеников${d.sudba ? ', потом откройте «Судьбу героя» по карточкам' : ''}.`, citata: v3.q },
+    { min: 2, t: 'Проверить', chto: d.quiz?.voprosy?.length ? `Викторина всем классом: ${voprosov(d.quiz.voprosy.length)} зала, отвечают хором или по рядам.` : 'Каждый называет одну деталь картины, которую запомнил.' },
+  ].filter(Boolean);
+  const lishnie = 15 - shagi.reduce((s, x) => s + x.min, 0);
+  const uznat = shagi.find((x) => x.t === 'Узнать') || shagi[0];
+  uznat.min += lishnie;
+  let t = 0;
+  const plan = shagi.map((x) => ({ ...x, s: t, po: (t += x.min) }));
+  return { vozrast: vozrastUroka(d), voprosy: voprosy.slice(0, 3), plan };
+}
