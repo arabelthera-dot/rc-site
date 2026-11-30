@@ -1,8 +1,8 @@
 // Тест check-facts-iskusstvo.mjs на находках f1b (Р928): каждый вид ошибки ловится, верное — проходит.
 // Запуск: node scripts/check-facts-iskusstvo.test.mjs
 import assert from 'node:assert/strict';
-import { godyUNazvaniya, godSobytiyaVSkobkah, drugieImena, pervenstvo, proveritDen, proveritShablon } from './check-facts-iskusstvo.mjs';
-import { godNameka } from '../src/lib/kalendar-v2.mjs';
+import { povtoryNomerov, bezNomera, klyuchNomera, godyUNazvaniya, godSobytiyaVSkobkah, drugieImena, pervenstvo, proveritDen, proveritShablon } from './check-facts-iskusstvo.mjs';
+import { godNameka, kalendarV2 } from '../src/lib/kalendar-v2.mjs';
 import { standartDnya } from '../src/lib/standart-dnya.mjs';
 
 // а. Год у названия.
@@ -25,6 +25,13 @@ assert.equal(pervenstvo('Перов первым сказал правду.').le
 assert.equal(pervenstvo('Он впервые показал детей в упряжке.').length, 1);
 assert.equal(pervenstvo('Курбе в 1849 году, раньше Перова, первым написал рабочих.').length, 0);
 assert.equal(pervenstvo('С первого взгляда видно мороз.').length, 0);
+
+// д. Постоянный номер картины не повторяется за год (подсаженный повтор ловится, разное написание — тоже).
+assert.equal(klyuchNomera('ГТГ инв. 364'), klyuchNomera('ГТГ Инв.364'));
+assert.equal(povtoryNomerov([{ date: '03-07', title: 'Богоматерь Владимирская', nomer: 'ГТГ инв. 14243' }, { date: '06-14', title: 'Владимирская', nomer: 'ГТГ Инв.14243' }, { date: '06-15', title: 'Тройка', nomer: 'ГТГ инв. 364' }]).length, 1);
+assert.equal(povtoryNomerov([{ date: '01-02', nomer: 'ГТГ инв. 364' }, { date: '01-06', nomer: 'ГРМ Ж-364' }, { date: '01-07' }, { date: '01-08' }]).length, 0);
+assert.deepEqual(bezNomera([{ date: '01-02', nomer: 'ГТГ инв. 364' }, { date: '01-07' }]), ['01-07']);
+assert.deepEqual(povtoryNomerov(kalendarV2('iskusstvo').days), []);
 
 // День целиком: запись старого календаря вне долга — красная, в долге — предупреждение.
 const den = { days: { title: 'Старая картина — Кто-то', year: 1834, hook: 'Он первым сделал это.' }, perevod: {} };
