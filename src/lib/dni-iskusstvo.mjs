@@ -19,9 +19,40 @@ export const skhemaIskusstvo = z.object({
   pazl: z.object({ setka: z.number().int().min(3).max(5).default(3), kicker: str.optional(), h2: str, lead: str.optional(), t: str, d: str }).optional(),
   // M-30 «Ставка до ответа»: вопрос — до рассказа, сверка — после него
   stavka: z.object({ vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: str }).optional(),
+  // M-134 «Расставь по порядку» (Р889 ярус 2): события жизни художника/картины в верном порядке (порядок в yaml — верный),
+  // на странице перемешаны; kogda открывается после сборки. Факты — только из утверждённых текстов дня.
+  poryadok: z.object({ kicker: str.optional(), h2: str, lead: str.optional(), punkty: z.array(z.object({ kogda: str, t: str })).min(3).max(8), itog: str.optional() }).optional(),
+  // M-47 «Шторка эскиз → полотно» (Р889 ярус 2): движок public/assets/museum-firstlook.js (mode shutter), полотно — oblozhka.
+  // eskiz пуст (нет поля или null) — механика выключена; картинка эскиза — только музейная, источник в data_source.
+  shtorka: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
+    eskiz: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: str, podpis: str, data_source: z.string().url(), license: str }).nullable().optional() }).optional(),
+  // «Судьба героя» (Р889 ярус 2): кто изображён и что с ним было потом — карточки открываются по одной.
+  // x/y — точка героя на холсте зума (необязательно: героя может не быть на полотне). Факты — только из утверждённых текстов дня.
+  sudba: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
+    geroi: z.array(z.object({ imya: str, kto: str, x: z.number().min(0).max(1).optional(), y: z.number().min(0).max(1).optional(),
+      kartochki: z.array(z.object({ kogda: str, t: str })).min(2).max(8) })).min(1).max(4) }).optional(),
+  // M-29 «Композиция» (схема поверх полотна): слои — линия, область, точки или рама; x/y — доли ширины/высоты холста зума.
+  // Слой — только то, что видно на картине и подтверждено фактом карточки (istochnik — id факта или поле карточки).
+  kompoziciya: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
+    sloi: z.array(z.object({ n: str, t: str, vid: z.enum(['liniya', 'oblast', 'tochki', 'rama']), istochnik: z.string(),
+      tochki: z.array(z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])).default([]) })).min(2).max(6) }).optional(),
+  // «Сравнение с мировой живописью»: одна западная работа близкого сюжета и времени рядом с русской (полотно — zum или oblozhka).
+  // Сначала вопрос «чем русская иначе» (verno — индекс), потом разбор 2–3 предложения; каждое утверждение — из istochniki
+  // (музей, Культура.РФ, искусствоведческое издание). Картинка — только с сайта музея-хранителя, PD/CC0.
+  sravnenie: z.object({ kicker: str.optional(), h2: str, lead: str.optional(),
+    zapad: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: str, podpis: str, muzei: str, data_source: z.string().url(), license: str }),
+    vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: z.array(str).min(2).max(3),
+    istochniki: z.array(z.object({ t: str, href: z.string().url() })).min(1) }).optional(),
 }).strict().superRefine((d, ctx) => {
   zamokObshchiy(d, ctx, {});
   if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
+  if (d.sravnenie && d.sravnenie.verno >= d.sravnenie.varianty.length) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'verno'], message: 'номер верного варианта вне списка' });
+  if (d.sravnenie && !fs.existsSync(`public${d.sravnenie.zapad.src}`)) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'zapad', 'src'], message: `нет файла public${d.sravnenie.zapad.src}` });
+  if (d.sravnenie && !d.zum && !d.oblozhka) ctx.addIssue({ code: 'custom', path: ['sravnenie'], message: 'нет русского полотна — нужен zum или oblozhka' });
+  if (d.shtorka?.eskiz && !fs.existsSync(`public${d.shtorka.eskiz.src}`)) ctx.addIssue({ code: 'custom', path: ['shtorka', 'eskiz', 'src'], message: `нет файла эскиза public${d.shtorka.eskiz.src}` });
+  d.sudba?.geroi.forEach((h, i) => { if ((h.x == null) !== (h.y == null) || (h.x != null && !d.zum)) ctx.addIssue({ code: 'custom', path: ['sudba', 'geroi', i], message: 'точка героя — x и y вместе и только при zum' }); });
+  if (d.kompoziciya && !d.zum) ctx.addIssue({ code: 'custom', path: ['kompoziciya'], message: 'схема ложится на холст зума — нет zum' });
+  d.kompoziciya?.sloi.forEach((s, i) => { const nado = { liniya: 2, oblast: 3, tochki: 1, rama: 0 }[s.vid]; if (s.tochki.length < nado) ctx.addIssue({ code: 'custom', path: ['kompoziciya', 'sloi', i, 'tochki'], message: `слою «${s.vid}» нужно точек не меньше ${nado}` }); });
   if (d.pazl && !d.zum) ctx.addIssue({ code: 'custom', path: ['pazl'], message: 'пазл режет холст зума — нет zum' });
   if (d.igra?.imya) {
     const html = `src/data/igry/${d.muzei}/${d.igra.imya}.html`, js = `public/muzei/${d.muzei}/igry/${d.igra.imya}.js`;

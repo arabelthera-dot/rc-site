@@ -2,7 +2,12 @@
  * M-16 «Найди деталь» — поиск на холсте зума (window.RC_ZV — вьюер OpenSeadragon) с таймером; без мыши — сетка 3×3 зон.
  * M-130 «Собери пазл» — плитки холста меняются местами: тап/Enter по двум плиткам или перетаскивание.
  * M-30 «Ставка до ответа» — выбор до рассказа, сверка после него.
- * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka. */
+ * Ярус 2: «Судьба героя» — кто изображён и что с ним было потом; карточки открываются по одной, точка героя — на холсте зума.
+ *   (Шторка эскиз→полотно M-47 — общий движок museum-firstlook.js, не здесь.)
+ * M-134 «Расставь по порядку» — события в верную хронологию: тап по двум (палец, мышь), перетаскивание, Alt+стрелки; «Проверить».
+ * M-29 «Композиция» — схема поверх полотна: слои (линии, центр, рама) включаются кнопкой, тапом по схеме, стрелками ←/→.
+ * «Сравнение с мировой живописью» — русская картина рядом с западной: сначала ответ «чем иначе», потом разбор (+5 за верный).
+ * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka, sudba, poryadok, kompoziciya, sravnenie. */
 (function () {
   var M = window.RC_MEH || {};
   var $ = function (id) { return document.getElementById(id); };
@@ -142,6 +147,153 @@
       $('stavka-otvet').hidden = false;
       $('stavka-otvet').querySelector('b').textContent = ok ? 'Ставка сыграла — +5 баллов. ' : 'Ставка не сыграла. Верно: ' + S.varianty[S.verno] + '. ';
       this.hidden = true;
+    });
+  }
+  /* ─ Судьба героя ─ без скрипта видны все карточки; со скриптом — первая, остальные по кнопке «Что было потом» */
+  var SB = M.sudba, sbBox = $('sudba');
+  if (SB && sbBox) {
+    var paneli = sbBox.querySelectorAll('.sudba-geroy'), taby = sbBox.querySelectorAll('[role="tab"]');
+    var vseOtkryty = function () {
+      var ok = true;
+      paneli.forEach(function (p) { if (p.querySelector('.sudba-k[hidden]')) ok = false; });
+      if (ok) dat(['sudba', 5]);
+    };
+    paneli.forEach(function (p) {
+      var kk = p.querySelectorAll('.sudba-k'), btn = p.querySelector('.sudba-dalshe'), n = 1;
+      kk.forEach(function (k, i) { if (i > 0) k.hidden = true; });
+      if (kk.length > 1) btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var k = kk[n++]; k.hidden = false; k.classList.add('nov');
+        if (n >= kk.length) { btn.hidden = true; vseOtkryty(); }
+        else btn.focus();
+      });
+    });
+    var vybrat = function (i) {
+      taby.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      paneli.forEach(function (p, k) { p.hidden = k !== i; });
+    };
+    taby.forEach(function (t, i) {
+      t.addEventListener('click', function () { vybrat(i); });
+      t.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+        if (j < 0 || j >= taby.length) return;
+        e.preventDefault(); taby[j].focus(); vybrat(j);
+      });
+    });
+    if (taby.length) vybrat(0);
+    // «Показать на холсте»: к зуму, приблизить героя, обвести кольцом
+    sbBox.querySelectorAll('.sudba-holst').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var h = SB.geroi[Number(b.dataset.i)], v = window.RC_ZV, AR = M.ar;
+        if (!v || h.x == null) return;
+        $('zoomwrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var pt = new OpenSeadragon.Point(h.x, h.y * AR);
+        document.querySelectorAll('#viewer .ring.geroy').forEach(function (e) { v.removeOverlay(e); });
+        var r = document.createElement('div'); r.className = 'ring geroy';
+        v.addOverlay({ element: r, location: pt });
+        v.viewport.panTo(pt, false); v.viewport.zoomTo(2.4);
+      });
+    });
+  }
+
+  /* ─ M-29 Композиция ─ без скрипта видны все слои и все пояснения; со скриптом — по одному слою */
+  var KM = M.kompoziciya, km = $('kompoziciya');
+  if (KM && km) {
+    km.classList.add('km-js');
+    var kb2 = km.querySelectorAll('.km-sloi button'), kg = km.querySelectorAll('.km-g'), kt = km.querySelectorAll('.km-t'), videl = {}, dano = false;
+    var pokazSloy = function (i, vkl) {
+      kb2[i].setAttribute('aria-pressed', vkl ? 'true' : 'false');
+      kg[i].classList.toggle('on', vkl); kt[i].classList.toggle('on', vkl);
+      if (vkl) videl[i] = 1;
+      if (!dano && Object.keys(videl).length === KM.n) { dano = true; dat(['kompoziciya', 5]); $('km-itog').hidden = false; }
+    };
+    kb2.forEach(function (b, i) {
+      b.addEventListener('click', function () { pokazSloy(i, b.getAttribute('aria-pressed') !== 'true'); });
+      b.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+        if (j < 0 || j >= kb2.length) return;
+        e.preventDefault(); kb2[j].focus();
+      });
+    });
+    // тап или клик по линии/области на холсте — выделить её пояснение
+    kg.forEach(function (g, i) {
+      g.addEventListener('click', function () {
+        kt.forEach(function (t, k) { t.classList.toggle('akcent', k === i); });
+        kg.forEach(function (x, k) { x.classList.toggle('akcent', k === i); });
+      });
+    });
+  }
+
+  /* ─ M-134 Расставь по порядку ─ без скрипта список стоит в верном порядке; со скриптом — перемешан */
+  var PR = M.poryadok, spisok = $('por-spisok');
+  if (PR && spisok) {
+    var li = Array.prototype.slice.call(spisok.children), pv = null, gotovo = false;
+    do { for (var a = li.length - 1; a > 0; a--) { var b2 = Math.floor(Math.random() * (a + 1)), t2 = li[a]; li[a] = li[b2]; li[b2] = t2; } }
+    while (li.every(function (e, k) { return Number(e.dataset.i) === k; }));
+    var postroit = function (fokus) {
+      li.forEach(function (e, k) {
+        spisok.appendChild(e);
+        e.classList.toggle('vybran', pv === k);
+        e.querySelector('.por-b').setAttribute('aria-label', 'Место ' + (k + 1) + ': ' + e.querySelector('.por-t').textContent + (pv === k ? ', выбрано' : ''));
+      });
+      if (fokus != null) li[fokus].querySelector('.por-b').focus();
+    };
+    var pomenyat = function (x, y) {
+      if (gotovo || x === y || y < 0 || y >= li.length) return;
+      var t = li[x]; li[x] = li[y]; li[y] = t; pv = null;
+      li.forEach(function (e) { e.classList.remove('verno', 'neverno'); });
+      postroit(y);
+    };
+    li.forEach(function (e) {
+      var btn = e.querySelector('.por-b');
+      e.draggable = true;
+      btn.addEventListener('click', function () {
+        if (gotovo) return;
+        var k = li.indexOf(e);
+        if (pv === null) { pv = k; postroit(); } else if (pv === k) { pv = null; postroit(); } else pomenyat(pv, k);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        if (!ev.altKey || (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown')) return;
+        ev.preventDefault(); var k = li.indexOf(e); pomenyat(k, ev.key === 'ArrowUp' ? k - 1 : k + 1);
+      });
+      e.addEventListener('dragstart', function (ev) { ev.dataTransfer.setData('text/plain', String(li.indexOf(e))); });
+      e.addEventListener('dragover', function (ev) { ev.preventDefault(); });
+      e.addEventListener('drop', function (ev) { ev.preventDefault(); pomenyat(Number(ev.dataTransfer.getData('text/plain')), li.indexOf(e)); });
+    });
+    postroit();
+    $('por-proverit').addEventListener('click', function () {
+      if (gotovo) return;
+      var verno = 0;
+      li.forEach(function (e, k) { var ok = Number(e.dataset.i) === k; if (ok) verno++; e.classList.toggle('verno', ok); e.classList.toggle('neverno', !ok); });
+      if (verno === li.length) {
+        gotovo = true; dat(['poryadok', 10]); spisok.classList.add('gotov');
+        spisok.querySelectorAll('.por-kogda').forEach(function (k) { k.hidden = false; });
+        $('por-schet').textContent = 'Всё по порядку — +10 баллов.';
+        if ($('por-itog')) $('por-itog').hidden = false;
+        this.hidden = true;
+      } else $('por-schet').textContent = 'На своём месте: ' + verno + ' из ' + li.length + '. Поменяйте остальные и проверьте снова.';
+    });
+  }
+
+  /* ─ Сравнение с мировой живописью ─ без скрипта разбор виден сразу; со скриптом — после ответа */
+  var SR = M.sravnenie, srBox = $('sravnenie');
+  if (SR && srBox) {
+    srBox.classList.add('sr-js');
+    var srV = $('sr-varianty'), srOtv = null;
+    srV.querySelectorAll('button').forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        if (srOtv !== null) return;
+        srOtv = i;
+        var ok = i === SR.verno;
+        srV.querySelectorAll('button').forEach(function (x, k) {
+          x.disabled = true;
+          if (k === SR.verno) x.classList.add('verno');
+          else if (k === i) x.classList.add('neverno');
+        });
+        if (ok) dat(['sravnenie', 5]);
+        $('sr-itog').textContent = ok ? 'Верно — +5 баллов.' : 'Не совсем. Верно: ' + SR.varianty[SR.verno] + '.';
+        $('sr-razbor').classList.add('on');
+      });
     });
   }
 })();

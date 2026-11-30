@@ -48,7 +48,23 @@ const o = d.oblozhka;
 const chrome = chromeJs(d, muzeyName);
 // Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — public/assets/iskusstvo-mehaniki.js
 const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
-const meh = (dt || pz || st) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st };
+// Ярус 2 (Р889): судьба героя (sudba) — тоже iskusstvo-mehaniki.js; шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
+const sb = d.sudba, esk = d.shtorka?.eskiz;
+// M-134 «Расставь по порядку» (poryadok) — iskusstvo-mehaniki.js; на странице пункты в перемешанном порядке, проверка — по индексу
+const por = d.poryadok;
+// M-29 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками — iskusstvo-mehaniki.js
+// «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор — iskusstvo-mehaniki.js
+const sr = d.sravnenie, srRu = sr && (d.zum ? { src: d.zum.src, width: d.zum.width, height: d.zum.height } : { src: o.src, width: o.width, height: o.height });
+const km = d.kompoziciya, kmH = d.zum ? Math.round(1000 * d.zum.height / d.zum.width) : 1000;
+const kmPt = (t) => t.map(([x, y]) => `${Math.round(x * 1000)},${Math.round(y * kmH)}`).join(' ');
+const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="${kmH - 12}"/>`
+  : s.vid === 'liniya' ? `<polyline points="${kmPt(s.tochki)}"/>`
+  : s.vid === 'oblast' ? `<polygon points="${kmPt(s.tochki)}"/>`
+  : s.tochki.map(([x, y]) => `<circle cx="${Math.round(x * 1000)}" cy="${Math.round(y * kmH)}" r="28"/>`).join('');
+const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
+const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || 'Эскиз и полотно', title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
+  states: [{ date: 'Эскиз', img: esk.src, w: esk.width, h: esk.height, alt: esk.alt, caption: esk.podpis, source: esk.data_source },
+    { date: 'Полотно', img: o.src, w: o.width, h: o.height, alt: o.alt, caption: o.podpis, source: o.data_source }] }];
 const ZONY = ['вверху слева', 'вверху в центре', 'вверху справа', 'посередине слева', 'в центре', 'посередине справа', 'внизу слева', 'внизу в центре', 'внизу справа'];
 // Зум картины (single-image OpenSeadragon + золотые точки): данные из d.zum, логика — ниже, разметка — в теле.
 const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:new OpenSeadragon.Point(s.x,s.y*AR)});});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
@@ -72,7 +88,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 <meta property="og:url" content={d.head.og.url}>{d.head.og.image && <meta property="og:image" content={d.head.og.image}>}
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
-{(d.zum || meh) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
+{(d.zum || meh || shtorka) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
 </head>
 <body>
 
@@ -175,6 +191,18 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <p>Ваша ставка: <b id="stavka-moya"></b></p>
   <button class="btn gold" id="stavka-proverit" type="button">Проверить ставку</button>
   <p id="stavka-otvet" hidden><b></b><Fragment set:html={st.razbor} /></p>
+</div></section>)}{sb && (<section class="block" id="sudba"><div class="wrap">
+  {sb.kicker && <div class="kicker">{sb.kicker}</div>}
+  <h2>{sb.h2}</h2>
+  {sb.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={sb.lead} /></p>}
+  {sb.geroi.length > 1 && <div class="sudba-geroi" role="tablist" aria-label="Герои">{sb.geroi.map((h, i) => <button type="button" class="btn ghost" role="tab" id={`sudba-tab-${i}`} aria-controls={`sudba-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>{h.imya}</button>)}</div>}
+  {sb.geroi.map((h, i) => (<div class="sudba-geroy" id={`sudba-${i}`} role={sb.geroi.length > 1 ? 'tabpanel' : undefined} aria-labelledby={sb.geroi.length > 1 ? `sudba-tab-${i}` : undefined}>
+    <h3>{h.imya}</h3>
+    <p class="sudba-kto"><Fragment set:html={h.kto} /></p>
+    {h.x != null && <p><button type="button" class="btn ghost sudba-holst" data-i={i}>Показать на холсте</button></p>}
+    <ol class="sudba-lenta">{h.kartochki.map((k) => <li class="sudba-k"><b>{k.kogda}</b><span><Fragment set:html={k.t} /></span></li>)}</ol>
+    <p><button type="button" class="btn gold sudba-dalshe" hidden>Что было потом →</button></p>
+  </div>))}
 </div></section>)}<Fragment set:html={posle('story')} />
 
 <Fragment set:html={faktyBloki.filter((b) => !b.posle).map(faktyHtmlD).join('\n')} /><Fragment set:html={posle('fakty')} />
@@ -203,6 +231,45 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <div class="pazl-doska" id="pazl-doska" style={`--n:${pz.setka};aspect-ratio:${d.zum.width}/${d.zum.height}`}></div>
   <p id="pazl-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   <div id="pazl-itog" hidden><h3 style="color:var(--gold)">✦ {pz.t}</h3><p><Fragment set:html={pz.d} /></p></div>
+</div></section>)}
+{por && (<section class="block" id="poryadok"><div class="wrap">
+  {por.kicker && <div class="kicker">{por.kicker}</div>}
+  <h2>{por.h2}</h2>
+  {por.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={por.lead} /></p>}
+  <p class="por-podskazka" style="color:var(--muted);font-size:14px">Нажмите на два события — они поменяются местами. Мышью можно перетаскивать, с клавиатуры — Alt + стрелка вверх/вниз.</p>
+  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={p.t} /></span></button></li>)}</ol>
+  <button class="btn gold" id="por-proverit" type="button">Проверить порядок</button>
+  <p id="por-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
+  {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
+</div></section>)}
+{km && (<section class="block" id="kompoziciya"><div class="wrap">
+  <div class="kicker">{km.kicker || 'Композиция'}</div>
+  <h2>{km.h2}</h2>
+  {km.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={km.lead} /></p>}
+  <div class="km-sloi" role="group" aria-label="Слои схемы">{km.sloi.map((s, i) => <button type="button" class="btn ghost" aria-pressed="false" aria-controls={`km-t-${i}`} data-sloy={i}>{s.n}</button>)}</div>
+  <div class="km-holst" style={`aspect-ratio:${d.zum.width}/${d.zum.height}`}>
+    <img src={d.zum.src} width={d.zum.width} height={d.zum.height} loading="lazy" decoding="async" alt={`Схема композиции: ${o?.podpis_chto ?? d.zum.h2}`}>
+    <svg viewBox={`0 0 1000 ${kmH}`} preserveAspectRatio="none" aria-hidden="true">{km.sloi.map((s, i) => <g class={`km-g km-${s.vid}`} data-sloy={i}><Fragment set:html={kmSvg(s)} /></g>)}</svg>
+  </div>
+  <div class="km-teksty" aria-live="polite">{km.sloi.map((s, i) => <p class="km-t" id={`km-t-${i}`} data-sloy={i}><b>{s.n}.</b> <Fragment set:html={s.t} /></p>)}</div>
+  <p id="km-itog" role="status" style="color:var(--gold)" hidden>Все слои схемы открыты — +5 баллов.</p>
+</div></section>)}
+{shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
+{sr && (<section class="block" id="sravnenie"><div class="wrap">
+  <div class="kicker">{sr.kicker || 'Сравнение с мировой живописью'}</div>
+  <h2>{sr.h2}</h2>
+  {sr.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={sr.lead} /></p>}
+  <div class="sr-para">
+    <figure class="sr-k sr-ru"><img src={srRu.src} width={srRu.width} height={srRu.height} loading="lazy" decoding="async" alt={o?.alt ?? sr.h2} data-source={o?.data_source} data-license={o?.license}><figcaption><Fragment set:html={o?.podpis ?? ''} /></figcaption></figure>
+    <figure class="sr-k sr-zapad"><img src={sr.zapad.src} width={sr.zapad.width} height={sr.zapad.height} loading="lazy" decoding="async" alt={sr.zapad.alt} data-source={sr.zapad.data_source} data-license={sr.zapad.license}><figcaption><Fragment set:html={sr.zapad.podpis} /> <span class="sr-lic">Изображение: <a href={sr.zapad.data_source} rel="noopener" target="_blank">{sr.zapad.muzei}</a>, {sr.zapad.license}.</span></figcaption></figure>
+  </div>
+  <h3 class="sr-vopros">{sr.vopros}</h3>
+  <div class="sr-varianty" id="sr-varianty" role="group" aria-label="Варианты ответа">{sr.varianty.map((v) => <button type="button" class="btn ghost">{v}</button>)}</div>
+  <div class="sr-razbor" id="sr-razbor" aria-live="polite">
+    <p class="sr-itog" id="sr-itog"></p>
+    <Fragment set:html={sr.razbor.map((a) => `<p>${a}</p>`).join('')} />
+    <p class="sr-src">Источники: {sr.istochniki.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener" target="_blank">{s.t}</a></>)}</p>
+  </div>
 </div></section>)}
 {g && (<section class="block" id="games" data-igra={g.imya}>
   <div class="wrap">
@@ -297,5 +364,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 {d.zum && <script is:inline set:html={ZUM_JS}></script>}
 {meh && <script is:inline set:html={`window.RC_MEH=${json(meh)};`}></script>}
 {meh && <script is:inline src="../../assets/iskusstvo-mehaniki.js"></script>}
+{shtorka && <script is:inline set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
+{shtorka && <script is:inline src="../../assets/museum-firstlook.js"></script>}
 </body>
 </html>
