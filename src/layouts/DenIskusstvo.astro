@@ -30,7 +30,7 @@ const lang = yazyk(razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).cod
 const s = (k: string) => stroka(lang.code, k);
 const tiflo = tifloDnya(d);
 const vspomni = vspomniOn();
-const rolik = rolikRyadom(d.video);
+const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = museum.title_ru;
 const DEVIZ = museum.slogan_ru || museum.promise_ru;
 // Музей датирован: заголовок вкладки и og:title — «2 января 1834: <событие>» (как у изобретений, Р286 п.4).
@@ -243,7 +243,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
     <p style="color:var(--muted);margin-top:0"><Fragment set:html={d.lead.hook} /></p>
     <video controls playsinline preload="none" poster={rolik.poster} data-rc-video={d.video.klyuch} data-rc-format={d.video.format} style="width:100%;aspect-ratio:16/9;background:#050c18;border-radius:14px;display:block;box-shadow:0 8px 40px rgba(0,0,0,.5)">
       <source src={rolik.mp4} type="video/mp4">
-      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang={lang.code} label={lang.name}>}
+      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang="ru" label="Русский">}
+      {rolik.subtitryYazyki.map((y) => <track kind="subtitles" src={y.src} srclang={y.code} label={y.name} default={y.code === lang.code}>)}
       {s('denVideoNet')}
     </video>
     <p style="font-size:13px;color:var(--muted);margin-top:10px"><Fragment set:html={d.video.note} /></p>
