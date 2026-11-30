@@ -60,6 +60,7 @@ export function godyUNazvaniya(tekst, imena, godyOk) {
 // а (любой язык). Год события дня в скобках сразу за названием в кавычках, если это не год картины:
 // «Тройка» (1834), "Troika" (1834) — год рождения под видом года картины.
 export function godSobytiyaVSkobkah(tekst, godSobytiya, godyOk) {
+  godSobytiya = String(godSobytiya ?? '').match(/\d{4}/)?.[0]; // «1831 (?)» в v2 — год с пометкой
   if (!godSobytiya || godyOk.includes(+godSobytiya)) return [];
   const re = new RegExp(`"[^"]{2,80}"\\s*\\(\\s*${godSobytiya}\\s*\\)`, 'g');
   return [...norm(bezHtml(tekst)).matchAll(re)].map((m) => `${m[0]} — год события дня под видом года картины`);
