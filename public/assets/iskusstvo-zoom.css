@@ -5,8 +5,31 @@
 .spark{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;cursor:pointer;background:radial-gradient(circle,#ffdf70 0 60%,#c9a227 100%);border:2px solid rgba(11,13,17,.9);box-shadow:0 0 0 2px rgba(255,246,214,.95),0 0 16px 5px rgba(212,175,55,.8);display:flex;align-items:center;justify-content:center;color:#1a1508;font-size:14px;font-weight:bold;font-family:Georgia,serif;animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.spark{animation:none}}
-#zcard{position:absolute;left:10px;right:10px;bottom:12px;z-index:30;display:none;background:rgba(18,21,28,.97);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#zcard{position:absolute;inset-inline:10px;bottom:12px;z-index:30;display:none;background:rgba(18,21,28,.97);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #zcard h3{font-size:14px;color:var(--gold);margin-bottom:5px}
 #zcard p{font-size:13.5px;line-height:1.5}
-#zcard .x{position:absolute;top:7px;right:12px;font-size:17px;opacity:.6;cursor:pointer}
+#zcard .x{position:absolute;top:7px;inset-inline-end:12px;font-size:17px;opacity:.6;cursor:pointer}
 #zhint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:15;background:rgba(18,21,28,.85);border:1px solid var(--line);border-radius:20px;padding:6px 15px;font-size:12px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+/* Обвод найденной точки — общий для «Найди деталь» и «Судьбы героя» (iskusstvo-mehaniki/detali.js, sudba.js) */
+.ring{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ffdf70;box-shadow:0 0 18px 4px rgba(212,175,55,.8);pointer-events:none}
+/* Шторка эскиз→полотно M-47 (museum-firstlook.js); стили механик — public/assets/iskusstvo-mehaniki/<поле>.css */
+#shtorka{--fl-accent:var(--gold);--fl-line:var(--line)}
+#shtorka .fl-eyebrow{color:var(--gold)}
+/* Слой «за 2 минуты» и путь «5 минут» (Р909 п.15, src/lib/dve-minuty.mjs) */
+#dve-minuty{padding-top:28px;padding-bottom:28px}
+.dm-fakty{counter-reset:dm;list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:10px;max-width:72ch}
+.dm-fakty li{counter-increment:dm;position:relative;padding-block:12px;padding-inline:48px 14px;background:var(--card);border:1px solid var(--card-b);border-radius:12px;line-height:1.5}
+.dm-fakty li::before{content:counter(dm);position:absolute;inset-inline-start:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:13px;line-height:24px;text-align:center;font-weight:700}
+.dm-stavka{max-width:72ch;border-inline-start:3px solid var(--gold);padding-inline-start:12px;margin:0 0 16px;line-height:1.5}
+.dm-stavka b{color:var(--gold)}
+.dm-stavka a{color:var(--gold-l);white-space:nowrap}
+.dm-put{margin:0 0 16px}
+.dm-put-z{display:block;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.dm-put ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.dm-put li a{display:block;padding:8px 12px;border:1px solid var(--card-b);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35;max-width:34ch}
+.dm-put li a b{color:var(--gold);font-weight:600}
+.dm-put li a span{color:var(--muted)}
+.dm-put li+li a::before{content:"→ ";color:var(--gold)}
+.dm-chas{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.dm-chas .btn{text-decoration:none;padding:10px 18px;font-size:14px}
+@media (max-width:640px){.dm-put li a{max-width:none}.dm-put ol{flex-direction:column}}

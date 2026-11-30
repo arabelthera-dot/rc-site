@@ -71,8 +71,8 @@ function zamenitRazmery(stroki, src, w, h) {
   return izm;
 }
 
-export async function zapolnitDen(muzei, den) {
-  const file = `src/content/dni-shablon/${muzei}/${den}.yaml`;
+// file — другой путь к карточке (проба заготовки во временной папке, scripts/zagotovka-dnya.mjs --kuda).
+export async function zapolnitDen(muzei, den, file = `src/content/dni-shablon/${muzei}/${den}.yaml`) {
   if (!fs.existsSync(file)) { console.log(`zapolnit-dnya: нет ${file} — заполнять нечего`); return { razmery: 0, staryj: '' }; }
   let tekst = fs.readFileSync(file, 'utf8');
   const k = YAML.parse(tekst) ?? {};
