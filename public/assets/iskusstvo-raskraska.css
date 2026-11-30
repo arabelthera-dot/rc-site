@@ -1,0 +1,14 @@
+/* Раскраска картины дня (Р909 п.19) — DenIskusstvo, блок #raskraska, скрипт iskusstvo-raskraska.js */
+.rsk-palitra{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.rsk-kraska{width:46px;height:46px;border-radius:50%;cursor:pointer;background:var(--c);border:2px solid var(--line);color:#1b1712;font:600 15px var(--shrift-inter-sans-serif,system-ui,sans-serif);display:flex;align-items:center;justify-content:center}
+.rsk-kraska.tyomnaya{color:#fff}
+.rsk-kraska[aria-checked="true"]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold);transform:scale(1.08)}
+.rsk-ramka{position:relative;max-width:720px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#faf8f3}
+.rsk-ramka canvas,.rsk-ramka img{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.rsk-ramka img{position:absolute;inset:0;height:100%;object-fit:fill;cursor:default}
+.rsk-ramka img[hidden]{display:none}
+#raskraska:not(.gotovo) .rsk-ramka canvas{opacity:.4}
+.rsk-knopki{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rsk-knopki .btn{font-size:14px;padding:10px 16px}
+.rsk-knopki .btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+#rsk-schet{color:var(--muted);font-size:14px;margin-top:10px}
