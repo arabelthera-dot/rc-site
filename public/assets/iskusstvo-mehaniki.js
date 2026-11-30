@@ -12,6 +12,13 @@
   var M = window.RC_MEH || {};
   var $ = function (id) { return document.getElementById(id); };
   var dat = function (k) { if (typeof window.award === 'function') window.award(k[0], k[1]); };
+  // Итог игры — событием rc-igra (протокол rc-privychka.js) для «Моей картины дня» (Р909 п.25, rc-lichnyy-sled.js).
+  // Только при включённом личном следе (<html data-rc-lichnyy>): выключено — механики как раньше.
+  var itog = function (igra, pobeda, id) {
+    if (!document.documentElement.hasAttribute('data-rc-lichnyy')) return;
+    var el = $(id);
+    document.dispatchEvent(new CustomEvent('rc-igra', { detail: { e: pobeda ? 'vyigral' : 'proigral', igra: igra, el: el && el.closest('section') || el } }));
+  };
 
   /* ─ M-16 Найди деталь ─ */
   var D = M.detali;
@@ -48,6 +55,7 @@
         ? '<b style="color:var(--gold)">Все детали найдены — +' + celi.length * 5 + ' баллов.</b> Теперь вы видите картину так, как её задумал автор.'
         : 'Время вышло. Найдено: ' + g.found.length + ' из ' + celi.length + '. Золотые точки подскажут остальное — можно сыграть снова.';
       $('gstart').textContent = 'Сыграть ещё раз';
+      itog('detali', pobeda, 'gres');
     };
     $('gstart').addEventListener('click', function () {
       var v = window.RC_ZV;
@@ -106,7 +114,7 @@
     var obmen = function (a, b) {
       var t = poryadok[a]; poryadok[a] = poryadok[b]; poryadok[b] = t; vybr = null; risovat();
       if (!sobran && poryadok.every(function (v, k) { return v === k; })) {
-        sobran = true; dat(['pazl', 15]);
+        sobran = true; dat(['pazl', 15]); itog('pazl', true, 'pazl');
         doska.classList.add('sobran');
         $('pazl-itog').hidden = false;
       }
@@ -147,6 +155,7 @@
       $('stavka-otvet').hidden = false;
       $('stavka-otvet').querySelector('b').textContent = ok ? 'Ставка сыграла — +5 баллов. ' : 'Ставка не сыграла. Верно: ' + S.varianty[S.verno] + '. ';
       this.hidden = true;
+      itog('stavka', ok, 'stavka-sverka');
     });
   }
   /* ─ Судьба героя ─ без скрипта видны все карточки; со скриптом — первая, остальные по кнопке «Что было потом» */
@@ -266,7 +275,7 @@
       var verno = 0;
       li.forEach(function (e, k) { var ok = Number(e.dataset.i) === k; if (ok) verno++; e.classList.toggle('verno', ok); e.classList.toggle('neverno', !ok); });
       if (verno === li.length) {
-        gotovo = true; dat(['poryadok', 10]); spisok.classList.add('gotov');
+        gotovo = true; dat(['poryadok', 10]); spisok.classList.add('gotov'); itog('poryadok', true, 'poryadok');
         spisok.querySelectorAll('.por-kogda').forEach(function (k) { k.hidden = false; });
         $('por-schet').textContent = 'Всё по порядку — +10 баллов.';
         if ($('por-itog')) $('por-itog').hidden = false;
@@ -291,6 +300,7 @@
           else if (k === i) x.classList.add('neverno');
         });
         if (ok) dat(['sravnenie', 5]);
+        itog('sravnenie', ok, 'sravnenie');
         $('sr-itog').textContent = ok ? 'Верно — +5 баллов.' : 'Не совсем. Верно: ' + SR.varianty[SR.verno] + '.';
         $('sr-razbor').classList.add('on');
       });

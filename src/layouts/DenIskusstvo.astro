@@ -17,8 +17,11 @@ import { titleVkladki } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
+import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 const { d, museum } = Astro.props;
 const vspomni = vspomniOn();
+// Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
+const sled = lichnyySledOn();
 const rolik = rolikRyadom(d.video);
 const muzeyName = museum.title_ru;
 const DEVIZ = museum.slogan_ru || museum.promise_ru;
@@ -70,7 +73,7 @@ const ZONY = ['вверху слева', 'вверху в центре', 'вве
 const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:new OpenSeadragon.Point(s.x,s.y*AR)});});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
 ---
 <!DOCTYPE html>
-<html lang="ru" data-museum={d.muzei} data-shablon="den-iskusstvo" data-lupa-vse>
+<html lang="ru" data-museum={d.muzei} data-shablon="den-iskusstvo" data-lupa-vse data-rc-lichnyy={sled ? '' : undefined}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,6 +92,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
 {(d.zum || meh || shtorka) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
+{sled && <link rel="stylesheet" href="../../assets/rc-lichnyy-sled.css">}
 </head>
 <body>
 
@@ -305,7 +309,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   </div>
 </section>}<Fragment set:html={posle('result')} />
 
-<Fragment set:html={podlinnikChitatHtml(d)} />
+{sled && <Fragment set:html={vzhivuyuHtml(d) + oboiHtml(d)} />}
+<Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
 <section class="block" id="sources">
   <div class="wrap">
     <div class="kicker">Источники</div>
@@ -366,5 +371,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 {meh && <script is:inline src="../../assets/iskusstvo-mehaniki.js"></script>}
 {shtorka && <script is:inline set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
 {shtorka && <script is:inline src="../../assets/museum-firstlook.js"></script>}
+{sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d)}></script>}
+{sled && <script is:inline src="../../assets/rc-lichnyy-sled.js"></script>}
 </body>
 </html>

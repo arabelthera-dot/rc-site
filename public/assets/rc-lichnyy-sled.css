@@ -1,0 +1,34 @@
+/* Личный след на дне искусства (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня».
+   Подключается только при включённом флаге (src/lib/lichnyy-sled.mjs). Цвета — от страницы. */
+.ls-mesta{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.ls-mesto{padding:12px 14px;border-left:3px solid var(--gold);line-height:1.45}
+.ls-mesto b{font-size:var(--razmer-18px)}
+.ls-chto,.ls-ssylki{display:block;font-size:var(--razmer-15px);color:var(--muted)}
+.ls-ssylki a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ls-moyo{display:grid;gap:10px;max-width:640px}
+.ls-moyo[hidden]{display:none}
+.ls-videl{justify-self:start;min-height:44px}
+.ls-videl[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.ls-zametka-l{font-size:var(--razmer-15px);color:var(--muted)}
+.ls-zametka{width:100%;box-sizing:border-box;min-height:84px;padding:10px 12px;font:inherit;font-size:var(--razmer-16px);color:inherit;background:color-mix(in srgb,currentColor 6%,transparent);border:1px solid var(--line);border-radius:var(--skruglenie-10px);resize:vertical}
+.ls-status,.ls-kollekciya{margin:0;font-size:var(--razmer-14px);color:var(--muted)}
+.ls-kollekciya a{color:inherit}
+#oboi[hidden],.ls-kollekciya[hidden]{display:none}
+.ls-lead{color:var(--muted)}
+.ls-kadry{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ls-kadry .btn{min-height:44px;padding:10px 16px}
+.ls-kadry .btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.ls-oboi{display:block;height:min(70vh,640px);width:auto;max-width:100%;aspect-ratio:1179/2556;margin:0 auto 16px;border-radius:22px;border:1px solid var(--line);background:#000}
+.ls-knopki{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ls-knopki .btn{min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.ls-knopki [hidden]{display:none}
+.ls-karta{display:flex;gap:14px;align-items:center;margin:18px 0 0;padding:12px;border:1px solid var(--gold);border-radius:var(--skruglenie-12px);background:color-mix(in srgb,currentColor 5%,transparent)}
+.ls-karta-img{width:112px;height:112px;object-fit:cover;border-radius:var(--skruglenie-10px);flex:none}
+.ls-karta-t{display:grid;gap:4px;min-width:0}
+.ls-karta-k,.ls-karta-gde,.ls-karta-itog{font-size:var(--razmer-14px);color:var(--muted)}
+.ls-karta-k{letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.ls-karta-chto{font-size:var(--razmer-17px);line-height:1.3}
+.ls-karta-knopki{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.ls-karta-otpr{min-height:44px;padding:10px 18px}
+.ls-karta-st{font-size:var(--razmer-14px);overflow-wrap:anywhere}
+@media (max-width:480px){.ls-karta{flex-direction:column;align-items:stretch}.ls-karta-img{width:100%;height:180px}}

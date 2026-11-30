@@ -72,6 +72,7 @@
   d.addEventListener('rc-igra', function (ev) {
     var x = ev.detail || {};
     if (x.e !== 'vyigral' && x.e !== 'proigral') return;
+    if (d.getElementById('rc-kartina-dnya')) return;  // день с личным следом: итог — карточкой «Моя картина дня» (rc-lichnyy-sled.js)
     var igra = String(x.igra || 'igra'), uzel = uzelIgry(x);
     if (!uzel || !uzel.parentNode) return;
     var url = location.origin + location.pathname, txt = tekst(x.e === 'vyigral');
