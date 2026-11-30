@@ -5,6 +5,7 @@
 .rsk-kraska[aria-checked="true"]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold);transform:scale(1.08)}
 .rsk-ramka{position:relative;max-width:720px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#faf8f3}
 .rsk-ramka canvas,.rsk-ramka img{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.rsk-vnutri{position:relative}
 .rsk-ramka img{position:absolute;inset:0;height:100%;object-fit:fill;cursor:default}
 .rsk-ramka img[hidden]{display:none}
 #raskraska:not(.gotovo) .rsk-ramka canvas{opacity:.4}
@@ -12,3 +13,7 @@
 .rsk-knopki .btn{font-size:14px;padding:10px 16px}
 .rsk-knopki .btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 #rsk-schet{color:var(--muted);font-size:14px;margin-top:10px}
+/* Р928 п.8: «Крупнее» — холст в 2,5 раза шире рамки, рамка листается пальцем; на телефоне включено сразу (iskusstvo-raskraska.js) */
+.rsk-ramka.krupno{overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch}
+.rsk-ramka.krupno .rsk-vnutri{width:250%}
+.rsk-ramka.krupno canvas{touch-action:pan-x pan-y}
