@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const VKL_SUBTITRY_YAZYKI = false;
+export const VKL_SUBTITRY_YAZYKI = true;
 export const MUZEI_SUBTITROV = ['iskusstvo'];
 const DLINA = 42;
 const DLINA_BEZ_PROBELOV = 16;

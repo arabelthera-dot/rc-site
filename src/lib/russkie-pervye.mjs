@@ -5,7 +5,7 @@
 // Нет даты или русская работа не раньше мировой — рамки нет, день идёт в отчёт scripts/russkie-pervye.mjs (руками не дописывать).
 // Образец: Google Arts & Culture и Smarthistory ставят год рядом с работой, а сравнение — по шкале времени (timeline).
 // Блок на странице — при флаге (VKL_RUSSKIE_PERVYE или PUBLIC_RUSSKIE_PERVYE=1), выключено: дни ждут показа Сергею (Р904).
-const VKL_RUSSKIE_PERVYE = false;
+const VKL_RUSSKIE_PERVYE = true;
 export const russkiePervyeOn = () => VKL_RUSSKIE_PERVYE || process.env.PUBLIC_RUSSKIE_PERVYE === '1';
 
 const GOD = /^\d{4}$/;

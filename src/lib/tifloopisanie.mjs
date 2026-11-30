@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const VKL_TIFLO = false;
+const VKL_TIFLO = true;
 export const tifloOn = () => VKL_TIFLO || process.env.PUBLIC_TIFLO === '1';
 
 export const tifloFajl = (key) => `tiflo-${key}.mp3`;

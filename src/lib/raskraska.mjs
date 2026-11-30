@@ -6,7 +6,7 @@
 // Игра — public/assets/iskusstvo-raskraska.js, вид — public/assets/iskusstvo-raskraska.css.
 import fs from 'node:fs';
 
-export const raskraskaOn = () => process.env.PUBLIC_RASKRASKA === '1';
+export const raskraskaOn = () => process.env.PUBLIC_RASKRASKA !== '0';
 
 /** Данные раскраски дня или null: { png, w, h, palitra, cveta, metki, imya }. */
 export function raskraskaDnya(d) {
