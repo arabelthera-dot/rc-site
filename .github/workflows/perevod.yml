@@ -157,8 +157,9 @@ jobs:
           done
           git add --sparse src/data/perevod/ src/data/igry/stroki/
           git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
-          # оценка качества (п. 165) — только подсказка в сводку и заявку, ничего не останавливает (Р627)
-          ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1 || true)
+          # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
+          # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
+          ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
           echo "$ocenka" | tee -a "$GITHUB_STEP_SUMMARY"
           git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')"
           git push -q -f origin "$VETKA"
