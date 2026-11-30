@@ -5,3 +5,8 @@
 .pz:focus-visible{outline:3px solid #ffdf70}
 .pazl-doska.sobran{gap:0}
 .pazl-doska.sobran .pz{cursor:default}
+/* три уровня пазла (Р909 п.20): переключатель над доской */
+.pazl-urovni{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pazl-urovni .btn{padding:8px 14px;font-size:14px}
+.pazl-urovni .btn[aria-pressed="true"]{background:var(--gold-g);color:var(--gold);border-color:var(--gold)}
+.pazl-doska.melko{gap:1px}

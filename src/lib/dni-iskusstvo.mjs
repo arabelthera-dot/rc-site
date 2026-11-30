@@ -9,6 +9,17 @@ import { str, obshchiePolya, zamokObshchiy } from './den-obshchee.mjs';
 
 export const BLOKI_ISKUSSTVO = ['daynav', 'video', 'audioguide', 'story', 'fakty', 'igra', 'kadry', 'quiz', 'result', 'sources', 'calendar', 'kuda-dalshe'];
 
+// Три уровня пазла (Р909 п.20, образец — Google Arts & Culture Puzzle Party: три уровня, «so everyone in the family can pitch in»):
+// 3×3 / 4×4 / 6×6 на каждый день без правки карточки; setka карточки — уровень по умолчанию. Заголовок «из девяти частей»
+// пересчитывается машиной под уровень; нет такого оборота — заголовок не трогается.
+const CHAST = { 3: 'девяти', 4: 'шестнадцати', 5: 'двадцати пяти', 6: 'тридцати шести' };
+const IMYA = { 3: 'Легко', 4: 'Средне', 5: 'Трудно', 6: 'Мастер' };
+export function urovniPazla(pz) {
+  const setki = [...new Set([3, 4, 6, pz.setka])].sort((a, b) => a - b);
+  const re = new RegExp('из (' + Object.values(CHAST).join('|') + ') (частей|плиток|кусочков)');
+  return setki.map((n) => ({ n, imya: IMYA[n] + ' · ' + n + '×' + n, h2: pz.h2.replace(re, (m, c, sl) => 'из ' + CHAST[n] + ' ' + sl), vybran: n === pz.setka }));
+}
+
 export const skhemaIskusstvo = z.object({
   ...obshchiePolya(BLOKI_ISKUSSTVO),
   igra: z.object({ imya: z.string().regex(/^[a-z0-9-]+$/).optional(), kicker: str.optional(), h2: str.optional(), lead: str.optional() }).optional(),
