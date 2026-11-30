@@ -30,6 +30,7 @@ if (fs.existsSync(kartochka)) {
   else {
     const k = proveritKartochku(kartochka, muzei, SKHEMY[muzei]);
     for (const s of k.preduprezhdeniya) console.warn(`[kartinki-fajly] ${s}`);
+    for (const s of k.kachestvo ?? []) console.warn(`[proverki-kachestva] ${s}`);
     if (k.oshibki.length) oshibki.push(...k.oshibki); else ok(`${kartochka}: схема и стандарт дня`);
   }
 }
