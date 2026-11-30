@@ -1,0 +1,13 @@
+# Настройка gitleaks для шага «gitleaks» в proverka.yml.
+# Правила — стандартные (useDefault), исключены только папки машинного перевода:
+# там нет ключей, а слова вроде фр. «sapin» и узб. «keyin» ложно ловит generic-api-key.
+# Образец: https://github.com/gitleaks/gitleaks#configuration
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Машинные переводы и строки игр — текст, не секреты"
+paths = [
+  '''^src/data/perevod/''',
+  '''^src/data/igry/stroki/''',
+]
