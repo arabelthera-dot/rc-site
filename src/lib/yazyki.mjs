@@ -44,11 +44,20 @@ function perevodDnya(museum, key) {
   return perevody.get(id);
 }
 
+// Р928: музеи, у которых переведённый день строится своей страницей /<код>/muzei/<музей>/den/ММ-ДД/
+// (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — язык дня там есть, когда он прошёл машинную проверку (_gotovo),
+// независимо от ready:true всего сайта.
+export const MUZEI_S_PEREVODOM = ['iskusstvo'];
+
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {
+  const den = DEN_RE.exec(rest);
+  if (den && MUZEI_S_PEREVODOM.includes(den[1])) {
+    const gotovo = perevodDnya(den[1], den[2])._gotovo ?? {};
+    return yazyki.filter((y) => y.code !== poUmolchaniyu && y.code in gotovo);
+  }
   const drugie = gotovye.filter((y) => y.code !== poUmolchaniyu);
   if (!drugie.length) return [];
-  const den = DEN_RE.exec(rest);
   if (!den) return drugie;
   const fayl = perevodDnya(den[1], den[2]);
   return drugie.filter((y) => Object.keys(fayl[y.code] ?? {}).length);

@@ -27,7 +27,9 @@ export function faktyIzUtverzhdeno(syroe, muzei, key, koren = '.') {
 
 function tekstIzUtverzhdeno(syroe, muzei, key, koren) {
   const f = path.join(koren, 'src/data/utverzhdeno', muzei, `${key}.json`);
-  if (!syroe?.fakty || !naObrazce(key, syroe) || !fs.existsSync(f)) return { syroe, oshibki: [] };
+  if (!syroe?.fakty || !naObrazce(key, syroe)) return { syroe, oshibki: [] };
+  if (!fs.existsSync(f))
+    return { syroe, oshibki: [`${muzei}/${key}: день на образце, а копии утверждённого нет (${f}) — запустите scripts/utverzhdeno-kopiya.mjs`] };
   const utv = JSON.parse(fs.readFileSync(f, 'utf8'));
   const poNomeru = new Map(utv.fakty.map((x) => [x.n, x]));
   const poryadok = utv.poryadok?.length ? utv.poryadok : utv.fakty.map((x) => x.n);
