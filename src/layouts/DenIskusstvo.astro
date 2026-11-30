@@ -20,6 +20,7 @@ import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
 import { yazyk, razobratPut, stroka } from '../lib/yazyki.mjs';
+import { dveMinuty } from '../lib/dve-minuty.mjs';
 const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
 const lang = yazyk(razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code);
@@ -45,6 +46,8 @@ const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.m
 // «Итог дня»: игра на странице баллов пока не даёт (2D-игра без mehanika) — текст без игры (Р831).
 const itog = itogDnya(d.result, ballyZaIgru(d));
 const bez = bezOchkov(d.muzei, d.key);
+// Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
+const dm2 = dveMinuty(d, { bez });
 const faktyBloki = [d.fakty ?? []].flat();
 const kal = d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') };
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
@@ -97,7 +100,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 <meta property="og:url" content={d.head.og.url}>{d.head.og.image && <meta property="og:image" content={d.head.og.image}>}
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
-{(d.zum || meh || shtorka) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
+{(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
 {mehAkt.map((m) => <link rel="stylesheet" href={`../../assets/${m.css}`}>)}
 </head>
 <body>
@@ -145,6 +148,13 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   </div>
 </header>
 
+{dm2 && (<section class="block" id="dve-minuty" aria-label={s('iskDm2')}><div class="wrap">
+  <div class="kicker">{s('iskDm2Kicker')}</div>
+  <ol class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} /></li>)}</ol>
+  {dm2.stavka && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
+  {dm2.put.length > 1 && (<nav class="dm-put" aria-label={s('iskDm2Put')}><span class="dm-put-z">{s('iskDm2Put')}</span><ol>{dm2.put.map((sh) => <li><a href={sh.href}><b>{sh.t}</b> <span>{sh.p}</span></a></li>)}</ol></nav>)}
+  <p class="dm-chas"><a class="btn ghost" href="#story">{s('iskDm2Chas')}</a>{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>
+</div></section>)}
 {d.zum && (<section class="block" id="zoom">
   <div class="wrap">
     {d.zum.kicker && <div class="kicker">{d.zum.kicker}</div>}
