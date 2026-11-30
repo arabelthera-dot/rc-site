@@ -20,7 +20,8 @@ import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, stroka } from '../lib/yazyki.mjs';
+import { yazyk, razobratPut, stroka, hreflangi, poUmolchaniyu } from '../lib/yazyki.mjs';
+import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
 import { dveMinuty } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
@@ -33,6 +34,10 @@ import { raskraskaDnya } from '../lib/raskraska.mjs';
 const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
 const lang = yazyk(razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code);
+// Р928: переведённый день лежит на /<код>/muzei/<музей>/den/ММ-ДД/ — общие файлы музея берутся с русского адреса;
+// у русского вывода приставка прежняя «../../». Пометки hreflang — русский, готовые языки дня (_gotovo) и x-default.
+const K = lang.code === poUmolchaniyu ? '../../' : `../../../../../muzei/${d.muzei}/`;
+const yazykiSsylki = hreflangi(Astro.url.pathname, import.meta.env.BASE_URL, Astro.site, (put) => estPerevod(d.muzei, d.key, razobratPut(put, import.meta.env.BASE_URL).code));
 const s = (k: string) => stroka(lang.code, k);
 const tiflo = tifloDnya(d);
 const vspomni = vspomniOn();
@@ -108,23 +113,24 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
-<link rel="stylesheet" href="../../assets/rc-dizayn.css">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/izobreteniya-den.css">
+<link rel="stylesheet" href={K + 'assets/rc-dizayn.css'}>
+<link rel="stylesheet" href={K + 'assets/fonts.css'}>
+<link rel="stylesheet" href={K + 'assets/izobreteniya-den.css'}>
 
 <meta name="description" content={d.head.description}>
 <link rel="canonical" href={d.head.canonical}>
+{yazykiSsylki.length > 2 && yazykiSsylki.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href}>)}
 <meta property="og:type" content={d.head.og.type}>
 <meta property="og:site_name" content={d.head.og.site_name}>
 <meta property="og:title" content={ogTitle}>
 <meta property="og:description" content={d.head.og.description}>
 <meta property="og:url" content={d.head.og.url}>{d.head.og.image && <meta property="og:image" content={d.head.og.image}>}
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
-<link rel="stylesheet" href="../../assets/fakty-dnya.css">
-{(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
-{sled && <link rel="stylesheet" href="../../assets/rc-lichnyy-sled.css">}
-{mehAkt.map((m) => <link rel="stylesheet" href={`../../assets/${m.css}`}>)}
-{rsk && <link rel="stylesheet" href="../../assets/iskusstvo-raskraska.css">}
+<link rel="stylesheet" href={K + 'assets/fakty-dnya.css'}>
+{(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href={K + 'assets/iskusstvo-zoom.css'}>}
+{sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
+{mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
+{rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
 </head>
 <body>
 
@@ -137,7 +143,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 </header>
 
 <nav class="crumbs" aria-label={s('denKroshki')}><div class="wrap">
-  <a href="../../index.html">{s('portalImya')}</a>
+  <a href={K + 'index.html'}>{s('portalImya')}</a>
   <span class="sep">›</span>
   <a href="index.html">{muzeyName}</a>
   <span class="sep">›</span>
@@ -421,37 +427,37 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   {s('portalImya')} · {muzeyName}</div></footer>
 
 <script is:inline set:html={scoreJs(d)}></script>
-<script is:inline src="../../assets/museum-score.js"></script>
+<script is:inline src={K + 'assets/museum-score.js'}></script>
 <script is:inline set:html={knopkiJs}></script>
 <script is:inline set:html={quizJs(d)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
 {g && <script is:inline src={`igry/${g.imya}.js`}></script>}
 {rsk && <script is:inline set:html={`window.RC_RASKRASKA=${json(rsk)};`}></script>}
-{rsk && <script is:inline src="../../assets/iskusstvo-raskraska.js"></script>}
+{rsk && <script is:inline src={K + 'assets/iskusstvo-raskraska.js'}></script>}
 <script is:inline>window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
 {chrome && <script is:inline set:html={chrome}></script>}
-<script is:inline src="../../assets/museum-chrome.js"></script>
+<script is:inline src={K + 'assets/museum-chrome.js'}></script>
 <script is:inline set:html={`window.MUSEUM_SUPPORT={museum:${q(muzeyName)}};`}></script>
-<script is:inline src="../../assets/museum-support.js"></script>
+<script is:inline src={K + 'assets/museum-support.js'}></script>
 <script is:inline src={`calendar-${d.muzei}.js`}></script>
 <script is:inline set:html={`window.MUSEUM_CALENDAR_INITIAL='${d.key}';`}></script>
-<script is:inline src="../../assets/museum-calendar-month.js"></script>
+<script is:inline src={K + 'assets/museum-calendar-month.js'}></script>
 <script is:inline set:html={`window.MUSEUM_RETURN=${json({ riddle: d.return })};`}></script>
-<script is:inline src="../../assets/museum-return.js" data-museum={d.muzei} data-day={d.key}></script>
-<script is:inline defer src="../../assets/analytics.js"></script>
+<script is:inline src={K + 'assets/museum-return.js'} data-museum={d.muzei} data-day={d.key}></script>
+<script is:inline defer src={K + 'assets/analytics.js'}></script>
 
 {d.audioguide && <script is:inline set:html={`window.MUSEUM_AUDIOGUIDE=${JSON.stringify(audiogidDnya(d), null, 2).replace(/</g, '\\u003c')};`}></script>}
-{d.video && <script is:inline src="../../assets/museum-video.js"></script>}
-{d.audioguide && <script is:inline src="../../assets/museum-audioguide.js"></script>}
+{d.video && <script is:inline src={K + 'assets/museum-video.js'}></script>}
+{d.audioguide && <script is:inline src={K + 'assets/museum-audioguide.js'}></script>}
 {d.zum && <script is:inline src={`/muzei/${d.muzei}/vendor/openseadragon/openseadragon.min.js`}></script>}
 {d.zum && <script is:inline set:html={`window.RC_ZOOM=${json({src:d.zum.src,w:d.zum.width,h:d.zum.height,prefix:"/muzei/"+d.muzei+"/vendor/openseadragon/images/",sparks:d.zum.sparks||[]})};`}></script>}
 {d.zum && <script is:inline set:html={ZUM_JS}></script>}
 {meh && <script is:inline set:html={`window.RC_MEH=${json(meh)};window.RC_MEH_STROKI=${json(strokiMehanik('iskusstvo', mehAkt.map((m) => m.pole)))};`}></script>}
-{meh && <script is:inline src="../../assets/iskusstvo-mehaniki/obshchee.js"></script>}
-{mehAkt.map((m) => <script is:inline src={`../../assets/${m.js}`}></script>)}
+{meh && <script is:inline src={K + 'assets/iskusstvo-mehaniki/obshchee.js'}></script>}
+{mehAkt.map((m) => <script is:inline src={`${K}assets/${m.js}`}></script>)}
 {shtorka && <script is:inline set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
-{shtorka && <script is:inline src="../../assets/museum-firstlook.js"></script>}
+{shtorka && <script is:inline src={K + 'assets/museum-firstlook.js'}></script>}
 {sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d)}></script>}
-{sled && <script is:inline src="../../assets/rc-lichnyy-sled.js"></script>}
+{sled && <script is:inline src={K + 'assets/rc-lichnyy-sled.js'}></script>}
 </body>
 </html>
