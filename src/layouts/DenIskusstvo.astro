@@ -31,6 +31,7 @@ import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
 import { kartinaLd } from '../lib/razmetka.mjs';
+import { redakciyaLd, zhurnal } from '../lib/redakciya.mjs';
 // Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
 const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
@@ -42,7 +43,11 @@ const yazykiSsylki = hreflangi(Astro.url.pathname, import.meta.env.BASE_URL, Ast
 const s = (k: string) => stroka(lang.code, k);
 // Картина дня в разметке (Р937): VisualArtwork/Painting по обложке, Article — о ней (about по @id).
 const kartina = kartinaLd({ oblozhka: d.oblozhka, url: d.head.canonical, absolyut: (src: string) => new URL(src.replace(/^\//, ''), new URL(import.meta.env.BASE_URL, Astro.site)).href });
-const ldStatya = kartina ? { ...d.head.ld, about: { '@id': kartina['@id'] } } : d.head.ld;
+// Article без image, author и дат Google в карточку статьи не берёт: обложка, редакция (как в Base) и даты журнала дня.
+const zhLd = zhurnal(d.muzei, d.key);
+const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] }, image: kartina.image } : {}),
+  author: d.head.ld.author ?? redakciyaLd(new URL(import.meta.env.BASE_URL, Astro.site).href),
+  ...(zhLd ? { datePublished: d.head.ld.datePublished ?? zhLd.published, dateModified: d.head.ld.dateModified ?? zhLd.modified } : {}) };
 const tiflo = tifloDnya(d);
 const vspomni = vspomniOn();
 const uch = uchitelyuOn() ? uchitelyuDnya(d) : null;
