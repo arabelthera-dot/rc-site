@@ -24,18 +24,35 @@ export function pamyat(papka = 'src/data/perevod') {
   return out;
 }
 
-/** Строки словаря: [{ ru: RegExp, code: перевод }]. */
+/** Строки словаря: [{ ru: RegExp, code: перевод, proverka: { code: основа } }]. Ячейка «вставка~основа» (Р928): до ~ — написание,
+ *  которое подставляется в исходник, после ~ — основа, которую ищет проверка (язык с падежами меняет окончание). */
 export function slovar(fayl = 'src/data/perevod-slovar.tsv') {
   if (!fs.existsSync(fayl)) return [];
   const stroki = fs.readFileSync(fayl, 'utf8').split('\n').filter((s) => s && !s.startsWith('#'));
   const kody = stroki.shift().split('\t');
   return stroki.map((s) => {
     const kl = s.split('\t');
-    return Object.fromEntries(kody.map((c, i) => [c, c === 'ru' ? new RegExp(kl[i], 'u') : kl[i] ?? '']));
+    const proverka = {};
+    const out = Object.fromEntries(kody.map((c, i) => {
+      if (c === 'ru') return [c, new RegExp(kl[i], 'u')];
+      const [vstavka, osnova] = (kl[i] ?? '').split('~');
+      if (vstavka) proverka[c] = osnova || vstavka;
+      return [c, vstavka ?? ''];
+    }));
+    return { ...out, proverka };
   });
 }
 
-/** Подсказки: имя из словаря есть в русской строке, а его перевода нет в переводе. */
+/** Словарь музея (Р928): src/data/perevod-slovar-<музей>.tsv — обязательный: термин не там — строка переводится заново, язык не готов. */
+export const slovarMuzeya = (muzei) => slovar(`src/data/perevod-slovar-${muzei}.tsv`);
+
+/** Подсказки: имя из словаря есть в русской строке, а его перевода (основы, без учёта регистра) нет в переводе. */
 export function podskazki(slova, ru, perevod, code) {
-  return slova.filter((s) => s[code] && s.ru.test(ru) && !perevod.includes(s[code])).map((s) => s[code]);
+  const nizh = perevod.toLowerCase();
+  return slova.filter((s) => s[code] && s.ru.test(ru) && !nizh.includes((s.proverka?.[code] ?? s[code]).toLowerCase())).map((s) => s[code]);
+}
+
+/** Подстановка терминов словаря в русский кусок до переводчика (Р928): «Тройка» → «Troika», модель имя переносит как есть. */
+export function vstavit(slova, tekst, code) {
+  return slova.reduce((t, s) => (s[code] ? t.replace(new RegExp(s.ru.source, 'gu'), s[code]) : t), tekst);
 }
