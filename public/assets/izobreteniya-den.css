@@ -292,3 +292,6 @@
   [data-shablon="den-iskusstvo"] .hero-lead .wrap>*{max-width:100%}
   [data-shablon="den-iskusstvo"] .hero-lead h1{order:-1;margin-top:0}
 }
+/* Р928 п.8: ответ ставки не раньше ставки — факт и хвост пункта «Порядка» размыты до «Проверить» (POSLE_STAVKI_JS в DenIskusstvo.astro) */
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .posle-stavki{filter:blur(6px);user-select:none}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki details{pointer-events:none}

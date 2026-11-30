@@ -153,7 +153,7 @@ export const istochnikHtml = (src) => {
   });
   return n > 1 ? html.replace(/^Источник:/, 'Источники:') : html;
 };
-export const udarHtml = (u) => `<li${u.find ? ' class="find"' : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? 'Узнать подробнее'}</span><span class="c">Свернуть</span></span></span></summary>
+export const udarHtml = (u) => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? 'Узнать подробнее'}</span><span class="c">Свернуть</span></span></span></summary>
         <div class="det">
 ${u.det.map((p, i) => `          <p>${i === 0 && u.tag ? `<span class="tag">${u.tag}</span>` : ''}${p}</p>`).join('\n')}
           <p class="src-note">${istochnikHtml(u.src)}</p>${u.otryvok ? `

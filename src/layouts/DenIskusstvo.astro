@@ -22,7 +22,7 @@ import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
 import { yazyk, razobratPut, stroka, hreflangi, poUmolchaniyu } from '../lib/yazyki.mjs';
 import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
-import { dveMinuty } from '../lib/dve-minuty.mjs';
+import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
 import { tifloDnya } from '../lib/tifloopisanie.mjs';
@@ -44,6 +44,8 @@ const vspomni = vspomniOn();
 const uch = uchitelyuOn() ? uchitelyuDnya(d) : null;
 // Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
 const sled = lichnyySledOn();
+// Р928 п.8: «Моя коллекция» — кнопкой у героя, ведёт к блоку «Где увидеть вживую» (там отметка и список), если блок есть.
+const kolVid = sled && Boolean(vzhivuyuHtml(d));
 const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = museum.title_ru;
 const DEVIZ = museum.slogan_ru || museum.promise_ru;
@@ -69,7 +71,17 @@ const dm2 = dveMinuty(d, { bez });
 const faktyBloki = [d.fakty ?? []].flat();
 const kal = d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') };
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
-const faktyHtmlD = (b) => nePerevodit(faktyHtml(b), d.ne_perevodit);
+// Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
+const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
+const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b)), d.ne_perevodit);
+// Пункт «Порядка» с ответом ставки: до ответа размыт хвост после тире (событие узнаётся, ответ — нет), без тире — весь пункт.
+const porT = (t) => {
+  if (!d.stavka || !nazyvaetOtvet(t, d.stavka)) return t;
+  const i = t.indexOf(' — ');
+  return i > 0 ? `${t.slice(0, i)} <span class="posle-stavki">— ${t.slice(i + 3)}</span>` : `<span class="posle-stavki">${t}</span>`;
+};
+// Снимает размытие после «Проверить ставку»; ответ помнится в localStorage — после перезагрузки не прячется снова.
+const POSLE_STAVKI_JS = `(function(){var k='rc-stavka:'+location.pathname,h=document.documentElement;function ok(){h.classList.add('stavka-sdelana')}try{if(localStorage.getItem(k))ok()}catch(e){}if(!document.getElementById('stavka-proverit'))ok();document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#stavka-proverit')){ok();try{localStorage.setItem(k,'1')}catch(e){}}},true)})();`;
 const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => r.html)].map((h) => `\n${h}`).join('');
 const o = d.oblozhka;
 // Р928 п.7: у героя srcset до 1600 px — из файла не уже 1600. Обложка дня бывает уменьшенной копией того же холста
@@ -187,6 +199,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
     <div class="hero-btns">
       <button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>
       {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}
+      {kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">Моя коллекция</a>}
     </div>
   </div>
 </header>
@@ -305,7 +318,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <h2>{por.h2}</h2>
   {por.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={por.lead} /></p>}
   <p class="por-podskazka" style="color:var(--muted);font-size:14px">{s('iskPoryadokPodskazka')}</p>
-  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={p.t} /></span></button></li>)}</ol>
+  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={porT(p.t)} /></span></button></li>)}</ol>
   <button class="btn gold" id="por-proverit" type="button">{s('iskProveritPoryadok')}</button>
   <p id="por-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
@@ -436,7 +449,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <div class="slog">{DEVIZ}</div>
   {s('portalImya')} · {muzeyName}</div></footer>
 
-<script is:inline set:html={scoreJs(d)}></script>
+<script is:inline set:html={POSLE_STAVKI_JS}></script>
+<script is:inline set:html={scoreJs(d) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src={K + 'assets/museum-score.js'}></script>
 <script is:inline set:html={knopkiJs}></script>
 <script is:inline set:html={quizJs(d)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}

@@ -32,13 +32,13 @@
   var vz = d.getElementById('vzhivuyu'), moyo = vz && vz.querySelector('.ls-moyo');
   if (moyo) {
     var kn = moyo.querySelector('.ls-videl'), ta = moyo.querySelector('.ls-zametka'), st = moyo.querySelector('.ls-status'), kol = moyo.querySelector('.ls-kollekciya');
+    var pusto = kol.textContent; // «пока пуста» — из разметки, видна до первой отметки (Р928 п.8)
     var pokazat = function () {
       var z = moya();
       kn.setAttribute('aria-pressed', z.videl ? 'true' : 'false');
       kn.textContent = z.videl ? '✓ Видел подлинник' : 'Я видел подлинник';
       var vse = chitat().k, est = Object.keys(vse).filter(function (k) { return vse[k].videl; });
-      kol.hidden = !est.length;
-      kol.textContent = '';
+      kol.textContent = est.length ? '' : pusto;
       if (!est.length) return;
       kol.appendChild(d.createTextNode('Моя коллекция: ' + est.length + ' ' + plural(est.length, 'подлинник', 'подлинника', 'подлинников') + ' видел вживую'));
       est.slice(-12).forEach(function (k, i) {
