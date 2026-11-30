@@ -233,6 +233,10 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <div class="pazl-urovni" id="pazl-urovni" role="group" aria-label="Уровень пазла">{pzU.map((u) => <button type="button" class="btn ghost" data-n={u.n} aria-pressed={u.vybran ? 'true' : 'false'}>{u.imya}</button>)}</div>
   <div class="pazl-doska" id="pazl-doska" style={`--n:${pz.setka};aspect-ratio:${d.zum.width}/${d.zum.height}`}></div>
   <p id="pazl-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
+  {/* «Собрать вместе» (Р909 п.21): ход — ссылкой другу, без сервера; кнопку показывает iskusstvo-mehaniki.js */}
+  <div class="pazl-vmeste"><button type="button" class="btn ghost" id="pazl-vmeste" hidden>Собрать вместе — передать ход другу</button>
+  <input id="pazl-vmeste-url" type="text" readonly hidden aria-label="Ссылка на пазл для друга" />
+  <p id="pazl-vmeste-msg" role="status" aria-live="polite" hidden></p></div>
   <div id="pazl-itog" hidden><h3 style="color:var(--gold)">✦ {pz.t}</h3><p><Fragment set:html={pz.d} /></p></div>
 </div></section>)}
 {por && (<section class="block" id="poryadok"><div class="wrap">

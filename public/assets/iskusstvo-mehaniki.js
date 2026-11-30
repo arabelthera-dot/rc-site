@@ -1,6 +1,7 @@
 /* Механики дня искусства (Р889, ярус 1) — DenIskusstvo; данные из карточки дня в window.RC_MEH.
  * M-16 «Найди деталь» — поиск на холсте зума (window.RC_ZV — вьюер OpenSeadragon) с таймером; без мыши — сетка 3×3 зон.
- * M-130 «Собери пазл» — плитки холста меняются местами: тап/Enter по двум плиткам или перетаскивание; уровни 3×3/4×4/6×6 — кнопками.
+ * M-130 «Собери пазл» — плитки холста меняются местами: тап/Enter по двум плиткам или перетаскивание; уровни 3×3/4×4/6×6 — кнопками;
+ *   «Собрать вместе» — расклад передаётся другу ссылкой (#pazl=…), без сервера.
  * M-30 «Ставка до ответа» — выбор до рассказа, сверка после него.
  * Ярус 2: «Судьба героя» — кто изображён и что с ним было потом; карточки открываются по одной, точка героя — на холсте зума.
  *   (Шторка эскиз→полотно M-47 — общий движок museum-firstlook.js, не здесь.)
@@ -88,7 +89,7 @@
   /* ─ M-130 Пазл ─ три уровня 3×3 / 4×4 / 6×6 (Р909 п.20): кнопки #pazl-urovni пересобирают доску; баллы — один раз за день */
   var P = M.pazl, doska = $('pazl-doska');
   if (P && doska) {
-    var n, kl, poryadok, vybr, sobran, zachteno = false;
+    var n, kl, poryadok, vybr, sobran, zachteno = false, hody = 0, peredach = 0;
     var urovni = P.urovni || [{ n: P.setka, h2: P.h2 }];
     var risovat = function () {
       kl.forEach(function (b, mesto) {
@@ -101,23 +102,26 @@
       $('pazl-schet').textContent = 'На месте: ' + poryadok.filter(function (v, k) { return v === k; }).length + ' из ' + n * n;
     };
     var obmen = function (a, b) {
-      var t = poryadok[a]; poryadok[a] = poryadok[b]; poryadok[b] = t; vybr = null; risovat();
+      var t = poryadok[a]; poryadok[a] = poryadok[b]; poryadok[b] = t; vybr = null; hody++; risovat();
       if (!sobran && poryadok.every(function (v, k) { return v === k; })) {
         sobran = true;
         if (!zachteno) { zachteno = true; dat(['pazl', 15]); }
         doska.classList.add('sobran');
         $('pazl-itog').hidden = false;
+        if (peredach && $('pazl-vmeste-msg')) { $('pazl-vmeste-msg').textContent = 'Собрали вместе: ' + hody + ' ходов, передач ' + peredach + '.'; $('pazl-vmeste-msg').hidden = false; }
       }
     };
-    var sobrat = function (u) {
+    var sobrat = function (u, rasklad) {
       n = u.n; kl = []; poryadok = []; vybr = null; sobran = false;
+      if (!rasklad) { hody = 0; peredach = 0; if ($('pazl-vmeste-msg')) $('pazl-vmeste-msg').hidden = true; }
       doska.innerHTML = ''; doska.classList.remove('sobran'); doska.classList.toggle('melko', n >= 6);
       doska.style.setProperty('--n', n);
       if ($('pazl-h2') && u.h2) $('pazl-h2').textContent = u.h2;
       $('pazl-itog').hidden = true;
       for (var i = 0; i < n * n; i++) poryadok.push(i);
       // перемешивание Фишера–Йетса; собранный с первого раза расклад перемешивается заново
-      do { for (var j = poryadok.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = poryadok[j]; poryadok[j] = poryadok[r]; poryadok[r] = t; } }
+      if (rasklad) poryadok = rasklad.slice();
+      else do { for (var j = poryadok.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = poryadok[j]; poryadok[j] = poryadok[r]; poryadok[r] = t; } }
       while (poryadok.every(function (v, k) { return v === k; }));
       poryadok.forEach(function (x, mesto) {
         var b = document.createElement('button');
@@ -141,7 +145,45 @@
         sobrat(urovni[i]);
       });
     });
-    sobrat(urovni.filter(function (u) { return u.vybran; })[0] || urovni[0]);
+    /* «Собрать вместе» (Р909 п.21, образец — Google Arts & Culture Puzzle Party): без своего сервера — ход передаётся ссылкой.
+     * Расклад зашит в адрес после #: #pazl=<n>.<плитки base36>.<ходы>.<передачи>; друг открывает ссылку на своём телефоне и
+     * продолжает с того же места. Адрес после # браузер на сервер не шлёт — сайт остаётся статическим. */
+    var urovenN = function (k) { return urovni.filter(function (u) { return u.n === k; })[0]; };
+    var kod = function () { return n + '.' + poryadok.map(function (v) { return v.toString(36); }).join('') + '.' + hody + '.' + (peredach + 1); };
+    var izKoda = function (h) {
+      var m = /^#pazl=(\d)\.([0-9a-z]+)\.(\d{1,5})\.(\d{1,4})$/.exec(h || ''), u = m && urovenN(Number(m[1]));
+      if (!u || m[2].length !== u.n * u.n) return null;
+      var r = m[2].split('').map(function (c) { return parseInt(c, 36); });
+      if (r.slice().sort(function (a, b) { return a - b; }).some(function (v, k) { return v !== k; })) return null; // не перестановка — ссылка битая
+      return { u: u, r: r, hody: Number(m[3]), peredach: Number(m[4]) };
+    };
+    var vybratKnopku = function (k) { Array.prototype.forEach.call(knopki, function (x) { x.setAttribute('aria-pressed', Number(x.dataset.n) === k ? 'true' : 'false'); }); };
+    var vm = $('pazl-vmeste'), vmMsg = $('pazl-vmeste-msg');
+    var soobshchit = function (t) { if (vmMsg) { vmMsg.textContent = t; vmMsg.hidden = false; } };
+    if (vm) {
+      vm.hidden = false;
+      vm.addEventListener('click', function () {
+        var url = location.origin + location.pathname + '#pazl=' + kod();
+        var naMeste = poryadok.filter(function (v, k) { return v === k; }).length;
+        var tekst = 'Собираем пазл вместе: на месте ' + naMeste + ' из ' + n * n + '. Твой ход.';
+        if (navigator.share) { navigator.share({ title: document.title, text: tekst, url: url }).catch(function () {}); return; }
+        var pole = $('pazl-vmeste-url');
+        if (pole) { pole.value = url; pole.hidden = false; pole.select(); }
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { soobshchit('Ссылка скопирована — отправьте её другу: он продолжит с этого места.'); }, function () {});
+        else soobshchit('Скопируйте ссылку и отправьте другу: он продолжит с этого места.');
+      });
+    }
+    var prinyat = function () {
+      var z = izKoda(location.hash);
+      if (!z) return false;
+      vybratKnopku(z.u.n); sobrat(z.u, z.r); hody = z.hody; peredach = z.peredach;
+      soobshchit('Вам передали пазл: ходов сделано ' + hody + ', передач ' + peredach + '. Ваш ход.');
+      if (poryadok.every(function (v, k) { return v === k; })) { sobran = true; doska.classList.add('sobran'); $('pazl-itog').hidden = false; }
+      $('pazl').scrollIntoView();
+      return true;
+    };
+    window.addEventListener('hashchange', prinyat);
+    if (!prinyat()) sobrat(urovni.filter(function (u) { return u.vybran; })[0] || urovni[0]);
   }
 
   /* ─ M-30 Ставка до ответа ─ */

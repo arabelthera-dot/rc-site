@@ -95,3 +95,7 @@
 .pazl-urovni .btn{padding:8px 14px;font-size:14px}
 .pazl-urovni .btn[aria-pressed="true"]{background:var(--gold-g);color:var(--gold);border-color:var(--gold)}
 .pazl-doska.melko{gap:1px}
+.pazl-vmeste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
+.pazl-vmeste .btn{padding:8px 14px;font-size:14px}
+.pazl-vmeste input{flex:1 1 260px;min-width:0;padding:8px 10px;font-size:13px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+.pazl-vmeste p{flex-basis:100%;margin:0;color:var(--gold);font-size:14px}
