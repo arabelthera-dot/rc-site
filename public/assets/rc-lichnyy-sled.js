@@ -161,7 +161,7 @@
     var box = karty[igra];
     if (!box) {
       box = d.createElement('div'); box.className = 'ls-karta';
-      box.innerHTML = '<img class="ls-karta-img" alt="" loading="lazy" decoding="async"><div class="ls-karta-t"><span class="ls-karta-k">Моя картина дня · </span>'
+      box.innerHTML = '<img class="ls-karta-img" alt="" decoding="async"><div class="ls-karta-t"><span class="ls-karta-k">Моя картина дня · </span>'
         + '<b class="ls-karta-chto"></b><span class="ls-karta-gde"></span><span class="ls-karta-itog"></span>'
         + '<span class="ls-karta-knopki"><button type="button" class="btn gold ls-karta-otpr">Отправить другу</button><span class="ls-karta-st" role="status" aria-live="polite"></span></span></div>';
       box.querySelector('img').src = K.src;
