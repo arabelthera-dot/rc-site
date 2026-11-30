@@ -22,6 +22,7 @@ import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
 import { yazyk, razobratPut, stroka } from '../lib/yazyki.mjs';
 import { dveMinuty } from '../lib/dve-minuty.mjs';
+import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
 import { tifloDnya } from '../lib/tifloopisanie.mjs';
 const { d, museum } = Astro.props;
@@ -70,6 +71,8 @@ const por = d.poryadok;
 // M-135 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками
 // M-137 «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор
 const sr = d.sravnenie, srRu = sr && (d.zum ? { src: d.zum.src, width: d.zum.width, height: d.zum.height } : { src: o.src, width: o.width, height: o.height });
+// Р909 п.32: рамка «Русские первые» — даты обеих работ, разница лет и ссылки музеев машиной из полей дня (src/lib/russkie-pervye.mjs); под флагом
+const srP = sr && russkiePervyeOn() ? russkiePervye(d) : null, srPervye = srP && !srP.oshibka ? srP : null;
 const km = d.kompoziciya, kmH = d.zum ? Math.round(1000 * d.zum.height / d.zum.width) : 1000;
 const kmPt = (t) => t.map(([x, y]) => `${Math.round(x * 1000)},${Math.round(y * kmH)}`).join(' ');
 const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="${kmH - 12}"/>`
@@ -286,8 +289,12 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 </div></section>)}
 {shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
 {sr && (<section class="block" id="sravnenie"><div class="wrap">
-  <div class="kicker">{sr.kicker || s('iskSravnenie')}</div>
+  <div class="kicker">{srPervye ? s('iskRusskiePervye') : sr.kicker || s('iskSravnenie')}</div>
   <h2>{sr.h2}</h2>
+  {srPervye && (<div class="sr-pervye" data-raznica={srPervye.raznica}>
+    <p class="sr-pervye-gody"><span><b>{srPervye.ru.god}</b> {srPervye.ru.chto}</span><span class="sr-pervye-na">{srPervye.na}</span><span><b>{srPervye.zapad.god}</b> {srPervye.zapad.chto}</span></p>
+    <p class="sr-pervye-dok">{s('iskDokazatelstvo')}<a href={srPervye.ru.href} rel="noopener" target="_blank">{srPervye.ru.muzei}</a> — {srPervye.ru.god}; <a href={srPervye.zapad.href} rel="noopener" target="_blank">{srPervye.zapad.muzei}</a> — {srPervye.zapad.god}.</p>
+  </div>)}
   {sr.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={sr.lead} /></p>}
   <div class="sr-para">
     <figure class="sr-k sr-ru"><img src={srRu.src} width={srRu.width} height={srRu.height} loading="lazy" decoding="async" alt={o?.alt ?? sr.h2} data-source={o?.data_source} data-license={o?.license}><figcaption><Fragment set:html={o?.podpis ?? ''} /></figcaption></figure>
