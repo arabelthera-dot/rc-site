@@ -572,7 +572,8 @@ export default function fullPages() {
               .map((l) => /\bhref=["']([^"'?#]+\.css)/i.exec(l[0])?.[1]).filter((h) => h && !/^(?:https?:)?\/\//.test(h) && !/fonts\.css$/.test(h))
               .map((h) => path.join('public', h.startsWith('/') ? h.replace(/^\/(?:rc-site\/)?/, '') : path.posix.join('muzei', museum, h)))
               .filter((fp) => fp.startsWith('public' + path.sep) && fs.existsSync(fp)).map((fp) => [fp, fs.readFileSync(fp, 'utf8')]);
-            const ownCss = ownCssFiles.map(([, css]) => css).join('\n');
+            // rc-dizayn.css — только объявления --shrift-* всех гарнитур, правил font-family в нём нет: не в счёт (Р928 п.7).
+            const ownCss = ownCssFiles.filter(([fp]) => !/rc-dizayn\.css$/.test(fp)).map(([, css]) => css).join('\n');
             // Шрифт блока «Поддержать» (museum-support.js: Inter или Playfair Display) — тоже инлайном, иначе
             // движок докачивает весь fonts.css (48 КБ) после загрузки.
             const fams = [...new Set([...usedFamilies(html + '\n' + ownCss), ...(/museum-support\.js/.test(html) ? ['Inter', 'Playfair Display'] : [])])];

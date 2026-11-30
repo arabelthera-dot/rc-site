@@ -72,6 +72,10 @@ const kal = d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') };
 const faktyHtmlD = (b) => nePerevodit(faktyHtml(b), d.ne_perevodit);
 const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => r.html)].map((h) => `\n${h}`).join('');
 const o = d.oblozhka;
+// Р928 п.7: у героя srcset до 1600 px — из файла не уже 1600. Обложка дня бывает уменьшенной копией того же холста
+// (01-01: 600 px, зум — 2000 px): тогда в <img> героя идёт файл зума, если соотношение сторон то же (±2 %).
+const heroImg = o && d.zum && d.zum.width > o.width && Math.abs(d.zum.height / d.zum.width - o.height / o.width) < 0.02 * o.height / o.width
+  ? { src: d.zum.src, width: d.zum.width, height: d.zum.height } : o && { src: o.src, width: o.width, height: o.height };
 const chrome = chromeJs(d, muzeyName);
 // Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — у каждой свой файл public/assets/iskusstvo-mehaniki/<поле>.js и .css;
 // номер и файлы — реестр src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs), строки — src/data/stroki-mehanik/ru.json (Р902)
@@ -152,7 +156,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 
 {o && (<figure class="hero-fig" id="hero">
 <div class={['hero-scene', o.klass, 'fit-full'].filter(Boolean).join(' ')} data-oblozhka={o.celikom ? 'celikom' : undefined}>
-  <img class="scene" src={o.src} width={o.width} height={o.height} alt={o.alt} fetchpriority="high" decoding="async" data-source={o.data_source} data-license={o.license} aria-describedby={o.opisanie_dlinnoe ? opisanieId(o.src) : undefined}>
+  <img class="scene" src={heroImg.src} width={heroImg.width} height={heroImg.height} sizes="(max-width: 1100px) 100vw, 1100px" alt={o.alt} fetchpriority="high" decoding="async" data-source={o.data_source} data-license={o.license} aria-describedby={o.opisanie_dlinnoe ? opisanieId(o.src) : undefined}>
 </div>
 <figcaption class="scene-caption">
   <div class="wrap">
