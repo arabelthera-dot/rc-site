@@ -17,7 +17,10 @@ import { titleVkladki } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
+// Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
+import { tifloDnya } from '../lib/tifloopisanie.mjs';
 const { d, museum } = Astro.props;
+const tiflo = tifloDnya(d);
 const vspomni = vspomniOn();
 const rolik = rolikRyadom(d.video);
 const muzeyName = museum.title_ru;
@@ -119,6 +122,10 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   </div>
 </figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o)} />}
 </figure>)}
+{tiflo && (<div class="wrap"><details class="deepd" id="tiflo" style="margin-top:14px"><summary>Аудиоописание картины для незрячих</summary>
+  {tiflo.mp3 && <audio controls preload="none" src={tiflo.mp3} aria-label="Аудиоописание картины" style="width:100%;margin:10px 0"></audio>}
+  {tiflo.tekst.map((x) => <p>{x}</p>)}
+</details></div>)}
 
 <header class="hero-lead">
   <div class="wrap">
