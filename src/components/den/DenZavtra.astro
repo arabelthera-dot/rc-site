@@ -4,6 +4,7 @@
 // Намёк на завтра (дата + название + хук + ссылка, Сергей 17.10) свёрстан и в HTML — виден без JS,
 // движок заменяет блок своим (с «открытыми днями»). Завтра у датированного музея — календарный +1
 // (как в движке: нет карточки на эту дату — намёка нет), у недатированного — следующая запись.
+import { godNameka } from '../../lib/kalendar-v2.mjs';
 interface Day { key: string; title: string; year?: string | number; hook?: string }
 // mark=false — дата без карточки («День готовится»): движок не отмечает её открытым днём, намёк на завтра — из вёрстки.
 interface Props { museum: string; day: string; dated: boolean; days: Day[]; when: (key: string) => string; mark?: boolean }
@@ -18,6 +19,9 @@ const p1 = dated ? plusOne(day) : undefined;
 const nk = dated ? (p1 === '02-29' && !days.some((x) => x.key === '02-29') ? '03-01' : p1) : days.map((x) => x.key).sort().find((k) => k > day);
 const nx = nk ? days.find((x) => x.key === nk) : undefined;
 const href = nx && `${base}muzei/${museum}/den/${nx.key}/`;
+// Год в скобках — год картины из календаря v2 (у искусства d.year — год рождения художника), src/lib/kalendar-v2.mjs.
+const god = nx && godNameka(museum, nx.key, nx.year, nx.title);
+const imya = nx && (/«/.test(nx.title) ? nx.title : `«${nx.title}»`);
 ---
 <section class="block" id="return" aria-labelledby="rt-title">
   {nx && (
@@ -25,7 +29,7 @@ const href = nx && `${base}muzei/${museum}/den/${nx.key}/`;
       <h2 id="rt-title">Вернись завтра</h2>
       <div class="rt-part">
         <div class="rt-lbl">{dated ? `Завтра, ${when(nx.key)}` : `Завтра — ${when(nx.key).replace('День', 'день')}`}</div>
-        <p><a href={href}>«{nx.title}»</a>{nx.year && <span> ({nx.year})</span>}</p>
+        <p><a href={href}>{imya}</a>{god && <span> ({god})</span>}</p>
         {nx.hook && <p class="rt-hook">{nx.hook}</p>}
       </div>
     </div>
