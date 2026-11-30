@@ -3,7 +3,7 @@
  *   «Собрать вместе» (Р909 п.21) — расклад передаётся другу ссылкой (#pazl=…), без сервера; только при кнопке #pazl-vmeste (флаг PUBLIC_PAZL_VMESTE).
  * Общее (RC_MEH, $, award, строки) — obshchee.js; номер механики — src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs). */
 (function () {
-  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s;
+  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s, itog = H.itog;
 
   /* ─ Пазл ─ */
   var P = M.pazl, doska = $('pazl-doska');
@@ -27,6 +27,7 @@
         if (!zachteno) { zachteno = true; dat(['pazl', 15]); }
         doska.classList.add('sobran');
         $('pazl-itog').hidden = false;
+        itog('pazl', true, 'pazl');
         if (peredach && $('pazl-vmeste-msg')) { $('pazl-vmeste-msg').textContent = s('pazl.vmeste-sobrali', { n: hody, m: peredach }); $('pazl-vmeste-msg').hidden = false; }
       }
     };

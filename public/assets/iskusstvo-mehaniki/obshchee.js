@@ -8,6 +8,12 @@
     M: window.RC_MEH || {},
     $: function (id) { return document.getElementById(id); },
     dat: function (k) { if (typeof window.award === 'function') window.award(k[0], k[1]); },
+    // итог игры — событие rc-igra для «Моей картины дня» (rc-lichnyy-sled.js); только при data-rc-lichnyy на <html>
+    itog: function (igra, pobeda, id) {
+      if (!document.documentElement.hasAttribute('data-rc-lichnyy')) return;
+      var el = document.getElementById(id);
+      document.dispatchEvent(new CustomEvent('rc-igra', { detail: { e: pobeda ? 'vyigral' : 'proigral', igra: igra, el: el && el.closest('section') || el } }));
+    },
     s: function (k, v) {
       var t = S[k];
       if (t == null) return k;
