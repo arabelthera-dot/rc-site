@@ -26,7 +26,7 @@ import { dveMinuty } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
 import { tifloDnya } from '../lib/tifloopisanie.mjs';
-// Блок «Учителю» (Р909 п.18): 3 вопроса, возраст, план на 15 минут — собирает src/lib/uchitelyu.mjs из полей дня, после «Итога дня».
+// Блок «Учителю» (Р909 п.18): 3 вопроса, возраст, план урока на 45 минут по этапам — собирает src/lib/uchitelyu.mjs из полей дня, после «Итога дня».
 import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
@@ -393,13 +393,13 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 </section>}<Fragment set:html={posle('result')} />
 {uch && (<section class="block" id="uchitelyu"><div class="wrap">
   <div class="kicker">Учителю</div>
-  <h2>Урок на 15 минут: {d.lead.h1}</h2>
+  <h2>Урок на 45 минут: {d.lead.h1}</h2>
   <p style="color:var(--muted);max-width:62ch">Возраст — {uch.vozrast.klassy}, {uch.vozrast.let}. Нужны экран и эта страница; всё, что ниже, — из материалов дня.{uch.vozrast.zametka && ` ${uch.vozrast.zametka}`}</p>
   <h3>Три вопроса классу</h3>
   <ol class="udary">{uch.voprosy.map((v) => <li><details><summary><span>{v.q}<span class="more-lbl"><span class="o">Ответ для учителя</span><span class="c">Свернуть</span></span></span></summary>
     <div class="det">{v.varianty && <p>Варианты: {v.varianty.join(' · ')}.</p>}<p>{v.otvet}</p></div></details></li>)}</ol>
   <h3>План урока</h3>
-  <ol class="uch-plan" style="max-width:62ch;padding-left:1.2em">{uch.plan.map((x) => <li style="margin:.6em 0"><b>{x.s}–{x.po} мин · {x.t}.</b> {x.chto}{x.citata && <blockquote class="fakt-otryvok">{x.citata}</blockquote>}{x.spisok && <ul>{x.spisok.map((f) => <li>{f}</li>)}</ul>}</li>)}</ol>
+  <ol class="uch-plan" style="max-width:62ch;padding-left:1.2em">{uch.plan.map((x) => <li style="margin:.6em 0"><b>{x.s}–{x.po} мин · {x.etap} · {x.t}.</b> {x.chto}{x.citata && <blockquote class="fakt-otryvok">{x.citata}</blockquote>}{x.spisok && <ul>{x.spisok.map((f) => <li>{f}</li>)}</ul>}</li>)}</ol>
 </div></section>)}
 
 {sled && <Fragment set:html={vzhivuyuHtml(d) + oboiHtml(d)} />}
