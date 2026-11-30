@@ -1,0 +1,36 @@
+---
+// Р928: день музея на другом языке — /<код>/muzei/<музей>/den/ММ-ДД/. Строится только для музеев из MUZEI_S_PEREVODOM
+// и только на языки, прошедшие машинную проверку (_gotovo: без пустых строк, без кириллицы, все термины словаря музея,
+// scripts/perevod-dnya.mjs). Карточка та же, что у русской страницы; строки перевода ставятся по своим путям
+// (perevodimyeStroki: «razdely.0.html» …), чего в переводе нет — остаётся из карточки.
+// Как в мире: отдельный адрес на язык с подпапкой и пометками hreflang — Google Search Central «Localized versions».
+import { getCollection } from 'astro:content';
+import DenIskusstvo from '../../../../../layouts/DenIskusstvo.astro';
+import { kartochki } from '../../../../../lib/dni-shablon.mjs';
+import { MUZEI_S_PEREVODOM, putNaYazyke } from '../../../../../lib/yazyki.mjs';
+import { PAPKA_DNYA, chitat } from '../../../../../lib/perevod-papki.mjs';
+
+const SHABLONY_DNYA = { iskusstvo: DenIskusstvo };
+
+export async function getStaticPaths() {
+  const museums = await getCollection('museums');
+  return kartochki().filter((k) => k.adres === 'den' && MUZEI_S_PEREVODOM.includes(k.muzei)).flatMap((k) => {
+    const fayl = chitat(PAPKA_DNYA, `${k.muzei}-${k.key}`) ?? {};
+    return Object.keys(fayl._gotovo ?? {}).filter((code) => code !== 'ru' && fayl[code]).map((code) => {
+      const d = structuredClone(k);
+      for (const [put, tekst] of Object.entries(fayl[code])) {
+        const chasti = put.split('.'), last = chasti.pop();
+        const kuda = chasti.reduce((o, c) => (o == null ? o : o[c]), d);
+        if (kuda != null && typeof kuda[last] === 'string' && tekst) kuda[last] = tekst;
+      }
+      return { params: { yazyk: code, slug: k.muzei, key: k.key }, props: { d, m: museums.find((x) => x.id === k.muzei)?.data } };
+    });
+  });
+}
+const { d, m } = Astro.props;
+const { yazyk } = Astro.params;
+const adres = new URL(putNaYazyke(`muzei/${d.muzei}/den/${d.key}/`, yazyk, import.meta.env.BASE_URL), Astro.site).href;
+const den = d.head ? { ...d, head: { ...d.head, canonical: adres, og: d.head.og ? { ...d.head.og, url: adres } : d.head.og } } : d;
+const ShablonDnya = SHABLONY_DNYA[d.muzei];
+---
+<ShablonDnya d={den} museum={m} />
