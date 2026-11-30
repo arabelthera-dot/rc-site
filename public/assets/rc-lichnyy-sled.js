@@ -72,8 +72,8 @@
   var img = new Image(), gotova = false, zhdut = [];
   img.decoding = 'async';
   img.onload = function () { gotova = true; zhdut.forEach(function (f) { f(); }); zhdut = []; };
-  img.src = K.src;
-  function sImg(f) { if (gotova) f(); else zhdut.push(f); }
+  // Подлинник грузится при первой нужде, не при открытии страницы (web.dev/articles/lazy-loading-images).
+  function sImg(f) { if (gotova) f(); else { zhdut.push(f); if (!img.src) img.src = K.src; } }
 
   // Размер экрана телефона в пикселях; на компьютере — портрет 1179×2556 (обычный телефон).
   function razmer() {
@@ -131,7 +131,13 @@
     });
     pod.addEventListener('click', function () { if (fajl) navigator.share({ files: [fajl], title: K.chto }).catch(function () {}); });
     sohr.addEventListener('click', function (ev) { if (!url0) ev.preventDefault(); });
-    sImg(function () { oboi.hidden = false; risovat('vsya'); });
+    var pokazOboi = function () { sImg(function () { oboi.hidden = false; risovat('vsya'); }); };
+    // Обои ниже первого экрана — подлинник тянем, когда до блока 600px.
+    var ryadom = oboi.parentNode;
+    if (w.IntersectionObserver && ryadom) {
+      var io = new IntersectionObserver(function (z) { if (z.some(function (x) { return x.isIntersecting; })) { io.disconnect(); pokazOboi(); } }, { rootMargin: '600px 0px' });
+      io.observe(ryadom);
+    } else pokazOboi();
   }
 
   /* ─ п.25 «Моя картина дня» после игры ─ */
