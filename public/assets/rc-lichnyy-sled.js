@@ -132,8 +132,9 @@
     pod.addEventListener('click', function () { if (fajl) navigator.share({ files: [fajl], title: K.chto }).catch(function () {}); });
     sohr.addEventListener('click', function (ev) { if (!url0) ev.preventDefault(); });
     var pokazOboi = function () { sImg(function () { oboi.hidden = false; risovat('vsya'); }); };
-    // Обои ниже первого экрана — подлинник тянем, когда до блока 600px.
-    var ryadom = oboi.parentNode;
+    // Обои ниже первого экрана — подлинник тянем, когда до блока 600px. Сами обои скрыты (нет размера),
+    // а родитель — весь <main>, он «рядом» всегда; поэтому смотрим на соседний блок перед обоями.
+    var ryadom = oboi.previousElementSibling || oboi.parentNode;
     if (w.IntersectionObserver && ryadom) {
       var io = new IntersectionObserver(function (z) { if (z.some(function (x) { return x.isIntersecting; })) { io.disconnect(); pokazOboi(); } }, { rootMargin: '600px 0px' });
       io.observe(ryadom);
