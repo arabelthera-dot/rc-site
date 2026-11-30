@@ -2,7 +2,7 @@
  * «Найди деталь» — поиск на холсте зума (window.RC_ZV — вьюер OpenSeadragon) с таймером; без мыши — сетка 3×3 зон.
  * Общее (RC_MEH, $, award, строки) — obshchee.js; номер механики — src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs). */
 (function () {
-  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s;
+  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s, itog = H.itog;
 
   /* ─ Найди деталь ─ */
   var D = M.detali;
@@ -39,6 +39,7 @@
         ? s('detali.vse', { bally: celi.length * 5 })
         : s('detali.vremya', { n: g.found.length, m: celi.length });
       $('gstart').textContent = s('detali.snova');
+      itog('detali', pobeda, 'gres');
     };
     $('gstart').addEventListener('click', function () {
       var v = window.RC_ZV;
