@@ -10,83 +10,8 @@
 #zcard p{font-size:13.5px;line-height:1.5}
 #zcard .x{position:absolute;top:7px;right:12px;font-size:17px;opacity:.6;cursor:pointer}
 #zhint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:15;background:rgba(18,21,28,.85);border:1px solid var(--line);border-radius:20px;padding:6px 15px;font-size:12px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
-/* Механики яруса 1 (iskusstvo-mehaniki.js): M-16 найди деталь, M-130 пазл, M-30 ставка */
-#gamebar{position:absolute;top:10px;left:10px;right:10px;z-index:25;display:none;justify-content:space-between;align-items:center;gap:10px;background:rgba(18,21,28,.92);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
-#gamebar .tm{color:var(--gold);font-size:16px;min-width:44px;text-align:right}
+/* Обвод найденной точки — общий для «Найди деталь» и «Судьбы героя» (iskusstvo-mehaniki/detali.js, sudba.js) */
 .ring{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ffdf70;box-shadow:0 0 18px 4px rgba(212,175,55,.8);pointer-events:none}
-#gkbd{padding:14px 0}
-#gkbd select{margin-left:6px;padding:6px;border-radius:8px}
-.gkbd-zony{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;max-width:520px}
-.gkbd-zony .btn{font-size:13px;padding:8px}
-.pazl-doska{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);gap:2px;max-width:720px;width:100%;background:var(--line);border-radius:10px;overflow:hidden;margin:14px 0 8px}
-.pz{border:0;padding:0;cursor:pointer;background-repeat:no-repeat;outline-offset:-3px;transition:filter .2s}
-.pz.vybran{outline:3px solid var(--gold);filter:brightness(1.15)}
-.pz:focus-visible{outline:3px solid #ffdf70}
-.pazl-doska.sobran{gap:0}
-.pazl-doska.sobran .pz{cursor:default}
-.stavka-varianty{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.stavka-varianty .btn.vybran{background:var(--gold-g);color:var(--gold);border-color:var(--gold)}
-.stavka-varianty .btn:disabled{cursor:default;opacity:.85}
-/* Ярус 2 (Р889): шторка эскиз→полотно M-47 (museum-firstlook.js), судьба героя (iskusstvo-mehaniki.js) */
+/* Шторка эскиз→полотно M-47 (museum-firstlook.js); стили механик — public/assets/iskusstvo-mehaniki/<поле>.css */
 #shtorka{--fl-accent:var(--gold);--fl-line:var(--line)}
 #shtorka .fl-eyebrow{color:var(--gold)}
-.sudba-geroi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.sudba-geroi .btn[aria-selected="true"]{background:var(--gold-g);color:var(--gold);border-color:var(--gold)}
-.sudba-kto{color:var(--muted);max-width:62ch}
-.sudba-lenta{list-style:none;padding:0;margin:14px 0 6px;max-width:680px;counter-reset:sk}
-.sudba-k{position:relative;padding:10px 14px 12px 44px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:rgba(233,227,211,.04);counter-increment:sk}
-.sudba-k::before{content:counter(sk);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:12px;line-height:22px;text-align:center}
-.sudba-k b{display:block;color:var(--gold);font-size:13px;letter-spacing:.04em;margin-bottom:3px}
-.sudba-k.nov{animation:sudba-in .45s ease}
-@keyframes sudba-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.sudba-k.nov{animation:none}}
-/* M-134 «Расставь по порядку» (iskusstvo-mehaniki.js) */
-.por-spisok{list-style:none;padding:0;margin:14px 0 10px;max-width:680px;counter-reset:pk}
-.por-p{counter-increment:pk;margin-bottom:8px}
-.por-b{position:relative;display:block;width:100%;text-align:left;padding:10px 14px 12px 44px;border:1px solid var(--line);border-radius:12px;background:rgba(233,227,211,.04);color:inherit;font:inherit;cursor:grab;touch-action:manipulation}
-.por-b::before{content:counter(pk);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:12px;line-height:22px;text-align:center}
-.por-b:focus-visible{outline:3px solid #ffdf70}
-.por-p.vybran .por-b{border-color:var(--gold);background:var(--gold-g)}
-.por-p.verno .por-b{border-color:#6fbf73}
-.por-p.neverno .por-b{border-color:#c0574f}
-.por-kogda{display:block;color:var(--gold);font-size:13px;letter-spacing:.04em;margin-bottom:3px}
-.por-spisok.gotov .por-b{cursor:default}
-.por-kogda[hidden]{display:none}
-
-/* M-29 «Композиция» — схема поверх полотна (iskusstvo-mehaniki.js); без скрипта видны все слои */
-.km-sloi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.km-sloi button[aria-pressed="true"]{background:var(--gold-g);border-color:var(--gold);color:var(--gold)}
-.km-holst{position:relative;max-width:820px;width:100%;border-radius:10px;overflow:hidden}
-.km-holst img{display:block;width:100%;height:100%;object-fit:cover}
-.km-holst svg{position:absolute;inset:0;width:100%;height:100%}
-.km-g{fill:none;stroke:#ffdf70;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:opacity .3s;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
-.km-g polygon,.km-g circle{fill:rgba(255,223,112,.14)}
-.km-g polyline{stroke-dasharray:14 8}
-.km-js .km-g{opacity:0;pointer-events:none}
-.km-js .km-g.on{opacity:1;pointer-events:visiblePainted;cursor:pointer}
-.km-g.akcent{stroke:#fff}
-.km-js .km-t{display:none}
-.km-js .km-t.on{display:block}
-.km-t.akcent{border-left:3px solid var(--gold);padding-left:10px}
-@media (prefers-reduced-motion:reduce){.km-g{transition:none}}
-
-/* «Сравнение с мировой живописью» (iskusstvo-mehaniki.js): две картины рядом, вопрос, разбор после ответа; без скрипта разбор виден */
-.sr-para{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:14px 0 6px}
-@media (max-width:640px){.sr-para{grid-template-columns:1fr}}
-.sr-k{margin:0}
-.sr-k img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;background:#000;border-radius:10px}
-.sr-k figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
-.sr-ru img{outline:2px solid var(--gold);outline-offset:-2px}
-.sr-lic{display:block;font-size:12px;opacity:.85}
-.sr-vopros{margin:18px 0 8px}
-.sr-varianty{display:flex;flex-direction:column;gap:8px;max-width:680px;margin-bottom:12px}
-.sr-varianty .btn{text-align:left;white-space:normal}
-.sr-varianty .btn:disabled{cursor:default;opacity:.85}
-.sr-varianty .btn.verno{border-color:#6fbf73;background:rgba(111,191,115,.14);opacity:1}
-.sr-varianty .btn.neverno{border-color:#c0574f;background:rgba(192,87,79,.14)}
-.sr-razbor{max-width:680px;border-left:3px solid var(--gold);padding-left:14px}
-.sr-itog{color:var(--gold);font-weight:600}
-.sr-itog:empty{display:none}
-.sr-src{font-size:12.5px;color:var(--muted)}
-.sr-js .sr-razbor{display:none}
-.sr-js .sr-razbor.on{display:block}
