@@ -2,7 +2,7 @@
  * «Ставка до ответа» — выбор до рассказа, сверка после него.
  * Общее (RC_MEH, $, award, строки) — obshchee.js; номер механики — src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs). */
 (function () {
-  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s;
+  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s, itog = H.itog;
 
   /* ─ Ставка до ответа ─ */
   var S = M.stavka, sv = $('stavka-varianty');
@@ -24,6 +24,7 @@
       $('stavka-otvet').hidden = false;
       $('stavka-otvet').querySelector('b').textContent = ok ? s('stavka.da') : s('stavka.net', { v: S.varianty[S.verno] });
       this.hidden = true;
+      itog('stavka', ok, 'stavka-sverka');
     });
   }
 })();

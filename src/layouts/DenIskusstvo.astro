@@ -6,7 +6,7 @@
 // «к каждому дню года — событие русской живописи». Игра — «найди деталь» (2D, по имени), 3D и «первенства» нет.
 // Вид — только общие файлы: fonts.css, izobreteniya-den.css, fakty-dnya.css; своих <style> нет.
 // Порядок: обложка → hero-lead → stamp → daynav → story → факты (10 + 5) → ролик → аудиогид → игра (если есть) →
-// кадры → викторина → итог → источники → календарь → куда дальше → подвал. Дальше страницу ведёт конвейер src/integrations/full-pages.mjs.
+// раскраска (если собрана, src/lib/raskraska.mjs) → кадры → викторина → итог → источники → календарь → куда дальше → подвал. Дальше страницу ведёт конвейер src/integrations/full-pages.mjs.
 import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
@@ -22,14 +22,23 @@ import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
 import { yazyk, razobratPut, stroka } from '../lib/yazyki.mjs';
 import { dveMinuty } from '../lib/dve-minuty.mjs';
+import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
 import { tifloDnya } from '../lib/tifloopisanie.mjs';
+// Блок «Учителю» (Р909 п.18): 3 вопроса, возраст, план на 15 минут — собирает src/lib/uchitelyu.mjs из полей дня, после «Итога дня».
+import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
+import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
+import { raskraskaDnya } from '../lib/raskraska.mjs';
+// Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
 const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
 const lang = yazyk(razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code);
 const s = (k: string) => stroka(lang.code, k);
 const tiflo = tifloDnya(d);
 const vspomni = vspomniOn();
+const uch = uchitelyuOn() ? uchitelyuDnya(d) : null;
+// Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
+const sled = lichnyySledOn();
 const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = museum.title_ru;
 const DEVIZ = museum.slogan_ru || museum.promise_ru;
@@ -61,8 +70,13 @@ const o = d.oblozhka;
 const chrome = chromeJs(d, muzeyName);
 // Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — у каждой свой файл public/assets/iskusstvo-mehaniki/<поле>.js и .css;
 // номер и файлы — реестр src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs), строки — src/data/stroki-mehanik/ru.json (Р902)
+const rsk = raskraskaDnya(d);
+// цифра на краске — белая на тёмной, тёмная на светлой (яркость по ITU-R BT.601)
+const tyomnaya = (h: string) => 0.299 * parseInt(h.slice(1, 3), 16) + 0.587 * parseInt(h.slice(3, 5), 16) + 0.114 * parseInt(h.slice(5, 7), 16) < 140;
 const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
 const pzU = pz && urovniPazla(pz); // три уровня пазла (Р909 п.20) — машиной из setka и h2
+// «Собрать вместе» (Р909 п.21): ход пазла — ссылкой другу, без сервера; PUBLIC_PAZL_VMESTE=1 — включить (по умолчанию выключено, Р921)
+const pzVm = pz && process.env.PUBLIC_PAZL_VMESTE === '1';
 // Ярус 2 (Р889): M-136 судьба героя (sudba); шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
 const sb = d.sudba, esk = d.shtorka?.eskiz;
 // M-134 «Расставь по порядку» (poryadok); на странице пункты в перемешанном порядке, проверка — по индексу
@@ -70,6 +84,8 @@ const por = d.poryadok;
 // M-135 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками
 // M-137 «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор
 const sr = d.sravnenie, srRu = sr && (d.zum ? { src: d.zum.src, width: d.zum.width, height: d.zum.height } : { src: o.src, width: o.width, height: o.height });
+// Р909 п.32: рамка «Русские первые» — даты обеих работ, разница лет и ссылки музеев машиной из полей дня (src/lib/russkie-pervye.mjs); под флагом
+const srP = sr && russkiePervyeOn() ? russkiePervye(d) : null, srPervye = srP && !srP.oshibka ? srP : null;
 const km = d.kompoziciya, kmH = d.zum ? Math.round(1000 * d.zum.height / d.zum.width) : 1000;
 const kmPt = (t) => t.map(([x, y]) => `${Math.round(x * 1000)},${Math.round(y * kmH)}`).join(' ');
 const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="${kmH - 12}"/>`
@@ -87,7 +103,7 @@ const ZONY = s('iskZony');
 const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:new OpenSeadragon.Point(s.x,s.y*AR)});});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
 ---
 <!DOCTYPE html>
-<html lang={lang.code} dir={lang.dir} data-museum={d.muzei} data-shablon="den-iskusstvo" data-lupa-vse>
+<html lang={lang.code} dir={lang.dir} data-museum={d.muzei} data-shablon="den-iskusstvo" data-lupa-vse data-rc-lichnyy={sled ? '' : undefined}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -106,7 +122,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
 {(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href="../../assets/iskusstvo-zoom.css">}
+{sled && <link rel="stylesheet" href="../../assets/rc-lichnyy-sled.css">}
 {mehAkt.map((m) => <link rel="stylesheet" href={`../../assets/${m.css}`}>)}
+{rsk && <link rel="stylesheet" href="../../assets/iskusstvo-raskraska.css">}
 </head>
 <body>
 
@@ -261,6 +279,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <div class="pazl-urovni" id="pazl-urovni" role="group" aria-label={s('iskPazlUroven')}>{pzU.map((u) => <button type="button" class="btn ghost" data-n={u.n} aria-pressed={u.vybran ? 'true' : 'false'}>{u.imya}</button>)}</div>
   <div class="pazl-doska" id="pazl-doska" style={`--n:${pz.setka};aspect-ratio:${d.zum.width}/${d.zum.height}`}></div>
   <p id="pazl-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
+  {pzVm && (<div class="pazl-vmeste"><button type="button" class="btn ghost" id="pazl-vmeste" hidden>{s('iskPazlVmeste')}</button>
+  <input id="pazl-vmeste-url" type="text" readonly hidden aria-label={s('iskPazlVmesteUrl')} />
+  <p id="pazl-vmeste-msg" role="status" aria-live="polite" hidden></p></div>)}
   <div id="pazl-itog" hidden><h3 style="color:var(--gold)">✦ {pz.t}</h3><p><Fragment set:html={pz.d} /></p></div>
 </div></section>)}
 {por && (<section class="block" id="poryadok"><div class="wrap">
@@ -287,8 +308,12 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 </div></section>)}
 {shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
 {sr && (<section class="block" id="sravnenie"><div class="wrap">
-  <div class="kicker">{sr.kicker || s('iskSravnenie')}</div>
+  <div class="kicker">{srPervye ? s('iskRusskiePervye') : sr.kicker || s('iskSravnenie')}</div>
   <h2>{sr.h2}</h2>
+  {srPervye && (<div class="sr-pervye" data-raznica={srPervye.raznica}>
+    <p class="sr-pervye-gody"><span><b>{srPervye.ru.god}</b> {srPervye.ru.chto}</span><span class="sr-pervye-na">{srPervye.na}</span><span><b>{srPervye.zapad.god}</b> {srPervye.zapad.chto}</span></p>
+    <p class="sr-pervye-dok">{s('iskDokazatelstvo')}<a href={srPervye.ru.href} rel="noopener" target="_blank">{srPervye.ru.muzei}</a> — {srPervye.ru.god}; <a href={srPervye.zapad.href} rel="noopener" target="_blank">{srPervye.zapad.muzei}</a> — {srPervye.zapad.god}.</p>
+  </div>)}
   {sr.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={sr.lead} /></p>}
   <div class="sr-para">
     <figure class="sr-k sr-ru"><img src={srRu.src} width={srRu.width} height={srRu.height} loading="lazy" decoding="async" alt={o?.alt ?? sr.h2} data-source={o?.data_source} data-license={o?.license}><figcaption><Fragment set:html={o?.podpis ?? ''} /></figcaption></figure>
@@ -310,6 +335,21 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
     <Fragment set:html={g.html} />
   </div>
 </section>)}<Fragment set:html={posle('igra')} />
+{rsk && (<section class="block" id="raskraska"><div class="wrap">
+  <div class="kicker">Раскраска</div>
+  <h2>Раскрась картину сам</h2>
+  <p style="color:var(--muted);max-width:62ch">Машина разделила картину на области и взяла из неё 8 главных красок. Выбери краску и нажми на область. Цифра в области — краска, которой её писал художник.</p>
+  <div class="rsk-palitra" role="radiogroup" aria-label="Краски картины">{rsk.palitra.map((c, i) => <button type="button" role="radio" class={tyomnaya(c) ? 'rsk-kraska tyomnaya' : 'rsk-kraska'} style={`--c:${c}`} data-i={i} aria-checked={i === 0 ? 'true' : 'false'} aria-label={`Краска ${i + 1}`}>{i + 1}</button>)}</div>
+  <div class="rsk-ramka"><canvas id="rsk-holst" width={rsk.w} height={rsk.h} aria-label="Раскраска: нажми на область, чтобы залить её выбранной краской"></canvas><img id="rsk-podlinnik" hidden data-src={d.zum?.src || d.oblozhka.src} alt="Картина целиком, как у художника"></div>
+  <div class="rsk-knopki">
+    <button type="button" class="btn ghost" id="rsk-nomera" aria-pressed="true">Цифры</button>
+    <button type="button" class="btn ghost" id="rsk-podsmotret" aria-pressed="false">Подсмотреть картину</button>
+    <button type="button" class="btn ghost" id="rsk-hudozhnik">Как у художника</button>
+    <button type="button" class="btn ghost" id="rsk-snachala">Сначала</button>
+    <button type="button" class="btn gold" id="rsk-sohranit">Сохранить картинку</button>
+  </div>
+  <p id="rsk-schet" role="status" aria-live="polite"></p>
+</div></section>)}
 
 {d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
 
@@ -335,8 +375,19 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
     </div>
   </div>
 </section>}<Fragment set:html={posle('result')} />
+{uch && (<section class="block" id="uchitelyu"><div class="wrap">
+  <div class="kicker">Учителю</div>
+  <h2>Урок на 15 минут: {d.lead.h1}</h2>
+  <p style="color:var(--muted);max-width:62ch">Возраст — {uch.vozrast.klassy}, {uch.vozrast.let}. Нужны экран и эта страница; всё, что ниже, — из материалов дня.{uch.vozrast.zametka && ` ${uch.vozrast.zametka}`}</p>
+  <h3>Три вопроса классу</h3>
+  <ol class="udary">{uch.voprosy.map((v) => <li><details><summary><span>{v.q}<span class="more-lbl"><span class="o">Ответ для учителя</span><span class="c">Свернуть</span></span></span></summary>
+    <div class="det">{v.varianty && <p>Варианты: {v.varianty.join(' · ')}.</p>}<p>{v.otvet}</p></div></details></li>)}</ol>
+  <h3>План урока</h3>
+  <ol class="uch-plan" style="max-width:62ch;padding-left:1.2em">{uch.plan.map((x) => <li style="margin:.6em 0"><b>{x.s}–{x.po} мин · {x.t}.</b> {x.chto}{x.citata && <blockquote class="fakt-otryvok">{x.citata}</blockquote>}{x.spisok && <ul>{x.spisok.map((f) => <li>{f}</li>)}</ul>}</li>)}</ol>
+</div></section>)}
 
-<Fragment set:html={podlinnikChitatHtml(d)} />
+{sled && <Fragment set:html={vzhivuyuHtml(d) + oboiHtml(d)} />}
+<Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
 <section class="block" id="sources">
   <div class="wrap">
     <div class="kicker">{s('denIstochnikiKicker')}</div>
@@ -375,6 +426,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 <script is:inline set:html={quizJs(d)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
 {g && <script is:inline src={`igry/${g.imya}.js`}></script>}
+{rsk && <script is:inline set:html={`window.RC_RASKRASKA=${json(rsk)};`}></script>}
+{rsk && <script is:inline src="../../assets/iskusstvo-raskraska.js"></script>}
 <script is:inline>window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
 {chrome && <script is:inline set:html={chrome}></script>}
 <script is:inline src="../../assets/museum-chrome.js"></script>
@@ -398,5 +451,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 {mehAkt.map((m) => <script is:inline src={`../../assets/${m.js}`}></script>)}
 {shtorka && <script is:inline set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
 {shtorka && <script is:inline src="../../assets/museum-firstlook.js"></script>}
+{sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d)}></script>}
+{sled && <script is:inline src="../../assets/rc-lichnyy-sled.js"></script>}
 </body>
 </html>

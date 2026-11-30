@@ -2,7 +2,7 @@
  * «Расставь по порядку» — события в верную хронологию: тап по двум (палец, мышь), перетаскивание, Alt+стрелки; «Проверить».
  * Общее (RC_MEH, $, award, строки) — obshchee.js; номер механики — src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs). */
 (function () {
-  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s;
+  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s, itog = H.itog;
 
   /* ─ Расставь по порядку ─ без скрипта список стоит в верном порядке; со скриптом — перемешан */
   var PR = M.poryadok, spisok = $('por-spisok');
@@ -51,6 +51,7 @@
         $('por-schet').textContent = s('poryadok.vse');
         if ($('por-itog')) $('por-itog').hidden = false;
         this.hidden = true;
+        itog('poryadok', true, 'poryadok');
       } else $('por-schet').textContent = s('poryadok.schet', { n: verno, m: li.length });
     });
   }

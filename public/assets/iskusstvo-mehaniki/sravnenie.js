@@ -2,7 +2,7 @@
  * «Сравнение с мировой живописью» — русская картина рядом с западной: сначала ответ «чем иначе», потом разбор (+5 за верный).
  * Общее (RC_MEH, $, award, строки) — obshchee.js; номер механики — src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs). */
 (function () {
-  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s;
+  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s, itog = H.itog;
 
   /* ─ Сравнение с мировой живописью ─ без скрипта разбор виден сразу; со скриптом — после ответа */
   var SR = M.sravnenie, srBox = $('sravnenie');
@@ -22,6 +22,7 @@
         if (ok) dat(['sravnenie', 5]);
         $('sr-itog').textContent = ok ? s('sravnenie.da') : s('sravnenie.net', { v: SR.varianty[SR.verno] });
         $('sr-razbor').classList.add('on');
+        itog('sravnenie', ok, 'sravnenie');
       });
     });
   }
