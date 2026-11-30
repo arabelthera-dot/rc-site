@@ -15,6 +15,7 @@ import { rasskazIzUtverzhdeno } from './rasskaz-iz-utverzhdeno.mjs';
 import { stroka } from './yazyki.mjs';
 import { izmerit, razmeryIzFajla } from './kartinki-fajly.mjs';
 import slovar from './slovar-dannye.mjs';
+import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva } from './proverki-kachestva.mjs';
 
 // Служебные подписи страницы (пункты меню, викторина, итог, аудиогид, ролик) — шаблоном из src/data/stroki/<код>.json (п. 54):
 // нет поля в карточке — берётся строка оттуда; есть — карточка как раньше. Своё имя пункта (игра, «Развилка») — в карточке.
@@ -261,9 +262,11 @@ const DOLG_DYR = JSON.parse(fs.readFileSync('src/data/dyry-dolg.json', 'utf8'));
 // Размеры, тип и sha256 картинок — из файла (src/lib/kartinki-fajly.mjs): меряются один раз на процесс и папку.
 const MERY_DIR = 'src/content/dni-shablon';
 const MERY = await izmerit(MERY_DIR, failPublic);
-let preduprezhdeno = false;
+let preduprezhdeno = false, preduprezhdenoKachestvo = false;
 // Одна карточка — те же шаги, что у загрузчика (и у tools/proverka-dnya.mjs, Р776): факты из утверждённого, размеры
-// из файла, схема музея, путь, стандарт дня, bezMedia. { data | null, oshibki, preduprezhdeniya }.
+// из файла, схема музея, путь, стандарт дня, bezMedia. { data | null, oshibki, preduprezhdeniya, kachestvo }.
+// kachestvo — предупреждения проверок качества (Р909), только если день под флагом proverkiKachestva; тогда же
+// мёртвые ссылки источников меняются на ссылку музея-хозяина (src/lib/proverki-kachestva.mjs).
 export function proveritKartochku(file, muzei, skhema) {
   const key = path.basename(file, '.yaml'), oshibki = [], preduprezhdeniya = [];
   const izUtv = faktyIzUtverzhdeno(YAML.parse(fs.readFileSync(file, 'utf8')), muzei, key);
@@ -275,7 +278,9 @@ export function proveritKartochku(file, muzei, skhema) {
   if (!r.success) return { data: null, oshibki: [`${file}: карточка не прошла схему:\n${r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`], preduprezhdeniya };
   if (r.data.muzei !== muzei || r.data.key !== key) return { data: null, oshibki: [`${file}: muzei/key карточки не совпадают с путём`], preduprezhdeniya };
   oshibki.push(...standartDnya(r.data, syroe));
-  return { data: bezMedia(r.data), oshibki, preduprezhdeniya };
+  if (!kachestvoVkl(muzei, key)) return { data: bezMedia(r.data), oshibki, preduprezhdeniya, kachestvo: [] };
+  const data = zamenaSsylok(r.data);
+  return { data: bezMedia(data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaKachestva(data) };
 }
 // Карточки читаются и проверяются один раз на процесс сборки: страница дня зовёт загрузчик для себя и соседей,
 // повтор стоил ~1 с × 2 на страницу — сборка упиралась в лимит 15 мин (Р819). В astro dev (import.meta.env.DEV) —
@@ -290,18 +295,19 @@ export function zagruzitKartochki(DIR, skhemy) {
 }
 function zagruzit(DIR, skhemy) {
   if (!fs.existsSync(DIR)) return [];
-  const oshibki = [], preduprezhdeniya = [];
+  const oshibki = [], preduprezhdeniya = [], kachestvo = [];
   const vse = fs.readdirSync(DIR).sort().flatMap((muzei) => {
     const files = fs.readdirSync(path.join(DIR, muzei)).filter((f) => f.endsWith('.yaml')).sort();
     if (files.length && !skhemy[muzei]) throw new Error(`${DIR}/${muzei}: у музея нет схемы карточки дня`);
     return files.flatMap((f) => {
       const k = proveritKartochku(path.join(DIR, muzei, f), muzei, skhemy[muzei]);
-      oshibki.push(...k.oshibki); preduprezhdeniya.push(...k.preduprezhdeniya);
+      oshibki.push(...k.oshibki); preduprezhdeniya.push(...k.preduprezhdeniya); kachestvo.push(...k.kachestvo ?? []);
       return k.data ? [k.data] : [];
     });
   });
   // Расхождение ручных размеров с файлом — в журнал один раз на процесс, не ошибка (п. 90).
   if (preduprezhdeniya.length && !preduprezhdeno) { preduprezhdeno = true; console.warn(`[kartinki-fajly] размеры в карточке не совпали с файлом — ${preduprezhdeniya.length}:\n${preduprezhdeniya.join('\n')}`); }
+  if (kachestvo.length && !preduprezhdenoKachestvo) { preduprezhdenoKachestvo = true; console.warn(`[proverki-kachestva] предупреждений ${kachestvo.length}:\n${kachestvo.join('\n')}`); }
   oshibki.push(...nomeraDnej(vse));
   if (oshibki.length) throw new Error(`карточки дней (${DIR}) — ошибок ${oshibki.length}:\n${oshibki.join('\n')}`);
   return vse;

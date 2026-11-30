@@ -103,6 +103,27 @@ export function razobratMaterial(tekst) {
   return kadry.filter((x) => x.fajl);
 }
 
+// Запись копии одного дня из карточки (и прежней копии — ради poryadok и ne_povtory); её же берёт
+// scripts/zagotovka-dnya.mjs, чтобы факты заготовки и копия шли из одного разбора (Р906).
+export function zapisDnya(ist, key, prezhnij = {}, iz = IZ) {
+  const kp = ist.kartochka(key);
+  if (!kp) return { oshibka: 'карточки нет' };
+  const tekst = fs.readFileSync(path.join(iz, kp), 'utf8');
+  const k = razobratKartochku(tekst);
+  if (!k.fakty.length) return { oshibka: 'в карточке не нашлось ни одного факта «N. (метка) текст»' };
+  const mp = ist.material(key);
+  const kadryTekst = mp ? fs.readFileSync(path.join(iz, mp), 'utf8') : razdelKadrov(tekst);
+  const kadry = razobratMaterial(kadryTekst);
+  const nomera = k.fakty.map((f) => f.n);
+  const poryadok = [k.poryadok, prezhnij.poryadok].find((p) => p && p.length === nomera.length
+    && [...p].sort((a, b) => a - b).join() === [...nomera].sort((a, b) => a - b).join()) || (k.poryadok ? null : nomera);
+  if (!poryadok) return { oshibka: `«Порядок на странице» (${k.poryadok.join(', ')}) не совпадает с номерами фактов карточки (${nomera.join(', ')})` };
+  const zapis = { key, zagolovok: k.zagolovok, poryadok, fakty: k.fakty, kadry,
+    ...(prezhnij.ne_povtory ? { ne_povtory: prezhnij.ne_povtory } : {}),
+    iz: { kartochka: `knowledge/${kp}`, material: kadry.length ? (mp ? `knowledge/${mp}` : `knowledge/${kp}#КАДРЫ`) : null } };
+  return { zapis, tekst };
+}
+
 export function kopiyaMuzeya(muzey, dniArg = [], iz = IZ) {
   const ist = istochnikiMuzeya(muzey, iz);
   if (!ist) return { muzey, n: 0, net: true };
@@ -111,23 +132,10 @@ export function kopiyaMuzeya(muzey, dniArg = [], iz = IZ) {
   const dni = dniArg.length ? dniArg : ist.dni;
   let n = 0; let osh = 0;
   for (const key of dni) {
-    const kp = ist.kartochka(key);
-    if (!kp) { console.log(`::error::utverzhdeno-kopiya: ${muzey} ${key} — карточки нет`); osh++; continue; }
-    const tekst = fs.readFileSync(path.join(iz, kp), 'utf8');
-    const k = razobratKartochku(tekst);
-    if (!k.fakty.length) { console.log(`::error::utverzhdeno-kopiya: ${muzey} ${key} — в карточке не нашлось ни одного факта «N. (метка) текст»`); osh++; continue; }
-    const mp = ist.material(key);
-    const kadryTekst = mp ? fs.readFileSync(path.join(iz, mp), 'utf8') : razdelKadrov(tekst);
-    const kadry = razobratMaterial(kadryTekst);
     const staryj = path.join(kuda, `${key}.json`);
     const prezhnij = fs.existsSync(staryj) ? JSON.parse(fs.readFileSync(staryj, 'utf8')) : {};
-    const nomera = k.fakty.map((f) => f.n);
-    const poryadok = [k.poryadok, prezhnij.poryadok].find((p) => p && p.length === nomera.length
-      && [...p].sort((a, b) => a - b).join() === [...nomera].sort((a, b) => a - b).join()) || (k.poryadok ? null : nomera);
-    if (!poryadok) { console.log(`::error::utverzhdeno-kopiya: ${muzey} ${key} — «Порядок на странице» (${k.poryadok.join(', ')}) не совпадает с номерами фактов карточки (${nomera.join(', ')})`); osh++; continue; }
-    const zapis = { key, zagolovok: k.zagolovok, poryadok, fakty: k.fakty, kadry,
-      ...(prezhnij.ne_povtory ? { ne_povtory: prezhnij.ne_povtory } : {}),
-      iz: { kartochka: `knowledge/${kp}`, material: kadry.length ? (mp ? `knowledge/${mp}` : `knowledge/${kp}#КАДРЫ`) : null } };
+    const { zapis, oshibka } = zapisDnya(ist, key, prezhnij, iz);
+    if (oshibka) { console.log(`::error::utverzhdeno-kopiya: ${muzey} ${key} — ${oshibka}`); osh++; continue; }
     fs.writeFileSync(staryj, `${JSON.stringify(zapis, null, 1)}\n`);
     n++;
   }
