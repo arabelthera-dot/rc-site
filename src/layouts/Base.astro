@@ -11,6 +11,7 @@ import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
 import { podpiskaHtml } from '../lib/sitebar.mjs';
 import { fontFiles, razvernut } from '../lib/shrifty.mjs';
 import nastroyki from '../data/nastroyki.json';
+import { vklyucheno } from '../lib/iskusstvo-dobavki.mjs';
 import kanaly from '../data/kanaly.json';
 import { slabovidHeadJs, slabovidButtonHtml, slabovidCssHtml } from '../lib/slabovid.mjs';
 import { ogRaster } from '../lib/og-den.mjs';
@@ -160,7 +161,10 @@ const csp = import.meta.env.PUBLIC_CSP === '1' ? CSP : undefined; // Р64: вы�
   {!bezAdresa && <link rel="canonical" href={url} />}
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
   <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
-  {nastroyki.pwaManifest && <link rel="manifest" href={`${base}manifest.webmanifest`} />}
+  {/* Р928 п.10.5: у музея из флага pwaMuzeya — свой манифест (область /muzei/<музей>/), он главнее общего */}
+  {museum && lang.code === poUmolchaniyu && vklyucheno('pwaMuzeya', museum)
+    ? <link rel="manifest" href={`${base}muzei/${museum}/manifest.webmanifest`} />
+    : nastroyki.pwaManifest && <link rel="manifest" href={`${base}manifest.webmanifest`} />}
   <!-- Inter (шапка дня, крошки, блок «Поддержать») и PT Serif (основной текст вместо системного Georgia, 17.10) —
        оба объявлены в museum.css; файлы
        (кириллица + латиница с цифрами) — заранее, иначе после их загрузки страница перескакивает (CLS, приёмка

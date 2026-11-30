@@ -163,6 +163,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
+{pwa && <link rel="manifest" href={K + 'manifest.webmanifest'}>}
+{pwa && <meta name="theme-color" content="#060d18">}
 </head>
 <body>
 
@@ -472,6 +474,36 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
     <Fragment set:html={kudaHtml(d.kuda, muzeyName, s('iskKudaVse'))} />
   </div>
 </section><Fragment set:html={posle('kuda-dalshe')} />
+
+{/* Р928 п.10.5: установка на телефон и напоминание «картина дня» — флаг pwaMuzeya. Напоминание по согласию:
+    разрешение браузера → работник K/sw.js → Periodic Background Sync; на сервер ничего не уходит (push-подписок нет). */}
+{pwa && (<section class="block" id="na-telefon"><div class="wrap">
+  <h2 style="margin-bottom:6px">Картина дня на телефоне</h2>
+  <p style="color:var(--muted);margin-top:0;max-width:62ch">Музей можно поставить на экран телефона как приложение и, если хотите, получать раз в день напоминание о новой картине. Всё хранится только в вашем браузере — на наш сервер ничего не уходит.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:8px">
+    <button type="button" class="btn gold" id="pwa-ustanovit" hidden>Установить на телефон</button>
+    <button type="button" class="btn ghost" id="pwa-napominat">Напоминать каждый день</button>
+    <button type="button" class="btn ghost" id="pwa-ne-napominat" hidden>Не напоминать</button>
+  </p>
+  <p id="pwa-ios" hidden style="color:var(--muted)">На iPhone: кнопка «Поделиться» в Safari → «На экран „Домой“».</p>
+  <p id="pwa-soobshchenie" aria-live="polite" style="color:var(--muted)"></p>
+  <script is:inline define:vars={{ oblast: K }}>(function(){var D=document,u=D.getElementById('pwa-ustanovit'),n=D.getElementById('pwa-napominat'),x=D.getElementById('pwa-ne-napominat'),m=D.getElementById('pwa-soobshchenie'),zapros=null;
+  function say(t){m.textContent=t;}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();zapros=e;u.hidden=false;});
+  u.addEventListener('click',function(){if(!zapros)return;zapros.prompt();zapros.userChoice.then(function(){zapros=null;u.hidden=true;});});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)D.getElementById('pwa-ios').hidden=false;
+  var est='serviceWorker' in navigator&&'Notification' in window;
+  function sostoyanie(){if(!est)return;navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r||!r.periodicSync)return;r.periodicSync.getTags().then(function(t){var on=t.indexOf('kartina-dnya')>=0;n.hidden=on;x.hidden=!on;if(on)say('Напоминание включено: раз в день, когда телефон в сети.');});});}
+  n.addEventListener('click',function(){if(!est){say('Этот браузер не умеет напоминать. Картина дня всё равно ждёт вас здесь каждый день.');return;}
+    Notification.requestPermission().then(function(p){if(p!=='granted'){say('Без разрешения на уведомления напомнить не получится — ничего не включено.');return;}
+      return navigator.serviceWorker.register(oblast+'sw.js',{scope:oblast}).then(function(){return navigator.serviceWorker.ready;}).then(function(r){
+        if(!r.periodicSync){say('Этот браузер не умеет будить напоминание сам. Работает в Chrome на Android, если музей установлен на телефон.');return;}
+        return navigator.permissions.query({name:'periodic-background-sync'}).then(function(s){if(s.state!=='granted'){say('Сначала установите музей на телефон кнопкой выше — тогда браузер разрешит напоминание.');return;}
+          return r.periodicSync.register('kartina-dnya',{minInterval:12*60*60*1000}).then(sostoyanie);});});
+    }).catch(function(){say('Не получилось включить напоминание. Ничего не сохранено.');});});
+  x.addEventListener('click',function(){navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r)return;return(r.periodicSync?r.periodicSync.unregister('kartina-dnya'):Promise.resolve()).then(function(){return r.unregister();});}).then(function(){n.hidden=false;x.hidden=true;say('Напоминание выключено.');});});
+  sostoyanie();})();</script>
+</div></section>)}
 
 {/* Перевод строки перед <footer> — явно: compressHTML его съедает, а конвейер ставит <main> до «\n<footer» (WCAG, Б10). */}
 <Fragment set:html={'\n'} /><footer><div class="wrap">
