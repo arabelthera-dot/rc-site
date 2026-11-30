@@ -30,6 +30,8 @@ import { tifloDnya } from '../lib/tifloopisanie.mjs';
 import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
+// Р928 п.10: «Поделиться» в соцсетях, «Скачать снимок», «Этот художник ещё / та же тема», установка и напоминание — флаги в nastroyki.json, только русская версия.
+import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 // Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
 const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
@@ -49,6 +51,14 @@ const kolVid = sled && Boolean(vzhivuyuHtml(d));
 const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = museum.title_ru;
 const DEVIZ = museum.slogan_ru || museum.promise_ru;
+const ru = lang.code === poUmolchaniyu;
+const adresDnya = d.head.og.url || `${SAYT}/muzei/${d.muzei}/den/${d.key}/`;
+const soc = ru && vklyucheno('podelitsyaSoc', d.muzei) ? podelitsya({ url: adresDnya, title: d.head.og.title || d.lead.h1, image: d.head.og.image }) : null;
+const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d) : null;
+const svz = ru && vklyucheno('svyaziKartin', d.muzei) ? svyazi(d.muzei, d.key) : null;
+const estSvyazi = svz && (svz.hudozhnik || svz.temy.length);
+const pwa = ru && vklyucheno('pwaMuzeya', d.muzei);
+const kogdaDen = (k: string) => `${parseInt(k.slice(3))} ${s('mesyacyR')[parseInt(k.slice(0, 2)) - 1]}`;
 // Музей датирован: заголовок вкладки и og:title — «2 января 1834: <событие>» (как у изобретений, Р286 п.4).
 // День и месяц — дата события, а не день музея (Р831): у дня с data_uslovnaya — data_sobytiya, если другая и того же года.
 const MES = s('mesyacyR');
@@ -405,6 +415,15 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
     </div>
   </div>
 </section>}<Fragment set:html={posle('result')} />
+{(soc || snimok) && (<section class="block" id="podelitsya"><div class="wrap">
+  <div class="kicker">Поделиться</div>
+  <h2>Покажите картину друзьям</h2>
+  {soc && <p style="display:flex;flex-wrap:wrap;gap:8px">{soc.map((x) => <a class="btn ghost" style="text-decoration:none" href={x.href} target="_blank" rel="noopener" data-soc={x.id}>{x.label}</a>)}</p>}
+  {snimok && (<div id="skachat" style="margin-top:18px;max-width:62ch">
+    <p><a class="btn gold" style="display:inline-block;text-decoration:none" href={snimok.href} download={snimok.imya}>Скачать снимок картины{snimok.width && snimok.height ? ` · ${snimok.width}×${snimok.height}` : ''}</a></p>
+    <p style="color:var(--muted)">Картина в общественном достоянии. Подпись при показе: <span id="skachat-podpis">{snimok.podpis}</span></p>
+  </div>)}
+</div></section>)}
 {uch && (<section class="block" id="uchitelyu"><div class="wrap">
   <div class="kicker">Учителю</div>
   <h2>Урок на 45 минут: {d.lead.h1}</h2>
@@ -428,6 +447,15 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   </div>
 </section><Fragment set:html={posle('sources')} />
 
+{estSvyazi && (<section class="block" id="svyazi"><div class="wrap">
+  <div class="kicker">Связи картин</div>
+  <h2>Что посмотреть в другие дни</h2>
+  {svz.hudozhnik && (<div><h3>{svz.hudozhnik.imya}: ещё картины</h3>
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{svz.hudozhnik.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>)}
+  {svz.temy.map((tm) => (<div><h3>{tm.nazvanie}: та же тема в другие дни</h3>
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{tm.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>))}
+  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={`${K}arhiv/`}>Все картины года и поиск по художнику</a></p>}
+</div></section>)}
 <section class="block" id="calendar">
   <div class="wrap">
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
