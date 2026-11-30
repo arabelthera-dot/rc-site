@@ -586,7 +586,9 @@ export default function fullPages() {
             // блоки всех музеев (museum-theme.css в ownCss) и ставил 16 preload (~400 КБ) вместо 4; они забирали канал у
             // блокирующего museum-theme.css, и LCP (h1 дня) ждал CSS до 2,3 с (трасса 19.10, день 01-09).
             // museum-theme.css (темы всех музеев) — не в счёт; свой CSS музея и адрес Google Fonts (имена через «+») — в счёт.
-            const preloadFams = usedFamilies(html + '\n' + ownCssFiles.filter(([fp]) => !/museum-theme\.css$/.test(fp)).map(([, css]) => css).join('\n'));
+            // rc-dizayn.css — тоже не в счёт: там объявлены все --shrift-* (8 гарнитур → 16 preload у дня искусства, замер
+            // 30.11, Р928 п.7); чем набран свой CSS, usedFamilies узнаёт, раскрывая var(--shrift-*) по тому же файлу.
+            const preloadFams = usedFamilies(html + '\n' + ownCssFiles.filter(([fp]) => !/(?:museum-theme|rc-dizayn)\.css$/.test(fp)).map(([, css]) => css).join('\n'));
             const FONTS_LINK = /<link\b[^>]*\bhref=["'][^"']*assets\/fonts\.css(?:\?[^"']*)?["'][^>]*>\s*/gi;
             const FONTS_IMPORT = /@import\s+url\(\s*['"]?[^'")]*assets\/fonts\.css(?:\?[^'")]*)?['"]?\s*\)\s*;?/gi;
             if (FONTS_LINK.test(html) || FONTS_IMPORT.test(html)) {
