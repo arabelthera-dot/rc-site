@@ -369,8 +369,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;var
   <h2>Раскрась картину сам</h2>
   <p style="color:var(--muted);max-width:62ch">Машина разделила картину на области и взяла из неё 8 главных красок. Выбери краску и нажми на область. Цифра в области — краска, которой её писал художник.</p>
   <div class="rsk-palitra" role="radiogroup" aria-label="Краски картины">{rsk.palitra.map((c, i) => <button type="button" role="radio" class={tyomnaya(c) ? 'rsk-kraska tyomnaya' : 'rsk-kraska'} style={`--c:${c}`} data-i={i} aria-checked={i === 0 ? 'true' : 'false'} aria-label={`Краска ${i + 1}`}>{i + 1}</button>)}</div>
-  <div class="rsk-ramka"><canvas id="rsk-holst" width={rsk.w} height={rsk.h} aria-label="Раскраска: нажми на область, чтобы залить её выбранной краской"></canvas><img id="rsk-podlinnik" hidden data-src={d.zum?.src || d.oblozhka.src} alt="Картина целиком, как у художника"></div>
+  <div class="rsk-ramka"><div class="rsk-vnutri"><canvas id="rsk-holst" width={rsk.w} height={rsk.h} aria-label="Раскраска: нажми на область, чтобы залить её выбранной краской"></canvas><img id="rsk-podlinnik" hidden data-src={d.zum?.src || d.oblozhka.src} alt="Картина целиком, как у художника"></div></div>
   <div class="rsk-knopki">
+    <button type="button" class="btn ghost" id="rsk-krupno" aria-pressed="false">Крупнее</button>
     <button type="button" class="btn ghost" id="rsk-nomera" aria-pressed="true">Цифры</button>
     <button type="button" class="btn ghost" id="rsk-podsmotret" aria-pressed="false">Подсмотреть картину</button>
     <button type="button" class="btn ghost" id="rsk-hudozhnik">Как у художника</button>

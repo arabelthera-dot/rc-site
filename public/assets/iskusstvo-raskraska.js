@@ -83,6 +83,11 @@
 
   function knopka(id, f) { var b = document.getElementById(id); if (b) b.addEventListener('click', function () { f(b); }); }
   function nazhata(b, v) { b.setAttribute('aria-pressed', v ? 'true' : 'false'); }
+  // Р928 п.8: на телефоне области мелкие — холст крупнее и листается пальцем; кнопка «Крупнее» включает и выключает
+  var ramka = cv.closest('.rsk-ramka'), kr = document.getElementById('rsk-krupno');
+  function krupno(v) { if (ramka) ramka.classList.toggle('krupno', v); if (kr) nazhata(kr, v); }
+  if (window.matchMedia && matchMedia('(max-width: 600px)').matches) krupno(true);
+  knopka('rsk-krupno', function () { krupno(!ramka.classList.contains('krupno')); });
   knopka('rsk-nomera', function (b) { nomera = !nomera; nazhata(b, nomera); risovat(nomera); });
   knopka('rsk-podsmotret', function (b) {
     var p = document.getElementById('rsk-podlinnik'), v = p.hidden;
