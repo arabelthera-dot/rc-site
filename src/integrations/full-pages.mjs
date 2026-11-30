@@ -686,7 +686,7 @@ export default function fullPages() {
                 const dated = JSON.parse(fs.readFileSync(`src/data/calendar-meta-${museum}.json`, 'utf8')).dated;
                 const ogImg = /<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i.exec(html)?.[1];
                 const absolyut = (src) => new URL(/^https?:/.test(src) ? src : `${base}${src.replace(/^\//, '')}`, site).href;
-                const sobytie = dated ? sobytieLd({ title: d.title, year: d.year, key, url, image: ogImg }) : undefined;
+                const sobytie = dated ? sobytieLd({ museum, title: d.title, year: d.year, key, url, image: ogImg }) : undefined;
                 for (const u of [sobytie, ...proizvedeniyaLd({ museum, images: d.images, url, absolyut })].filter(Boolean))
                   add.push(`<script type="application/ld+json">${JSON.stringify(u).replace(/</g, '\\u003c')}</script>`);
               }
