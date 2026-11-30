@@ -1,7 +1,7 @@
 /* «Найди деталь» — полоса задания, сетка зон без мыши (detali.js) */
-#gamebar{position:absolute;top:10px;left:10px;right:10px;z-index:25;display:none;justify-content:space-between;align-items:center;gap:10px;background:rgba(18,21,28,.92);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
-#gamebar .tm{color:var(--gold);font-size:16px;min-width:44px;text-align:right}
+#gamebar{position:absolute;top:10px;inset-inline:10px;z-index:25;display:none;justify-content:space-between;align-items:center;gap:10px;background:rgba(18,21,28,.92);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+#gamebar .tm{color:var(--gold);font-size:16px;min-width:44px;text-align:end}
 #gkbd{padding:14px 0}
-#gkbd select{margin-left:6px;padding:6px;border-radius:8px}
+#gkbd select{margin-inline-start:6px;padding:6px;border-radius:8px}
 .gkbd-zony{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;max-width:520px}
 .gkbd-zony .btn{font-size:13px;padding:8px}
