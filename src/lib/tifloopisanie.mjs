@@ -10,6 +10,7 @@
 // Блок на странице — при флаге (VKL_TIFLO или PUBLIC_TIFLO=1), выключено: страницы дней ждут показа Сергею (Р904).
 import fs from 'node:fs';
 import path from 'node:path';
+import { stroka } from './yazyki.mjs';
 
 const VKL_TIFLO = true;
 export const tifloOn = () => VKL_TIFLO || process.env.PUBLIC_TIFLO === '1';
@@ -23,7 +24,9 @@ const tochka = (s) => (s && !/[.!?…»]$/.test(s) ? `${s}.` : s);
 const zaglavnaya = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Место на холсте по трём полосам: по ширине — слева/в центре/справа, по высоте — вверху/посередине/внизу.
-export function mesto(x, y) {
+// Не русская страница — место целиком из словаря: tfMesto-<слева|центр|справа>-<вверху|середина|внизу>.
+export function mesto(x, y, code = 'ru') {
+  if (code !== 'ru') return stroka(code, `tfMesto-${x < 0.34 ? 'l' : x > 0.66 ? 'r' : 'c'}-${y < 0.34 ? 't' : y > 0.66 ? 'b' : 'c'}`);
   const g = x < 0.34 ? 'слева' : x > 0.66 ? 'справа' : '';
   const v = y < 0.34 ? 'вверху' : y > 0.66 ? 'внизу' : '';
   if (!g && !v) return 'В центре';
@@ -55,16 +58,17 @@ function obshchiyVid(o) {
 }
 
 // Абзацы описания (простой текст, без разметки). Нет обложки — описания нет.
-export function tifloTekst(d) {
+export function tifloTekst(d, code = 'ru') {
+  const S = (k) => stroka(code, k);
   const o = d.oblozhka;
   if (!o) return [];
   const sh = d.zum?.width || o.width, vy = d.zum?.height || o.height;
-  const forma = sh && vy ? (Math.abs(sh / vy - 1) < 0.08 ? 'почти квадратный' : sh > vy ? 'вытянут в ширину' : 'вытянут в высоту') : '';
+  const forma = sh && vy ? S(Math.abs(sh / vy - 1) < 0.08 ? 'tfKvadrat' : sh > vy ? 'tfShirina' : 'tfVysota') : '';
   const abz = [];
-  abz.push(['Аудиоописание картины для тех, кто не видит изображения.', tochka(razmery(chist(o.podpis))),
-    forma && `Холст ${forma}.`].filter(Boolean).join(' '));
+  abz.push([S('tfVvod'), tochka(code === 'ru' ? razmery(chist(o.podpis)) : chist(o.podpis)),
+    forma && S('tfHolst').replace('{forma}', forma)].filter(Boolean).join(' '));
   const vid = obshchiyVid(o);
-  if (vid) abz.push(`Что изображено. ${vid}`);
+  if (vid) abz.push(`${S('tfChtoIzobr')} ${vid}`);
   const bylo = [];
   const novoe = (x, y) => {
     if (bylo.some(([a, b]) => Math.hypot(a - x, b - y) < RYADOM)) return false;
@@ -78,25 +82,25 @@ export function tifloTekst(d) {
     const [x, y] = centr(s.tochki);
     s.tochki.forEach(([a, b]) => s.vid === 'tochki' && novoe(a, b));
     if (s.vid !== 'tochki') novoe(x, y);
-    return [mesto(x, y), zapomnit(tochka(chist(s.t)))];
+    return [mesto(x, y, code), zapomnit(tochka(chist(s.t)))];
   });
-  if (chasti.length) abz.push(`Как устроена картина. ${poMestam(chasti)}`);
+  if (chasti.length) abz.push(`${S('tfKakUstroena')} ${poMestam(chasti)}`);
   // детали — сверху вниз, в полосе — слева направо, как глаз читает холст
   const det = [...(d.zum?.sparks ?? []).map((s) => ({ x: s.x, y: s.y, t: `${tochka(chist(s.t))} ${tochka(chist(s.d))}` })),
     ...(d.zum?.detali?.celi ?? []).map((c) => ({ x: c.x, y: c.y, t: tochka(chist(c.d)) }))]
     .filter((s) => s.t && Number.isFinite(s.x) && Number.isFinite(s.y))
     .sort((a, b) => Math.floor(a.y * 3) - Math.floor(b.y * 3) || a.x - b.x)
     .filter((s) => !povtor(s.t, slova) && novoe(s.x, s.y))
-    .map((s) => [mesto(s.x, s.y), zapomnit(s.t.trim())]);
-  if (det.length) abz.push(`Детали, если рассматривать холст сверху вниз. ${poMestam(det)}`);
-  abz.push(d.audioguide ? 'Конец описания. Историю картины рассказывает аудиогид дня ниже на странице.' : 'Конец описания.');
+    .map((s) => [mesto(s.x, s.y, code), zapomnit(s.t.trim())]);
+  if (det.length) abz.push(`${S('tfDetali')} ${poMestam(det)}`);
+  abz.push(S(d.audioguide ? 'tfKonecAudiogid' : 'tfKonec'));
   return abz;
 }
 
 // Данные блока на странице: текст и звук, если выпуск уже принёс mp3 (нет файла — только расшифровка).
-export function tifloDnya(d) {
+export function tifloDnya(d, code = 'ru') {
   if (!tifloOn()) return null;
-  const tekst = tifloTekst(d);
+  const tekst = tifloTekst(d, code);
   if (tekst.length < 3) return null;
   const mp3 = fs.existsSync(path.join(process.cwd(), 'public', tifloAdres(d.muzei, d.key))) ? tifloAdres(d.muzei, d.key) : null;
   return { tekst, mp3 };

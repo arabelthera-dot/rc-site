@@ -19,9 +19,9 @@ export const chromeJs = (d, muzeyName) => { const c = d.chrome; return c && `win
 };` };
 // «Итог дня» (Р831): intro и note — из того, что есть на странице. Есть игра — как в карточке; нет игры — текст
 // утверждённого февраля без игры (src/data/stroki/ru.json), карточка, обещающая игру или опыт, на вывод не влияет.
-// pomnit (Р975 п.19) — счёт хранится до полуночи (museum-score.js): строка об этом; без хранения — прежняя.
-export const itogDnya = (result, estIgra, pomnit = false) => (estIgra ? result
-  : { ...result, intro: stroka('ru', pomnit ? 'denResultIntroBezIgry' : 'denResultIntroBezIgryBezPamyati'), note: stroka('ru', 'denResultNoteBezIgry') });
+// pomnit (Р975 п.19) — счёт хранится до полуночи (museum-score.js): строка об этом; без хранения — прежняя. code — язык страницы (Р975 п.3).
+export const itogDnya = (result, estIgra, pomnit = false, code = 'ru') => (estIgra ? result
+  : { ...result, intro: stroka(code, pomnit ? 'denResultIntroBezIgry' : 'denResultIntroBezIgryBezPamyati'), note: stroka(code, 'denResultNoteBezIgry') });
 // Реестр баллов (Р831, сверка r832): из того, что на странице правда вызывает award(), а не из рукописного
 // score.awards карточки — там q писали списком по вопросам и держали баллы игр, которых на странице нет.
 // Викторина — пара [вопросов, балл] (quizJs); игра на данных — ключ рамки «<mehanika>:pobeda» (assets/igry/ramka.js),
@@ -55,15 +55,15 @@ export const ballyZaIgru = (d) => Object.keys(ballyDnya(d)).some((k) => k !== 'q
 // Звания — в шкале 0–100, которую видит посетитель (museum-score.js). Верхний порог карточки ниже 100 — лестницу
 // писали под недостижимый максимум (0 / 50): растягивается до 100. Одно звание [0, …] не меняется до 100 —
 // сверху лестница самого движка (museum-score.js, ranks по умолчанию), снизу звание карточки.
-export const zvaniyaDnya = (ranks) => {
+export const zvaniyaDnya = (ranks, code = 'ru') => {
   const verh = Math.max(...ranks.map((r) => r[0]));
-  if (verh <= 0) return [[70, 'Знаток'], [40, 'Экскурсант'], ...ranks];
+  if (verh <= 0) return [[70, stroka(code, 'zvanieZnatok')], [40, stroka(code, 'zvanieEkskursant')], ...ranks];
   return verh < 100 ? ranks.map(([t, z]) => [Math.round(t * 100 / verh), z]) : ranks;
 };
 // Строка счёта до первого ответа — та же, что пишет museum-score.js render(), а не result.zvanie карточки («0 / 50»).
-export const schetNol = (d) => { const r = zvaniyaDnya(d.score.ranks); return `0 / 100 · звание: ${(r.find((x) => 0 >= x[0]) ?? r[r.length - 1])[1]}`; };
+export const schetNol = (d, code = 'ru') => { const r = zvaniyaDnya(d.score.ranks, code); return `0 / 100 · ${stroka(code, 'zvanie')} ${(r.find((x) => 0 >= x[0]) ?? r[r.length - 1])[1]}`; };
 // Ключи без кавычек — как в старых страницах: проверка счёта (scripts/staroe-pravilo.py) ищет реестр «awards:{…}».
-export const scoreJs = (d) => `window.MUSEUM_SCORE = ${json({ ...d.score, awards: ballyDnya(d), ranks: zvaniyaDnya(d.score.ranks) }).replace(/"(\w+)":/g, '$1:')};`;
+export const scoreJs = (d, code = 'ru') => `window.MUSEUM_SCORE = ${json({ ...d.score, awards: ballyDnya(d), ranks: zvaniyaDnya(d.score.ranks, code) }).replace(/"(\w+)":/g, '$1:')};`;
 // Викторина дня: вопросы — из карточки, вёрстка ответов — общая (была в одном inline-скрипте с игрой).
 // Событие rc-igra (Р286 п.3, Р289 п.1): первый ответ — «nachal», последний — исход (верно не меньше половины —
 // «vyigral»). Его ловят rc-privychka.js (кнопка «Поделиться итогом» под викториной) и выключенный счёт rc-igra-schet.js.
@@ -75,7 +75,7 @@ const peremeshat = (v) => {
   for (let i = idx.length - 1; i > 0; i--) { h = Math.imul(h, 1103515245) + 12345 >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
   return { ...v, o: idx.map((i) => v.o[i]), a: idx.indexOf(v.a) };
 };
-export const quizJs = (d) => `(function(){
+export const quizJs = (d, code = 'ru') => `(function(){
   var $ = function(id){return document.getElementById(id);};
   var Q = ${json(d.quiz.voprosy.map(peremeshat))};
   var box = $('quizBox');
@@ -90,8 +90,8 @@ export const quizJs = (d) => `(function(){
       b.onclick=function(){
         if (wrap.dataset.done) return; wrap.dataset.done='1';
         btns.forEach(function(x,xi){ x.disabled=true; if (xi===it.a) x.classList.add('correct'); });
-        if (oi===it.a){ award('q'+qi,${d.quiz.ball}); exp.textContent='Верно. '+it.e; }
-        else { b.classList.add('wrong'); exp.textContent='Не совсем. '+it.e; }
+        if (oi===it.a){ award('q'+qi,${d.quiz.ball}); exp.textContent=${q(stroka(code, 'quizVerno') + ' ')}+it.e; }
+        else { b.classList.add('wrong'); exp.textContent=${q(stroka(code, 'quizNeSovsem') + ' ')}+it.e; }
         exp.classList.add('show');
         if (!otv++) igra('nachal');
         if (oi===it.a) ver++;
@@ -112,8 +112,8 @@ export const knopkiJs = `(function(){
 // картинка ссылается на него aria-describedby. Поля нет — ни атрибута, ни блока: разметка как раньше.
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const opisanieId = (src) => `opisanie-${String(src).replace(/^.*\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9-]+/g, '-')}`;
-export const opisanieHtml = (im) => (im.opisanie_dlinnoe
-  ? `<details class="opisanie-dlinnoe"><summary>Подробное описание картинки</summary><p id="${opisanieId(im.src)}">${escHtml(im.opisanie_dlinnoe)}</p></details>`
+export const opisanieHtml = (im, code = 'ru') => (im.opisanie_dlinnoe
+  ? `<details class="opisanie-dlinnoe"><summary>${stroka(code, 'opisanieDlinnoe')}</summary><p id="${opisanieId(im.src)}">${escHtml(im.opisanie_dlinnoe)}</p></details>`
   : '');
 const opisanieAttr = (im) => (im.opisanie_dlinnoe ? ` aria-describedby="${opisanieId(im.src)}"` : '');
 // Подпись кадра с выходными данными (Р830, брак «Хранит X. Хранится: X.»): если держатель уже назван в credit
@@ -134,7 +134,7 @@ export const podpisHtml = (f) => {
   const credit = chisto(/[.!?»]$/.test(podpis) ? f.credit.replace(/^\p{Ll}/u, (b) => b.toUpperCase()) : f.credit);
   return `${podpis} <span class="credit">${credit}</span>`;
 };
-export const kadrHtml = (f) => `<figure class="${f.klass ? `fig ${f.klass}` : 'fig'}"><img src="${f.src}"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} loading="lazy" decoding="async" alt="${f.alt.replace(/"/g, '&quot;')}" data-source="${f.data_source}" data-license="${f.license.replace(/"/g, '&quot;')}"${opisanieAttr(f)}><figcaption>${podpisHtml(f)}</figcaption>${opisanieHtml(f)}</figure>`;
+export const kadrHtml = (f, code = 'ru') => `<figure class="${f.klass ? `fig ${f.klass}` : 'fig'}"><img src="${f.src}"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} loading="lazy" decoding="async" alt="${f.alt.replace(/"/g, '&quot;')}" data-source="${f.data_source}" data-license="${f.license.replace(/"/g, '&quot;')}"${opisanieAttr(f)}><figcaption>${podpisHtml(f)}</figcaption>${opisanieHtml(f, code)}</figure>`;
 // «Источник: Название — https://…» (Р833): адрес в строке источника — живой ссылкой с коротким текстом-доменом, как в
 // утверждённом (<a href>…>ngregion.ru</a>). Адрес без https, но с путём («sm2.bmstu.ru/o-kafedre/…») — тоже ссылка; строка
 // с готовой разметкой <a> не трогается.
@@ -154,13 +154,13 @@ export const istochnikHtml = (src) => {
   });
   return n > 1 ? html.replace(/^Источник:/, 'Источники:') : html;
 };
-export const udarHtml = (u) => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? 'Узнать подробнее'}</span><span class="c">Свернуть</span></span></span></summary>
+export const udarHtml = (u, code = 'ru') => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? stroka(code, 'uznatPodrobnee')}</span><span class="c">${stroka(code, 'svernut')}</span></span></span></summary>
         <div class="det">
 ${u.det.map((p, i) => `          <p>${i === 0 && u.tag ? `<span class="tag">${u.tag}</span>` : ''}${p}</p>`).join('\n')}
           <p class="src-note">${istochnikHtml(u.src)}</p>${u.otryvok ? `
           <blockquote class="fakt-otryvok">${u.otryvok}</blockquote>` : ''}
-        </div></details>${u.pometka ? `<p class="fakt-ist">${POMETKI.includes(u.pometka) ? `<span class="fakt-pometka">${u.pometka}</span> ` : ''}<a href="${u.href}" rel="noopener" target="_blank">${u.stranica}</a></p>` : ''}${u.kadr ? kadrHtml(u.kadr) : ''}</li>`;
-export const udaryHtml = (list) => `<ol class="udary">\n${list.map((u) => `      ${udarHtml(u)}`).join('\n')}\n    </ol>`;
+        </div></details>${u.pometka ? `<p class="fakt-ist">${POMETKI.includes(u.pometka) ? `<span class="fakt-pometka">${u.pometka}</span> ` : ''}<a href="${u.href}" rel="noopener" target="_blank">${u.stranica}</a></p>` : ''}${u.kadr ? kadrHtml(u.kadr, code) : ''}</li>`;
+export const udaryHtml = (list, code = 'ru') => `<ol class="udary">\n${list.map((u) => `      ${udarHtml(u, code)}`).join('\n')}\n    </ol>`;
 // Заголовок блока фактов (Р383, недостаток 18-го): крупно — «10 фактов о …» (слово-число кикера заменяется цифрой, счёт —
 // по списку ударов), красивое название h2 — строкой под ним. Кикер без слова-числа («Факты дня») — как раньше.
 const CHISLA = ['один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять', 'одиннадцать', 'двенадцать',
@@ -173,16 +173,16 @@ export const faktyZag = (b) => {
   // h2 «Факты дня» — не название, а повтор заголовка: подзаголовком не ставим
   return /^факты дня$/i.test(b.h2.trim()) ? zag : `${zag}\n    <p class="fakty-pod">${b.h2}</p>`;
 };
-export const faktyHtml = (b) => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
+export const faktyHtml = (b, code = 'ru') => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
   <div class="wrap">
     ${faktyZag(b)}
-    ${udaryHtml(b.udary)}${b.dop ? `\n${b.dop}` : ''}
+    ${udaryHtml(b.udary, code)}${b.dop ? `\n${b.dop}` : ''}
   </div>
 </section>`;
 // «Куда дальше»: карточки дня + «Весь музей» (podpisMuzeya — строка под ссылкой) + «Город-музей».
-export const kudaHtml = (kuda, muzeyName, podpisMuzeya) => `<div class="kd-grid">\n${kuda.map((k) => `      <div class="kd-card${k.main ? ' main' : ''}"><span class="kd-lbl">${k.lbl}</span><a href="${k.href}">${k.title} <span class="kd-arr">→</span></a>\n        <p>${k.hook}</p></div>`).join('\n')}
-      <div class="kd-card"><span class="kd-lbl">Весь музей</span><a href="index.html">${muzeyName} <span class="kd-arr">→</span></a>
+export const kudaHtml = (kuda, muzeyName, podpisMuzeya, code = 'ru') => `<div class="kd-grid">\n${kuda.map((k) => `      <div class="kd-card${k.main ? ' main' : ''}"><span class="kd-lbl">${k.lbl}</span><a href="${k.href}">${k.title} <span class="kd-arr">→</span></a>\n        <p>${k.hook}</p></div>`).join('\n')}
+      <div class="kd-card"><span class="kd-lbl">${stroka(code, 'kudaVesMuzey')}</span><a href="index.html">${muzeyName} <span class="kd-arr">→</span></a>
         <p>${podpisMuzeya}</p></div>
-      <div class="kd-card main"><span class="kd-lbl">Город-музей</span><a href="../../index.html">Русская цивилизация <span class="kd-arr">→</span></a>
-        <p>Все музеи проекта на одной карте.</p></div>
+      <div class="kd-card main"><span class="kd-lbl">${stroka(code, 'kudaGorodMuzey')}</span><a href="../../index.html">${stroka(code, 'portalImya')} <span class="kd-arr">→</span></a>
+        <p>${stroka(code, 'kudaVseMuzei')}</p></div>
     </div>`;

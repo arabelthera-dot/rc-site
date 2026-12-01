@@ -5,8 +5,8 @@
 const SAYT = 'Русская цивилизация';
 export const TITLE_MAX = 60;
 
-export function titleVkladki(den, muzey) {
-  const varianty = [muzey && `${den} — ${muzey} — ${SAYT}`, `${den} — ${SAYT}`, den].filter(Boolean);
+export function titleVkladki(den, muzey, sayt = SAYT) {
+  const varianty = [muzey && `${den} — ${muzey} — ${sayt}`, `${den} — ${sayt}`, den].filter(Boolean);
   return varianty.find((t) => t.length <= TITLE_MAX) ?? den;
 }
 
