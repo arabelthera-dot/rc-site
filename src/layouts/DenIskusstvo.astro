@@ -21,8 +21,8 @@ import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, stroka, hreflangi, poUmolchaniyu } from '../lib/yazyki.mjs';
-import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
+import { yazyk, razobratPut, stroka, poUmolchaniyu } from '../lib/yazyki.mjs';
+import YazykiGolova from '../components/den/YazykiGolova.astro';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
@@ -42,9 +42,8 @@ const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
 const lang = yazyk(razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code);
 // Р928: переведённый день лежит на /<код>/muzei/<музей>/den/ММ-ДД/ — общие файлы музея берутся с русского адреса;
-// у русского вывода приставка прежняя «../../». Пометки hreflang — русский, готовые языки дня (_gotovo) и x-default.
+// у русского вывода приставка прежняя «../../». Пометки hreflang, og:locale и manifest — общий компонент den/YazykiGolova.astro.
 const K = lang.code === poUmolchaniyu ? '../../' : `../../../../../muzei/${d.muzei}/`;
-const yazykiSsylki = hreflangi(Astro.url.pathname, import.meta.env.BASE_URL, Astro.site, (put) => estPerevod(d.muzei, d.key, razobratPut(put, import.meta.env.BASE_URL).code));
 const s = (k: string) => stroka(lang.code, k);
 // Картина дня в разметке (Р937): VisualArtwork/Painting по обложке, Article — о ней (about по @id).
 // Автор — с годами жизни (словарь lyudi), картины галереи и сравнения — тоже VisualArtwork, Article их упоминает (p3-schema-org).
@@ -95,7 +94,7 @@ const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site
 // скрипт public/muzei/iskusstvo/igry/<imya>.js. Нет imya — нет блока (игра ещё не собрана).
 const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.muzei}/${d.igra.imya}.html`, 'utf8').replace(/\n$/, '') } : null;
 // «Итог дня»: игра на странице баллов пока не даёт (2D-игра без mehanika) — текст без игры (Р831).
-const itog = itogDnya(d.result, ballyZaIgru(d));
+const itog = itogDnya(d.result, ballyZaIgru(d), true);
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
 const dm2 = dveMinuty(d, { bez });
@@ -172,7 +171,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 <meta name="description" content={d.head.description}>
 <link rel="canonical" href={d.head.canonical}>
-{yazykiSsylki.length > 2 && yazykiSsylki.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href}>)}
+<YazykiGolova d={d} />
 <meta property="og:type" content={d.head.og.type}>
 <meta property="og:site_name" content={d.head.og.site_name}>
 <meta property="og:title" content={ogTitle}>
@@ -187,8 +186,6 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
-{pwa && <link rel="manifest" href={K + 'manifest.webmanifest'}>}
-{pwa && <meta name="theme-color" content="#060d18">}
 </head>
 <body>
 

@@ -86,6 +86,13 @@ export function svyazPerevoda(pathname, base, site, type) {
 /** og:locale языка: поле locale из yazyki.json, иначе code_COUNTRY (ru → ru_RU). */
 export const ogLocale = (y) => y.locale ?? `${y.code}_${y.country}`;
 
+/** Метки страны Open Graph (Р975 п.14): og:locale — язык страницы, og:locale:alternate — прочие языки, на которых
+ *  страница есть (те же, что в пометках hreflang — вывод hreflangi(); x-default не в счёт). */
+export function ogLocali(code, ssylki) {
+  const drugie = ssylki.map((l) => l.hreflang).filter((c) => c !== 'x-default' && c !== code);
+  return { locale: ogLocale(yazyk(code)), alternate: drugie.map((c) => ogLocale(yazyk(c))) };
+}
+
 // Строки общего шаблона по языку — файл на язык src/data/stroki/<код>.json (папка на язык, Р649). Нет строки у языка —
 // английская (запасной язык переводных страниц: оболочка не на русском, Р975 п.3), нет и её — русская (язык по умолчанию).
 // Русская страница берёт только русские строки — её вывод не меняется. Файл языка: { "_", "<код>": { ключ: текст } }.
