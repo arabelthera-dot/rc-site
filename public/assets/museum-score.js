@@ -54,6 +54,19 @@
   var raw = 0;
   var earned = {};
 
+  // Р928 п.8: страница с pomnit (шаблон дня искусства) помнит набранное — перезагрузка не начинает день заново.
+  // Хранится {награда: очки} под адресом страницы; повторная игра очков не удваивает (earned тот же).
+  var kluch = cfg.pomnit ? 'rc-schet:' + location.pathname : null;
+  var hran = {};
+  if (kluch) {
+    try { hran = JSON.parse(localStorage.getItem(kluch)) || {}; } catch (e) { hran = {}; }
+    for (var hk in hran) {
+      if (!Object.prototype.hasOwnProperty.call(hran, hk)) continue;
+      earned[hk] = true;
+      raw += Number(hran[hk]) || 0;
+    }
+  }
+
   function value() {                      // очки посетителя в шкале 0–100
     if (max <= 0) return 0;
     return Math.min(100, Math.round(raw / max * 100));
@@ -111,6 +124,10 @@
     if (earned[key]) return;
     earned[key] = true;
     raw += Number(points) || 0;
+    if (kluch) {
+      hran[key] = Number(points) || 0;
+      try { localStorage.setItem(kluch, JSON.stringify(hran)); } catch (e) {}
+    }
     render();
   };
 

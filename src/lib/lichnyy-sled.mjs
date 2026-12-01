@@ -78,7 +78,7 @@ ${li}
       <label class="ls-zametka-l" for="ls-zametka">Моя заметка о картине</label>
       <textarea id="ls-zametka" class="ls-zametka" rows="3" maxlength="1000"></textarea>
       <p class="ls-status" role="status" aria-live="polite">Отметка и заметка хранятся только в этом браузере.</p>
-      <p class="ls-kollekciya" hidden></p>
+      <p class="ls-kollekciya">Моя коллекция пока пуста: отметьте подлинник, который видели вживую.</p>
     </div>
   </div>
 </section>`;

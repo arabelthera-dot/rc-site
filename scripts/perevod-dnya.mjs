@@ -11,7 +11,7 @@
 // Файл строк игры дня src/data/igry/stroki/<музей>-<ММ-ДД>.json (игры-данными и ручные январские, п. 164), если есть,
 // переводится тем же проходом: его ru пишут stroki-igr / stroki-ruchnyh-igr, здесь — только языки, в src/data/igry/stroki/<код>/. Узкие места (хук, подписи,
 // кнопки), где перевод длиннее потолка (src/lib/potolok-dliny.mjs, п. 162), печатаются строкой «длинно: …» — не ошибка.
-// Словарь музея src/data/perevod-slovar-<музей>.tsv (Р928) обязателен: термины подставляются в исходник до переводчика, перевод
+// Словарь имён и реалий — единый src/data/slovar/ (поле perevod записей и _perevod.json, Р928, Р937) обязателен: термины подставляются в исходник до переводчика, перевод
 // без термина делается заново, а язык дня готов (_gotovo) только после машинной проверки — нет пустых строк, нет русских букв
 // вне дословных кусков (у uk — только ы/э/ъ/ё, kk пишется кириллицей), все термины словаря на месте; иначе строка «не готов: …».
 // Как в мире: машинный перевод после слияния исходника — Crowdin/Weblate «pre-translate»
@@ -22,7 +22,7 @@ import { execFileSync } from 'node:child_process';
 import YAML from 'yaml';
 import { zapisatPerevod, ustarevshie, gotovnost } from '../src/lib/otpechatok.mjs';
 import { dlinnye } from '../src/lib/potolok-dliny.mjs';
-import { pamyat, slovar, slovarMuzeya, podskazki, vstavit } from '../src/lib/perevod-pamyat.mjs';
+import { pamyat, slovar, podskazki, vstavit } from '../src/lib/perevod-pamyat.mjs';
 import { PAPKA_DNYA, PAPKA_IGR, chitat, zapisat } from '../src/lib/perevod-papki.mjs';
 import { perevodimyeStroki, skhemaMuzeya, kuski } from '../src/lib/perevod-polya.mjs';
 
@@ -46,6 +46,7 @@ function russkieStroki(d) {
 }
 
 const PAMYAT = pamyat(); // п.141: готовый перевод той же строки из других дней
+const SLOVA = slovar(); // Р937: единый словарь имён и реалий src/data/slovar/, без него перевод не идёт
 const fayly = process.argv.slice(2).filter((f) => /dni-shablon\/[^/]+\/\d\d-\d\d\.yaml$/.test(f) && fs.existsSync(f));
 // русский текст строки без дословных кусков (теги, шифры, ne_perevodit) — по нему проверяются термины словаря
 const perevodimoe = (t, ne) => kuski(t, ne).filter((c) => c.p).map((c) => c.t).join('\n');
@@ -73,7 +74,7 @@ const dni = (await Promise.all(fayly.map(async (f) => {
   // файл строк игры: русский — в корне src/data/igry/stroki/ (пишут stroki-igr), языки — по папкам (Р649 п.263)
   const igra = fs.existsSync(path.join(PAPKA_IGR, `${kuda}.json`)) ? chitat(PAPKA_IGR, kuda) : null;
   const ne = [].concat(d.ne_perevodit ?? []);
-  const slova = slovarMuzeya(d.muzei);
+  const slova = SLOVA;
   return [{ ...sobrat(kuda, fayl, `${d.muzei}/${d.key}`, 1, PAPKA_DNYA, slova, ne), ne },
     ...(igra ? [{ ...sobrat(kuda, igra, `${d.muzei}/${d.key} игра`, 2, PAPKA_IGR, slova, ne), ne }] : [])];
 }))).flat();
@@ -141,9 +142,8 @@ for (const x of dni) {
   console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}`);
   for (const u of dlinnye(x.fayl)) console.log(`длинно: ${u.code} ${u.kluch} ${u.dlina} > ${u.potolok}`);
 }
-// п.141, Р627: словарь терминов — только подсказка в журнал, ничего не останавливает
-const SLOVA = slovar();
+// п.141, Р627: подсказка в журнал по тем же терминам, что подставлялись
 for (const x of dni) for (const c of KODY) for (const [k, ru] of Object.entries(x.fayl.ru)) {
-  const net = podskazki(SLOVA, ru, x.fayl[c]?.[k] ?? '', c);
+  const net = podskazki(x.slova, ru, x.fayl[c]?.[k] ?? '', c);
   if (net.length) console.log(`подсказка словаря: ${x.id} ${c} ${k} — нет «${net.join('», «')}»`);
 }

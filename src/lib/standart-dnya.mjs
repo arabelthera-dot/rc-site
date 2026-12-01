@@ -124,7 +124,10 @@ export function standartDnya(d, syroe = d) {
   else if (est(d.data_sobytiya) && godDaty(d.data_sobytiya) !== d.god) p(4, `god ${d.god} не совпадает с годом data_sobytiya ${d.data_sobytiya}`);
   if (!est(d.god_tochnost)) p(4, 'god_tochnost (tochno | okolo | desyatiletie | vek)');
   // 5. Старый стиль: с 15.10.1582 до 14.02.1918 — обязателен, после — не ставится; до 1582 — не нужен.
-  if (est(d.data_sobytiya)) {
+  // У условной даты (data_uslovnaya: известен только год) дня события нет — пересчитывать нечего, поле не ставится.
+  if (est(d.data_sobytiya) && est(d.data_uslovnaya)) {
+    if (est(d.data_staryj_stil)) p(5, 'data_staryj_stil у условной даты — у события нет дня, убрать');
+  } else if (est(d.data_sobytiya)) {
     const do1918 = polnayaData(d.data_sobytiya) < NOVYJ_STIL;
     const razniza = polnayaData(d.data_sobytiya) >= GRIGORIANSKIJ;
     if (do1918 && razniza && !est(d.data_staryj_stil)) p(5, `data_staryj_stil — событие до ${NOVYJ_STIL}, нужна дата по старому стилю`);

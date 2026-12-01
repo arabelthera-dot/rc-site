@@ -17,7 +17,9 @@
 //   б  название не из v2: в главных полях нет названия v2, в тексте есть «другое» название из drugie_nazvaniya,
 //      у дня со страницей нет istochnik_hranitelya в v2 или ссылки на него в источниках страницы;
 //   в  «первым / впервые / раньше всех / первый в России» без года и сравнения в той же фразе («Перов первым…»);
-//   г  повтор между разделами страницы: факт ↔ история ↔ судьба героя (поиск повторов — scripts/sverka-utverzhdeno.mjs).
+//   г  повтор между разделами страницы: факт ↔ история ↔ судьба героя (поиск повторов — scripts/sverka-utverzhdeno.mjs);
+//   д  постоянный номер картины (поле nomer в v2: Госкаталог, иначе инвентарный номер держателя) повторяется за год —
+//      одна картина на двух днях (Р937, отклонение 1 анализа стандартов 30.11); дни без номера — предупреждение.
 //
 // Запуск: node scripts/check-facts-iskusstvo.mjs [ММ-ДД …] ; --kopiya — обновить копию v2 из AI_Projects.
 // Записи days/ старого календаря, ждущие перехода на v2 (f4b), — в src/data/kalendar/iskusstvo-v2-dolg.json:
@@ -60,6 +62,7 @@ export function godyUNazvaniya(tekst, imena, godyOk) {
 // а (любой язык). Год события дня в скобках сразу за названием в кавычках, если это не год картины:
 // «Тройка» (1834), "Troika" (1834) — год рождения под видом года картины.
 export function godSobytiyaVSkobkah(tekst, godSobytiya, godyOk) {
+  godSobytiya = String(godSobytiya ?? '').match(/\d{4}/)?.[0]; // «1831 (?)» в v2 — год с пометкой
   if (!godSobytiya || godyOk.includes(+godSobytiya)) return [];
   const re = new RegExp(`"[^"]{2,80}"\\s*\\(\\s*${godSobytiya}\\s*\\)`, 'g');
   return [...norm(bezHtml(tekst)).matchAll(re)].map((m) => `${m[0]} — год события дня под видом года картины`);
@@ -91,6 +94,16 @@ export function povtoryRazdelov(d, zagolovok) {
     .filter((p) => vid(r[p.a - 1]) !== vid(r[p.b - 1]))
     .map((p) => `${r[p.a - 1].razdel} ↔ ${r[p.b - 1].razdel}: ${p.slova.slice(0, 5).join(', ')}`);
 }
+
+// д. Номер картины за год: ключ без регистра, пробелов, точек и «№» — «ГТГ инв. 364» = «ГТГ Инв.364».
+export const klyuchNomera = (n) => String(n ?? '').toUpperCase().replace(/Ё/g, 'Е').replace(/[\s.№]+/g, '');
+export function povtoryNomerov(days) {
+  const po = new Map();
+  for (const d of days) if (d.nomer) { const k = klyuchNomera(d.nomer); po.set(k, [...(po.get(k) || []), d]); }
+  return [...po.values()].filter((g) => g.length > 1)
+    .map((g) => ({ vid: 'д', gde: `v2 ${g.map((d) => d.date).join(', ')}`, m: `номер «${g[0].nomer}» повторяется за год: ${g.map((d) => `${d.date} «${d.title}»`).join(' / ')}` }));
+}
+export const bezNomera = (days) => days.filter((d) => !d.nomer).map((d) => d.date);
 
 const GLAVNYE = ['head.title', 'head.og.title', 'head.ld.headline', 'lead.h1', 'kroshka'];
 
@@ -183,7 +196,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const vybor = args.filter((a) => /^\d\d-\d\d$/.test(a));
   const vse = sobratDni();
   const keys = (vybor.length ? vybor : [...vse.keys()]).sort();
-  const osh = proveritShablon(); const pred = [];
+  const osh = [...proveritShablon(), ...povtoryNomerov(kalendarV2(MUZEJ).days)]; const pred = [];
   for (const key of keys) { const r = proveritDen(key, vse.get(key) || { perevod: {} }, dolg); osh.push(...r.osh.map((x) => ({ ...x, key }))); pred.push(...r.pred.map((x) => ({ ...x, key }))); }
   for (const x of osh) console.log(`✗ ${x.vid} ${x.gde} — ${x.m}`);
   for (const x of pred.filter((p) => p.vid === 'долг')) console.log(`⚠ ${x.gde} — ${x.m}`);
@@ -191,5 +204,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const vDolgu = keys.filter((k) => dolg.has(k)).length;
   console.log(`check-facts-iskusstvo: дней ${keys.length} (v2: ${kalendarV2(MUZEJ).days.length}), ошибок ${osh.length} (${schet(osh)}); `
     + `в долге старого календаря ${vDolgu} дн., там находок ${pred.filter((p) => p.vid !== 'долг').length} (${schet(pred.filter((p) => p.vid !== 'долг'))})`);
+  const bez = bezNomera(kalendarV2(MUZEJ).days);
+  if (bez.length) console.log(`⚠ д v2 — без постоянного номера ${bez.length} дн.: ${bez.join(', ')}`);
   process.exit(osh.length ? 1 : 0);
 }

@@ -32,13 +32,13 @@
   var vz = d.getElementById('vzhivuyu'), moyo = vz && vz.querySelector('.ls-moyo');
   if (moyo) {
     var kn = moyo.querySelector('.ls-videl'), ta = moyo.querySelector('.ls-zametka'), st = moyo.querySelector('.ls-status'), kol = moyo.querySelector('.ls-kollekciya');
+    var pusto = kol.textContent; // «пока пуста» — из разметки, видна до первой отметки (Р928 п.8)
     var pokazat = function () {
       var z = moya();
       kn.setAttribute('aria-pressed', z.videl ? 'true' : 'false');
       kn.textContent = z.videl ? '✓ Видел подлинник' : 'Я видел подлинник';
       var vse = chitat().k, est = Object.keys(vse).filter(function (k) { return vse[k].videl; });
-      kol.hidden = !est.length;
-      kol.textContent = '';
+      kol.textContent = est.length ? '' : pusto;
       if (!est.length) return;
       kol.appendChild(d.createTextNode('Моя коллекция: ' + est.length + ' ' + plural(est.length, 'подлинник', 'подлинника', 'подлинников') + ' видел вживую'));
       est.slice(-12).forEach(function (k, i) {
@@ -72,8 +72,8 @@
   var img = new Image(), gotova = false, zhdut = [];
   img.decoding = 'async';
   img.onload = function () { gotova = true; zhdut.forEach(function (f) { f(); }); zhdut = []; };
-  img.src = K.src;
-  function sImg(f) { if (gotova) f(); else zhdut.push(f); }
+  // Подлинник грузится при первой нужде, не при открытии страницы (web.dev/articles/lazy-loading-images).
+  function sImg(f) { if (gotova) f(); else { zhdut.push(f); if (!img.src) img.src = K.src; } }
 
   // Размер экрана телефона в пикселях; на компьютере — портрет 1179×2556 (обычный телефон).
   function razmer() {
@@ -131,7 +131,14 @@
     });
     pod.addEventListener('click', function () { if (fajl) navigator.share({ files: [fajl], title: K.chto }).catch(function () {}); });
     sohr.addEventListener('click', function (ev) { if (!url0) ev.preventDefault(); });
-    sImg(function () { oboi.hidden = false; risovat('vsya'); });
+    var pokazOboi = function () { sImg(function () { oboi.hidden = false; risovat('vsya'); }); };
+    // Обои ниже первого экрана — подлинник тянем, когда до блока 600px. Сами обои скрыты (нет размера),
+    // а родитель — весь <main>, он «рядом» всегда; поэтому смотрим на соседний блок перед обоями.
+    var ryadom = oboi.previousElementSibling || oboi.parentNode;
+    if (w.IntersectionObserver && ryadom) {
+      var io = new IntersectionObserver(function (z) { if (z.some(function (x) { return x.isIntersecting; })) { io.disconnect(); pokazOboi(); } }, { rootMargin: '600px 0px' });
+      io.observe(ryadom);
+    } else pokazOboi();
   }
 
   /* ─ п.25 «Моя картина дня» после игры ─ */

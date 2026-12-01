@@ -33,6 +33,14 @@
     };
     var konec = function (pobeda) {
       g.on = false; clearInterval(g.timer); bar.style.display = 'none'; sparks(true);
+      $('zoomwrap').classList.remove('igra');
+      // время вышло — не найденные детали обводятся пунктиром: подсказка, где искать в следующий раз
+      var v = window.RC_ZV;
+      if (!pobeda && v) celi.forEach(function (c, i) {
+        if (g.found.indexOf(i) >= 0) return;
+        var r = document.createElement('div'); r.className = 'ring mimo';
+        v.addOverlay({ element: r, location: new OpenSeadragon.Point(c.x, c.y * AR) });
+      });
       if (kb) kb.hidden = true;
       res.hidden = false;
       res.innerHTML = pobeda
@@ -47,9 +55,11 @@
       document.querySelectorAll('#viewer .ring').forEach(function (e) { if (v) v.removeOverlay(e); });
       g.found = [];
       bar.style.display = 'flex'; tm.textContent = g.t; pokaz();
+      $('zoomwrap').classList.add('igra');
       if (kb) kb.hidden = false;
       $('zoomwrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (v) v.viewport.goHome();
+      // холст с полями: детали у самого края не уходят под палец и кнопки просмотра
+      if (v) { v.viewport.goHome(true); v.viewport.zoomTo(v.viewport.getHomeZoom() * 0.88, null, true); }
       clearInterval(g.timer);
       g.timer = setInterval(function () { g.t--; tm.textContent = g.t; if (g.t <= 0) konec(false); }, 1000);
     });
