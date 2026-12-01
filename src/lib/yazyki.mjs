@@ -86,14 +86,16 @@ export function svyazPerevoda(pathname, base, site, type) {
 /** og:locale языка: поле locale из yazyki.json, иначе code_COUNTRY (ru → ru_RU). */
 export const ogLocale = (y) => y.locale ?? `${y.code}_${y.country}`;
 
-// Строки общего шаблона по языку — файл на язык src/data/stroki/<код>.json (папка на язык, Р649); нет строки — русская
-// (язык по умолчанию). Файл языка: { "_", "<код>": { ключ: текст } }.
+// Строки общего шаблона по языку — файл на язык src/data/stroki/<код>.json (папка на язык, Р649). Нет строки у языка —
+// английская (запасной язык переводных страниц: оболочка не на русском, Р975 п.3), нет и её — русская (язык по умолчанию).
+// Русская страница берёт только русские строки — её вывод не меняется. Файл языка: { "_", "<код>": { ключ: текст } }.
 const PAPKA_STROK = 'src/data/stroki';
 const stroki = Object.assign({}, ...fs.readdirSync(PAPKA_STROK).filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(`${PAPKA_STROK}/${f}`, 'utf8'))));
 delete stroki._;
+const ZAPASNOY = 'en';
 export function stroka(code, key) {
-  return stroki[code]?.[key] ?? stroki[poUmolchaniyu][key];
+  return stroki[code]?.[key] ?? (code === poUmolchaniyu ? undefined : stroki[ZAPASNOY]?.[key]) ?? stroki[poUmolchaniyu][key];
 }
 
 /** Стрелка «вперёд» по ходу строки: в письме справа налево смотрит влево. */
