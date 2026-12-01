@@ -167,7 +167,7 @@ const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, pa
   image={ogCover?.src ?? ogCard} imageAlt={ogCover?.caption ?? (ogCard && `${dateTitle}: ${title} — ${m.title_ru}`)} type="article"
   museumTitle={m.title_ru} here={when} noindex={zakryt} schema={zakryt ? 'page' : undefined}
   about={soon ? undefined : d.title} modified={zh?.modified} published={zh?.published} temporal={!soon && d.year != null && d.year !== '' ? String(d.year) : undefined}
-  den={soon ? undefined : { key: d.key, year: d.year, images: d.images, dated }}>
+  den={soon ? undefined : { key: d.key, year: d.year, images: d.images, dated, video: d.video }}>
   <Fragment slot="head">
     {privychka && <><InlineCss file="rc-privychka.css" /><script is:inline defer src={`${base}assets/rc-privychka.js`}></script></>}
     {fontCss && <style data-rc-fonts set:html={fontCss} />}

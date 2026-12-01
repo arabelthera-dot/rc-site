@@ -17,6 +17,7 @@ import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '..
 import { titleVkladki } from '../lib/title-vkladki.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
+import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import IgraRamka from '../components/den/IgraRamka.astro';
 const { d, museum } = Astro.props;
 const vspomni = vspomniOn();
@@ -34,6 +35,8 @@ const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
 const title = kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
+// Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
+const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site, base: import.meta.env.BASE_URL });
 // Игра дня (Р432): 3D наверху страницы, сразу под обложкой и хуком; 2D (igra.imya) — только запасной режим этого дня:
 // лежит в <template id="igra2d"> и сама встаёт на место 3D на слабом устройстве (assets/igra-dnya.js). 3D — модель
 // предмета (igra.model3d, .glb) или сцена движка rc3d (igra.rc3d). Нет 3D — нет блока игры вообще: ни 2D, ни css, ни скриптов.
@@ -119,6 +122,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 <meta property="og:description" content={d.head.og.description}>
 <meta property="og:url" content={d.head.og.url}>{d.head.og.image && <meta property="og:image" content={d.head.og.image}>}
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
+{rolikLdUzel && <script type="application/ld+json" is:inline set:html={json(rolikLdUzel)}></script>}
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
 <link rel="stylesheet" href="../../assets/igra-pravila.css">
 {est3d && d.igra.css.map((f) => <link rel="stylesheet" href={`../../assets/${f}.css`}>)}{r3 && <link rel="stylesheet" href="../../assets/igra-rc3d.css">}{est3d && <link rel="stylesheet" href="../../assets/igra-dnya.css">}

@@ -1,6 +1,6 @@
 ---
 import { CSP } from '../lib/csp.mjs';
-interface Props { title: string; rss?: { href: string; title: string }; ogTitle?: string; description?: string; ogDescription?: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; museum?: string; crumbs?: { href?: string; label: string }[]; museumTitle?: string; here?: string; back?: { href: string; label: string }; ownStyle?: boolean; noindex?: boolean; ogFallback?: string; about?: string; temporal?: string; modified?: string; published?: string; portal?: boolean; bezAdresa?: boolean; den?: { key: string; year?: string | number; images?: { src: string; caption: string; credit: string; generated?: boolean }[]; dated?: boolean }; schema?: 'home' | 'museum' | 'calendar' | 'article' | 'page'; bezPlashkiPerevoda?: boolean }
+interface Props { title: string; rss?: { href: string; title: string }; ogTitle?: string; description?: string; ogDescription?: string; image?: string; imageAlt?: string; type?: 'website' | 'article'; museum?: string; crumbs?: { href?: string; label: string }[]; museumTitle?: string; here?: string; back?: { href: string; label: string }; ownStyle?: boolean; noindex?: boolean; ogFallback?: string; about?: string; temporal?: string; modified?: string; published?: string; portal?: boolean; bezAdresa?: boolean; den?: { key: string; year?: string | number; images?: { src: string; caption: string; credit: string; generated?: boolean }[]; dated?: boolean; video?: string }; schema?: 'home' | 'museum' | 'calendar' | 'article' | 'page'; bezPlashkiPerevoda?: boolean }
 const { title, ogTitle, description, image, imageAlt, type = 'website', museum, crumbs = [], museumTitle, here, back, ownStyle = false, rss, portal = false } = Astro.props;
 import SiteBar from '../components/SiteBar.astro';
 import InlineCss from '../components/InlineCss.astro';
@@ -19,6 +19,7 @@ import { REDAKCIYA, LICENZIYA, redakciyaLd, licenziyaHtml } from '../lib/redakci
 import { kadrLd, TEKSTY_NOTICE } from '../lib/prava-ld.mjs';
 import { sobytieLd, proizvedeniyaLd } from '../lib/razmetka.mjs';
 import { kartinaKalendarLd } from '../lib/kartina-ld.mjs';
+import { rolikLd } from '../lib/rolik-ld.mjs';
 import { znak, poPuti, znakHtml, roditelyu, roditelyuHtml, bezOchkov, typicalAgeRange } from '../lib/vozrast.mjs';
 // museum.css — ссылкой, а не импортом: главная портала (portal) его не грузит, у неё своя выписка
 // src/styles/portal-base.css (AI_Projects#2004 п.7). Ссылка стоит там же, где Astro ставил общий стиль, — после слота head.
@@ -104,8 +105,12 @@ const rod = roditelyu(museum ?? pv.museum, pv.key);
 const age = typicalAgeRange(vz);
 // Черновик дня (Р937, noindex, только WebPage): картина дня — VisualArtwork по календарю v2 (p3-schema-org), страница о ней.
 const kartinaKal = kind === 'page' && pv.key ? kartinaKalendarLd({ museum: museum ?? pv.museum, key: pv.key, title: ldName, url, inLanguage: lang.code }) : undefined;
-const ldVse = kind === 'article' && (sobytie || proizvedeniya.length) ? [ld, sobytie, ...proizvedeniya].filter(Boolean)
+const ldBez = kind === 'article' && (sobytie || proizvedeniya.length) ? [ld, sobytie, ...proizvedeniya].filter(Boolean)
   : kartinaKal ? [{ ...ld, about: { '@id': kartinaKal['@id'] } }, kartinaKal] : ld;
+// Ролик дня (DenMedia, den.video) — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs): название и описание дня, обложка ролика
+// (нет — превью дня), длительность из выпуска; у шаблонов дней тот же модуль подключён в их layout.
+const rolik = kind === 'article' && den?.video ? rolikLd({ klyuch: den.video, name: ldName, description, sayt: home, oblozhka: ogImage, stranica: url }) : undefined;
+const ldVse = rolik ? [...(Array.isArray(ldBez) ? ldBez : [ldBez]), rolik] : ldBez;
 // Связь перевода с оригиналом (п. 150): translationOfWork у перевода, workTranslation у русской — у узла самой страницы
 // (url = адрес страницы); перевода у страницы нет — пусто, разметка прежняя (src/lib/yazyki.mjs, svyazPerevoda).
 const perevodLd = (o) => (o.url === url ? { ...o, ...svyazPerevoda(Astro.url.pathname, base, Astro.site, o['@type']) } : o);

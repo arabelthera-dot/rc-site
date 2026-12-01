@@ -18,6 +18,7 @@ import { titleVkladki } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
+import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
 import { yazyk, razobratPut, stroka, hreflangi, poUmolchaniyu } from '../lib/yazyki.mjs';
@@ -85,6 +86,8 @@ const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
 const title = kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
+// Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
+const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site, base: import.meta.env.BASE_URL });
 // Игра «найди деталь» (2D, по имени): самодостаточный <section id="games"> из src/data/igry/iskusstvo/<imya>.html,
 // скрипт public/muzei/iskusstvo/igry/<imya>.js. Нет imya — нет блока (игра ещё не собрана).
 const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.muzei}/${d.igra.imya}.html`, 'utf8').replace(/\n$/, '') } : null;
@@ -175,6 +178,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <script type="application/ld+json" is:inline set:html={json(ldStatya)}></script>
 {kartina && <script type="application/ld+json" is:inline set:html={json(kartina)}></script>}
 {galereya.length > 0 && <script type="application/ld+json" is:inline set:html={json(galereya)}></script>}
+{rolikLdUzel && <script type="application/ld+json" is:inline set:html={json(rolikLdUzel)}></script>}
 <link rel="stylesheet" href={K + 'assets/fakty-dnya.css'}>
 {(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href={K + 'assets/iskusstvo-zoom.css'}>}
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
