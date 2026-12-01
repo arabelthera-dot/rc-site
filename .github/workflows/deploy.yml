@@ -142,6 +142,7 @@ jobs:
       # Пустой MEDIA_BASE больше не откат — роликов на сайте нет; откат — revert заявки Р825 шаг 5.
       # Рамка зеркала (п.501, Р745): scripts/ramka-zerkala.mjs — копия на *.github.io не показывается внутри чужой
       # страницы; на своём сервере скрипт молчит. Откат — убрать три строки ramka/csp из build-cmd.
+      # Маркер сборки dist/sborka.txt (коммит и прогон): по нему zhivoy ждёт, пока сервер заберёт именно эту сборку.
       - uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5
         env:
           MEDIA_BASE: ${{ vars.MEDIA_BASE }}
@@ -155,6 +156,7 @@ jobs:
             node scripts/ramka-zerkala.mjs --proba &&
             node tests/csp-strogiy.mjs &&
             node scripts/ramka-zerkala.mjs dist &&
+            printf '%s\n' "$GITHUB_SHA $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > dist/sborka.txt &&
             echo "сборка $(du -sm dist | cut -f1) МБ, mp4 в ней: $(find dist -type f -name '*.mp4' | wc -l)"
   deploy:
     needs: build
@@ -349,13 +351,17 @@ jobs:
   # (одна открытая на всё: следующий брак — комментарием к ней). Без секрета (msk спит) — не запускается.
   # Пять вопросов: задевает — ничего, только читает сайт; нужно — github.token (actions/issues); без нужного — красный
   # прогон без карточки; проверка — zhivoy-sayt.yml на заявке; откат — убрать эту задачу.
+  # После переезда (pereezd-sayta-2811) сборку на сервер везёт не msk, а забор: paket кладёт её в релиз vykladka, сервер
+  # раз в 5 минут забирает (scripts/server/zabrat-sayt.sh). Поэтому zhivoy ждёт paket, затем маркер /sborka.txt этой
+  # сборки на живом сайте (до 20 минут) и только потом сверяет (прогон 46690042281: сверка 16:26:50, релиз 16:27:35).
   zhivoy:
-    needs: msk
+    needs: [msk, paket]
     # С проходом (vars.RU_MOST) облако до https сервера не достаёт — живой сайт проверяется с нашего сервера через РФ-выход.
     if: needs.msk.outputs.est == 'true' && vars.RU_MOST == ''
     # Свой исполнитель в России при RC_RUNNER_RF = '1' (r790, см. задачу msk): из облака закрытый сервер не открыть.
     runs-on: ${{ vars.RC_RUNNER_RF == '1' && fromJSON('["self-hosted","rf"]') || 'ubuntu-24.04' }}
-    timeout-minutes: 15
+    # 40, а не 15: до 20 минут — ожидание забора сборки сервером, остальное — проверка.
+    timeout-minutes: 40
     permissions:
       actions: read
       contents: read
@@ -390,6 +396,25 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/compare/$proshlyy...$GITHUB_SHA" --paginate --jq '.files[].filename' > izmeneniya.txt || : > izmeneniya.txt
           else : > izmeneniya.txt; fi
           echo "изменено файлов с ${proshlyy:-—}: $(wc -l < izmeneniya.txt)"
+      # Сервер забирает сборку cron раз в 5 минут (~700 МБ): ждём, пока живой /sborka.txt станет маркером этой сборки.
+      # Маркер берётся из артефакта, а не из GITHUB_RUN_ATTEMPT: перезапуск одной zhivoy ждёт ту же сборку.
+      - name: ждём забора сборки сервером
+        env:
+          SAYT: https://russian-civilization.ru
+        run: |
+          zhdem=$(tar -xOf artefakt/artifact.tar ./sborka.txt 2>/dev/null || tar -xOf artefakt/artifact.tar sborka.txt 2>/dev/null || true)
+          zhdem=$(printf '%s' "$zhdem" | tr -d '\r\n')
+          [ -n "$zhdem" ] || { echo "::error::в выложенной сборке нет маркера sborka.txt — ждать нечего"; exit 1; }
+          echo "ждём на $SAYT/sborka.txt: $zhdem"
+          zhivoy=
+          for i in $(seq 1 41); do
+            zhivoy=$(curl -fsS -m 20 -H 'Cache-Control: no-cache' "$SAYT/sborka.txt?t=$(date +%s)" 2>/dev/null | tr -d '\r\n' || true)
+            if [ "$zhivoy" = "$zhdem" ]; then echo "сервер забрал сборку (попытка $i)"; exit 0; fi
+            echo "попытка $i: на сайте «${zhivoy:-нет маркера}»"
+            [ "$i" = 41 ] || sleep 30
+          done
+          echo "::error::сервер не забрал сборку за 20 минут — на $SAYT/sborka.txt «${zhivoy:-нет маркера}», ждали «$zhdem» (забор — scripts/server/zabrat-sayt.sh, журнал /var/log/zabrat-sayt.log)"
+          exit 1
       - name: дни на живом сайте
         working-directory: tests/smoke
         env:
