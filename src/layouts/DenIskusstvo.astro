@@ -57,7 +57,7 @@ const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] 
   ...(galereya.length ? { mentions: galereya.map((g) => ({ '@id': g['@id'] })) } : {}),
   author: d.head.ld.author ?? redakciyaLd(new URL(import.meta.env.BASE_URL, Astro.site).href),
   ...(zhLd ? { datePublished: d.head.ld.datePublished ?? zhLd.published, dateModified: d.head.ld.dateModified ?? zhLd.modified } : {}) };
-const tiflo = tifloDnya(d);
+const tiflo = tifloDnya(d, lang.code);
 const vspomni = vspomniOn();
 const uch = uchitelyuOn() ? uchitelyuDnya(d, lang.code) : null;
 // Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
