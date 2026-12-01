@@ -61,8 +61,12 @@ export const canonicalIz = (html) => /<link[^>]*rel=["']?canonical["']?[^>]*href
 const VID_PROIZVEDENIYA = { iskusstvo: 'живопись', karikatura: 'карикатура' };
 const god = (y) => String(y).padStart(4, '0');
 
-export function sobytieLd({ title, year, key, url, image }) {
-  if (!title || year == null || year === '') return undefined;
+// День — само произведение (Р937, 30.11.2026): дата дня у искусства — повод (день рождения художника, праздник), а не дата
+// картины; Event «1918-01-01» был бы неправдой — разметка такого дня только VisualArtwork (kartinaLd, proizvedeniyaLd).
+const BEZ_SOBYTIYA = new Set(['iskusstvo']);
+
+export function sobytieLd({ museum, title, year, key, url, image }) {
+  if (BEZ_SOBYTIYA.has(museum) || !title || year == null || year === '') return undefined;
   const odin = /^\d{1,4}$/.exec(String(year).trim()), dva = /^(\d{3,4})\s*[–—-]\s*(\d{3,4})$/.exec(String(year).trim());
   if (!odin && !dva) return undefined;
   const dates = odin ? { startDate: `${god(odin[0])}-${key}` } : { startDate: god(dva[1]), endDate: god(dva[2]) };
@@ -77,4 +81,28 @@ export function proizvedeniyaLd({ museum, images = [], url, absolyut }) {
   return images.filter((i) => !i.generated && i.src && !/\.svg$/i.test(i.src)).map((i, n) => ({
     '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': `${url}#proizvedenie-${n + 1}`,
     name: i.caption, image: kadrLd({ src: absolyut(i.src), license: i.license ?? '', text: `${i.caption ?? ''}. ${i.credit ?? ''}` }), artform, creditText: i.credit, url }));
+}
+
+// Картина дня (Р937, 30.11.2026; https://schema.org/VisualArtwork, https://schema.org/Painting) — по обложке карточки
+// шаблона: автор, год, техника, размер и музей из prava/hranitel, чего нет — из подписи формата museum-core
+// «Автор, «Название», год. Техника. Размер. Музей.». Музей-хранитель — holdingArchive (свойство ArchiveComponent,
+// schema.org для «где хранится предмет»). Права — одной строкой copyrightNotice, та же строка, что data-license обложки.
+const sm = (v) => ({ '@type': 'QuantitativeValue', value: Number(v.replace(',', '.')), unitCode: 'CMT' });
+const sBolshoy = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+export function kartinaLd({ oblozhka: o, url, absolyut }) {
+  const p = /^(.+?),\s*«(.+?)»,\s*([^.]+)\.\s*(.*)$/.exec(String(o?.podpis ?? '').trim());
+  if (!o?.src || !p) return undefined;
+  const [, avtor, name, god, rest] = p;
+  const razmer = /(\d+(?:,\d+)?)\s*[×x]\s*(\d+(?:,\d+)?)\s*см\.?/.exec(rest);
+  const tehnika = rest.split(/\.\s+/)[0];
+  const muzey = o.hranitel ?? (razmer ? rest.slice(razmer.index + razmer[0].length).replace(/^[\s.]+|\.\s*$/g, '') : '');
+  const goda = String(o.prava?.god_sozdaniya ?? god).trim();
+  const prava = o.license ? sBolshoy(o.license.trim()) : '';
+  return { '@context': 'https://schema.org', '@type': ['VisualArtwork', 'Painting', 'ArchiveComponent'], '@id': `${url}#kartina`, name,
+    creator: { '@type': 'Person', name: o.prava?.avtor ?? avtor }, ...(/^\d{4}$/.test(goda) ? { dateCreated: goda } : {}), artform: 'живопись',
+    ...(tehnika && !/\d/.test(tehnika) ? { artMedium: tehnika } : {}), ...(razmer ? { height: sm(razmer[1]), width: sm(razmer[2]) } : {}),
+    ...(muzey ? { holdingArchive: { '@type': ['Museum', 'ArchiveOrganization'], name: muzey } } : {}),
+    image: { ...kadrLd({ src: absolyut(o.src), license: o.license ?? '', text: o.podpis }), ...(prava ? { copyrightNotice: prava } : {}) },
+    ...(prava ? { copyrightNotice: prava } : {}), ...(o.data_source ? { sameAs: o.data_source } : {}), mainEntityOfPage: url };
 }

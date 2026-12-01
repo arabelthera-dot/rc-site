@@ -7,7 +7,7 @@ import { ogRaster } from '../../../lib/og-den.mjs';
 import { getCollection } from 'astro:content';
 import { beyondYear, isDated } from '../../../lib/kalendar';
 import { mskKlyuch } from '../../../lib/msk.mjs';
-import { yazyk, razobratPut, stroka, strelkaVpered } from '../../../lib/yazyki.mjs';
+import { yazyk, razobratPut, stroka, strelkaVpered, poUmolchaniyu } from '../../../lib/yazyki.mjs';
 import Cover from '../../../components/home/Cover.astro';
 import Today from '../../../components/home/Today.astro';
 import Calendar from '../../../components/home/Calendar.astro';
@@ -16,6 +16,8 @@ import OpenDays from '../../../components/home/OpenDays.astro';
 import Council from '../../../components/home/Council.astro';
 import Support from '../../../components/home/Support.astro';
 import KudaDalshe from '../../../components/home/KudaDalshe.astro';
+// Р928 п.10.4: строка поиска по художнику и названию → архив /muzei/<музей>/arhiv/ — флаг arhivMuzeya, только русская витрина.
+import { vklyucheno, estKalendar } from '../../../lib/iskusstvo-dobavki.mjs';
 export async function getStaticPaths() {
   const days = await getCollection('days');
   const museums = await getCollection('museums');
@@ -31,7 +33,7 @@ const { m, days, polnye } = Astro.props;
 const base = import.meta.env.BASE_URL;
 // «Поддержать проект» — на всех страницах (Р88, 21.10.2026, заменяет Р31); выключение — PUBLIC_PODDERZHKA=0.
 const podderzhka = import.meta.env.PUBLIC_PODDERZHKA !== '0';
-// Служебные строки шаблона — по языку страницы (Г20, src/data/stroki.json); русский вывод не меняется.
+// Служебные строки шаблона — по языку страницы (Г20, src/data/stroki/<код>.json); русский вывод не меняется.
 const lang = yazyk(razobratPut(Astro.url.pathname, base).code);
 const s = (key: string): any => stroka(lang.code, key);
 const MON: string[] = s('mesyacy');
@@ -66,6 +68,7 @@ const sosedi = days.some((d) => d.legacy_page) ? [] : [...polnye]
   .slice(0, 4)
   .map((d) => { const mm = +d.key.slice(0, 2), dd = +d.key.slice(3); return { title: d.title, href: `${base}muzei/${d.museum}/den/${d.key}/`, when: `${dd} ${MONR[mm - 1]}`, museum: d.imya }; });
 const poisk = (poiskVitrin.vitriny as Record<string, { hvost: string; opisanie: string }>)[m.slug];
+const arhivOn = lang.code === poUmolchaniyu && vklyucheno('arhivMuzeya', m.slug) && estKalendar(m.slug);
 ---
 <Base title={poisk?.hvost ? `${m.title_ru} — ${poisk.hvost}` : m.title_ru} ogTitle={m.title_ru} description={poisk?.opisanie ?? m.promise_ru} ogDescription={m.promise_ru} museum={m.slug} museumTitle={m.title_ru} ogFallback={ogFallback} rss={{ href: `${base}muzei/${m.slug}/rss.xml`, title: `${m.title_ru} — ${s('novyeDni')}` }}>
   <Cover slot="header" m={m} img={img} />
@@ -73,6 +76,10 @@ const poisk = (poiskVitrin.vitriny as Record<string, { hvost: string; opisanie: 
   <Today first={first} dated={dated} />
   {podderzhka && <div class="mh-supslot" data-support-slot></div>}
   <Calendar slug={m.slug} total={yearDays.length} />
+  {arhivOn && (<form class="wrap" role="search" action={`${base}muzei/${m.slug}/arhiv/`} method="get" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:16px auto">
+    <label style="flex:1 1 260px">Найти картину по художнику или названию<br><input type="search" name="q" style="width:100%;padding:8px;font-size:1rem"></label>
+    <button type="submit" style="padding:8px 16px;font-size:1rem">Найти</button> <a href={`${base}muzei/${m.slug}/arhiv/`}>Все картины года</a>
+  </form>)}
   <Themes groups={groups} />
   <OpenDays days={featured} total={yearDays.length} calHref={days.length ? `${base}muzei/${m.slug}/calendar/` : undefined} />
   <Council />

@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { isDated } from '../../../lib/kalendar';
+import { godNameka } from '../../../lib/kalendar-v2.mjs';
 
 export async function getStaticPaths() {
   const days = await getCollection('days');
@@ -14,6 +15,7 @@ export const GET: APIRoute = ({ params, props }) => {
   const base = import.meta.env.BASE_URL;
   const cal: Record<string, unknown> = { dated: isDated(params.slug!) };
   for (const d of props.days as { key: string; title: string; year?: string | number; hook?: string }[])
-    cal[d.key] = { t: d.title, y: d.year, d: d.hook, href: `${base}muzei/${params.slug}/den/${d.key}/` };
+    cal[d.key] = { t: d.title, y: godNameka(params.slug!, d.key, d.year, d.title), // год картины, а не рождения (f1b)
+       d: d.hook, href: `${base}muzei/${params.slug}/den/${d.key}/` };
   return new Response(`window.MUSEUM_CALENDAR=${JSON.stringify(cal)};\n`, { headers: { 'Content-Type': 'text/javascript' } });
 };
