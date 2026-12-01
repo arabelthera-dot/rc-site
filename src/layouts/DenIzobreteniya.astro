@@ -20,11 +20,14 @@ import { podlinnikChitatHtml, videlVkl, videlDannye } from '../lib/podlinnik-chi
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import IgraRamka from '../components/den/IgraRamka.astro';
+// Блок «Учителю» (Р975 п.20): 3 вопроса, возраст, план урока на 15 минут — собирает src/lib/uchitelyu.mjs из полей дня, после «Итога дня».
+import { uchitelyuOn, uchitelyuIzobreteniya } from '../lib/uchitelyu.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
 const { d, museum } = Astro.props;
 const vspomni = vspomniOn();
 const rolik = rolikRyadom(d.video);
 const muzeyName = museum.title_ru;
+const uch = uchitelyuOn() ? uchitelyuIzobreteniya(d) : null;
 // Заголовок вкладки и og:title — из даты, года и события карточки (Р286 п.4); у пробы без них — как в карточке.
 const MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 // День и месяц — дата события, а не день музея (Р831): у дня с data_uslovnaya — data_sobytiya, если она другая
@@ -276,6 +279,16 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
     </div>
   </div>
 </section><Fragment set:html={posle('result')} />
+{uch && (<section class="block" id="uchitelyu"><div class="wrap">
+  <div class="kicker">Учителю</div>
+  <h2>Урок на 15 минут: {d.lead.h1}</h2>
+  <p style="color:var(--muted);max-width:62ch">Возраст — {uch.vozrast.klassy}, {uch.vozrast.let}. Нужны экран и эта страница; всё, что ниже, — из материалов дня.{uch.vozrast.zametka && ` ${uch.vozrast.zametka}`}</p>
+  <h3>Три вопроса классу</h3>
+  <ol class="udary">{uch.voprosy.map((v) => <li><details><summary><span>{v.q}<span class="more-lbl"><span class="o">Ответ для учителя</span><span class="c">Свернуть</span></span></span></summary>
+    <div class="det">{v.varianty && <p>Варианты: {v.varianty.join(' · ')}.</p>}<p>{v.otvet}</p></div></details></li>)}</ol>
+  <h3>План урока</h3>
+  <ol class="uch-plan" style="max-width:62ch;padding-left:1.2em">{uch.plan.map((x) => <li style="margin:.6em 0"><b>{x.s}–{x.po} мин · {x.etap} · {x.t}.</b> {x.chto}{x.citata && <blockquote class="fakt-otryvok">{x.citata}</blockquote>}{x.spisok && <ul>{x.spisok.map((f) => <li>{f}</li>)}</ul>}</li>)}</ol>
+</div></section>)}
 
 
 <Fragment set:html={podlinnikChitatHtml(d, undefined, videl)} />
