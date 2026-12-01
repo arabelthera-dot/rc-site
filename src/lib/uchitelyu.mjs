@@ -9,6 +9,7 @@ export const uchitelyuOn = () => process.env.PUBLIC_UCHITELYU !== '0';
 
 const bezTegov = (s) => String(s ?? '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const sVoprosom = (s) => (/[?？]$/.test(s) ? s : `${s.replace(/[.!…]+$/, '')}?`);
+const voprosov = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'вопрос' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'вопроса' : 'вопросов'}`;
 // Тяжёлая тема: в карточке tyazhelaya_tema (≠ net) или в истории, с которой учитель ведёт урок (ставка, судьба), — смерть.
 const NA_KARTINE = /на (?:картин|полотн|холст|«)|изображ|видн/i;
 const TYAZH = /умер|умерл|погиб|смерт|казн|убит|расстрел/i;
