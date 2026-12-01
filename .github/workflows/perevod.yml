@@ -98,6 +98,7 @@ jobs:
           name: perevod-${{ strategy.job-index }}
           path: |
             src/data/perevod/
+            src/data/perevod-pamyat/
             src/data/igry/stroki/
             vyvod.txt
           retention-days: 3
@@ -155,7 +156,7 @@ jobs:
             [ -d "$a/src/data" ] && cp -r "$a/src/data/." src/data/
             [ -f "$a/vyvod.txt" ] && vyvod="$vyvod$(cat "$a/vyvod.txt")"$'\n'
           done
-          git add --sparse src/data/perevod/ src/data/igry/stroki/
+          git add --sparse src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/
           git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
           # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
           # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
