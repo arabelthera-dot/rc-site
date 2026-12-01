@@ -6,7 +6,7 @@
      из утверждённой таблицы data/tablicy/iskusstvo/calendar-<месяц>.md;
   2) без повтора в году — одна картина (название + художник) у одной даты; повтор остаётся за сильнейшей
      привязкой Р > И > К > У (равные — за ранней датой), остальным датам — замена из календаря
-     russian-civilization/platform/catalog/calendar/iskusstvo.json (замены повторов, Р876);
+     russian-civilization/platform/catalog/calendar/iskusstvo-v2.json (замены повторов, Р876; единственный календарь — Р928);
   3) музей-хранитель — из подписи обложки готовой страницы, из подтверждённой (✅) сверки таблицы
      или из атрибуции календаря; «сверить по …» хранителем не считается;
   4) права — общественное достояние по году смерти художника из словаря людей src/data/slovar/lyudi--*.json
@@ -30,7 +30,7 @@ KARTOCHKI = os.path.join(KORNI, 'src/content/days/iskusstvo')
 STRANICY = os.path.join(KORNI, 'src/content/dni-shablon/iskusstvo')
 TABLICY = os.path.join(KORNI, 'data/tablicy/iskusstvo')
 SLOVAR = os.path.join(KORNI, 'src/data/slovar')
-KALENDAR = os.path.expanduser('~/projects/russian-civilization/platform/catalog/calendar/iskusstvo.json')
+KALENDAR = os.path.expanduser('~/projects/russian-civilization/platform/catalog/calendar/iskusstvo-v2.json')
 MESYACY = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
 MES_RU = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
 SILA = {'Р': 4, 'И': 3, 'К': 2, 'У': 1}
@@ -169,7 +169,7 @@ def kandidat(key, a):
         z = zamena(key, kal, gruppy)
         ob.append(f'⛔ повтор в году: «{k}» остаётся за {ustupaet[key]} (привязка сильнее или дата раньше)')
         if z:
-            r.update(kartina=z['kartina'], hudozhnik=z['hudozhnik'], god=(re.search(r'\b1[0-9]{3}\b', z['atribuciya']) or [''])[0], zamena_iz='iskusstvo.json (Р876)')
+            r.update(kartina=z['kartina'], hudozhnik=z['hudozhnik'], god=(re.search(r'\b1[0-9]{3}\b', z['atribuciya']) or [''])[0], zamena_iz='iskusstvo-v2.json (Р876)')
             ob.append(f'→ кандидат — замена из календаря (Р876): «{z["kartina"]}», {z["atribuciya"]}')
         else:
             ob.append('❓ замены в календаре нет — подобрать другую картину того же художника (Р876)')
@@ -180,7 +180,7 @@ def kandidat(key, a):
     kal_hud = kal_d.get('attribution', '').split(',')[0].strip()
     istochniki = [('подпись обложки готовой страницы', (obl or {}).get('podpis', '')),
                   ('сверка утверждённой таблицы', t.get('sverka', '') if '✅' in t.get('sverka', '') else ''),
-                  ('атрибуция календаря iskusstvo.json', kal_d.get('attribution', '') if norm(kal_hud) == norm(r['hudozhnik']) else '')]
+                  ('атрибуция календаря iskusstvo-v2.json', kal_d.get('attribution', '') if norm(kal_hud) == norm(r['hudozhnik']) else '')]
     h = next(((otkuda, hranitel_iz(txt)) for otkuda, txt in istochniki if hranitel_iz(txt)), None)
     r['hranitel'] = h[1] if h else ''
     ob.append(f'✅ музей-хранитель: {h[1]} — {h[0]}' if h else '❓ музей-хранитель не найден — точная карточка у хранителя по museum-source-access')

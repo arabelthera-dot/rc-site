@@ -2,7 +2,7 @@ muzei: iskusstvo
 key: 01-01
 adres: den
 data_sobytiya: '1918-01-01'
-data_staryj_stil: '1917-12-19'
+data_uslovnaya: 'Дата условная: известен только год картины, 1918; 1 января — Новый год, день календаря музея. Старый стиль не ставится: у дня картины нет.'
 chto_sluchilos: 'Борис Кустодиев написал «Ёлочный торг» — самую весёлую ярмарку русской живописи.'
 god: 1918
 god_tochnost: tochno
@@ -279,8 +279,8 @@ kompoziciya:
     tochki: [[0.02, 0.02], [0.98, 0.02], [0.98, 0.4], [0.02, 0.4]]
     t: 'Небо Кустодиев нарочно лишил глубины — пространство картины напоминает сцену.'
 sravnenie:
-  h2: '«Ёлочный торг» Кустодиева — на 5 лет раньше «Парка зимой» Леона Кролла'
-  lead: 'Кустодиев собрал свой зимний праздник в 1918 году. Американец Леон Кролл написал конькобежцев в заснеженном Центральном парке Нью-Йорка только в 1923-м. Обе картины — зима, город, толпа. Но Кролл списал уголок парка, а Кустодиев собрал целую Русь. Чем он сильнее?'
+  h2: 'Зима, город, толпа: «Ёлочный торг» Кустодиева и «Парк зимой» Леона Кролла'
+  lead: 'Кустодиев собрал свой зимний праздник в 1918 году. Американец Леон Кролл в 1923-м написал конькобежцев в заснеженном Центральном парке Нью-Йорка. Обе картины — зима, город, толпа. Сравните их и решите сами, в чём сила Кустодиева.'
   zapad:
     src: /muzei/iskusstvo/media/kroll-park-zimoy.jpg
     width: 1800
@@ -294,7 +294,7 @@ sravnenie:
   varianty:
     - 'Кустодиев пишет зиму серыми, приглушёнными красками'
     - 'Кустодиев точно передал один конкретный городской базар'
-    - 'Кустодиев не списывает уголок города, а строит по памяти целый праздничный мир — как сцену'
+    - 'Его ярмарка выдумана, как театральное представление: такой площади нет ни в одном городе'
   verno: 2
   razbor:
     - 'Кролл, по словам Кливлендского музея искусства, в 1920-е прославился сценами повседневной городской жизни: здесь конькобежцы катаются на пруду в заснеженном Центральном парке, а над ними нависают жилые дома Манхэттена.'
@@ -329,6 +329,8 @@ sudba:
           t: 'Рождество отменили — оно стало обычным рабочим днём. Вместе с ним отменили и ёлку.'
         - kogda: '28 декабря 1935'
           t: 'Газета «Правда» напечатала письмо Павла Постышева: «Давайте организуем к новому году детям хорошую ёлку!» Через три дня в магазинах появились ёлочные украшения. Ёлка вернулась — но уже новогодняя.'
+        - kogda: 'Почему Новый год главнее'
+          t: 'Поэтому в России главный зимний праздник — Новый год, а не Рождество: ёлку вернули именно к Новому году, а православное Рождество приходится на 7 января — церковь живёт по старому, юлианскому календарю.'
         - kogda: 'Звезда на макушке'
           t: 'Восьмиконечную Вифлеемскую звезду на верхушке заменила пятиконечная — такая же, как на кремлёвских башнях.'
         - kogda: 'Сегодня'
@@ -1144,6 +1146,32 @@ razdely:
       </section>
   - posle: fakty
     html: |
+      <style>
+      .sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}
+      .sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}
+      .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}
+      .sort .step .n{color:var(--gold);margin-right:6px}
+      #chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+      #chat .chip{background:none;border:1px solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}
+      #chat .chip:hover{border-color:var(--gold);color:var(--gold)}
+      #chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}
+      #chatlog .u{color:var(--gold);margin-top:10px}
+      #chatlog .a{margin-top:4px}
+      #chatrow{display:flex;gap:8px;margin-top:10px}
+      #chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}
+      #chatgo{background:var(--gold);border:none;color:#000;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}
+      </style>
+      <section class="block" id="game">
+        <div class="wrap">
+          <div class="kicker">Игра картины</div>
+          <h2>Хроника художника</h2>
+          <p style="color:var(--muted);max-width:62ch">Расставьте по порядку путь Кустодиева — от болезни до главных картин. Четыре шага без дат — нажимайте по порядку, год откроется после верного шага. Ошибка — начинаете заново.</p>
+          <div class="sort" id="sort"></div>
+          <p id="gres" style="display:none;margin-top:12px"></p>
+        </div>
+      </section>
+  - posle: fakty
+    html: |
       <section class="block" id="razbor">
         <div class="wrap">
           <div class="kicker">Разбор</div>
@@ -1176,32 +1204,6 @@ razdely:
           <p>Так родилась «кустодиевская Россия» — образ страны-праздника, который художник противопоставил суровой реальности. Сегодня это самое узнаваемое, самое любимое лицо русского быта в живописи — и оно принадлежит человеку, который писал его, не вставая с кресла.</p>
         </div>
       </section>
-  - posle: fakty
-    html: |
-      <style>
-      .sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}
-      .sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}
-      .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}
-      .sort .step .n{color:var(--gold);margin-right:6px}
-      #chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-      #chat .chip{background:none;border:1px solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}
-      #chat .chip:hover{border-color:var(--gold);color:var(--gold)}
-      #chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}
-      #chatlog .u{color:var(--gold);margin-top:10px}
-      #chatlog .a{margin-top:4px}
-      #chatrow{display:flex;gap:8px;margin-top:10px}
-      #chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}
-      #chatgo{background:var(--gold);border:none;color:#000;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}
-      </style>
-      <section class="block" id="game">
-        <div class="wrap">
-          <div class="kicker">Игра картины</div>
-          <h2>Хроника художника</h2>
-          <p style="color:var(--muted);max-width:62ch">Расставьте по порядку путь Кустодиева — от болезни до главных картин. Четыре шага, кликайте по порядку. Ошибка — начинаете заново.</p>
-          <div class="sort" id="sort"></div>
-          <p id="gres" style="display:none;margin-top:12px"></p>
-        </div>
-      </section>
   - posle: result
     html: |
       <section class="block" id="chat">
@@ -1223,25 +1225,25 @@ quiz:
   kicker: 'Проверь себя'
   h2: 'Четыре вопроса зала'
   intro: 'На каждый вопрос — одна попытка. После ответа покажем объяснение.'
-  noscript: 'Для викторины нужен JavaScript. Ответы: 1 — в Краснодарском музее имени Ф. А. Коваленко; 2 — в 1916 году; 3 — миф; 4 — верю.'
+  noscript: 'Для викторины нужен JavaScript. Ответы: 1 — цветастой попоной; 2 — красного; 3 — миф; 4 — верю.'
   ball: 10
   voprosy:
-    - q: 'Где сегодня хранится «Ёлочный торг» Кустодиева?'
+    - q: 'Найдите на холсте лошадь. Чем она укрыта?'
       o:
-        - 'В Краснодарском музее имени Ф. А. Коваленко'
-        - 'В Русском музее'
-        - 'В Третьяковской галерее'
-        - 'В Эрмитаже'
+        - 'Цветастой попоной'
+        - 'Рогожей'
+        - 'Ничем'
+        - 'Медвежьей шкурой'
       a: 0
-      e: 'Картина в Краснодарском краевом художественном музее имени Ф. А. Коваленко.'
-    - q: 'В каком году болезнь приковала Кустодиева к креслу?'
+      e: 'Цветастой попоной, как платком: на ярмарке нарядно даже коню.'
+    - q: 'Найдите малыша внизу холста. Какого цвета его одежда?'
       o:
-        - 'В 1916 году'
-        - 'В 1918 году'
-        - 'В 1920 году'
-        - 'В 1922 году'
+        - 'Красного'
+        - 'Синего'
+        - 'Белого'
+        - 'Чёрного'
       a: 0
-      e: 'В 1916 году, после операции на спинном мозге, он перестал ходить.'
+      e: 'Красного: малыш — самое яркое пятно внизу холста среди тёмных взрослых шуб.'
     - q: '«Ёлочный торг» Кустодиев писал стоя у мольберта»'
       o:
         - 'Правда'
@@ -1365,22 +1367,22 @@ audioguide:
 skripty:
   - js: |
       (function(){
-      var steps=["1916 · опухоль спинного мозга, паралич","1918 · написан «Ёлочный торг»","1920 · написан «Большевик»","1922 · написан портрет Шаляпина"];
+      var steps=[{y:"1916",t:"опухоль спинного мозга, паралич"},{y:"1918",t:"написан «Ёлочный торг»"},{y:"1920",t:"написан «Большевик»"},{y:"1922",t:"написан портрет Шаляпина"}];
       var order=[0,1,2,3],shuf=[0,1,2,3],next=0,done=false;
       var gres=document.getElementById('gres');
       function buildSort(){
-        shuf=[0,1,2,3].sort(function(){return Math.random()-.5;});
+        do{shuf=[0,1,2,3].sort(function(){return Math.random()-.5;});}while(shuf.join()==='0,1,2,3');
         var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;
         gres.style.display='none';
-        shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});
+        shuf.forEach(function(real){var b=document.createElement('button');b.type='button';b.className='step';b.textContent=steps[real].t;b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});
       }
       function onStep(b){
-        if(done)return;
+        if(done||b.classList.contains('done'))return;
         var real=parseInt(b.dataset.real,10);
         if(real===order[next]){
-          b.classList.add('done');b.innerHTML='<span class="n">'+(next+1)+'</span>'+steps[real];
+          b.classList.add('done');b.innerHTML='<span class="n">'+(next+1)+'</span><b>'+steps[real].y+'</b> · '+steps[real].t;
           next++;
-          if(next===4){done=true;gres.style.display='block';gres.innerHTML='<b style="color:var(--gold)">Путь собран верно!</b> От болезни до последних картин — хроника художника.';}
+          if(next===4){done=true;if(typeof window.award==='function')window.award('hronika',5);gres.style.display='block';gres.innerHTML='<b style="color:var(--gold)">Путь собран верно!</b> От болезни до последних картин — хроника художника.';}
         }else{
           b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);
           gres.style.display='block';gres.textContent='Не в том месте. Попробуйте начать заново.';

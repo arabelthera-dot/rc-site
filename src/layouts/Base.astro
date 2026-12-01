@@ -76,7 +76,7 @@ const ldName = ogTitle ?? title;
 // музея и год) и VisualArtwork настоящих кадров живописи и карикатуры; Article ссылается на них по @id (src/lib/razmetka.mjs).
 const den = Astro.props.den;
 const absolyut = (src: string) => new URL(/^https?:/.test(src) ? src : `${base}${src.replace(/^\//, '')}`, Astro.site).href;
-const sobytie = kind === 'article' && den?.dated ? sobytieLd({ title: Astro.props.about, year: den.year, key: den.key, url, image: ogImage }) : undefined;
+const sobytie = kind === 'article' && den?.dated ? sobytieLd({ museum, title: Astro.props.about, year: den.year, key: den.key, url, image: ogImage }) : undefined;
 const proizvedeniya = kind === 'article' && den && museum ? proizvedeniyaLd({ museum, images: den.images, url, absolyut }) : [];
 // Р396 п.2: CC BY 4.0 — только тексты; у каждого кадра дня — своя лицензия и держатель из паспорта (credit, подпись).
 const kadryLd = kind === 'article' && den ? (den.images ?? []).map((i) => kadrLd({ src: absolyut(i.src), license: i.license ?? '', text: `${i.caption ?? ''}. ${i.credit ?? ''}` })) : [];
