@@ -3,7 +3,7 @@
 // переводится лист-строка схемы (z.string) с русским текстом. Не переводятся (ne_perevodit): ссылки и строки с проверкой
 // формата (z.string().url(), .regex() — адреса, ключи, годы ММ-ДД), перечни (z.enum, z.literal), то, чего в схеме нет
 // (z.record/z.unknown — head.ld), служебные ключи NE_PEREVODIT_KLYUCHI (пути к файлам, id блоков, ссылки на факт), строки
-// без букв (даты и числа), цитата не на русском (yazyk, п.43). Внутри строки шифры (инв., ф., оп., д., л., №, КП)
+// без букв (даты и числа), цитата не на русском (yazyk, п.43). Внутри строки шифры (инв., ф., оп., д., л., №, КП, инвентарные Ж-463, ЖС-27)
 // и слова поля карточки ne_perevodit (п.41) остаются дословно — переводятся куски между ними; у html — только текст между
 // тегами и в переводимых атрибутах (alt, title, placeholder, aria-label), <style> и <script> не трогаются. Как в мире: «translatable fields» из схемы содержимого —
 // https://docs.weblate.org/en/latest/formats/json.html , https://developer.mozilla.org/docs/Web/HTML/Global_attributes/translate ,
@@ -16,7 +16,7 @@ const BUKVA = /\p{L}/u;
 // istochnik слоя композиции (id факта или поле карточки)
 export const NE_PEREVODIT_KLYUCHI = new Set(['src', 'href', 'canonical', 'url', 'image', 'type', 'id', 'klyuch', 'format', 'pole',
   'poster', 'mp4', 'audioSrc', 'js', 'istochnik', 'data_source', 'imya_fayla']);
-const SHIFR = '(?<![\\p{L}])(?:инв|ф|оп|д|лл?|ед\\.\\s?хр|кп|гик|№)\\.?\\s?\\d[\\d/–-]*[а-яё]?(?![\\p{L}\\d])';
+const SHIFR = '(?<![\\p{L}])(?:(?:инв|ф|оп|д|лл?|ед\\.\\s?хр|кп|гик|№)\\.?\\s?|жс?-)\\d[\\d/–-]*[а-яё]?(?![\\p{L}\\d])';
 const SHIFRY = new RegExp(`${SHIFR}(?:,\\s?${SHIFR})*`, 'giu');
 
 const def = (s) => s?._zod?.def;
