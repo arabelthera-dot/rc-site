@@ -50,7 +50,7 @@ const r3 = d.igra.rc3d, m3 = d.igra.model3d, est3d = !!(r3 || m3);
 const dannymi = !!(d.igra.mehanika && d.igra.dannye);
 // «Итог дня» — по тому, дают ли баллы игры на странице (ballyDnya: сцена rc3d, игра на данных, свои скрипты дня),
 // а не по словам карточки (Р831): модель .glb и 2D-запас баллов не дают.
-const itog = itogDnya(d.result, ballyZaIgru(d));
+const itog = itogDnya(d.result, ballyZaIgru(d), true);
 const e = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const pravilaHtml = (p: string[]) => `<div class="igra-pravila" data-igra-pravila><h2>Как играть</h2><ol class="igra-pravila-shagi">${p.map((x) => `<li>${x}</li>`).join('')}</ol></div>`;
 const rc3dHtml = r3 ? `<div class="igra-dnya" id="games" data-igra-dnya><div id="rc3d" data-s="${r3.scen}"${r3.zastavka ? ` data-zastavka="${r3.zastavka}"` : ''}>
@@ -309,7 +309,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
   <div class="slog">Цивилизация первенств — что Россия дала миру раньше всех</div>
   Русская цивилизация · {muzeyName}</div></footer>
 
-<script is:inline set:html={scoreJs(d)}></script>
+<script is:inline set:html={scoreJs(d) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src="../../assets/museum-score.js"></script>
 <script is:inline set:html={knopkiJs}></script>
 {est3d && <script is:inline src="../../assets/igra-dnya.js"></script>}{r3 && <script is:inline src="igry/rc3d-den.js"></script>}

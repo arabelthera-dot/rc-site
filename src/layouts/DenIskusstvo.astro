@@ -94,7 +94,7 @@ const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site
 // скрипт public/muzei/iskusstvo/igry/<imya>.js. Нет imya — нет блока (игра ещё не собрана).
 const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.muzei}/${d.igra.imya}.html`, 'utf8').replace(/\n$/, '') } : null;
 // «Итог дня»: игра на странице баллов пока не даёт (2D-игра без mehanika) — текст без игры (Р831).
-const itog = itogDnya(d.result, ballyZaIgru(d));
+const itog = itogDnya(d.result, ballyZaIgru(d), true);
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
 const dm2 = dveMinuty(d, { bez });

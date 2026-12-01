@@ -19,8 +19,9 @@ export const chromeJs = (d, muzeyName) => { const c = d.chrome; return c && `win
 };` };
 // «Итог дня» (Р831): intro и note — из того, что есть на странице. Есть игра — как в карточке; нет игры — текст
 // утверждённого февраля без игры (src/data/stroki/ru.json), карточка, обещающая игру или опыт, на вывод не влияет.
-export const itogDnya = (result, estIgra) => (estIgra ? result
-  : { ...result, intro: stroka('ru', 'denResultIntroBezIgry'), note: stroka('ru', 'denResultNoteBezIgry') });
+// pomnit (Р975 п.19) — счёт хранится до полуночи (museum-score.js): строка об этом; без хранения — прежняя.
+export const itogDnya = (result, estIgra, pomnit = false) => (estIgra ? result
+  : { ...result, intro: stroka('ru', pomnit ? 'denResultIntroBezIgry' : 'denResultIntroBezIgryBezPamyati'), note: stroka('ru', 'denResultNoteBezIgry') });
 // Реестр баллов (Р831, сверка r832): из того, что на странице правда вызывает award(), а не из рукописного
 // score.awards карточки — там q писали списком по вопросам и держали баллы игр, которых на странице нет.
 // Викторина — пара [вопросов, балл] (quizJs); игра на данных — ключ рамки «<mehanika>:pobeda» (assets/igry/ramka.js),
