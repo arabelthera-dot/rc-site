@@ -29,14 +29,16 @@
   function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
 
   /* ─ п.23 видел подлинник, заметка, моя коллекция ─ */
-  var vz = d.getElementById('vzhivuyu'), moyo = vz && vz.querySelector('.ls-moyo');
+  // У изобретений (Р975 п.21) отметка стоит в «Где увидеть подлинник» (#gde-uvidet), подписи кнопки — из data-net/data-da.
+  var vz = d.getElementById('vzhivuyu') || d.getElementById('gde-uvidet'), moyo = vz && vz.querySelector('.ls-moyo');
   if (moyo) {
     var kn = moyo.querySelector('.ls-videl'), ta = moyo.querySelector('.ls-zametka'), st = moyo.querySelector('.ls-status'), kol = moyo.querySelector('.ls-kollekciya');
+    var NET = kn.getAttribute('data-net') || 'Я видел подлинник', DA = kn.getAttribute('data-da') || '✓ Видел подлинник';
     var pusto = kol.textContent; // «пока пуста» — из разметки, видна до первой отметки (Р928 п.8)
     var pokazat = function () {
       var z = moya();
       kn.setAttribute('aria-pressed', z.videl ? 'true' : 'false');
-      kn.textContent = z.videl ? '✓ Видел подлинник' : 'Я видел подлинник';
+      kn.textContent = z.videl ? DA : NET;
       var vse = chitat().k, est = Object.keys(vse).filter(function (k) { return vse[k].videl; });
       kol.textContent = est.length ? '' : pusto;
       if (!est.length) return;
@@ -67,6 +69,8 @@
     moyo.hidden = false;
     pokazat();
   }
+
+  if (!K.src) return; // день без картины (изобретения) — только отметка и заметка, без обоев и «Моей картины дня»
 
   /* ─ п.22 обои дня ─ */
   var img = new Image(), gotova = false, zhdut = [];

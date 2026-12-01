@@ -15,6 +15,7 @@ import { titleVkladki } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
+import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 const { d, museum } = Astro.props;
 const vspomni = vspomniOn();
 const rolik = rolikRyadom(d.video);
@@ -26,6 +27,8 @@ const kogda = d.head.sobytie && `${d.head.god}: ${d.head.sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
 const title = kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
+// Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
+const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site, base: import.meta.env.BASE_URL });
 const v = d.vizual;
 // «Итог дня»: игры в музее нет — текст без игры, не из карточки (Р831). Трагический день (Р40, src/lib/vozrast.mjs) —
 // без очков и без «Итога дня»: блока нет.
@@ -58,6 +61,7 @@ const chrome = chromeJs(d, muzeyName);
 <meta property="og:description" content={d.head.og.description}>
 <meta property="og:url" content={d.head.og.url}>{d.head.og.image && <meta property="og:image" content={d.head.og.image}>}
 <script type="application/ld+json" is:inline set:html={json(d.head.ld)}></script>
+{rolikLdUzel && <script type="application/ld+json" is:inline set:html={json(rolikLdUzel)}></script>}
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
 </head>
 <body>
