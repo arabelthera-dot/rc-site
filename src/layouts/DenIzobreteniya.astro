@@ -20,6 +20,7 @@ import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import IgraRamka from '../components/den/IgraRamka.astro';
+import YazykiGolova from '../components/den/YazykiGolova.astro';
 const { d, museum } = Astro.props;
 const vspomni = vspomniOn();
 const rolik = rolikRyadom(d.video);
@@ -120,6 +121,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 
 <meta name="description" content={d.head.description}>
 <link rel="canonical" href={d.head.canonical}>
+<YazykiGolova d={d} />
 <meta property="og:type" content={d.head.og.type}>
 <meta property="og:site_name" content={d.head.og.site_name}>
 <meta property="og:title" content={ogTitle}>
