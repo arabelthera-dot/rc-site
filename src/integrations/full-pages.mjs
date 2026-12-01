@@ -755,6 +755,8 @@ export default function fullPages() {
               const golova = golovaYazyka(yazyk(lang), base);
               if (golova) html = html.replace(/<\/head>/i, `${golova}\n</head>`);
             }
+            // Р975 п.19: страницу дня не правят (Р383) — строку о сбросе счёта меняет сборка, раз счёт хранится до полуночи.
+            if (pomnit) html = html.replace(/Прогресс не сохраняется: перезагрузка страницы начинает (?:день )?заново\./g, 'Итог дня хранится в этом браузере до полуночи.');
             if (bez) html = html.replace(/\s*За (?:каждый )?верный ответ — \d+ очк[а-яё]* из 100\./g, '') // \w без флага u кириллицу не ловит
               .replace(/Для викторины и счёта нужен JavaScript; без него очки не начисляются\./g, 'Для викторины нужен JavaScript.');
             html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${base}assets/rc-dizayn.css" />\n<style data-rc-vozrast>${VOZRAST_CSS}</style>\n${sitebarAssets(base)}\n</head>`)
