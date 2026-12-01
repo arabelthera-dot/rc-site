@@ -447,7 +447,7 @@ razdely:
           <h2>Путь картины</h2>
           <p style="color:var(--muted);max-width:62ch">Расставьте по порядку путь «Важгортских проводов зимы» — от поездки в Важгорт до музейного зала. Нажимайте шаги от первого к последнему.</p>
           <div class="sort" id="sort"></div>
-          <p id="gres" style="display:none;margin-top:12px"></p>
+          <p id="gres-put" style="display:none;margin-top:12px"></p>
         </div>
       </section>
   - posle: result
@@ -618,7 +618,7 @@ skripty:
       (function(){
       var steps=["Апрель 1965: Стожаров, Зверьков и Семенюк едут в Важгорт", "Весна на Севере: праздники, обряды, этюды", "Холст пишется в Москве, 1966–1967", "Картина на Всесоюзной выставке 1967 года", "Сегодня картина в Воронежском музее им. И. Н. Крамского"];
       var order=[0,1,2,3,4],shuf=[0,1,2,3,4],next=0,done=false;
-      var gres=document.getElementById('gres');
+      var gres=document.getElementById('gres-put');
       function buildSort(){
         shuf=[0,1,2,3,4].sort(function(){return Math.random()-.5;});
         var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;
@@ -637,6 +637,7 @@ skripty:
           gres.style.display='block';gres.textContent='Не в том месте. Попробуйте начать заново.';
           setTimeout(buildSort,700);
         }
+      }
       buildSort();
       })();
   - js: |
