@@ -103,7 +103,7 @@ const vz = znak(museum ?? pv.museum, pv.key);
 const rod = roditelyu(museum ?? pv.museum, pv.key);
 const age = typicalAgeRange(vz);
 // Черновик дня (Р937, noindex, только WebPage): картина дня — VisualArtwork по календарю v2 (p3-schema-org), страница о ней.
-const kartinaKal = kind === 'page' && pv.key ? kartinaKalendarLd({ museum: museum ?? pv.museum, key: pv.key, url, inLanguage: lang.code }) : undefined;
+const kartinaKal = kind === 'page' && pv.key ? kartinaKalendarLd({ museum: museum ?? pv.museum, key: pv.key, title: ldName, url, inLanguage: lang.code }) : undefined;
 const ldVse = kind === 'article' && (sobytie || proizvedeniya.length) ? [ld, sobytie, ...proizvedeniya].filter(Boolean)
   : kartinaKal ? [{ ...ld, about: { '@id': kartinaKal['@id'] } }, kartinaKal] : ld;
 // Связь перевода с оригиналом (п. 150): translationOfWork у перевода, workTranslation у русской — у узла самой страницы

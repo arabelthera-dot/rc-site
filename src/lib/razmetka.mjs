@@ -23,8 +23,8 @@ const PRAVILA = {
   CollectionPage: [['name', est], ['url', est]],
   Event: [['name', est], ['startDate', est]],
   // schema.org обязательных полей не задаёт, расширенного результата Google для VisualArtwork нет (p3-schema-org):
-  // картина черновика дня — без картинки на странице, поэтому и без image.
-  VisualArtwork: [['name', est]],
+  // без image — только картина дня #kartina: у черновика картинки на странице нет (у шаблона kartinaLd без кадра узла не строит).
+  VisualArtwork: [['name', est], ['image', (v, u) => est(v) || /#kartina$/.test(u['@id'] ?? ''), 'нет image']],
   Article: [['headline', est], ['image', est], ['author', imya, 'author без name'], ['publisher', imya, 'publisher без name'],
     ['datePublished', est], ['dateModified', est]],
 };
@@ -41,7 +41,7 @@ export function proverkaRazmetki(html, canonical) {
       const tip = [u?.['@type']].flat()[0];
       if (!tip) { bedy.push('узел без @type'); continue; }
       if (!/^https?:\/\/schema\.org\/?$/.test(u['@context'] ?? '')) bedy.push(`${tip}: @context не https://schema.org`);
-      for (const [svoystvo, ok, chto] of PRAVILA[tip] ?? []) if (!ok(u[svoystvo])) bedy.push(`${tip}: ${chto ?? `нет ${svoystvo}`}`);
+      for (const [svoystvo, ok, chto] of PRAVILA[tip] ?? []) if (!ok(u[svoystvo], u)) bedy.push(`${tip}: ${chto ?? `нет ${svoystvo}`}`);
       for (const k of ['datePublished', 'dateModified', 'startDate', 'endDate']) if (est(u[k]) && !(ISO.test(u[k]) || /^\d{4}(-\d{2})?$/.test(u[k]))) bedy.push(`${tip}: ${k} не ISO 8601 («${u[k]}»)`);
       for (const k of ['url', 'image', 'logo', 'license']) for (const v of [u[k]].flat()) {
         const s = typeof v === 'object' && v ? v.url ?? v.contentUrl : v;
@@ -96,6 +96,8 @@ const sBolshoy = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 // подпись без автора: ««Название», год. Музей.» — автора даёт avtor по умолчанию (художник обложки).
 const GRAFIKA = /карандаш|офорт|литограф|гравюр|тушь|уголь|сангин|акварел|гуаш|пастел/i;
 const PODPIS = /^([^«]+?),\s*«(.+?)»,\s*([^.]+)\.\s*(.*)$/;
+// Хвост подписи без техники и размера — музей, только если похож на музей (не «Фрагмент», не «Эскиз»).
+const MUZEY = /музе|галере|собрани|коллекци|лавр|собор/i;
 const PODPIS_BEZ_AVTORA = /^«(.+?)»,\s*([^.]+)\.\s*(.*)$/;
 
 /** creator — Person: avtor(imya) даёт узел с датами (src/lib/kartina-ld.mjs), без него — только имя. */
@@ -109,7 +111,7 @@ export function kartinaLd({ oblozhka: o, url, absolyut, id = 'kartina', avtor, a
   const razmer = /(\d+(?:,\d+)?)\s*[×x]\s*(\d+(?:,\d+)?)\s*см\.?/.exec(rest);
   const tehnika = rest.split(/\.\s+/)[0];
   const sTehnikoy = tehnika && !/\d/.test(tehnika) && (razmer || GRAFIKA.test(tehnika) || /холст|дерев|картон|масло|темпер/i.test(tehnika));
-  const muzey = o.hranitel ?? o.muzei ?? (razmer ? rest.slice(razmer.index + razmer[0].length) : sTehnikoy ? rest.slice(tehnika.length) : rest).replace(/^[\s.]+|\.\s*$/g, '');
+  const muzey = o.hranitel ?? o.muzei ?? (razmer ? rest.slice(razmer.index + razmer[0].length) : sTehnikoy ? rest.slice(tehnika.length) : MUZEY.test(rest) ? rest : '').replace(/^[\s.]+|\.\s*$/g, '');
   const goda = String(o.prava?.god_sozdaniya ?? god).trim();
   const prava = o.license ? sBolshoy(o.license.trim()) : '';
   const grafika = sTehnikoy && GRAFIKA.test(tehnika);

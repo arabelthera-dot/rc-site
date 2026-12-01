@@ -2,7 +2,7 @@
 // нет в подписи: автор с годами жизни и картина дня-черновика из календаря v2. Отдельно от razmetka.mjs: тот читает и
 // проверка сборки (src/integrations/razmetka.mjs), а здесь словарь и календарь.
 import slovar from './slovar-dannye.mjs';
-import { zapisV2, kalendarV2 } from './kalendar-v2.mjs';
+import { zapisV2, kalendarV2, norm } from './kalendar-v2.mjs';
 import { kartinaLd } from './razmetka.mjs';
 
 const GOD = /^\d{4}(-\d{2}-\d{2})?$/;
@@ -33,17 +33,19 @@ export function avtorLd(imya, { museum = 'iskusstvo', smert } = {}) {
  *  Автор подписей без автора — художник обложки: prava.avtor, иначе имя из её подписи «Автор, «Название», …». */
 export function galereyaLd({ figures = [], sravnenie, oblozhka, url, absolyut, inLanguage }) {
   const avtorDnya = oblozhka?.prava?.avtor ?? /^([^«,]+),\s*«/.exec(String(oblozhka?.podpis ?? ''))?.[1]?.trim();
-  const kartiny = [...figures.filter((f) => !f.vid || f.vid === 'kartina'), ...(sravnenie?.zapad ? [sravnenie.zapad] : [])];
-  return kartiny.map((o, n) => kartinaLd({ oblozhka: o, url, absolyut, id: `proizvedenie-${n + 1}`, avtor: avtorLd, avtorDnya, inLanguage }))
+  // Западная пара — другой художник: автора обложки ей не подставлять.
+  const kartiny = [...figures.filter((f) => !f.vid || f.vid === 'kartina').map((o) => [o, avtorDnya]), ...(sravnenie?.zapad ? [[sravnenie.zapad]] : [])];
+  return kartiny.map(([o, a], n) => kartinaLd({ oblozhka: o, url, absolyut, id: `proizvedenie-${n + 1}`, avtor: avtorLd, avtorDnya: a, inLanguage }))
     .filter(Boolean);
 }
 
 /** Картина дня-черновика (Р937) по календарю v2: «Автор[, Автор…][, «Название»], дата, Музей[, уточнение]». Картинки на
  *  странице нет — и image нет; dateCreated — только один год (промежуток «1966–1967» и век словами schema.org как дата не примет).
- *  День направления («Импрессионизм»: три автора или два у «…изм» без названия картины) — не одна картина, узла нет. */
-export function kartinaKalendarLd({ museum, key, url, inLanguage }) {
+ *  День направления («Импрессионизм»: три автора или два у «…изм» без названия картины) — не одна картина, узла нет.
+ *  Страница не о картине календаря (в заголовке её названия нет, как в godNameka) — узла нет. */
+export function kartinaKalendarLd({ museum, key, title, url, inLanguage }) {
   const z = zapisV2(museum, key);
-  if (!z?.title) return undefined;
+  if (!z?.title || !norm(title).includes(norm(z.title))) return undefined;
   const chasti = String(z.attribution ?? '').replace(/\s*\([^)]*\)/g, '').split(/,\s*/).map((c) => c.trim()).filter(Boolean);
   const n = chasti.findIndex((c) => /\d{4}|век/i.test(c));
   const nazvanie = chasti.slice(0, Math.max(n, 0)).find((c) => /^«.*»$/.test(c))?.slice(1, -1);
