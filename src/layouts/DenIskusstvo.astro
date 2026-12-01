@@ -459,7 +459,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <ol class="uch-plan" style="max-width:62ch;padding-left:1.2em">{uch.plan.map((x) => <li style="margin:.6em 0"><b>{x.s}–{x.po} {s('diUchMin')} · {x.etap} · {x.t}.</b> {x.chto}{x.citata && <blockquote class="fakt-otryvok">{x.citata}</blockquote>}{x.spisok && <ul>{x.spisok.map((f) => <li>{f}</li>)}</ul>}</li>)}</ol>
 </div></section>)}
 
-{sled && <Fragment set:html={vzhivuyuHtml(d) + oboiHtml(d)} />}
+{sled && <Fragment set:html={vzhivuyuHtml(d, lang.code) + oboiHtml(d, lang.code)} />}
 <Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
 <DenGlossariy d={d} />
 <section class="block" id="sources">
@@ -566,7 +566,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {mehAkt.map((m) => <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={`${K}assets/${m.js}`}></script>)}
 {shtorka && <script is:inline type="text/plain" data-pozzhe="#shtorka" set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
 {shtorka && <script is:inline type="text/plain" data-pozzhe="#shtorka" src={K + 'assets/museum-firstlook.js'}></script>}
-{sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d)}></script>}
+{sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d, lang.code)}></script>}
 {sled && <script is:inline src={K + 'assets/rc-lichnyy-sled.js'}></script>}
 <script is:inline set:html={POZZHE_JS}></script>
 </body>
