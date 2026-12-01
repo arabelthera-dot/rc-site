@@ -54,8 +54,6 @@ jobs:
       # Р825: хранилище роликов — те же ключ, сервер и проходы, что у шага «ролики в хранилище» deploy.yml
       MEDIA_KLYUCH: ${{ secrets.MEDIA_SSH_KEY }}
       IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
-      MOST: ${{ vars.RU_MOST }}
-      MOST2: ${{ vars.RU_MOST2 }}
       # бюджет ролика — перенесён из deploy.yml (Р536 п. 9): лимит на файл у статических хостингов, Pages 100 МБ
       RU_ROLIK_MAX_MB: ${{ vars.RU_ROLIK_MAX_MB }}
     steps:

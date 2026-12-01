@@ -1,0 +1,37 @@
+---
+// M-132 «Глоссарий терминов» (Р889 ярус 1, Р937 п.10): блок «Трудные слова» дня из общего словаря музея
+// src/data/glossariy-iskusstvo.json — только слова, которые есть в тексте дня. Скрипт помечает первое упоминание
+// каждого слова выше блока: нажал — пояснение одной строкой рядом. Без скрипта — блок со словами остаётся.
+// Ни одного слова в дне — блока нет.
+import glossariy from '../../data/glossariy-iskusstvo.json';
+import { stroka, razobratPut } from '../../lib/yazyki.mjs';
+const { d } = Astro.props;
+const kod = razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code;
+// Начало слова — не буква перед совпадением (\b в JS не знает кириллицы).
+const re = (iskat) => new RegExp(`(^|[^а-яёa-z])(${iskat})`, 'i');
+const tekst = JSON.stringify(d).replace(/<[^>]+>/g, ' ');
+const slova = glossariy.slova.filter((w) => re(w.iskat).test(tekst)).map((w, i) => ({ ...w, id: `gl-${i}` }));
+const CSS = `a.gl{color:inherit;text-decoration:underline dotted var(--gold);text-underline-offset:3px;cursor:help}.gl-d{color:var(--muted);font-size:.92em}#slova dl{display:grid;grid-template-columns:minmax(9em,max-content) 1fr;gap:6px 18px;max-width:62ch}#slova dt{font-weight:600}#slova dd{margin:0;color:var(--muted)}@media (max-width:560px){#slova dl{grid-template-columns:1fr}#slova dd{margin-bottom:8px}}`;
+const JS = `(function(){var bl=document.getElementById('slova');if(!bl)return;
+var NE='a,button,h1,h2,h3,h4,summary,script,style,noscript,nav,header,footer,figcaption,.kicker,[translate="no"],#slova,#sources';
+var sl=[].map.call(bl.querySelectorAll('dt[data-iskat]'),function(dt){return{id:dt.id,re:new RegExp('(^|[^а-яёa-z])('+dt.dataset.iskat+')([а-яё]*)','i'),d:dt.nextElementSibling.textContent}});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),uzli=[],n;
+while((n=w.nextNode())){if(n.compareDocumentPosition(bl)&Node.DOCUMENT_POSITION_PRECEDING)break;var p=n.parentElement;if(p&&!p.closest(NE)&&n.nodeValue.trim())uzli.push(n)}
+sl.forEach(function(s){for(var i=0;i<uzli.length;i++){var t=uzli[i],m=s.re.exec(t.nodeValue);if(!m)continue;
+var nach=m.index+m[1].length,slovo=m[2]+m[3],ost=t.splitText(nach);ost.nodeValue=ost.nodeValue.slice(slovo.length);
+var a=document.createElement('a');a.className='gl';a.href='#'+s.id;a.textContent=slovo;a.setAttribute('aria-describedby',s.id+'-d');
+var o=document.createElement('span');o.className='gl-d';o.hidden=true;o.textContent=' — '+s.d;
+a.addEventListener('click',function(e){e.preventDefault();o.hidden=!o.hidden});
+t.parentNode.insertBefore(a,ost);t.parentNode.insertBefore(o,ost);uzli.splice(i+1,0,ost);break}})})();`;
+---
+{slova.length > 0 && <>
+<style is:inline set:html={CSS}></style>
+<section class="block" id="slova">
+  <div class="wrap">
+    <div class="kicker">{stroka(kod, 'iskSlovaKicker')}</div>
+    <h2>{stroka(kod, 'iskSlovaH2')}</h2>
+    <dl>{slova.map((w) => <><dt id={w.id} data-iskat={w.iskat}>{w.t}</dt><dd id={`${w.id}-d`}>{w.d}</dd></>)}</dl>
+  </div>
+</section>
+<script is:inline set:html={JS}></script>
+</>}

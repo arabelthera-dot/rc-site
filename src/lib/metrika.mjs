@@ -104,12 +104,14 @@ ${celiJs}  }
     // пока плашка видна, под ней резервируется место (html.rc-cookie-on, --rc-cookie-h): низ страницы и подвал не закрыты
     var h=d.documentElement;
     function fit(){h.style.setProperty("--rc-cookie-h",b.offsetHeight+"px")}
-    function hide(){b.remove();h.classList.remove("rc-cookie-on");h.style.removeProperty("--rc-cookie-h");w.removeEventListener("resize",fit)}
+    // Р928 п.8: плашка не закрывает плеер — запущенный ролик или аудио, ушедший низом под плашку, поднимается над ней
+    function nad(ev){var m=ev.target;if(!m||!/^(VIDEO|AUDIO)$/.test(m.tagName))return;var r=m.getBoundingClientRect(),z=w.innerHeight-b.offsetHeight-8;if(r.bottom>z&&r.top>0)w.scrollBy(0,Math.min(r.bottom-z,r.top))}
+    function hide(){b.remove();h.classList.remove("rc-cookie-on");h.style.removeProperty("--rc-cookie-h");w.removeEventListener("resize",fit);d.removeEventListener("play",nad,true)}
     b.querySelector(".da").onclick=function(){set("da");hide();metrika(true)};
     b.querySelector(".net").onclick=function(){set("net");hide()};
     // вид — файлом (rc-cookie.css), плашка показывается, когда стиль готов: без мигания голого текста
     var css="/assets/rc-cookie.css",l=d.querySelector('link[href="'+css+'"]');
-    function show(){d.body.appendChild(b);fit();h.classList.add("rc-cookie-on");w.addEventListener("resize",fit,{passive:true})}
+    function show(){d.body.appendChild(b);fit();h.classList.add("rc-cookie-on");w.addEventListener("resize",fit,{passive:true});d.addEventListener("play",nad,true)}
     if(l){show();return}
     l=d.createElement("link");l.rel="stylesheet";l.href=css;l.onload=show;l.onerror=show;d.head.appendChild(l);
   }

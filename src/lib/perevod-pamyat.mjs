@@ -1,10 +1,12 @@
 // Память переводов и словарь терминов (п.141 очереди 2, Р603). Память — уже переведённые строки всех дней
 // (src/data/perevod/<код>/*.json, папка на язык — perevod-papki.mjs): одна и та же русская строка второй раз в переводчик не идёт, берётся готовый перевод,
-// если его отпечаток совпадает с русским текстом (п.44). Словарь — src/data/perevod-slovar.tsv: имя в русской строке
-// есть, а в переводе его нет — подсказка в журнал, перевод не останавливается (Р627).
+// если его отпечаток совпадает с русским текстом (п.44). Словарь имён и реалий — один, src/data/slovar/ (Р937):
+// поле perevod карточки (люди, места — с номером LoC) и служебный _perevod.json (названия картин, реалии без карточки).
+// Имя в русской строке есть, а в переводе его нет — строка переводится заново, язык не готов (Р928).
 // Как в мире: translation memory и glossary — https://docs.weblate.org/en/latest/user/translating.html#translation-memory
 // и https://docs.weblate.org/en/latest/user/glossary.html .
 import fs from 'node:fs';
+import path from 'node:path';
 import { otpechatok } from './otpechatok.mjs';
 import { chitat, vseId } from './perevod-papki.mjs';
 
@@ -24,27 +26,46 @@ export function pamyat(papka = 'src/data/perevod') {
   return out;
 }
 
-/** Строки словаря: [{ ru: RegExp, code: перевод, proverka: { code: основа } }]. Ячейка «вставка~основа» (Р928): до ~ — написание,
- *  которое подставляется в исходник, после ~ — основа, которую ищет проверка (язык с падежами меняет окончание). */
-export function slovar(fayl = 'src/data/perevod-slovar.tsv') {
-  if (!fs.existsSync(fayl)) return [];
-  const stroki = fs.readFileSync(fayl, 'utf8').split('\n').filter((s) => s && !s.startsWith('#'));
-  const kody = stroki.shift().split('\t');
-  return stroki.map((s) => {
-    const kl = s.split('\t');
-    const proverka = {};
-    const out = Object.fromEntries(kody.map((c, i) => {
-      if (c === 'ru') return [c, new RegExp(kl[i], 'u')];
-      const [vstavka, osnova] = (kl[i] ?? '').split('~');
-      if (vstavka) proverka[c] = osnova || vstavka;
-      return [c, vstavka ?? ''];
-    }));
-    return { ...out, proverka };
-  });
+const PAPKA_SLOVARYA = 'src/data/slovar';
+
+/** Строки словаря как записаны (Р937): [{ ru: 'регулярное выражение', <код>: 'написание' | 'вставка~основа', zapis?: 'tip:slug' }].
+ *  Нет _perevod.json или строк — ошибка: без словаря перевод не идёт (заявка перевода красная). */
+export function strokiSlovarya(papka = PAPKA_SLOVARYA) {
+  const sluzhebnyy = path.join(papka, '_perevod.json');
+  if (!fs.existsSync(sluzhebnyy)) throw new Error(`словаря перевода нет: ${sluzhebnyy} (Р937)`);
+  const out = [];
+  for (const f of fs.readdirSync(papka).filter((f) => f.endsWith('.json')).sort()) {
+    const z = JSON.parse(fs.readFileSync(path.join(papka, f), 'utf8'));
+    const zapis = f.startsWith('_') ? undefined : f.slice(0, -5).replace('--', ':');
+    for (const s of (f === '_perevod.json' ? z.stroki : z.perevod) ?? []) out.push(zapis ? { ...s, zapis } : s);
+  }
+  if (!out.length) throw new Error(`словарь перевода пуст: ${papka} (Р937)`);
+  return out;
 }
 
-/** Словарь музея (Р928): src/data/perevod-slovar-<музей>.tsv — обязательный: термин не там — строка переводится заново, язык не готов. */
-export const slovarMuzeya = (muzei) => slovar(`src/data/perevod-slovar-${muzei}.tsv`);
+/** Строки словаря: [{ ru: RegExp, code: перевод, proverka: { code: основа } }], длинные выражения (имя+фамилия) выше коротких.
+ *  Ячейка «вставка~основа» (Р928): до ~ — написание, которое подставляется в исходник, после ~ — основа, которую ищет проверка
+ *  (язык с падежами меняет окончание). Неизвестный код языка или повтор выражения — ошибка. */
+export function slovar(papka = PAPKA_SLOVARYA) {
+  const kody = new Set(JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code));
+  const vidano = new Set();
+  return strokiSlovarya(papka).map((s) => {
+    if (vidano.has(s.ru)) throw new Error(`словарь перевода: «${s.ru}» дважды`);
+    vidano.add(s.ru);
+    const proverka = {};
+    const out = { ru: new RegExp(s.ru, 'u') };
+    for (const [c, v] of Object.entries(s)) {
+      if (c === 'ru' || c === 'zapis') continue;
+      if (!kody.has(c)) throw new Error(`словарь перевода: «${s.ru}» — нет языка ${c} в src/data/yazyki.json`);
+      const [vstavka, osnova] = v.split('~');
+      if (vstavka) { out[c] = vstavka; proverka[c] = osnova || vstavka; }
+    }
+    return { ...out, proverka };
+  }).sort((a, b) => b.ru.source.length - a.ru.source.length);
+}
+
+/** Словарь музея (Р928) — теперь общий для всех музеев (Р937): один словарь имён и реалий. */
+export const slovarMuzeya = () => slovar();
 
 /** Подсказки: имя из словаря есть в русской строке, а его перевода (основы, без учёта регистра) нет в переводе. */
 export function podskazki(slova, ru, perevod, code) {

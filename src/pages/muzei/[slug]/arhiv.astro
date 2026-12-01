@@ -1,0 +1,41 @@
+---
+// Архив музея (Р928 п.10.4): все дни года — дата, название, художник; поиск по художнику и названию прямо в браузере
+// (ё = е, регистр не важен). Страница есть только у музеев из флага arhivMuzeya (src/data/nastroyki.json) с календарём
+// src/data/kalendar/<музей>-v2.json — художник берётся оттуда (src/lib/iskusstvo-dobavki.mjs). Только русская версия.
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { vklyucheno, estKalendar, arhiv } from '../../../lib/iskusstvo-dobavki.mjs';
+export async function getStaticPaths() {
+  const days = await getCollection('days');
+  return (await getCollection('museums'))
+    .filter((m) => vklyucheno('arhivMuzeya', m.data.slug) && estKalendar(m.data.slug) && days.some((d) => d.data.museum === m.data.slug))
+    .map((m) => ({ params: { slug: m.data.slug }, props: { m: m.data,
+      est: new Set(days.filter((d) => d.data.museum === m.data.slug).map((d) => d.data.key)) } }));
+}
+const { m, est } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const MONR = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const date = (k: string) => +k.slice(3) + ' ' + MONR[+k.slice(0, 2) - 1];
+const dni = arhiv(m.slug).filter((x) => est.has(x.date));
+const hudozhniki = [...new Map(dni.filter((x) => x.hudozhnik).map((x) => [x.klyuch, x.hudozhnik])).entries()]
+  .sort((a, b) => a[1].localeCompare(b[1], 'ru'));
+const norm = (t: string) => t.toLowerCase().replace(/ё/g, 'е');
+---
+<Base title={`Архив и поиск · ${m.title_ru}`} description={`${m.title_ru}: все ${dni.length} картин года — поиск по художнику и названию.`} museum={m.slug} museumTitle={m.title_ru} here="Архив">
+  <header slot="header"><div class="b1">{m.title_ru}</div><h1>Все картины года</h1></header>
+  <form id="arhiv-poisk" role="search" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px" onsubmit="return false">
+    <label style="flex:1 1 260px">Художник или название<br><input id="arhiv-q" type="search" name="q" autocomplete="off" style="width:100%;padding:8px;font-size:1rem"></label>
+    <label style="flex:0 1 260px">Художник<br><select id="arhiv-h" style="width:100%;padding:8px;font-size:1rem">
+      <option value="">Все художники</option>
+      {hudozhniki.map(([k, imya]) => <option value={k}>{imya}</option>)}
+    </select></label>
+  </form>
+  <p class="calstat" aria-live="polite">Найдено: <b id="arhiv-n">{dni.length}</b> из {dni.length}</p>
+  <ol id="arhiv-spisok" style="list-style:none;padding:0">{dni.map((x) => (
+    <li data-p={norm(`${x.title} ${x.attribution}`)} data-h={x.klyuch} style="margin:.4em 0">
+      <a href={`${base}muzei/${m.slug}/den/${x.date}/`}><b>{x.title}</b></a> — {x.attribution} <span style="opacity:.7">· {date(x.date)}</span></li>))}</ol>
+  <script is:inline>(function(){var D=document,q=D.getElementById('arhiv-q'),h=D.getElementById('arhiv-h'),n=D.getElementById('arhiv-n'),li=[].slice.call(D.querySelectorAll('#arhiv-spisok li'));
+  function f(){var t=q.value.toLowerCase().replace(/ё/g,'е').trim().split(/\s+/).filter(Boolean),k=h.value,c=0;li.forEach(function(x){var ok=(!k||x.getAttribute('data-h')===k)&&t.every(function(w){return x.getAttribute('data-p').indexOf(w)>=0;});x.hidden=!ok;if(ok)c++;});n.textContent=c;}
+  var u=new URLSearchParams(location.search);if(u.get('q'))q.value=u.get('q');q.addEventListener('input',f);h.addEventListener('change',f);f();})();</script>
+  <Fragment slot="footer"><a href={`${base}muzei/${m.slug}/`}>В музей</a> · <a href={`${base}muzei/${m.slug}/tablica/`}>Таблица года</a></Fragment>
+</Base>

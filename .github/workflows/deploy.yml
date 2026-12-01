@@ -122,8 +122,6 @@ jobs:
         env:
           MEDIA_KLYUCH: ${{ secrets.MEDIA_SSH_KEY }}
           IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
-          MOST: ${{ vars.RU_MOST }}
-          MOST2: ${{ vars.RU_MOST2 }}
           KARTINKI: ${{ vars.MEDIA_KARTINKI }}
         run: |
           [ -n "$MEDIA_KLYUCH" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — картинки из dist"; exit 0; }
@@ -149,8 +147,6 @@ jobs:
           MEDIA_BASE: ${{ vars.MEDIA_BASE }}
           MEDIA_KLYUCH: ${{ vars.MEDIA_KARTINKI != '' && secrets.MEDIA_SSH_KEY || '' }}
           IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
-          MOST: ${{ vars.RU_MOST }}
-          MOST2: ${{ vars.RU_MOST2 }}
         with:
           cache: false
           build-cmd: >-
@@ -245,14 +241,8 @@ jobs:
       IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
       ADRES: ${{ vars.RU_DEPLOY_URL }}
       RU_SAYT_MAX_MB: ${{ vars.RU_SAYT_MAX_MB }}
-      # Проход в Россию (18.11.2026, без Михаила): msk-new с 13.11 закрыт из-за границы, а изнутри РФ открыт. vars.RU_MOST —
-      # адрес туннеля Cloudflare (trycloudflare.com) до нашего сервера, где узкий проход ведёт только на 185.149.145.227:22
-      # через РФ-выход (~/tools/rf-most). ssh идёт сквозь туннель как через ProxyJump: ключ RU_DEPLOY_KEY из облака не
-      # выходит, сервер сверяется по IZVESTNYE — подмена по пути невозможна. Пусто — прямой путь, как прежде (откат).
-      # Запасные (Р813): пути по порядку — прямой (если фильтр сняли), Cloudflare (RU_MOST), bore.pub (RU_MOST2, host:port);
-      # берётся первый, где сервер ответил баннером SSH. Адреса держит смотритель ~/tools/rf-most/smotritel.py.
-      MOST: ${{ vars.RU_MOST }}
-      MOST2: ${{ vars.RU_MOST2 }}
+      # Проход в Россию (Р813) убран pereezd-sayta-2811: новый сервер 45.8.146.150 доступен из-за границы напрямую —
+      # выкладка идёт прямым путём, туннели RU_MOST/RU_MOST2 очищены.
     steps:
       - id: est
         run: |
