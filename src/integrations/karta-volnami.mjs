@@ -21,6 +21,7 @@ import { zhurnal } from '../lib/redakciya.mjs';
 import { kadryXX } from '../lib/zakon.mjs';
 import { cardFrames, fullFrames } from '../lib/podpisi.mjs';
 import { vyshel } from '../lib/vyhod.mjs';
+import { tolkoBolshie, shablonDnya } from '../lib/bolshie-dni.mjs';
 import { razobratPut, putNaYazyke, yazykiStranicy, poUmolchaniyu } from '../lib/yazyki.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -42,6 +43,9 @@ export function luchshieDni(root = '.') {
     for (const f of fs.readdirSync(path.join(root, DAYS, m)).filter((x) => x.endsWith('.json'))) {
       const d = read(path.join(root, DAYS, m, f));
       const id = `${m}/${d.key}`;
+      // Музей из tolko_bolshie (Р937): большая страница — и карточка шаблона с адресом дня; кадр — её обложка с подписью и лицензией.
+      const k = tolkoBolshie(m) ? shablonDnya(m, d.key, root) : undefined;
+      if (k?.lead?.hook && k.oblozhka?.src && k.oblozhka.license && k.oblozhka.podpis && !waivers[m] && !waivers[id] && !bezOsnovaniya.has(id)) { out.add(id); continue; }
       if ((d.legacy_page || d.body?.length) && d.hook && !waivers[m] && !waivers[id] && sKadrom.has(id) && !bezOsnovaniya.has(id) && vyshel({ museum: m, ...d })) out.add(id); // до своего дня — не в карте (src/lib/vyhod.mjs)
     }
   return out;

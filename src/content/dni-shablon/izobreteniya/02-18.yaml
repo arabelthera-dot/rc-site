@@ -5,7 +5,6 @@ pokazan_sergeyu:
   data: '2026-11-15'
 nomer_dnya: izob-0218-pochvovedenie
 data_sobytiya: '1883-02-18'
-data_staryj_stil: '1883-02-06'
 chto_sluchilos: 'Василий Докучаев выпустил книгу «Русский чернозём» и доказал: почва — особое живое природное тело со своей историей, а не просто рыхлая порода. Так в России родилась первая в мире наука о почве — почвоведение.'
 god: 1883
 god_tochnost: okolo
@@ -26,7 +25,7 @@ gde_uvidet:
   gorod: Москва
   goskatalog: https://goskatalog.ru/portal/#/collections?id=49107678
 chitat_dalshe:
-- nazvanie: «Дороже золота
+- nazvanie: '«Дороже золота — русский чернозём: 180 лет назад родился основоположник почвоведения Василий Докучаев»'
   gde: Русское географическое общество
   ssylka: https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/
 - nazvanie: '«Василий Докучаев: масштаб личности (к 175-летию В. В. Докучаева)»'
@@ -230,23 +229,23 @@ audioguide:
   lead: 'Голос ведёт по залу почвоведения: от пешего пути по чернозёму через Париж и Сорбонну к лесополосам, которые растут до сих пор.'
   stops:
   - t: 0
-    mark: 0:00
+    mark: '0:00'
     title: Десять тысяч вёрст пешком
-  - t: 40
-    mark: 0:40
+  - t: 11
+    mark: '0:11'
     title: Живое тело земли
-  - t: 75
-    mark: '1:15'
+  - t: 27
+    mark: '0:27'
     title: Чернозём в Париже
-  - t: 110
-    mark: '1:50'
+  - t: 41
+    mark: '0:41'
     title: Лесополосы в степи
   transcript:
   - Для книги «Русский чернозём» Василий Докучаев прошёл десять тысяч вёрст за два лета, большей частью пешком. Оппонентом его докторской был Менделеев — и встал на его сторону целиком.
   - Докучаев доказал, что чернозём — живое тело со своей историей. В тысяча восемьсот восемьдесят шестом году появилась первая в мире классификация почв по происхождению — русская. «Дороже нефти, угля и золота» — так Докучаев оценил русский чернозём.
   - Русский чернозём в Париже увидели тридцать два миллиона человек, Европа назвала его «чёрным бриллиантом». Кубометры русского чернозёма стояли в Сорбонне шестьдесят восемь лет — разбили только студенты в тысяча девятьсот шестьдесят восьмом году.
   - После голода тысяча восемьсот девяносто первого года Докучаев написал первую в мире книгу об экологическом кризисе степей. Сорок семь лесополос Докучаева тысяча восемьсот девяносто второго года растут до сих пор — в степи, где гибли хлеба.
-  note: Озвучено синтезом речи — временно, до записи голосом автора музея.
+  note: Озвучено синтезом речи.
 story:
   kicker: Живая земля
   h2: Как чернозём стал наукой
@@ -254,11 +253,11 @@ story:
   - summary: Пешком по чернозёму
     det:
     - Для «Русского чернозёма» Докучаев прошёл 10 тысяч вёрст за два лета, большей частью пешком.
-    src: 'Источник: «Аргументы и факты», «Дороже нефти: учёный Василий Докучаев на весь мир прославил российские почвы» — aif.ru'
+    src: "Источник: «Аргументы и факты», «Дороже нефти: учёный Василий Докучаев на весь мир прославил российские почвы» — https://aif.ru/society/science/dorozhe-nefti-uchyonyy-vasiliy-dokuchaev-na-ves-mir-proslavil-rossiyskie-pochvy"
   - summary: Менделеев за Докучаева
     det:
     - Оппонентом его докторской был Менделеев — и встал на его сторону целиком.
-    src: 'Источник: Русское географическое общество, «Дороже золота — русский чернозём» — rgo.ru'
+    src: "Источник: Русское географическое общество, «Дороже золота — русский чернозём» — https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/"
   - summary: Первая в мире классификация
     det:
     - Первая в мире классификация почв по происхождению — русская, 1886.
@@ -271,7 +270,7 @@ fakty:
   udary:
   - n: 1
     sravnenie: net
-    src: 'Источник: Русское географическое общество, «Дороже золота — русский чернозём» — rgo.ru'
+    src: "Источник: Русское географическое общество, «Дороже золота — русский чернозём» — https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/"
     otryvok: Кубометры русского чернозёма стояли в Сорбонне 68 лет — разбили только студенты в 1968
     stranica: «Дороже золота — русский чернозём» — Русское географическое общество
     href: https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/
@@ -283,7 +282,7 @@ fakty:
     otvet_edinstvennyj: true
   - n: 2
     sravnenie: net
-    src: 'Источник: журнал «Родина», «Почему западный агробизнес готов вывозить его эшелонами с бывших колхозных полей» — rodina-history.ru'
+    src: "Источник: журнал «Родина», «Почему западный агробизнес готов вывозить его эшелонами с бывших колхозных полей» — https://rodina-history.ru/2020/10/09/pochemu-zapadnyj-agrobiznes-gotov-vyvozit-ego-eshelonami-s-byvshih-kolhoznyh-polej.html"
     otryvok: Русский чернозём в Париже увидели 32 миллиона человек — Европа назвала его «чёрным бриллиантом»
     stranica: «Почему западный агробизнес готов вывозить его эшелонами с бывших колхозных полей» — журнал «Родина»
     href: https://rodina-history.ru/2020/10/09/pochemu-zapadnyj-agrobiznes-gotov-vyvozit-ego-eshelonami-s-byvshih-kolhoznyh-polej.html
@@ -295,7 +294,7 @@ fakty:
     otvet_edinstvennyj: true
   - n: 3
     sravnenie: net
-    src: 'Источник: «Вести-Воронеж», «Он спас воронежские земли от засухи» — vestivrn.ru'
+    src: "Источник: «Вести-Воронеж», «Он спас воронежские земли от засухи» — https://vestivrn.ru/news/2026/03/12/on-spas-voronezhskie-zemli-ot-zasukhi-180-let-nazad-rodilsya-uchyonyi-vasilii-dokuchaev/"
     otryvok: 47 лесополос Докучаева 1892 года растут до сих пор — в степи, где гибли хлеба
     stranica: «Он спас воронежские земли от засухи» — «Вести-Воронеж»
     href: https://vestivrn.ru/news/2026/03/12/on-spas-voronezhskie-zemli-ot-zasukhi-180-let-nazad-rodilsya-uchyonyi-vasilii-dokuchaev/
@@ -307,7 +306,7 @@ fakty:
     otvet_edinstvennyj: true
   - n: 4
     sravnenie: net
-    src: 'Источник: Русское географическое общество, «Дороже золота — русский чернозём» — rgo.ru'
+    src: "Источник: Русское географическое общество, «Дороже золота — русский чернозём» — https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/"
     otryvok: Французы наградили Докучаева орденом «За заслуги по земледелию» — за русскую землю
     stranica: «Дороже золота — русский чернозём» — Русское географическое общество
     href: https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/
@@ -355,7 +354,7 @@ fakty:
       podpis_gde: Россия
       podpis_kogda: конец XIX в.
       pometka_prav: citirovanie-1274
-    src: 'Источник: Русское географическое общество, «Дороже золота — русский чернозём» — rgo.ru'
+    src: "Источник: Русское географическое общество, «Дороже золота — русский чернозём» — https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/"
     otryvok: Оппонентом его докторской был Менделеев — и встал на его сторону целиком
     stranica: «Дороже золота — русский чернозём» — Русское географическое общество
     href: https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/
@@ -365,7 +364,7 @@ fakty:
     dlya_voprosa: false
   - n: 6
     sravnenie: net
-    src: 'Источник: «Вести-Воронеж», «Он спас воронежские земли от засухи» — vestivrn.ru'
+    src: "Источник: «Вести-Воронеж», «Он спас воронежские земли от засухи» — https://vestivrn.ru/news/2026/03/12/on-spas-voronezhskie-zemli-ot-zasukhi-180-let-nazad-rodilsya-uchyonyi-vasilii-dokuchaev/"
     otryvok: Осадков в Каменной степи при Докучаеве — 370 мм, теперь — 520–540
     stranica: «Он спас воронежские земли от засухи» — «Вести-Воронеж»
     href: https://vestivrn.ru/news/2026/03/12/on-spas-voronezhskie-zemli-ot-zasukhi-180-let-nazad-rodilsya-uchyonyi-vasilii-dokuchaev/
@@ -415,7 +414,7 @@ fakty:
       podpis_gde: Ярославль
       podpis_kogda: '1983'
       pometka_prav: citirovanie-1274
-    src: 'Источник: «Аргументы и факты», «Дороже нефти: учёный Василий Докучаев на весь мир прославил российские почвы» — aif.ru'
+    src: "Источник: «Аргументы и факты», «Дороже нефти: учёный Василий Докучаев на весь мир прославил российские почвы» — https://aif.ru/society/science/dorozhe-nefti-uchyonyy-vasiliy-dokuchaev-na-ves-mir-proslavil-rossiyskie-pochvy"
     otryvok: Для «Русского чернозёма» Докучаев прошёл 10 тысяч вёрст за два лета, большей частью пешком
     stranica: '«Дороже нефти: учёный Василий Докучаев на весь мир прославил российские почвы» — «Аргументы и факты»'
     href: https://aif.ru/society/science/dorozhe-nefti-uchyonyy-vasiliy-dokuchaev-na-ves-mir-proslavil-rossiyskie-pochvy
@@ -427,7 +426,7 @@ fakty:
     otvet_edinstvennyj: true
   - n: 8
     sravnenie: net
-    src: 'Источник: Биографический словарь СПбГУ, «Докучаев Василий Васильевич» — bioslovhist.spbu.ru'
+    src: "Источник: Биографический словарь СПбГУ, «Докучаев Василий Васильевич» — https://bioslovhist.spbu.ru/person/637-dokuchayev-vasiliy-vasil-yevich.html"
     otryvok: Первая в мире кафедра почвоведения открылась у нас в 1894 году
     stranica: «Докучаев Василий Васильевич» — Биографический словарь СПбГУ
     href: https://bioslovhist.spbu.ru/person/637-dokuchayev-vasiliy-vasil-yevich.html
@@ -477,7 +476,7 @@ fakty:
       podpis_gde: Санкт-Петербург
       podpis_kogda: '1892'
       pometka_prav: citirovanie-1274
-    src: 'Источник: bibliotekar.ru, «Наши степи прежде и теперь» — bibliotekar.ru'
+    src: "Источник: bibliotekar.ru, «Наши степи прежде и теперь» — https://bibliotekar.ru/2-7-43-dokuchaev/38.htm"
     otryvok: После голода 1891 года Докучаев написал первую в мире книгу об экологическом кризисе степей
     stranica: «Наши степи прежде и теперь» — bibliotekar.ru
     href: https://bibliotekar.ru/2-7-43-dokuchaev/38.htm
@@ -487,7 +486,7 @@ fakty:
     dlya_voprosa: false
   - n: 10
     sravnenie: net
-    src: 'Источник: Русское географическое общество, «Дороже золота — русский чернозём» — rgo.ru'
+    src: "Источник: Русское географическое общество, «Дороже золота — русский чернозём» — https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/"
     otryvok: «Дороже нефти, угля и золота» — так Докучаев оценил русский чернозём
     stranica: «Дороже золота — русский чернозём» — Русское географическое общество
     href: https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/
@@ -501,7 +500,7 @@ fakty:
   udary:
   - n: 11
     sravnenie: net
-    src: 'Источник: Бюллетень Почвенного института им. В. В. Докучаева, «Василий Докучаев: масштаб личности» — cyberleninka.ru'
+    src: "Источник: Бюллетень Почвенного института им. В. В. Докучаева, «Василий Докучаев: масштаб личности» — https://cyberleninka.ru/article/n/vasiliy-dokuchaev-masshtab-lichnosti-k-175-letiyu-v-v-dokuchaeva"
     otryvok: Первый в мире научный журнал о почве — русский «Почвоведение», 1899
     stranica: '«Василий Докучаев: масштаб личности» — Бюллетень Почвенного института им. В. В. Докучаева'
     href: https://cyberleninka.ru/article/n/vasiliy-dokuchaev-masshtab-lichnosti-k-175-letiyu-v-v-dokuchaeva
@@ -551,7 +550,7 @@ fakty:
       podpis_gde: Нижний Новгород
       podpis_kogda: '1886'
       pometka_prav: citirovanie-1274
-    src: 'Источник: Биографический словарь СПбГУ, «Докучаев Василий Васильевич» — bioslovhist.spbu.ru'
+    src: "Источник: Биографический словарь СПбГУ, «Докучаев Василий Васильевич» — https://bioslovhist.spbu.ru/person/637-dokuchayev-vasiliy-vasil-yevich.html"
     otryvok: Нижегородское земство брало земельный налог по его оценке — 14 томов замеров
     stranica: «Докучаев Василий Васильевич» — Биографический словарь СПбГУ
     href: https://bioslovhist.spbu.ru/person/637-dokuchayev-vasiliy-vasil-yevich.html
@@ -601,7 +600,7 @@ fakty:
       podpis_gde: Санкт-Петербург
       podpis_kogda: конец XIX в.
       pometka_prav: citirovanie-1274
-    src: 'Источник: Центральный музей почвоведения им. В. В. Докучаева, «От истоков до наших дней» — soil-museum.ru'
+    src: "Источник: Центральный музей почвоведения им. В. В. Докучаева, «От истоков до наших дней» — https://soil-museum.ru/o-muzee/istoriya-muzeya/ot-istokov-do-nashikh-dney/"
     otryvok: Первый в мире музей почв — открыт в Петербурге по замыслу Докучаева
     stranica: «От истоков до наших дней» — Центральный музей почвоведения им. В. В. Докучаева
     href: https://soil-museum.ru/o-muzee/istoriya-muzeya/ot-istokov-do-nashikh-dney/
@@ -649,7 +648,7 @@ fakty:
       podpis_gde: Санкт-Петербург
       podpis_kogda: конец XIX в.
       pometka_prav: citirovanie-1274
-    src: 'Источник: Бюллетень Почвенного института им. В. В. Докучаева, «Василий Докучаев: масштаб личности» — cyberleninka.ru'
+    src: "Источник: Бюллетень Почвенного института им. В. В. Докучаева, «Василий Докучаев: масштаб личности» — https://cyberleninka.ru/article/n/vasiliy-dokuchaev-masshtab-lichnosti-k-175-letiyu-v-v-dokuchaeva"
     otryvok: Первая в мире классификация почв по происхождению — русская, 1886
     stranica: '«Василий Докучаев: масштаб личности» — Бюллетень Почвенного института им. В. В. Докучаева'
     href: https://cyberleninka.ru/article/n/vasiliy-dokuchaev-masshtab-lichnosti-k-175-letiyu-v-v-dokuchaeva
@@ -661,7 +660,7 @@ fakty:
     otvet_edinstvennyj: true
   - n: 15
     sravnenie: net
-    src: 'Источник: газета «Моё!», «Помним: Константин Глинка» — moe-online.ru'
+    src: "Источник: газета «Моё!», «Помним: Константин Глинка» — https://moe-online.ru/pro/pomnim/article/1160/comment/161"
     otryvok: Ученик Докучаева Глинка стал президентом Международного конгресса почвоведов
     stranica: '«Помним: Константин Глинка» — газета «Моё!»'
     href: https://moe-online.ru/pro/pomnim/article/1160/comment/161
@@ -671,56 +670,39 @@ fakty:
     dlya_voprosa: false
 razdely: []
 igra:
-  mehanika: kazhdomu-svoyo-mesto
+  mehanika: soberi-sloi
   kicker: Играй
-  zagolovok: 🎮 Чьё это число
-  pravilo_ru: 'Что сделать сейчас: выбери число и нажми на то, что оно значит.'
+  zagolovok: 🎮 Собери почву слоями
+  pravilo_ru: 'Что сделать сейчас: выбери слой и нажми на его место — сверху вниз, от дёрна до материнской породы.'
   kak_igrat:
-    zachem: 'У каждого числа из истории Докучаева — своё место: годы, люди, вёрсты, лесополосы.'
+    zachem: 'Почвовед копает яму-разрез до материнской породы и смотрит стенку сверху вниз: в ней видны слои — каждый со своим цветом, плотностью и корнями. Расставь слои разреза в правильном порядке.'
     shagi:
-    - Выбери число — кнопка загорится золотом.
-    - Нажми на то, что оно значит. Верный выбор загорится зелёным.
-    - Расставь все четыре числа — счётчик покажет, сколько осталось.
-    nyuans: 'Нюансы: с клавиатуры — Tab до кнопки и Enter. Порядок каждый раз новый.'
-    final: Все четыре числа на месте — +20 баллов.
+    - Выбери слой — кнопка загорится золотом.
+    - Нажми на место в столбике сверху вниз. Верный слой встанет и загорится своим цветом.
+    - Собери весь столбик — счётчик покажет, сколько слоёв осталось.
+    nyuans: 'Нюансы: с клавиатуры — Tab до кнопки и Enter. Порядок слоёв каждый раз новый.'
+    final: Все слои на местах — +20 баллов.
   dannye:
-    mesta:
-    - kod: gody
-      nazvanie: Столько лет русский чернозём стоял в Сорбонне
-      verno_ru: Кубометры русского чернозёма стояли в Сорбонне 68 лет — разбили только студенты в 1968.
-    - kod: zriteli
-      nazvanie: Столько человек увидели русский чернозём в Париже
-      verno_ru: Русский чернозём в Париже увидели 32 миллиона человек — Европа назвала его «чёрным бриллиантом».
-    - kod: versty
-      nazvanie: Столько вёрст прошёл Докучаев для «Русского чернозёма»
-      verno_ru: Для «Русского чернозёма» прошёл 10 тысяч вёрст за два лета, большей частью пешком.
-    - kod: lesopolosy
-      nazvanie: Столько лесополос Докучаева растут до сих пор
-      verno_ru: 47 лесополос Докучаева 1892 года растут до сих пор — в степи, где гибли хлеба.
-    podpisi:
-    - kod: n68
-      tekst: '68'
-      mesto: gody
-      mimo_ru: '68 — это годы: столько чернозём стоял в Сорбонне.'
-    - kod: n32m
-      tekst: 32 миллиона
-      mesto: zriteli
-      mimo_ru: 32 миллиона — это люди, которые увидели чернозём в Париже.
-    - kod: n10t
-      tekst: 10 тысяч
-      mesto: versty
-      mimo_ru: 10 тысяч — это вёрсты, которые Докучаев прошёл за два лета.
-    - kod: n47
-      tekst: '47'
-      mesto: lesopolosy
-      mimo_ru: 47 — это лесополосы 1892 года, которые растут до сих пор.
-    vyberi_ru: Сначала выбери число, потом его место.
-    mimo_ru: Не то место — попробуй другое.
-    ostalos_ru: 'Осталось расставить: {n}'
+    sloi:
+    - kod: dyorn
+      nazvanie_ru: Дёрн
+      poyasnenie_ru: Верхний слой — дёрн с корнями.
+      cvet: '#6f8a3e'
+    - kod: chernozem
+      nazvanie_ru: Чернозём
+      poyasnenie_ru: Ниже — чёрный чернозём, живая почва.
+      cvet: '#2e2419'
+    - kod: materinskaya-poroda
+      nazvanie_ru: Материнская порода
+      poyasnenie_ru: Внизу — материнская порода, до неё копают яму-разрез.
+      cvet: '#7a7464'
+    vyberi_ru: Сначала выбери слой внизу, потом нажми на место.
+    mimo_ru: Не сюда — попробуй другое место.
+    ostalos_ru: 'Осталось поставить: {n}'
     pobeda:
-      soobshchenie_ru: 🏆 Все числа на месте — 68 лет в Сорбонне, 32 миллиона зрителей в Париже, 10 тысяч вёрст пешком, 47 лесополос до сих пор.
+      soobshchenie_ru: '🏆 Почва собрана: дёрн, чернозём и материнская порода — разрез прочитан сверху вниз.'
       ochki: 20
-    bez_skripta_ru: 'Игра работает с включённым JavaScript: 68 — лет в Сорбонне, 32 миллиона — зрителей в Париже, 10 тысяч — вёрст пешком, 47 — лесополос до сих пор.'
+    bez_skripta_ru: 'Игра работает с включённым JavaScript: сверху вниз — дёрн, чернозём, материнская порода.'
 pervenstvo:
   kicker: Проверка факта
   h2: Что именно здесь первое в мире
@@ -920,7 +902,7 @@ proof:
   status: found
   claim_id: rc:izobreteniya:02-18-pochvovedenie:claim-1883
   ours:
-    kind: publication
+    kind: публикация
     title: '«Дороже золота — русский чернозём: 180 лет назад родился основоположник почвоведения Василий Докучаев»'
     date: '1883-02-18'
     holder: Русское географическое общество

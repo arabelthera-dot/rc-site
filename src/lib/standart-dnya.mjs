@@ -1,11 +1,15 @@
 // Стандарт дня (Р660): каждый день карточки страницы src/content/dni-shablon с ключом 02-01 и дальше, любой музей,
 // не собирается без любого из 48 пунктов (33 + 15 Р733). Что значит каждый пункт, поле и пример — docs/standart-dnya.md (единственный
-// источник для помощников); поля и типы — src/lib/forma-dnya.mjs (форма Р635). Январь (ключ до 02-01) не проверяется.
+// источник для помощников); поля и типы — src/lib/forma-dnya.mjs (форма Р635). Январь (ключ до 02-01) проверяется, только когда
+// переведён на образец машиной scripts/yanvar-v-obrazec.mjs (есть nomer_dnya, Р656); у него не проверяются 76/88/89/164 —
+// январская игра изобретений своей разметкой остаётся (Р627: игры не трогаем) — и 173 у январских дней из YANVAR_BEZ_VIZUALA
+// (Р831: день получил визуализацию — убрать его из списка, дальше 173 проверяется как в феврале).
 // Возвращает список строк «ММ-ДД музей: нет пункта N — …»; загрузчик (zagruzitKartochki) собирает их по всем карточкам.
 import fs from 'node:fs';
 import { NET, wiki } from './forma-dnya.mjs';
 import { MEHANIKI, igraDannymi } from './igry-mehaniki.ts';
 import slovar from './slovar-dannye.mjs';
+import { naObrazce } from './fakty-iz-utverzhdeno.mjs';
 
 export const STANDART_S = '02-01';
 // Пункты очереди Р660 и состава Р676 (171–174); 19 и 27 — только «Русские не сдаются», 76 — только изобретения (там игра дня).
@@ -17,10 +21,13 @@ const DOLG_R733 = chitaj('src/data/polya-r733-dolg.json');
 const SLOVAR = slovar;
 // Переход на новый стиль: 1 (14) февраля 1918 г.; раньше — нужна дата по старому стилю (п. 5).
 const NOVYJ_STIL = '1918-02-14';
+const GRIGORIANSKIJ = '1582-10-15'; // до введения григорианского календаря даты пишутся по юлианскому, пересчёта нет
 const HTML = /<\/?[a-z][^>]*>|\*\*|&[a-z]+;/i;
 const KOMBINIRUEMYE = /[̀-ͯ]/;
 // Не текст страницы: код скриптов и разметка поисковиков (п. 40 их не проверяет; п. 170 — проверяет).
-const NE_TEKST = (put) => put[0] === 'skripty' || (put[0] === 'head' && put[1] === 'ld');
+// У переведённого января ещё разделы и абзацы истории: своя разметка января (Р627), их машина перевода не трогает.
+const NE_TEKST = (put, yanvar) => put[0] === 'skripty' || (put[0] === 'head' && put[1] === 'ld')
+  || (yanvar && (put[0] === 'razdely' || (put[0] === 'story' && put[1] === 'abzacy')));
 
 const est = (v) => v !== undefined && v !== null && v !== '';
 const obojti = (v, put, fn) => {
@@ -46,8 +53,37 @@ const kartinki = (d) => [
 ];
 const udaryFaktov = (d) => [d.fakty ?? []].flat().flatMap((b) => b.udary.map((u, i) => [`${b.id}.udary.${i}`, u]));
 
+// 173 у января «Русские не сдаются»: дни, где визуализации ещё нет (Р831 снимает освобождение по дню).
+const YANVAR_BEZ_VIZUALA = new Set([
+  '01-01',
+  '01-02',
+  '01-03',
+  '01-04',
+  '01-05',
+  '01-06',
+  '01-07',
+  '01-08',
+  '01-09',
+  '01-10',
+  '01-11',
+  '01-12',
+  '01-13',
+  '01-14',
+  '01-15',
+  '01-19',
+  '01-20',
+  '01-21',
+  '01-22',
+  '01-23',
+  '01-24',
+  '01-25',
+  '01-26',
+  '01-27',
+]);
+
 export function standartDnya(d, syroe = d) {
-  if (d.key < STANDART_S) return [];
+  if (!naObrazce(d.key, d)) return [];
+  const yanvar = d.key < STANDART_S;
   const net = [];
   const p = (n, chto) => net.push(`${d.key} ${d.muzei}: нет пункта ${n} — ${chto}`);
   const ns = d.muzei === 'ne-sdayutsya', izob = d.muzei === 'izobreteniya';
@@ -87,10 +123,14 @@ export function standartDnya(d, syroe = d) {
   if (!Number.isInteger(d.god)) p(4, 'god (год события числом)');
   else if (est(d.data_sobytiya) && godDaty(d.data_sobytiya) !== d.god) p(4, `god ${d.god} не совпадает с годом data_sobytiya ${d.data_sobytiya}`);
   if (!est(d.god_tochnost)) p(4, 'god_tochnost (tochno | okolo | desyatiletie | vek)');
-  // 5. Старый стиль: до 14.02.1918 — обязателен, после — не ставится.
-  if (est(d.data_sobytiya)) {
+  // 5. Старый стиль: с 15.10.1582 до 14.02.1918 — обязателен, после — не ставится; до 1582 — не нужен.
+  // У условной даты (data_uslovnaya: известен только год) дня события нет — пересчитывать нечего, поле не ставится.
+  if (est(d.data_sobytiya) && est(d.data_uslovnaya)) {
+    if (est(d.data_staryj_stil)) p(5, 'data_staryj_stil у условной даты — у события нет дня, убрать');
+  } else if (est(d.data_sobytiya)) {
     const do1918 = polnayaData(d.data_sobytiya) < NOVYJ_STIL;
-    if (do1918 && !est(d.data_staryj_stil)) p(5, `data_staryj_stil — событие до ${NOVYJ_STIL}, нужна дата по старому стилю`);
+    const razniza = polnayaData(d.data_sobytiya) >= GRIGORIANSKIJ;
+    if (do1918 && razniza && !est(d.data_staryj_stil)) p(5, `data_staryj_stil — событие до ${NOVYJ_STIL}, нужна дата по старому стилю`);
     if (!do1918 && est(d.data_staryj_stil)) p(5, `data_staryj_stil стоит у события после ${NOVYJ_STIL} — убрать`);
   }
   // 6. Год показа; «в этом году» в тексте нет (через год страница соврёт).
@@ -146,10 +186,10 @@ export function standartDnya(d, syroe = d) {
   if (!d.slovar?.length) p(30, 'slovar (люди, места, народы, темы дня: «tip:id»)');
   // 40. Чистый текст: без HTML, ** и &-сущностей в текстовых полях.
   const html = [];
-  obojti(syroe, [], (s, put) => { if (!NE_TEKST(put) && HTML.test(s)) html.push(imya(put)); });
+  obojti(syroe, [], (s, put) => { if (!NE_TEKST(put, yanvar) && HTML.test(s)) html.push(imya(put)); });
   if (html.length) p(40, `HTML или разметка в тексте (${html.length}): ${kratko(html)}`);
   // 76, 88, 89, 164. Игра изобретений — данными по механике.
-  if (izob) {
+  if (izob && !yanvar) {
     const g = d.igra ?? {};
     if (g.imya || g.vtoraya) p(164, `своя разметка игры (igra.${g.imya ? 'imya' : 'vtoraya'}) — с ${STANDART_S} игра только данными (igra.mehanika)`);
     if (!est(g.mehanika) || !g.dannye) p(76, 'igra.mehanika и igra.dannye (игра данными по механике)');
@@ -184,7 +224,7 @@ export function standartDnya(d, syroe = d) {
   // 172. Полухук у каждого факта — summary, заголовок-крючок над «Подробнее».
   uFaktov(172, 'нет полухука (summary)', (u) => !String(u.summary ?? '').replace(/<[^>]+>/g, '').trim());
   // 173. «Русские не сдаются»: визуализация (vizual, вид predmet | karta | dokument) вместо игры.
-  if (ns && !d.vizual) p(173, 'vizual (визуализация: predmet | karta | dokument)');
+  if (ns && !(yanvar && YANVAR_BEZ_VIZUALA.has(d.key)) && !d.vizual) p(173, 'vizual (визуализация: predmet | karta | dokument)');
   return net;
 }
 
@@ -213,11 +253,11 @@ function polyaR733(d, ns, izob, kart, fakty) {
   return net;
 }
 
-// 1. Номер дня не повторяется у карточек с 02-01 (по всем музеям).
+// 1. Номер дня не повторяется у карточек на образце (с 02-01 и переведённый январь, по всем музеям).
 export function nomeraDnej(vse) {
   const byl = new Map(), net = [];
   for (const d of vse) {
-    if (d.key < STANDART_S || !est(d.nomer_dnya)) continue;
+    if (!naObrazce(d.key, d) || !est(d.nomer_dnya)) continue;
     if (byl.has(d.nomer_dnya)) net.push(`${d.key} ${d.muzei}: нет пункта 1 — nomer_dnya «${d.nomer_dnya}» уже у ${byl.get(d.nomer_dnya)}`);
     else byl.set(d.nomer_dnya, `${d.key} ${d.muzei}`);
   }

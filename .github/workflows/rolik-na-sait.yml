@@ -53,9 +53,7 @@ jobs:
       TEG: ${{ inputs.teg }}
       # Р825: хранилище роликов — те же ключ, сервер и проходы, что у шага «ролики в хранилище» deploy.yml
       MEDIA_KLYUCH: ${{ secrets.MEDIA_SSH_KEY }}
-      IZVESTNYE: 185.149.145.227 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINiBNP3Z9qG62TuG7JbZftc72//MO+dQQjR9B9B3F/nh
-      MOST: ${{ vars.RU_MOST }}
-      MOST2: ${{ vars.RU_MOST2 }}
+      IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
       # бюджет ролика — перенесён из deploy.yml (Р536 п. 9): лимит на файл у статических хостингов, Pages 100 МБ
       RU_ROLIK_MAX_MB: ${{ vars.RU_ROLIK_MAX_MB }}
     steps:
@@ -67,6 +65,7 @@ jobs:
             /public/video/registry/
             /src/data/museums.json
             /src/data/hranilishche-rolikov.sha256
+            /src/content/dni-shablon/
             /package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -86,13 +85,12 @@ jobs:
             [ -n "$MEDIA_KLYUCH" ] || { echo "::error::нет секрета MEDIA_SSH_KEY — ролик не в хранилище, заявки нет"; return 1; }
             bolshie=$(find "$MEDIA_VYHOD" -type f -name '*.mp4' -size +"${RU_ROLIK_MAX_MB:-50}"M -printf '%s\t%P\n')
             [ -z "$bolshie" ] || { echo "::error::ролики больше ${RU_ROLIK_MAX_MB:-50} МБ — заявки нет:"; echo "$bolshie"; return 1; }
-            most=$(scripts/prohod-v-rossiyu.sh) || return 1
-            S="$RUNNER_TEMP/ssh-media"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
-            # без --delete — только докладываем; --checksum — как в deploy.yml (r790)
-            rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include='*/' --include='*.mp4' --exclude='*' \
-              -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $most" \
-              "$MEDIA_VYHOD/" rcmedia@185.149.145.227: | tail -n 4
-            kod=${PIPESTATUS[0]}; rm -rf "$S"; [ "$kod" = 0 ] || { echo "::error::ролики не доложены в хранилище (rsync $kod) — заявки нет"; return 1; }
+            export S="$RUNNER_TEMP/ssh-media"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
+            # без --delete — только докладываем; --checksum — как в deploy.yml (r790); путь упал — следующий (r833)
+            kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" --include="*.mp4" --exclude="*" \
+              -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+              "$MEDIA_VYHOD/" rcmedia@45.8.146.150: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
+            rm -rf "$S"; [ "$kod" = 0 ] || { echo "::error::ролики не доложены в хранилище (rsync $kod) — заявки нет"; return 1; }
             rm -rf "$MEDIA_VYHOD"
           }
           # брак выпуска (нет файла, не mp4, чужой музей) — прогон красный в конце, не молча (r544)
@@ -113,7 +111,7 @@ jobs:
             vyvod=; ssylki=; pervaya=
             for teg in $tegi; do
               v=$(node scripts/rolik-na-sait.mjs primenit "$teg") || { echo "::error::$teg не разложился — на сайт не идёт"; echo "- $teg — брак, заявки нет" >> "$GITHUB_STEP_SUMMARY"; brak=1; continue; }
-              git add --sparse public/ src/data/hranilishche-rolikov.sha256
+              git add --sparse public/ src/data/hranilishche-rolikov.sha256 src/content/dni-shablon/
               git diff --cached --quiet && { echo "$teg: на сайте уже то же самое"; continue; }
               p1=$(printf '%s\n' "$v" | head -1)
               git commit -q -m "[avto] $p1 ($teg)"

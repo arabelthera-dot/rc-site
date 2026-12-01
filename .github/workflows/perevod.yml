@@ -1,12 +1,18 @@
 # Машинный перевод дня (Р603, Р686 п.8, Р688): слилась новая или правленая карточка дня — машина сама переводит её
-# на языки src/data/yazyki.json (scripts/perevod-dnya.mjs, переводчик Argos Translate — бесплатный, офлайн, без ключа)
-# и сдаёт файл строк src/data/perevod/<музей>-<ММ-ДД>.json заявкой avto/perevod-… с автослиянием. Переводится заново
+# на языки src/data/yazyki.json (scripts/perevod-dnya.mjs, переводчик NLLB-200 — бесплатный, офлайн, без ключа, Р885)
+# и сдаёт файлы строк src/data/perevod/<код>/<музей>-<ММ-ДД>.json (папка на язык) заявкой avto/perevod-… с автослиянием. Переводится заново
 # только то, что устарело (отпечатки, docs/perevod-standart.md). Это только данные: страницы на других языках не строятся,
 # вид сайта не меняется. Одобрение ждущих проверок заявки — как в rolik-na-sait.yml.
+# NLLB-200 3.3B на процессоре — минуты на язык, 39 языков одним заданием не укладываются: языки делятся на группы по 4
+# (задание plan), группы переводятся параллельно (perevesti), файлы языков сходятся в одну заявку (sdat) — у каждого языка свой файл.
 # Как в мире: машинный перевод после слияния исходника — Weblate/Crowdin pre-translate (https://docs.weblate.org/en/latest/admin/machine.html),
-# переводчик — https://github.com/argosopentech/argos-translate . Заявку открывает последний шаг конвейера (gh pr create).
-# Выключатель — переменная RC_PEREVOD = '0' (слияния не переводятся, ручной пуск работает). Откат — удалить этот файл.
-# Ручной пуск: gh workflow run perevod.yml -f fayly="src/content/dni-shablon/izobreteniya/02-01.yaml …"
+# переводчик — https://github.com/facebookresearch/fairseq/tree/nllb (запуск — https://opennmt.net/CTranslate2/guides/transformers.html#nllb),
+# матрица из выхода задания и сбор артефактов — https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+# и https://github.com/actions/download-artifact#download-multiple-filtered-artifacts-to-the-same-directory . Заявку открывает задание sdat (gh pr create).
+# Выключатель — переменная RC_PEREVOD = '0' (слияния не переводятся, ручной пуск работает). Переменная не задана — перевод идёт:
+# пустая vars.X в выражении — null, а null != '0' GitHub сравнивает как числа (0 != 0 — ложь), и задание пропускалось всегда
+# (373 из 373 прогонов skipped до 29.11.2026); поэтому (vars.RC_PEREVOD || '1') (https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#operators).
+# Откат — удалить этот файл. Ручной пуск: gh workflow run perevod.yml -f fayly="src/content/dni-shablon/izobreteniya/02-01.yaml …"
 name: perevod
 on:
   push:
@@ -24,25 +30,46 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  perevesti:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || vars.RC_PEREVOD != '0')
+  # какие карточки переводить и группы языков для матрицы
+  plan:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || (vars.RC_PEREVOD || '1') != '0')
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    permissions:
-      contents: write
-      pull-requests: write
-      actions: write
+    timeout-minutes: 10
+    outputs:
+      fayly: ${{ steps.plan.outputs.fayly }}
+      gruppy: ${{ steps.plan.outputs.gruppy }}
     env:
-      GH_TOKEN: ${{ github.token }}
-      # Р825: автослияние включает SLIYANIE_TOKEN (ключ arabelthera-dot), не github.token: слияние от github.token не запускает
-      # deploy.yml (GitHub Docs «Triggering a workflow from a workflow»; #1574, 18.11 — сайт не выложился). Нет секрета — github.token.
-      SLIYANIE_TOKEN: ${{ secrets.SLIYANIE_TOKEN || github.token }}
       FAYLY: ${{ inputs.fayly }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            /src/content/dni-shablon/
+            /src/data/yazyki.json
+          sparse-checkout-cone-mode: false
+      - id: plan
+        run: |
+          [ -n "$FAYLY" ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
+          echo "fayly=$FAYLY" >> "$GITHUB_OUTPUT"
+          [ -n "${FAYLY// }" ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
+          echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));console.log(JSON.stringify(g))")" >> "$GITHUB_OUTPUT"
+  perevesti:
+    needs: plan
+    if: needs.plan.outputs.gruppy != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        yazyki: ${{ fromJSON(needs.plan.outputs.gruppy) }}
+    env:
+      FAYLY: ${{ needs.plan.outputs.fayly }}
+      PEREVOD_YAZYKI: ${{ matrix.yazyki }}
     steps:
       # без public/: перевод читает карточку и пишет только src/data/perevod/ и src/data/igry/stroki/
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
           sparse-checkout: |
             /scripts/
             /src/
@@ -55,36 +82,88 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.11'
-      # модели Argos (~100 МБ на пару) — из кэша, нет — скачает perevod-argos.py
+      # модель NLLB-200 3.3B int8 (~3,2 ГБ) — из кэша, нет — скачает perevod-nllb.py с Hugging Face
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: |
-            ~/.local/share/argos-translate
-            ~/stanza_resources
-          key: argos-obratno-${{ hashFiles('src/data/yazyki.json') }}
+          path: ~/.cache/huggingface
+          key: ${{ runner.os }}-nllb-200-3.3b
       - run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
-          pip install -q argostranslate
+          pip install -q ctranslate2 tokenizers huggingface_hub
       - run: |
+          node scripts/perevod-dnya.mjs $FAYLY | tee vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p src/data/perevod src/data/igry/stroki
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: perevod-${{ strategy.job-index }}
+          path: |
+            src/data/perevod/
+            src/data/igry/stroki/
+            vyvod.txt
+          retention-days: 3
+      # Обратный перевод на русский (п.168): строки перевода X→ru сверяются с подлинником, подозрительные — в сводку прогона.
+      # Только подсказка: ошибка шага не красит прогон и не мешает заявке перевода. Строк на язык — OBRATNO_N (по умолчанию 40).
+      - name: obratno
+        continue-on-error: true
+        run: |
+          fayly=$(git status --porcelain --untracked-files=all -- src/data/perevod/ | awk '{print $2}' | grep -v '^src/data/perevod/ru/' | grep '\.json$' || true)
+          [ -n "$fayly" ] || { echo "Обратный перевод: новых переводов нет."; exit 0; }
+          python3 scripts/perevod-obratno.py $fayly | tee -a "$GITHUB_STEP_SUMMARY"
+  # файлы всех групп языков — в одну заявку
+  sdat:
+    needs: [plan, perevesti]
+    if: always() && needs.plan.outputs.gruppy != '[]' && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Р825: автослияние включает SLIYANIE_TOKEN (ключ arabelthera-dot), не github.token: слияние от github.token не запускает
+      # deploy.yml (GitHub Docs «Triggering a workflow from a workflow»; #1574, 18.11 — сайт не выложился). Нет секрета — github.token.
+      SLIYANIE_TOKEN: ${{ secrets.SLIYANIE_TOKEN || github.token }}
+      FAYLY: ${{ needs.plan.outputs.fayly }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /package.json
+            /package-lock.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: perevod-*
+          path: sobrano
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # клон частичный: ушёл main — push без переговоров шлёт всё дерево, HTTP 500 (Р820, как в rolik-na-sait.yml)
           git config push.negotiate true
-          [ -n "$FAYLY" ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml')
-          [ -n "$FAYLY" ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
           VETKA="avto/perevod-${GITHUB_SHA::8}"
           git switch -q -C "$VETKA"
-          vyvod=$(node scripts/perevod-dnya.mjs $FAYLY)
-          echo "$vyvod" | tee -a "$GITHUB_STEP_SUMMARY"
+          # у каждого языка свой файл (src/lib/perevod-papki.mjs): группы не пересекаются, ru/ у всех одинаковый
+          vyvod=""
+          for a in sobrano/*/; do
+            [ -d "$a/src/data" ] && cp -r "$a/src/data/." src/data/
+            [ -f "$a/vyvod.txt" ] && vyvod="$vyvod$(cat "$a/vyvod.txt")"$'\n'
+          done
           git add --sparse src/data/perevod/ src/data/igry/stroki/
           git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
-          # оценка качества (п. 165) — только подсказка в сводку и заявку, ничего не останавливает (Р627)
-          ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1 || true)
+          # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
+          # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
+          ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
           echo "$ocenka" | tee -a "$GITHUB_STEP_SUMMARY"
           git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')"
           git push -q -f origin "$VETKA"
-          telo="Машинный перевод дня (Р603, Р686 п.8): Argos Translate, бесплатно и офлайн.
+          telo="Машинный перевод дня (Р603, Р686 п.8): NLLB-200, бесплатно и офлайн (Р885).
 
           \`\`\`
           $vyvod
@@ -108,12 +187,3 @@ jobs:
             [ "${vsego:-0}" -gt 0 ] && [ -z "$zhdut" ] && { echo "Проверка заявки #$nomer идёт."; break; }
             sleep 10
           done
-      # Обратный перевод на русский (п.168): строки перевода X→ru сверяются с подлинником, подозрительные — в сводку прогона.
-      # Только подсказка: ошибка шага не красит прогон и не мешает заявке перевода. Строк на язык — OBRATNO_N (по умолчанию 40).
-      - name: obratno
-        if: always()
-        continue-on-error: true
-        run: |
-          fayly=$(git diff --name-only HEAD~1 HEAD -- 'src/data/perevod/*.json')
-          [ -n "$fayly" ] || { echo "Обратный перевод: новых переводов нет."; exit 0; }
-          python3 scripts/perevod-obratno.py $fayly | tee -a "$GITHUB_STEP_SUMMARY"

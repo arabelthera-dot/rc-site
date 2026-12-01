@@ -1,30 +1,40 @@
 // Машинный перевод дня на языки сайта (Р603, Р686 п.8, Р688): новая карточка дня сама уходит в перевод.
-// Карточка src/content/dni-shablon/<музей>/ММ-ДД.yaml → файл строк src/data/perevod/<музей>-<ММ-ДД>.json в формате
+// Карточка src/content/dni-shablon/<музей>/ММ-ДД.yaml → файлы строк src/data/perevod/<код>/<музей>-<ММ-ДД>.json (папка на язык,
+// src/lib/perevod-papki.mjs) в формате
 // docs/perevod-standart.md: { "_", "ru": { путь поля: текст }, "<код>": { путь: перевод }, "_otpechatki" } — перевод
-// пишет zapisatPerevod(), что делать заново — ustarevshie() (src/lib/otpechatok.mjs). Переводятся только строки с кириллицей;
-// цитата на другом языке (citaty[].yazyk, п.43) — нет. Языки — src/data/yazyki.json (кроме ru): язык добавляется строкой там.
-// Переводчик — Argos Translate, бесплатно и офлайн (scripts/perevod-argos.py). Только данные: страницы на других языках
+// пишет zapisatPerevod(), что делать заново — ustarevshie() (src/lib/otpechatok.mjs). Какие поля переводятся — по схеме дня музея
+// (src/lib/perevod-polya.mjs, Р902): ссылки, пути, id, даты, шифры и ne_perevodit остаются дословно; у музея без своей схемы
+// src/lib/dni-<музей>.mjs — по-старому, каждая строка с кириллицей. Языки — src/data/yazyki.json (кроме ru): язык добавляется
+// строкой там; PEREVOD_YAZYKI=en,de — только эти (проба). Переводчик — NLLB-200, бесплатно и офлайн (scripts/perevod-nllb.py, Р885).
+// Только данные: страницы на других языках
 // этим не строятся, вид сайта не меняется. Зовёт .github/workflows/perevod.yml; руками: node scripts/perevod-dnya.mjs <карточка.yaml>…
 // Файл строк игры дня src/data/igry/stroki/<музей>-<ММ-ДД>.json (игры-данными и ручные январские, п. 164), если есть,
-// переводится тем же проходом: его ru пишут stroki-igr / stroki-ruchnyh-igr, здесь — только языки. Узкие места (хук, подписи,
+// переводится тем же проходом: его ru пишут stroki-igr / stroki-ruchnyh-igr, здесь — только языки, в src/data/igry/stroki/<код>/. Узкие места (хук, подписи,
 // кнопки), где перевод длиннее потолка (src/lib/potolok-dliny.mjs, п. 162), печатаются строкой «длинно: …» — не ошибка.
+// Словарь имён и реалий — единый src/data/slovar/ (поле perevod записей и _perevod.json, Р928, Р937) обязателен: термины подставляются в исходник до переводчика, перевод
+// без термина делается заново, а язык дня готов (_gotovo) только после машинной проверки — нет пустых строк, нет русских букв
+// вне дословных кусков (у uk — только ы/э/ъ/ё, kk пишется кириллицей), все термины словаря на месте; иначе строка «не готов: …».
 // Как в мире: машинный перевод после слияния исходника — Crowdin/Weblate «pre-translate»
-// (https://docs.weblate.org/en/latest/admin/machine.html), открытый переводчик — https://github.com/argosopentech/argos-translate .
+// (https://docs.weblate.org/en/latest/admin/machine.html), открытый переводчик — https://github.com/facebookresearch/fairseq/tree/nllb .
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import YAML from 'yaml';
 import { zapisatPerevod, ustarevshie, gotovnost } from '../src/lib/otpechatok.mjs';
 import { dlinnye } from '../src/lib/potolok-dliny.mjs';
-import { pamyat, slovar, podskazki } from '../src/lib/perevod-pamyat.mjs';
+import { pamyat, slovar, podskazki, vstavit } from '../src/lib/perevod-pamyat.mjs';
+import { PAPKA_DNYA, PAPKA_IGR, chitat, zapisat } from '../src/lib/perevod-papki.mjs';
+import { perevodimyeStroki, skhemaMuzeya, kuski } from '../src/lib/perevod-polya.mjs';
 
-const KODY = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
+const VSE = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
+const TOLKO = process.env.PEREVOD_YAZYKI?.split(',').map((c) => c.trim()).filter(Boolean);
+const KODY = TOLKO ? VSE.filter((c) => TOLKO.includes(c)) : VSE;
 const KIR = /[а-яё]/i;
 // Код языка сайта — BCP 47 с письмом (zh-Hans, п. 145); переводчик знает только основной подтег (zh). Файл строк — под кодом сайта.
 const kodPerevodchika = (code) => code.split('-')[0];
 
-/** Русские строки карточки: { 'bloki.0.tekst': '…' } — каждая строка с кириллицей, кроме цитат не на русском. */
-export function russkieStroki(d) {
+/** Русские строки карточки без своей схемы: { 'bloki.0.tekst': '…' } — каждая строка с кириллицей, кроме цитат не на русском. */
+function russkieStroki(d) {
   const out = {};
   const obhod = (v, p) => {
     if (typeof v === 'string') { if (KIR.test(v)) out[p] = v; return; }
@@ -36,52 +46,104 @@ export function russkieStroki(d) {
 }
 
 const PAMYAT = pamyat(); // п.141: готовый перевод той же строки из других дней
+const SLOVA = slovar(); // Р937: единый словарь имён и реалий src/data/slovar/, без него перевод не идёт
 const fayly = process.argv.slice(2).filter((f) => /dni-shablon\/[^/]+\/\d\d-\d\d\.yaml$/.test(f) && fs.existsSync(f));
-const sobrat = (kuda, fayl, id, otstup) => {
+// русский текст строки без дословных кусков (теги, шифры, ne_perevodit) — по нему проверяются термины словаря
+const perevodimoe = (t, ne) => kuski(t, ne).filter((c) => c.p).map((c) => c.t).join('\n');
+const sobrat = (kuda, fayl, id, otstup, papka, slova, ne) => {
   for (const { code, kluch, prichina } of ustarevshie(fayl)) if (prichina === 'net-ru') delete fayl[code][kluch];
   const staroe = new Set(ustarevshie(fayl).map((u) => `${u.code} ${u.kluch}`));
-  const nado = Object.fromEntries(KODY.map((c) => [c, Object.keys(fayl.ru).filter((k) => !(k in (fayl[c] ?? {})) || staroe.has(`${c} ${k}`))]));
+  const bezTermina = (c, k, t) => slova.length > 0 && podskazki(slova, perevodimoe(fayl.ru[k], ne), t, c).length > 0;
+  const nado = Object.fromEntries(KODY.map((c) => [c, Object.keys(fayl.ru).filter((k) => !(k in (fayl[c] ?? {})) || staroe.has(`${c} ${k}`) || bezTermina(c, k, fayl[c][k]))]));
   let izPamyati = 0;
   const pisalis = new Set();
   for (const c of KODY) nado[c] = nado[c].filter((k) => {
     const gotov = PAMYAT[c]?.get(fayl.ru[k]);
-    if (gotov === undefined) return true;
+    if (gotov === undefined || bezTermina(c, k, gotov)) return true;
     zapisatPerevod(fayl, c, k, gotov); izPamyati++; pisalis.add(c); return false;
   });
-  return { kuda, fayl, nado, izPamyati, sdelano: new Set(KODY.filter((c) => nado[c].length || pisalis.has(c))), id, otstup };
+  return { kuda, papka, fayl, nado, izPamyati, sdelano: new Set(KODY.filter((c) => nado[c].length || pisalis.has(c))), id, otstup, slova };
 };
-const dni = fayly.flatMap((f) => {
+const dni = (await Promise.all(fayly.map(async (f) => {
   const d = YAML.parse(fs.readFileSync(f, 'utf8'));
-  const kuda = `src/data/perevod/${d.muzei}-${d.key}.json`;
-  const fayl = fs.existsSync(kuda) ? JSON.parse(fs.readFileSync(kuda, 'utf8'))
-    : { _: `Машинный перевод дня ${d.muzei} ${d.key} (scripts/perevod-dnya.mjs, Argos Translate). Руками не правится.` };
-  fayl.ru = russkieStroki(d);
-  const igra = `src/data/igry/stroki/${d.muzei}-${d.key}.json`;
-  return [sobrat(kuda, fayl, `${d.muzei}/${d.key}`, 1),
-    ...(fs.existsSync(igra) ? [sobrat(igra, JSON.parse(fs.readFileSync(igra, 'utf8')), `${d.muzei}/${d.key} игра`, 2)] : [])];
+  const skhema = await skhemaMuzeya(d.muzei);
+  const kuda = `${d.muzei}-${d.key}`;
+  const fayl = chitat(PAPKA_DNYA, kuda)
+    ?? { _: `Машинный перевод дня ${d.muzei} ${d.key} (scripts/perevod-dnya.mjs, NLLB-200). Руками не правится.` };
+  fayl.ru = skhema ? perevodimyeStroki(d, skhema) : russkieStroki(d);
+  // файл строк игры: русский — в корне src/data/igry/stroki/ (пишут stroki-igr), языки — по папкам (Р649 п.263)
+  const igra = fs.existsSync(path.join(PAPKA_IGR, `${kuda}.json`)) ? chitat(PAPKA_IGR, kuda) : null;
+  const ne = [].concat(d.ne_perevodit ?? []);
+  const slova = SLOVA;
+  return [{ ...sobrat(kuda, fayl, `${d.muzei}/${d.key}`, 1, PAPKA_DNYA, slova, ne), ne },
+    ...(igra ? [{ ...sobrat(kuda, igra, `${d.muzei}/${d.key} игра`, 2, PAPKA_IGR, slova, ne), ne }] : [])];
+}))).flat();
+// строка → куски (src/lib/perevod-polya.mjs): в модель уходят только куски текста, шифры, ne_perevodit и теги html — дословно
+const razbor = new Map();
+const kuskiStroki = (x, k) => { const t = x.fayl.ru[k]; if (!razbor.has(t)) razbor.set(t, kuski(t, x.ne)); return razbor.get(t); };
+const ekran = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Р928: куски с терминами словаря. Мягко — термин подставлен в текст куска, модель видит предложение целиком;
+// жёстко (второй проход, если модель термин всё же исказила) — термин отдельным дословным куском.
+const kuskiTerminov = (x, k, code, zhestko) => kuskiStroki(x, k).flatMap((c) => {
+  if (!c.p) return [c];
+  const t = vstavit(x.slova, c.t, code);
+  const slova = zhestko ? [...new Set(x.slova.map((s) => s[code]))].filter((v) => v && t.includes(v)).sort((a, b) => b.length - a.length) : [];
+  if (!slova.length) return [{ ...c, t }];
+  return t.split(new RegExp(`(${slova.map(ekran).join('|')})`, 'u')).filter(Boolean)
+    .map((y) => (slova.includes(y) || !/\p{L}/u.test(y) ? { t: y, p: false } : { t: y, p: true, a: c.a }));
 });
 // одна задача на язык для всех дней — модель грузится один раз
-const zadachi = KODY.map((code) => ({ code, teksty: dni.flatMap((x) => x.nado[code].map((k) => x.fayl.ru[k])) })).filter((z) => z.teksty.length);
-const vPerevodchik = zadachi.map((z) => ({ ...z, code: kodPerevodchika(z.code) }));
-const gotovo = zadachi.length
-  ? JSON.parse(execFileSync('python3', ['scripts/perevod-argos.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString())
-  : {};
-for (const { code } of zadachi) {
-  let i = 0;
-  for (const x of dni) for (const k of x.nado[code]) zapisatPerevod(x.fayl, code, k, gotovo[kodPerevodchika(code)][i++]);
+function perevesti(spisok, zhestko) {
+  const zadachi = KODY.map((code) => ({ code, teksty: dni.flatMap((x) => spisok(x, code).flatMap((k) => kuskiTerminov(x, k, code, zhestko).filter((c) => c.p).map((c) => c.t))) })).filter((z) => z.teksty.length);
+  if (!zadachi.length) return;
+  const vPerevodchik = zadachi.map((z) => ({ ...z, code: kodPerevodchika(z.code) }));
+  const gotovo = JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString());
+  for (const { code } of zadachi) {
+    let i = 0;
+    for (const x of dni) for (const k of spisok(x, code)) {
+      zapisatPerevod(x.fayl, code, k, kuskiTerminov(x, k, code, zhestko).map((c) => (!c.p ? c.t : c.a ? gotovo[kodPerevodchika(code)][i++].replaceAll('"', '&quot;') : gotovo[kodPerevodchika(code)][i++])).join(''));
+    }
+  }
 }
-fs.mkdirSync('src/data/perevod', { recursive: true });
+perevesti((x, code) => x.nado[code], false);
+const bezTerminov = new Map(dni.map((x) => [x, Object.fromEntries(KODY.map((code) => [code, x.slova.length
+  ? x.nado[code].filter((k) => podskazki(x.slova, perevodimoe(x.fayl.ru[k], x.ne), x.fayl[code]?.[k] ?? '', code).length) : []]))]));
+perevesti((x, code) => bezTerminov.get(x)[code], true);
+// Р928: машинная проверка языка дня у музея со словарём — что мешает языку считаться готовым
+const RUSSKIE = { uk: /[ыэъё]/i, kk: null };
+function pomehi(x, code) {
+  const out = { pustye: [], kirillica: [], terminy: [] };
+  for (const [k, ru] of Object.entries(x.fayl.ru)) {
+    const t = x.fayl[code]?.[k] ?? '';
+    if (ru.trim() && !t.trim()) { out.pustye.push(k); continue; }
+    // дословные куски (теги, шифры) вычёркиваются длинные первыми: кусок «"» иначе ломает тег, в котором он стоит
+    const bezDoslovnyh = kuskiStroki(x, k).filter((c) => !c.p && c.t).map((c) => c.t).sort((a, b) => b.length - a.length).reduce((s, c) => s.replaceAll(c, ' '), t);
+    const kir = code in RUSSKIE ? RUSSKIE[code] : KIR;
+    if (kir?.test(bezDoslovnyh)) out.kirillica.push(k);
+    if (podskazki(x.slova, perevodimoe(ru, x.ne), t, code).length) out.terminy.push(k);
+  }
+  return out;
+}
 for (const x of dni) {
   // готовность языков (п. 147) — только у файла дня; файл строк игры её не несёт
-  if (x.kuda.startsWith('src/data/perevod/')) x.fayl._gotovo = gotovnost(x.fayl, KODY, new Date().toISOString().slice(0, 10), x.sdelano);
-  fs.writeFileSync(x.kuda, JSON.stringify(x.fayl, null, x.otstup) + '\n');
+  // проба на части языков (PEREVOD_YAZYKI) готовность прочих не стирает, а готовность пробных языков считается заново
+  if (x.papka === PAPKA_DNYA) {
+    const gotovy = gotovnost(x.fayl, KODY, new Date().toISOString().slice(0, 10), x.sdelano);
+    if (x.slova.length) for (const code of Object.keys(gotovy)) {
+      const p = pomehi(x, code);
+      const prichiny = Object.entries(p).filter(([, v]) => v.length).map(([n, v]) => `${n} ${v.length} (${v.slice(0, 3).join(', ')})`);
+      if (prichiny.length) { delete gotovy[code]; console.log(`не готов: ${x.id} ${code} — ${prichiny.join('; ')}`); }
+    }
+    const prochie = Object.fromEntries(Object.entries(TOLKO ? x.fayl._gotovo ?? {} : {}).filter(([c]) => !KODY.includes(c)));
+    x.fayl._gotovo = { ...prochie, ...gotovy };
+  }
+  zapisat(x.papka, x.kuda, x.fayl, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
   const n = Object.keys(x.fayl.ru).length;
   console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}`);
   for (const u of dlinnye(x.fayl)) console.log(`длинно: ${u.code} ${u.kluch} ${u.dlina} > ${u.potolok}`);
 }
-// п.141, Р627: словарь терминов — только подсказка в журнал, ничего не останавливает
-const SLOVA = slovar();
+// п.141, Р627: подсказка в журнал по тем же терминам, что подставлялись
 for (const x of dni) for (const c of KODY) for (const [k, ru] of Object.entries(x.fayl.ru)) {
-  const net = podskazki(SLOVA, ru, x.fayl[c]?.[k] ?? '', c);
+  const net = podskazki(x.slova, ru, x.fayl[c]?.[k] ?? '', c);
   if (net.length) console.log(`подсказка словаря: ${x.id} ${c} ${k} — нет «${net.join('», «')}»`);
 }
