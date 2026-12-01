@@ -16,7 +16,7 @@ import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '..
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
 import { stroka } from '../lib/yazyki.mjs';
-import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
+import { podlinnikChitatHtml, videlVkl, videlDannye } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import IgraRamka from '../components/den/IgraRamka.astro';
@@ -40,6 +40,7 @@ const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 const title = den && d.lead?.hook ? titleIstorii(stroka('ru', 'denVIstorii').replace('{d}', den.trim()), d.lead.hook)
   : kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
+const videl = videlVkl(d); // Р975 п.21: «Я видел вживую» под «Где увидеть подлинник»
 // Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
 const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site, base: import.meta.env.BASE_URL });
 // Игра дня (Р432): 3D наверху страницы, сразу под обложкой и хуком; 2D (igra.imya) — только запасной режим этого дня:
@@ -131,6 +132,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 {rolikLdUzel && <script type="application/ld+json" is:inline set:html={json(rolikLdUzel)}></script>}
 <link rel="stylesheet" href="../../assets/fakty-dnya.css">
 <link rel="stylesheet" href="../../assets/igra-pravila.css">
+{videl && <link rel="stylesheet" href="../../assets/rc-lichnyy-sled.css">}
 {est3d && d.igra.css.map((f) => <link rel="stylesheet" href={`../../assets/${f}.css`}>)}{r3 && <link rel="stylesheet" href="../../assets/igra-rc3d.css">}{est3d && <link rel="stylesheet" href="../../assets/igra-dnya.css">}
 </head>
 <body>
@@ -276,7 +278,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 </section><Fragment set:html={posle('result')} />
 
 
-<Fragment set:html={podlinnikChitatHtml(d)} />
+<Fragment set:html={podlinnikChitatHtml(d, undefined, videl)} />
 <section class="block" id="sources">
   <div class="wrap">
     <div class="kicker">Источники</div>
@@ -333,5 +335,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 {d.audioguide && <script is:inline src="../../assets/museum-audioguide.js"></script>}
 <script type="application/json" data-proof is:inline set:html={`\n${JSON.stringify(d.proof, null, 1)}\n`}></script>
 <script is:inline src="../../assets/museum-proof.js"></script>
+{videl && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={videlDannye(d, ogTitle)}></script>}
+{videl && <script is:inline src="../../assets/rc-lichnyy-sled.js"></script>}
 </body>
 </html>
