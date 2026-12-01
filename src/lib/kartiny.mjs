@@ -69,14 +69,16 @@ export const kartinaDnya = (muzei, key) => [...kartinyMuzeya(muzei).values()].fi
 export const podpisKartiny = (k) => [`${k.avtor}, «${k.nazvanie}», ${k.gody}.`, k.tehnika && `${k.tehnika}.`, k.razmer && `${k.razmer}.`, `${k.hranitel}.`].filter(Boolean).join(' ');
 
 // Поля картинки карточки дня, которые даёт карточка картины. zum — только снимок; остальное — обложка или кадр.
-function polyaIzKartochki(k, rol) {
+// Своя подпись в карточке дня — хранитель, место и годы подписи не дописываются: их берут из неё, как раньше.
+function polyaIzKartochki(k, rol, svoyaPodpis) {
   if (rol === 'zum') return k.snimki?.zum ? { src: k.snimki.zum.src, width: k.snimki.zum.width, height: k.snimki.zum.height } : {};
   const s = k.snimki?.oblozhka;
   return {
     ...(s ? { src: s.src, width: s.width, height: s.height, ...(s.data_source ? { data_source: s.data_source } : {}) } : {}),
     ...(k.prava ? { license: k.prava.license, ...(k.prava.forma ? { prava: k.prava.forma } : {}) } : {}),
-    podpis: podpisKartiny(k), hranitel: k.hranitel, ...(k.nomer ? { nomer_predmeta: k.nomer } : {}),
-    podpis_gde: k.hranitel, podpis_kogda: k.gody, podlinnik: { gde: k.hranitel, otkuda: k.istochnik },
+    ...(k.nomer ? { nomer_predmeta: k.nomer } : {}),
+    ...(svoyaPodpis ? {} : { podpis: podpisKartiny(k), hranitel: k.hranitel, podpis_gde: k.hranitel, podpis_kogda: k.gody,
+      podlinnik: { gde: k.hranitel, otkuda: k.istochnik } }),
   };
 }
 
@@ -90,7 +92,7 @@ export function zapolnitIzKartochek(syroe, muzei) {
     if (typeof v.kartina === 'string') {
       const k = kartina(muzei, v.kartina);
       if (!k) oshibki.push(`kartina: ${v.kartina} — нет карточки ${PAPKA}/${muzei}/${v.kartina}.json`);
-      else for (const [pole, znach] of Object.entries(polyaIzKartochki(k, rol))) if (v[pole] === undefined) v[pole] = znach;
+      else for (const [pole, znach] of Object.entries(polyaIzKartochki(k, rol, v.podpis !== undefined))) if (v[pole] === undefined) v[pole] = znach;
     }
     for (const [kl, x] of Object.entries(v)) if (x && typeof x === 'object') obhod(x, kl);
   };

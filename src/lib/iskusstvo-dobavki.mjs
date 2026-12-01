@@ -31,8 +31,9 @@ export function podelitsya({ url, title, image }) {
 // Скачать снимок — только у произведения в общественном достоянии: лицензия карточки начинается
 // с «общественное достояние», автор умер не позже чем 71 год назад (ГК РФ ст. 1281: 70 лет после года смерти),
 // есть снимок большого размера (zum). Права на сам снимок проверены при сборке карточки (стандарт museum-art).
-// Название, автор и музей-хранитель — из карточки (prava, hranitel), чего нет — из календаря музея.
-export function skachat(d, god = new Date().getFullYear()) {
+// Название — из карточки картины kk (Р968 п.2); автор и музей-хранитель — из карточки дня (prava, hranitel), затем
+// из kk; чего нет — из календаря музея.
+export function skachat(d, god = new Date().getFullYear(), kk) {
   const o = d?.oblozhka;
   const src = d?.zum?.src;
   const lic = String(o?.license ?? '').trim();
@@ -40,9 +41,9 @@ export function skachat(d, god = new Date().getFullYear()) {
   if (!src || !/^общественное достояние/i.test(lic) || !smert || smert > god - 71) return null;
   const k = KALENDARI[d.muzei]?.days.find((x) => x.date === d.key);
   const chasti = String(k?.attribution ?? '').split(',').map((x) => x.trim());
-  const nazvanie = k?.title ? `«${k.title}»` : '';
-  const avtor = String(o.prava?.avtor ?? hudozhnik(k?.attribution) ?? '').trim();
-  const muzey = String(o.hranitel ?? chasti.slice(2).join(', ')).trim();
+  const nazvanie = kk?.nazvanie ?? k?.title ? `«${kk?.nazvanie ?? k?.title}»` : '';
+  const avtor = String(o.prava?.avtor ?? kk?.avtor ?? hudozhnik(k?.attribution) ?? '').trim();
+  const muzey = String(o.hranitel ?? kk?.hranitel ?? chasti.slice(2).join(', ')).trim();
   const podpis = [nazvanie, avtor, muzey, lic].filter(Boolean).join(' — ');
   const imya = src.split('/').pop();
   return { href: src, podpis, imya, width: d.zum?.width, height: d.zum?.height };

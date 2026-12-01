@@ -29,6 +29,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import yaml from 'js-yaml';
+import { zapolnitIzKartochek } from '../src/lib/kartiny.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const CHASTI = ['fakty', 'igra', 'voprosy', 'rolik', 'gid', 'kartinki'];
@@ -116,7 +117,7 @@ function sobrat({ muzei, dni }) {
     for (const key of [...klyuchi].filter(podhodit).sort()) {
       const [fk, fs1, fu, fp] = fajly(key);
       const t = chitat(fs1);
-      const den = { muzej, key, kartochka: json(fk), shablon: t ? yaml.load(t) : null, utv: json(fu), polnaya: chitat(fp) };
+      const den = { muzej, key, kartochka: json(fk), shablon: t ? zapolnitIzKartochek(yaml.load(t), muzej).syroe : null, utv: json(fu), polnaya: chitat(fp) };
       const papkaVyp = (den.shablon?.video?.klyuch || '').split('/')[0] || muzej.replace(/-/g, '');
       const estDnya = Object.assign((p) => est(p), {
         vypuski: (pref) => {

@@ -34,6 +34,7 @@ import { raskraskaDnya } from '../lib/raskraska.mjs';
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
 import { kartinaLd } from '../lib/razmetka.mjs';
+import { kartina as kartinaKartochka } from '../lib/kartiny.mjs';
 import { redakciyaLd, zhurnal } from '../lib/redakciya.mjs';
 // Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
 const { d, museum } = Astro.props;
@@ -45,7 +46,9 @@ const K = lang.code === poUmolchaniyu ? '../../' : `../../../../../muzei/${d.muz
 const yazykiSsylki = hreflangi(Astro.url.pathname, import.meta.env.BASE_URL, Astro.site, (put) => estPerevod(d.muzei, d.key, razobratPut(put, import.meta.env.BASE_URL).code));
 const s = (k: string) => stroka(lang.code, k);
 // Картина дня в разметке (Р937): VisualArtwork/Painting по обложке, Article — о ней (about по @id).
-const kartina = kartinaLd({ oblozhka: d.oblozhka, url: d.head.canonical, absolyut: (src: string) => new URL(src.replace(/^\//, ''), new URL(import.meta.env.BASE_URL, Astro.site)).href });
+// Р968 п.2: карточка картины обложки (src/data/kartiny) — поля разметки и подписи скачивания из неё.
+const kartochka = d.oblozhka?.kartina ? kartinaKartochka(d.muzei, d.oblozhka.kartina) : undefined;
+const kartina = kartinaLd({ oblozhka: d.oblozhka, kartochka, url: d.head.canonical, absolyut: (src: string) => new URL(src.replace(/^\//, ''), new URL(import.meta.env.BASE_URL, Astro.site)).href });
 // Article без image, author и дат Google в карточку статьи не берёт: обложка, редакция (как в Base) и даты журнала дня.
 const zhLd = zhurnal(d.muzei, d.key);
 const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] }, image: kartina.image } : {}),
@@ -64,7 +67,7 @@ const DEVIZ = museum.slogan_ru || museum.promise_ru;
 const ru = lang.code === poUmolchaniyu;
 const adresDnya = d.head.og.url || `${SAYT}/muzei/${d.muzei}/den/${d.key}/`;
 const soc = ru && vklyucheno('podelitsyaSoc', d.muzei) ? podelitsya({ url: adresDnya, title: d.head.og.title || d.lead.h1, image: d.head.og.image }) : null;
-const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d) : null;
+const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d, undefined, kartochka) : null;
 const svz = ru && vklyucheno('svyaziKartin', d.muzei) ? svyazi(d.muzei, d.key) : null;
 const estSvyazi = svz && (svz.hudozhnik || svz.temy.length);
 const pwa = ru && vklyucheno('pwaMuzeya', d.muzei);
