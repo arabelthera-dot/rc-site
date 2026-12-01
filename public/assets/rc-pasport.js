@@ -9,7 +9,7 @@
  *
  * Подключение — calendar.astro, после движка календаря (museum-calendar-page.js):
  *   <script defer src="…/assets/rc-pasport.js" data-museum="iskusstvo"></script>
- * Движок строит сетку по DOMContentLoaded; defer-скрипт встаёт в очередь позже — штампы ложатся на готовую сетку. */
+ * Движок строит сетку по DOMContentLoaded; штампы ставим после него — на готовую сетку. */
 (function (d) {
   'use strict';
   var me = d.currentScript, museum = me && me.getAttribute('data-museum');
@@ -39,11 +39,17 @@
     });
     var stroka = d.createElement('div');
     stroka.className = 'rc-pasport';
-    stroka.innerHTML = '<span class="rc-pasport-znak" aria-hidden="true"></span>Открыто <b>' + Math.min(n, 365) + '</b> из 365';
+    stroka.innerHTML = '<span class="rc-pasport-znak" aria-hidden="true"></span><span class="rc-pasport-t">Открыто <b>'
+      + Math.min(n, 365) + '</b> из 365</span>';
     var stat = host.querySelector('.calstat');
     if (stat) stat.insertAdjacentElement('afterend', stroka); else host.insertBefore(stroka, host.firstChild);
   }
 
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start);
-  else start();
+  // defer-скрипт исполняется при readyState «interactive», но ДО DOMContentLoaded — раньше движка, который потом
+  // перестроит сетку и сотрёт штампы. Поэтому ждём DOMContentLoaded (слушатель движка зарегистрирован раньше и
+  // сработает первым); вставили скрипт позже — дожидаемся load. Один раз.
+  var bylo = false;
+  function odinRaz() { if (!bylo) { bylo = true; start(); } }
+  if (d.readyState === 'complete') odinRaz();
+  else { d.addEventListener('DOMContentLoaded', odinRaz); window.addEventListener('load', odinRaz); }
 })(document);
