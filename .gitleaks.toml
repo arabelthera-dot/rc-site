@@ -1,0 +1,18 @@
+# Настройка gitleaks для проверки bez-sborki (proverka.yml, шаг «gitleaks — ключей в коммитах заявки нет»).
+# Правила — стандартные gitleaks целиком (useDefault). Одно точечное исключение: правило generic-api-key не смотрит
+# машинный перевод src/data/perevod/ и src/data/igry/stroki/ — там строки «путь поля: переведённый текст», и длинный
+# текст на чужом языке после ключа вида "sudba.geroi.0.kto" правило принимает за ключ доступа (ложная тревога:
+# fr/iskusstvo-01-01.json и uz/iskusstvo-01-02.json, заявки #2010 и #2030, 30.11.2026). Прочие правила (ключи AWS,
+# GitHub, приватные ключи и т. д.) эти папки по-прежнему проверяют.
+# Как в мире: https://github.com/gitleaks/gitleaks#configuration ([[allowlists]] с targetRules и paths, v8.25+).
+# Откат — удалить этот файл.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "машинный перевод дня: текст, не ключи"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^src/data/perevod/''',
+  '''^src/data/igry/stroki/''',
+]
