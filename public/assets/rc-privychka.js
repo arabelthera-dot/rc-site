@@ -5,9 +5,11 @@
  *      document.dispatchEvent(new CustomEvent('rc-igra', {detail: {e: 'vyigral' | 'proigral', igra: '…', el?: узел игры}}))
  *    После исхода под игрой встаёт одна кнопка: текст-итог без ответа игры + ссылка на этот день.
  *    Web Share (телефон), где его нет — копирование в буфер.
- * 2. «Ты с нами N дней подряд» — даты заходов (только даты, до 60) в localStorage этого браузера.
+ * 2. «Ты с нами N дней подряд» — даты заходов (только даты, до 400) в localStorage этого браузера.
  *    Серия мягкая: один пропущенный день её не обрывает (пропуск не засчитывается, но и не обнуляет).
  *    Показывается с двух дней, в строке .rc-pv-seriya блока «Завтра в музеях».
+ *    Вехи 7/30/100/365 (Р975 п.17, как празднование вех у Duolingo): в этот день вместо строки — отметка вёрсткой
+ *    (Р18) и кнопка «Поделиться». Тексты только русские: на странице не lang="ru" — обычная строка серии.
  * localStorage закрыт (приватное окно) — серии нет, страница не ломается.
  */
 (function (w, d) {
@@ -25,7 +27,7 @@
     try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return 0; }
     var dni = (Array.isArray(s.dni) ? s.dni : []).filter(function (x) { return /^\d{4}-\d\d-\d\d$/.test(x) && x <= today; });
     if (dni.indexOf(today) < 0) dni.push(today);
-    dni.sort(); dni = dni.slice(-60);
+    dni.sort(); dni = dni.slice(-400);  // 400 — чтобы серия могла дойти до вехи 365
     try { localStorage.setItem(KEY, JSON.stringify({ dni: dni })); } catch (e) { return 0; }
     prosimNeStirat();
     var n = 1;
@@ -39,12 +41,23 @@
     try { if (localStorage.getItem('rc-persist')) return; localStorage.setItem('rc-persist', '1'); } catch (e) { return; }
     navigator.storage.persist().catch(function () {});
   }
+  var VEHI = { 7: 'Неделя с музеями', 30: 'Месяц с музеями', 100: 'Сто дней с музеями', 365: 'Год с музеями' };
   function pokazatSeriyu() {
     var n = seriya(), p = d.querySelector('.rc-pv-seriya');
     if (!p || n < 2) return;
-    p.textContent = 'Ты с нами ' + n + ' ' + plural(n, 'день', 'дня', 'дней') + ' подряд. Один пропущенный день серию не обрывает.';
+    if (VEHI[n] && /^ru\b/i.test(d.documentElement.lang || 'ru')) pokazatVehu(p, VEHI[n]);
+    else p.textContent = 'Ты с нами ' + n + ' ' + plural(n, 'день', 'дня', 'дней') + ' подряд. Один пропущенный день серию не обрывает.';
     p.hidden = false;
     var s = p.closest('.rc-privychka'); if (s) s.hidden = false;
+  }
+
+  function pokazatVehu(p, veha) {
+    p.className += ' rc-pv-veha';
+    p.innerHTML = '<span class="rc-pv-veha-tekst"></span><button type="button" class="rc-pv-knopka">Поделиться</button>'
+      + '<span class="rc-pv-status" role="status" aria-live="polite"></span>';
+    p.firstChild.textContent = veha;
+    var t = veha + ' — каждый день новое в «Русской цивилизации».', url = location.origin + location.pathname;
+    p.children[1].addEventListener('click', function () { podelitsya(t, url, p.lastChild); });
   }
 
   // ── поделиться итогом игры ──
@@ -69,6 +82,17 @@
       try { d.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } finally { t.remove(); }
     });
   }
+  // Web Share (телефон), где его нет — копирование в буфер; не скопировалось — текст со ссылкой в строке статуса.
+  function podelitsya(t, url, st) {
+    st.textContent = '';
+    if (navigator.share) {
+      navigator.share({ title: d.title, text: t, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') kop(); });
+    } else kop();
+    function kop() {
+      kopirovat(t + ' ' + url).then(function () { st.textContent = 'Скопировано — вставь в сообщение.'; },
+        function () { st.textContent = t + ' ' + url; });
+    }
+  }
   d.addEventListener('rc-igra', function (ev) {
     var x = ev.detail || {};
     if (x.e !== 'vyigral' && x.e !== 'proigral') return;
@@ -82,17 +106,7 @@
       box.innerHTML = '<button type="button" class="rc-pv-knopka">Поделиться итогом</button><span class="rc-pv-status" role="status" aria-live="polite"></span>';
       uzel.parentNode.insertBefore(box, uzel.nextSibling);
       sdelano[igra] = box;
-      box.firstChild.addEventListener('click', function () {
-        var st = box.lastChild, t = box.getAttribute('data-txt');
-        st.textContent = '';
-        if (navigator.share) {
-          navigator.share({ title: d.title, text: t, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') kop(); });
-        } else kop();
-        function kop() {
-          kopirovat(t + ' ' + url).then(function () { st.textContent = 'Скопировано — вставь в сообщение.'; },
-            function () { st.textContent = t + ' ' + url; });
-        }
-      });
+      box.firstChild.addEventListener('click', function () { podelitsya(box.getAttribute('data-txt'), url, box.lastChild); });
     }
     box.setAttribute('data-txt', txt);  // повторная партия — итог последней
   });
