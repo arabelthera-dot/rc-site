@@ -14,7 +14,8 @@ import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { q, json, chromeJs as chromeJsF, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
-import { titleVkladki } from '../lib/title-vkladki.mjs';
+import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
+import { stroka } from '../lib/yazyki.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
@@ -33,7 +34,10 @@ const den = !usl ? dm(d.key) : ds && ds.slice(5) !== d.key && ds.startsWith(`${d
 const sobytie = d.head.sobytie?.replace(new RegExp(`(?:,\\s*| \\()${d.head.god}(?:–\\d{4})?\\)?$`), '');
 const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
-const title = kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
+// Р975 п.12: день с датой события — «1 января в истории России: <хук>» (src/lib/title-vkladki.mjs); og:title прежний.
+// Без даты (условная, Р831) или без хука — как было.
+const title = den && d.lead?.hook ? titleIstorii(stroka('ru', 'denVIstorii').replace('{d}', den.trim()), d.lead.hook)
+  : kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
 // Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
 const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site, base: import.meta.env.BASE_URL });
