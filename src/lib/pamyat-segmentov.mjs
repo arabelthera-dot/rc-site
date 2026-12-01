@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { otpechatok } from './otpechatok.mjs';
 import { kuski } from './perevod-polya.mjs';
-import { podskazki } from './perevod-pamyat.mjs';
+import { podskazki, sovpadeniya } from './perevod-pamyat.mjs';
 
 export const PAPKA_PAMYATI = 'src/data/perevod-pamyat';
 const SHAPKA = 'Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.';
@@ -94,6 +94,20 @@ export function dobavit(mapy, fayl, kody, { ne = [], slova = [], iz = '', zameni
   return novyh;
 }
 
+/** Р975 п.2: конец предложения внутри термина словаря («Тройка. Ученики-мастеровые везут воду») — не конец:
+ *  части [предложение, разделитель, …] склеиваются обратно, иначе термин рвётся и не подставляется. */
+function sklejit(chasti, terminy) {
+  if (!terminy.length) return chasti;
+  const out = [chasti[0]];
+  let poz = chasti[0].length;
+  for (let i = 1; i < chasti.length; i += 2) {
+    if (terminy.some((x) => x.i < poz && poz < x.k)) out[out.length - 1] += chasti[i] + chasti[i + 1];
+    else out.push(chasti[i], chasti[i + 1]);
+    poz += chasti[i].length + chasti[i + 1].length;
+  }
+  return out;
+}
+
 /** Кусок p → куски с памятью: целиком или по предложениям; найденное — { t: перевод, p: false, m: true }.
  *  Перевод из памяти берётся, только если термины словаря в нём на месте. Ничего не нашлось — кусок как был. */
 export function izPamyati(c, m, slova, code) {
@@ -105,7 +119,7 @@ export function izPamyati(c, m, slova, code) {
   };
   const celikom = vzyat(c.t);
   if (celikom) return [celikom];
-  const chasti = predlozheniyaRu(c.t);
+  const chasti = sklejit(predlozheniyaRu(c.t), sovpadeniya(slova, c.t, code));
   if (chasti.length < 3) return [c];
   const out = chasti.map((x, i) => (i % 2 ? { t: x, p: false } : vzyat(x) ?? { ...c, t: x }));
   return out.some((x) => x.m) ? out : [c];

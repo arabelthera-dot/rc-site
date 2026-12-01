@@ -67,13 +67,33 @@ export function slovar(papka = PAPKA_SLOVARYA) {
 /** Словарь музея (Р928) — теперь общий для всех музеев (Р937): один словарь имён и реалий. */
 export const slovarMuzeya = () => slovar();
 
-/** Подсказки: имя из словаря есть в русской строке, а его перевода (основы, без учёта регистра) нет в переводе. */
+/** Совпадения словаря в русском тексте для языка code (Р975 п.2): самое длинное совпадение побеждает, перекрытые —
+ *  отбрасываются (leftmost-longest, как глоссарий Weblate/Okapi). Иначе короткое «крестный ход» внутри названия картины
+ *  «Сельский крестный ход на Пасхе» вставлялось поверх названия и требовалось в переводе отдельно.
+ *  [{ s: строка словаря, i: начало, k: конец }] по возрастанию начала. */
+export function sovpadeniya(slova, tekst, code) {
+  const vse = [];
+  slova.forEach((s, n) => {
+    if (!s[code]) return;
+    for (const m of tekst.matchAll(new RegExp(s.ru.source, 'gu'))) if (m[0]) vse.push({ s, n, i: m.index, k: m.index + m[0].length });
+  });
+  vse.sort((a, b) => (b.k - b.i) - (a.k - a.i) || a.i - b.i || a.n - b.n);
+  const vzyato = [];
+  for (const x of vse) if (!vzyato.some((y) => x.i < y.k && y.i < x.k)) vzyato.push(x);
+  return vzyato.sort((a, b) => a.i - b.i);
+}
+
+/** Подсказки: имя из словаря есть в русской строке, а его перевода (основы, без учёта регистра) нет в переводе.
+ *  Термин, целиком лежащий внутри более длинного термина, отдельно не требуется (sovpadeniya). */
 export function podskazki(slova, ru, perevod, code) {
   const nizh = perevod.toLowerCase();
-  return slova.filter((s) => s[code] && s.ru.test(ru) && !nizh.includes((s.proverka?.[code] ?? s[code]).toLowerCase())).map((s) => s[code]);
+  return [...new Set(sovpadeniya(slova, ru, code).map((x) => x.s))]
+    .filter((s) => !nizh.includes((s.proverka?.[code] ?? s[code]).toLowerCase())).map((s) => s[code]);
 }
 
 /** Подстановка терминов словаря в русский кусок до переводчика (Р928): «Тройка» → «Troika», модель имя переносит как есть. */
 export function vstavit(slova, tekst, code) {
-  return slova.reduce((t, s) => (s[code] ? t.replace(new RegExp(s.ru.source, 'gu'), s[code]) : t), tekst);
+  let out = '', i = 0;
+  for (const x of sovpadeniya(slova, tekst, code)) { out += tekst.slice(i, x.i) + x.s[code]; i = x.k; }
+  return out + tekst.slice(i);
 }
