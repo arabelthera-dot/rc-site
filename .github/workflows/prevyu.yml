@@ -44,7 +44,7 @@ env:
 jobs:
   vylozhit:
     if: >-
-      vars.PREVYU != '0' && (github.event_name == 'workflow_dispatch' || (
+      format('{0}', vars.PREVYU) != '0' && (github.event_name == 'workflow_dispatch' || (
       github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion != 'cancelled' &&
       github.event.workflow_run.head_repository.full_name == github.repository))
@@ -159,7 +159,7 @@ jobs:
           else gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@body.md >/dev/null; fi
   # Заявка закрыта (слита или отклонена) — подпапка превью стирается; код заявки не берётся.
   ubrat:
-    if: vars.PREVYU != '0' && github.event_name == 'pull_request_target'
+    if: format('{0}', vars.PREVYU) != '0' && github.event_name == 'pull_request_target'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
