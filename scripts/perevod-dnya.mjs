@@ -14,6 +14,8 @@
 // Словарь имён и реалий — единый src/data/slovar/ (поле perevod записей и _perevod.json, Р928, Р937) обязателен: термины подставляются в исходник до переводчика, перевод
 // без термина делается заново, а язык дня готов (_gotovo) только после машинной проверки — нет пустых строк, нет русских букв
 // вне дословных кусков (у uk — только ы/э/ъ/ё, kk пишется кириллицей), все термины словаря на месте; иначе строка «не готов: …».
+// Память предложений (Р968 п.5, src/lib/pamyat-segmentov.mjs): предложение, уже переведённое и принятое в другом дне, берётся
+// из src/data/perevod-pamyat/<код>.json, в модель не идёт; принятые переводы прогона дописываются туда же.
 // Как в мире: машинный перевод после слияния исходника — Crowdin/Weblate «pre-translate»
 // (https://docs.weblate.org/en/latest/admin/machine.html), открытый переводчик — https://github.com/facebookresearch/fairseq/tree/nllb .
 import fs from 'node:fs';
@@ -25,6 +27,7 @@ import { dlinnye } from '../src/lib/potolok-dliny.mjs';
 import { pamyat, slovar, podskazki, vstavit } from '../src/lib/perevod-pamyat.mjs';
 import { PAPKA_DNYA, PAPKA_IGR, chitat, zapisat } from '../src/lib/perevod-papki.mjs';
 import { perevodimyeStroki, skhemaMuzeya, kuski } from '../src/lib/perevod-polya.mjs';
+import { chitatPamyat, zapisatPamyat, dobavit, izPamyati } from '../src/lib/pamyat-segmentov.mjs';
 
 const VSE = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
 const TOLKO = process.env.PEREVOD_YAZYKI?.split(',').map((c) => c.trim()).filter(Boolean);
@@ -47,6 +50,7 @@ function russkieStroki(d) {
 
 const PAMYAT = pamyat(); // п.141: готовый перевод той же строки из других дней
 const SLOVA = slovar(); // Р937: единый словарь имён и реалий src/data/slovar/, без него перевод не идёт
+const SEGMENTY = chitatPamyat(KODY); // Р968 п.5: память предложений
 const fayly = process.argv.slice(2).filter((f) => /dni-shablon\/[^/]+\/\d\d-\d\d\.yaml$/.test(f) && fs.existsSync(f));
 // русский текст строки без дословных кусков (теги, шифры, ne_perevodit) — по нему проверяются термины словаря
 const perevodimoe = (t, ne) => kuski(t, ne).filter((c) => c.p).map((c) => c.t).join('\n');
@@ -84,7 +88,8 @@ const kuskiStroki = (x, k) => { const t = x.fayl.ru[k]; if (!razbor.has(t)) razb
 const ekran = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Р928: куски с терминами словаря. Мягко — термин подставлен в текст куска, модель видит предложение целиком;
 // жёстко (второй проход, если модель термин всё же исказила) — термин отдельным дословным куском.
-const kuskiTerminov = (x, k, code, zhestko) => kuskiStroki(x, k).flatMap((c) => {
+// Р968 п.5: сначала память предложений — найденное предложение идёт в перевод дословным куском (m: true), в модель — остальное.
+const kuskiTerminov = (x, k, code, zhestko) => kuskiStroki(x, k).flatMap((c) => (c.p ? izPamyati(c, SEGMENTY[code], x.slova, code) : [c])).flatMap((c) => {
   if (!c.p) return [c];
   const t = vstavit(x.slova, c.t, code);
   const slova = zhestko ? [...new Set(x.slova.map((s) => s[code]))].filter((v) => v && t.includes(v)).sort((a, b) => b.length - a.length) : [];
@@ -101,7 +106,12 @@ function perevesti(spisok, zhestko) {
   for (const { code } of zadachi) {
     let i = 0;
     for (const x of dni) for (const k of spisok(x, code)) {
-      zapisatPerevod(x.fayl, code, k, kuskiTerminov(x, k, code, zhestko).map((c) => (!c.p ? c.t : c.a ? gotovo[kodPerevodchika(code)][i++].replaceAll('"', '&quot;') : gotovo[kodPerevodchika(code)][i++])).join(''));
+      const ks = kuskiTerminov(x, k, code, zhestko);
+      if (!zhestko) {
+        x.predlozheniy = (x.predlozheniy ?? 0) + ks.filter((c) => c.m).length;
+        x.terminov = (x.terminov ?? 0) + ks.filter((c) => c.p).reduce((n, c) => n + x.slova.filter((s) => s[code] && c.t.includes(s[code])).length, 0);
+      }
+      zapisatPerevod(x.fayl, code, k, ks.map((c) => (!c.p ? c.t : c.a ? gotovo[kodPerevodchika(code)][i++].replaceAll('"', '&quot;') : gotovo[kodPerevodchika(code)][i++])).join(''));
     }
   }
 }
@@ -139,9 +149,14 @@ for (const x of dni) {
   }
   zapisat(x.papka, x.kuda, x.fayl, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
   const n = Object.keys(x.fayl.ru).length;
-  console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}`);
+  console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}, предложений из памяти ${x.predlozheniy ?? 0}, терминов словаря подставлено ${x.terminov ?? 0}`);
   for (const u of dlinnye(x.fayl)) console.log(`длинно: ${u.code} ${u.kluch} ${u.dlina} > ${u.potolok}`);
 }
+// Р968 п.5: принятые переводы дня — в память предложений (src/data/perevod-pamyat/)
+let vPamyat = 0;
+for (const x of dni) if (x.papka === PAPKA_DNYA) vPamyat += dobavit(SEGMENTY, x.fayl, KODY, { ne: x.ne, slova: x.slova, iz: x.kuda });
+if (vPamyat) zapisatPamyat(SEGMENTY);
+console.log(`память предложений: новых ${vPamyat}`);
 // п.141, Р627: подсказка в журнал по тем же терминам, что подставлялись
 for (const x of dni) for (const c of KODY) for (const [k, ru] of Object.entries(x.fayl.ru)) {
   const net = podskazki(x.slova, ru, x.fayl[c]?.[k] ?? '', c);

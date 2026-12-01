@@ -35,6 +35,7 @@ import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-
 import DenGlossariy from '../components/den/DenGlossariy.astro';
 import { kartinaLd } from '../lib/razmetka.mjs';
 import { kartina as kartinaKartochka } from '../lib/kartiny.mjs';
+import { avtorLd, galereyaLd } from '../lib/kartina-ld.mjs';
 import { redakciyaLd, zhurnal } from '../lib/redakciya.mjs';
 // Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
 const { d, museum } = Astro.props;
@@ -48,10 +49,14 @@ const s = (k: string) => stroka(lang.code, k);
 // Картина дня в разметке (Р937): VisualArtwork/Painting по обложке, Article — о ней (about по @id).
 // Р968 п.2: карточка картины обложки (src/data/kartiny) — поля разметки и подписи скачивания из неё.
 const kartochka = d.oblozhka?.kartina ? kartinaKartochka(d.muzei, d.oblozhka.kartina) : undefined;
-const kartina = kartinaLd({ oblozhka: d.oblozhka, kartochka, url: d.head.canonical, absolyut: (src: string) => new URL(src.replace(/^\//, ''), new URL(import.meta.env.BASE_URL, Astro.site)).href });
+// Автор — с годами жизни (словарь lyudi), картины галереи и сравнения — тоже VisualArtwork, Article их упоминает (p3-schema-org).
+const absolyutKadr = (src: string) => new URL(src.replace(/^\//, ''), new URL(import.meta.env.BASE_URL, Astro.site)).href;
+const kartina = kartinaLd({ oblozhka: d.oblozhka, kartochka, url: d.head.canonical, absolyut: absolyutKadr, avtor: avtorLd, inLanguage: lang.code });
+const galereya = galereyaLd({ figures: d.figures, sravnenie: d.sravnenie, oblozhka: d.oblozhka, url: d.head.canonical, absolyut: absolyutKadr, inLanguage: lang.code });
 // Article без image, author и дат Google в карточку статьи не берёт: обложка, редакция (как в Base) и даты журнала дня.
 const zhLd = zhurnal(d.muzei, d.key);
 const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] }, image: kartina.image } : {}),
+  ...(galereya.length ? { mentions: galereya.map((g) => ({ '@id': g['@id'] })) } : {}),
   author: d.head.ld.author ?? redakciyaLd(new URL(import.meta.env.BASE_URL, Astro.site).href),
   ...(zhLd ? { datePublished: d.head.ld.datePublished ?? zhLd.published, dateModified: d.head.ld.dateModified ?? zhLd.modified } : {}) };
 const tiflo = tifloDnya(d);
@@ -172,6 +177,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <meta property="og:url" content={d.head.og.url}>{d.head.og.image && <meta property="og:image" content={d.head.og.image}>}
 <script type="application/ld+json" is:inline set:html={json(ldStatya)}></script>
 {kartina && <script type="application/ld+json" is:inline set:html={json(kartina)}></script>}
+{galereya.length > 0 && <script type="application/ld+json" is:inline set:html={json(galereya)}></script>}
 <link rel="stylesheet" href={K + 'assets/fakty-dnya.css'}>
 {(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href={K + 'assets/iskusstvo-zoom.css'}>}
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}

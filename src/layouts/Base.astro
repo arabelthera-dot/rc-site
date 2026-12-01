@@ -18,6 +18,7 @@ import { ogRaster } from '../lib/og-den.mjs';
 import { REDAKCIYA, LICENZIYA, redakciyaLd, licenziyaHtml } from '../lib/redakciya.mjs';
 import { kadrLd, TEKSTY_NOTICE } from '../lib/prava-ld.mjs';
 import { sobytieLd, proizvedeniyaLd } from '../lib/razmetka.mjs';
+import { kartinaKalendarLd } from '../lib/kartina-ld.mjs';
 import { znak, poPuti, znakHtml, roditelyu, roditelyuHtml, bezOchkov, typicalAgeRange } from '../lib/vozrast.mjs';
 // museum.css — ссылкой, а не импортом: главная портала (portal) его не грузит, у неё своя выписка
 // src/styles/portal-base.css (AI_Projects#2004 п.7). Ссылка стоит там же, где Astro ставил общий стиль, — после слота head.
@@ -101,7 +102,10 @@ const pv = poPuti(Astro.url.pathname, base);
 const vz = znak(museum ?? pv.museum, pv.key);
 const rod = roditelyu(museum ?? pv.museum, pv.key);
 const age = typicalAgeRange(vz);
-const ldVse = kind === 'article' && (sobytie || proizvedeniya.length) ? [ld, sobytie, ...proizvedeniya].filter(Boolean) : ld;
+// Черновик дня (Р937, noindex, только WebPage): картина дня — VisualArtwork по календарю v2 (p3-schema-org), страница о ней.
+const kartinaKal = kind === 'page' && pv.key ? kartinaKalendarLd({ museum: museum ?? pv.museum, key: pv.key, title: ldName, url, inLanguage: lang.code }) : undefined;
+const ldVse = kind === 'article' && (sobytie || proizvedeniya.length) ? [ld, sobytie, ...proizvedeniya].filter(Boolean)
+  : kartinaKal ? [{ ...ld, about: { '@id': kartinaKal['@id'] } }, kartinaKal] : ld;
 // Связь перевода с оригиналом (п. 150): translationOfWork у перевода, workTranslation у русской — у узла самой страницы
 // (url = адрес страницы); перевода у страницы нет — пусто, разметка прежняя (src/lib/yazyki.mjs, svyazPerevoda).
 const perevodLd = (o) => (o.url === url ? { ...o, ...svyazPerevoda(Astro.url.pathname, base, Astro.site, o['@type']) } : o);
