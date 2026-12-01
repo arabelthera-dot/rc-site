@@ -572,7 +572,8 @@ export default function fullPages() {
               .map((l) => /\bhref=["']([^"'?#]+\.css)/i.exec(l[0])?.[1]).filter((h) => h && !/^(?:https?:)?\/\//.test(h) && !/fonts\.css$/.test(h))
               .map((h) => path.join('public', h.startsWith('/') ? h.replace(/^\/(?:rc-site\/)?/, '') : path.posix.join('muzei', museum, h)))
               .filter((fp) => fp.startsWith('public' + path.sep) && fs.existsSync(fp)).map((fp) => [fp, fs.readFileSync(fp, 'utf8')]);
-            const ownCss = ownCssFiles.map(([, css]) => css).join('\n');
+            // rc-dizayn.css — только объявления --shrift-* всех гарнитур, правил font-family в нём нет: не в счёт (Р928 п.7).
+            const ownCss = ownCssFiles.filter(([fp]) => !/rc-dizayn\.css$/.test(fp)).map(([, css]) => css).join('\n');
             // Шрифт блока «Поддержать» (museum-support.js: Inter или Playfair Display) — тоже инлайном, иначе
             // движок докачивает весь fonts.css (48 КБ) после загрузки.
             const fams = [...new Set([...usedFamilies(html + '\n' + ownCss), ...(/museum-support\.js/.test(html) ? ['Inter', 'Playfair Display'] : [])])];
@@ -586,7 +587,9 @@ export default function fullPages() {
             // блоки всех музеев (museum-theme.css в ownCss) и ставил 16 preload (~400 КБ) вместо 4; они забирали канал у
             // блокирующего museum-theme.css, и LCP (h1 дня) ждал CSS до 2,3 с (трасса 19.10, день 01-09).
             // museum-theme.css (темы всех музеев) — не в счёт; свой CSS музея и адрес Google Fonts (имена через «+») — в счёт.
-            const preloadFams = usedFamilies(html + '\n' + ownCssFiles.filter(([fp]) => !/museum-theme\.css$/.test(fp)).map(([, css]) => css).join('\n'));
+            // rc-dizayn.css — тоже не в счёт: там объявлены все --shrift-* (8 гарнитур → 16 preload у дня искусства, замер
+            // 30.11, Р928 п.7); чем набран свой CSS, usedFamilies узнаёт, раскрывая var(--shrift-*) по тому же файлу.
+            const preloadFams = usedFamilies(html + '\n' + ownCssFiles.filter(([fp]) => !/(?:museum-theme|rc-dizayn)\.css$/.test(fp)).map(([, css]) => css).join('\n'));
             const FONTS_LINK = /<link\b[^>]*\bhref=["'][^"']*assets\/fonts\.css(?:\?[^"']*)?["'][^>]*>\s*/gi;
             const FONTS_IMPORT = /@import\s+url\(\s*['"]?[^'")]*assets\/fonts\.css(?:\?[^'")]*)?['"]?\s*\)\s*;?/gi;
             if (FONTS_LINK.test(html) || FONTS_IMPORT.test(html)) {
@@ -683,7 +686,7 @@ export default function fullPages() {
                 const dated = JSON.parse(fs.readFileSync(`src/data/calendar-meta-${museum}.json`, 'utf8')).dated;
                 const ogImg = /<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i.exec(html)?.[1];
                 const absolyut = (src) => new URL(/^https?:/.test(src) ? src : `${base}${src.replace(/^\//, '')}`, site).href;
-                const sobytie = dated ? sobytieLd({ title: d.title, year: d.year, key, url, image: ogImg }) : undefined;
+                const sobytie = dated ? sobytieLd({ museum, title: d.title, year: d.year, key, url, image: ogImg }) : undefined;
                 for (const u of [sobytie, ...proizvedeniyaLd({ museum, images: d.images, url, absolyut })].filter(Boolean))
                   add.push(`<script type="application/ld+json">${JSON.stringify(u).replace(/</g, '\\u003c')}</script>`);
               }

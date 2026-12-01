@@ -140,7 +140,8 @@
     var nk = after(day), nx = nk && cal[nk];
     if (nx && nx.t) {
       /* Сергей 17.10: в намёке — название ссылкой на завтрашний день и его хук (если есть в календаре) */
-      var name = '«' + esc(nx.t) + '»';
+      /* f1b: название с кавычками внутри («Тройка» — Василий Перов) вторых кавычек не получает */
+      var name = /«/.test(nx.t) ? esc(nx.t) : '«' + esc(nx.t) + '»';
       var tease = nx.tease ? esc(nx.tease) : (nx.href ? '<a href="' + esc(nx.href) + '">' + name + '</a>' : name) +
         (nx.y ? ' <span>(' + esc(nx.y) + ')</span>' : '') + (nx.d ? '</p><p class="rt-hook">' + esc(nx.d) : '');
       parts.push('<div class="rt-part"><div class="rt-lbl">' +

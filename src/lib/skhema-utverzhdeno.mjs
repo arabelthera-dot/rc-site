@@ -34,12 +34,21 @@ const kadr = z.object({
   privyazka: z.string().nullable(),
 }).passthrough();
 
+const str = z.string().min(1);
+// «Три строки до сборки» (Р878 ч.2): тема — герой и предмет дня; главный кадр — что на нём и база (русский фонд).
+// Поля optional: старые принятые карточки (изобретения, «Не сдаются») их не имеют и не должны падать в сборке —
+// замок «есть тема и главный кадр» стоит только для новых страниц отдельной проверкой в tools/proverka-dnya.mjs.
+const tema = z.object({ geroi: str, predmet: str });
+const glavnyyKadr = z.object({ chto: str, baza: str });
+
 export const kartochkaUtv = z.object({
   key: z.string().regex(/^\d\d-\d\d$/, 'ключ карточки — ММ-ДД'),
   zagolovok: z.string().min(1),
   poryadok: z.array(z.number().int()),
   fakty: z.array(fakt).min(1, 'в карточке нет фактов'),
   kadry: z.array(kadr),
+  tema: tema.optional(),
+  glavnyyKadr: glavnyyKadr.optional(),
 }).passthrough().superRefine((d, ctx) => {
   for (const [i, message] of oshibkiPrivyazki(d)) ctx.addIssue({ code: 'custom', path: ['kadry', i, 'privyazka'], message });
 });

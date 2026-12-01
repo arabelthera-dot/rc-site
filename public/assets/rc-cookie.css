@@ -14,6 +14,8 @@
 .rc-cookie button:focus-visible{outline:2px solid var(--cvet-d9b95c);outline-offset:2px}
 /* Пока плашка видна, под ней место: последний экран страницы (подвал, ссылка на политику) не уходит под плашку. */
 html.rc-cookie-on body{padding-bottom:var(--rc-cookie-h,0px)}
+/* Р928 п.8: переход по якорю и фокус с клавиатуры не прячут плеер и аудиоописание под плашку. */
+html.rc-cookie-on{scroll-padding-bottom:calc(var(--rc-cookie-h,0px) + 8px)}
 /* Телефон 390px (Р383: было 114 px — пятая часть экрана): одна полоса около 60 px — текст 12px слева, две кнопки справа. */
 @media (max-width:480px){
   .rc-cookie{flex-wrap:nowrap;gap:8px;padding:6px 8px max(6px,env(safe-area-inset-bottom)) 10px;font-size:var(--razmer-12px);line-height:1.3}

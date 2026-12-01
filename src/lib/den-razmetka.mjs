@@ -33,6 +33,19 @@ export const ballyDnya = (d) => {
   if (pobeda) a[`${d.igra.mehanika}:pobeda`] = Number(pobeda.ochki) || 0;
   const kod = [...(d.skripty ?? []).map((s) => s.js ?? ''), ...(d.razdely ?? []).map((r) => r.html)].join('\n');
   for (const [, k, n] of kod.matchAll(/award\(\s*['"](\w+)['"]\s*,\s*(\d+)\s*\)/g)) a[k] = Number(n);
+  // механики искусства (public/assets/iskusstvo-mehaniki/<поле>.js): ключи award dt0…, pazl, stavka, shtorka, sudba, sravnenie
+  if (d.zum?.detali) a.dt = [d.zum.detali.celi.length, 5];
+  if (d.pazl) a.pazl = 15;
+  if (d.stavka) a.stavka = 5;
+  // ярус 2: шторка эскиз→полотно (museum-firstlook.js, оба края увидены), судьба героя — все карточки открыты
+  if (d.shtorka?.eskiz) a.shtorka = 5;
+  if (d.sudba) a.sudba = 5;
+  // M-134 «Расставь по порядку» — весь порядок верен
+  if (d.poryadok) a.poryadok = 10;
+  // M-135 композиция — все слои схемы открыты
+  if (d.kompoziciya) a.kompoziciya = 5;
+  // «Сравнение с мировой живописью» — верный ответ до разбора (как ставка M-30)
+  if (d.sravnenie) a.sravnenie = 5;
   a.q = [d.quiz.voprosy.length, d.quiz.ball];
   return a;
 };
@@ -140,7 +153,7 @@ export const istochnikHtml = (src) => {
   });
   return n > 1 ? html.replace(/^Источник:/, 'Источники:') : html;
 };
-export const udarHtml = (u) => `<li${u.find ? ' class="find"' : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? 'Узнать подробнее'}</span><span class="c">Свернуть</span></span></span></summary>
+export const udarHtml = (u) => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? 'Узнать подробнее'}</span><span class="c">Свернуть</span></span></span></summary>
         <div class="det">
 ${u.det.map((p, i) => `          <p>${i === 0 && u.tag ? `<span class="tag">${u.tag}</span>` : ''}${p}</p>`).join('\n')}
           <p class="src-note">${istochnikHtml(u.src)}</p>${u.otryvok ? `

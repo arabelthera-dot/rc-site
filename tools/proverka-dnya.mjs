@@ -17,6 +17,9 @@ if (!muzei || !/^\d\d-\d\d$/.test(key ?? '')) {
 }
 const oshibki = [];
 const ok = (s) => console.log(`✓ ${s}`);
+// Р878 ч.2 («три строки до сборки»): тема и главный кадр обязательны только у музеев нового эталона. Старые
+// принятые страницы (изобретения, «Не сдаются») не меняются — полей у них нет, замок их не трогает.
+const MUZEI_NOVOGO_ETALONA = new Set(['iskusstvo']);
 
 // Карточка шаблона дня — есть не у каждого дня.
 const kartochka = path.join('src/content/dni-shablon', muzei, `${key}.yaml`);
@@ -27,6 +30,7 @@ if (fs.existsSync(kartochka)) {
   else {
     const k = proveritKartochku(kartochka, muzei, SKHEMY[muzei]);
     for (const s of k.preduprezhdeniya) console.warn(`[kartinki-fajly] ${s}`);
+    for (const s of k.kachestvo ?? []) console.warn(`[proverki-kachestva] ${s}`);
     if (k.oshibki.length) oshibki.push(...k.oshibki); else ok(`${kartochka}: схема и стандарт дня`);
   }
 }
@@ -48,7 +52,15 @@ if (fs.existsSync(utv)) {
   const r = kartochkaUtv.safeParse(JSON.parse(fs.readFileSync(utv, 'utf8')));
   if (!r.success) oshibki.push(`InvalidContentEntryDataError: utverzhdeno → ${muzei}/${key} data does not match collection schema.\n`
     + r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n'));
-  else ok(`${utv}: схема utverzhdeno`);
+  else {
+    ok(`${utv}: схема utverzhdeno`);
+    if (MUZEI_NOVOGO_ETALONA.has(muzei)) {
+      const t = r.data.tema, g = r.data.glavnyyKadr, net = [];
+      if (!t?.geroi || !t?.predmet) net.push('тема (герой и предмет дня)');
+      if (!g?.chto || !g?.baza) net.push('главный кадр (что на нём и база)');
+      if (net.length) oshibki.push(`нет ${net.join('; ')} (Р878 ч.2 — «три строки до сборки»)`);
+    }
+  }
 }
 
 // Закон показа картинок — та же функция, что в хуке сборки src/integrations/zakon.mjs.
