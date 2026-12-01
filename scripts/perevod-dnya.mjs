@@ -99,10 +99,11 @@ const kuskiTerminov = (x, k, code, zhestko) => kuskiStroki(x, k).flatMap((c) => 
 });
 // одна задача на язык для всех дней — модель грузится один раз
 function perevesti(spisok, zhestko) {
-  const zadachi = KODY.map((code) => ({ code, teksty: dni.flatMap((x) => spisok(x, code).flatMap((k) => kuskiTerminov(x, k, code, zhestko).filter((c) => c.p).map((c) => c.t))) })).filter((z) => z.teksty.length);
+  // язык со строками, но без кусков для модели (строка целиком из терминов) тоже записывается — иначе жёсткий проход его теряет
+  const zadachi = KODY.map((code) => ({ code, teksty: dni.flatMap((x) => spisok(x, code).flatMap((k) => kuskiTerminov(x, k, code, zhestko).filter((c) => c.p).map((c) => c.t))) })).filter((z) => dni.some((x) => spisok(x, z.code).length));
   if (!zadachi.length) return;
-  const vPerevodchik = zadachi.map((z) => ({ ...z, code: kodPerevodchika(z.code) }));
-  const gotovo = JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString());
+  const vPerevodchik = zadachi.filter((z) => z.teksty.length).map((z) => ({ ...z, code: kodPerevodchika(z.code) }));
+  const gotovo = vPerevodchik.length ? JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString()) : {};
   for (const { code } of zadachi) {
     let i = 0;
     for (const x of dni) for (const k of spisok(x, code)) {
