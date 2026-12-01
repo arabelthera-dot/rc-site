@@ -1,11 +1,12 @@
 # Превью заявки дня — свой адрес до слияния, открывается без входа и из России (Р968 п.1, было Р764 п.1):
-# https://arabelthera-dot.github.io/rc-museum-preview/prevyu/pr-N/muzei/<музей>/den-shablon/ММ-ДД/
+# https://<владелец>.github.io/<PREVYU_REPO>/prevyu/pr-N/muzei/<музей>/den-shablon/ММ-ДД/
 # Образец — предпросмотр каждой заявки, как deploy preview Netlify (https://docs.netlify.com/site-deploys/deploy-previews/)
 # и Vercel (https://vercel.com/docs/deployments/preview-deployments); на GitHub Pages — тот же приём в открытом проекте
 # rossjrw/pr-preview-action (https://github.com/rossjrw/pr-preview-action): сборка заявки кладётся в подпапку
 # pr-N ветки Pages, адрес — комментарием в заявку, при закрытии заявки подпапка стирается.
-# Куда: открытый репозиторий rc-museum-preview, ветка site (его Pages; в корне — переадресация старых адресов
-# на russian-civilization.ru, её не трогаем), подпапка prevyu/pr-N. Пишет ключ RC_MUSEUM_PREVIEW_DEPLOY_KEY.
+# Куда: отдельный открытый репозиторий с GitHub Pages «из ветки» (переменная PREVYU_REPO = владелец/имя,
+# ветка — PREVYU_VETKA, по умолчанию main), подпапка prevyu/pr-N; пишет deploy key с правом записи — секрет
+# PREVYU_DEPLOY_KEY. Не rc-museum-preview: он запас отката, ветку site не трогать (docs/otkat-pereklyucheniya.md).
 # Netlify снят: секретов нет и не будет без платного/чужого входа; github.io открывается из РФ без входа.
 # Второй сборки нет: берётся dist, который уже собрала proverka.yml (артефакт dist). Секреты — только здесь,
 # в workflow_run: код заявки собирается без секретов, сюда приходит лишь готовая сборка (GitHub Security Lab,
@@ -14,11 +15,10 @@
 # Выкладывается не весь сайт (~2,4 ГБ), а вырез: страницы дня и всё, на что они ссылаются (~11 МБ на день);
 # прочие ссылки ведут на живой сайт. Закрыто от поисковиков: <meta name="robots" content="noindex, nofollow">.
 # Чьи заявки: из этого репо, меняющие день — src/content/dni-shablon/**, src/content/days/**.
-# Пять вопросов: задевает — только подпапку prevyu/ ветки site в rc-museum-preview и комментарий в заявке;
-# main, Pages rc-site, российский сервер не трогает; нужно — секрет RC_MUSEUM_PREVIEW_DEPLOY_KEY (ключ с правом
-# записи, есть с 16.10); без него — спит строкой в журнале, заявку не держит (в защите main не стоит);
-# проверка — ручной пуск на заявке: gh workflow run prevyu.yml -f pr=N; откат — переменная PREVYU = '0'
-# (gh variable set PREVYU -b 0) или удалить этот файл.
+# Пять вопросов: задевает — только подпапку prevyu/ репозитория превью и комментарий в заявке; main, Pages rc-site,
+# российский сервер не трогает; нужно — PREVYU_REPO и PREVYU_DEPLOY_KEY; без них — спит строкой в журнале,
+# заявку не держит (в защите main не стоит); проверка — ручной пуск: gh workflow run prevyu.yml -f pr=N;
+# откат — убрать переменную PREVYU_REPO (gh variable delete PREVYU_REPO) или удалить этот файл.
 name: prevyu
 on:
   workflow_run:
@@ -37,14 +37,14 @@ concurrency:
   group: prevyu-site
   cancel-in-progress: false
 env:
-  KUDA: git@github.com:arabelthera-dot/rc-museum-preview.git
-  ADRES: https://arabelthera-dot.github.io/rc-museum-preview
+  PREVYU_REPO: ${{ vars.PREVYU_REPO }}
+  VETKA: ${{ vars.PREVYU_VETKA || 'main' }}
   # опубликованный ключ github.com: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
   GITHUB_HOST: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 jobs:
   vylozhit:
     if: >-
-      format('{0}', vars.PREVYU) != '0' && (github.event_name == 'workflow_dispatch' || (
+      vars.PREVYU_REPO != '' && (github.event_name == 'workflow_dispatch' || (
       github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion != 'cancelled' &&
       github.event.workflow_run.head_repository.full_name == github.repository))
@@ -57,7 +57,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      KLYUCH: ${{ secrets.RC_MUSEUM_PREVIEW_DEPLOY_KEY }}
+      KLYUCH: ${{ secrets.PREVYU_DEPLOY_KEY }}
       RUN_ID: ${{ github.event.workflow_run.id }}
       SHA: ${{ github.event.workflow_run.head_sha }}
       PR_RUCHNOY: ${{ inputs.pr }}
@@ -66,7 +66,7 @@ jobs:
         id: k
         run: |
           echo ok=0 >> "$GITHUB_OUTPUT"
-          [ -n "$KLYUCH" ] || { echo "::notice::нет секрета RC_MUSEUM_PREVIEW_DEPLOY_KEY — превью спит"; exit 0; }
+          [ -n "$KLYUCH" ] || { echo "::notice::нет секрета PREVYU_DEPLOY_KEY — превью спит"; exit 0; }
           if [ -n "$PR_RUCHNOY" ]; then
             PR=$PR_RUCHNOY
             SHA=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
@@ -117,9 +117,9 @@ jobs:
           done < den.txt
           [ -s stranicy.txt ] || { echo "::warning::страниц дня в сборке нет — превью нет"; exit 0; }
           node glavnaya/scripts/prevyu-vyrez.mjs --dist site/dist --out "vyrez/prevyu/pr-$PR" \
-            --prefix "/rc-museum-preview/prevyu/pr-$PR" $(cat stranicy.txt) | tee -a "$GITHUB_STEP_SUMMARY"
+            --prefix "/${PREVYU_REPO#*/}/prevyu/pr-$PR" $(cat stranicy.txt) | tee -a "$GITHUB_STEP_SUMMARY"
           echo ok=1 >> "$GITHUB_OUTPUT"
-      - name: выкладка в rc-museum-preview (ветка site)
+      - name: выкладка в репозиторий превью
         if: steps.v.outputs.ok == '1'
         env:
           PR: ${{ steps.k.outputs.pr }}
@@ -128,15 +128,15 @@ jobs:
           S="$RUNNER_TEMP/ssh"; (umask 077; mkdir -p "$S"; printf '%s\n' "$KLYUCH" > "$S/k"; printf '%s\n' "$GITHUB_HOST" > "$S/kh")
           export GIT_SSH_COMMAND="ssh -i $S/k -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/kh -o BatchMode=yes"
           git config --global user.name "rc-prevyu"; git config --global user.email "rc-prevyu@users.noreply.github.com"
-          # несколько заявок сразу: при отказе push — заново с свежей головы ветки site
+          # несколько заявок сразу: при отказе push — заново со свежей головы ветки
           for i in 1 2 3 4 5; do
-            rm -rf pv && git clone -q --depth 1 --branch site --single-branch "$KUDA" pv
+            rm -rf pv && git clone -q --depth 1 --branch "$VETKA" --single-branch "git@github.com:$PREVYU_REPO.git" pv
             rm -rf "pv/prevyu/pr-$PR" && mkdir -p pv/prevyu && cp -r "vyrez/prevyu/pr-$PR" "pv/prevyu/pr-$PR"
             git -C pv add -A prevyu
             git -C pv diff --cached --quiet && { echo "без изменений"; break; }
             git -C pv commit -q -m "превью заявки rc-site #$PR (${SHA:0:7})"
-            git -C pv push -q origin site && break
-            [ "$i" = 5 ] && { echo "::error::push в rc-museum-preview не прошёл"; exit 1; }
+            git -C pv push -q origin "HEAD:$VETKA" && break
+            [ "$i" = 5 ] && { echo "::error::push в $PREVYU_REPO не прошёл"; exit 1; }
             sleep $((i * 10))
           done
       - name: адрес в заявке
@@ -146,6 +146,7 @@ jobs:
           SHA: ${{ steps.k.outputs.sha }}
         run: |
           MARK='<!-- prevyu -->'
+          ADRES="https://${PREVYU_REPO%%/*}.github.io/${PREVYU_REPO#*/}"
           {
             echo "$MARK"
             echo "**Превью заявки** — страница дня, как будет после слияния (коммит ${SHA:0:7}); открывается без входа,"
@@ -159,11 +160,11 @@ jobs:
           else gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@body.md >/dev/null; fi
   # Заявка закрыта (слита или отклонена) — подпапка превью стирается; код заявки не берётся.
   ubrat:
-    if: format('{0}', vars.PREVYU) != '0' && github.event_name == 'pull_request_target'
+    if: vars.PREVYU_REPO != '' && github.event_name == 'pull_request_target'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      KLYUCH: ${{ secrets.RC_MUSEUM_PREVIEW_DEPLOY_KEY }}
+      KLYUCH: ${{ secrets.PREVYU_DEPLOY_KEY }}
       PR: ${{ github.event.pull_request.number }}
     steps:
       - run: |
@@ -172,10 +173,10 @@ jobs:
           export GIT_SSH_COMMAND="ssh -i $S/k -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/kh -o BatchMode=yes"
           git config --global user.name "rc-prevyu"; git config --global user.email "rc-prevyu@users.noreply.github.com"
           for i in 1 2 3 4 5; do
-            rm -rf pv && git clone -q --depth 1 --branch site --single-branch "$KUDA" pv
+            rm -rf pv && git clone -q --depth 1 --branch "$VETKA" --single-branch "git@github.com:$PREVYU_REPO.git" pv
             [ -d "pv/prevyu/pr-$PR" ] || { echo "превью #$PR нет"; exit 0; }
             git -C pv rm -rq "prevyu/pr-$PR" && git -C pv commit -q -m "превью заявки rc-site #$PR убрано — заявка закрыта"
-            git -C pv push -q origin site && exit 0
+            git -C pv push -q origin "HEAD:$VETKA" && exit 0
             sleep $((i * 10))
           done
           echo "::error::не убрано превью #$PR"; exit 1
