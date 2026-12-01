@@ -16,6 +16,7 @@ import { stroka } from './yazyki.mjs';
 import { izmerit, razmeryIzFajla } from './kartinki-fajly.mjs';
 import slovar from './slovar-dannye.mjs';
 import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva } from './proverki-kachestva.mjs';
+import { zapolnitIzKartochek } from './kartiny.mjs';
 
 // Служебные подписи страницы (пункты меню, викторина, итог, аудиогид, ролик) — шаблоном из src/data/stroki/<код>.json (п. 54):
 // нет поля в карточке — берётся строка оттуда; есть — карточка как раньше. Своё имя пункта (игра, «Развилка») — в карточке.
@@ -273,6 +274,9 @@ export function proveritKartochku(file, muzei, skhema) {
   if (izUtv.oshibki.length) return { data: null, oshibki: izUtv.oshibki, preduprezhdeniya };
   // Рассказ и викторина — только из утверждённого (r833, rasskaz-iz-utverzhdeno.mjs).
   const syroe = rasskazIzUtverzhdeno(izUtv.syroe, muzei, key).syroe;
+  // Автор, название, годы, музей, номер, права и снимок картины — из её карточки (Р968 п.2, src/lib/kartiny.mjs).
+  const izKartin = zapolnitIzKartochek(syroe, muzei);
+  if (izKartin.oshibki.length) return { data: null, oshibki: izKartin.oshibki.map((o) => `${file}: ${o}`), preduprezhdeniya };
   if (path.dirname(path.dirname(file)) === MERY_DIR) preduprezhdeniya.push(...razmeryIzFajla(syroe, muzei, MERY, failPublic, file));
   const r = skhema.safeParse(syroe);
   if (!r.success) return { data: null, oshibki: [`${file}: карточка не прошла схему:\n${r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`], preduprezhdeniya };
