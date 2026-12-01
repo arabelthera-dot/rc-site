@@ -110,6 +110,10 @@ export const polyaKartinki = {
   podpis_chto: str.optional(),
   podpis_gde: str.optional(),
   podpis_kogda: str.optional(),
+  // Р975 п.30: 2–3 варианта подписи от заготовки (scripts/zapolnit-dnya.mjs); podpis — один из них как есть,
+  // podpis_svoj: true — ни один не подошёл, подпись написана помощником.
+  podpis_varianty: z.array(str).optional(),
+  podpis_svoj: z.boolean().optional(),
   simvolika_proverena: z.boolean().optional(),
   podlinnik: z.object({ gde: str, otkuda: str }).optional(),
   svyashchennoe: z.boolean().optional(),
