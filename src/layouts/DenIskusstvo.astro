@@ -30,6 +30,8 @@ import { tifloDnya } from '../lib/tifloopisanie.mjs';
 import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
+// Р928 п.10: «Поделиться» в соцсетях, «Скачать снимок», «Этот художник ещё / та же тема», установка и напоминание — флаги в nastroyki.json, только русская версия.
+import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
 import { kartinaLd } from '../lib/razmetka.mjs';
 import { redakciyaLd, zhurnal } from '../lib/redakciya.mjs';
@@ -59,6 +61,14 @@ const kolVid = sled && Boolean(vzhivuyuHtml(d));
 const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = museum.title_ru;
 const DEVIZ = museum.slogan_ru || museum.promise_ru;
+const ru = lang.code === poUmolchaniyu;
+const adresDnya = d.head.og.url || `${SAYT}/muzei/${d.muzei}/den/${d.key}/`;
+const soc = ru && vklyucheno('podelitsyaSoc', d.muzei) ? podelitsya({ url: adresDnya, title: d.head.og.title || d.lead.h1, image: d.head.og.image }) : null;
+const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d) : null;
+const svz = ru && vklyucheno('svyaziKartin', d.muzei) ? svyazi(d.muzei, d.key) : null;
+const estSvyazi = svz && (svz.hudozhnik || svz.temy.length);
+const pwa = ru && vklyucheno('pwaMuzeya', d.muzei);
+const kogdaDen = (k: string) => `${parseInt(k.slice(3))} ${s('mesyacyR')[parseInt(k.slice(0, 2)) - 1]}`;
 // Музей датирован: заголовок вкладки и og:title — «2 января 1834: <событие>» (как у изобретений, Р286 п.4).
 // День и месяц — дата события, а не день музея (Р831): у дня с data_uslovnaya — data_sobytiya, если другая и того же года.
 const MES = s('mesyacyR');
@@ -164,6 +174,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
+{pwa && <link rel="manifest" href={K + 'manifest.webmanifest'}>}
+{pwa && <meta name="theme-color" content="#060d18">}
 </head>
 <body>
 
@@ -417,6 +429,15 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     </div>
   </div>
 </section>}<Fragment set:html={posle('result')} />
+{(soc || snimok) && (<section class="block" id="podelitsya"><div class="wrap">
+  <div class="kicker">Поделиться</div>
+  <h2>Покажите картину друзьям</h2>
+  {soc && <p style="display:flex;flex-wrap:wrap;gap:8px">{soc.map((x) => <a class="btn ghost" style="text-decoration:none" href={x.href} target="_blank" rel="noopener" data-soc={x.id}>{x.label}</a>)}</p>}
+  {snimok && (<div id="skachat" style="margin-top:18px;max-width:62ch">
+    <p><a class="btn gold" style="display:inline-block;text-decoration:none" href={snimok.href} download={snimok.imya}>Скачать снимок картины{snimok.width && snimok.height ? ` · ${snimok.width}×${snimok.height}` : ''}</a></p>
+    <p style="color:var(--muted)">Картина в общественном достоянии. Подпись при показе: <span id="skachat-podpis">{snimok.podpis}</span></p>
+  </div>)}
+</div></section>)}
 {uch && (<section class="block" id="uchitelyu"><div class="wrap">
   <div class="kicker">Учителю</div>
   <h2>Урок на 45 минут: {d.lead.h1}</h2>
@@ -441,6 +462,15 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>
 </section><Fragment set:html={posle('sources')} />
 
+{estSvyazi && (<section class="block" id="svyazi"><div class="wrap">
+  <div class="kicker">Связи картин</div>
+  <h2>Что посмотреть в другие дни</h2>
+  {svz.hudozhnik && (<div><h3>{svz.hudozhnik.imya}: ещё картины</h3>
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{svz.hudozhnik.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>)}
+  {svz.temy.map((tm) => (<div><h3>{tm.nazvanie}: та же тема в другие дни</h3>
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{tm.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>))}
+  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={`${K}arhiv/`}>Все картины года и поиск по художнику</a></p>}
+</div></section>)}
 <section class="block" id="calendar">
   <div class="wrap">
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
@@ -457,6 +487,36 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <Fragment set:html={kudaHtml(d.kuda, muzeyName, s('iskKudaVse'))} />
   </div>
 </section><Fragment set:html={posle('kuda-dalshe')} />
+
+{/* Р928 п.10.5: установка на телефон и напоминание «картина дня» — флаг pwaMuzeya. Напоминание по согласию:
+    разрешение браузера → работник K/sw.js → Periodic Background Sync; на сервер ничего не уходит (push-подписок нет). */}
+{pwa && (<section class="block" id="na-telefon"><div class="wrap">
+  <h2 style="margin-bottom:6px">Картина дня на телефоне</h2>
+  <p style="color:var(--muted);margin-top:0;max-width:62ch">Музей можно поставить на экран телефона как приложение и, если хотите, получать раз в день напоминание о новой картине. Всё хранится только в вашем браузере — на наш сервер ничего не уходит.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:8px">
+    <button type="button" class="btn gold" id="pwa-ustanovit" hidden>Установить на телефон</button>
+    <button type="button" class="btn ghost" id="pwa-napominat">Напоминать каждый день</button>
+    <button type="button" class="btn ghost" id="pwa-ne-napominat" hidden>Не напоминать</button>
+  </p>
+  <p id="pwa-ios" hidden style="color:var(--muted)">На iPhone: кнопка «Поделиться» в Safari → «На экран „Домой“».</p>
+  <p id="pwa-soobshchenie" aria-live="polite" style="color:var(--muted)"></p>
+  <script is:inline define:vars={{ oblast: K }}>(function(){var D=document,u=D.getElementById('pwa-ustanovit'),n=D.getElementById('pwa-napominat'),x=D.getElementById('pwa-ne-napominat'),m=D.getElementById('pwa-soobshchenie'),zapros=null;
+  function say(t){m.textContent=t;}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();zapros=e;u.hidden=false;});
+  u.addEventListener('click',function(){if(!zapros)return;zapros.prompt();zapros.userChoice.then(function(){zapros=null;u.hidden=true;});});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)D.getElementById('pwa-ios').hidden=false;
+  var est='serviceWorker' in navigator&&'Notification' in window;
+  function sostoyanie(){if(!est)return;navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r||!r.periodicSync)return;r.periodicSync.getTags().then(function(t){var on=t.indexOf('kartina-dnya')>=0;n.hidden=on;x.hidden=!on;if(on)say('Напоминание включено: раз в день, когда телефон в сети.');});});}
+  n.addEventListener('click',function(){if(!est){say('Этот браузер не умеет напоминать. Картина дня всё равно ждёт вас здесь каждый день.');return;}
+    Notification.requestPermission().then(function(p){if(p!=='granted'){say('Без разрешения на уведомления напомнить не получится — ничего не включено.');return;}
+      return navigator.serviceWorker.register(oblast+'sw.js',{scope:oblast}).then(function(){return navigator.serviceWorker.ready;}).then(function(r){
+        if(!r.periodicSync){say('Этот браузер не умеет будить напоминание сам. Работает в Chrome на Android, если музей установлен на телефон.');return;}
+        return navigator.permissions.query({name:'periodic-background-sync'}).then(function(s){if(s.state!=='granted'){say('Сначала установите музей на телефон кнопкой выше — тогда браузер разрешит напоминание.');return;}
+          return r.periodicSync.register('kartina-dnya',{minInterval:12*60*60*1000}).then(sostoyanie);});});
+    }).catch(function(){say('Не получилось включить напоминание. Ничего не сохранено.');});});
+  x.addEventListener('click',function(){navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r)return;return(r.periodicSync?r.periodicSync.unregister('kartina-dnya'):Promise.resolve()).then(function(){return r.unregister();});}).then(function(){n.hidden=false;x.hidden=true;say('Напоминание выключено.');});});
+  sostoyanie();})();</script>
+</div></section>)}
 
 {/* Перевод строки перед <footer> — явно: compressHTML его съедает, а конвейер ставит <main> до «\n<footer» (WCAG, Б10). */}
 <Fragment set:html={'\n'} /><footer><div class="wrap">
