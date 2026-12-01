@@ -744,7 +744,9 @@ export default function fullPages() {
             // museum-score.js / museum-quiz.js и rc-vozrast.css не показывают очки и звания; фраза про очки в тексте — долой.
             const vz = znak(museum, key);
             const bez = bezOchkov(museum, key);
-            html = html.replace(/<html\b/i, `<html data-rc-vozrast="${vz}"${bez ? ' data-rc-bez-ochkov' : ''}`);
+            // Р975 п.19: итог дня до полуночи (museum-score.js) — только изобретения и искусство (заморозка остальных, Р783).
+            const pomnit = museum === 'izobreteniya' || museum === 'iskusstvo';
+            html = html.replace(/<html\b/i, `<html data-rc-vozrast="${vz}"${bez ? ' data-rc-bez-ochkov' : ''}${pomnit ? ' data-rc-pomnit' : ''}`);
             // Направление письма (Г19, 20.10) — как у шаблонов (Base.astro: dir={lang.dir}): из src/data/yazyki.json по lang страницы.
             {
               const lang = /<html\b[^>]*\slang=["']?([\w-]+)/i.exec(html)?.[1]?.split('-')[0] ?? poUmolchaniyu;

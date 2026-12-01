@@ -303,7 +303,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
   <div class="slog">Цивилизация первенств — что Россия дала миру раньше всех</div>
   Русская цивилизация · {muzeyName}</div></footer>
 
-<script is:inline set:html={scoreJs(d)}></script>
+<script is:inline set:html={scoreJs(d) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src="../../assets/museum-score.js"></script>
 <script is:inline set:html={knopkiJs}></script>
 {est3d && <script is:inline src="../../assets/igra-dnya.js"></script>}{r3 && <script is:inline src="igry/rc3d-den.js"></script>}
