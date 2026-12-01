@@ -59,7 +59,7 @@ const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] 
   ...(zhLd ? { datePublished: d.head.ld.datePublished ?? zhLd.published, dateModified: d.head.ld.dateModified ?? zhLd.modified } : {}) };
 const tiflo = tifloDnya(d);
 const vspomni = vspomniOn();
-const uch = uchitelyuOn() ? uchitelyuDnya(d) : null;
+const uch = uchitelyuOn() ? uchitelyuDnya(d, lang.code) : null;
 // Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
 const sled = lichnyySledOn();
 // Р928 п.8: «Моя коллекция» — кнопкой у героя, ведёт к блоку «Где увидеть вживую» (там отметка и список), если блок есть.
