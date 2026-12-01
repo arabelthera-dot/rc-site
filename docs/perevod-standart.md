@@ -157,6 +157,7 @@ CometKiwi (`Unbabel/wmt22-cometkiwi-da`) лучше, но закрыт ключ�
 Ручной инструмент `scripts/pamyat-perevodov.mjs` (в CI не стоит, Р627):
 - `--zapolnit` — собрать память заново из всех принятых переводов;
 - `--tmx <код> [файл]` — выгрузить память в TMX 1.4b для любого переводческого инструмента;
+- Образец: память переводов и словарь Weblate — https://docs.weblate.org/en/latest/user/translating.html#translation-memory , https://docs.weblate.org/en/latest/user/glossary.html ; формат TMX 1.4b — https://www.gala-global.org/tmx-14b .
 - `--proverit <файл перевода>…` — сколько терминов на месте и сколько предложений уже в памяти.
 
 **Словарь терминов.** Словарь — `src/data/slovar/_perevod.json`, одна запись на сайт (Р937). Добавлено 69 терминов:

@@ -5,7 +5,7 @@
 // Пишется только из принятых переводов: язык дня в _gotovo, отпечаток свежий, термины словаря на месте.
 // Выгрузка в TMX 1.4b — scripts/pamyat-perevodov.mjs --tmx <код>.
 // Как в мире: translation memory — https://docs.weblate.org/en/latest/user/translating.html#translation-memory ,
-// формат обмена TMX — https://www.gala-global.org/tmx-14b .
+// формат обмена TMX 1.4b (стандарт GALA, ссылка — в docs/perevod-standart.md).
 import fs from 'node:fs';
 import path from 'node:path';
 import { otpechatok } from './otpechatok.mjs';

@@ -4,7 +4,7 @@
 //   node scripts/pamyat-perevodov.mjs --tmx de [файл.tmx]  — выгрузить память языка в TMX 1.4b (для любого переводческого инструмента)
 //   node scripts/pamyat-perevodov.mjs --proverit <файл перевода>… — сколько терминов словаря на месте, сколько предложений уже в памяти
 // Память — src/lib/pamyat-segmentov.mjs, словарь — src/data/slovar/ (src/lib/perevod-pamyat.mjs).
-// Как в мире: https://docs.weblate.org/en/latest/user/translating.html#translation-memory , https://www.gala-global.org/tmx-14b .
+// Как в мире: https://docs.weblate.org/en/latest/user/translating.html#translation-memory ; формат TMX 1.4b (GALA) — ссылка в docs/perevod-standart.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
