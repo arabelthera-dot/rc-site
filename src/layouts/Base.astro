@@ -11,6 +11,7 @@ import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
 import { podpiskaHtml } from '../lib/sitebar.mjs';
 import { fontFiles, razvernut } from '../lib/shrifty.mjs';
 import nastroyki from '../data/nastroyki.json';
+import { vklyucheno } from '../lib/iskusstvo-dobavki.mjs';
 import kanaly from '../data/kanaly.json';
 import { slabovidHeadJs, slabovidButtonHtml, slabovidCssHtml } from '../lib/slabovid.mjs';
 import { ogRaster } from '../lib/og-den.mjs';
@@ -75,7 +76,7 @@ const ldName = ogTitle ?? title;
 // музея и год) и VisualArtwork настоящих кадров живописи и карикатуры; Article ссылается на них по @id (src/lib/razmetka.mjs).
 const den = Astro.props.den;
 const absolyut = (src: string) => new URL(/^https?:/.test(src) ? src : `${base}${src.replace(/^\//, '')}`, Astro.site).href;
-const sobytie = kind === 'article' && den?.dated ? sobytieLd({ title: Astro.props.about, year: den.year, key: den.key, url, image: ogImage }) : undefined;
+const sobytie = kind === 'article' && den?.dated ? sobytieLd({ museum, title: Astro.props.about, year: den.year, key: den.key, url, image: ogImage }) : undefined;
 const proizvedeniya = kind === 'article' && den && museum ? proizvedeniyaLd({ museum, images: den.images, url, absolyut }) : [];
 // Р396 п.2: CC BY 4.0 — только тексты; у каждого кадра дня — своя лицензия и держатель из паспорта (credit, подпись).
 const kadryLd = kind === 'article' && den ? (den.images ?? []).map((i) => kadrLd({ src: absolyut(i.src), license: i.license ?? '', text: `${i.caption ?? ''}. ${i.credit ?? ''}` })) : [];
@@ -160,6 +161,10 @@ const csp = import.meta.env.PUBLIC_CSP === '1' ? CSP : undefined; // Р64: вы�
   {!bezAdresa && <link rel="canonical" href={url} />}
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
   <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+  {/* Р928 п.10.5: у музея из флага pwaMuzeya — свой манифест (область /muzei/<музей>/), он главнее общего */}
+  {museum && lang.code === poUmolchaniyu && vklyucheno('pwaMuzeya', museum)
+    ? <link rel="manifest" href={`${base}muzei/${museum}/manifest.webmanifest`} />
+    : nastroyki.pwaManifest && <link rel="manifest" href={`${base}manifest.webmanifest`} />}
   <!-- Inter (шапка дня, крошки, блок «Поддержать») и PT Serif (основной текст вместо системного Georgia, 17.10) —
        оба объявлены в museum.css; файлы
        (кириллица + латиница с цифрами) — заранее, иначе после их загрузки страница перескакивает (CLS, приёмка
@@ -222,7 +227,7 @@ const csp = import.meta.env.PUBLIC_CSP === '1' ? CSP : undefined; // Р64: вы�
     {lang.code === 'ru' && <div class="foot-links">Официальный сайт — <a href={kanaly.sayt}>{kanaly.saytImya}</a>. Других сайтов, каналов и сборов у нас нет</div>}
     {lang.code === 'ru' && <div class="foot-links">Автор проекта — <a href={`${base}o-proekte/#osnovatel`}>Сергей Ефименко</a> · <a href={`mailto:${kanaly.pochta}`}>{kanaly.pochta}</a></div>}
     <Fragment set:html={licenziyaHtml(base, { code: lang.code })} />
-    {oshibkaMailto && <script is:inline>(function(){var a=document.querySelector('a.oshibka[data-pochta]');if(!a)return;var v='';function z(){v=String(window.getSelection?window.getSelection():'').trim().slice(0,1500)}a.addEventListener('pointerdown',z,true);a.addEventListener('click',function(){if(!v)z();var u=a.dataset.stranica,b='Страница: '+u+'\n\n'+(v?'Выделенный текст:\n«'+v+'»\n\n':'')+'Что не так:\n\n';a.href='mailto:'+a.dataset.pochta+'?subject='+encodeURIComponent('Ошибка на странице '+u)+'&body='+encodeURIComponent(b);v=''})})();</script>}
+    {oshibkaMailto && <script src="../scripts/oshibka.js"></script>}
   </footer>
   <script is:inline defer src={`${base}assets/analytics.js`}></script>
 </body>

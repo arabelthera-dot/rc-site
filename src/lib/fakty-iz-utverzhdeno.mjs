@@ -9,15 +9,27 @@
 // Откат — RC_FAKTY_IZ_UTVERZHDENO=0 или убрать вызовы faktyIzUtverzhdeno (den-obshchee, zakon, sverka/chitat-stranicu).
 import fs from 'node:fs';
 import path from 'node:path';
+import { poIstochniku } from './istochnik-fakta.mjs';
 
 export const S_DNYA = '02-01';
+// День на образце февраля: ключ с 02-01 или январский день, переведённый машиной scripts/yanvar-v-obrazec.mjs (Р656):
+// признак перевода — nomer_dnya в карточке. Непереведённый январь живёт по-старому, пока машина до него не дойдёт.
+export const naObrazce = (key, d) => key >= S_DNYA || (d?.nomer_dnya != null && d.nomer_dnya !== '');
 const vklyucheno = () => process.env.RC_FAKTY_IZ_UTVERZHDENO !== '0';
 
 // syroe — разобранный yaml дня; koren — корень сайта. Возвращает { syroe, oshibki }: syroe с подставленным текстом
 // (новый объект, исходный не меняется), oshibki — строки для общего списка ошибок карточек.
 export function faktyIzUtverzhdeno(syroe, muzei, key, koren = '.') {
+  const r = tekstIzUtverzhdeno(syroe, muzei, key, koren);
+  // плашка, подпись ссылки и «На чём стоит страница» — по строке «Источник» факта (src/lib/istochnik-fakta.mjs)
+  return r.syroe?.fakty && vklyucheno() ? { ...r, syroe: poIstochniku(r.syroe) } : r;
+}
+
+function tekstIzUtverzhdeno(syroe, muzei, key, koren) {
   const f = path.join(koren, 'src/data/utverzhdeno', muzei, `${key}.json`);
-  if (!syroe?.fakty || key < S_DNYA || !fs.existsSync(f)) return { syroe, oshibki: [] };
+  if (!syroe?.fakty || !naObrazce(key, syroe)) return { syroe, oshibki: [] };
+  if (!fs.existsSync(f))
+    return { syroe, oshibki: [`${muzei}/${key}: день на образце, а копии утверждённого нет (${f}) — запустите scripts/utverzhdeno-kopiya.mjs`] };
   const utv = JSON.parse(fs.readFileSync(f, 'utf8'));
   const poNomeru = new Map(utv.fakty.map((x) => [x.n, x]));
   const poryadok = utv.poryadok?.length ? utv.poryadok : utv.fakty.map((x) => x.n);
@@ -41,7 +53,8 @@ export function faktyIzUtverzhdeno(syroe, muzei, key, koren = '.') {
   const glavnee = vklyucheno();
   const sTekstom = vPoryadke.map((u) => {
     const x = poNomeru.get(u.n);
-    return glavnee || !u.summary ? { ...u, summary: x.zagolovok, det: [x.podrobnee] } : u;
+    // Разрыв абзаца в утверждённом «Подробнее» записан как «</p><p>» (01-14 izob) — это абзацы det, страница ставит <p> сама.
+    return glavnee || !u.summary ? { ...u, summary: x.zagolovok, det: x.podrobnee.split('</p><p>') } : u;
   });
   let i = 0;
   const novye = bloki.map((b) => ({ ...b, udary: (b.udary ?? []).map(() => sTekstom[i++]) }));
