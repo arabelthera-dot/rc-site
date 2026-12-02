@@ -6,7 +6,9 @@
 # pr-N ветки Pages, адрес — комментарием в заявку, при закрытии заявки подпапка стирается.
 # Куда: отдельный открытый репозиторий с GitHub Pages «из ветки» (переменная PREVYU_REPO = владелец/имя,
 # ветка — PREVYU_VETKA, по умолчанию main), подпапка prevyu/pr-N; пишет deploy key с правом записи — секрет
-# PREVYU_DEPLOY_KEY. Не rc-museum-preview: он запас отката, ветку site не трогать (docs/otkat-pereklyucheniya.md).
+# PREVYU_DEPLOY_KEY (нет его — RC_MUSEUM_PREVIEW_DEPLOY_KEY). С 02.12 (Р989, Михаил разархивировал) —
+# PREVYU_REPO=arabelthera-dot/rc-museum-preview, PREVYU_VETKA=site: пишется только подпапка prevyu/,
+# корень ветки site (переадресация на russian-civilization.ru, запас отката) не трогается.
 # Netlify снят: секретов нет и не будет без платного/чужого входа; github.io открывается из РФ без входа.
 # Второй сборки нет: берётся dist, который уже собрала proverka.yml (артефакт dist). Секреты — только здесь,
 # в workflow_run: код заявки собирается без секретов, сюда приходит лишь готовая сборка (GitHub Security Lab,
@@ -21,10 +23,10 @@
 # откат — убрать переменную PREVYU_REPO (gh variable delete PREVYU_REPO) или удалить этот файл.
 name: prevyu
 on:
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers] — без кода заявки, только артефакт dist (Р989)
     workflows: [proverka]
     types: [completed]
-  pull_request_target:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] — код заявки не берётся
     types: [closed]
   workflow_dispatch:
     inputs:
@@ -57,7 +59,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      KLYUCH: ${{ secrets.PREVYU_DEPLOY_KEY }}
+      KLYUCH: ${{ secrets.PREVYU_DEPLOY_KEY || secrets.RC_MUSEUM_PREVIEW_DEPLOY_KEY }}
       RUN_ID: ${{ github.event.workflow_run.id }}
       SHA: ${{ github.event.workflow_run.head_sha }}
       PR_RUCHNOY: ${{ inputs.pr }}
@@ -164,7 +166,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      KLYUCH: ${{ secrets.PREVYU_DEPLOY_KEY }}
+      KLYUCH: ${{ secrets.PREVYU_DEPLOY_KEY || secrets.RC_MUSEUM_PREVIEW_DEPLOY_KEY }}
       PR: ${{ github.event.pull_request.number }}
     steps:
       - run: |
