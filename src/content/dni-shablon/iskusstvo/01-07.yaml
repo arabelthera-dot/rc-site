@@ -28,7 +28,7 @@ head:
       name: Русская цивилизация
 oblozhka:
   src: /muzei/iskusstvo/img/01-07-rozhdestvo.jpg
-  alt: В тёмной пещере у яслей лежит Мария на красном ложе, над ней склонились ангелы, внизу задумчивый Иосиф и служанки, купающие Младенца.
+  alt: 'Икона «Рождество Христово»: Мария на красном ложе у пещеры, ангелы над яслями, внизу Иосиф и купание Младенца.'
   data_source: https://collectiononline.kreml.ru/entity/OBJECT/9464
   license: общественное достояние (произведение начала XV века, срок охраны истёк)
   podpis: '«Рождество Христово», начало XV века. Праздничный ряд иконостаса Благовещенского собора, Музеи Московского Кремля, МК Ж-1397. Права: общественное достояние (произведение начала XV века, срок охраны истёк).'
@@ -46,11 +46,11 @@ zum:
   - x: 0.6
     y: 0.48
     t: Красное ложе
-    d: Мария лежит на ярко-красном ложе. Это самое яркое пятно иконы, вокруг него собраны все остальные фигуры.
+    d: Мария лежит на ярко-красном ложе, вокруг него расставлены группы фигур.
   - x: 0.3
     y: 0.38
     t: Ангелы у яслей
-    d: Ангелы не стоят поодаль, а склоняются над Младенцем.
+    d: В византийских образцах ангелы славят Рождество в стороне. Здесь мастер подвёл их к самым яслям.
   - x: 0.39
     y: 0.74
     t: Старец в шкуре
@@ -62,23 +62,23 @@ zum:
       y: 0.42
       n: вол и осёл
       d: Над яслями из пещеры выглядывают вол и осёл.
-    - x: 0.2
-      y: 0.25
-      n: волхвы
-      d: Слева вверху едут на конях волхвы.
+    - x: 0.1
+      y: 0.1
+      n: золотой фон
+      d: Фон иконы был сплошь золотым. Сейчас от золота остались следы.
     - x: 0.73
       y: 0.78
       n: купание Младенца
       d: Справа внизу служанки купают Младенца.
-    - x: 0.86
-      y: 0.52
-      n: пастухи
-      d: Справа у горы стоят пастухи.
+    - x: 0.22
+      y: 0.76
+      n: Иосиф
+      d: Слева внизу сидит задумчивый Иосиф.
 pazl:
   setka: 3
-  kicker: Пазл картины
+  kicker: Пазл иконы
   h2: Соберите «Рождество» из девяти частей
-  lead: Нажмите на две плитки — они поменяются местами. На компьютере плитки можно перетаскивать. Собранная картина — +15 баллов.
+  lead: Нажмите на две плитки — они поменяются местами. На компьютере плитки можно перетаскивать. Собранная икона — +15 баллов.
   t: Икона собрана
   d: 'Посмотрите на икону целиком: вверху гора и пещера, в центре Мария на красном ложе, внизу Иосиф и купание Младенца.'
 stavka:
@@ -88,10 +88,10 @@ stavka:
   - Верблюд
   - Овца
   verno: 0
-  razbor: 'Осёл. Найдите его над яслями: иконописец написал его так, что он больше похож на коня.'
+  razbor: 'Осёл. Найдите его над яслями: иконописец изобразил его похожим скорее на коня.'
 poryadok:
   kicker: Расставь по порядку
-  h2: Шесть веков одной иконы
+  h2: Шесть веков праздничного ряда
   lead: Шесть событий перепутались. Расставьте их от раннего к позднему и нажмите «Проверить». Верный порядок — +10 баллов.
   punkty:
   - kogda: '1405'
@@ -100,12 +100,12 @@ poryadok:
     t: В Троицком соборе Лавры по тем же прорисям снова пишут «Рождество»
   - kogda: '1547'
     t: 'Кремлёвский пожар: по летописи, деисус Благовещенского собора «погорел»'
-  - kogda: XVII век
-    t: Праздничные иконы ряда стирают пемзой и пишут заново
   - kogda: 1918–1920
     t: Бригада Грабаря и Чирикова расчищает праздничный ряд
   - kogda: '1980'
     t: Иконостас разбирают и не находят на иконах следов огня
+  - kogda: '2010'
+    t: Реставратор ГосНИИР сравнивает санкирь праздников и «Троицы»
 kompoziciya:
   kicker: Композиция
   h2: Как устроено «Рождество»
@@ -117,7 +117,7 @@ kompoziciya:
     tochki:
     - - 0.6
       - 0.48
-    t: Ложе Марии вынесено вперёд, и взгляд начинает с него.
+    t: Ложе Марии вынесено на первый план и крупнее остальных фигур.
   - n: Шесть групп вокруг
     vid: tochki
     istochnik: fakty «Шесть групп фигур стоят вокруг красного ложа…» — Лазарев, «Андрей Рублёв и его школа»
@@ -134,7 +134,7 @@ kompoziciya:
       - 0.76
     - - 0.73
       - 0.78
-    t: Волхвы, ангелы, пастухи, Иосиф и служанки расставлены вокруг ложа без тесноты.
+    t: Мастер расставил шесть групп фигур вокруг ложа без тесноты, как на гербе.
   - n: Ангелы у яслей
     vid: tochki
     istochnik: fakty «Мастер нарушил византийскую схему…» — Лазарев, «Андрей Рублёв и его школа»
@@ -152,7 +152,7 @@ kompoziciya:
       - 0.76
     - - 0.39
       - 0.74
-    t: Внизу слева задумчивый Иосиф и пастух в шкуре перед ним.
+    t: Внизу слева задумчивый Иосиф, а перед ним старик-пастух в милоти.
 kroshka: 7 января · «Рождество Христово» из Благовещенского собора
 lead:
   data: 7 января · начало XV века
@@ -182,10 +182,10 @@ story:
   kicker: История
   h2: Праздник, который висит под сводами
   abzacy:
-  - В тёмной пещере у яслей лежит Мария на красном ложе, над ней склонились ангелы, внизу задумчивый Иосиф и служанки, купающие Младенца. Это «Рождество Христово» из иконостаса Благовещенского собора Московского Кремля.
-  - Икона стоит в праздничном ряду, над деисусом — большими образами Спаса, Богоматери, Иоанна Предтечи, архангелов, апостолов и святителей. На праздничных иконах показаны события земной жизни Христа, которые церковь отмечает как праздники. Рождество — один из главных, и 7 января — его день.
+  - Высоко в иконостасе Благовещенского собора Московского Кремля, над большими иконами деисуса, стоит «Рождество Христово». Мария лежит на красном ложе у входа в пещеру, над яслями склоняются ангелы, внизу сидит Иосиф, а служанки купают Младенца.
+  - Это одна из пятнадцати икон праздничного ряда. На них показаны события земной жизни Христа, которые церковь отмечает как праздники. Рождество — один из главных, и 7 января — его день.
   - 'Кто написал икону, спорят до сих пор. Музей пишет осторожно: семь икон левой половины ряда «традиционно связывают с Андреем Рублёвым». Одни учёные с этим не согласны, другие находят доводы за — в лицах ангелов и даже в составе красок.'
-  - Ряд поделён между мастерами, и почерки у них разные. Но всё собрано по одному стилевому принципу, поэтому пятнадцать праздников читаются снизу как одна лента.
+  - Почерки мастеров ряда сильно различаются, но все иконы объединяет один стилевой принцип. Сегодня «Рождество» стоит на своём месте в соборе, и его можно увидеть в Кремле.
 fakty:
 - id: fakty
   kicker: Десять фактов
@@ -326,7 +326,7 @@ fakty:
       alt: Христос на кресте, слева Богоматерь с жёнами, справа Иоанн и сотник.
       data_source: https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas
       license: общественное достояние (произведение начала XV века, срок охраны истёк)
-      podpis: «Распятие» из правой половины праздничного ряда — той, что Лазарев отдаёт Прохору с Городца. Музеи Московского Кремля.
+      podpis: «Распятие» из того же праздничного ряда. Музеи Московского Кремля.
       credit: 'Иконописцы Благовещенского собора. «Распятие», начало XV века. Хранится: Музеи Московского Кремля, Благовещенский собор. Права: общественное достояние (произведение начала XV века, срок охраны истёк).'
       width: 527
       height: 700
@@ -359,11 +359,11 @@ fakty:
     n: 15
 razdely:
 - posle: story
-  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея иконостаса</div>\n    <h2>Соседи «Рождества» по иконостасу</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Под праздничным рядом стоит деисус — иконы на досках высотой в два метра. Музей называет этот деисус самым древним из сохранившихся. Листайте ряд вбок.</p>\n    <h3>Деисусный ряд</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-spas-v-silah.jpg\" width=\"470\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Христос на престоле в красных и синих сияниях.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Спас в силах»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-bogomater.jpg\" width=\"353\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Богоматерь в тёмном мафории склоняется к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Богоматерь»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-ioann-predtecha.jpg\" width=\"335\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Иоанн Предтеча в милоти обращён к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Иоанн Предтеча»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-gavriil.jpg\" width=\"373\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Архангел с крыльями склоняется к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Архангел Гавриил»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-mihail.jpg\" width=\"391\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Архангел с крыльями склоняется к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Архангел Михаил»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-petr.jpg\" width=\"355\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Апостол Пётр со свитком обращён к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Апостол Пётр»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-pavel.jpg\" width=\"342\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Апостол Павел с книгой обращён к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Апостол Павел»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-vasiliy.jpg\" width=\"313\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Святитель в крестчатом облачении с книгой.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Святитель Василий Великий»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-zlatoust.jpg\" width=\"329\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Святитель в крестчатом облачении с книгой.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Святитель Иоанн Златоуст»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n    </div>\n    <h3>Праздничный ряд и весь иконостас</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-blagoveshchenie.jpg\" width=\"757\" height=\"1000\" loading=\"lazy\" decoding=\"async\" alt=\"Архангел с жезлом подходит к Богоматери, сидящей у высокого здания.\" data-source=\"https://mp3.kreml.ru/entity/OBJECT/9463?avtor=1596&index=5\" data-license=\"общественное достояние (произведение начала XV века, срок охраны истёк)\"><figcaption><b>«Благовещение»</b>, праздничный ряд, начало XV века<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-raspyatie.jpg\" width=\"527\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Христос на кресте, слева Богоматерь с жёнами, справа Иоанн и сотник.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение начала XV века, срок охраны истёк)\"><figcaption><b>«Распятие»</b>, праздничный ряд, начало XV века<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-ikonostas.jpg\" width=\"1200\" height=\"487\" loading=\"lazy\" decoding=\"async\" alt=\"Высокий золочёный иконостас в несколько рядов икон под сводами собора.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (иконы XV–XVIII веков, срок охраны истёк)\"><figcaption><b>«Главный иконостас»</b>, ряды XV–XVIII веков<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n    </div>\n  </div>\n</section>\n"
+  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея иконостаса</div>\n    <h2>Соседи «Рождества» по иконостасу</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Под праздничным рядом стоит деисус — иконы на досках высотой в два метра. Музей называет этот деисус самым древним из сохранившихся. Листайте ряд вбок.</p>\n    <h3>Деисусный ряд</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-spas-v-silah.jpg\" width=\"470\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Христос на престоле в красных и синих сияниях.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Спас в силах»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-bogomater.jpg\" width=\"353\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Богоматерь в тёмном мафории склоняется к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Богоматерь»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-ioann-predtecha.jpg\" width=\"335\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Иоанн Предтеча в милоти обращён к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Иоанн Предтеча»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-gavriil.jpg\" width=\"373\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Архангел Гавриил с крыльями склоняется к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Архангел Гавриил»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-mihail.jpg\" width=\"391\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Архангел Михаил с крыльями склоняется к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Архангел Михаил»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-petr.jpg\" width=\"355\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Апостол Пётр со свитком обращён к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Апостол Пётр»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-pavel.jpg\" width=\"342\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Апостол Павел с книгой обращён к центру ряда.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Апостол Павел»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-vasiliy.jpg\" width=\"313\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Святитель Василий Великий в крестчатом облачении с книгой.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Святитель Василий Великий»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-zlatoust.jpg\" width=\"329\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Святитель Иоанн Златоуст в крестчатом облачении с книгой.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение рубежа XIV–XV веков, срок охраны истёк)\"><figcaption><b>«Святитель Иоанн Златоуст»</b>, деисусный ряд<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n    </div>\n    <h3>Праздничный ряд и весь иконостас</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-blagoveshchenie.jpg\" width=\"757\" height=\"1000\" loading=\"lazy\" decoding=\"async\" alt=\"Архангел с жезлом подходит к Богоматери, сидящей у высокого здания.\" data-source=\"https://mp3.kreml.ru/entity/OBJECT/9463?avtor=1596&index=5\" data-license=\"общественное достояние (произведение начала XV века, срок охраны истёк)\"><figcaption><b>«Благовещение»</b>, праздничный ряд, начало XV века<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-raspyatie.jpg\" width=\"527\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Христос на кресте, слева Богоматерь с жёнами, справа Иоанн и сотник.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (произведение начала XV века, срок охраны истёк)\"><figcaption><b>«Распятие»</b>, праздничный ряд, начало XV века<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-07-ikonostas.jpg\" width=\"1200\" height=\"487\" loading=\"lazy\" decoding=\"async\" alt=\"Высокий золочёный иконостас в несколько рядов икон под сводами собора.\" data-source=\"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas\" data-license=\"общественное достояние (иконы XV–XVIII веков, срок охраны истёк)\"><figcaption><b>«Главный иконостас»</b>, ряды XV–XVIII веков<br><span>Музеи Московского Кремля, Благовещенский собор</span></figcaption></figure>\n    </div>\n  </div>\n</section>\n"
 - posle: fakty
-  html: "<section class=\"block\" id=\"razbor\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Контекст</div>\n    <h2>Иконостас из разных веков</h2>\n    <p>Иконостас Благовещенского собора собран из рядов разного времени. Деисус и праздники — самые древние. Пророческий ряд, вероятно, написан вскоре после пожара 1547 года, а верхний, праотеческий, сложился к началу 70-х годов XVIII века.</p>\n    <h3>Хронология иконы</h3>\n    <ul>\n      <li><b>начало XV века · Москва</b> — написан праздничный ряд с «Рождеством»</li>\n      <li><b>1425–1427 · Троице-Сергиева лавра</b> — в Троицком соборе по тем же прорисям пишут новое «Рождество»</li>\n      <li><b>1547 · Кремль</b> — большой пожар, по летописи деисус собора «погорел»</li>\n      <li><b>середина XVI века · Кремль</b> — над праздниками появляется пророческий ряд</li>\n      <li><b>1918–1920 · Кремль</b> — бригада реставраторов расчищает праздничный ряд</li>\n      <li><b>1980 · Кремль</b> — иконостас разобран и осмотрен</li>\n      <li><b>2010 · ГосНИИР</b> — приборное исследование «Троицы» и сравнение санкиря</li>\n    </ul>\n  </div>\n</section>\n"
+  html: "<section class=\"block\" id=\"razbor\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Контекст</div>\n    <h2>Иконостас из разных веков</h2>\n    <p>Иконостас Благовещенского собора собран из рядов разного времени. Деисус и праздники — самые древние. Пророческий ряд, вероятно, написан вскоре после пожара 1547 года, а верхний, праотеческий, сложился к началу 1770-х годов.</p>\n    <h3>Хронология иконы</h3>\n    <ul>\n      <li><b>начало XV века · Москва</b> — написан праздничный ряд с «Рождеством»</li>\n      <li><b>1425–1427 · Троице-Сергиева лавра</b> — в Троицком соборе по тем же прорисям пишут новое «Рождество»</li>\n      <li><b>1547 · Кремль</b> — большой пожар, по летописи деисус собора «погорел»</li>\n      <li><b>середина XVI века · Кремль</b> — над праздниками появляется пророческий ряд</li>\n      <li><b>1918–1920 · Кремль</b> — бригада реставраторов расчищает праздничный ряд</li>\n      <li><b>1980 · Кремль</b> — иконостас разобран и осмотрен</li>\n      <li><b>2010 · ГосНИИР</b> — реставратор исследует «Троицу» приборами и сравнивает санкирь</li>\n    </ul>\n  </div>\n</section>\n"
 - posle: fakty
-  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n#chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}\n#chat .chip{background:none;border:1px solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}\n#chat .chip:hover{border-color:var(--gold);color:var(--gold)}\n#chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}\n#chatlog .u{color:var(--gold);margin-top:10px}\n#chatlog .a{margin-top:4px}\n#chatrow{display:flex;gap:8px;margin-top:10px}\n#chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}\n#chatgo{background:var(--gold);border:none;color:#000;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Путь иконы</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Пять шагов из жизни праздничного ряда перепутались. Нажимайте их по порядку, от раннего к позднему. Ошибка — и путь начинается заново.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>\n"
+  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n</style>\n    <div class=\"kicker\">Игра иконы</div>\n    <h2>Как рос иконостас</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Пять шагов из истории иконостаса перепутались. Нажимайте их по порядку, от раннего к позднему. Ошибка — и путь начинается заново.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>\n"
 quiz:
   kicker: Проверь себя
   h2: Четыре вопроса зала
@@ -454,8 +454,8 @@ score:
   - - 0
     - Гость дня
 return:
-  q: Розово-красные, малахитово-зелёные, лиловые и золотистые тона праздничного ряда Лазарев сравнил с драгоценностью.
-  a: …драгоценным эмалевым сплавом.
+  q: 'В 1547 году летопись записала: деисус собора «погорел». Что нашли на иконах в 1980 году?'
+  a: …никаких следов огня.
 skripty:
-- js: "(function(){\nvar steps=[\"Начало XV века: мастера пишут «Рождество» для праздничного ряда\", \"1425–1427: в Троицком соборе Лавры повторяют «Рождество» по тем же прорисям\", \"XVII век: праздничные иконы ряда стирают пемзой и переписывают\", \"1918–1920: бригада Грабаря и Чирикова расчищает краски\", \"1980: иконостас разбирают — следов огня нет\"];\nvar order=[0,1,2,3,4],shuf=[0,1,2,3,4],next=0,done=false;\nvar gres=document.getElementById('gres-put');\nfunction buildSort(){\n  shuf=[0,1,2,3,4].sort(function(){return Math.random()-.5;});\n  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n}\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n    next++;\n    if(next===5){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> От мастерской начала XV века до разобранного иконостаса 1980 года.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();\n"
+- js: "(function(){\nvar steps=[\"Рубеж XIV–XV веков: пишут деисус и праздничный ряд с «Рождеством»\", \"1547: большой пожар в Кремле, по летописи деисус «погорел»\", \"Середина XVI века: над праздниками появляется пророческий ряд\", \"Начало 1770-х годов: сверху складывается праотеческий ряд\", \"1980: иконостас разбирают и осматривают доски\"];\nvar order=[0,1,2,3,4],shuf=[0,1,2,3,4],next=0,done=false;\nvar gres=document.getElementById('gres-put');\nfunction buildSort(){\n  shuf=[0,1,2,3,4].sort(function(){return Math.random()-.5;});\n  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n}\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n    next++;\n    if(next===5){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> Ряды иконостаса выросли за четыре века, а древние праздники стоят в нём с самого начала.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();\n"
 proof: {}
