@@ -9,6 +9,12 @@
 //      как в календарных таблицах: 10 дней в XVII в., 11 — с 1700-03-11, 12 — с 1800-03-12, 13 — с 1900-03-13).
 //      Только если поле пустое. Если текст дня сам называет дату «по старому стилю» и она не совпала с расчётом —
 //      не пишет, а показывает (значит, в data_sobytiya, может быть, старый стиль). Брак: brak-stranic п. 34.
+//   3. podpis_varianty — 2–3 варианта подписи к кадру (Р975 п.30, мера 4.3: ИИ пишет с запасом, человек выбирает),
+//      только искусство и изобретения (остальные — заморозка Р783). Из того, что у кадра уже есть: «что, когда»
+//      (podpis_chto/podpis_kogda паспорта), «что + факт» (summary удара, к которому стоит кадр), «что видно» (alt).
+//      Пишутся, только если podpis пуста или это заглушка добора «podpis_chto.» и вариантов ещё нет: подпись,
+//      написанная человеком, и утверждённые дни не трогаются. Помощник переносит в podpis один вариант как есть;
+//      ни один не подошёл — пишет сам и ставит podpis_svoj: true (рецепт museum-page-production).
 // Файл меняется строками на месте: остальное в карточке не переписывается.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -71,6 +77,45 @@ function zamenitRazmery(stroki, src, w, h) {
   return izm;
 }
 
+const VARIANTY_MUZEI = ['iskusstvo', 'izobreteniya'];
+const bezTochki = (t) => String(t ?? '').replace(/\s+/g, ' ').trim().replace(/[.\s]+$/, '');
+const smysl = (t) => bezTochki(t) && bezTochki(t) !== 'net' && !/не указан/i.test(t);
+
+/** 2–3 варианта подписи к кадру o; fakt — summary удара, к которому стоит кадр (или ''). */
+export function variantyPodpisi(o, fakt = '') {
+  const chto = bezTochki(o.podpis_chto);
+  const kogda = smysl(o.podpis_kogda) && !chto.includes(bezTochki(o.podpis_kogda)) ? bezTochki(o.podpis_kogda) : '';
+  const vidno = bezTochki(String(o.alt ?? '').replace(/^Кадр из музейного фонда:\s*/, ''));
+  const v = [
+    smysl(chto) && `${chto}${kogda ? `, ${kogda}` : ''}.`,
+    smysl(chto) && smysl(fakt) && `${chto}. ${bezTochki(fakt)}.`,
+    smysl(vidno) && vidno !== chto && `${vidno}.`,
+  ].filter(Boolean);
+  return [...new Set(v)];
+}
+
+// «podpis_varianty:» — после строки podpis того же объекта, что строка «src: <адрес>» (нет podpis — после src).
+function vstavitVarianty(stroki, src, varianty) {
+  const i = stroki.findIndex((s) => { const m = /^(\s*)(- )?src:\s*['"]?([^'"\s#]+)/.exec(s); return m && m[3] === src; });
+  if (i < 0) return false;
+  const m = /^(\s*)(- )?/.exec(stroki[i]);
+  const otstup = m[1].length + (m[2] ? 2 : 0);
+  let kuda = i;
+  for (const shag of [-1, 1]) {
+    for (let j = i + shag; j >= 0 && j < stroki.length; j += shag) {
+      const s = stroki[j];
+      if (!s.trim()) continue;
+      const ots = s.length - s.trimStart().length;
+      const elem = /^\s*- /.test(s);
+      if (ots < otstup || (ots === otstup - 2 && elem)) break;
+      if (ots === otstup && /^\s*(- )?podpis:/.test(s)) kuda = j;
+    }
+  }
+  const p = ' '.repeat(otstup);
+  stroki.splice(kuda + 1, 0, `${p}podpis_varianty:`, ...varianty.map((t) => `${p}  - ${JSON.stringify(t)}`));
+  return true;
+}
+
 // file — другой путь к карточке (проба заготовки во временной папке, scripts/zagotovka-dnya.mjs --kuda).
 export async function zapolnitDen(muzei, den, file = `src/content/dni-shablon/${muzei}/${den}.yaml`) {
   if (!fs.existsSync(file)) { console.log(`zapolnit-dnya: нет ${file} — заполнять нечего`); return { razmery: 0, staryj: '' }; }
@@ -112,13 +157,30 @@ export async function zapolnitDen(muzei, den, file = `src/content/dni-shablon/${
     }
   }
 
+  // 3. Варианты подписи к кадру.
+  let variantov = 0;
+  if (VARIANTY_MUZEI.includes(muzei)) {
+    const fakty = new Map([...(k.story?.udary ?? []), ...[k.fakty ?? []].flat().flatMap((b) => b?.udary ?? [])]
+      .filter((u) => u?.kadr && typeof u.kadr === 'object').map((u) => [u.kadr, u.summary ?? '']));
+    const bylo = new Set();
+    for (const [o] of kartinkiKartochki(k)) {
+      if (typeof o.src !== 'string' || !o.src || bylo.has(o.src) || o.podpis_varianty) continue;
+      bylo.add(o.src);
+      const podpis = bezTochki(o.podpis);
+      if (podpis && podpis !== bezTochki(o.podpis_chto)) continue; // подпись человека
+      const v = variantyPodpisi(o, fakty.get(o) ?? '');
+      if (v.length < 2) { console.log(`варианты подписи: ${o.src} — данных на ${v.length} вариант, подпись пишет помощник (podpis_svoj: true)`); continue; }
+      if (vstavitVarianty(stroki, o.src, v)) variantov++;
+    }
+  }
+
   const novyj = stroki.join('\n');
   if (novyj !== tekst) {
     YAML.parse(novyj); // карточка осталась YAML
     fs.writeFileSync(file, novyj);
   }
-  console.log(`zapolnit-dnya ${muzei}/${den}: размеров переписано ${razmery}, старый стиль ${staryj || 'не нужен или уже есть'}`);
-  return { razmery, staryj };
+  console.log(`zapolnit-dnya ${muzei}/${den}: размеров переписано ${razmery}, старый стиль ${staryj || 'не нужен или уже есть'}, кадров с вариантами подписи ${variantov}`);
+  return { razmery, staryj, variantov };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

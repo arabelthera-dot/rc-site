@@ -54,12 +54,24 @@
   var raw = 0;
   var earned = {};
 
-  // Р928 п.8: страница с pomnit (шаблон дня искусства) помнит набранное — перезагрузка не начинает день заново.
-  // Хранится {награда: очки} под адресом страницы; повторная игра очков не удваивает (earned тот же).
-  var kluch = cfg.pomnit ? 'rc-schet:' + location.pathname : null;
+  // Р928 п.8, Р975 п.19: страница с pomnit (шаблоны дней искусства и изобретений, полные страницы с data-rc-pomnit
+  // на <html>) помнит набранное до полуночи по часам читателя: вернулся в тот же день — счёт на месте, после полуночи — с нуля.
+  // Ключ — адрес страницы (в нём дата дня) и сегодняшняя дата; {награда: очки}, повторная игра очков не удваивает.
+  var pomnit = cfg.pomnit || document.documentElement.hasAttribute('data-rc-pomnit');
+  var kluch = null;
   var hran = {};
-  if (kluch) {
-    try { hran = JSON.parse(localStorage.getItem(kluch)) || {}; } catch (e) { hran = {}; }
+  if (pomnit) {
+    var t = new Date();
+    var segodnya = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+    var nachalo = 'rc-schet:' + location.pathname;
+    kluch = nachalo + '@' + segodnya;
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) {   // вчерашние итоги этой страницы и бессрочный ключ Р928 — долой
+        var lk = localStorage.key(i);
+        if (lk && lk !== kluch && (lk === nachalo || lk.indexOf(nachalo + '@') === 0)) localStorage.removeItem(lk);
+      }
+      hran = JSON.parse(localStorage.getItem(kluch)) || {};
+    } catch (e) { hran = {}; }
     for (var hk in hran) {
       if (!Object.prototype.hasOwnProperty.call(hran, hk)) continue;
       earned[hk] = true;
