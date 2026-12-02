@@ -33,6 +33,7 @@ const VSE = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.m
 const TOLKO = process.env.PEREVOD_YAZYKI?.split(',').map((c) => c.trim()).filter(Boolean);
 const KODY = TOLKO ? VSE.filter((c) => TOLKO.includes(c)) : VSE;
 const KIR = /[а-яё]/i;
+const RUSSKIE = { uk: /[ыэъё]/i, kk: null }; // у украинского и казахского кириллица своя — ищутся только русские буквы
 // Код языка сайта — BCP 47 с письмом (zh-Hans, п. 145); переводчик знает только основной подтег (zh). Файл строк — под кодом сайта.
 const kodPerevodchika = (code) => code.split('-')[0];
 
@@ -57,7 +58,9 @@ const perevodimoe = (t, ne) => kuski(t, ne).filter((c) => c.p).map((c) => c.t).j
 const sobrat = (kuda, fayl, id, otstup, papka, slova, ne) => {
   for (const { code, kluch, prichina } of ustarevshie(fayl)) if (prichina === 'net-ru') delete fayl[code][kluch];
   const staroe = new Set(ustarevshie(fayl).map((u) => `${u.code} ${u.kluch}`));
-  const bezTermina = (c, k, t) => slova.length > 0 && podskazki(slova, perevodimoe(fayl.ru[k], ne), t, c).length > 0;
+  // Р975 п.2: перевод с оставшейся кириллицей (вне дословных кусков) не годится — ни готовый в файле, ни из памяти
+  const sKirillicey = (c, k, t) => slova.length > 0 && (c in RUSSKIE ? RUSSKIE[c] : KIR)?.test(kuski(fayl.ru[k], ne).filter((x) => !x.p && x.t).map((x) => x.t).sort((a, b) => b.length - a.length).reduce((s, x) => s.replaceAll(x, ' '), t));
+  const bezTermina = (c, k, t) => slova.length > 0 && (podskazki(slova, perevodimoe(fayl.ru[k], ne), t, c).length > 0 || sKirillicey(c, k, t));
   const nado = Object.fromEntries(KODY.map((c) => [c, Object.keys(fayl.ru).filter((k) => !(k in (fayl[c] ?? {})) || staroe.has(`${c} ${k}`) || bezTermina(c, k, fayl[c][k]))]));
   let izPamyati = 0;
   const pisalis = new Set();
@@ -99,10 +102,11 @@ const kuskiTerminov = (x, k, code, zhestko) => kuskiStroki(x, k).flatMap((c) => 
 });
 // одна задача на язык для всех дней — модель грузится один раз
 function perevesti(spisok, zhestko) {
-  const zadachi = KODY.map((code) => ({ code, teksty: dni.flatMap((x) => spisok(x, code).flatMap((k) => kuskiTerminov(x, k, code, zhestko).filter((c) => c.p).map((c) => c.t))) })).filter((z) => z.teksty.length);
+  // язык со строками, но без кусков для модели (строка целиком из терминов) тоже записывается — иначе жёсткий проход его теряет
+  const zadachi = KODY.map((code) => ({ code, teksty: dni.flatMap((x) => spisok(x, code).flatMap((k) => kuskiTerminov(x, k, code, zhestko).filter((c) => c.p).map((c) => c.t))) })).filter((z) => dni.some((x) => spisok(x, z.code).length));
   if (!zadachi.length) return;
-  const vPerevodchik = zadachi.map((z) => ({ ...z, code: kodPerevodchika(z.code) }));
-  const gotovo = JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString());
+  const vPerevodchik = zadachi.filter((z) => z.teksty.length).map((z) => ({ ...z, code: kodPerevodchika(z.code) }));
+  const gotovo = vPerevodchik.length ? JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString()) : {};
   for (const { code } of zadachi) {
     let i = 0;
     for (const x of dni) for (const k of spisok(x, code)) {
@@ -115,21 +119,26 @@ function perevesti(spisok, zhestko) {
     }
   }
 }
-perevesti((x, code) => x.nado[code], false);
-const bezTerminov = new Map(dni.map((x) => [x, Object.fromEntries(KODY.map((code) => [code, x.slova.length
-  ? x.nado[code].filter((k) => podskazki(x.slova, perevodimoe(x.fayl.ru[k], x.ne), x.fayl[code]?.[k] ?? '', code).length) : []]))]));
-perevesti((x, code) => bezTerminov.get(x)[code], true);
 // Р928: машинная проверка языка дня у музея со словарём — что мешает языку считаться готовым
-const RUSSKIE = { uk: /[ыэъё]/i, kk: null };
+// кириллица в переводе вне дословных кусков (теги, шифры); дословные вычёркиваются длинные первыми: кусок «"» иначе ломает тег
+const kirillicaVPerevode = (x, k, code) => {
+  const t = x.fayl[code]?.[k] ?? '';
+  const bezDoslovnyh = kuskiStroki(x, k).filter((c) => !c.p && c.t).map((c) => c.t).sort((a, b) => b.length - a.length).reduce((s, c) => s.replaceAll(c, ' '), t);
+  const kir = code in RUSSKIE ? RUSSKIE[code] : KIR;
+  return !!kir?.test(bezDoslovnyh);
+};
+perevesti((x, code) => x.nado[code], false);
+// Р975 п.2: второй, жёсткий проход берёт и строки с оставшейся кириллицей — модель оставила русское слово, а термины словаря
+// в нём (название журнала, музея) жёстким куском выходят дословно; раньше такие строки уходили «не готов» без второй попытки
+const bezTerminov = new Map(dni.map((x) => [x, Object.fromEntries(KODY.map((code) => [code, x.slova.length
+  ? x.nado[code].filter((k) => podskazki(x.slova, perevodimoe(x.fayl.ru[k], x.ne), x.fayl[code]?.[k] ?? '', code).length || kirillicaVPerevode(x, k, code)) : []]))]));
+perevesti((x, code) => bezTerminov.get(x)[code], true);
 function pomehi(x, code) {
   const out = { pustye: [], kirillica: [], terminy: [] };
   for (const [k, ru] of Object.entries(x.fayl.ru)) {
     const t = x.fayl[code]?.[k] ?? '';
     if (ru.trim() && !t.trim()) { out.pustye.push(k); continue; }
-    // дословные куски (теги, шифры) вычёркиваются длинные первыми: кусок «"» иначе ломает тег, в котором он стоит
-    const bezDoslovnyh = kuskiStroki(x, k).filter((c) => !c.p && c.t).map((c) => c.t).sort((a, b) => b.length - a.length).reduce((s, c) => s.replaceAll(c, ' '), t);
-    const kir = code in RUSSKIE ? RUSSKIE[code] : KIR;
-    if (kir?.test(bezDoslovnyh)) out.kirillica.push(k);
+    if (kirillicaVPerevode(x, k, code)) out.kirillica.push(k);
     if (podskazki(x.slova, perevodimoe(ru, x.ne), t, code).length) out.terminy.push(k);
   }
   return out;
