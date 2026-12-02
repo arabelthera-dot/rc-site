@@ -13,6 +13,8 @@
 const VKLYUCHENO = true;
 export const lichnyySledOn = (env = process.env) => VKLYUCHENO || env.PUBLIC_LICHNYY_SLED === '1';
 
+import { stroka } from './yazyki.mjs';
+
 const MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const a = (href, t) => `<a href="${e(href)}" rel="noopener" target="_blank">${t}</a>`;
@@ -56,55 +58,58 @@ export function mestaPodlinnika(d) {
 const karta = (m) => `https://yandex.ru/maps/?text=${encodeURIComponent([m.muzej, m.gorod].filter(Boolean).join(', '))}`;
 
 // п.24 + п.23: блок «Где увидеть вживую». Без хранителя — блока нет (выдуманный адрес — брак). Личная часть видна только со скриптом.
-export function vzhivuyuHtml(d) {
+export function vzhivuyuHtml(d, code = 'ru') {
+  const S = (k) => e(stroka(code, k));
   const mesta = mestaPodlinnika(d);
   if (!mesta.length) return '';
   const li = mesta.map((m) => {
-    const ss = [m.kartina && a(m.kartina, 'картина на сайте музея'), m.sajt && a(m.sajt, 'сайт музея'), m.goskatalog && a(m.goskatalog, 'запись в Госкаталоге'),
-      a(karta(m), 'адрес и дорога на карте')].filter(Boolean);
+    const ss = [m.kartina && a(m.kartina, S('lsKartinaNaSajte')), m.sajt && a(m.sajt, S('lsSajtMuzeya')), m.goskatalog && a(m.goskatalog, S('lsZapisGoskatalog')),
+      a(karta(m), S('lsAdresKarta'))].filter(Boolean);
     return `      <li class="ls-mesto"><b>${e(m.muzej)}</b>${m.gorod ? `, ${e(m.gorod)}` : ''}${m.zal ? ` · ${e(m.zal)}` : ''}`
       + `<span class="ls-chto">${e(m.chto)}</span><span class="ls-ssylki">${ss.join(' · ')}</span></li>`;
   }).join('\n');
   return `
 <section class="block" id="vzhivuyu">
   <div class="wrap">
-    <div class="kicker">Где увидеть вживую</div>
-    <h2>Подлинник висит в музее — туда можно прийти</h2>
+    <div class="kicker">${S('lsVzhivuyuKicker')}</div>
+    <h2>${S('lsVzhivuyuH2')}</h2>
     <ul class="ls-mesta">
 ${li}
     </ul>
     <div class="ls-moyo" hidden>
-      <button type="button" class="btn ghost ls-videl" aria-pressed="false">Я видел подлинник</button>
-      <label class="ls-zametka-l" for="ls-zametka">Моя заметка о картине</label>
+      <button type="button" class="btn ghost ls-videl" aria-pressed="false">${S('lsVidel')}</button>
+      <label class="ls-zametka-l" for="ls-zametka">${S('lsZametka')}</label>
       <textarea id="ls-zametka" class="ls-zametka" rows="3" maxlength="1000"></textarea>
-      <p class="ls-status" role="status" aria-live="polite">Отметка и заметка хранятся только в этом браузере.</p>
-      <p class="ls-kollekciya">Моя коллекция пока пуста: отметьте подлинник, который видели вживую.</p>
+      <p class="ls-status" role="status" aria-live="polite">${S('lsHranyatsya')}</p>
+      <p class="ls-kollekciya">${S('lsKollekciyaPusta')}</p>
     </div>
   </div>
 </section>`;
 }
 
 // п.22: блок «Обои дня». Кадры: вся картина, главное (середина золотых точек) и до четырёх деталей по точкам зума.
-export function oboiHtml(d) {
-  const kadry = [{ t: 'Вся картина', v: 'vsya' }, { t: 'Главное', v: 'glavnoe' },
+export function oboiHtml(d, code = 'ru') {
+  const S = (k) => e(stroka(code, k));
+  const kadry = [{ t: stroka(code, 'lsVsyaKartina'), v: 'vsya' }, { t: stroka(code, 'lsGlavnoe'), v: 'glavnoe' },
     ...(d.zum?.sparks ?? []).slice(0, 4).map((s, i) => ({ t: s.t, v: `t${i}` }))];
   return `
 <section class="block" id="oboi" hidden>
   <div class="wrap">
-    <div class="kicker">Обои дня</div>
-    <h2>Картина дня — на экран телефона</h2>
-    <p class="ls-lead">Машина кадрирует полотно под размер экрана. На обоях только живопись, без надписей.</p>
-    <div class="ls-kadry" role="group" aria-label="Что поставить на экран">${kadry.map((k, i) => `<button type="button" class="btn ghost" data-kadr="${k.v}" aria-pressed="${i ? 'false' : 'true'}">${e(k.t)}</button>`).join('')}</div>
-    <canvas class="ls-oboi" width="390" height="844" role="img" aria-label="${e(`Обои: ${chtoKartina(d.oblozhka)}`)}"></canvas>
-    <div class="ls-knopki"><a class="btn gold ls-sohranit" download="oboi-${d.muzei}-${d.key}.jpg" href="#">Сохранить обои</a><button type="button" class="btn ghost ls-podelitsya" hidden>Отправить на телефон</button></div>
+    <div class="kicker">${S('lsOboiKicker')}</div>
+    <h2>${S('lsOboiH2')}</h2>
+    <p class="ls-lead">${S('lsOboiLead')}</p>
+    <div class="ls-kadry" role="group" aria-label="${S('lsChtoNaEkran')}">${kadry.map((k, i) => `<button type="button" class="btn ghost" data-kadr="${k.v}" aria-pressed="${i ? 'false' : 'true'}">${e(k.t)}</button>`).join('')}</div>
+    <canvas class="ls-oboi" width="390" height="844" role="img" aria-label="${e(`${stroka(code, 'lsOboiAria')}${chtoKartina(d.oblozhka)}`)}"></canvas>
+    <div class="ls-knopki"><a class="btn gold ls-sohranit" download="oboi-${d.muzei}-${d.key}.jpg" href="#">${S('lsSohranit')}</a><button type="button" class="btn ghost ls-podelitsya" hidden>${S('lsNaTelefon')}</button></div>
   </div>
 </section>`;
 }
 
 // Данные для скрипта: холст (зум, иначе обложка), что за картина, где висит, точки для кадров, дата словами.
-export function kartinaDannye(d) {
+export function kartinaDannye(d, code = 'ru') {
   const h = d.zum ?? d.oblozhka;
   const t = (d.zum?.sparks ?? []).map((s) => [s.x, s.y]);
-  return JSON.stringify({ klyuch: `${d.muzei}/${d.key}`, den: `${parseInt(d.key.slice(3))} ${MES[parseInt(d.key.slice(0, 2)) - 1]}`,
+  return JSON.stringify({ klyuch: `${d.muzei}/${d.key}`, den: code === 'ru' ? `${parseInt(d.key.slice(3))} ${MES[parseInt(d.key.slice(0, 2)) - 1]}`
+      : new Intl.DateTimeFormat(code, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(2001, parseInt(d.key.slice(0, 2)) - 1, parseInt(d.key.slice(3)))),
     src: h.src, w: h.width, h: h.height, chto: chtoKartina(d.oblozhka), muzej: mestaPodlinnika(d)[0]?.muzej ?? '', tochki: t }).replace(/</g, '\\u003c');
 }

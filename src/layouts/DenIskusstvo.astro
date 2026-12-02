@@ -14,14 +14,15 @@ import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
 import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
-import { titleVkladki } from '../lib/title-vkladki.mjs';
+import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
+import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, stroka, hreflangi, poUmolchaniyu } from '../lib/yazyki.mjs';
-import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
+import { yazyk, razobratPut, stroka, poUmolchaniyu } from '../lib/yazyki.mjs';
+import YazykiGolova from '../components/den/YazykiGolova.astro';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
@@ -34,33 +35,38 @@ import { raskraskaDnya } from '../lib/raskraska.mjs';
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
 import { kartinaLd } from '../lib/razmetka.mjs';
+import { avtorLd, galereyaLd } from '../lib/kartina-ld.mjs';
 import { redakciyaLd, zhurnal } from '../lib/redakciya.mjs';
 // Раскраска (Р909 п.19): блок есть, только если scripts/raskraska.py собрал её из скана дня; PUBLIC_RASKRASKA=1 — включить (по умолчанию выключено).
 const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
 const lang = yazyk(razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code);
 // Р928: переведённый день лежит на /<код>/muzei/<музей>/den/ММ-ДД/ — общие файлы музея берутся с русского адреса;
-// у русского вывода приставка прежняя «../../». Пометки hreflang — русский, готовые языки дня (_gotovo) и x-default.
+// у русского вывода приставка прежняя «../../». Пометки hreflang, og:locale и manifest — общий компонент den/YazykiGolova.astro.
 const K = lang.code === poUmolchaniyu ? '../../' : `../../../../../muzei/${d.muzei}/`;
-const yazykiSsylki = hreflangi(Astro.url.pathname, import.meta.env.BASE_URL, Astro.site, (put) => estPerevod(d.muzei, d.key, razobratPut(put, import.meta.env.BASE_URL).code));
 const s = (k: string) => stroka(lang.code, k);
 // Картина дня в разметке (Р937): VisualArtwork/Painting по обложке, Article — о ней (about по @id).
-const kartina = kartinaLd({ oblozhka: d.oblozhka, url: d.head.canonical, absolyut: (src: string) => new URL(src.replace(/^\//, ''), new URL(import.meta.env.BASE_URL, Astro.site)).href });
+// Автор — с годами жизни (словарь lyudi), картины галереи и сравнения — тоже VisualArtwork, Article их упоминает (p3-schema-org).
+const absolyutKadr = (src: string) => new URL(src.replace(/^\//, ''), new URL(import.meta.env.BASE_URL, Astro.site)).href;
+const kartina = kartinaLd({ oblozhka: d.oblozhka, url: d.head.canonical, absolyut: absolyutKadr, avtor: avtorLd, inLanguage: lang.code });
+const galereya = galereyaLd({ figures: d.figures, sravnenie: d.sravnenie, oblozhka: d.oblozhka, url: d.head.canonical, absolyut: absolyutKadr, inLanguage: lang.code });
 // Article без image, author и дат Google в карточку статьи не берёт: обложка, редакция (как в Base) и даты журнала дня.
 const zhLd = zhurnal(d.muzei, d.key);
 const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] }, image: kartina.image } : {}),
+  ...(galereya.length ? { mentions: galereya.map((g) => ({ '@id': g['@id'] })) } : {}),
   author: d.head.ld.author ?? redakciyaLd(new URL(import.meta.env.BASE_URL, Astro.site).href),
   ...(zhLd ? { datePublished: d.head.ld.datePublished ?? zhLd.published, dateModified: d.head.ld.dateModified ?? zhLd.modified } : {}) };
-const tiflo = tifloDnya(d);
+const tiflo = tifloDnya(d, lang.code);
 const vspomni = vspomniOn();
-const uch = uchitelyuOn() ? uchitelyuDnya(d) : null;
+const uch = uchitelyuOn() ? uchitelyuDnya(d, lang.code) : null;
 // Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
 const sled = lichnyySledOn();
 // Р928 п.8: «Моя коллекция» — кнопкой у героя, ведёт к блоку «Где увидеть вживую» (там отметка и список), если блок есть.
 const kolVid = sled && Boolean(vzhivuyuHtml(d));
 const rolik = rolikRyadom(d.video, d.muzei);
-const muzeyName = museum.title_ru;
-const DEVIZ = museum.slogan_ru || museum.promise_ru;
+// Не русская страница — имя и девиз музея из словаря (muzeyImya-/muzeyDeviz-<музей>), нет перевода — как в museums.json.
+const muzeyName = (lang.code !== 'ru' && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
+const DEVIZ = (lang.code !== 'ru' && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru || museum.promise_ru;
 const ru = lang.code === poUmolchaniyu;
 const adresDnya = d.head.og.url || `${SAYT}/muzei/${d.muzei}/den/${d.key}/`;
 const soc = ru && vklyucheno('podelitsyaSoc', d.muzei) ? podelitsya({ url: adresDnya, title: d.head.og.title || d.lead.h1, image: d.head.og.image }) : null;
@@ -78,22 +84,27 @@ const den = !usl ? dm(d.key) : ds && ds.slice(5) !== d.key && ds.startsWith(`${d
 const sobytie = d.head.sobytie?.replace(new RegExp(`(?:,\\s*| \\()${d.head.god}(?:–\\d{4})?\\)?$`), '');
 const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
-const title = kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
+// Р975 п.12: день с датой события — «1 января в истории России: <хук>» (src/lib/title-vkladki.mjs); og:title прежний.
+// Без даты (условная, Р831) или без хука — как было.
+const title = den && d.lead?.hook ? titleIstorii(s('denVIstorii').replace('{d}', den.trim()), d.lead.hook)
+  : kogda ? titleVkladki(kogda, muzeyName, lang.code === 'ru' ? undefined : s('portalImya')) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
+// Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
+const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site, base: import.meta.env.BASE_URL });
 // Игра «найди деталь» (2D, по имени): самодостаточный <section id="games"> из src/data/igry/iskusstvo/<imya>.html,
 // скрипт public/muzei/iskusstvo/igry/<imya>.js. Нет imya — нет блока (игра ещё не собрана).
 const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.muzei}/${d.igra.imya}.html`, 'utf8').replace(/\n$/, '') } : null;
 // «Итог дня»: игра на странице баллов пока не даёт (2D-игра без mehanika) — текст без игры (Р831).
-const itog = itogDnya(d.result, ballyZaIgru(d));
+const itog = itogDnya(d.result, ballyZaIgru(d), true, lang.code);
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
-const dm2 = dveMinuty(d, { bez });
+const dm2 = dveMinuty(d, { bez, code: lang.code });
 const faktyBloki = [d.fakty ?? []].flat();
 const kal = d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') };
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
 // Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
 const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
-const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b)), d.ne_perevodit);
+const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b), lang.code), d.ne_perevodit);
 // Пункт «Порядка» с ответом ставки: до ответа размыт хвост после тире (событие узнаётся, ответ — нет), без тире — весь пункт.
 const porT = (t) => {
   if (!d.stavka || !nazyvaetOtvet(t, d.stavka)) return t;
@@ -115,7 +126,7 @@ const rsk = raskraskaDnya(d);
 // цифра на краске — белая на тёмной, тёмная на светлой (яркость по ITU-R BT.601)
 const tyomnaya = (h: string) => 0.299 * parseInt(h.slice(1, 3), 16) + 0.587 * parseInt(h.slice(3, 5), 16) + 0.114 * parseInt(h.slice(5, 7), 16) < 140;
 const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
-const pzU = pz && urovniPazla(pz); // три уровня пазла (Р909 п.20) — машиной из setka и h2
+const pzU = pz && urovniPazla(pz, lang.code); // три уровня пазла (Р909 п.20) — машиной из setka и h2
 // «Собрать вместе» (Р909 п.21): ход пазла — ссылкой другу, без сервера; PUBLIC_PAZL_VMESTE=1 — включить (по умолчанию выключено, Р921)
 const pzVm = pz && process.env.PUBLIC_PAZL_VMESTE !== '0';
 // Ярус 2 (Р889): M-136 судьба героя (sudba); шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
@@ -161,7 +172,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 <meta name="description" content={d.head.description}>
 <link rel="canonical" href={d.head.canonical}>
-{yazykiSsylki.length > 2 && yazykiSsylki.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href}>)}
+<YazykiGolova d={d} />
 <meta property="og:type" content={d.head.og.type}>
 <meta property="og:site_name" content={d.head.og.site_name}>
 <meta property="og:title" content={ogTitle}>
@@ -169,13 +180,13 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <meta property="og:url" content={d.head.og.url}>{d.head.og.image && <meta property="og:image" content={d.head.og.image}>}
 <script type="application/ld+json" is:inline set:html={json(ldStatya)}></script>
 {kartina && <script type="application/ld+json" is:inline set:html={json(kartina)}></script>}
+{galereya.length > 0 && <script type="application/ld+json" is:inline set:html={json(galereya)}></script>}
+{rolikLdUzel && <script type="application/ld+json" is:inline set:html={json(rolikLdUzel)}></script>}
 <link rel="stylesheet" href={K + 'assets/fakty-dnya.css'}>
 {(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href={K + 'assets/iskusstvo-zoom.css'}>}
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
-{pwa && <link rel="manifest" href={K + 'manifest.webmanifest'}>}
-{pwa && <meta name="theme-color" content="#060d18">}
 </head>
 <body>
 
@@ -204,7 +215,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <div class="scene-cap"><Fragment set:html={podpisHtml(o)} /></div>
     <span class="scene-hint">{o.hint}</span>
   </div>
-</figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o)} />}
+</figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o, lang.code)} />}
 </figure>)}
 {tiflo && (<div class="wrap"><details class="deepd" id="tiflo" style="margin-top:14px"><summary>{s('iskTiflo')}</summary>
   {tiflo.mp3 && <audio controls preload="none" src={tiflo.mp3} aria-label={s('iskTifloAudio')} style="width:100%;margin:10px 0"></audio>}
@@ -222,7 +233,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <div class="hero-btns">
       <button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>
       {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}
-      {kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">Моя коллекция</a>}
+      {kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">{s('diMoyaKollekciya')}</a>}
     </div>
   </div>
 </header>
@@ -283,7 +294,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <div class="kicker">{d.story.kicker}</div>
     <h2>{d.story.h2}</h2>
     {d.story.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.story.intro} /></p>}
-    {d.story.udary && <Fragment set:html={nePerevodit(udaryHtml(d.story.udary), d.ne_perevodit)} />}
+    {d.story.udary && <Fragment set:html={nePerevodit(udaryHtml(d.story.udary, lang.code), d.ne_perevodit)} />}
     {d.story.abzacy && <Fragment set:html={d.story.abzacy.map((a) => (/^\s*</.test(a) ? a : `<p>${a}</p>`)).join('\n    ')} />}
   </div>
 </section>{st && (<section class="block" id="stavka-sverka" hidden><div class="wrap">
@@ -314,7 +325,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <p style="color:var(--muted);margin-top:0"><Fragment set:html={d.lead.hook} /></p>
     <video controls playsinline preload="none" data-poster={rolik.poster} data-rc-video={d.video.klyuch} data-rc-format={d.video.format} style="width:100%;aspect-ratio:16/9;background:#050c18;border-radius:14px;display:block;box-shadow:0 8px 40px rgba(0,0,0,.5)">
       <source src={rolik.mp4} type="video/mp4">
-      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang="ru" label="Русский">}
+      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang="ru" label={s('diSubtitryRusskie')}>}
       {rolik.subtitryYazyki.map((y) => <track kind="subtitles" src={y.src} srclang={y.code} label={y.name} default={y.code === lang.code}>)}
       {s('denVideoNet')}
     </video>
@@ -389,23 +400,23 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>
 </section>)}<Fragment set:html={posle('igra')} />
 {rsk && (<section class="block" id="raskraska"><div class="wrap">
-  <div class="kicker">Раскраска</div>
-  <h2>Раскрась картину сам</h2>
-  <p style="color:var(--muted);max-width:62ch">Машина разделила картину на области и взяла из неё 8 главных красок. Выбери краску и нажми на область. Цифра в области — краска, которой её писал художник.</p>
-  <div class="rsk-palitra" role="radiogroup" aria-label="Краски картины">{rsk.palitra.map((c, i) => <button type="button" role="radio" class={tyomnaya(c) ? 'rsk-kraska tyomnaya' : 'rsk-kraska'} style={`--c:${c}`} data-i={i} aria-checked={i === 0 ? 'true' : 'false'} aria-label={`Краска ${i + 1}`}>{i + 1}</button>)}</div>
-  <div class="rsk-ramka"><div class="rsk-vnutri"><canvas id="rsk-holst" width={rsk.w} height={rsk.h} aria-label="Раскраска: нажми на область, чтобы залить её выбранной краской"></canvas><img id="rsk-podlinnik" hidden data-src={d.zum?.src || d.oblozhka.src} alt="Картина целиком, как у художника"></div></div>
+  <div class="kicker">{s('diRskKicker')}</div>
+  <h2>{s('diRskH2')}</h2>
+  <p style="color:var(--muted);max-width:62ch">{s('diRskPoyasnenie')}</p>
+  <div class="rsk-palitra" role="radiogroup" aria-label={s('diRskPalitra')}>{rsk.palitra.map((c, i) => <button type="button" role="radio" class={tyomnaya(c) ? 'rsk-kraska tyomnaya' : 'rsk-kraska'} style={`--c:${c}`} data-i={i} aria-checked={i === 0 ? 'true' : 'false'} aria-label={`${s('diRskKraska')} ${i + 1}`}>{i + 1}</button>)}</div>
+  <div class="rsk-ramka"><div class="rsk-vnutri"><canvas id="rsk-holst" width={rsk.w} height={rsk.h} aria-label={s('diRskHolst')}></canvas><img id="rsk-podlinnik" hidden data-src={d.zum?.src || d.oblozhka.src} alt={s('diRskPodlinnik')}></div></div>
   <div class="rsk-knopki">
-    <button type="button" class="btn ghost" id="rsk-krupno" aria-pressed="false">Крупнее</button>
-    <button type="button" class="btn ghost" id="rsk-nomera" aria-pressed="true">Цифры</button>
-    <button type="button" class="btn ghost" id="rsk-podsmotret" aria-pressed="false">Подсмотреть картину</button>
-    <button type="button" class="btn ghost" id="rsk-hudozhnik">Как у художника</button>
-    <button type="button" class="btn ghost" id="rsk-snachala">Сначала</button>
-    <button type="button" class="btn gold" id="rsk-sohranit">Сохранить картинку</button>
+    <button type="button" class="btn ghost" id="rsk-krupno" aria-pressed="false">{s('diRskKrupnee')}</button>
+    <button type="button" class="btn ghost" id="rsk-nomera" aria-pressed="true">{s('diRskCifry')}</button>
+    <button type="button" class="btn ghost" id="rsk-podsmotret" aria-pressed="false">{s('diRskPodsmotret')}</button>
+    <button type="button" class="btn ghost" id="rsk-hudozhnik">{s('diRskHudozhnik')}</button>
+    <button type="button" class="btn ghost" id="rsk-snachala">{s('diRskSnachala')}</button>
+    <button type="button" class="btn gold" id="rsk-sohranit">{s('diRskSohranit')}</button>
   </div>
   <p id="rsk-schet" role="status" aria-live="polite"></p>
 </div></section>)}
 
-{d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">
@@ -423,33 +434,33 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <h2 style="margin-bottom:6px">{d.result.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={itog.intro} /></p>
     <div class="day-result">
-      <div class="dr-score" id="dayTxt">{schetNol(d)}</div>
+      <div class="dr-score" id="dayTxt">{schetNol(d, lang.code)}</div>
       <div class="dr-bar"><i id="dayBar" style="width:0%"></i></div>
       <div class="dr-note"><Fragment set:html={itog.note} /></div>
     </div>
   </div>
 </section>}<Fragment set:html={posle('result')} />
 {(soc || snimok) && (<section class="block" id="podelitsya"><div class="wrap">
-  <div class="kicker">Поделиться</div>
-  <h2>Покажите картину друзьям</h2>
+  <div class="kicker">{s('diPodelitsyaKicker')}</div>
+  <h2>{s('diPodelitsyaH2')}</h2>
   {soc && <p style="display:flex;flex-wrap:wrap;gap:8px">{soc.map((x) => <a class="btn ghost" style="text-decoration:none" href={x.href} target="_blank" rel="noopener" data-soc={x.id}>{x.label}</a>)}</p>}
   {snimok && (<div id="skachat" style="margin-top:18px;max-width:62ch">
-    <p><a class="btn gold" style="display:inline-block;text-decoration:none" href={snimok.href} download={snimok.imya}>Скачать снимок картины{snimok.width && snimok.height ? ` · ${snimok.width}×${snimok.height}` : ''}</a></p>
-    <p style="color:var(--muted)">Картина в общественном достоянии. Подпись при показе: <span id="skachat-podpis">{snimok.podpis}</span></p>
+    <p><a class="btn gold" style="display:inline-block;text-decoration:none" href={snimok.href} download={snimok.imya}>{s('diSkachatSnimok')}{snimok.width && snimok.height ? ` · ${snimok.width}×${snimok.height}` : ''}</a></p>
+    <p style="color:var(--muted)">{s('diObshcheeDostoyanie')} <span id="skachat-podpis">{snimok.podpis}</span></p>
   </div>)}
 </div></section>)}
 {uch && (<section class="block" id="uchitelyu"><div class="wrap">
-  <div class="kicker">Учителю</div>
-  <h2>Урок на 45 минут: {d.lead.h1}</h2>
-  <p style="color:var(--muted);max-width:62ch">Возраст — {uch.vozrast.klassy}, {uch.vozrast.let}. Нужны экран и эта страница; всё, что ниже, — из материалов дня.{uch.vozrast.zametka && ` ${uch.vozrast.zametka}`}</p>
-  <h3>Три вопроса классу</h3>
-  <ol class="udary">{uch.voprosy.map((v) => <li><details><summary><span>{v.q}<span class="more-lbl"><span class="o">Ответ для учителя</span><span class="c">Свернуть</span></span></span></summary>
-    <div class="det">{v.varianty && <p>Варианты: {v.varianty.join(' · ')}.</p>}<p>{v.otvet}</p></div></details></li>)}</ol>
-  <h3>План урока</h3>
-  <ol class="uch-plan" style="max-width:62ch;padding-left:1.2em">{uch.plan.map((x) => <li style="margin:.6em 0"><b>{x.s}–{x.po} мин · {x.etap} · {x.t}.</b> {x.chto}{x.citata && <blockquote class="fakt-otryvok">{x.citata}</blockquote>}{x.spisok && <ul>{x.spisok.map((f) => <li>{f}</li>)}</ul>}</li>)}</ol>
+  <div class="kicker">{s('diUchKicker')}</div>
+  <h2>{s('diUchH2')} {d.lead.h1}</h2>
+  <p style="color:var(--muted);max-width:62ch">{s('diUchVozrast')} {uch.vozrast.klassy}, {uch.vozrast.let}. {s('diUchNuzhno')}{uch.vozrast.zametka && ` ${uch.vozrast.zametka}`}</p>
+  <h3>{s('diUchVoprosy')}</h3>
+  <ol class="udary">{uch.voprosy.map((v) => <li><details><summary><span>{v.q}<span class="more-lbl"><span class="o">{s('diUchOtvet')}</span><span class="c">{s('svernut')}</span></span></span></summary>
+    <div class="det">{v.varianty && <p>{s('diUchVarianty')} {v.varianty.join(' · ')}.</p>}<p>{v.otvet}</p></div></details></li>)}</ol>
+  <h3>{s('diUchPlan')}</h3>
+  <ol class="uch-plan" style="max-width:62ch;padding-left:1.2em">{uch.plan.map((x) => <li style="margin:.6em 0"><b>{x.s}–{x.po} {s('diUchMin')} · {x.etap} · {x.t}.</b> {x.chto}{x.citata && <blockquote class="fakt-otryvok">{x.citata}</blockquote>}{x.spisok && <ul>{x.spisok.map((f) => <li>{f}</li>)}</ul>}</li>)}</ol>
 </div></section>)}
 
-{sled && <Fragment set:html={vzhivuyuHtml(d) + oboiHtml(d)} />}
+{sled && <Fragment set:html={vzhivuyuHtml(d, lang.code) + oboiHtml(d, lang.code)} />}
 <Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
 <DenGlossariy d={d} />
 <section class="block" id="sources">
@@ -463,13 +474,13 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </section><Fragment set:html={posle('sources')} />
 
 {estSvyazi && (<section class="block" id="svyazi"><div class="wrap">
-  <div class="kicker">Связи картин</div>
-  <h2>Что посмотреть в другие дни</h2>
-  {svz.hudozhnik && (<div><h3>{svz.hudozhnik.imya}: ещё картины</h3>
+  <div class="kicker">{s('diSvyaziKicker')}</div>
+  <h2>{s('diSvyaziH2')}</h2>
+  {svz.hudozhnik && (<div><h3>{svz.hudozhnik.imya}: {s('diSvyaziEshche')}</h3>
     <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{svz.hudozhnik.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>)}
-  {svz.temy.map((tm) => (<div><h3>{tm.nazvanie}: та же тема в другие дни</h3>
+  {svz.temy.map((tm) => (<div><h3>{tm.nazvanie}: {s('diSvyaziTema')}</h3>
     <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{tm.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>))}
-  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={`${K}arhiv/`}>Все картины года и поиск по художнику</a></p>}
+  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={`${K}arhiv/`}>{s('diSvyaziArhiv')}</a></p>}
 </div></section>)}
 <section class="block" id="calendar">
   <div class="wrap">
@@ -484,37 +495,37 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="wrap">
     <div class="kd-kicker">{s('kudaDalshe')}</div>
     <h2>{s('muzeyProdolzhaetsya')}</h2>
-    <Fragment set:html={kudaHtml(d.kuda, muzeyName, s('iskKudaVse'))} />
+    <Fragment set:html={kudaHtml(d.kuda, muzeyName, s('iskKudaVse'), lang.code)} />
   </div>
 </section><Fragment set:html={posle('kuda-dalshe')} />
 
 {/* Р928 п.10.5: установка на телефон и напоминание «картина дня» — флаг pwaMuzeya. Напоминание по согласию:
     разрешение браузера → работник K/sw.js → Periodic Background Sync; на сервер ничего не уходит (push-подписок нет). */}
 {pwa && (<section class="block" id="na-telefon"><div class="wrap">
-  <h2 style="margin-bottom:6px">Картина дня на телефоне</h2>
-  <p style="color:var(--muted);margin-top:0;max-width:62ch">Музей можно поставить на экран телефона как приложение и, если хотите, получать раз в день напоминание о новой картине. Всё хранится только в вашем браузере — на наш сервер ничего не уходит.</p>
+  <h2 style="margin-bottom:6px">{s('diPwaH2')}</h2>
+  <p style="color:var(--muted);margin-top:0;max-width:62ch">{s('diPwaPoyasnenie')}</p>
   <p style="display:flex;flex-wrap:wrap;gap:8px">
-    <button type="button" class="btn gold" id="pwa-ustanovit" hidden>Установить на телефон</button>
-    <button type="button" class="btn ghost" id="pwa-napominat">Напоминать каждый день</button>
-    <button type="button" class="btn ghost" id="pwa-ne-napominat" hidden>Не напоминать</button>
+    <button type="button" class="btn gold" id="pwa-ustanovit" hidden>{s('diPwaUstanovit')}</button>
+    <button type="button" class="btn ghost" id="pwa-napominat">{s('diPwaNapominat')}</button>
+    <button type="button" class="btn ghost" id="pwa-ne-napominat" hidden>{s('diPwaNeNapominat')}</button>
   </p>
-  <p id="pwa-ios" hidden style="color:var(--muted)">На iPhone: кнопка «Поделиться» в Safari → «На экран „Домой“».</p>
+  <p id="pwa-ios" hidden style="color:var(--muted)">{s('diPwaIos')}</p>
   <p id="pwa-soobshchenie" aria-live="polite" style="color:var(--muted)"></p>
-  <script is:inline define:vars={{ oblast: K }}>(function(){var D=document,u=D.getElementById('pwa-ustanovit'),n=D.getElementById('pwa-napominat'),x=D.getElementById('pwa-ne-napominat'),m=D.getElementById('pwa-soobshchenie'),zapros=null;
+  <script is:inline define:vars={{ oblast: K, M: { vkl: s('diPwaVklyucheno'), neUmeet: s('diPwaNeUmeet'), bezRazr: s('diPwaBezRazresheniya'), neBudit: s('diPwaNeBudit'), snachala: s('diPwaSnachalaUstanovite'), neVyshlo: s('diPwaNeVyshlo'), vykl: s('diPwaVyklyucheno') } }}>(function(){var D=document,u=D.getElementById('pwa-ustanovit'),n=D.getElementById('pwa-napominat'),x=D.getElementById('pwa-ne-napominat'),m=D.getElementById('pwa-soobshchenie'),zapros=null;
   function say(t){m.textContent=t;}
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();zapros=e;u.hidden=false;});
   u.addEventListener('click',function(){if(!zapros)return;zapros.prompt();zapros.userChoice.then(function(){zapros=null;u.hidden=true;});});
   if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)D.getElementById('pwa-ios').hidden=false;
   var est='serviceWorker' in navigator&&'Notification' in window;
-  function sostoyanie(){if(!est)return;navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r||!r.periodicSync)return;r.periodicSync.getTags().then(function(t){var on=t.indexOf('kartina-dnya')>=0;n.hidden=on;x.hidden=!on;if(on)say('Напоминание включено: раз в день, когда телефон в сети.');});});}
-  n.addEventListener('click',function(){if(!est){say('Этот браузер не умеет напоминать. Картина дня всё равно ждёт вас здесь каждый день.');return;}
-    Notification.requestPermission().then(function(p){if(p!=='granted'){say('Без разрешения на уведомления напомнить не получится — ничего не включено.');return;}
+  function sostoyanie(){if(!est)return;navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r||!r.periodicSync)return;r.periodicSync.getTags().then(function(t){var on=t.indexOf('kartina-dnya')>=0;n.hidden=on;x.hidden=!on;if(on)say(M.vkl);});});}
+  n.addEventListener('click',function(){if(!est){say(M.neUmeet);return;}
+    Notification.requestPermission().then(function(p){if(p!=='granted'){say(M.bezRazr);return;}
       return navigator.serviceWorker.register(oblast+'sw.js',{scope:oblast}).then(function(){return navigator.serviceWorker.ready;}).then(function(r){
-        if(!r.periodicSync){say('Этот браузер не умеет будить напоминание сам. Работает в Chrome на Android, если музей установлен на телефон.');return;}
-        return navigator.permissions.query({name:'periodic-background-sync'}).then(function(s){if(s.state!=='granted'){say('Сначала установите музей на телефон кнопкой выше — тогда браузер разрешит напоминание.');return;}
+        if(!r.periodicSync){say(M.neBudit);return;}
+        return navigator.permissions.query({name:'periodic-background-sync'}).then(function(s){if(s.state!=='granted'){say(M.snachala);return;}
           return r.periodicSync.register('kartina-dnya',{minInterval:12*60*60*1000}).then(sostoyanie);});});
-    }).catch(function(){say('Не получилось включить напоминание. Ничего не сохранено.');});});
-  x.addEventListener('click',function(){navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r)return;return(r.periodicSync?r.periodicSync.unregister('kartina-dnya'):Promise.resolve()).then(function(){return r.unregister();});}).then(function(){n.hidden=false;x.hidden=true;say('Напоминание выключено.');});});
+    }).catch(function(){say(M.neVyshlo);});});
+  x.addEventListener('click',function(){navigator.serviceWorker.getRegistration(oblast).then(function(r){if(!r)return;return(r.periodicSync?r.periodicSync.unregister('kartina-dnya'):Promise.resolve()).then(function(){return r.unregister();});}).then(function(){n.hidden=false;x.hidden=true;say(M.vykl);});});
   sostoyanie();})();</script>
 </div></section>)}
 
@@ -524,10 +535,10 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   {s('portalImya')} · {muzeyName}</div></footer>
 
 <script is:inline set:html={POSLE_STAVKI_JS}></script>
-<script is:inline set:html={scoreJs(d) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
+<script is:inline set:html={scoreJs(d, lang.code) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src={K + 'assets/museum-score.js'}></script>
 <script is:inline set:html={knopkiJs}></script>
-<script is:inline set:html={quizJs(d)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
+<script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
 {g && <script is:inline src={`igry/${g.imya}.js`}></script>}
 {rsk && <script is:inline type="text/plain" data-pozzhe="#raskraska" set:html={`window.RC_RASKRASKA=${json(rsk)};`}></script>}
@@ -556,7 +567,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {mehAkt.map((m) => <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={`${K}assets/${m.js}`}></script>)}
 {shtorka && <script is:inline type="text/plain" data-pozzhe="#shtorka" set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
 {shtorka && <script is:inline type="text/plain" data-pozzhe="#shtorka" src={K + 'assets/museum-firstlook.js'}></script>}
-{sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d)}></script>}
+{sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d, lang.code)}></script>}
 {sled && <script is:inline src={K + 'assets/rc-lichnyy-sled.js'}></script>}
 <script is:inline set:html={POZZHE_JS}></script>
 </body>

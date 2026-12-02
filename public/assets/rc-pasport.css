@@ -1,0 +1,9 @@
+/* «Паспорт» на календаре (Р975 п.18, rc-pasport.js): штамп открытого дня в углу клетки и строка «Открыто N из 365».
+   Штамп — рамка вёрсткой цвета клетки (currentColor: золото на обычном дне, тёмный на выбранном), не картинка (Р18). */
+.cday.rc-shtamp{position:relative}
+.cday.rc-shtamp::after{content:"";position:absolute;top:2px;right:2px;width:6px;height:6px;border:1.5px solid currentColor;border-radius:50%;background:radial-gradient(circle,currentColor 0 1.5px,transparent 2px);transform:rotate(-12deg);pointer-events:none}
+.cgrid-wide .cday.rc-shtamp{padding-right:16px}
+.rc-pasport{display:flex;align-items:center;gap:8px;font-size:var(--razmer-13px);margin:-12px 0 20px;padding:9px 14px;border:1px dashed var(--cvet-c9a84c-a25);border-radius:var(--skruglenie-12px);color:var(--txt)}
+.rc-pasport-t{flex:1}
+.rc-pasport b{color:var(--gold-l)}
+.rc-pasport-znak{flex:none;width:9px;height:9px;border:1.5px solid var(--gold-l);border-radius:50%;background:radial-gradient(circle,var(--gold-l) 0 1.5px,transparent 2px);transform:rotate(-12deg)}

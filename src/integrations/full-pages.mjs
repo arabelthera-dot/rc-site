@@ -744,7 +744,9 @@ export default function fullPages() {
             // museum-score.js / museum-quiz.js и rc-vozrast.css не показывают очки и звания; фраза про очки в тексте — долой.
             const vz = znak(museum, key);
             const bez = bezOchkov(museum, key);
-            html = html.replace(/<html\b/i, `<html data-rc-vozrast="${vz}"${bez ? ' data-rc-bez-ochkov' : ''}`);
+            // Р975 п.19: итог дня до полуночи (museum-score.js) — только изобретения и искусство (заморозка остальных, Р783).
+            const pomnit = museum === 'izobreteniya' || museum === 'iskusstvo';
+            html = html.replace(/<html\b/i, `<html data-rc-vozrast="${vz}"${bez ? ' data-rc-bez-ochkov' : ''}${pomnit ? ' data-rc-pomnit' : ''}`);
             // Направление письма (Г19, 20.10) — как у шаблонов (Base.astro: dir={lang.dir}): из src/data/yazyki.json по lang страницы.
             {
               const lang = /<html\b[^>]*\slang=["']?([\w-]+)/i.exec(html)?.[1]?.split('-')[0] ?? poUmolchaniyu;
@@ -753,6 +755,8 @@ export default function fullPages() {
               const golova = golovaYazyka(yazyk(lang), base);
               if (golova) html = html.replace(/<\/head>/i, `${golova}\n</head>`);
             }
+            // Р975 п.19: страницу дня не правят (Р383) — строку о сбросе счёта меняет сборка, раз счёт хранится до полуночи.
+            if (pomnit) html = html.replace(/Прогресс не сохраняется: перезагрузка страницы начинает (?:день )?заново\./g, 'Итог дня хранится в этом браузере до полуночи.');
             if (bez) html = html.replace(/\s*За (?:каждый )?верный ответ — \d+ очк[а-яё]* из 100\./g, '') // \w без флага u кириллицу не ловит
               .replace(/Для викторины и счёта нужен JavaScript; без него очки не начисляются\./g, 'Для викторины нужен JavaScript.');
             html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${base}assets/rc-dizayn.css" />\n<style data-rc-vozrast>${VOZRAST_CSS}</style>\n${sitebarAssets(base)}\n</head>`)

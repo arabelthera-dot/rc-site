@@ -3,6 +3,7 @@
 // разметка src/data/igry/iskusstvo/<imya>.html (самодостаточный <section id="games">), скрипт public/muzei/iskusstvo/igry/<imya>.js;
 // нет файла — сборка красная; нет igra/imya — нет блока (игры «найди деталь» ещё нет, imya необязателен). 3D и «первенства» нет
 // (это галерея, не музей первенства): поля model3d/rc3d/pervenstvo в карточку не пишутся (strict). Разбор/сравнение/чат — razdely.
+import { stroka } from './yazyki.mjs';
 import fs from 'node:fs';
 import { z } from 'astro/zod';
 import { str, obshchiePolya, zamokObshchiy } from './den-obshchee.mjs';
@@ -13,11 +14,11 @@ export const BLOKI_ISKUSSTVO = ['daynav', 'video', 'audioguide', 'story', 'fakty
 // 3×3 / 4×4 / 6×6 на каждый день без правки карточки; setka карточки — уровень по умолчанию. Заголовок «из девяти частей»
 // пересчитывается машиной под уровень; нет такого оборота — заголовок не трогается.
 const CHAST = { 3: 'девяти', 4: 'шестнадцати', 5: 'двадцати пяти', 6: 'тридцати шести' };
-const IMYA = { 3: 'Легко', 4: 'Средне', 5: 'Трудно', 6: 'Мастер' };
-export function urovniPazla(pz) {
+const IMYA = { 3: 'pzLegko', 4: 'pzSredne', 5: 'pzTrudno', 6: 'pzMaster' };
+export function urovniPazla(pz, code = 'ru') {
   const setki = [...new Set([3, 4, 6, pz.setka])].sort((a, b) => a - b);
   const re = new RegExp('из (' + Object.values(CHAST).join('|') + ') (частей|плиток|кусочков)');
-  return setki.map((n) => ({ n, imya: IMYA[n] + ' · ' + n + '×' + n, h2: pz.h2.replace(re, (m, c, sl) => 'из ' + CHAST[n] + ' ' + sl), vybran: n === pz.setka }));
+  return setki.map((n) => ({ n, imya: stroka(code, IMYA[n]) + ' · ' + n + '×' + n, h2: pz.h2.replace(re, (m, c, sl) => 'из ' + CHAST[n] + ' ' + sl), vybran: n === pz.setka }));
 }
 
 export const skhemaIskusstvo = z.object({

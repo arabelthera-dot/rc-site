@@ -1,0 +1,22 @@
+---
+// Языковые метки <head> страницы дня — общие у шаблонов дней (DenIskusstvo, DenIzobreteniya; Р975 п.13–14):
+// hreflang — русский, языки с построенной страницей дня (_gotovo, src/lib/gotovnost-perevoda.mjs) и x-default;
+// og:locale — язык страницы, og:locale:alternate — остальные языки из тех же hreflang (коды — src/data/yazyki.json,
+// ogLocale в src/lib/yazyki.mjs); manifest музея — у музея из флага pwaMuzeya, только на русском адресе.
+// Как в мире: Google Search Central «Localized versions» (hreflang), ogp.me «og:locale:alternate».
+import { yazyk, razobratPut, hreflangi, ogLocali, poUmolchaniyu } from '../../lib/yazyki.mjs';
+import { estPerevod } from '../../lib/gotovnost-perevoda.mjs';
+import { vklyucheno } from '../../lib/iskusstvo-dobavki.mjs';
+
+const { d } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const lang = yazyk(razobratPut(Astro.url.pathname, base).code);
+const ssylki = hreflangi(Astro.url.pathname, base, Astro.site, (put) => estPerevod(d.muzei, d.key, razobratPut(put, base).code));
+const og = ogLocali(lang.code, ssylki);
+const pwa = lang.code === poUmolchaniyu && vklyucheno('pwaMuzeya', d.muzei);
+---
+{ssylki.length > 2 && ssylki.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href}>)}
+<meta property="og:locale" content={og.locale}>
+{og.alternate.map((l) => <meta property="og:locale:alternate" content={l}>)}
+{pwa && <link rel="manifest" href={`${base}muzei/${d.muzei}/manifest.webmanifest`}>}
+{pwa && <meta name="theme-color" content="#060d18">}

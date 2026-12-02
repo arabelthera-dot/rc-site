@@ -2,6 +2,7 @@
 // только из полей, которые у дня уже есть: lead, fakty, stavka, zum, story, result. Новых полей нет, руками не заполняется.
 // Образцы: DailyArt («one piece of fine art… you just need two minutes»), маршруты Лувра по времени, «5 главных фактов».
 // Выключатель — PUBLIC_DVE_MINUTY=0 (сборка без слоя); по умолчанию включён.
+import { stroka, sChislom } from './yazyki.mjs';
 export const dveMinutyOn = () => process.env.PUBLIC_DVE_MINUTY !== '0';
 
 // Основы слов (первые 5 букв слов от 5 букв) — для сверки факта с ответом ставки.
@@ -35,14 +36,14 @@ export const triFakta = (d) => {
   return { blok: b?.id, fakty: udary.filter((u) => id.has(u.id ?? u.summary)).slice(0, 3) };
 };
 
-const tochek = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'золотая точка' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'золотые точки' : 'золотых точек'}`;
+const tochek = (n, code = 'ru') => code !== 'ru' ? sChislom(code, 'dmTochek', n, 'dmTochekFormy') : `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'золотая точка' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'золотые точки' : 'золотых точек'}`;
 
 // Путь «5 минут»: обложка → зум → главная тайна (история дня) → итог; шага нет на странице — он пропускается.
-export const put5 = (d, { bez } = {}) => [
-  d.oblozhka && { href: '#hero', t: 'Обложка', p: 'посмотрите картину целиком' },
-  d.zum && { href: '#zoom', t: 'Зум', p: d.zum.sparks?.length ? `${tochek(d.zum.sparks.length)} — детали вблизи` : 'картина вблизи' },
-  d.story && { href: '#story', t: 'Главная тайна', p: d.story.h2 },
-  !bez && d.result && { href: '#result', t: 'Итог', p: 'баллы дня' },
+export const put5 = (d, { bez, code = 'ru' } = {}) => [
+  d.oblozhka && { href: '#hero', t: stroka(code, 'dmOblozhka'), p: stroka(code, 'dmOblozhkaP') },
+  d.zum && { href: '#zoom', t: stroka(code, 'dmZum'), p: d.zum.sparks?.length ? `${tochek(d.zum.sparks.length, code)}${stroka(code, 'dmDetaliVblizi')}` : stroka(code, 'dmKartinaVblizi') },
+  d.story && { href: '#story', t: stroka(code, 'dmTayna'), p: d.story.h2 },
+  !bez && d.result && { href: '#result', t: stroka(code, 'dmItog'), p: stroka(code, 'dmBally') },
 ].filter(Boolean);
 
 // Данные слоя; null — слою не из чего собраться (меньше трёх фактов), блока нет.

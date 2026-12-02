@@ -5,7 +5,22 @@ export const podlinnikChitatVkl = (env = process.env) => env.PUBLIC_PODLINNIK_CH
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const a = (href, t) => `<a href="${e(href)}" rel="noopener" target="_blank">${t}</a>`;
 
-export function podlinnikChitatHtml(d, vkl = podlinnikChitatVkl()) {
+// Р975 п.21: «Я видел вживую» и заметка под «Где увидеть подлинник» — тот же личный слой, что у искусства
+// (rc-lichnyy-sled.js, localStorage 'rc-lichnyy', ключ '<музей>/<ММ-ДД>'). Только изобретения; день без gde_uvidet — без кнопки.
+// PUBLIC_VIDEL_IZOBRETENIYA=0 — выключить, страница как раньше.
+export const videlVkl = (d, env = process.env) => d.muzei === 'izobreteniya' && !!d.gde_uvidet?.length && env.PUBLIC_VIDEL_IZOBRETENIYA !== '0';
+const moyoHtml = `
+    <div class="ls-moyo" hidden>
+      <button type="button" class="btn ghost ls-videl" aria-pressed="false" data-net="Я видел вживую" data-da="✓ Видел вживую">Я видел вживую</button>
+      <label class="ls-zametka-l" for="ls-zametka">Моя заметка о подлиннике</label>
+      <textarea id="ls-zametka" class="ls-zametka" rows="3" maxlength="1000"></textarea>
+      <p class="ls-status" role="status" aria-live="polite">Отметка и заметка хранятся только в этом браузере.</p>
+      <p class="ls-kollekciya">Моя коллекция пока пуста: отметьте подлинник, который видели вживую.</p>
+    </div>`;
+// Данные для rc-lichnyy-sled.js: ключ дня, подпись в «Моей коллекции» и первый музей. Картины нет — обоев и открытки нет.
+export const videlDannye = (d, chto) => JSON.stringify({ klyuch: `${d.muzei}/${d.key}`, chto, muzej: d.gde_uvidet?.[0]?.muzej ?? '' }).replace(/</g, '\\u003c');
+
+export function podlinnikChitatHtml(d, vkl = podlinnikChitatVkl(), videl = false) {
   if (!vkl) return '';
   const bloki = [];
   if (d.gde_uvidet?.length) bloki.push(`<section class="block" id="gde-uvidet">
@@ -13,7 +28,7 @@ export function podlinnikChitatHtml(d, vkl = podlinnikChitatVkl()) {
     <div class="kicker">Где увидеть подлинник</div>
     <ul class="sources">
 ${d.gde_uvidet.map((g) => `      <li>${e(g.chto)} — ${g.ssylka ? a(g.ssylka, e(g.muzej)) : e(g.muzej)}, ${e(g.gorod)}${g.goskatalog ? ` · ${a(g.goskatalog, 'запись в Госкаталоге')}` : ''}</li>`).join('\n')}
-    </ul>
+    </ul>${videl ? moyoHtml : ''}
   </div>
 </section>`);
   if (d.chitat_dalshe?.length) bloki.push(`<section class="block" id="chitat-dalshe">

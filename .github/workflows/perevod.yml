@@ -98,6 +98,7 @@ jobs:
           name: perevod-${{ strategy.job-index }}
           path: |
             src/data/perevod/
+            src/data/perevod-pamyat/
             src/data/igry/stroki/
             vyvod.txt
           retention-days: 3
@@ -155,7 +156,7 @@ jobs:
             [ -d "$a/src/data" ] && cp -r "$a/src/data/." src/data/
             [ -f "$a/vyvod.txt" ] && vyvod="$vyvod$(cat "$a/vyvod.txt")"$'\n'
           done
-          git add --sparse src/data/perevod/ src/data/igry/stroki/
+          git add --sparse src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/
           git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
           # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
           # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
@@ -173,8 +174,12 @@ jobs:
           $ocenka
           \`\`\`
           Заявку открыла машина .github/workflows/perevod.yml; строки — scripts/perevod-dnya.mjs. Руками не правится."
+          # тело заявки у GitHub — до 65 536 знаков, а замечаний оценки бывает тысячи: в заявку — начало, целиком — в сводке прогона (Р974)
+          printf '%s\n' "$telo" > "$RUNNER_TEMP/telo-vse.md"
+          head -c 60000 "$RUNNER_TEMP/telo-vse.md" > "$RUNNER_TEMP/telo.md"
+          cmp -s "$RUNNER_TEMP/telo.md" "$RUNNER_TEMP/telo-vse.md" || printf '\n… обрезано, полный отчёт — %s/actions/runs/%s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/telo.md"
           nomer=$(gh pr list --head "$VETKA" --state open --json number -q '.[0].number')
-          [ -n "$nomer" ] || nomer=$(gh pr create --head "$VETKA" --base main --title "[avto] машинный перевод дня" --body "$telo" | grep -o '[0-9]*$')
+          [ -n "$nomer" ] || nomer=$(gh pr create --head "$VETKA" --base main --title "[avto] машинный перевод дня" --body-file "$RUNNER_TEMP/telo.md" | grep -o '[0-9]*$')
           # автослияние — только у слияния дня; ручной пуск (проба, разбор) оставляет заявку человеку
           [ "$GITHUB_EVENT_NAME" = push ] && GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
           echo "- заявка https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"

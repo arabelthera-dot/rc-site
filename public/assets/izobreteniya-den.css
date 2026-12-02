@@ -272,10 +272,12 @@
 .iz-u41{display:inline-block !important;text-decoration:none !important}
 .iz-u42{display:none;margin-top:20px !important}
 /* Р928 п.8: страница дня искусства на телефоне 390×844 — заголовок и картина на первом экране, выше плашки cookie.
-   Шапка без имени портала и девиза (они есть в строке сайта и крошках), заголовок дня — первым под картиной, подпись и аудиоописание — плотнее. */
+   Шапка без имени портала (оно есть в строке сайта и крошках), заголовок дня — первым под картиной, подпись и аудиоописание — плотнее.
+   Слоган музея (Р865, «Россия, написанная красками») виден и на телефоне — одной строкой под названием музея (Р971). */
 @media (max-width:600px){
   [data-shablon="den-iskusstvo"] header.top{padding:6px 64px 6px 12px;min-height:0}
-  [data-shablon="den-iskusstvo"] header.top .b1,[data-shablon="den-iskusstvo"] header.top .b4{display:none}
+  [data-shablon="den-iskusstvo"] header.top .b1{display:none}
+  [data-shablon="den-iskusstvo"] header.top .b4{margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   [data-shablon="den-iskusstvo"] header.top .b3{margin:0;font-size:var(--razmer-14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   [data-shablon="den-iskusstvo"] header.top .score{top:6px;right:58px}
   [data-shablon="den-iskusstvo"] .rc-sub{margin:6px auto}
