@@ -13,11 +13,16 @@
 # пустая vars.X в выражении — null, а null != '0' GitHub сравнивает как числа (0 != 0 — ложь), и задание пропускалось всегда
 # (373 из 373 прогонов skipped до 29.11.2026); поэтому (vars.RC_PEREVOD || '1') (https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#operators).
 # Откат — удалить этот файл. Ручной пуск: gh workflow run perevod.yml -f fayly="src/content/dni-shablon/izobreteniya/02-01.yaml …"
+# Слита заявка игры дня — перевод сам (Р975 п.29, 03.12.2026): строки игры src/data/igry/stroki/<музей>-<ММ-ДД>.json переводятся
+# проходом по карточке дня, а push смотрел только карточки — правка игры без карточки ждала ручного пуска. Теперь изменённый файл
+# строк игры даёт карточку своего дня. Как в мире — on.push.paths и git diff последнего слияния (https://docs.github.com/en/actions/
+# writing-workflows/workflow-syntax-for-github-actions#onpushpull_requestpull_request_targetpathspaths-ignore). Выключено до пробы:
+# переменная RC_PEREVOD_IGRY = '1' включает; пусто — прогон по строкам игры выходит «новых карточек нет». Откат — revert заявки.
 name: perevod
 on:
   push:
     branches: [main]
-    paths: ['src/content/dni-shablon/**']
+    paths: ['src/content/dni-shablon/**', 'src/data/igry/stroki/*.json']
   workflow_dispatch:
     inputs:
       fayly:
@@ -40,17 +45,26 @@ jobs:
       gruppy: ${{ steps.plan.outputs.gruppy }}
     env:
       FAYLY: ${{ inputs.fayly }}
+      IGRY: ${{ vars.RC_PEREVOD_IGRY == '1' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 2
           sparse-checkout: |
             /src/content/dni-shablon/
+            /src/data/igry/stroki/
             /src/data/yazyki.json
           sparse-checkout-cone-mode: false
       - id: plan
         run: |
           [ -n "$FAYLY" ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
+          # строки игры <музей>-<ММ-ДД>.json → карточка дня, если её ещё нет в списке (Р975 п.29; выключатель RC_PEREVOD_IGRY)
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$IGRY" = true ]; then
+            for s in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- ':(glob)src/data/igry/stroki/*.json'); do
+              b=$(basename "$s" .json); k="src/content/dni-shablon/${b%-*-*}/${b: -5}.yaml"
+              [ -f "$k" ] && [[ " $FAYLY " != *" $k "* ]] && FAYLY="$FAYLY$k " && echo "игра $s → $k"
+            done
+          fi
           echo "fayly=$FAYLY" >> "$GITHUB_OUTPUT"
           [ -n "${FAYLY// }" ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
           echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));console.log(JSON.stringify(g))")" >> "$GITHUB_OUTPUT"
