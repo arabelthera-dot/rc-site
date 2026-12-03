@@ -36,6 +36,8 @@
   .scene-caption{background:var(--cvet-060d18);padding:11px 0 12px}
   .scene-caption .wrap{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
   details.scene-cap summary{list-style:none;cursor:pointer}
+  /* общий минимум касания 44px (sitebar) растил подпись на треть строки; подпись во всю ширину и так больше 24px (WCAG 2.5.8) */
+  [data-shablon="den-iskusstvo"] .scene-caption .scene-cap>summary{min-height:0}
   details.scene-cap summary::-webkit-details-marker{display:none}
   .scene-cap{font-size:var(--razmer-13-5px);line-height:1.6;color:var(--muted);border-inline-start:2px solid var(--cvet-c9a84c-a40);padding-inline-start:14px;flex:1 1 420px}
   .scene-hint{flex:0 0 auto;font-family:var(--shrift-inter-sans-serif);font-size:var(--razmer-12-5px);letter-spacing:.4px;color:var(--cvet-e4c97a);
