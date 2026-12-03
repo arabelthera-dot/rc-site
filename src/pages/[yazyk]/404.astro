@@ -1,0 +1,30 @@
+---
+// Р975 п.2: «Такой страницы нет» на языке перевода — /<код>/404/. Сервер на несуществующий адрес отдаёт одну /404.html;
+// она под /<код>/… подменяется этой страницей (src/pages/404.astro), а nginx с error_page по префиксу языка отдаёт её сам
+// (deploy/nginx/README.md). Строки — машинный перевод (scripts/stranica-404.mjs), дни — переведённые дни музеев с
+// переводом; всё собирает src/lib/stranica-404.mjs. Нет перевода — нет страницы, остаётся русская 404.
+// Как в мире: Hugo — 404 на каждый язык (https://gohugo.io/templates/404/).
+import Base from '../../layouts/Base.astro';
+import { putNaYazyke, poUmolchaniyu } from '../../lib/yazyki.mjs';
+import { stranica, yazyki404 } from '../../lib/stranica-404.mjs';
+
+export function getStaticPaths() {
+  return yazyki404().map((code) => ({ params: { yazyk: code }, props: stranica(code) }));
+}
+const { stroki, muzei } = Astro.props;
+const { yazyk } = Astro.params;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title={stroki['str.title']} description={stroki['str.h1']} noindex bezAdresa bezOriginala>
+  <header slot="header"><h1>{stroki['str.h1']}</h1><p>{stroki['str.tekst']}</p></header>
+  <h2>{stroki['str.dni']}</h2>
+  {muzei.map((m: any) => (
+    <section>
+      <h3>{m.imya}</h3>
+      <ul>
+        {m.dni.map((d: any) => <li><a href={putNaYazyke(`muzei/${d.muzei}/den/${d.key}/`, yazyk, base)} hreflang={yazyk}>{d.h1}</a></li>)}
+      </ul>
+    </section>
+  ))}
+  <p><a href={base} hreflang={poUmolchaniyu}>{stroki['str.glavnaya']} →</a></p>
+</Base>
