@@ -26,7 +26,10 @@ on:
   workflow_run: # zizmor: ignore[dangerous-triggers] — без кода заявки, только артефакт dist (Р989)
     workflows: [proverka]
     types: [completed]
-  pull_request_target: # zizmor: ignore[dangerous-triggers] — код заявки не берётся
+  # Не pull_request_target: с 02.12.2026 GitHub блокирует его в открытых репозиториях политикой по умолчанию
+  # (все прогоны — startup_failure; https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
+  # Закрытие заявки — pull_request closed, как в rossjrw/pr-preview-action; заявке из чужой копии секретов не дают.
+  pull_request:
     types: [closed]
   workflow_dispatch:
     inputs:
@@ -187,7 +190,9 @@ jobs:
           else gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@body.md >/dev/null; fi
   # Заявка закрыта (слита или отклонена) — подпапка превью стирается; код заявки не берётся.
   ubrat:
-    if: vars.PREVYU_REPO != '' && github.event_name == 'pull_request_target'
+    if: >-
+      vars.PREVYU_REPO != '' && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
