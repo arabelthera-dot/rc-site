@@ -127,11 +127,57 @@ const chisto = (s) => s.replace(/(?<!\.)\.\.(?=\s|<|$)/g, '.').replace(/[ \u00a0
 const reGkAdres = /[.;,]?\s*«?Источник: goskatalog\.ru»?\.?$/;
 const bezAdresa = (c) => c.replace(/,\s*goskatalog\.ru(?![/#\w])/g, '')
   .replace(reGkAdres, /Госкаталог №/.test(c) ? '' : '. Источник: Госкаталог Музейного фонда РФ');
+// Повтор подписи и credit (Р1010, 01-14 «Снегурочка»: «Виктор Васнецов, «…», 1895. … Русский музей, Р-13345 В. М. Васнецов.
+// «…», 1895. Хранится: Государственный Русский музей. Права: …»): credit несёт те же автора, «название», год и держателя.
+// Из credit уходит только то, что подпись уже называет; права и всё новое остаются. Нет автора в подписи — он ставится впереди.
+const prosto = (s) => s.replace(/[«»"„“]/g, '').replace(/ё/g, 'е').replace(/[\s\u00a0]+/g, ' ').trim().toLowerCase();
+const nazvanieKonec = (s, i) => {
+  for (let d = 0; i < s.length; i += 1) {
+    if (s[i] === '«') d += 1;
+    else if (s[i] === '»' && --d === 0) return i + 1;
+  }
+  return -1;
+};
+const reGod = /^,\s*(\d{4}(?:[–-]\d{2,4})?(?:-е)?)\.\s*/;
+const golovaCredit = (c) => {
+  const i = c.indexOf('«');
+  const avtor = c.slice(0, Math.max(i, 0)).trim().replace(/[.,]$/, '');
+  if (i < 0 || /[.!?:]/.test(avtor.replace(/(^|\s)\p{Lu}\./gu, ''))) return null;
+  const k = nazvanieKonec(c, i);
+  const g = k < 0 ? null : reGod.exec(c.slice(k));
+  return g && { avtor, nazvanie: c.slice(i, k), god: g[1], dlina: k + g[0].length };
+};
+const bezPovtora = (podpis, credit) => {
+  const p = prosto(podpis);
+  const h = golovaCredit(credit);
+  if (h && p.includes(prosto(h.nazvanie)) && podpis.includes(h.god)) {
+    credit = credit.slice(h.dlina);
+    const familiya = h.avtor.split(/\s+/).pop();
+    // автор считается названным, только если стоит впереди: «Перов написал рассказ» в пояснении — не подпись автора
+    const vperedi = prosto(podpis.slice(0, Math.max(podpis.indexOf('«'), 0)));
+    if (familiya && !vperedi.includes(prosto(familiya))) podpis = `${h.avtor}, ${podpis.trim()}`;
+  }
+  credit = credit.replace(/(^|\s)Хранится:\s*([^]*?)\.(?=\s+\p{Lu}[^\s.]*:|\s*$)\s*/u, (cel, pered, gde) => {
+    const g = prosto(gde);
+    if (p.includes(g)) return pered;
+    // в подписи «Третьяковская галерея», в credit полное «Государственная …» — полное встаёт в подпись, не теряется
+    const kratko = gde.replace(/^Государственн\S*\s+/u, '');
+    if (kratko === gde || !podpis.includes(kratko)) return cel;
+    const i = podpis.lastIndexOf(kratko);
+    podpis = podpis.slice(0, i) + gde + podpis.slice(i + kratko.length);
+    return pered;
+  });
+  if (/Права:/.test(podpis)) credit = credit.replace(/(^|\s)Права:[^]*$/, '');
+  return [podpis, credit.trim()];
+};
 export const podpisHtml = (f) => {
   if (!f.credit) return chisto(f.podpis);
   f = { ...f, credit: bezAdresa(f.credit) };
-  const podpis = chisto(/Хранится:/.test(f.credit) ? f.podpis.replace(reHranit, '').trim() : f.podpis);
-  const credit = chisto(/[.!?»]$/.test(podpis) ? f.credit.replace(/^\p{Ll}/u, (b) => b.toUpperCase()) : f.credit);
+  const [p, c] = bezPovtora(/Хранится:/.test(f.credit) ? f.podpis.replace(reHranit, '').trim() : f.podpis, f.credit);
+  if (!c) return chisto(p);
+  // повтор убран, а подпись без точки в конце («…, Р-13345 Права: …») — точка, иначе сведения слипаются
+  const podpis = chisto(c !== f.credit.trim() && !/[.!?»]$/.test(p) ? `${p}.` : p);
+  const credit = chisto(/[.!?»]$/.test(podpis) ? c.replace(/^\p{Ll}/u, (b) => b.toUpperCase()) : c);
   return `${podpis} <span class="credit">${credit}</span>`;
 };
 export const kadrHtml = (f, code = 'ru') => `<figure class="${f.klass ? `fig ${f.klass}` : 'fig'}"><img src="${f.src}"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} loading="lazy" decoding="async" alt="${f.alt.replace(/"/g, '&quot;')}" data-source="${f.data_source}" data-license="${f.license.replace(/"/g, '&quot;')}"${opisanieAttr(f)}><figcaption>${podpisHtml(f)}</figcaption>${opisanieHtml(f, code)}</figure>`;
