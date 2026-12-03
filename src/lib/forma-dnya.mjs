@@ -125,6 +125,8 @@ export const polyaKartinki = {
   glavnoe_na_kartinke: z.union([z.literal(NET), ramka]).optional(),
   // Р764 п.2: пометка прав из закрытого списка src/data/spravochniki/pometki-prav.json; ставит и проверяет scripts/prava-pometki.mjs.
   pometka_prav: str.optional(),
+  // Р968 п.2: id карточки картины src/data/kartiny/<музей>/<id>.json; недостающие поля картинки — из неё (src/lib/kartiny.mjs).
+  kartina: str.optional(),
 };
 // Поля формы у факта (fakty.id … fakty.otvet_edinstvennyj): у карточки страницы факт — удар блока fakty.
 export const polyaFakta = {

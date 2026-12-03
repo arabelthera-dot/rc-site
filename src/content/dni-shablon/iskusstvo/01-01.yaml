@@ -147,40 +147,18 @@ head:
       '@type': Organization
       name: Русская цивилизация
 oblozhka:
-  src: /muzei/iskusstvo/img/01-01-elka.jpg
+  # Автор, название, годы, техника, размер, музей, права и снимок — из карточки картины (Р968 п.2, src/lib/kartiny.mjs).
+  kartina: kustodiev-elochnyy-torg
   alt: '«Ёлочный торг» Бориса Кустодиева: зимняя ярмарка — нарядные ёлки, сани, розовощёкие дети, купцы и гирлянды цветных шаров'
-  data_source: https://ar.culture.ru/ru/subject/yolochnyy-torg
-  license: общественное достояние (автор умер в 1927 году)
-  podpis: 'Борис Кустодиев, «Ёлочный торг», 1918. Холст, масло. 98 × 98 см. Краснодарский краевой художественный музей имени Ф. А. Коваленко.'
-  width: 600
-  height: 589
   hint: 'Картина · 1918'
   vid: kartina
-  prava:
-    avtor: 'Борис Кустодиев'
-    god_sozdaniya: 1918
-    god_smerti_avtora: 1927
-    god_reabilitacii: net
-    anonim: false
-    sdelano_mashinoj: false
-    otkuda: 'Artefact · карточка «Ёлочный торг»'
-    baza: ar_culture
-    ssylka: 'https://ar.culture.ru/ru/subject/yolochnyy-torg'
   nomer_predmeta: net
   nomer_snimka: net
-  hranitel: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
   podpis_chto: '«Ёлочный торг» Бориса Кустодиева'
-  podpis_gde: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
-  podpis_kogda: '1918'
-  podlinnik:
-    gde: 'Краснодарский краевой художественный музей имени Ф. А. Коваленко'
-    otkuda: 'https://ar.culture.ru/ru/subject/yolochnyy-torg'
   svyashchennoe: false
   glavnoe_na_kartinke: net
 zum:
-  src: /muzei/iskusstvo/media/elochnyy-torg.jpg
-  width: 2000
-  height: 1963
+  kartina: kustodiev-elochnyy-torg
   kicker: Глубокий зум
   h2: Рассмотрите ярмарку до последней ёлки
   intro: 'В учебнике эта картина — маленькая репродукция. Здесь — большой скан из собрания Краснодарского музея имени Ф. А. Коваленко: щипком приблизьте ёлки в снегу, золотые купола, людей у костра. Золотые точки — подсказки.'
