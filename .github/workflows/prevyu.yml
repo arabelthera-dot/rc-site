@@ -72,9 +72,12 @@ jobs:
           if [ -n "$PR_RUCHNOY" ]; then
             PR=$PR_RUCHNOY
             SHA=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
-            RUN_ID=$(gh api "repos/$REPO/actions/workflows/proverka.yml/runs?head_sha=$SHA&event=pull_request" \
-              --jq '[.workflow_runs[]|select(.status=="completed")][0].id // empty')
-            [ -n "$RUN_ID" ] || { echo "::error::нет законченной proverka на ${SHA:0:7} — подождать сборку"; exit 1; }
+            # ручной пуск не ждёт браузерных проверок: годится прогон, где dist уже выложен (artifact v4 виден сразу)
+            RUN_ID=""
+            for R in $(gh api "repos/$REPO/actions/workflows/proverka.yml/runs?head_sha=$SHA&event=pull_request" --jq '.workflow_runs[].id'); do
+              [ "$(gh api "repos/$REPO/actions/runs/$R/artifacts" --jq '[.artifacts[]|select(.name=="dist" and (.expired|not))]|length')" = 1 ] && { RUN_ID=$R; break; }
+            done
+            [ -n "$RUN_ID" ] || { echo "::error::нет proverka с dist на ${SHA:0:7} — подождать сборку"; exit 1; }
           else
             PR=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '[.[]|select(.state=="open")][0].number // empty')
             [ -n "$PR" ] || { echo "::notice::открытой заявки на $SHA нет"; exit 0; }
