@@ -5,7 +5,7 @@
 // (scripts/stranica-404.mjs → scripts/perevod-nllb.py), файл на язык src/data/stranica-404/<код>.json:
 // { "_", "stroki": { ключ: [русский исходник, перевод] } }. Перевод годен, пока русский исходник тот же, и без кириллицы
 // (кроме украинского и казахского); нет годной строки — у языка страницы нет, русского текста на чужой странице не бывает.
-// Как в мире: Hugo собирает 404 на каждый язык (https://gohugo.io/templates/404/), сервер отдаёт её по префиксу языка.
+// Как в мире: Hugo собирает 404 на каждый язык, сервер отдаёт её по префиксу языка.
 import fs from 'node:fs';
 import { MUSEUMS } from './imya-muzeya.mjs';
 import { yazyki, poUmolchaniyu, MUZEI_S_PEREVODOM } from './yazyki.mjs';

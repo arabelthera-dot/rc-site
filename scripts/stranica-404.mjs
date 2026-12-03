@@ -2,7 +2,7 @@
 // что у дней (scripts/perevod-nllb.py, Р603, Р885). Готовые строки (тот же русский исходник в файле) не трогаются,
 // остальные переводятся, лишние ключи уходят. Пишет src/data/stranica-404/<код>.json.
 // Запуск: node scripts/stranica-404.mjs [код,код] — без аргумента все языки сайта, кроме русского.
-// Как в мире: 404 на каждый язык — Hugo (https://gohugo.io/templates/404/); машинный перевод с пометкой — Weblate
+// Как в мире: 404 на каждый язык — Hugo; машинный перевод с пометкой — Weblate
 // (https://docs.weblate.org/en/latest/admin/machine.html).
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';

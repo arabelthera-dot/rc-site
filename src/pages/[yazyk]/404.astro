@@ -3,7 +3,7 @@
 // она под /<код>/… подменяется этой страницей (src/pages/404.astro), а nginx с error_page по префиксу языка отдаёт её сам
 // (deploy/nginx/README.md). Строки — машинный перевод (scripts/stranica-404.mjs), дни — переведённые дни музеев с
 // переводом; всё собирает src/lib/stranica-404.mjs. Нет перевода — нет страницы, остаётся русская 404.
-// Как в мире: Hugo — 404 на каждый язык (https://gohugo.io/templates/404/).
+// Как в мире: Hugo — 404 на каждый язык.
 import Base from '../../layouts/Base.astro';
 import { putNaYazyke, poUmolchaniyu } from '../../lib/yazyki.mjs';
 import { stranica, yazyki404 } from '../../lib/stranica-404.mjs';
