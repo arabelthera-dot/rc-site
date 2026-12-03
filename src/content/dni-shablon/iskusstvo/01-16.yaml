@@ -693,3 +693,19 @@ skripty:
     document.getElementById('chatin').addEventListener('keydown',function(e){if(e.key==='Enter'){document.getElementById('chatgo').click();}});
     })();
 proof: {}
+video:
+  h2: История в 50 секунд
+  klyuch: iskusstvo/16jan-moskva
+  format: horizontal
+  pole: iskusstvo/16jan-moskva:horizontal.sec
+  suffix: сек
+  badge: 50 сек
+  poster: video/day-16jan-moskva-poster.jpg
+  mp4: video/day-16jan-moskva.mp4
+  note: Закадровый текст озвучен синтезом речи.
+audioguide:
+  audioSrc: audio-guide-lentulov-ru.mp3
+  durationLabel: 5 минут
+  lead: Голос ведёт по залу картины Аристарха Лентулова «Москва».
+  stops: []
+  transcript: []
