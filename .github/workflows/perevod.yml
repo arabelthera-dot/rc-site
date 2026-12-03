@@ -179,7 +179,7 @@ jobs:
           head -c 60000 "$RUNNER_TEMP/telo-vse.md" > "$RUNNER_TEMP/telo.md"
           cmp -s "$RUNNER_TEMP/telo.md" "$RUNNER_TEMP/telo-vse.md" || printf '\n… обрезано, полный отчёт — %s/actions/runs/%s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/telo.md"
           nomer=$(gh pr list --head "$VETKA" --state open --json number -q '.[0].number')
-          [ -n "$nomer" ] || nomer=$(gh pr create --head "$VETKA" --base main --title "[avto] машинный перевод дня" --body-file "$RUNNER_TEMP/telo.md" | grep -o '[0-9]*$')
+          [ -n "$nomer" ] || nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$VETKA" --base main --title "[avto] машинный перевод дня" --body-file "$RUNNER_TEMP/telo.md" | grep -o '[0-9]*$')
           # автослияние — только у слияния дня; ручной пуск (проба, разбор) оставляет заявку человеку
           [ "$GITHUB_EVENT_NAME" = push ] && GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
           echo "- заявка https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"

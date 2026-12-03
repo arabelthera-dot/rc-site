@@ -120,7 +120,7 @@ jobs:
           $(printf '%s\n' "$vyvod" | tail -40)
           \`\`\`
           Заявку открыла машина .github/workflows/adres-dnya.yml (scripts/adres-dnya.mjs). Сверка: node scripts/ns-konveyer.mjs $key --sverka (НС)."
-            nomer=$(gh pr create --head "$VETKA" --base main --title "[avto] адрес дня $muzei $key" --body "$telo" | grep -o '[0-9]*$')
+            nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$VETKA" --base main --title "[avto] адрес дня $muzei $key" --body "$telo" | grep -o '[0-9]*$')
             GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
             echo "- $muzei $key → https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
             sha=$(git rev-parse HEAD)
