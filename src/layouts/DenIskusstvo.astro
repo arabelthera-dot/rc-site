@@ -21,7 +21,7 @@ import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, stroka, poUmolchaniyu } from '../lib/yazyki.mjs';
+import { yazyk, razobratPut, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
@@ -103,11 +103,19 @@ const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
 const dm2 = dveMinuty(d, { bez, code: lang.code });
 const faktyBloki = [d.fakty ?? []].flat();
+// Сквозной счёт фактов (Р1010): номера 1–15 идут по порядку блоков на странице (posle — место блока), не из поля n. Блок с чужим posle на страницу не выходит — в счёт не входит.
+const MESTA = ['daynav', 'story', undefined, 'fakty', 'video', 'audioguide', 'igra', 'quiz', 'result', 'sources', 'calendar', 'kuda-dalshe'];
+const sdvig = new Map(), nomerFakta = new Map();
+faktyBloki.filter((b) => MESTA.includes(b.posle)).sort((a, b) => MESTA.indexOf(a.posle) - MESTA.indexOf(b.posle)).reduce((n, b) => {
+  sdvig.set(b, n);
+  (b.udary ?? []).forEach((u, i) => nomerFakta.set(u, n + i + 1));
+  return n + (b.udary ?? []).length;
+}, 0);
 const kal = d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') };
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
 // Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
 const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
-const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b), lang.code), d.ne_perevodit);
+const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b), lang.code, sdvig.get(b)), d.ne_perevodit);
 // Пункт «Порядка» с ответом ставки: до ответа размыт хвост после тире (событие узнаётся, ответ — нет), без тире — весь пункт;
 // под пунктом — короткая плашка stavkaPlashka (Р1010), внутри кнопки ссылку ставить нельзя.
 const porT = (t) => {
@@ -244,7 +252,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {dm2 && (<section class="block" id="dve-minuty" aria-label={s('iskDm2')}><div class="wrap">
   <div class="kicker">{s('iskDm2Kicker')}</div>
-  <ol class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} /></li>)}</ol>
+  <ul class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} />{nomerFakta.has(u) && <a class="dm-k" href={`#fakt-${nomerFakta.get(u)}`}>{strelkaVpered(lang.dir)} {s('iskDm2KFaktu')} {nomerFakta.get(u)}</a>}</li>)}</ul>
   {dm2.stavka && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
   {dm2.put.length > 1 && (<nav class="dm-put" aria-label={s('iskDm2Put')}><span class="dm-put-z">{s('iskDm2Put')}</span><ol>{dm2.put.map((sh) => <li><a href={sh.href}><b>{sh.t}</b> <span>{sh.p}</span></a></li>)}</ol></nav>)}
   <p class="dm-chas"><a class="btn ghost" href="#story">{s('iskDm2Chas')}</a>{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>

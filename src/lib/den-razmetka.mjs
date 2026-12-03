@@ -208,7 +208,9 @@ ${u.det.map((p, i) => `          <p>${i === 0 && u.tag ? `<span class="tag">${u.
           <p class="src-note">${istochnikHtml(u.src)}</p>${u.otryvok ? `
           <blockquote class="fakt-otryvok">${u.otryvok}</blockquote>` : ''}
         </div></details>${u.pometka ? `<p class="fakt-ist">${POMETKI.includes(u.pometka) ? `<span class="fakt-pometka">${u.pometka}</span> ` : ''}<a href="${u.href}" rel="noopener" target="_blank">${u.stranica}</a></p>` : ''}${u.kadr ? kadrHtml(u.kadr, code) : ''}</li>`;
-export const udaryHtml = (list, code = 'ru') => `<ol class="udary">\n${list.map((u) => `      ${udarHtml(u, code)}`).join('\n')}\n    </ol>`;
+// Сквозной счёт фактов страницы (Р1010): s — сколько фактов стоит выше (второй блок — 11–15), у каждого факта якорь
+// #fakt-N для ссылок «→ факт N» слоя «За 2 минуты»; без s — как раньше, счёт блока с единицы.
+export const udaryHtml = (list, code = 'ru', s) => `<ol class="udary"${s ? ` start="${s + 1}" style="counter-reset:u ${s}"` : ''}>\n${list.map((u, i) => `      ${s === undefined ? udarHtml(u, code) : udarHtml(u, code).replace(/^<li/, `<li id="fakt-${s + i + 1}"`)}`).join('\n')}\n    </ol>`;
 // Заголовок блока фактов (Р383, недостаток 18-го): крупно — «10 фактов о …» (слово-число кикера заменяется цифрой, счёт —
 // по списку ударов), красивое название h2 — строкой под ним. Кикер без слова-числа («Факты дня») — как раньше.
 const CHISLA = ['один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять', 'одиннадцать', 'двенадцать',
@@ -221,10 +223,10 @@ export const faktyZag = (b) => {
   // h2 «Факты дня» — не название, а повтор заголовка: подзаголовком не ставим
   return /^факты дня$/i.test(b.h2.trim()) ? zag : `${zag}\n    <p class="fakty-pod">${b.h2}</p>`;
 };
-export const faktyHtml = (b, code = 'ru') => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
+export const faktyHtml = (b, code = 'ru', s) => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
   <div class="wrap">
     ${faktyZag(b)}
-    ${udaryHtml(b.udary, code)}${b.dop ? `\n${b.dop}` : ''}
+    ${udaryHtml(b.udary, code, s)}${b.dop ? `\n${b.dop}` : ''}
   </div>
 </section>`;
 // «Куда дальше»: карточки дня + «Весь музей» (podpisMuzeya — строка под ссылкой) + «Город-музей».
