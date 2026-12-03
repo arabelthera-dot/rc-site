@@ -39,11 +39,16 @@ export const triFakta = (d) => {
 const tochek = (n, code = 'ru') => code !== 'ru' ? sChislom(code, 'dmTochek', n, 'dmTochekFormy') : `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'золотая точка' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'золотые точки' : 'золотых точек'}`;
 
 // Путь «5 минут»: обложка → зум → главная тайна (история дня) → итог; шага нет на странице — он пропускается.
+// Название шага — заголовок блока, куда ведёт ссылка (h2 зума, истории, итога), число — то, что блок пишет сам (Р1010):
+// у зума с игрой «Найди деталь» (zum.detali) — строка её кнопки, иначе — число золотых точек на картине.
+const zumP = (z, code) => z.detali?.celi?.length
+  ? stroka(code, 'iskNaydiDetal').replace('{n}', z.detali.celi.length).replace('{s}', z.detali.sekund)
+  : z.sparks?.length ? `${tochek(z.sparks.length, code)}${stroka(code, 'dmDetaliVblizi')}` : stroka(code, 'dmKartinaVblizi');
 export const put5 = (d, { bez, code = 'ru' } = {}) => [
   d.oblozhka && { href: '#hero', t: stroka(code, 'dmOblozhka'), p: stroka(code, 'dmOblozhkaP') },
-  d.zum && { href: '#zoom', t: stroka(code, 'dmZum'), p: d.zum.sparks?.length ? `${tochek(d.zum.sparks.length, code)}${stroka(code, 'dmDetaliVblizi')}` : stroka(code, 'dmKartinaVblizi') },
-  d.story && { href: '#story', t: stroka(code, 'dmTayna'), p: d.story.h2 },
-  !bez && d.result && { href: '#result', t: stroka(code, 'dmItog'), p: stroka(code, 'dmBally') },
+  d.zum && { href: '#zoom', t: d.zum.h2 || stroka(code, 'dmZum'), p: zumP(d.zum, code) },
+  d.story && { href: '#story', t: d.story.h2 || stroka(code, 'dmTayna'), p: d.story.kicker ?? '' },
+  !bez && d.result && { href: '#result', t: d.result.h2 || stroka(code, 'dmItog'), p: stroka(code, 'dmBally') },
 ].filter(Boolean);
 
 // Данные слоя; null — слою не из чего собраться (меньше трёх фактов), блока нет.
