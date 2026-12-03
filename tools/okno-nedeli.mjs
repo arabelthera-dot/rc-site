@@ -95,7 +95,9 @@ const imyaFayla = (u) => decodeURIComponent(String(u).split(/[?#]/)[0].split('/'
 // Отличия заявки против живого: строки {chto, bylo, stalo}.
 export function otlichiya(zh, pr, kZh, kPr) {
   const o = [];
-  const raz = (chto, a, b) => { if ((a ?? '') !== (b ?? '')) o.push({ chto, bylo: a || '—', stalo: b || '—' }); };
+  // Точка или пробел в конце — не отличие дня (01-01: хук карточки с точкой и без)
+  const sut = (x) => String(x ?? '').replace(/[\s.!?…]+$/u, '').replace(/\s+/g, ' ');
+  const raz = (chto, a, b) => { if (sut(a) !== sut(b)) o.push({ chto, bylo: a || '—', stalo: b || '—' }); };
   raz('Заголовок', zh.zagolovok, pr.zagolovok);
   raz('Дата', zh.data, pr.data);
   raz('Хук страницы', zh.huk, pr.huk);
