@@ -135,8 +135,30 @@ jobs:
           rm -rf "$S"
           [ "$kod" = 0 ] || { echo "::warning::картинки не доложены в хранилище (rsync $kod) — картинки из dist"; exit 0; }
           echo "MEDIA_KARTINKI=$KARTINKI" >> "$GITHUB_ENV"
+      # mp3 гидов — в хранилище media.russian-civilization.ru (Р998, 03.12.2026): пакет сайта 1001 МБ при бюджете 1000,
+      # из них mp3 ~190 МБ. Шаг докладывает *.mp3 из public/ тем же rsync, что картинки (без --delete, --checksum), и
+      # только при удаче ставит MEDIA_AUDIO=1 — тогда scripts/media-base.mjs ведёт ссылки гидов на хранилище и убирает
+      # из dist mp3 без местных ссылок (звуки игр …/igry/… остаются), scripts/podkast.mjs — enclosure ленты туда же.
+      # vars.MEDIA_AUDIO: пусто — выключено, любое значение — включено. Не удалось — предупреждение, mp3 в dist, как раньше.
+      # Откат — опустошить vars.MEDIA_AUDIO.
+      - name: mp3 в хранилище
+        if: vars.MEDIA_AUDIO != ''
+        env:
+          MEDIA_KLYUCH: ${{ secrets.MEDIA_SSH_KEY }}
+          IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
+        run: |
+          [ -n "$MEDIA_KLYUCH" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — mp3 из dist"; exit 0; }
+          export S="$RUNNER_TEMP/ssh-media-mp3"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
+          # без --delete — только докладываем; --checksum — как у роликов (r790); путь упал — следующий (r833)
+          kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
+            --include="*.mp3" --exclude="*" --prune-empty-dirs \
+            -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+            public/ rcmedia@45.8.146.150: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
+          rm -rf "$S"
+          [ "$kod" = 0 ] || { echo "::warning::mp3 не доложены в хранилище (rsync $kod) — mp3 из dist"; exit 0; }
+          echo "MEDIA_AUDIO=1" >> "$GITHUB_ENV"
       # Ролики — только в хранилище media.russian-civilization.ru (Р825 задача A, 18.11.2026): mp4 в public/ нет, их
-      # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256. Сборка выходит без роликов, и
+      # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256 и папка рядом (Р997). Сборка выходит без роликов, и
       # прежний перенос mp4 в артефакт video-sajta (Р263, r284) убран вместе с ним из msk и paket.
       # MEDIA_BASE=https://media.russian-civilization.ru обязателен: scripts/media-base.mjs ставит ссылки mp4 на хранилище.
       # Пустой MEDIA_BASE больше не откат — роликов на сайте нет; откат — revert заявки Р825 шаг 5.
@@ -157,7 +179,7 @@ jobs:
             node tests/csp-strogiy.mjs &&
             node scripts/ramka-zerkala.mjs dist &&
             printf '%s\n' "$GITHUB_SHA $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > dist/sborka.txt &&
-            echo "сборка $(du -sm dist | cut -f1) МБ, mp4 в ней: $(find dist -type f -name '*.mp4' | wc -l)"
+            echo "сборка $(du -sm dist | cut -f1) МБ, mp4 в ней: $(find dist -type f -name '*.mp4' | wc -l), mp3: $(find dist -type f -name '*.mp3' | wc -l)"
   deploy:
     needs: build
     runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
@@ -389,11 +411,15 @@ jobs:
           name: github-pages
           path: artefakt
       # Из выложенной сборки — страницы дней и аудиогиды (сравнить с живыми); изменения — от прошлой успешной выкладки.
+      # При MEDIA_AUDIO (Р998) гиды — на хранилище, в сборке из mp3 остаются звуки игр (…/igry/…/zvuk) — '*.mp3' есть что
+      # взять; dni.spec.mjs проверяет гид по адресу хранилища (HEAD 200, audio/mpeg), размер — только для mp3 из сборки.
       - name: что выложено
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p vylozheno && tar -xf artefakt/artifact.tar -C vylozheno --wildcards '*/den/*' '*.mp3'
+          mkdir -p vylozheno && tar -xf artefakt/artifact.tar -C vylozheno --wildcards '*/den/*'
+          # mp3 отдельно (Р998): при гидах в хранилище их в сборке может не остаться — пустой шаблон не роняет шаг
+          tar -xf artefakt/artifact.tar -C vylozheno --wildcards '*.mp3' 2>/dev/null || echo "mp3 в сборке нет — гиды в хранилище"
           proshlyy=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs" -f branch=main -f status=success -f per_page=20 \
             --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)][0].head_sha // empty") || proshlyy=
           if [ -n "$proshlyy" ] && [ "$proshlyy" != "$GITHUB_SHA" ]; then

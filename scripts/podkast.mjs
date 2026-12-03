@@ -7,6 +7,8 @@
 // Дни из карточек dni-shablon (адрес den, Р909 п.27: страницы без full-pages, напр. искусство 01-01) — при флаге
 // podkast_kartochki: тот же отбор kartochki() (схема + выход дня), что у сайта; название и хук — из ядра days/*.json,
 // mp3 — audioguide.audioSrc карточки, длительность — mp3Sek по самому файлу. День уже из full-pages второй раз не берётся.
+// mp3 гидов в хранилище (Р998, 03.12.2026): при MEDIA_AUDIO (ставит deploy.yml, шаг «mp3 в хранилище», только при удачной
+// закачке) enclosure ведёт на MEDIA_BASE — scripts/media-base.mjs убирает эти mp3 из dist. Откат — опустошить vars.MEDIA_AUDIO.
 // Запуск после astro build: node scripts/podkast.mjs --proba && node scripts/podkast.mjs --dist dist
 import fs from 'node:fs';
 import os from 'node:os';
@@ -74,7 +76,7 @@ export function vypuski({ full, days, root, kartochki = [] }) {
 
 const hms = (s) => { s = Math.round(s || 0); return [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map((x) => String(x).padStart(2, '0')).join(':'); };
 
-export function lenta(items) {
+export function lenta(items, audioBase = SITE) {
   const opis = 'Аудиогиды дней города-музея «Русская цивилизация»: каждый день — победа, открытие или первенство русских, рассказ на несколько минут.';
   const obl = `${SITE}/${OBLOZHKA}`;
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -103,7 +105,7 @@ ${items.map((v) => `<item>
 <link>${v.link}</link>
 <guid isPermaLink="true">${v.link}</guid>
 <pubDate>${v.date.toUTCString().replace('GMT', '+0000')}</pubDate>
-<enclosure url="${esc(SITE + encodeURI(v.url))}" length="${v.dlina}" type="audio/mpeg"/>
+<enclosure url="${esc(audioBase + encodeURI(v.url))}" length="${v.dlina}" type="audio/mpeg"/>
 <itunes:duration>${hms(v.sek)}</itunes:duration>
 <itunes:explicit>false</itunes:explicit>
 <itunes:episodeType>full</itunes:episodeType>
@@ -164,6 +166,7 @@ if (MAIN && args.includes('--proba')) {
   if (xmlOk(xml)) oshibki.push(`XML: ${xmlOk(xml)}`);
   if (bez) oshibki.push(`XML пустой ленты: ${bez}`);
   if (!xml.includes('length="' + v[0]?.dlina + '"') || !xml.includes('type="audio/mpeg"')) oshibki.push('нет enclosure с длиной');
+  if (!lenta(v, 'https://media.russian-civilization.ru').includes('url="https://media.russian-civilization.ru/muzei/proba/audio-guide-a-ru.mp3"')) oshibki.push('enclosure не на хранилище при MEDIA_AUDIO');
   if (!xml.includes('Mon, 01 Mar 2027') && !xml.includes('Sun, 28 Feb 2027')) oshibki.push('29.02 не зажато в 2027');
   if (xmlOk('<a><b></a></b>') === '' || xmlOk('<a>&</a>') === '') oshibki.push('проверка XML не ловит брак');
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -177,7 +180,7 @@ if (MAIN) {
   if (nastroyki.podkast !== true) { console.log('podkast: флаг podkast выключен (src/data/nastroyki.json) — ленты нет'); process.exit(0); }
   const kartochki = nastroyki.podkast_kartochki === true ? (await import('../src/lib/dni-shablon.mjs')).kartochki() : [];
   const items = vypuski({ full: 'src/data/full-pages', days: 'src/content/days', root: 'public', kartochki });
-  const xml = lenta(items);
+  const xml = lenta(items, process.env.MEDIA_AUDIO ? (process.env.MEDIA_BASE || 'https://media.russian-civilization.ru').replace(/\/+$/, '') : SITE);
   const bad = xmlOk(xml);
   if (bad) { console.log(`::error::podkast: лента не XML — ${bad}`); process.exit(1); }
   fs.writeFileSync(path.join(DIST, 'podkast.xml'), xml);
