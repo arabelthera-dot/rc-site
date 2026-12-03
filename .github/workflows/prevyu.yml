@@ -33,6 +33,9 @@ on:
       pr:
         description: номер заявки
         required: true
+      okno:
+        description: окно недели — музей:ММ-ДД..ММ-ДД (пусто — по дням заявки)
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -63,6 +66,7 @@ jobs:
       RUN_ID: ${{ github.event.workflow_run.id }}
       SHA: ${{ github.event.workflow_run.head_sha }}
       PR_RUCHNOY: ${{ inputs.pr }}
+      OKNO_RUCHNOE: ${{ inputs.okno }}
     steps:
       - name: заявка, день, сборка, ключ
         id: k
@@ -96,7 +100,9 @@ jobs:
           # скрипт выреза — из main; при ручном пуске — с ветки пуска (её выбирает тот, у кого есть право записи)
           ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
           path: glavnaya
-          sparse-checkout: scripts/prevyu-vyrez.mjs
+          sparse-checkout: |
+            scripts/prevyu-vyrez.mjs
+            tools/okno-nedeli.mjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -111,6 +117,7 @@ jobs:
         if: steps.k.outputs.ok == '1'
         env:
           PR: ${{ steps.k.outputs.pr }}
+          SHA: ${{ steps.k.outputs.sha }}
         run: |
           mkdir -p site && tar -xf /tmp/a/dist.tar -C site && rm -rf /tmp/a
           : > stranicy.txt
@@ -123,6 +130,16 @@ jobs:
           [ -s stranicy.txt ] || { echo "::warning::страниц дня в сборке нет — превью нет"; exit 0; }
           node glavnaya/scripts/prevyu-vyrez.mjs --dist site/dist --out "vyrez/prevyu/pr-$PR" \
             --prefix "/${PREVYU_REPO#*/}/prevyu/pr-$PR" $(cat stranicy.txt) | tee -a "$GITHUB_STEP_SUMMARY"
+          # окно недели (Р975 п.26): одна страница — дни заявки подряд, ссылки и отличия от живого; только показ
+          if [ -n "$OKNO_RUCHNOE" ]; then OKNO="--okno $OKNO_RUCHNOE"
+          else OKNO=$(sed -E 's#^muzei/([a-z-]+)/den(-shablon)?/([0-9-]+)$#\1 \3#' den.txt | sort | awk '
+            {if(!($1 in a))a[$1]=$2; b[$1]=$2} END{for(m in a) printf "--okno %s:%s..%s ", m, a[m], b[m]}'); fi
+          if [ -f glavnaya/tools/okno-nedeli.mjs ]; then
+            node glavnaya/tools/okno-nedeli.mjs --dist site/dist --out "vyrez/prevyu/pr-$PR/okno" \
+              --prefix "/${PREVYU_REPO#*/}/prevyu/pr-$PR" --adres "https://${PREVYU_REPO%%/*}.github.io" \
+              --pr "$PR" --sha "$SHA" --stranicy stranicy.txt $OKNO | tee -a "$GITHUB_STEP_SUMMARY" \
+              || echo "::warning::окно недели не собрано — превью дней выложено без него"
+          fi
           echo ok=1 >> "$GITHUB_OUTPUT"
       - name: выкладка в репозиторий превью
         if: steps.v.outputs.ok == '1'
@@ -158,6 +175,11 @@ jobs:
             echo "появляется через 1–2 минуты после этого комментария; закрыта от поисковиков:"
             echo
             while read -r s; do echo "- $ADRES/prevyu/pr-$PR/$s"; done < stranicy.txt
+            if [ -f "vyrez/prevyu/pr-$PR/okno/index.html" ]; then
+              echo
+              echo "**Окно недели** — все дни заявки одной страницей: обложка, хук, ссылки и отличия от живого сайта:"
+              echo "$ADRES/prevyu/pr-$PR/okno/"
+            fi
           } > body.md
           cat body.md >> "$GITHUB_STEP_SUMMARY"
           ID=$(gh api --paginate "repos/$REPO/issues/$PR/comments" --jq ".[]|select(.body|startswith(\"$MARK\"))|.id" | head -1)
