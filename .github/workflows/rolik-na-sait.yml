@@ -16,6 +16,11 @@
 # своим GITHUB_TOKEN rc-rolik в чужое репо не стучится). Сигнал берёт все новые выпуски, как расписание.
 # Выключатель — переменная ROLIK_NA_SAIT = '0' (расписание и сигнал спят, ручной пуск работает). Откат — удалить этот файл.
 # Ручной пуск: gh workflow run rolik-na-sait.yml [-f teg=vypusk-…]
+# Очередь вместо отмены (Р1006 п.2, 03.12.2026): была одна группа rolik-na-sait — у GitHub в группе один идущий и один ждущий,
+# новый ждущий (час, сигнал) отменял ручной пуск выпуска и при cancel-in-progress: false (https://docs.github.com/en/actions/
+# how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency). Теперь у пуска с teg своя группа (ветка
+# avto/rolik-<тег> своя), а прогоны «все новые» (расписание, сигнал, пуск без teg) — общая: ждущий из них и так возьмёт всё.
+# Откат — revert заявки (группа снова rolik-na-sait).
 name: rolik-na-sait
 on:
   repository_dispatch:
@@ -32,7 +37,7 @@ on:
         required: false
         default: ""
 concurrency:
-  group: rolik-na-sait
+  group: rolik-na-sait-${{ inputs.teg || 'vse' }}
   cancel-in-progress: false
 permissions:
   contents: read

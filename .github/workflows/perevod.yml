@@ -18,6 +18,12 @@
 # строк игры даёт карточку своего дня. Как в мире — on.push.paths и git diff последнего слияния (https://docs.github.com/en/actions/
 # writing-workflows/workflow-syntax-for-github-actions#onpushpull_requestpull_request_targetpathspaths-ignore). Выключено до пробы:
 # переменная RC_PEREVOD_IGRY = '1' включает; пусто — прогон по строкам игры выходит «новых карточек нет». Откат — revert заявки.
+# Очередь вместо отмены (Р1006 п.2, 03.12.2026): была одна группа perevod на всё — у GitHub в группе один идущий и один ждущий,
+# новый ждущий отменяет прежний и при cancel-in-progress: false (https://docs.github.com/en/actions/how-tos/write-workflows/
+# choose-when-workflows-run/control-workflow-concurrency); 03.12 04:31–04:32 так отменены «гид iskusstvo 01-08» и «01-09».
+# Файлы перевода у дня свои (#2124), поэтому группа — на набор карточек (ручной пуск) или на слияние (sha): разные дни идут
+# параллельно, одинаковый набор — по очереди. Ветка заявки — от sha и набора карточек: два ручных пуска на одном main
+# не толкают в одну ветку. Откат — revert заявки (группа снова perevod, ветка avto/perevod-<sha>).
 name: perevod
 on:
   push:
@@ -30,7 +36,7 @@ on:
         required: false
         default: ""
 concurrency:
-  group: perevod
+  group: perevod-${{ inputs.fayly || github.sha }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -162,7 +168,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # клон частичный: ушёл main — push без переговоров шлёт всё дерево, HTTP 500 (Р820, как в rolik-na-sait.yml)
           git config push.negotiate true
-          VETKA="avto/perevod-${GITHUB_SHA::8}"
+          VETKA="avto/perevod-${GITHUB_SHA::8}-$(printf %s "$FAYLY" | sha1sum | cut -c1-8)"
           git switch -q -C "$VETKA"
           # у каждого языка свой файл (src/lib/perevod-papki.mjs): группы не пересекаются, ru/ у всех одинаковый
           vyvod=""
