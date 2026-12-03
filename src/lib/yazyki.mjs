@@ -47,7 +47,7 @@ function perevodDnya(museum, key) {
 // Р928: музеи, у которых переведённый день строится своей страницей /<код>/muzei/<музей>/den/ММ-ДД/
 // (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — язык дня там есть, когда он прошёл машинную проверку (_gotovo),
 // независимо от ready:true всего сайта.
-export const MUZEI_S_PEREVODOM = ['iskusstvo'];
+export const MUZEI_S_PEREVODOM = ['iskusstvo', 'izobreteniya'];
 
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {
