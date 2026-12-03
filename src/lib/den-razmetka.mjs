@@ -154,7 +154,9 @@ export const istochnikHtml = (src) => {
   });
   return n > 1 ? html.replace(/^Источник:/, 'Источники:') : html;
 };
-export const udarHtml = (u, code = 'ru') => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? stroka(code, 'uznatPodrobnee')}</span><span class="c">${stroka(code, 'svernut')}</span></span></span></summary>
+// Р1010: плашка поверх размытого ответа ставки — что это и кнопка-якорь к ставке; после «Проверить» прячется стилем (html.stavka-sdelana).
+export const stavkaPlashka = (code = 'ru', kratko = false) => `<div class="stavka-plashka${kratko ? ' kratko' : ''}"><span>${stroka(code, kratko ? 'iskStavkaPlashkaKratko' : 'iskStavkaPlashka')}</span> <a class="btn gold" href="#stavka">${stroka(code, 'iskDm2StavkaSsylka')}</a></div>`;
+export const udarHtml = (u, code = 'ru') => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}>${u.posleStavki ? stavkaPlashka(code) : ''}<details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? stroka(code, 'uznatPodrobnee')}</span><span class="c">${stroka(code, 'svernut')}</span></span></span></summary>
         <div class="det">
 ${u.det.map((p, i) => `          <p>${i === 0 && u.tag ? `<span class="tag">${u.tag}</span>` : ''}${p}</p>`).join('\n')}
           <p class="src-note">${istochnikHtml(u.src)}</p>${u.otryvok ? `

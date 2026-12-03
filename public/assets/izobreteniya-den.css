@@ -295,5 +295,16 @@
   [data-shablon="den-iskusstvo"] .hero-lead h1{order:-1;margin-top:0}
 }
 /* Р928 п.8: ответ ставки не раньше ставки — факт и хвост пункта «Порядка» размыты до «Проверить» (POSLE_STAVKI_JS в DenIskusstvo.astro) */
-html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .posle-stavki{filter:blur(6px);user-select:none}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .posle-stavki:not(li),
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>:not(.stavka-plashka){filter:blur(6px);user-select:none}
 html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki details{pointer-events:none}
+/* Р1010: плашка «Этот факт — ответ на ставку» поверх размытого факта (одна клетка сетки с details) и короткая — под пунктом «Порядка» */
+.stavka-plashka{display:none}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki{display:grid}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>*{grid-column:1}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>details,
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>.stavka-plashka{grid-row:1}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;position:relative;z-index:1;align-self:center;justify-self:center;margin:6px 0;padding:10px 14px;background:var(--surface);border:1px solid var(--cvet-c9a84c-a45);border-radius:var(--skruglenie-12px);color:var(--ink);font-size:var(--razmer-14px);line-height:1.4;text-align:center}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka .btn{padding:8px 16px;font-size:var(--razmer-14px);text-decoration:none}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka.kratko{justify-content:flex-start;margin:6px 0 2px;padding:6px 10px;font-size:var(--razmer-13px)}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka.kratko .btn{padding:5px 12px;font-size:var(--razmer-13px)}
