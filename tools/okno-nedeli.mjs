@@ -12,10 +12,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ZHIVOY = 'https://russian-civilization.ru';
+// Р975 п.27: ответ Сергея по дню — в его Телеграм-чат с Джарвисом (@AI_Sergobot), вход в GitHub не нужен.
+// Ссылка t.me/<бот>?text= открывает чат с готовой строкой (https://core.telegram.org/api/links#public-username-links);
+// строку «окно N музей ММ-ДД: …» ловит ~/workspace/tools/okno-otvet.py и пишет комментарием в заявку N.
+const BOT = 'AI_Sergobot';
 const MESYAC = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
 function argi(argv) {
-  const o = { dist: 'dist', out: 'okno', prefix: '', adres: '', pr: '', sha: '', okno: [], stranicy: '' };
+  const o = { dist: 'dist', out: 'okno', prefix: '', adres: '', pr: '', sha: '', okno: [], stranicy: '', bot: BOT };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--okno') o.okno.push(argv[++i]);
@@ -23,6 +27,18 @@ function argi(argv) {
   }
   o.prefix = o.prefix.replace(/\/+$/, '');
   return o;
+}
+
+// Строка ответа Сергея по дню и ссылки-кнопки (Р975 п.27). Формат держит ~/workspace/tools/okno-otvet.py.
+export function strokaOtveta(pr, muzey, d) { return `окно ${pr} ${muzey} ${d}`; }
+export function ssylkaBota(bot, tekst) { return `https://t.me/${bot}?text=${encodeURIComponent(tekst)}`; }
+export function knopki(bot, pr, muzey, d) {
+  if (!pr || !bot) return '';
+  const s = strokaOtveta(pr, muzey, d);
+  return `<form class="otvet" action="https://t.me/${ekr(bot)}" method="get" target="_blank" data-stroka="${ekr(s)}">
+<a class="prinyat" href="${ekr(ssylkaBota(bot, `${s}: принято`))}" target="_blank" rel="noopener">Принять</a>
+<input name="text" placeholder="что поправить" aria-label="Правка по дню ${ekr(d)}" value="">
+<button type="submit">Правка</button></form>`;
 }
 
 // «iskusstvo:01-01..01-09» → [{muzey, dni:['01-01',…]}]; високосный год — чтобы 02-29 был в диапазоне.
@@ -139,7 +155,7 @@ async function skachat(u) {
 
 const datSlovami = (d) => `${+d.slice(3)} ${MESYAC[+d.slice(0, 2) - 1]}`;
 
-export async function okno({ dist, out, prefix, adres, pr, sha, okno: diapazony, stranicy }) {
+export async function okno({ dist, out, prefix, adres, pr, sha, okno: diapazony, stranicy, bot = BOT }) {
   const vVyreze = new Set(stranicy && fs.existsSync(stranicy)
     ? fs.readFileSync(stranicy, 'utf8').split('\n').map((s) => s.trim().replace(/^\/+|\/+$/g, '')).filter(Boolean) : []);
   const chitat = (p) => { try { return fs.readFileSync(path.join(dist, p), 'utf8'); } catch { return null; } };
@@ -183,7 +199,8 @@ export async function okno({ dist, out, prefix, adres, pr, sha, okno: diapazony,
 <h3>${ekr(p?.zagolovok || '—')}</h3>
 <p class="huk">${ekr(p?.huk || '')}</p>
 <p class="ssylki">${ssylPr ? `<a href="${ekr(ssylPr)}">Превью заявки</a>` : '<span class="net">превью нет — в заявке день не менялся</span>'} · ${zh.kod === 404 ? '<span class="net">на живом ещё нет</span>' : `<a href="${zhivAdres}">Живая страница</a>`}</p>
-<div class="otl-z">Отличия заявки от живого сайта</div><ul class="otl">${stroki}</ul></div></article>`);
+<div class="otl-z">Отличия заявки от живого сайта</div><ul class="otl">${stroki}</ul>
+${knopki(bot, pr, muzey, d)}</div></article>`);
     }
   }
   const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
@@ -194,11 +211,15 @@ h1{font-size:24px;margin:0 0 4px}.pod{color:#666;margin:0 0 16px}h2.muz{font-siz
 .den{display:grid;grid-template-columns:220px 1fr;gap:16px;background:#fff;border:1px solid #e3ded2;border-left:4px solid #cfc8b8;border-radius:6px;padding:12px;margin:0 0 12px}
 .den.est{border-left-color:#b8860b}.obl img{width:100%;height:auto;border-radius:4px}.data{color:#8a6d1d;font-weight:600}
 h3{margin:2px 0 6px;font-size:19px}.huk{margin:0 0 8px}.ssylki a{color:#0b57a4}.net{color:#888}
+.otvet{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}.otvet .prinyat,.otvet button{font:inherit;padding:8px 16px;border-radius:6px;border:0;cursor:pointer;text-decoration:none}
+.otvet .prinyat{background:#16702e;color:#fff}.otvet button{background:#b8860b;color:#fff}.otvet input{font:inherit;flex:1 1 220px;padding:7px 10px;border:1px solid #cfc8b8;border-radius:6px}
 .otl-z{font-weight:600;margin:8px 0 2px}.otl{margin:0;padding-left:20px}.bylo{color:#a33;text-decoration:line-through}.stalo{color:#16702e}.ravno{color:#666}
 @media(max-width:640px){.den{grid-template-columns:1fr}}</style></head><body>
 <h1>Окно недели — заявка №${ekr(pr)}</h1>
 <p class="pod">Дней в окне: ${vsego}, с отличиями от живого сайта: ${sOtl}${novyh ? `, новых: ${novyh}` : ''}.${sha ? ` Сборка заявки ${ekr(sha.slice(0, 7))}.` : ''} Сравнение — с https://russian-civilization.ru на момент сборки окна.</p>
 ${bloki.join('\n')}
+${pr && bot ? `<p class="pod">«Принять» и «Правка» открывают чат с Джарвисом в Телеграме с готовой строкой — остаётся нажать «Отправить»; ответ ляжет в заявку №${ekr(pr)} комментарием.</p>
+<script>document.querySelectorAll('form.otvet').forEach(function(f){f.addEventListener('submit',function(){var i=f.elements.text;var t=i.value.trim();i.value=f.dataset.stroka+': правка: '+t;setTimeout(function(){i.value=t},0)})})</script>` : ''}
 </body></html>\n`;
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'index.html'), html);
