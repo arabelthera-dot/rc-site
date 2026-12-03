@@ -11,6 +11,8 @@
 .rc-pv-hook{display:block;font-size:var(--razmer-16px);line-height:1.4}
 .rc-pv-seriya{margin:14px 0 0;font-size:var(--razmer-15px);line-height:1.45;font-weight:600}
 .rc-pv-tolko-seriya .rc-pv-seriya{margin:0}
+.rc-pv-veha{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.rc-pv-veha-tekst{font-size:var(--razmer-18px);line-height:1.3;font-weight:700}
 .rc-pv-itog{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:860px;margin:14px 0;padding:0;box-sizing:border-box;font-family:var(--shrift-inter-system-ui-sans-serif)}
 .rc-pv-knopka{min-height:44px;padding:10px 18px;font:600 var(--razmer-16px)/1.2 var(--shrift-inter-system-ui-sans-serif);color:inherit;background:color-mix(in srgb,currentColor 8%,transparent);border:1px solid currentColor;border-radius:var(--skruglenie-10px);cursor:pointer}
 .rc-pv-knopka:hover,.rc-pv-knopka:focus-visible{background:color-mix(in srgb,currentColor 16%,transparent)}

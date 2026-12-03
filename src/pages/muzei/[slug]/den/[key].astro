@@ -25,7 +25,7 @@ import { YEAR_KEYS, isDated, isReady, nearestReady, srcHtml } from '../../../../
 import { yazyk, razobratPut, stroka, strelkaVpered, strelkaNazad } from '../../../../lib/yazyki.mjs';
 import { zhurnal, zhurnalHtml } from '../../../../lib/redakciya.mjs';
 import { podvalDnyaHtml } from '../../../../lib/podval-dnya.mjs';
-import { titleVkladki } from '../../../../lib/title-vkladki.mjs';
+import { titleVkladki, titleIstorii } from '../../../../lib/title-vkladki.mjs';
 import { kartinaDnya } from '../../../../lib/kartiny.mjs';
 export async function getStaticPaths() {
   const museums = await getCollection('museums');
@@ -109,6 +109,10 @@ const stranicaUrl = new URL(Astro.url.pathname, Astro.site).href;
 const podvalDnya = podvalDnyaHtml({ base, title, url: stranicaUrl, code: lang.code });
 // Дата в <title> и карточке пересылки: «17 октября 1944: …» (п.2 очереди 1, 17.10).
 const dateTitle = d.year ? (dated ? `${when} ${d.year}` : `${when} · ${d.year}`) : when;
+// Р975 п.12: у дня старого формата искусства и изобретений с хуком — «4 января в истории России: <хук>», как у шаблона
+// (src/layouts/DenIskusstvo.astro); og:title прежний. Условной даты (data_uslovnaya) у карточки days нет — дата дня настоящая.
+const titleDnya = !soon && dated && d.hook && ['iskusstvo', 'izobreteniya'].includes(m.slug)
+  ? titleIstorii(s('denVIstorii').replace('{d}', when), d.hook) : titleVkladki(`${dateTitle}: ${title}`, m.title_ru);
 const museumUrl = `${base}muzei/${m.slug}/`;
 const cal = `${museumUrl}calendar/`;
 const dayUrl = (k: string) => `${museumUrl}den/${k}/`;
@@ -165,12 +169,12 @@ const fontCss = faceCss([...new Set([...denFamilies(m.slug, ownCssFile ? fs.read
 const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, page: `странице «${title}»`})};`;
 ---
 {shablon ? <ShablonDnya d={shablonNav} museum={m} /> : d.body ? <DenAnketa d={d} /> : (
-<Base ownStyle title={titleVkladki(`${dateTitle}: ${title}`, m.title_ru)} ogTitle={`${dateTitle}: ${title}`}
+<Base ownStyle title={titleDnya} ogTitle={`${dateTitle}: ${title}`}
   description={d.hook ?? `${title} — ${m.title_ru}`} museum={m.slug}
   image={ogCover?.src ?? ogCard} imageAlt={ogCover?.caption ?? (ogCard && `${dateTitle}: ${title} — ${m.title_ru}`)} type="article"
   museumTitle={m.title_ru} here={when} noindex={zakryt} schema={zakryt ? 'page' : undefined}
   about={soon ? undefined : d.title} modified={zh?.modified} published={zh?.published} temporal={!soon && d.year != null && d.year !== '' ? String(d.year) : undefined}
-  den={soon ? undefined : { key: d.key, year: d.year, images: d.images, dated }}>
+  den={soon ? undefined : { key: d.key, year: d.year, images: d.images, dated, video: d.video }}>
   <Fragment slot="head">
     {privychka && <><InlineCss file="rc-privychka.css" /><script is:inline defer src={`${base}assets/rc-privychka.js`}></script></>}
     {fontCss && <style data-rc-fonts set:html={fontCss} />}

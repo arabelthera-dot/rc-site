@@ -4,7 +4,8 @@
 //   карточка src/content/dni-shablon/<музей>/ММ-ДД.yaml — proveritKartochku (схема музея, стандарт дня, медиа — Р776);
 //   запись src/content/days/<музей>/ММ-ДД.json — схема days из src/content.config.ts (shemaDnya);
 //   копия src/data/utverzhdeno/<музей>/ММ-ДД.json — kartochkaUtv;
-//   кадры XX века — kadryXX с фильтром по дню (закон показа, src/lib/zakon.mjs).
+//   кадры XX века — kadryXX с фильтром по дню (закон показа, src/lib/zakon.mjs);
+//   отказы Сергея — правила строками в src/data/otkazy-pravila.json (src/lib/otkazy-pravila.mjs, Р975 п.24).
 // Ошибки — теми же строками, что в сборке; есть ошибка — выход 1. Нет файла медиа — предупреждение, не ошибка.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,6 +69,12 @@ const { kadryXX, bezOsnovaniya } = await import('../src/lib/zakon.mjs');
 const xx = kadryXX('.', { museum: muzei, key });
 if (xx.bez.length) oshibki.push(...xx.bez.map(bezOsnovaniya));
 else ok(`кадры XX века: ${xx.vsego}, без основания 0`);
+
+// Отказы Сергея — вечная проверка (Р975 п.24): новый отказ — строка в src/data/otkazy-pravila.json, код не правится.
+const { proveritOtkazy } = await import('../src/lib/otkazy-pravila.mjs');
+const otk = proveritOtkazy(muzei, key);
+if (otk.length) oshibki.push(...otk.map((h) => `[отказ ${h.id}] ${h.gde}: ${h.prichina} (${h.ssylka}) — «${h.kusok}»`));
+else ok('отказы Сергея: 0 совпадений');
 
 if (oshibki.length) {
   console.error(`\n✗ ${muzei}/${key} — ошибок ${oshibki.length}:\n${oshibki.join('\n')}`);

@@ -110,6 +110,10 @@ export const polyaKartinki = {
   podpis_chto: str.optional(),
   podpis_gde: str.optional(),
   podpis_kogda: str.optional(),
+  // Р975 п.30: 2–3 варианта подписи от заготовки (scripts/zapolnit-dnya.mjs); podpis — один из них как есть,
+  // podpis_svoj: true — ни один не подошёл, подпись написана помощником.
+  podpis_varianty: z.array(str).optional(),
+  podpis_svoj: z.boolean().optional(),
   simvolika_proverena: z.boolean().optional(),
   podlinnik: z.object({ gde: str, otkuda: str }).optional(),
   svyashchennoe: z.boolean().optional(),
@@ -191,6 +195,10 @@ export const polyaDnya = (slovar) => ({
   // п.498 (Р745): «Где увидеть подлинник» и «Что почитать дальше» — необязательные; нет поля — нет блока.
   gde_uvidet: z.array(gdeUvidet).min(1).optional(),
   chitat_dalshe: z.array(chitatDalshe).min(3, 'что почитать — 3–5 ссылок').max(5, 'что почитать — 3–5 ссылок').optional(),
+  // Р975 п.15: страны, с которыми связано событие дня (где было, кто из иностранцев, где хранится, куда экспедиция) —
+  // коды ISO 3166-1 alpha-2, только по источникам самой записи; RU не пишется (она в каждом дне). Предлагает scripts/strany.mjs.
+  strany: z.array(z.string().regex(/^[A-Z]{2}$/, 'strany — коды ISO 3166-1 alpha-2 (две заглавные латинские)')
+    .refine((k) => k !== 'RU', 'strany: RU не пишется — Россия в каждом дне')).min(1).optional(),
   ...polyaR733,
   slovar: z.array(z.string().regex(/^(lyudi|mesto|narod|tema):[a-z0-9-]+$/, 'slovar — «tip:id», tip: lyudi|mesto|narod|tema')
     .superRefine((id, ctx) => { if (!(id in slovar)) ctx.addIssue({ code: 'custom', message: `slovar: «${id}» нет в src/data/slovar/` }); })).optional(),

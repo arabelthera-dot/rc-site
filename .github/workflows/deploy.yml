@@ -135,13 +135,36 @@ jobs:
           rm -rf "$S"
           [ "$kod" = 0 ] || { echo "::warning::картинки не доложены в хранилище (rsync $kod) — картинки из dist"; exit 0; }
           echo "MEDIA_KARTINKI=$KARTINKI" >> "$GITHUB_ENV"
+      # mp3 гидов — в хранилище media.russian-civilization.ru (Р998, 03.12.2026): пакет сайта 1001 МБ при бюджете 1000,
+      # из них mp3 ~190 МБ. Шаг докладывает *.mp3 из public/ тем же rsync, что картинки (без --delete, --checksum), и
+      # только при удаче ставит MEDIA_AUDIO=1 — тогда scripts/media-base.mjs ведёт ссылки гидов на хранилище и убирает
+      # из dist mp3 без местных ссылок (звуки игр …/igry/… остаются), scripts/podkast.mjs — enclosure ленты туда же.
+      # vars.MEDIA_AUDIO: пусто — выключено, любое значение — включено. Не удалось — предупреждение, mp3 в dist, как раньше.
+      # Откат — опустошить vars.MEDIA_AUDIO.
+      - name: mp3 в хранилище
+        if: vars.MEDIA_AUDIO != ''
+        env:
+          MEDIA_KLYUCH: ${{ secrets.MEDIA_SSH_KEY }}
+          IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
+        run: |
+          [ -n "$MEDIA_KLYUCH" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — mp3 из dist"; exit 0; }
+          export S="$RUNNER_TEMP/ssh-media-mp3"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
+          # без --delete — только докладываем; --checksum — как у роликов (r790); путь упал — следующий (r833)
+          kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
+            --include="*.mp3" --exclude="*" --prune-empty-dirs \
+            -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+            public/ rcmedia@45.8.146.150: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
+          rm -rf "$S"
+          [ "$kod" = 0 ] || { echo "::warning::mp3 не доложены в хранилище (rsync $kod) — mp3 из dist"; exit 0; }
+          echo "MEDIA_AUDIO=1" >> "$GITHUB_ENV"
       # Ролики — только в хранилище media.russian-civilization.ru (Р825 задача A, 18.11.2026): mp4 в public/ нет, их
-      # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256. Сборка выходит без роликов, и
+      # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256 и папка рядом (Р997). Сборка выходит без роликов, и
       # прежний перенос mp4 в артефакт video-sajta (Р263, r284) убран вместе с ним из msk и paket.
       # MEDIA_BASE=https://media.russian-civilization.ru обязателен: scripts/media-base.mjs ставит ссылки mp4 на хранилище.
       # Пустой MEDIA_BASE больше не откат — роликов на сайте нет; откат — revert заявки Р825 шаг 5.
       # Рамка зеркала (п.501, Р745): scripts/ramka-zerkala.mjs — копия на *.github.io не показывается внутри чужой
       # страницы; на своём сервере скрипт молчит. Откат — убрать три строки ramka/csp из build-cmd.
+      # Маркер сборки dist/sborka.txt (коммит и прогон): по нему zhivoy ждёт, пока сервер заберёт именно эту сборку.
       - uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5
         env:
           MEDIA_BASE: ${{ vars.MEDIA_BASE }}
@@ -155,7 +178,8 @@ jobs:
             node scripts/ramka-zerkala.mjs --proba &&
             node tests/csp-strogiy.mjs &&
             node scripts/ramka-zerkala.mjs dist &&
-            echo "сборка $(du -sm dist | cut -f1) МБ, mp4 в ней: $(find dist -type f -name '*.mp4' | wc -l)"
+            printf '%s\n' "$GITHUB_SHA $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > dist/sborka.txt &&
+            echo "сборка $(du -sm dist | cut -f1) МБ, mp4 в ней: $(find dist -type f -name '*.mp4' | wc -l), mp3: $(find dist -type f -name '*.mp3' | wc -l)"
   deploy:
     needs: build
     runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
@@ -217,8 +241,8 @@ jobs:
   # не застаёт полусайт. nginx (Михаил): try_files $uri $uri/ $uri.html, error_page 404 /404.html.
   # Нужно: секрет RU_DEPLOY_KEY (кладёт Михаил); нет — задача спит строкой в журнале. Отказ выкладки — красный прогон
   # и строка в итоге прогона (Р531, 04.11.2026: с continue-on-error прогон был зелёным, а сайт в России — старым,
-  # 41847877029: сборка 1647 МБ > порога). Pages и IndexNow от msk не зависят (needs: build / deploy) и выкладываются
-  # как прежде. Откат — убрать эту задачу.
+  # 41847877029: сборка 1647 МБ > порога). Pages от msk не зависит (needs: build); IndexNow ждёт zhivoy (Р975 п.11), без него — Pages.
+  # Откат — убрать эту задачу.
   msk:
     needs: build
     # Исполнитель внутри России (r790, 16.11.2026; выключено): переменная репо RC_RUNNER_RF = '1' — задачи msk и zhivoy
@@ -349,13 +373,21 @@ jobs:
   # (одна открытая на всё: следующий брак — комментарием к ней). Без секрета (msk спит) — не запускается.
   # Пять вопросов: задевает — ничего, только читает сайт; нужно — github.token (actions/issues); без нужного — красный
   # прогон без карточки; проверка — zhivoy-sayt.yml на заявке; откат — убрать эту задачу.
+  # После переезда (pereezd-sayta-2811) сборку на сервер везёт не msk, а забор: paket кладёт её в релиз vykladka, сервер
+  # раз в 5 минут забирает (scripts/server/zabrat-sayt.sh). Поэтому zhivoy ждёт paket, затем маркер /sborka.txt этой
+  # сборки на живом сайте (до 20 минут) и только потом сверяет (прогон 46690042281: сверка 16:26:50, релиз 16:27:35).
   zhivoy:
-    needs: msk
+    needs: [msk, paket]
     # С проходом (vars.RU_MOST) облако до https сервера не достаёт — живой сайт проверяется с нашего сервера через РФ-выход.
     if: needs.msk.outputs.est == 'true' && vars.RU_MOST == ''
     # Свой исполнитель в России при RC_RUNNER_RF = '1' (r790, см. задачу msk): из облака закрытый сервер не открыть.
     runs-on: ${{ vars.RC_RUNNER_RF == '1' && fromJSON('["self-hosted","rf"]') || 'ubuntu-24.04' }}
-    timeout-minutes: 15
+    # 40, а не 15: до 20 минут — ожидание забора сборки сервером, остальное — проверка.
+    timeout-minutes: 40
+    # zabrano — сервер забрал именно эту сборку (шаг «ждём забора»): по нему IndexNow зовёт поисковик на новую страницу,
+    # даже если дальше сверка дней нашла брак. Выход задачи вычисляется и при красной задаче (docs.github.com, jobs.<id>.outputs).
+    outputs:
+      zabrano: ${{ steps.zabor.outcome == 'success' }}
     permissions:
       actions: read
       contents: read
@@ -379,17 +411,41 @@ jobs:
           name: github-pages
           path: artefakt
       # Из выложенной сборки — страницы дней и аудиогиды (сравнить с живыми); изменения — от прошлой успешной выкладки.
+      # При MEDIA_AUDIO (Р998) гиды — на хранилище, в сборке из mp3 остаются звуки игр (…/igry/…/zvuk) — '*.mp3' есть что
+      # взять; dni.spec.mjs проверяет гид по адресу хранилища (HEAD 200, audio/mpeg), размер — только для mp3 из сборки.
       - name: что выложено
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p vylozheno && tar -xf artefakt/artifact.tar -C vylozheno --wildcards '*/den/*' '*.mp3'
+          mkdir -p vylozheno && tar -xf artefakt/artifact.tar -C vylozheno --wildcards '*/den/*'
+          # mp3 отдельно (Р998): при гидах в хранилище их в сборке может не остаться — пустой шаблон не роняет шаг
+          tar -xf artefakt/artifact.tar -C vylozheno --wildcards '*.mp3' 2>/dev/null || echo "mp3 в сборке нет — гиды в хранилище"
           proshlyy=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs" -f branch=main -f status=success -f per_page=20 \
             --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)][0].head_sha // empty") || proshlyy=
           if [ -n "$proshlyy" ] && [ "$proshlyy" != "$GITHUB_SHA" ]; then
             gh api "repos/$GITHUB_REPOSITORY/compare/$proshlyy...$GITHUB_SHA" --paginate --jq '.files[].filename' > izmeneniya.txt || : > izmeneniya.txt
           else : > izmeneniya.txt; fi
           echo "изменено файлов с ${proshlyy:-—}: $(wc -l < izmeneniya.txt)"
+      # Сервер забирает сборку cron раз в 5 минут (~700 МБ): ждём, пока живой /sborka.txt станет маркером этой сборки.
+      # Маркер берётся из артефакта, а не из GITHUB_RUN_ATTEMPT: перезапуск одной zhivoy ждёт ту же сборку.
+      - name: ждём забора сборки сервером
+        id: zabor
+        env:
+          SAYT: https://russian-civilization.ru
+        run: |
+          zhdem=$(tar -xOf artefakt/artifact.tar ./sborka.txt 2>/dev/null || tar -xOf artefakt/artifact.tar sborka.txt 2>/dev/null || true)
+          zhdem=$(printf '%s' "$zhdem" | tr -d '\r\n')
+          [ -n "$zhdem" ] || { echo "::error::в выложенной сборке нет маркера sborka.txt — ждать нечего"; exit 1; }
+          echo "ждём на $SAYT/sborka.txt: $zhdem"
+          zhivoy=
+          for i in $(seq 1 41); do
+            zhivoy=$(curl -fsS -m 20 -H 'Cache-Control: no-cache' "$SAYT/sborka.txt?t=$(date +%s)" 2>/dev/null | tr -d '\r\n' || true)
+            if [ "$zhivoy" = "$zhdem" ]; then echo "сервер забрал сборку (попытка $i)"; exit 0; fi
+            echo "попытка $i: на сайте «${zhivoy:-нет маркера}»"
+            [ "$i" = 41 ] || sleep 30
+          done
+          echo "::error::сервер не забрал сборку за 20 минут — на $SAYT/sborka.txt «${zhivoy:-нет маркера}», ждали «$zhdem» (забор — scripts/server/zabrat-sayt.sh, журнал /var/log/zabrat-sayt.log)"
+          exit 1
       - name: дни на живом сайте
         working-directory: tests/smoke
         env:
@@ -421,11 +477,15 @@ jobs:
             '### Что будет без нужного' 'На сайте в России день с браком.' \
             '### Проверка до слияния' 'tests/smoke/dni.spec.mjs с SMOKE_DNI=<музей/ММ-ДД> зелёный.' \
             '### Как откатить' 'Revert заявки, давшей брак.')"
-  # IndexNow (Е6, Р47; «да» Сергея 20.10.2026): после выкладки — адреса волны 1 карты сайта и изменившиеся за сутки
-  # Яндексу и Bing (scripts/indexnow.mjs; ночью — только изменившиеся). Без сети или с ошибкой — предупреждение,
-  # выкладка уже прошла и не роняется. Откат — убрать эту задачу.
+  # IndexNow (Е6, Р47; «да» Сергея 20.10.2026; Р975 п.11, 01.12.2026): Яндексу и Bing — адреса, изменившиеся за сутки
+  # (lastmod карты сайта — правда, дата правки карточки), ручной запуск — ещё и волну 1 целиком. Шлём только после того,
+  # как zhivoy увидел на живом сайте маркер этой сборки (/sborka.txt): раньше задача ждала Pages, и поисковик приходил
+  # на старую страницу (прогон 46693687080: отправка 16:47, сервер сборку ещё не забрал). zhivoy пропущен (ночь — paket
+  # не идёт, нет секрета msk, проход RU_MOST) — шлём, как прежде, после Pages: скрипт берёт карту с живого сайта.
+  # Без сети или с ошибкой — предупреждение, выкладка уже прошла и не роняется. Откат — revert заявки Р975 п.11.
   indexnow:
-    needs: deploy
+    needs: [deploy, zhivoy]
+    if: always() && needs.deploy.result == 'success' && (needs.zhivoy.outputs.zabrano == 'true' || needs.zhivoy.result == 'skipped')
     runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
     continue-on-error: true
     timeout-minutes: 5
@@ -441,4 +501,4 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - run: node scripts/indexnow.mjs ${{ (github.event_name == 'schedule' || inputs.nochnaya) && '--tolko-svezhie' || '' }}
+      - run: node scripts/indexnow.mjs ${{ (github.event_name == 'workflow_dispatch' && !inputs.nochnaya) && '' || '--tolko-svezhie' }}

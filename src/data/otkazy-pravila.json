@@ -1,0 +1,135 @@
+[
+  {
+    "id": "za-okolo",
+    "prichina": "оборот «за около» — так не говорят: «примерно за», «около» без «за»",
+    "ssylka": "brak-ne-sdayutsya.tsv стр. 63, 84, 86–88 (#1463…)",
+    "muzei": [
+      "iskusstvo",
+      "izobreteniya"
+    ],
+    "vid": "slovo",
+    "shablon": "(^|[^а-яё])за около([^а-яё]|$)"
+  },
+  {
+    "id": "minuta-padezh",
+    "prichina": "«за 1 минута 27 секунд» — падеж: «за 1 минуту»",
+    "ssylka": "brak-ne-sdayutsya.tsv стр. 67, 77, 79, 81, 83, 97",
+    "muzei": [
+      "iskusstvo",
+      "izobreteniya"
+    ],
+    "vid": "slovo",
+    "shablon": "(^|[^а-яё])за \\d+ минута([^а-яё]|$)"
+  },
+  {
+    "id": "e-y-opechatka",
+    "prichina": "«1960–1970-еы» — опечатка окончания десятилетия",
+    "ssylka": "brak-ne-sdayutsya.tsv стр. 33",
+    "muzei": [
+      "iskusstvo",
+      "izobreteniya"
+    ],
+    "vid": "slovo",
+    "shablon": "\\d-еы([^а-яё]|$)"
+  },
+  {
+    "id": "pustoe-pole-podpisi",
+    "prichina": "в подписи кадра пустое поле: «Госкаталог РФ, , <музей>»",
+    "ssylka": "brak-ne-sdayutsya.tsv стр. 105",
+    "muzei": [
+      "iskusstvo",
+      "izobreteniya"
+    ],
+    "vid": "slovo",
+    "shablon": "[а-яёa-z0-9»)] ?, *,"
+  },
+  {
+    "id": "god-head",
+    "prichina": "год в шапке (head.god) не равен году дня (god)",
+    "ssylka": "brak-ne-sdayutsya.tsv стр. 23",
+    "muzei": [
+      "iskusstvo"
+    ],
+    "vid": "ravno",
+    "polya": [
+      "god",
+      "head.god"
+    ],
+    "oslableno": "изобретения сняты: в утверждённых 01-15, 01-17 год шапки — год первенства, god — другой год (прогон 01.12)"
+  },
+  {
+    "id": "pervyy-v-mire-zagolovok",
+    "prichina": "заголовок дня изобретений без «первый в мире» — нарушена основа музея",
+    "ssylka": "Р365, Р342",
+    "muzei": [
+      "izobreteniya"
+    ],
+    "vid": "nuzhno",
+    "polya": [
+      "head.title"
+    ],
+    "shablon": "(перв[а-яё]*|впервые) в мире"
+  },
+  {
+    "id": "pervyy-mestnyy-zagolovok",
+    "prichina": "местное первенство «первый в России/СССР/…» в заголовке или хуке — только «первый в мире»",
+    "ssylka": "Р342",
+    "muzei": [
+      "iskusstvo",
+      "izobreteniya"
+    ],
+    "vid": "slovo",
+    "polya": [
+      "head.title",
+      "head.sobytie",
+      "head.description",
+      "hook",
+      "title",
+      "lead"
+    ],
+    "shablon": "(^|[^а-яё])(перв[а-яё]*|впервые) (в|во|на) (России|Российской империи|СССР|Советском Союзе|Европе|Москве|Петербурге|Сибири|Урале|Якутии|стране|Азии)([^а-яё]|$)"
+  },
+  {
+    "id": "povtor-kadra",
+    "prichina": "один и тот же кадр дважды: обложка и зум/лупа/кадры дня",
+    "ssylka": "brak-ne-sdayutsya.tsv стр. 11, 13, 32, 37, 39, 40, 42–45, 47, 50, 51, 62",
+    "muzei": [
+      "iskusstvo",
+      "izobreteniya"
+    ],
+    "vid": "povtor-kadra",
+    "polya": [
+      "oblozhka.src",
+      "figures.src",
+      "vizual.src",
+      "lupa.src"
+    ],
+    "oslableno": "зум снят: глубокий зум картины дня = обложка по замыслу (утверждённый iskusstvo/01-02, «Тройка»)"
+  },
+  {
+    "id": "ogovorka-chisla",
+    "prichina": "число без оговорки утверждённого текста: в утверждённом «до/около/меньше 30 тысяч», на странице просто «30 тысяч»",
+    "ssylka": "brak-ne-sdayutsya.tsv стр. 2, 8, 41 (#1463, #1466)",
+    "muzei": [
+      "iskusstvo",
+      "izobreteniya"
+    ],
+    "vid": "ogovorka-chisla",
+    "shablon": "до|около|меньше|больше|более|свыше|почти|примерно|порядка|не менее|не более",
+    "edinicy": "тысяч|миллион|человек|защитник|воин|солдат|бойц|жител|осаждавш|танк|самолёт|корабл",
+    "krome": [
+      "score",
+      "result",
+      "data_sobytiya",
+      "data_staryj_stil",
+      "istochniki",
+      "istochnik",
+      "otkuda",
+      "pervaya_publikaciya",
+      "otryvok",
+      "mark",
+      "sources"
+    ],
+    "oslableno": "только счёт людей и техники (число + «тысяч/человек/воинов/танков…»), без отрывков источников, служебных полей и дат: голое число ловило утверждённые 14 дней изобретений (прогон 01.12)"
+  }
+]
