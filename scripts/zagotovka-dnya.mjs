@@ -78,7 +78,8 @@ function istochnikiFaktov(fakty) {
   const spisok = [];
   const ids = fakty.map((f) => {
     const chast = (f.istochnik || '').split(/\s*[·;]\s*/)[0];
-    const ssylka = chast.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?/i)?.[0];
+    // Полная ссылка важнее голого домена в названии («Belcanto.ru, «…» (https://…)»); скобка и точка в конце — не часть адреса.
+    const ssylka = (chast.match(/https?:\/\/[^\s()]+/i) || chast.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s()]*)?/i))?.[0]?.replace(/[.,;:]+$/, '');
     const url = ssylka ? (/^https?:/.test(ssylka) ? ssylka : `https://${ssylka}`) : undefined;
     const imya = chast.split(/\s*[,(]/)[0].trim().replace(ssylka ?? '\u0000', '').trim();
     const b = bazy.find((x) => imya && (malye(x.name) === malye(imya) || malye(x.name).startsWith(`${malye(imya)} `)))
