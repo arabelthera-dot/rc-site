@@ -136,7 +136,7 @@ jobs:
           [ "$kod" = 0 ] || { echo "::warning::картинки не доложены в хранилище (rsync $kod) — картинки из dist"; exit 0; }
           echo "MEDIA_KARTINKI=$KARTINKI" >> "$GITHUB_ENV"
       # Ролики — только в хранилище media.russian-civilization.ru (Р825 задача A, 18.11.2026): mp4 в public/ нет, их
-      # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256. Сборка выходит без роликов, и
+      # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256 и папка рядом (Р997). Сборка выходит без роликов, и
       # прежний перенос mp4 в артефакт video-sajta (Р263, r284) убран вместе с ним из msk и paket.
       # MEDIA_BASE=https://media.russian-civilization.ru обязателен: scripts/media-base.mjs ставит ссылки mp4 на хранилище.
       # Пустой MEDIA_BASE больше не откат — роликов на сайте нет; откат — revert заявки Р825 шаг 5.
