@@ -57,7 +57,8 @@ export function polyaStranicy(h) {
   const zagFaktov = [...fakty.matchAll(/<summary>([\s\S]*?)<\/summary>/gi)]
     .map((m) => tekst(m[1].replace(/<span class="more-lbl">[\s\S]*?<\/span><\/span>/i, '')));
   const abzacy = [...bez.matchAll(/<(p|h[1-6]|blockquote|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
-    .map((m) => tekst(m[2])).filter((t) => t.length > 2);
+    // «Проверено: <дата>» меняется при каждой сборке — это не отличие дня
+    .map((m) => tekst(m[2])).filter((t) => t.length > 2 && !/^Проверено:/.test(t));
   return {
     zagolovok: pervyy(bez, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i),
     data: pervyy(bez, /<div class="date-chip">([\s\S]*?)<\/div>/i),
