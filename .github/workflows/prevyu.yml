@@ -19,20 +19,27 @@
 # Чьи заявки: из этого репо, меняющие день — src/content/dni-shablon/**, src/content/days/**.
 # Пять вопросов: задевает — только подпапку prevyu/ репозитория превью и комментарий в заявке; main, Pages rc-site,
 # российский сервер не трогает; нужно — PREVYU_REPO и PREVYU_DEPLOY_KEY; без них — спит строкой в журнале,
-# заявку не держит (в защите main не стоит); проверка — ручной пуск: gh workflow run prevyu.yml -f pr=N;
+# заявку не держит (в защите main не стоит); проверка — ручной пуск: gh workflow run prevyu.yml -f pr=N
+# (уборка старых: -f ubrat_pr="N N");
 # откат — убрать переменную PREVYU_REPO (gh variable delete PREVYU_REPO) или удалить этот файл.
 name: prevyu
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] — без кода заявки, только артефакт dist (Р989)
     workflows: [proverka]
     types: [completed]
-  pull_request_target: # zizmor: ignore[dangerous-triggers] — код заявки не берётся
+  # Не pull_request_target: с 02.12.2026 GitHub блокирует его в открытых репозиториях политикой по умолчанию
+  # (все прогоны — startup_failure; https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
+  # Закрытие заявки — pull_request closed, как в rossjrw/pr-preview-action; заявке из чужой копии секретов не дают.
+  pull_request:
     types: [closed]
   workflow_dispatch:
     inputs:
       pr:
-        description: номер заявки
-        required: true
+        description: номер заявки (выложить превью)
+        required: false
+      ubrat_pr:
+        description: убрать превью — номера слитых/закрытых заявок через пробел (тогда выкладки нет, Р1007)
+        required: false
       okno:
         description: окно недели — музей:ММ-ДД..ММ-ДД (пусто — по дням заявки)
         required: false
@@ -49,7 +56,7 @@ env:
 jobs:
   vylozhit:
     if: >-
-      vars.PREVYU_REPO != '' && (github.event_name == 'workflow_dispatch' || (
+      vars.PREVYU_REPO != '' && ((github.event_name == 'workflow_dispatch' && inputs.pr != '' && inputs.ubrat_pr == '') || (
       github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion != 'cancelled' &&
       github.event.workflow_run.head_repository.full_name == github.repository))
@@ -186,24 +193,32 @@ jobs:
           if [ -n "$ID" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$ID" -F body=@body.md >/dev/null
           else gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@body.md >/dev/null; fi
   # Заявка закрыта (слита или отклонена) — подпапка превью стирается; код заявки не берётся.
+  # Ручной пуск с ubrat_pr="N N …" — то же для заявок, закрытых раньше (слитую повторно не закрыть, Р1007):
+  # gh workflow run prevyu.yml -f ubrat_pr="2042 2073"; все номера — одним коммитом, другие папки не трогаются.
   ubrat:
-    if: vars.PREVYU_REPO != '' && github.event_name == 'pull_request_target'
+    if: >-
+      vars.PREVYU_REPO != '' && ((github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && inputs.ubrat_pr != ''))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       KLYUCH: ${{ secrets.PREVYU_DEPLOY_KEY || secrets.RC_MUSEUM_PREVIEW_DEPLOY_KEY }}
-      PR: ${{ github.event.pull_request.number }}
+      PR: ${{ github.event.pull_request.number || inputs.ubrat_pr }}
     steps:
       - run: |
           [ -n "$KLYUCH" ] || { echo "::notice::нет секрета — убирать нечего"; exit 0; }
           S="$RUNNER_TEMP/ssh"; (umask 077; mkdir -p "$S"; printf '%s\n' "$KLYUCH" > "$S/k"; printf '%s\n' "$GITHUB_HOST" > "$S/kh")
           export GIT_SSH_COMMAND="ssh -i $S/k -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/kh -o BatchMode=yes"
           git config --global user.name "rc-prevyu"; git config --global user.email "rc-prevyu@users.noreply.github.com"
+          for N in $PR; do [[ "$N" =~ ^[0-9]+$ ]] || { echo "::error::номер заявки — только цифры: «$N»"; exit 1; }; done
           for i in 1 2 3 4 5; do
             rm -rf pv && git clone -q --depth 1 --branch "$VETKA" --single-branch "git@github.com:$PREVYU_REPO.git" pv
-            [ -d "pv/prevyu/pr-$PR" ] || { echo "превью #$PR нет"; exit 0; }
-            git -C pv rm -rq "prevyu/pr-$PR" && git -C pv commit -q -m "превью заявки rc-site #$PR убрано — заявка закрыта"
-            git -C pv push -q origin "HEAD:$VETKA" && exit 0
+            EST=""; for N in $PR; do if [ -d "pv/prevyu/pr-$N" ]; then EST="$EST $N"; else echo "превью #$N нет"; fi; done
+            [ -n "$EST" ] || exit 0
+            for N in $EST; do git -C pv rm -rq "prevyu/pr-$N"; done
+            git -C pv commit -q -m "превью заявок rc-site #${EST# } убрано — заявки закрыты"
+            git -C pv push -q origin "HEAD:$VETKA" && { echo "убрано:$EST"; exit 0; }
             sleep $((i * 10))
           done
           echo "::error::не убрано превью #$PR"; exit 1

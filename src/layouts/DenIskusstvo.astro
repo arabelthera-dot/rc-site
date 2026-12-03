@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
-import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml } from '../lib/den-razmetka.mjs';
+import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
@@ -21,7 +21,7 @@ import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, stroka, poUmolchaniyu } from '../lib/yazyki.mjs';
+import { yazyk, razobratPut, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
@@ -103,12 +103,21 @@ const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
 const dm2 = dveMinuty(d, { bez, code: lang.code });
 const faktyBloki = [d.fakty ?? []].flat();
+// Сквозной счёт фактов (Р1010): номера 1–15 идут по порядку блоков на странице (posle — место блока), не из поля n. Блок с чужим posle на страницу не выходит — в счёт не входит.
+const MESTA = ['daynav', 'story', undefined, 'fakty', 'video', 'audioguide', 'igra', 'quiz', 'result', 'sources', 'calendar', 'kuda-dalshe'];
+const sdvig = new Map(), nomerFakta = new Map();
+faktyBloki.filter((b) => MESTA.includes(b.posle)).sort((a, b) => MESTA.indexOf(a.posle) - MESTA.indexOf(b.posle)).reduce((n, b) => {
+  sdvig.set(b, n);
+  (b.udary ?? []).forEach((u, i) => nomerFakta.set(u, n + i + 1));
+  return n + (b.udary ?? []).length;
+}, 0);
 const kal = d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') };
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
 // Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
 const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
-const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b), lang.code), d.ne_perevodit);
-// Пункт «Порядка» с ответом ставки: до ответа размыт хвост после тире (событие узнаётся, ответ — нет), без тире — весь пункт.
+const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b), lang.code, sdvig.get(b)), d.ne_perevodit);
+// Пункт «Порядка» с ответом ставки: до ответа размыт хвост после тире (событие узнаётся, ответ — нет), без тире — весь пункт;
+// под пунктом — короткая плашка stavkaPlashka (Р1010), внутри кнопки ссылку ставить нельзя.
 const porT = (t) => {
   if (!d.stavka || !nazyvaetOtvet(t, d.stavka)) return t;
   const i = t.indexOf(' — ');
@@ -161,7 +170,9 @@ const ZONY = s('iskZony');
 const POZZHE = { zum: '#zoom,#zoomwrap,#stavka,#story,#sudba,#pazl,#poryadok,#kompoziciya,#sravnenie,#games', kal: '#calendar,#return,#kuda-dalshe' };
 const POZZHE_JS = `(function(){var D=document,ochered=[],idyot=0;function dalshe(){var s=ochered.shift();if(!s){idyot=0;return;}idyot=1;var n=D.createElement('script');for(var i=0;i<s.attributes.length;i++){var a=s.attributes[i];if(a.name!=='type'&&a.name!=='data-pozzhe')n.setAttribute(a.name,a.value);}if(s.src){n.onload=n.onerror=dalshe;n.async=false;}else n.text=s.text;s.parentNode.replaceChild(n,s);if(!s.src)dalshe();}function gruppa(k){var v=[].slice.call(D.querySelectorAll('script[type="text/plain"][data-pozzhe]')).filter(function(s){return s.getAttribute('data-pozzhe')===k;});v.forEach(function(s){s.removeAttribute('data-pozzhe');ochered.push(s);});if(!idyot)dalshe();}var gr={};[].forEach.call(D.querySelectorAll('script[type="text/plain"][data-pozzhe]'),function(s){gr[s.getAttribute('data-pozzhe')]=1;});Object.keys(gr).forEach(function(k){var el=[].slice.call(D.querySelectorAll(k));if(!el.length||!('IntersectionObserver' in window)){gruppa(k);return;}var io=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting;}))return;io.disconnect();gruppa(k);},{rootMargin:'400px 0px'});el.forEach(function(x){io.observe(x);});});})();`;
 // Зум картины (single-image OpenSeadragon + золотые точки): данные из d.zum, логика — ниже, разметка — в теле.
-const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(Z.t)for(var k in Z.t)OpenSeadragon.setString('Tooltips.'+k,Z.t[k]);var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;var fs=document.getElementById('zfs');if(fs){fs.hidden=false;fs.addEventListener('click',function(){v.setFullScreen(true);});}function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:new OpenSeadragon.Point(s.x,s.y*AR)});});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
+// Точка у края картины (Р1010, 01-14: y 0.04 в окне 300 px) прижимается внутрь на 26 px экрана при обзоре целиком —
+// радиус 15 px × пульс 1.35 + обвод; при смене размера окна (весь экран, поворот) — заново.
+const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(Z.t)for(var k in Z.t)OpenSeadragon.setString('Tooltips.'+k,Z.t[k]);var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;var fs=document.getElementById('zfs');if(fs){fs.hidden=false;fs.addEventListener('click',function(){v.setFullScreen(true);});}function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}function mesto(s){var m=Math.min(.5,26/Math.max(1,v.viewport.getContainerSize().x*v.viewport.getHomeZoom()));return new OpenSeadragon.Point(Math.min(Math.max(s.x,m),1-m),Math.min(Math.max(s.y*AR,m),AR-m));}var tochki=[];v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:mesto(s)});tochki.push([el,s]);});});v.addHandler('resize',function(){tochki.forEach(function(t){v.updateOverlay(t[0],mesto(t[1]));});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
 ---
 <!DOCTYPE html>
 <html lang={lang.code} dir={lang.dir} data-museum={d.muzei} data-shablon="den-iskusstvo" data-lupa-vse data-rc-lichnyy={sled ? '' : undefined}>
@@ -215,7 +226,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </div>
 <figcaption class="scene-caption">
   <div class="wrap">
-    <div class="scene-cap"><Fragment set:html={podpisHtml(o)} /></div>
+    <details class="scene-cap"><summary><span class="scene-cap-t"><Fragment set:html={podpisHtml(o)} /></span><span class="scene-cap-m" aria-hidden="true"><span class="o">{s('podpisEshche')}</span><span class="c">{s('podpisSvernut')}</span></span></summary></details>
     <span class="scene-hint">{o.hint}</span>
   </div>
 </figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o, lang.code)} />}
@@ -243,7 +254,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {dm2 && (<section class="block" id="dve-minuty" aria-label={s('iskDm2')}><div class="wrap">
   <div class="kicker">{s('iskDm2Kicker')}</div>
-  <ol class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} /></li>)}</ol>
+  <ul class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} />{nomerFakta.has(u) && <a class="dm-k" href={`#fakt-${nomerFakta.get(u)}`}>{strelkaVpered(lang.dir)} {s('iskDm2KFaktu')} {nomerFakta.get(u)}</a>}</li>)}</ul>
   {dm2.stavka && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
   {dm2.put.length > 1 && (<nav class="dm-put" aria-label={s('iskDm2Put')}><span class="dm-put-z">{s('iskDm2Put')}</span><ol>{dm2.put.map((sh) => <li><a href={sh.href}><b>{sh.t}</b> <span>{sh.p}</span></a></li>)}</ol></nav>)}
   <p class="dm-chas"><a class="btn ghost" href="#story">{s('iskDm2Chas')}</a>{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>
@@ -356,7 +367,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <h2>{por.h2}</h2>
   {por.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={por.lead} /></p>}
   <p class="por-podskazka" style="color:var(--muted);font-size:14px">{s('iskPoryadokPodskazka')}</p>
-  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={porT(p.t)} /></span></button></li>)}</ol>
+  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={porT(p.t)} /></span></button>{d.stavka && nazyvaetOtvet(p.t, d.stavka) && <Fragment set:html={stavkaPlashka(lang.code, true)} />}</li>)}</ol>
   <button class="btn gold" id="por-proverit" type="button">{s('iskProveritPoryadok')}</button>
   <p id="por-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
