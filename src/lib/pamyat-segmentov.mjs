@@ -1,6 +1,10 @@
 // Память переводов по предложениям (Р968 п.5): принятый перевод предложения второй раз в переводчик не идёт.
 // Целые поля помнит pamyat() из perevod-pamyat.mjs (п.141); здесь — предложения внутри полей, и память лежит файлами
-// src/data/perevod-pamyat/<код>.json: { "_", "segmenty": { "<русское предложение, нормализованное>": { "t": перевод, "iz": "<музей>-<ММ-ДД>" } } }.
+// src/data/perevod-pamyat/<код>/<музей>-<ММ-ДД>.json: { "_", "segmenty": { "<русское предложение, нормализованное>": { "t": перевод, "iz": "<музей>-<ММ-ДД>" } } }.
+// Р975 п.4б: файл на день, не на язык — заявки перевода разных дней не правят один файл и не конфликтуют между собой
+// (общий <код>.json менялся в каждой заявке, и после первого слияния остальные вставали CONFLICTING). Прежний <код>.json
+// остаётся и только читается; новое пишется в файлы дней. Как в мире — фрагменты вместо общего файла
+// (https://towncrier.readthedocs.io/en/stable/tutorial.html , https://github.com/changesets/changesets#readme).
 // Ключ — предложение + язык (файл языка), нормализация: NFC, кавычки и тире к одному виду, ё → е, пробелы схлопнуты.
 // Пишется только из принятых переводов: язык дня в _gotovo, отпечаток свежий, термины словаря на месте.
 // Выгрузка в TMX 1.4b — scripts/pamyat-perevodov.mjs --tmx <код>.
@@ -33,22 +37,39 @@ export const predlozheniyaPerevoda = (t) => t.split(KONEC_PEREVOD).filter((x, i)
 const ekran = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const BUKVA = /\p{L}/u;
 
-/** Память языков: { код: Map(ключ → { t, iz }) } из файлов папки. */
+const chitatFayl = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).segmenty : {});
+const poAlfavitu = ([a], [b]) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Память языков: { код: Map(ключ → { t, iz }) } — прежний <код>.json, поверх него файлы дней <код>/*.json. */
 export function chitatPamyat(kody, papka = PAPKA_PAMYATI) {
   return Object.fromEntries(kody.map((c) => {
-    const f = path.join(papka, `${c}.json`);
-    const z = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).segmenty : {};
-    return [c, new Map(Object.entries(z))];
+    const m = new Map(Object.entries(chitatFayl(path.join(papka, `${c}.json`))));
+    const d = path.join(papka, c);
+    const dni = fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.json')).sort() : [];
+    for (const f of dni) for (const [k, z] of Object.entries(chitatFayl(path.join(d, f)))) m.set(k, z);
+    return [c, m];
   }));
 }
 
-/** Запись памяти: ключи по алфавиту — правка дня меняет в файле только свои строки. */
+/** Запись памяти: в файл своего дня <код>/<iz>.json, ключи по алфавиту; записи прежнего <код>.json не переписываются,
+ *  из файла дня ничего не выпадает — правка дня меняет только свой файл. */
 export function zapisatPamyat(mapy, papka = PAPKA_PAMYATI) {
-  fs.mkdirSync(papka, { recursive: true });
   for (const [c, m] of Object.entries(mapy)) {
     if (!m.size) continue;
-    const segmenty = Object.fromEntries([...m.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
-    fs.writeFileSync(path.join(papka, `${c}.json`), `${JSON.stringify({ _: SHAPKA, segmenty }, null, 1)}\n`);
+    const prezhnee = chitatFayl(path.join(papka, `${c}.json`));
+    const poDnyam = new Map();
+    for (const [k, z] of m) {
+      if (prezhnee[k]?.t === z.t && prezhnee[k]?.iz === z.iz) continue;
+      const den = z.iz || 'bez-dnya';
+      if (!poDnyam.has(den)) poDnyam.set(den, {});
+      poDnyam.get(den)[k] = z;
+    }
+    for (const [den, novoe] of poDnyam) {
+      const f = path.join(papka, c, `${den}.json`);
+      const segmenty = Object.fromEntries(Object.entries({ ...chitatFayl(f), ...novoe }).sort(poAlfavitu));
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+      fs.writeFileSync(f, `${JSON.stringify({ _: SHAPKA, segmenty }, null, 1)}\n`);
+    }
   }
 }
 
