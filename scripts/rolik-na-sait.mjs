@@ -2,7 +2,7 @@
 // Пять вопросов до изменения (Сергей, 28.09.2026):
 // Что задевает — public/muzei/<музей>/video/ (обложки, субтитры .vtt и текст .txt, если есть в выпуске), public/muzei/<музей>/<audioSrc>.mp3 (гид) и файл
 //   выпуска public/video/registry/<реестр>/<imya>.json; в дне — только остановки гида (audioguide.stops[].t, mark; r833), ключ video уже указывает на выпуск.
-//   mp4 (Р825) — не в public/, а в папку $MEDIA_VYHOD (путь от корня сайта) и строкой в src/data/hranilishche-rolikov.sha256;
+//   mp4 (Р825) — не в public/, а в папку $MEDIA_VYHOD (путь от корня сайта) и строкой в src/data/hranilishche-rolikov/<ролик>.sha256 (Р997);
 //   rolik-na-sait.yml докладывает папку в хранилище media.russian-civilization.ru до push заявки.
 // Что нужно — выпуски rc-rolik: render.yml публикует vypusk-<день>-<прогон> (по полю sajt в days/<день>.json),
 //   audiogid.yml — vypusk-ag-<музей>-<день>-<прогон> (по muzei и audioguide.audioSrc дня); в каждом vypusk.json.
@@ -24,7 +24,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { chitat, zapisatVypusk } from './reestr-rolikov.mjs';
-import { dopisat, MANIFEST } from './hranilishche-rolikov.mjs';
+import { dopisat, MANIFEST, PAPKA } from './hranilishche-rolikov.mjs';
 
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PUB = path.join(KOREN, 'public');
@@ -177,7 +177,7 @@ function primenit(teg) {
         vzyat(`day-${imya}${x}`, `${VIDEO}/day-${imya}${x}`);
       }
       const fail = (suf, w, h, x) => ({ file: `${vypusk}/day-${imya}${suf}.mp4`, local: mp4(suf), v, w, h, sec: x.sec, mb: x.mb });
-      fajly.push(MANIFEST, path.relative(KOREN, zapisatVypusk(PUB, vypusk, {
+      fajly.push(`${PAPKA}/`, path.relative(KOREN, zapisatVypusk(PUB, vypusk, {
         title: `История в ${sekund(Math.round(m.fajly['16x9'].sec))}`,
         note: 'Закадровый текст озвучен синтезом речи.',
         horizontal: fail('', 1920, 1080, m.fajly['16x9']),

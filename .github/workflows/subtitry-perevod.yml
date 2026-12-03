@@ -152,7 +152,7 @@ jobs:
           \`\`\`
           Заявку открыла машина .github/workflows/subtitry-perevod.yml; файлы — scripts/subtitry-perevod.mjs. Руками не правится."
           nomer=$(gh pr list --head "$VETKA" --state open --json number -q '.[0].number')
-          [ -n "$nomer" ] || nomer=$(gh pr create --head "$VETKA" --base main --title "[avto] субтитры ролика на языках перевода" --body "$telo" | grep -o '[0-9]*$')
+          [ -n "$nomer" ] || nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$VETKA" --base main --title "[avto] субтитры ролика на языках перевода" --body "$telo" | grep -o '[0-9]*$')
           # автослияние — только у слияния ролика; ручной пуск оставляет заявку человеку
           [ "$GITHUB_EVENT_NAME" = push ] && GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
           echo "- заявка https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
