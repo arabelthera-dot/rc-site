@@ -215,7 +215,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </div>
 <figcaption class="scene-caption">
   <div class="wrap">
-    <div class="scene-cap"><Fragment set:html={podpisHtml(o)} /></div>
+    <details class="scene-cap"><summary><Fragment set:html={podpisHtml(o)} /></summary></details>
     <span class="scene-hint">{o.hint}</span>
   </div>
 </figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o, lang.code)} />}
