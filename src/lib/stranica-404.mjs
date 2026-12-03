@@ -44,20 +44,22 @@ function dniYazyka(code) {
   });
 }
 
-/** Страница языка code: { stroki, muzei: [{ slug, imya, dni }] } или null — нет перевода строк или ни одного дня. */
+/** Страница языка code: { stroki, muzei: [{ slug, imya, dni }] } или null — нет перевода строк или ни одного дня.
+ *  Название музея нужно, только когда у языка есть его дни (Р1003): музей без годного названия на странице не показывается,
+ *  а не гасит всю страницу языка — новый музей в MUZEI_S_PEREVODOM не снимает 404 до прогона scripts/stranica-404.mjs. */
 export function stranica(code) {
   const est = chitatFayl(code);
+  const godnaya = (k) => { const p = est[k]; return p && p[0] === OBOLOCHKA[k] && godno(code, p[1]) ? p[1] : undefined; };
   const stroki = {};
-  for (const [k, ru] of Object.entries(OBOLOCHKA)) {
-    const p = est[k];
-    if (!p || p[0] !== ru || !godno(code, p[1])) return null;
-    stroki[k] = p[1];
+  for (const k of Object.keys(OBOLOCHKA)) {
+    const t = godnaya(k);
+    if (t === undefined && !k.startsWith('muzei/')) return null;
+    if (t !== undefined) stroki[k] = t;
   }
   const dni = dniYazyka(code);
-  if (!dni.length) return null;
   const muzei = MUZEI_S_PEREVODOM.map((slug) => ({ slug, imya: stroki[`muzei/${slug}`], dni: dni.filter((d) => d.muzei === slug) }))
-    .filter((m) => m.dni.length);
-  return { stroki, muzei };
+    .filter((m) => m.dni.length && m.imya);
+  return muzei.length ? { stroki, muzei } : null;
 }
 
 /** Коды языков, у которых есть своя 404 (для корневой 404 и для getStaticPaths). */
