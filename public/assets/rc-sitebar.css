@@ -31,11 +31,28 @@ nav.rc-sitebar .rc-sb-museum,nav.rc-sitebar .rc-sb-here .rc-sb-link{display:bloc
   nav.rc-sitebar li.rc-sb-here{display:none}
   /* Имя музея на телефоне читается целиком (17.10): корневой пункт «Русская цивилизация ›» убран,
      шрифт меньше, строка одна — полоса не растёт выше 52 px (замер glazami «шапка ≤56, одна») */
-  nav.rc-sitebar li:first-child:not(:last-child){display:none}
-  nav.rc-sitebar li:first-child + li::before{display:none}
+  nav.rc-sitebar:not([data-rc-menyu]) li:first-child:not(:last-child){display:none}
+  nav.rc-sitebar:not([data-rc-menyu]) li:first-child + li::before{display:none}
+  /* Р1024: с меню ≡ «Русская цивилизация» видна и на телефоне; «Поиск» — внутри меню */
+  nav.rc-sitebar[data-rc-menyu] li.rc-sb-poisk{display:none}
   nav.rc-sitebar{font-size:var(--razmer-14px)}
   nav.rc-sitebar li.rc-sb-m{flex:1 1 auto}
 }
+/* Меню ≡ (Р1024): кнопка 44×44 справа, список под полосой; образец — меню главной (portal.css .p-menu) */
+nav.rc-sitebar li.rc-sb-menyu{margin-inline-start:auto;flex:none;position:relative}
+nav.rc-sitebar li.rc-sb-poisk ~ li.rc-sb-menyu,nav.rc-sitebar li.rc-sb-vozrast ~ li.rc-sb-menyu{margin-inline-start:0}
+nav.rc-sitebar li.rc-sb-menyu::before,nav.rc-sitebar .rc-sb-spisok li::before{content:none!important;display:none}
+nav.rc-sitebar .rc-sb-menyu summary{justify-content:center;width:44px;height:44px;padding:0;cursor:pointer;list-style:none;
+  color:var(--cvet-d9b95c);font-size:var(--razmer-24px, 24px);line-height:1;border:1px solid var(--cvet-c9a84c-a28)}
+nav.rc-sitebar .rc-sb-menyu summary::-webkit-details-marker{display:none}
+nav.rc-sitebar .rc-sb-menyu summary:hover,nav.rc-sitebar .rc-sb-menyu details[open] summary{background:var(--cvet-c9a84c-a14)}
+nav.rc-sitebar .rc-sb-menyu summary:focus-visible{outline:2px solid var(--cvet-d9b95c);outline-offset:-2px}
+nav.rc-sitebar .rc-sb-spisok{position:absolute;top:calc(100% + 4px);inset-inline-end:0;z-index:81;display:block;min-width:220px;
+  margin:0;padding:6px;list-style:none;background:var(--cvet-060d18);border:1px solid var(--cvet-c9a84c-a28);
+  border-radius:var(--skruglenie-8px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+nav.rc-sitebar .rc-sb-spisok li{display:block}
+nav.rc-sitebar .rc-sb-spisok .rc-sb-link{display:flex;width:100%;padding:0 12px}
+nav.rc-sitebar.rc-sb-hidden .rc-sb-spisok{display:none}
 @media (prefers-reduced-motion:reduce){
   html{transition:none}
   nav.rc-sitebar{transition:none}
