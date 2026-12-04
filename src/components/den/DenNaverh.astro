@@ -1,12 +1,13 @@
 ---
 // Р1020 п.4 (04.12.2026): передвижение по длинной странице дня искусства.
-// 1) «↑ Наверх» — после первого экрана прокрутки, справа внизу над сердцем «Поддержать» (#heart: bottom 82 + 46 px,
-//    museum-support.js); прячется, когда под ней кнопка игры, звуковой плеер или зум, — не перекрывает их.
+// 1) «↑ Наверх» — справа внизу в одной колонке над сердцем «Поддержать» (#heart: bottom 82 + 46 px,
+//    museum-support.js). Р1021 (04.12): не прячется под кнопками — мигала; порог с запасом — видна ниже
+//    одного экрана, гаснет только выше половины экрана (замер 01-01, 390 px: смен было 7 и 8 у порога, стало 1 и 0).
 //    Плавная прокрутка, при prefers-reduced-motion — сразу.
+//    Под ссылкой на соседний день (.rc-sosedi, rc-sitebar.css) — запас под колонку ❤ и «Наверх», чтобы не перекрывали.
 // 2) «Календарь» в видимой строке меню разделов #secnav (museum-chrome.js): когда чипы не влезают (.sv) и лишние
 //    уходят под «Все ▾», он встаёт четвёртым — после первых трёх (flex order, порядок ссылок в разметке прежний).
-//    Чтобы строка оставалась одной, на телефоне ужаты поля чипов; до 380 px «Все ▾» — значком «▾» (aria-label прежний).
-//    Замер 01-01: 390 px — «Зум · История · Игра · Календарь · Все ▾», 360 px — то же со «▾».
+//    Чтобы строка оставалась одной, на телефоне ужаты поля чипов; шрифт и слово «Все ▾» прежние, высота нажатия 44 px.
 import { stroka, razobratPut } from '../../lib/yazyki.mjs';
 const kod = razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code;
 const podpis = stroka(kod, 'denNaverh');
@@ -15,30 +16,24 @@ const podpis = stroka(kod, 'denNaverh');
 <style is:global>
 #rc-naverh{position:fixed;right:12px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:58;min-height:44px;min-width:44px;padding:0 16px;
   border:1px solid var(--cvet-c8a24a-a45,rgba(200,162,74,.45));border-radius:22px;background:var(--cvet-0b0d11-a94,rgba(11,13,17,.94));
-  color:var(--gold,#c8a24a);font:600 14px/1 var(--shrift-inter-system-ui-sans-serif,system-ui,sans-serif);cursor:pointer;
+  color:var(--gold,#c8a24a);font:600 16px/1 var(--shrift-inter-system-ui-sans-serif,system-ui,sans-serif);cursor:pointer;
   box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
 #rc-naverh.on{opacity:1;visibility:visible;transform:none}
+body .rc-sosedi{margin-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
 #rc-naverh:focus-visible{outline:2px solid var(--gold,#c8a24a);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#rc-naverh{transition:none}}
 #secnav.sv .row>a{order:2}
 #secnav.sv .row>a:nth-child(-n+3),#secnav.sv .row>a[href$="#calendar"]{order:1}
-@media (max-width:520px){#secnav.sv .row{gap:4px;padding-right:66px}#secnav.sv .row>a{padding:5px 8px}#secnav .vse{padding:0 10px}}
-@media (max-width:380px){#secnav.sv .row{padding-left:8px;padding-right:46px;gap:3px}#secnav.sv .row>a{padding:5px 6px;font-size:var(--razmer-11-5px,11.5px)}
-  #secnav .vse{font-size:0;width:44px;padding:0}#secnav .vse::after{content:'▾';font-size:16px}#secnav.open .vse::after{content:'▴'}}
+@media (max-width:520px){#secnav.sv .row{gap:4px;padding-right:66px}#secnav.sv .row>a{padding:5px 8px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}#secnav .vse{padding:0 10px;min-height:44px}}
+@media (max-width:380px){#secnav.sv .row{padding-left:8px;padding-right:52px;gap:3px}#secnav.sv .row>a{padding:5px 5px}#secnav .vse{padding:0 8px}}
 </style>
 <script is:inline>(function(){
   var b=document.getElementById('rc-naverh');if(!b)return;
   var tiho=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
-  var POD='button,input,select,textarea,audio,video,canvas,iframe,[role=button],[role=slider],.openseadragon-container';
-  function podKnopkoy(){
-    var r=b.getBoundingClientRect(),t=[[r.left+4,r.top+4],[r.right-4,r.top+4],[r.left+4,r.bottom-4],[r.right-4,r.bottom-4]];
-    for(var i=0;i<t.length;i++){var s=document.elementsFromPoint(t[i][0],t[i][1]);
-      for(var j=0;j<s.length;j++){if(s[j]===b)continue;if(s[j].closest(POD))return true;break;}}
-    return false;
-  }
-  var zhdu=0;
-  function obnovit(){zhdu=0;var nizhe=(window.scrollY||0)>(window.innerHeight||700);
-    b.classList.toggle('on',nizhe&&!podKnopkoy());}
+  var zhdu=0,vidna=false;
+  function obnovit(){zhdu=0;var y=window.scrollY||0,h=window.innerHeight||700;
+    if(!vidna&&y>h)vidna=true;else if(vidna&&y<h*0.5)vidna=false;
+    b.classList.toggle('on',vidna);}
   function chut(){if(!zhdu)zhdu=requestAnimationFrame(obnovit);}
   addEventListener('scroll',chut,{passive:true});addEventListener('resize',chut);obnovit();
   b.addEventListener('click',function(){
