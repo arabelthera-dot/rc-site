@@ -522,7 +522,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <div class="kd-kicker">{s('kudaDalshe')}</div>
     <h2>{s('muzeyProdolzhaetsya')}</h2>
     {/* Р1018: карточка дня на index.html дублировала «Весь музей» */}
-    <Fragment set:html={kudaHtml(d.kuda.filter((k) => k.href !== 'index.html').map((k) => ({ ...k, href: adresRu(k.href) })), muzeyName, s('iskKudaVse'), lang.code)} />
+    <Fragment set:html={kudaHtml(d.kuda.filter((k) => k.href !== 'index.html'), muzeyName, s('iskKudaVse'), lang.code, adresRu)} />
   </div>
 </section><Fragment set:html={posle('kuda-dalshe')} />
 
