@@ -21,7 +21,7 @@ const CSS = `
     .rc-yazyki a{font-size:var(--razmer-1-25rem);line-height:1;text-decoration:none;opacity:.6;padding:.15rem}
     .rc-yazyki a:hover,.rc-yazyki a:focus-visible,.rc-yazyki a[aria-current]{opacity:1}`;
 // Р1021: кнопка — в левом верхнем углу шапки, счёт «⭐ 0 / 100» стоит справа и не перекрывается;
-// цель нажатия не меньше 44 px; раскрытый список — на сплошном фоне, все языки в полную яркость, текущий — рамкой.
+// цель нажатия не меньше 44 px; на телефоне шапка опускает текст под ряд «язык … счёт» (!important — общий стиль шапки ставит padding-top:30px !important); раскрытый список — на сплошном фоне, все языки в полную яркость, текущий — рамкой.
 const CSS_SV = `
     .rc-yazyki-sv{position:absolute;top:8px;inset-inline-start:8px;z-index:40;text-align:start}
     .rc-yazyki-sv>summary{list-style:none;cursor:pointer;min-width:44px;min-height:44px;box-sizing:border-box;padding:0 12px;
@@ -37,7 +37,8 @@ const CSS_SV = `
     .rc-yazyki-sv .rc-yazyki a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;opacity:1;
       font-size:var(--razmer-13px);color:var(--ink);border:1px solid transparent;border-radius:8px}
     .rc-yazyki-sv .rc-yazyki a>span{font-size:var(--razmer-1-25rem)}
-    .rc-yazyki-sv .rc-yazyki a[aria-current]{border-color:var(--gold-l);color:var(--gold-l)}`;
+    .rc-yazyki-sv .rc-yazyki a[aria-current]{border-color:var(--gold-l);color:var(--gold-l)}
+    @media(max-width:600px){header.top:has(>.rc-yazyki-sv){padding-top:58px!important}}`;
 ---
 {vklyuchen && !svernut && (
   <nav class="rc-yazyki" aria-label="Язык / Language">{spisok.map((y) => <a {...ssylka(y)}>{y.flag}</a>)}</nav>
