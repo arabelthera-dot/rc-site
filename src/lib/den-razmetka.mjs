@@ -216,16 +216,17 @@ export const udaryHtml = (list, code = 'ru', s) => `<ol class="udary"${s ? ` sta
 const CHISLA = ['один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять', 'одиннадцать', 'двенадцать',
   'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать', 'двадцать'];
 const reChislo = new RegExp(`^((?:Ещё|Еще)\\s+)?(${CHISLA.join('|')})(?=\\s+факт)`, 'i');
-export const faktyZag = (b) => {
+// vsego — фактов на странице всего (сквозной счёт, Р1016): первый блок называет их все, «Ещё N» — свои
+export const faktyZag = (b, vsego) => {
   const m = reChislo.exec(b.kicker ?? '');
   if (!m) return `<div class="kicker">${b.kicker}</div>\n    <h2>${b.h2}</h2>`;
-  const zag = `<h2 class="fakty-zag">${b.kicker.replace(reChislo, (_, esh) => `${esh ?? ''}${b.udary.length}`)}</h2>`;
+  const zag = `<h2 class="fakty-zag">${b.kicker.replace(reChislo, (_, esh) => `${esh ?? ''}${!esh && vsego ? vsego : b.udary.length}`)}</h2>`;
   // h2 «Факты дня» — не название, а повтор заголовка: подзаголовком не ставим
   return /^факты дня$/i.test(b.h2.trim()) ? zag : `${zag}\n    <p class="fakty-pod">${b.h2}</p>`;
 };
-export const faktyHtml = (b, code = 'ru', s) => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
+export const faktyHtml = (b, code = 'ru', s, vsego) => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
   <div class="wrap">
-    ${faktyZag(b)}
+    ${faktyZag(b, vsego)}
     ${udaryHtml(b.udary, code, s)}${b.dop ? `\n${b.dop}` : ''}
   </div>
 </section>`;
