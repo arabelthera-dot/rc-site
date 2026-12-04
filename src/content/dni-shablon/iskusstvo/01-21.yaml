@@ -85,16 +85,16 @@ pazl:
   t: Картина собрана
   d: 'Посмотрите на холст целиком: тёмное небо, белая полоса снега, сосны слева и самолёт справа.'
 stavka:
-  vopros: Где Нисский обычно писал свои пейзажи?
+  vopros: Сколько тонких сосен уходит в небо слева?
   varianty:
-  - На пленэре, прямо с натуры
-  - С борта самолёта, на лету
-  - В мастерской — почти никогда с натуры
-  verno: 2
-  razbor: 'Верный ответ — в мастерской: с натуры Нисский почти не работал. Кто из искусствоведов это заметил — в факте 8.'
+  - Одна
+  - Три
+  - Семь
+  verno: 1
+  razbor: Три сосны — их кроны почти упираются в верхний край холста. Найдите их в зуме ниже.
 poryadok:
   kicker: Расставь по порядку
-  h2: Как жила картина и её повтор
+  h2: Нисский, картина и её повтор
   lead: Шесть событий перепутались. Расставьте их от раннего к позднему и нажмите «Проверить». Верный порядок — +10 баллов.
   punkty:
   - kogda: '1944'
@@ -102,13 +102,13 @@ poryadok:
   - kogda: '1960'
     t: Нисский пишет «Над снегами»
   - kogda: '1961'
-    t: 'Триптих: в каждой части — самолёт или его след'
+    t: Нисский пишет триптих с «Аэродромом»
   - kogda: '1964'
     t: Авторский вариант «Над снегами»
   - kogda: '1971'
     t: Холст 1960 года поступает в Русский музей
   - kogda: '2014'
-    t: Вариант 1964 года продан на Sotheby’s в Лондоне
+    t: Вариант 1964 года продан на аукционе в Лондоне
 kompoziciya:
   kicker: Композиция
   h2: Как устроена зима Нисского
@@ -140,18 +140,18 @@ kompoziciya:
     tochki:
     - - 0.7
       - 0.65
-    t: Одна точка — на самолёте. Он летит параллельно горизонту, вдоль всего широкого холста.
+    t: Одна точка — на самолёте. Это самое яркое пятно в небе.
   - n: Подвода
     vid: tochki
-    istochnik: Москва 24, «Нисский. Горизонт»
+    istochnik: Виртуальный Русский музей, Нисский Г. Г. «Над снегами». 1960
     tochki:
     - - 0.08
       - 0.95
-    t: Одна точка — на санях с лошадью внизу слева. Внизу едет старая дорога, вверху летит новая машина.
+    t: Одна точка — на санях с лошадью внизу слева. Рядом с небом они совсем крошечные.
 kroshka: 21 января · «Над снегами» Нисского
 lead:
   data: 21 января · 1960
-  privyazka: Перед вами зимний пейзаж Георгия Нисского 1960 года. Начните с неба — его здесь больше, чем земли.
+  privyazka: В день рождения Георгия Нисского — его зимний пейзаж 1960 года из Русского музея.
   kto: Георгий Григорьевич Нисский · художник
   h1: «Над снегами»
   hook: 'Нисский сам прыгал с парашютом и летал на военных самолётах — и зиму написал так, как видит её пилот: снега до горизонта и самолёт над ними.'
@@ -189,7 +189,7 @@ story:
   abzacy:
   - Начните с неба. Тёмное, лиловое, тяжёлое, оно занимает почти весь холст. Снегу оставлена узкая белая полоса внизу. Слева в небо уходят три тонкие сосны, справа над горизонтом идёт бело-красный самолёт.
   - 'Холст написан в 1960 году: 100 на 186 сантиметров, почти вдвое шире, чем в высоту. Такой формат ведёт глаз вдоль горизонта — туда же, куда летит самолёт.'
-  - <p><b>Художник одним абзацем.</b> Георгий Григорьевич Нисский (1903–1987) — советский живописец-пейзажист. Он родился 8 января 1903 года по старому стилю, то есть 21 января по новому, поэтому его картина стоит в календаре в этот день. Нисский писал дороги, реки, аэродромы и зимние поля.</p>
+  - <p><b>Художник одним абзацем.</b> Георгий Григорьевич Нисский — советский живописец-пейзажист. Он родился 8 января 1903 года по старому стилю, то есть 21 января по новому, поэтому его картина стоит в календаре в этот день. Нисский писал дороги, реки, аэродромы и зимние поля.</p>
   - Холст хранится в Государственном Русском музее в Петербурге, инвентарный номер Ж-8748.
 fakty:
 - id: fakty
@@ -255,8 +255,8 @@ fakty:
       alt: Зелёный холм, по нему вьётся дорога к деревенским домам; на переднем плане идут женщины
       data_source: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7580/index.php
       license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
-      podpis: 'Ещё один «эталон» деревни. Георгий Нисский, «Колхоз «Загорье»», 1960. Холст, масло, 215 × 154 см. Государственный Русский музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ).'
-      credit: 'Г. Г. Нисский. «Колхоз «Загорье»», 1960. Хранится: Государственный Русский музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ).'
+      podpis: 'Ещё один «эталон» деревни. Георгий Нисский, «Колхоз „Загорье“», 1960. Холст, масло, 215 × 154 см. Государственный Русский музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ).'
+      credit: 'Г. Г. Нисский. «Колхоз „Загорье“», 1960. Хранится: Государственный Русский музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ).'
       width: 859
       height: 1200
   - summary: Художник прыгал с парашютом и летал на военных самолётах
@@ -391,9 +391,9 @@ fakty:
     n: 15
 razdely:
 - posle: story
-  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Нисский в музеях страны — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь работ: от гуаши военного Севастополя до гидросамолёта у Плёса. Снег, вода, дороги и самолёты.</p>\n    <h3>В Государственном Русском музее</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-nad-snegami.jpg\" width=\"1200\" height=\"649\" loading=\"lazy\" decoding=\"async\" alt=\"Узкая белая полоса снега под огромным тёмно-лиловым небом; слева три тонкие высокие сосны и тёмный ельник, справа над горизонтом летит бело-красный самолёт; внизу крошечные сани с лошадью и фигурка человека\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/nisskiy_g._g._nad_snegami._1960._zh-8748/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Над снегами»</b>, 1960<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/nisskiy_g._g._nad_snegami._1960._zh-8748/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-obkhodchik.jpg\" width=\"1200\" height=\"956\" loading=\"lazy\" decoding=\"async\" alt=\"Заснеженная железная дорога; по снегу идёт путевой обходчик, у полотна стоит семафор\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6929/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Обходчик»</b>, 1959<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6929/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-kolkhoz-zagorie.jpg\" width=\"859\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Зелёный холм, по нему вьётся дорога к деревенским домам; на переднем плане идут женщины\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7580/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Колхоз «Загорье»»</b>, 1960<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7580/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-dmitrovskiy-shlyuz.jpg\" width=\"1200\" height=\"890\" loading=\"lazy\" decoding=\"async\" alt=\"Башня шлюза над каналом, рядом проходит парусник, по воде идёт пароход\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-5603/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Дмитровский шлюз»</b>, 1947<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-5603/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n    </div>\n    <h3>В других музеях</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-sevastopol-1943.jpg\" width=\"997\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Моряки в бою у берега, над ними дым и разрывы; гуашь военных лет\" data-source=\"https://rusmuseumvrm.ru/data/collections/museums/kaluzhskiy_muzey_izobrazitelnih_iskusstv/nisskiy_g.g._sevastopol._1943._kmii/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Севастополь»</b>, 1943<br><span>Калужский музей изобразительных искусств</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-vodnyy-prazdnik.jpg\" width=\"1200\" height=\"903\" loading=\"lazy\" decoding=\"async\" alt=\"Прыжковая вышка над водой, вокруг яхты под белыми парусами и толпа людей на берегу\" data-source=\"https://rusmuseumvrm.ru/data/collections/museums/nizhnetagilskiy_muzey_izobrazitelnih_iskusstv/nisskiy_g._g._vodniy_prazdnik._1949-1950._zh-367_nizhniy_tagil/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Водный праздник»</b>, 1949–1950<br><span>Нижнетагильский музей изобразительных искусств</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-aerodrom.jpg\" width=\"1600\" height=\"1158\" loading=\"lazy\" decoding=\"async\" alt=\"Хвост самолёта с буквами СССР на фоне закатного неба над лётным полем\" data-source=\"https://ar.culture.ru/ru/subject/aerodrom\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Аэродром»</b>, 1961<br><span>Екатеринбургский музей изобразительных искусств</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-pered-vyletom.jpg\" width=\"1600\" height=\"611\" loading=\"lazy\" decoding=\"async\" alt=\"Гидросамолёт на воде у высокого зелёного утёса на широкой реке\" data-source=\"https://ar.culture.ru/ru/subject/pered-vyletom\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Перед вылетом»</b>, 1963–1964<br><span>Сочинский художественный музей им. Д. Д. Жилинского</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Нисский в музеях страны — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь работ: от гуаши военного Севастополя до гидросамолёта у Плёса. Снег, вода, дороги и самолёты.</p>\n    <h3>В Государственном Русском музее</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-nad-snegami.jpg\" width=\"1200\" height=\"649\" loading=\"lazy\" decoding=\"async\" alt=\"Узкая белая полоса снега под огромным тёмно-лиловым небом; слева три тонкие высокие сосны и тёмный ельник, справа над горизонтом летит бело-красный самолёт; внизу крошечные сани с лошадью и фигурка человека\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/nisskiy_g._g._nad_snegami._1960._zh-8748/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Над снегами»</b>, 1960<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/nisskiy_g._g._nad_snegami._1960._zh-8748/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-obkhodchik.jpg\" width=\"1200\" height=\"956\" loading=\"lazy\" decoding=\"async\" alt=\"Заснеженная железная дорога; по снегу идёт путевой обходчик, у полотна стоит семафор\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6929/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Обходчик»</b>, 1959<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6929/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-kolkhoz-zagorie.jpg\" width=\"859\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Зелёный холм, по нему вьётся дорога к деревенским домам; на переднем плане идут женщины\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7580/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Колхоз „Загорье“»</b>, 1960<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7580/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-dmitrovskiy-shlyuz.jpg\" width=\"1200\" height=\"890\" loading=\"lazy\" decoding=\"async\" alt=\"Башня шлюза над каналом, рядом проходит парусник, по воде идёт пароход\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-5603/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Дмитровский шлюз»</b>, 1947<br><span><a href=\"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-5603/index.php\">Государственный Русский музей</a></span></figcaption></figure>\n    </div>\n    <h3>В других музеях</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-sevastopol-1943.jpg\" width=\"997\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Моряки в бою у берега, над ними дым и разрывы; гуашь военных лет\" data-source=\"https://rusmuseumvrm.ru/data/collections/museums/kaluzhskiy_muzey_izobrazitelnih_iskusstv/nisskiy_g.g._sevastopol._1943._kmii/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Севастополь»</b>, 1943<br><span>Калужский музей изобразительных искусств</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-vodnyy-prazdnik.jpg\" width=\"1200\" height=\"903\" loading=\"lazy\" decoding=\"async\" alt=\"Прыжковая вышка над водой, вокруг яхты под белыми парусами и толпа людей на берегу\" data-source=\"https://rusmuseumvrm.ru/data/collections/museums/nizhnetagilskiy_muzey_izobrazitelnih_iskusstv/nisskiy_g._g._vodniy_prazdnik._1949-1950._zh-367_nizhniy_tagil/index.php\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Водный праздник»</b>, 1949–1950<br><span>Нижнетагильский музей изобразительных искусств</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-aerodrom.jpg\" width=\"1600\" height=\"1158\" loading=\"lazy\" decoding=\"async\" alt=\"Хвост самолёта с буквами СССР на фоне закатного неба над лётным полем\" data-source=\"https://ar.culture.ru/ru/subject/aerodrom\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Аэродром»</b>, 1961<br><span>Екатеринбургский музей изобразительных искусств</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-21-pered-vyletom.jpg\" width=\"1600\" height=\"611\" loading=\"lazy\" decoding=\"async\" alt=\"Гидросамолёт на воде у высокого зелёного утёса на широкой реке\" data-source=\"https://ar.culture.ru/ru/subject/pered-vyletom\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Перед вылетом»</b>, 1963–1964<br><span>Сочинский художественный музей им. Д. Д. Жилинского</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
 - posle: fakty
-  html: "<section class=\"block\" id=\"razbor\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Контекст</div>\n    <h2>Старый пейзаж, новый взгляд</h2>\n    <p>Русский пейзаж XIX века знал тишину, дорогу и церковь. Нисский оставляет ту же землю, но поднимает зрителя над ней.</p>\n    <p>Снег на холсте прежний, а смотрит на него человек, который привык к скорости: на яхте, в самолёте, у железной дороги.</p>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"razbor\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Контекст</div>\n    <h2>Старый пейзаж, новый взгляд</h2>\n    <p>Нисский опускает горизонт низко: снегу остаётся узкая полоса, небу — почти весь холст. Так зиму видит тот, кто смотрит сверху.</p>\n    <p>Снег на холсте прежний, а смотрит на него человек, который привык к скорости: на яхте, в самолёте, у железной дороги.</p>\n  </div>\n</section>"
 - posle: fakty
   html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Снизу вверх</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Пройдите взглядом по картине от земли к небу. Нажимайте детали в том порядке, в каком они встречаются снизу вверх.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>"
 quiz:
@@ -403,7 +403,7 @@ quiz:
   noscript: 'Для викторины включите сценарии в браузере. Ответы: 1 — $2 951 835; 2 — самолёт или его след; 3 — на Волге у Плёса; 4 — «Купание красной конницы».'
   ball: 10
   voprosy:
-  - q: За сколько продали на Sotheby’s авторский вариант «Над снегами» 1964 года?
+  - q: За сколько продали на аукционе в Лондоне авторский вариант «Над снегами» 1964 года?
     o:
     - $295 тысяч
     - $2 951 835
@@ -554,11 +554,11 @@ audioguide:
     mark: '4:30'
     title: Итог дня
   transcript:
-  - <p>«Здравствуйте. Мы в зале советской живописи, перед картиной Георгия Нисского «Над снегами». Она написана в тысяча девятьсот шестидесятом году. Холст длиной почти два метра, и почти весь он отдан небу.»</p>
+  - <p>«Здравствуйте. Перед нами картина Георгия Нисского «Над снегами» из Русского музея. Она написана в тысяча девятьсот шестидесятом году. Холст длиной почти два метра, и почти весь он отдан небу.»</p>
   - <p>«Посмотрите вниз. Земля здесь — узкая белая полоса. Горизонт опущен так низко, что снег кажется краем огромного мира. Взгляд сразу уходит вдаль, на километры.»</p>
-  - <p>«Теперь найдите самолёт. Он справа, бело-красный, с красным хвостом. Это самое яркое пятно на всей картине, и летит он ровно вдоль горизонта.»</p>
+  - <p>«Теперь найдите самолёт. Он справа, бело-красный. Это самое яркое пятно на всей картине, и летит он ровно вдоль горизонта.»</p>
   - <p>«Слева в небо уходят три тонкие сосны. Их кроны почти упираются в верхний край. Рядом стоит тёмная стена ельника.»</p>
-  - <p>«Опустите глаза к нижнему краю. Слева едут сани с лошадью, посреди поля стоит крошечный человек. Внизу старая дорога, вверху новая машина.»</p>
+  - <p>«Опустите глаза к нижнему краю. Слева едут сани с лошадью, посреди поля стоит крошечный человек.»</p>
   - <p>«Нисский сам сравнивал себя с Левитаном. Он говорил, что в пейзаже Левитана не мог бы приземлиться самолёт Ту-сто четыре. Снег остался прежним, а небо над ним изменилось.»</p>
   - <p>«Высоту художник знал не по фотографиям. Он прыгал с парашютом и летал на военных самолётах. Аэродромы и самолёты проходят через всё его творчество.»</p>
   - '<p>«При этом с натуры Нисский почти не работал. Пейзаж он собирал в мастерской, как формулу: простор, дорога, движение. Друг художника Александр Дейнека называл его работы эталонами лесов, полян и деревень.»</p>'
@@ -566,5 +566,5 @@ audioguide:
   - <p>«Итог дня. «Над снегами» — зима, увиденная глазами человека, который привык к высоте. Холст хранится в Русском музее. Теперь соберите пазл, найдите детали в зуме и проверьте себя в викторине.»</p>
   note: Озвучено синтезом речи — временно, до записи голосом автора музея.
 skripty:
-- js: "(function(){\nvar steps=[\"Сани с лошадью у нижнего края\",\"Тёмная полоса леса на горизонте\",\"Бело-красный самолёт\",\"Светлый просвет в тучах\"];\nvar order=[0,1,2,3],shuf=[0,1,2,3],next=0,done=false;\nvar gres=document.getElementById('gres-put');\nfunction buildSort(){\n  shuf=[0,1,2,3].sort(function(){return Math.random()-.5;});\n  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n}\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n    next++;\n    if(next===4){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> От саней на снегу до облаков — весь холст снизу вверх.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();\n"
+- js: "(function(){\nvar steps=[\"Сани с лошадью у нижнего края\",\"Линия горизонта\",\"Бело-красный самолёт\",\"Светлый просвет в тучах\"];\nvar order=[0,1,2,3],shuf=[0,1,2,3],next=0,done=false;\nvar gres=document.getElementById('gres-put');\nfunction buildSort(){\n  shuf=[0,1,2,3].sort(function(){return Math.random()-.5;});\n  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n}\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n    next++;\n    if(next===4){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> От саней на снегу до облаков — весь холст снизу вверх.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();\n"
 proof: {}
