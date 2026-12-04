@@ -516,7 +516,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="wrap">
     <div class="kd-kicker">{s('kudaDalshe')}</div>
     <h2>{s('muzeyProdolzhaetsya')}</h2>
-    <Fragment set:html={kudaHtml(d.kuda, muzeyName, s('iskKudaVse'), lang.code)} />
+    {/* Р1018: карточка дня на index.html дублировала «Весь музей»; «Поддержать проект» — один, здесь (слот museum-support.js, Р88) */}
+    <Fragment set:html={kudaHtml(d.kuda.filter((k) => k.href !== 'index.html'), muzeyName, s('iskKudaVse'), lang.code)} />
+    <div data-support-slot style="margin-top:22px"></div>
   </div>
 </section><Fragment set:html={posle('kuda-dalshe')} />
 
