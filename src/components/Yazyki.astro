@@ -4,19 +4,17 @@
 // Подпись языка — title (подсказка) и aria-label (экранное чтение).
 // Опция est(code) (Р1020 п.3, страница дня): флаги — только языки, на которые ЭТА страница переведена и собрана
 // (estPerevod, src/lib/gotovnost-perevoda.mjs), независимо от общего ready; кроме русского нет ни одного — переключателя нет.
-// Опция svernut — в шапке страницы: виден флаг текущего языка, по нажатию — все флаги (details/summary, без скрипта).
+// Опция svernut — в шапке страницы: виден флаг и название текущего языка, по нажатию — все языки (details/summary, без скрипта).
 import { gotovye, yazyki, poUmolchaniyu, razobratPut, putNaYazyke, yazyk } from '../lib/yazyki.mjs';
 const { est, svernut = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const spisok = est ? yazyki.filter((y) => est(y.code)) : gotovye;
 const vklyuchen = spisok.some((y) => y.code !== poUmolchaniyu);
 const { code: tek, rest } = razobratPut(Astro.url.pathname, base);
-// В свёрнутом виде у флага — название языка словом (Р1021): Windows рисует флаги-эмодзи парой букв «GB», «DE».
-const flagi = spisok.map((y) => (
-  <a href={putNaYazyke(rest, y.code, base)} hreflang={y.code} lang={y.code} title={y.name} aria-label={y.name}
-     aria-current={y.code === tek ? 'true' : undefined}>{svernut ? <><span aria-hidden="true">{y.flag}</span> {y.name}</> : y.flag}</a>
-));
-// Стили — одной строкой через set:html: второй <style> внутри {условия} Astro не разбирал (PARSE_ERROR, сборка №2160).
+// Атрибуты ссылки языка; разметка — в шаблоне: JSX во вводной части Astro не разбирает (PARSE_ERROR, сборка №2160).
+const ssylka = (y) => ({ href: putNaYazyke(rest, y.code, base), hreflang: y.code, lang: y.code, title: y.name,
+  'aria-label': y.name, 'aria-current': y.code === tek ? 'true' : undefined });
+// Стили — одним тегом на оба вида.
 const CSS = `
     .rc-yazyki{position:fixed;top:.5rem;inset-inline-end:.5rem;z-index:1000;display:flex;gap:.25rem;
       background:var(--cvet-060d18-a72);border-radius:var(--skruglenie-5rem);padding:.2rem .35rem}
@@ -42,12 +40,13 @@ const CSS_SV = `
     .rc-yazyki-sv .rc-yazyki a[aria-current]{border-color:var(--gold-l);color:var(--gold-l)}`;
 ---
 {vklyuchen && !svernut && (
-  <nav class="rc-yazyki" aria-label="Язык / Language">{flagi}</nav>
+  <nav class="rc-yazyki" aria-label="Язык / Language">{spisok.map((y) => <a {...ssylka(y)}>{y.flag}</a>)}</nav>
 )}
 {vklyuchen && svernut && (
   <details class="rc-yazyki-sv">
     <summary title="Язык / Language" aria-label={`Язык / Language: ${yazyk(tek).name}`}><span class="f" aria-hidden="true">{yazyk(tek).flag}</span> {yazyk(tek).name}</summary>
-    <nav class="rc-yazyki" aria-label="Язык / Language">{flagi}</nav>
+    {/* Р1021: у флага — название языка словом: Windows рисует флаги-эмодзи парой букв «GB», «DE» */}
+    <nav class="rc-yazyki" aria-label="Язык / Language">{spisok.map((y) => <a {...ssylka(y)}><span aria-hidden="true">{y.flag}</span> {y.name}</a>)}</nav>
   </details>
 )}
 {vklyuchen && <Fragment set:html={`<style>${CSS}${svernut ? CSS_SV : ''}</style>`} />}
