@@ -37,6 +37,7 @@ import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-
 import { kartochki } from '../lib/dni-shablon.mjs';
 import { kalendarMesyac, kalendarCss } from '../lib/kalendar-mesyac.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
+import { failKalendarya } from '../lib/kalendar-dannye.mjs';
 import { kartinaLd } from '../lib/razmetka.mjs';
 import { kartina as kartinaKartochka } from '../lib/kartiny.mjs';
 import { avtorLd, galereyaLd } from '../lib/kartina-ld.mjs';
@@ -575,7 +576,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <script is:inline src={K + 'assets/museum-chrome.js'}></script>
 <script is:inline set:html={`window.MUSEUM_SUPPORT={museum:${q(muzeyName)}};`}></script>
 <script is:inline src={K + 'assets/museum-support.js'}></script>
-<script is:inline type="text/plain" data-pozzhe={POZZHE.kal} src={`calendar-${d.muzei}.js`}></script>
+<script is:inline type="text/plain" data-pozzhe={POZZHE.kal} src={lang.code === poUmolchaniyu ? `calendar-${d.muzei}.js` : `${PAPKA_MUZEYA}${failKalendarya(d.muzei, import.meta.env.BASE_URL).name}`}></script>
 <script is:inline type="text/plain" data-pozzhe={POZZHE.kal} set:html={`window.MUSEUM_CALENDAR_INITIAL='${d.key}';`}></script>
 <script is:inline type="text/plain" data-pozzhe={POZZHE.kal} src={K + 'assets/museum-calendar-month.js'}></script>
 <script is:inline type="text/plain" data-pozzhe={POZZHE.kal} set:html={`window.MUSEUM_RETURN=${json({ riddle: d.return })};`}></script>
