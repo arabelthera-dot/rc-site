@@ -101,7 +101,10 @@ const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site
 // скрипт public/muzei/iskusstvo/igry/<imya>.js. Нет imya — нет блока (игра ещё не собрана).
 const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.muzei}/${d.igra.imya}.html`, 'utf8').replace(/\n$/, '') } : null;
 // «Итог дня»: игра на странице баллов пока не даёт (2D-игра без mehanika) — текст без игры (Р831).
-const itog = itogDnya(d.result, ballyZaIgru(d), true, lang.code);
+// Р1016 п.2: обращение к посетителю — одно, на «вы» (так большинство подписей утверждённых 01-01 и 01-02). Подсказка итога,
+// подпись викторины и текст календаря — части шаблона, хоть и скопированы в карточку дня: русский вывод берёт их из строк.
+const itog0 = itogDnya(d.result, ballyZaIgru(d), true, lang.code);
+const itog = ru ? { ...itog0, note: s('iskResultNote') } : itog0;
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
 const dm2 = dveMinuty(d, { bez, code: lang.code });
@@ -114,7 +117,7 @@ const vsegoFaktov = faktyBloki.filter((b) => MESTA.includes(b.posle)).sort((a, b
   (b.udary ?? []).forEach((u, i) => nomerFakta.set(u, n + i + 1));
   return n + (b.udary ?? []).length;
 }, 0);
-const kal = d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') };
+const kal = ru ? { kicker: s('iskKalH2'), h2: s('iskKalVybor'), intro: s('iskKalIntro') } : (d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') });
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
 // Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
 const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
@@ -438,7 +441,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">
-    <div class="kicker">{d.quiz.kicker}</div>
+    <div class="kicker">{ru ? s('iskQuizKicker') : d.quiz.kicker}</div>
     <h2>{d.quiz.h2}</h2>
     <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.quiz.intro} /></p>
     <div id="quizBox"></div>
@@ -463,7 +466,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <h2>{s('diPodelitsyaH2')}</h2>
   {soc && <p style="display:flex;flex-wrap:wrap;gap:8px">{soc.map((x) => <a class="btn ghost" style="text-decoration:none" href={x.href} target="_blank" rel="noopener" data-soc={x.id}>{x.label}</a>)}</p>}
   {snimok && (<div id="skachat" style="margin-top:18px;max-width:62ch">
-    <p><a class="btn gold" style="display:inline-block;text-decoration:none" href={snimok.href} download={snimok.imya}>{s('diSkachatSnimok')}{snimok.width && snimok.height ? ` · ${snimok.width}×${snimok.height}` : ''}</a></p>
+    <p><a class="btn gold" style="display:inline-block;text-decoration:none" href={snimok.href} download={snimok.imya}>{s('diSkachatSnimok')}</a></p>
     <p style="color:var(--muted)">{s('diObshcheeDostoyanie')} <span id="skachat-podpis">{snimok.podpis}</span></p>
   </div>)}
 </div></section>)}
