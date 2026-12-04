@@ -228,6 +228,13 @@
 .chat-row{display:flex;gap:10px;margin-top:12px}
 .chat-row input{flex:1;min-width:0;padding:12px 16px;font-size:var(--razmer-15px)}
 .chat-note{font-size:var(--razmer-12px);color:var(--muted);margin-top:8px}
+/* Р1025: поле и кнопка чата без своего стиля в разделе дня (искусство 01-11) рисовались браузером белыми — узкая белая полоса
+   на тёмной странице. Тёмная схема для элементов формы (color-scheme, MDN) и вид поля/кнопки по умолчанию; :where — вес 0,
+   свой стиль дня (#chatin, .chat-row …) главнее. */
+:root{color-scheme:dark}
+:where(#chatrow){display:flex;gap:8px;margin-top:10px}
+:where(#chatin,.chat-row input,#chatrow input){flex:1;min-width:0;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--ink);font-family:inherit;font-size:var(--razmer-14px)}
+:where(#chatgo,.chat-row button,#chatrow button){flex:none;min-height:42px;background:var(--gold);border:none;color:var(--dark);border-radius:22px;padding:0 18px;font-family:inherit;font-size:var(--razmer-14px);font-weight:600;cursor:pointer}
 .theme-btnrow{text-align:center;margin:14px 0 4px}
 .theme-list{padding:0;overflow:hidden}
 .theme-head{padding:14px 20px;background:var(--cvet-c9a84c-a8);border-bottom:1px solid var(--cvet-c9a84c-a15);color:var(--gold-l);font-weight:600;font-size:var(--razmer-14px);letter-spacing:.5px}
