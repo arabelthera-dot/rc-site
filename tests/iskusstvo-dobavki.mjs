@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 import assert from 'node:assert/strict';
+import { faktyZag } from '../src/lib/den-razmetka.mjs';
+import { urovniPazla } from '../src/lib/dni-iskusstvo.mjs';
 import { podelitsya, skachat, svyazi, kartinaDnya, arhiv, klyuchHudozhnika, hudozhnik, vklyucheno } from '../src/lib/iskusstvo-dobavki.mjs';
 
 const papka = 'src/content/dni-shablon/iskusstvo';
@@ -49,6 +51,18 @@ assert.equal(skachat(snegurochka).podpis, '«Снегурочка» — Викт
 // один художник при разном написании
 assert.equal(klyuchHudozhnika('Рублев Андрей'), klyuchHudozhnika('Андрей Рублёв'));
 assert.equal(hudozhnik('Икона, XV век'), null);
+// Счётчики из данных (Р1016): число в заголовке равно числу того, что под ним на странице
+for (const { f, d } of vseDni) {
+  const bloki = [d.fakty ?? []].flat(), vsego = bloki.reduce((s, b) => s + (b.udary ?? []).length, 0);
+  if (bloki[0]?.kicker) assert.match(faktyZag(bloki[0], vsego), new RegExp(`>${vsego} факт`), `${f}: первый заголовок фактов не ${vsego}`);
+  if (d.pazl) for (const code of ['ru', 'en']) {
+    const u = urovniPazla({ setka: 3, ...d.pazl }, code);
+    assert.equal(new Set(u.map((x) => x.h2)).size, u.length, `${f} ${code}: у уровней пазла один h2 — число частей не меняется`);
+  }
+}
+const en = urovniPazla({ setka: 3, h2: 'Put together a nine-part Christmas Tree Market' }, 'en');
+assert.deepEqual(en.map((x) => x.h2), ['Put the painting together from 9 pieces', 'Put the painting together from 16 pieces', 'Put the painting together from 36 pieces']);
+assert.match(faktyZag({ kicker: 'Ещё пять фактов', h2: 'Факты дня', udary: [1, 2, 3, 4, 5] }, 15), />Ещё 5 фактов</);
 const god = arhiv('iskusstvo');
 assert.equal(new Set(god.map((x) => x.date)).size, god.length, 'архив: даты повторяются');
 assert.ok(god.length >= 365, `архив: дней ${god.length}, меньше года`);
