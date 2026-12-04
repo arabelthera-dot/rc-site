@@ -18,7 +18,9 @@ const IMYA = { 3: 'pzLegko', 4: 'pzSredne', 5: 'pzTrudno', 6: 'pzMaster' };
 export function urovniPazla(pz, code = 'ru') {
   const setki = [...new Set([3, 4, 6, pz.setka])].sort((a, b) => a - b);
   const re = new RegExp('из (' + Object.values(CHAST).join('|') + ') (частей|плиток|кусочков)');
-  return setki.map((n) => ({ n, imya: stroka(code, IMYA[n]) + ' · ' + n + '×' + n, h2: pz.h2.replace(re, (m, c, sl) => 'из ' + CHAST[n] + ' ' + sl), vybran: n === pz.setka }));
+  // число частей в h2 — из уровня (Р1016): нет в h2 русского «из девяти частей» (перевод, другая фраза) — h2 по строке iskPazlZag, иначе «nine-part» висит при 6×6
+  const h2 = re.test(pz.h2) ? (n) => pz.h2.replace(re, (m, c, sl) => 'из ' + CHAST[n] + ' ' + sl) : (n) => stroka(code, 'iskPazlZag').replace('{n}', n * n);
+  return setki.map((n) => ({ n, imya: stroka(code, IMYA[n]) + ' · ' + n + '×' + n, h2: h2(n), vybran: n === pz.setka }));
 }
 
 export const skhemaIskusstvo = z.object({
