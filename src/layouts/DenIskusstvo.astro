@@ -23,6 +23,8 @@ import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
 import { yazyk, razobratPut, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
+import Yazyki from '../components/Yazyki.astro';
+import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
@@ -216,6 +218,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
   <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
+  {/* Р1020 п.3: флаги — только языки, на которые этот день переведён и собран (_gotovo), плюс русский */}
+  <Yazyki est={(code) => estPerevod(d.muzei, d.key, code)} svernut />
 </header>
 
 <nav class="crumbs" aria-label={s('denKroshki')}><div class="wrap">
