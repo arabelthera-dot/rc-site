@@ -96,7 +96,7 @@ export function kuski(tekst, spisok = []) {
   });
 }
 
-// Р1021: библиография — на языке оригинала (мировая норма: https://www.chicagomanualofstyle.org/book/ed17/part3/ch14/psec092.html ,
+// Р1021: библиография — на языке оригинала (мировая норма: Chicago Manual of Style, 17 изд., §14.92 ,
 // ГОСТ Р 7.0.100 — описание на языке документа): в названии источника и ссылке удара (sources.N.title, fakty.N.udary.N.stranica)
 // русское слово, оставшееся в переводе как в подлиннике (автор «О. С. Щенникова», название статьи), — не брак.
 const BIBLIOGRAFIYA = /(?:^|\.)(?:sources\.\d+\.title|udary\.\d+\.stranica)$/;
