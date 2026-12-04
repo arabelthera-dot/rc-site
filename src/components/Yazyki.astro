@@ -2,24 +2,52 @@
 // Переключатель языков — только флаги, правый верхний угол (решение Сергея 19.10.2026, не пересматривать).
 // Пока ни один язык, кроме русского, не ready:true (src/data/yazyki.json) — не рендерится вообще: ни разметки, ни стиля.
 // Подпись языка — title (подсказка) и aria-label (экранное чтение).
-import { gotovye, poUmolchaniyu, razobratPut, putNaYazyke } from '../lib/yazyki.mjs';
+// Опция est(code) (Р1020 п.3, страница дня): флаги — только языки, на которые ЭТА страница переведена и собрана
+// (estPerevod, src/lib/gotovnost-perevoda.mjs), независимо от общего ready; кроме русского нет ни одного — переключателя нет.
+// Опция svernut — в шапке страницы: виден флаг и название текущего языка, по нажатию — все языки (details/summary, без скрипта).
+import { gotovye, yazyki, poUmolchaniyu, razobratPut, putNaYazyke, yazyk } from '../lib/yazyki.mjs';
+const { est, svernut = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const vklyuchen = gotovye.some((y) => y.code !== poUmolchaniyu);
+const spisok = est ? yazyki.filter((y) => est(y.code)) : gotovye;
+const vklyuchen = spisok.some((y) => y.code !== poUmolchaniyu);
 const { code: tek, rest } = razobratPut(Astro.url.pathname, base);
----
-{vklyuchen && (
-  <nav class="rc-yazyki" aria-label="Язык / Language">
-    {gotovye.map((y) => (
-      <a href={putNaYazyke(rest, y.code, base)} hreflang={y.code} lang={y.code} title={y.name} aria-label={y.name}
-         aria-current={y.code === tek ? 'true' : undefined}>{y.flag}</a>
-    ))}
-  </nav>
-)}
-{vklyuchen && (
-  <style is:inline>{`
+// Атрибуты ссылки языка; разметка — в шаблоне: JSX во вводной части Astro не разбирает (PARSE_ERROR, сборка №2160).
+const ssylka = (y) => ({ href: putNaYazyke(rest, y.code, base), hreflang: y.code, lang: y.code, title: y.name,
+  'aria-label': y.name, 'aria-current': y.code === tek ? 'true' : undefined });
+// Стили — одним тегом на оба вида.
+const CSS = `
     .rc-yazyki{position:fixed;top:.5rem;inset-inline-end:.5rem;z-index:1000;display:flex;gap:.25rem;
       background:var(--cvet-060d18-a72);border-radius:var(--skruglenie-5rem);padding:.2rem .35rem}
     .rc-yazyki a{font-size:var(--razmer-1-25rem);line-height:1;text-decoration:none;opacity:.6;padding:.15rem}
-    .rc-yazyki a:hover,.rc-yazyki a:focus-visible,.rc-yazyki a[aria-current]{opacity:1}
-  `}</style>
+    .rc-yazyki a:hover,.rc-yazyki a:focus-visible,.rc-yazyki a[aria-current]{opacity:1}`;
+// Р1021: кнопка — в левом верхнем углу шапки, счёт «⭐ 0 / 100» стоит справа и не перекрывается;
+// цель нажатия не меньше 44 px; на телефоне шапка опускает текст под ряд «язык … счёт» (!important — общий стиль шапки ставит padding-top:30px !important); раскрытый список — на сплошном фоне, все языки в полную яркость, текущий — рамкой.
+const CSS_SV = `
+    .rc-yazyki-sv{position:absolute;top:8px;inset-inline-start:8px;z-index:40;text-align:start}
+    .rc-yazyki-sv>summary{list-style:none;cursor:pointer;min-width:44px;min-height:44px;box-sizing:border-box;padding:0 12px;
+      display:flex;align-items:center;gap:6px;font-size:var(--razmer-13px);color:var(--gold-l);line-height:1;
+      background:var(--cvet-0e1c30);border:1px solid var(--card-b);border-radius:var(--skruglenie-24px)}
+    .rc-yazyki-sv>summary .f{font-size:var(--razmer-1-25rem)}
+    .rc-yazyki-sv>summary::-webkit-details-marker{display:none}
+    .rc-yazyki-sv>summary::after{content:'▾';opacity:.7}
+    .rc-yazyki-sv[open]>summary::after{content:'▴'}
+    .rc-yazyki-sv .rc-yazyki{position:absolute;top:50px;inset-inline-start:0;inset-inline-end:auto;display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));width:min(20rem,calc(100vw - 16px));max-height:60vh;overflow:auto;
+      background:var(--cvet-0e1c30);border:1px solid var(--card-b);border-radius:12px;padding:.35rem;box-shadow:0 20px 60px var(--cvet-000000-a60)}
+    .rc-yazyki-sv .rc-yazyki a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;opacity:1;
+      font-size:var(--razmer-13px);color:var(--ink);border:1px solid transparent;border-radius:8px}
+    .rc-yazyki-sv .rc-yazyki a>span{font-size:var(--razmer-1-25rem)}
+    .rc-yazyki-sv .rc-yazyki a[aria-current]{border-color:var(--gold-l);color:var(--gold-l)}
+    @media(max-width:600px){header.top:has(>.rc-yazyki-sv){padding-top:58px!important}}`;
+---
+{vklyuchen && !svernut && (
+  <nav class="rc-yazyki" aria-label="Язык / Language">{spisok.map((y) => <a {...ssylka(y)}>{y.flag}</a>)}</nav>
 )}
+{vklyuchen && svernut && (
+  <details class="rc-yazyki-sv">
+    <summary title="Язык / Language" aria-label={`Язык / Language: ${yazyk(tek).name}`}><span class="f" aria-hidden="true">{yazyk(tek).flag}</span> {yazyk(tek).name}</summary>
+    {/* Р1021: у флага — название языка словом: Windows рисует флаги-эмодзи парой букв «GB», «DE» */}
+    <nav class="rc-yazyki" aria-label="Язык / Language">{spisok.map((y) => <a {...ssylka(y)}><span aria-hidden="true">{y.flag}</span> {y.name}</a>)}</nav>
+  </details>
+)}
+{vklyuchen && <Fragment set:html={`<style>${CSS}${svernut ? CSS_SV : ''}</style>`} />}
