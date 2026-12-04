@@ -21,8 +21,10 @@ import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
+import { yazyk, razobratPut, putNaYazyke, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
+import Yazyki from '../components/Yazyki.astro';
+import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
@@ -80,6 +82,9 @@ const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = (lang.code !== 'ru' && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
 const DEVIZ = (lang.code !== 'ru' && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru || museum.promise_ru;
 const ru = lang.code === poUmolchaniyu;
+// Р1021: на переводной странице календарь ведёт на тот же язык, если день на него переведён; иначе — на русскую.
+const naYazyke = (k, href) => ru || !estPerevod(d.muzei, k, lang.code) ? href
+  : putNaYazyke(razobratPut(href, import.meta.env.BASE_URL).rest, lang.code, import.meta.env.BASE_URL);
 const adresDnya = d.head.og.url || `${SAYT}/muzei/${d.muzei}/den/${d.key}/`;
 const soc = ru && vklyucheno('podelitsyaSoc', d.muzei) ? podelitsya({ url: adresDnya, title: d.head.og.title || d.lead.h1, image: d.head.og.image }) : null;
 const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d, undefined, kartochka) : null;
@@ -222,6 +227,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
   <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
+  {/* Р1020 п.3: флаги — только языки, на которые этот день переведён и собран (_gotovo), плюс русский */}
+  <Yazyki est={(code) => estPerevod(d.muzei, d.key, code)} svernut />
 </header>
 
 <nav class="crumbs" aria-label={s('denKroshki')}><div class="wrap">
@@ -514,7 +521,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
     <h2 style="margin-bottom:6px">{kal.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={kal.intro} /></p>
-    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL)}></div>
+    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL, naYazyke)}></div>
   </div>
 </section><Fragment set:html={posle('calendar')} />
 
