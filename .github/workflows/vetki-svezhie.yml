@@ -18,10 +18,23 @@
 # нужно — SLIYANIE_TOKEN (пуш, где в слиянии есть правки .github/workflows: github.token их не пушит), без него —
 # github.token; без нужного — пуш отказан, заявке комментарий; проверка — ручной пуск при живой DIRTY-заявке;
 # откат — переменная VETKI_SOYUZ ≠ '1' (выключатель шага) или убрать строку из .gitattributes.
+# Сторож заявок в конфликте (Р1027, 04.12.2026). Корень «#2161 висела в CONFLICTING»: шаг soyuz стоял за переменной
+# VETKI_SOYUZ, которой в репозитории не было, — конфликтные заявки молча пропускались; брались только заявки с
+# автослиянием (НЕ СЛИВАТЬ — мимо); статус UNKNOWN (GitHub считает слияемость лениво) не перепроверялся; запуск — только
+# по пушу, без часов; о неразведённом конфликте знала лишь метка. Теперь: пуш в main и раз в час; все открытые свои
+# заявки в BEHIND/DIRTY (НЕ СЛИВАТЬ тоже — освежаем, автослияние машина не включает и не сливает); UNKNOWN
+# перепрашивается; только merge (update-branch и git merge), без rebase и force push; не разведено — комментарий,
+# метка konflikt и тревога в Telegram (номер и файлы), один раз, пока метка стоит; конфликт ушёл — метка снимается.
+# Как в мире: autoupdate (https://github.com/chinthakagodawita/autoupdate) и «Update branch» GitHub
+# (https://docs.github.com/en/rest/pulls/pulls#update-a-pull-request-branch). Пять вопросов: задевает — только ветки
+# своих открытых заявок; нужно — SLIYANIE_TOKEN (пуш), TG_BOT_TOKEN/TG_STOROZH_CHAT (тревога; нет — спит строкой
+# ::notice, метка и комментарий остаются); проверка — учебная заявка с конфликтом; откат — VETKI_SVEZHIE ≠ '1'.
 name: vetki-svezhie
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 # Права — на уровне задания (Р63): верх — только чтение; запись — задаче obnovit и только на main.
 permissions:
@@ -37,32 +50,39 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: обновить отставшие заявки с автослиянием
+      - name: список отставших и конфликтных заявок
+        id: spisok
         run: |
-          : > "$RUNNER_TEMP/nomera"
-          nomera=$(gh pr list --state open --limit 50 --json number,autoMergeRequest,mergeStateStatus \
-            -q '.[] | select(.autoMergeRequest != null and .mergeStateStatus == "BEHIND") | .number')
-          [ -n "$nomera" ] || echo "Отставших заявок с автослиянием нет."
-          for n in $nomera; do
-            gh pr update-branch "$n" && { echo "#$n обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"; } \
-              || echo "::warning::#$n не обновилась (конфликт?)"
+          : > "$RUNNER_TEMP/nomera"; : > "$RUNNER_TEMP/dirty"; : > "$RUNNER_TEMP/trevoga"
+          zapros='.[] | select(.isCrossRepository == false)
+                  | "\(.number) \(.headRefName) \(.mergeStateStatus) \([.labels[].name] | index("konflikt") != null)"'
+          gh pr list --state open --limit 100 --json number,headRefName,mergeStateStatus,isCrossRepository,labels -q "$zapros" > "$RUNNER_TEMP/vse"
+          # UNKNOWN — GitHub ещё не посчитал слияемость: запрос заявки запускает счёт, перепрашиваем до трёх раз.
+          for raz in 1 2 3; do
+            grep -q ' UNKNOWN ' "$RUNNER_TEMP/vse" || break
+            sleep 10
+            while read -r n vetka st metka <&3; do
+              [ "$st" = UNKNOWN ] && st=$(gh pr view "$n" --json mergeStateStatus -q .mergeStateStatus)
+              echo "$n $vetka $st $metka"
+            done 3< "$RUNNER_TEMP/vse" > "$RUNNER_TEMP/vse2"; mv "$RUNNER_TEMP/vse2" "$RUNNER_TEMP/vse"
           done
-      - name: заявки с конфликтом — есть ли
-        id: dirty
-        if: vars.VETKI_SOYUZ == '1'
-        run: |
-          gh pr list --state open --limit 50 --json number,headRefName,autoMergeRequest,mergeStateStatus,isCrossRepository,labels \
-            -q '.[] | select(.autoMergeRequest != null and .mergeStateStatus == "DIRTY" and .isCrossRepository == false)
-                | "\(.number) \(.headRefName) \([.labels[].name] | index("konflikt") != null)"' > "$RUNNER_TEMP/dirty"
-          cat "$RUNNER_TEMP/dirty"
+          cat "$RUNNER_TEMP/vse"
+          while read -r n vetka st metka <&3; do
+            case "$st" in
+              BEHIND) if gh pr update-branch "$n"; then echo "#$n обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"
+                      else echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty"; fi ;;
+              DIRTY) echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty" ;;
+              *) [ "$metka" = true ] && [ "$st" != UNKNOWN ] && { gh pr edit "$n" --remove-label konflikt || true; } ;;
+            esac
+          done 3< "$RUNNER_TEMP/vse"
           [ -s "$RUNNER_TEMP/dirty" ] && echo "est=1" >> "$GITHUB_OUTPUT" || echo "Заявок с конфликтом нет."
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        if: steps.dirty.outputs.est == '1'
+        if: steps.spisok.outputs.est == '1'
         with:
           fetch-depth: 0
           filter: blob:none
@@ -72,7 +92,7 @@ jobs:
           sparse-checkout-cone-mode: false
           token: ${{ secrets.SLIYANIE_TOKEN || github.token }}
       - name: soyuz — слить main в ветку, списки дописываются union
-        if: steps.dirty.outputs.est == '1'
+        if: steps.spisok.outputs.est == '1'
         run: |
           git config user.name github-actions
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -80,7 +100,7 @@ jobs:
           git fetch -q origin main
           # Драйвер union — из .gitattributes main: у старой ветки строки ещё нет.
           git show origin/main:.gitattributes > .git/info/attributes 2>/dev/null || true
-          while read -r n vetka metka; do
+          while read -r n vetka metka <&3; do
             git fetch -q origin "$vetka" && git checkout -q -B soyuz FETCH_HEAD || { echo "::warning::#$n: ветка $vetka не взялась"; continue; }
             if git merge --no-edit -q origin/main -m "Слияние main в $vetka (vetki-svezhie: списки — union)"; then
               if git push -q origin "HEAD:refs/heads/$vetka"; then
@@ -97,8 +117,28 @@ jobs:
             if [ "$metka" != true ]; then
               gh pr comment "$n" --body "$(printf 'Конфликт с main машина не развела (vetki-svezhie, union — только для списков из .gitattributes). Файлы:\n%s\n\nРазбери: git merge origin/main в ветке, пуш.' "$faily")"
               gh pr edit "$n" --add-label konflikt || true
+              printf '#%s %s/pull/%s (%s)\n%s\n' "$n" "$GITHUB_SERVER_URL/$GH_REPO" "$n" "$vetka" "$faily" >> "$RUNNER_TEMP/trevoga"
             fi
-          done < "$RUNNER_TEMP/dirty"
+          done 3< "$RUNNER_TEMP/dirty"
+      # Тревога — тот же бот и чат, что у сторожа и выкладки (storozh.yml, deploy.yml). Нет секретов — спит строкой.
+      - name: тревога в Telegram — конфликт не разведён
+        if: steps.spisok.outputs.est == '1'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+        run: |
+          [ -s "$RUNNER_TEMP/trevoga" ] || { echo "Новых неразведённых конфликтов нет."; exit 0; }
+          tekst="$(printf 'rc-site: заявки в конфликте с main, машина не развела — разобрать агенту:\n%s' "$(cat "$RUNNER_TEMP/trevoga")")"
+          { echo "### ❌ Заявки в конфликте"; echo; echo '```'; cat "$RUNNER_TEMP/trevoga"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
+            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
+            exit 0
+          fi
+          kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
+              "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
+              --data-urlencode "text=${tekst}" || true)
+          echo "Telegram: код $kod"
       - name: одобрить проверки обновлённых заявок
         run: |
           nomera=$(sort -u "$RUNNER_TEMP/nomera")
