@@ -118,6 +118,16 @@ jobs:
       # повтор факт ↔ история ↔ судьба — брак. Дни старого календаря до перехода (f4b) — в храповике
       # src/data/kalendar/iskusstvo-v2-dolg.json. Как в мире — правила текста кодом в CI, https://vale.sh/docs/.
       # Откат — RC_PRAVDA_ISK=0 в env шага или удалить шаг.
+      # Замок состава дня (Р1015): смена картины дня в *-v2.json — только со строкой «состав: ММ-ДД Р<номер>»
+      # в описании заявки. Откат — удалить этот шаг.
+      - name: sostav-dnya — смена картины дня только решением Сергея
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 1
+        env:
+          BAZA: origin/${{ github.event.pull_request.base.ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/sostav-dnya.mjs
       - name: check-facts-iskusstvo — год, название, первенство, повторы по v2
         timeout-minutes: 1
         run: node scripts/check-facts-iskusstvo.test.mjs && node scripts/check-facts-iskusstvo.mjs
