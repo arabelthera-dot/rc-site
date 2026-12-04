@@ -5,7 +5,7 @@
 // (z.record/z.unknown — head.ld), служебные ключи NE_PEREVODIT_KLYUCHI (пути к файлам, id блоков, ссылки на факт), строки
 // без букв (даты и числа), цитата не на русском (yazyk, п.43). Внутри строки шифры (инв., ф., оп., д., л., №, КП, инвентарные Ж-463, ЖС-27)
 // и слова поля карточки ne_perevodit (п.41) остаются дословно — переводятся куски между ними; у html — только текст между
-// тегами и в переводимых атрибутах (alt, title, placeholder, aria-label), <style> и <script> не трогаются. Как в мире: «translatable fields» из схемы содержимого —
+// тегами и в переводимых атрибутах (alt, title, placeholder, aria-label, data-license — подпись прав кадра), <style> и <script> не трогаются. Как в мире: «translatable fields» из схемы содержимого —
 // https://docs.weblate.org/en/latest/formats/json.html , https://developer.mozilla.org/docs/Web/HTML/Global_attributes/translate ,
 // переводимые атрибуты — https://html.spec.whatwg.org/multipage/dom.html#translatable-attributes
 import fs from 'node:fs';
@@ -84,8 +84,9 @@ export function kuski(tekst, spisok = []) {
   else for (const k of tekst.split(/(<style\b[\s\S]*?<\/style>|<script\b[\s\S]*?<\/script>|<[^>]*>)/i)) {
     if (!k.startsWith('<')) tekstovyy(k);
     else if (/^<(style|script)\b/i.test(k)) out.push({ t: k, p: false });
-    // в теге текст для читателя — только переводимые атрибуты (alt, title, placeholder, aria-label, label): остальное дословно
-    else k.split(/(\b(?:alt|title|placeholder|aria-label|label)=")([^"]*)(")/i).forEach((x, i) => (i % 4 === 2 ? tekstovyy(x, true) : out.push({ t: x, p: false })));
+    // в теге текст для читателя — только переводимые атрибуты (alt, title, placeholder, aria-label, label, data-license — права кадра
+    // в ленте, Р1021): остальное дословно
+    else k.split(/(\b(?:alt|title|placeholder|aria-label|label|data-license)=")([^"]*)(")/i).forEach((x, i) => (i % 4 === 2 ? tekstovyy(x, true) : out.push({ t: x, p: false })));
   }
   // края куска (пробелы, знаки) — не в модель: обрывок «галерея,» модель додумывает, «галерея» — нет
   return out.flatMap((k) => {
@@ -93,4 +94,16 @@ export function kuski(tekst, spisok = []) {
     const m = k.t.match(/^([\s,;:·—–-]*)([\s\S]*?)([\s,;:·—–(-]*)$/u);
     return [{ t: m[1], p: false }, { t: m[2], p: true, a: k.a }, { t: m[3], p: false }].filter((x) => x.t);
   });
+}
+
+// Р1021: библиография — на языке оригинала (мировая норма: Chicago Manual of Style, 17 изд., §14.92 ,
+// ГОСТ Р 7.0.100 — описание на языке документа): в названии источника и ссылке удара (sources.N.title, fakty.N.udary.N.stranica)
+// русское слово, оставшееся в переводе как в подлиннике (автор «О. С. Щенникова», название статьи), — не брак.
+const BIBLIOGRAFIYA = /(?:^|\.)(?:sources\.\d+\.title|udary\.\d+\.stranica)$/;
+/** Дословные куски строки k для проверки перевода на кириллицу: шифры, ne_perevodit, теги — и в библиографии слова подлинника.
+ *  Длинные первыми: кусок «"» иначе ломает тег. */
+export function doslovnye(ru, k, spisok = []) {
+  const out = kuski(ru, spisok).filter((c) => !c.p && c.t).map((c) => c.t);
+  if (BIBLIOGRAFIYA.test(k)) out.push(...(ru.match(/[а-яё][а-яё-]*/giu) ?? []));
+  return [...new Set(out)].sort((a, b) => b.length - a.length);
 }
