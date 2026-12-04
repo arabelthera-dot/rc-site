@@ -32,7 +32,8 @@ export function kalendarCss() {
 }
 
 // key — день страницы (ММ-ДД): открыт его месяц, выбран он сам — как MUSEUM_CALENDAR_INITIAL у движка.
-export function kalendarMesyac(slug, key, base) {
+// put(k, href) — адрес дня k (Р1021: на переводной странице — тот же язык, если день на него переведён).
+export function kalendarMesyac(slug, key, base, put = (k, href) => href) {
   const { cal } = kalendarMuzeya(slug, zapisiMuzeya(slug), base);
   const [ty, tm, td] = mskIso().split('-').map(Number);
   const tk = pad(tm) + '-' + pad(td);
@@ -45,12 +46,12 @@ export function kalendarMesyac(slug, key, base) {
     if (it) cnt++;
     const tag = it && it.href ? 'a' : 'button';
     cells += `<${tag} class="cday${it ? ' full' : ''}${k === tk ? ' today' : ''}${k === key ? ' on' : ''}"` +
-      (tag === 'a' ? ` href="${esc(it.href)}"` : '') + ` data-k="${k}" title="${it ? esc(it.t) : 'запись готовится'}">${d}</${tag}>`;
+      (tag === 'a' ? ` href="${esc(put(k, it.href))}"` : '') + ` data-k="${k}" title="${it ? esc(it.t) : 'запись готовится'}">${d}</${tag}>`;
   }
   const it = cal[key];
   const card = it ? `<div class="calcard"><div class="cdate">${+key.slice(3)} ${MONR[view]}${key === tk ? ' · сегодня' : ''}</div>` +
     `<h3>${esc(it.t)}${it.y ? ` <span>${it.y}</span>` : ''}</h3><p>${esc(it.d)}</p>` +
-    (it.href ? `<a href="${esc(it.href)}">${esc(it.link || 'Открыть →')}</a>` : '') + '</div>' : '';
+    (it.href ? `<a href="${esc(put(key, it.href))}">${esc(it.link || 'Открыть →')}</a>` : '') + '</div>' : '';
   return '<div class="calhead"><button class="calnav" data-step="-1" aria-label="Предыдущий месяц">‹</button>' +
     `<div class="calmname">${MON[view]}<i>${cnt ? `занято ${cnt} ${plural(cnt, 'день', 'дня', 'дней')} из ${dim}` : 'дней пока нет'}</i></div>` +
     '<button class="calnav" data-step="1" aria-label="Следующий месяц">›</button></div>' +
