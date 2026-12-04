@@ -370,6 +370,36 @@ fakty:
     href: https://www.tg-m.ru/articles/4-2005-09/argunovy-i-russkaya-kultura
     pometka: один источник
     n: 15
+razdely:
+- posle: story
+  html: |
+    <section class="block" id="galereya">
+      <div class="wrap">
+    <style>
+    #galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+    #galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}
+    #galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}
+    #galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}
+    #galereya .gal figcaption span{opacity:.6;font-size:11.5px}
+    </style>
+        <div class="kicker">Галерея художника</div>
+        <h2>Картины Аргунова — листайте вправо</h2>
+        <p style="color:var(--muted);max-width:62ch">Семь картин из Третьяковской галереи и Русского музея. В первом ряду — двор и флот: императрица, фельдмаршал, «неизвестная» и контр-адмирал Грейг. Во втором — ранние работы 1750-х.</p>
+        <h3>Двор, флот и Шереметевы</h3>
+        <div class="gal-row">
+          <figure class="gal"><img src="/muzei/iskusstvo/img/01-15-portret-ekateriny-ii.jpg" width="872" height="1200" loading="lazy" decoding="async" alt="Императрица в полный рост в парадном платье и мантии рядом со столом, на котором лежит корона." data-source="https://rusmuseumvrm.ru/data/collections/painting/17_19/zh_14/index.php" data-license="общественное достояние (автор умер в 1802 году)"><figcaption><b>«Портрет Екатерины II»</b>, 1762<br><span>Государственный Русский музей</span></figcaption></figure>
+          <figure class="gal"><img src="/muzei/iskusstvo/img/01-15-portret-b-v-sheremeteva.jpg" width="1528" height="2048" loading="lazy" decoding="async" alt="Пожилой военачальник петровского времени в латах и парике, с лентой через плечо." data-source="https://my.tretyakov.ru/app/masterpiece/158383" data-license="общественное достояние (автор умер в 1802 году)"><figcaption><b>«Портрет Б.В. Шереметева»</b>, 1775<br><span>Государственная Третьяковская галерея</span></figcaption></figure>
+          <figure class="gal"><img src="/muzei/iskusstvo/img/01-15-portret-neizvestnoy-v-russkom-kostyume.jpg" width="1613" height="2048" loading="lazy" decoding="async" alt="Молодая женщина в красном сарафане, белой рубахе и высоком шитом золотом кокошнике смотрит на зрителя." data-source="https://my.tretyakov.ru/app/masterpiece/8671" data-license="общественное достояние (автор умер в 1802 году)"><figcaption><b>«Портрет неизвестной в русском костюме»</b>, 1784<br><span>Государственная Третьяковская галерея</span></figcaption></figure>
+          <figure class="gal"><img src="/muzei/iskusstvo/img/01-15-portret-s-k-greyga.jpg" width="883" height="1200" loading="lazy" decoding="async" alt="Моряк в треуголке, белом мундире и зелёном камзоле с золотым шитьём указывает рукой вдаль, за ним дым морского боя." data-source="https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-6295/index.php" data-license="общественное достояние (автор умер в 1802 году)"><figcaption><b>«Портрет контр-адмирала С.К. Грейга»</b>, 1772<br><span>Государственный Русский музей</span></figcaption></figure>
+        </div>
+        <h3>Ранние работы</h3>
+        <div class="gal-row">
+          <figure class="gal"><img src="/muzei/iskusstvo/img/01-15-umirayushchaya-kleopatra.jpg" width="1538" height="2048" loading="lazy" decoding="async" alt="Египетская царица в светлых одеждах откинулась назад, у её руки змея." data-source="https://my.tretyakov.ru/app/masterpiece/174235" data-license="общественное достояние (автор умер в 1802 году)"><figcaption><b>«Умирающая Клеопатра»</b>, 1750<br><span>Государственная Третьяковская галерея</span></figcaption></figure>
+          <figure class="gal"><img src="/muzei/iskusstvo/img/01-15-portret-i-i-lobanova-rostovskogo.jpg" width="926" height="1200" loading="lazy" decoding="async" alt="Князь в парике и кафтане с орденской лентой на тёмном фоне." data-source="https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_4926/index.php" data-license="общественное достояние (автор умер в 1802 году)"><figcaption><b>«Портрет князя И.И. Лобанова-Ростовского»</b>, 1750<br><span>Государственный Русский музей</span></figcaption></figure>
+          <figure class="gal"><img src="/muzei/iskusstvo/img/01-15-portret-e-a-lobanovoy-rostovskoy.jpg" width="913" height="1200" loading="lazy" decoding="async" alt="Княгиня в нарядном платье с кружевами, с цветком в руке, на тёмном фоне." data-source="https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_4927/index.php" data-license="общественное достояние (автор умер в 1802 году)"><figcaption><b>«Портрет княгини Е.А. Лобановой-Ростовской»</b>, 1754<br><span>Государственный Русский музей</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
 quiz:
   kicker: Проверьте себя
   h2: Четыре вопроса зала
