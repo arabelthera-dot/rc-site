@@ -231,9 +231,10 @@ export const faktyHtml = (b, code = 'ru', s, vsego) => `<section class="block" i
   </div>
 </section>`;
 // «Куда дальше»: карточки дня + «Весь музей» (podpisMuzeya — строка под ссылкой) + «Город-музей».
-export const kudaHtml = (kuda, muzeyName, podpisMuzeya, code = 'ru') => `<div class="kd-grid">\n${kuda.map((k) => `      <div class="kd-card${k.main ? ' main' : ''}"><span class="kd-lbl">${k.lbl}</span><a href="${k.href}">${k.title} <span class="kd-arr">→</span></a>\n        <p>${k.hook}</p></div>`).join('\n')}
-      <div class="kd-card"><span class="kd-lbl">${stroka(code, 'kudaVesMuzey')}</span><a href="index.html">${muzeyName} <span class="kd-arr">→</span></a>
+// adres — разворот относительных ссылок (переводная страница дня идёт мимо full-pages.mjs, Р1021); у русской — как есть.
+export const kudaHtml = (kuda, muzeyName, podpisMuzeya, code = 'ru', adres = (u) => u) => `<div class="kd-grid">\n${kuda.map((k) => `      <div class="kd-card${k.main ? ' main' : ''}"><span class="kd-lbl">${k.lbl}</span><a href="${adres(k.href)}">${k.title} <span class="kd-arr">→</span></a>\n        <p>${k.hook}</p></div>`).join('\n')}
+      <div class="kd-card"><span class="kd-lbl">${stroka(code, 'kudaVesMuzey')}</span><a href="${adres('index.html')}">${muzeyName} <span class="kd-arr">→</span></a>
         <p>${podpisMuzeya}</p></div>
-      <div class="kd-card main"><span class="kd-lbl">${stroka(code, 'kudaGorodMuzey')}</span><a href="../../index.html">${stroka(code, 'portalImya')} <span class="kd-arr">→</span></a>
+      <div class="kd-card main"><span class="kd-lbl">${stroka(code, 'kudaGorodMuzey')}</span><a href="${adres('../../index.html')}">${stroka(code, 'portalImya')} <span class="kd-arr">→</span></a>
         <p>${stroka(code, 'kudaVseMuzei')}</p></div>
     </div>`;
