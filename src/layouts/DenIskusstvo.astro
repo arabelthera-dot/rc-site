@@ -21,8 +21,10 @@ import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
+import { yazyk, razobratPut, putNaYazyke, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
+import Yazyki from '../components/Yazyki.astro';
+import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
@@ -37,6 +39,8 @@ import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-
 import { kartochki } from '../lib/dni-shablon.mjs';
 import { kalendarMesyac, kalendarCss } from '../lib/kalendar-mesyac.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
+import DenNaverh from '../components/den/DenNaverh.astro';
+import { failKalendarya } from '../lib/kalendar-dannye.mjs';
 import { kartinaLd } from '../lib/razmetka.mjs';
 import { kartina as kartinaKartochka } from '../lib/kartiny.mjs';
 import { avtorLd, galereyaLd } from '../lib/kartina-ld.mjs';
@@ -46,8 +50,13 @@ const { d, museum } = Astro.props;
 // Строки вёрстки — из словаря интерфейса src/data/stroki/<код>.json (нет строки у языка — русская); lang и dir — из языка адреса (yazyki.json).
 const lang = yazyk(razobratPut(Astro.url.pathname, import.meta.env.BASE_URL).code);
 // Р928: переведённый день лежит на /<код>/muzei/<музей>/den/ММ-ДД/ — общие файлы музея берутся с русского адреса;
-// у русского вывода приставка прежняя «../../». Пометки hreflang, og:locale и manifest — общий компонент den/YazykiGolova.astro.
-const K = lang.code === poUmolchaniyu ? '../../' : `../../../../../muzei/${d.muzei}/`;
+// у русского вывода приставка прежняя «../../» (её и прочие относительные адреса от папки музея разворачивает full-pages.mjs).
+// Перевод мимо full-pages идёт (Р1021): приставка — корень сайта BASE_URL, относительные ссылки — от русской папки музея
+// (переводных страниц музея и главной нет, /en/muzei/<музей>/ — 403). Пометки hreflang, og:locale и manifest — den/YazykiGolova.astro.
+const K = lang.code === poUmolchaniyu ? '../../' : import.meta.env.BASE_URL;
+const PAPKA_MUZEYA = `${import.meta.env.BASE_URL}muzei/${d.muzei}/`;
+const adresRu = (u: string) => lang.code === poUmolchaniyu || /^(?:[a-z][\w+.-]*:|\/|#)/i.test(u) ? u
+  : new URL(u, `http://x${PAPKA_MUZEYA}`).pathname.replace(/(^|\/)index\.html$/, '$1');
 const s = (k: string) => stroka(lang.code, k);
 // Картина дня в разметке (Р937): VisualArtwork/Painting по обложке, Article — о ней (about по @id).
 // Р968 п.2: карточка картины обложки (src/data/kartiny) — поля разметки и подписи скачивания из неё.
@@ -74,6 +83,9 @@ const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = (lang.code !== 'ru' && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
 const DEVIZ = (lang.code !== 'ru' && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru || museum.promise_ru;
 const ru = lang.code === poUmolchaniyu;
+// Р1021: на переводной странице календарь ведёт на тот же язык, если день на него переведён; иначе — на русскую.
+const naYazyke = (k, href) => ru || !estPerevod(d.muzei, k, lang.code) ? href
+  : putNaYazyke(razobratPut(href, import.meta.env.BASE_URL).rest, lang.code, import.meta.env.BASE_URL);
 const adresDnya = d.head.og.url || `${SAYT}/muzei/${d.muzei}/den/${d.key}/`;
 const soc = ru && vklyucheno('podelitsyaSoc', d.muzei) ? podelitsya({ url: adresDnya, title: d.head.og.title || d.lead.h1, image: d.head.og.image }) : null;
 const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d, undefined, kartochka) : null;
@@ -216,12 +228,14 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
   <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
+  {/* Р1020 п.3: флаги — только языки, на которые этот день переведён и собран (_gotovo), плюс русский */}
+  <Yazyki est={(code) => estPerevod(d.muzei, d.key, code)} svernut />
 </header>
 
 <nav class="crumbs" aria-label={s('denKroshki')}><div class="wrap">
-  <a href={K + 'index.html'}>{s('portalImya')}</a>
+  <a href={adresRu('../../index.html')}>{s('portalImya')}</a>
   <span class="sep">›</span>
-  <a href="index.html">{muzeyName}</a>
+  <a href={adresRu('index.html')}>{muzeyName}</a>
   <span class="sep">›</span>
   <span class="here">{d.kroshka}</span>
 </div></nav>
@@ -498,17 +512,17 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="kicker">{s('diSvyaziKicker')}</div>
   <h2>{s('diSvyaziH2')}</h2>
   {svz.hudozhnik && (<div><h3>{svz.hudozhnik.imya}: {s('diSvyaziEshche')}</h3>
-    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{svz.hudozhnik.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>)}
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{svz.hudozhnik.dni.map((x) => <li><a class="chip" href={adresRu(`den/${x.date}/`)}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>)}
   {svz.temy.map((tm) => (<div><h3>{tm.nazvanie}: {s('diSvyaziTema')}</h3>
-    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{tm.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>))}
-  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={`${K}arhiv/`}>{s('diSvyaziArhiv')}</a></p>}
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{tm.dni.map((x) => <li><a class="chip" href={adresRu(`den/${x.date}/`)}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>))}
+  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={adresRu('arhiv/')}>{s('diSvyaziArhiv')}</a></p>}
 </div></section>)}
 <section class="block" id="calendar">
   <div class="wrap">
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
     <h2 style="margin-bottom:6px">{kal.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={kal.intro} /></p>
-    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL)}></div>
+    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL, naYazyke)}></div>
   </div>
 </section><Fragment set:html={posle('calendar')} />
 
@@ -516,7 +530,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="wrap">
     <div class="kd-kicker">{s('kudaDalshe')}</div>
     <h2>{s('muzeyProdolzhaetsya')}</h2>
-    <Fragment set:html={kudaHtml(d.kuda, muzeyName, s('iskKudaVse'), lang.code)} />
+    {/* Р1018: карточка дня на index.html дублировала «Весь музей» */}
+    <Fragment set:html={kudaHtml(d.kuda.filter((k) => k.href !== 'index.html'), muzeyName, s('iskKudaVse'), lang.code, adresRu)} />
   </div>
 </section><Fragment set:html={posle('kuda-dalshe')} />
 
@@ -569,7 +584,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <script is:inline src={K + 'assets/museum-chrome.js'}></script>
 <script is:inline set:html={`window.MUSEUM_SUPPORT={museum:${q(muzeyName)}};`}></script>
 <script is:inline src={K + 'assets/museum-support.js'}></script>
-<script is:inline type="text/plain" data-pozzhe={POZZHE.kal} src={`calendar-${d.muzei}.js`}></script>
+<DenNaverh />
+<script is:inline type="text/plain" data-pozzhe={POZZHE.kal} src={lang.code === poUmolchaniyu ? `calendar-${d.muzei}.js` : `${PAPKA_MUZEYA}${failKalendarya(d.muzei, import.meta.env.BASE_URL).name}`}></script>
 <script is:inline type="text/plain" data-pozzhe={POZZHE.kal} set:html={`window.MUSEUM_CALENDAR_INITIAL='${d.key}';`}></script>
 <script is:inline type="text/plain" data-pozzhe={POZZHE.kal} src={K + 'assets/museum-calendar-month.js'}></script>
 <script is:inline type="text/plain" data-pozzhe={POZZHE.kal} set:html={`window.MUSEUM_RETURN=${json({ riddle: d.return })};`}></script>
