@@ -504,10 +504,10 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="kicker">{s('diSvyaziKicker')}</div>
   <h2>{s('diSvyaziH2')}</h2>
   {svz.hudozhnik && (<div><h3>{svz.hudozhnik.imya}: {s('diSvyaziEshche')}</h3>
-    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{svz.hudozhnik.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>)}
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{svz.hudozhnik.dni.map((x) => <li><a class="chip" href={adresRu(`den/${x.date}/`)}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>)}
   {svz.temy.map((tm) => (<div><h3>{tm.nazvanie}: {s('diSvyaziTema')}</h3>
-    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{tm.dni.map((x) => <li><a class="chip" href={`../${x.date}/`}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>))}
-  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={`${K}arhiv/`}>{s('diSvyaziArhiv')}</a></p>}
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{tm.dni.map((x) => <li><a class="chip" href={adresRu(`den/${x.date}/`)}>{kogdaDen(x.date)} · {x.title}</a></li>)}</ul></div>))}
+  {vklyucheno('arhivMuzeya', d.muzei) && <p><a href={adresRu('arhiv/')}>{s('diSvyaziArhiv')}</a></p>}
 </div></section>)}
 <section class="block" id="calendar">
   <div class="wrap">
