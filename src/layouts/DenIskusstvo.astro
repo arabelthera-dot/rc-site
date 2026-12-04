@@ -33,6 +33,8 @@ import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lic
 import { raskraskaDnya } from '../lib/raskraska.mjs';
 // Р928 п.10: «Поделиться» в соцсетях, «Скачать снимок», «Этот художник ещё / та же тема», установка и напоминание — флаги в nastroyki.json, только русская версия.
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
+// Связи — по карточкам дней (Р1016): название и художник дня — из его карточки, календарь музея — только у дня без карточки.
+import { kartochki } from '../lib/dni-shablon.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
 import { kartinaLd } from '../lib/razmetka.mjs';
 import { kartina as kartinaKartochka } from '../lib/kartiny.mjs';
@@ -74,7 +76,7 @@ const ru = lang.code === poUmolchaniyu;
 const adresDnya = d.head.og.url || `${SAYT}/muzei/${d.muzei}/den/${d.key}/`;
 const soc = ru && vklyucheno('podelitsyaSoc', d.muzei) ? podelitsya({ url: adresDnya, title: d.head.og.title || d.lead.h1, image: d.head.og.image }) : null;
 const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d, undefined, kartochka) : null;
-const svz = ru && vklyucheno('svyaziKartin', d.muzei) ? svyazi(d.muzei, d.key) : null;
+const svz = ru && vklyucheno('svyaziKartin', d.muzei) ? svyazi(d.muzei, d.key, undefined, [...kartochki().filter((c) => c.key !== d.key), d]) : null;
 const estSvyazi = svz && (svz.hudozhnik || svz.temy.length);
 const pwa = ru && vklyucheno('pwaMuzeya', d.muzei);
 const kogdaDen = (k: string) => `${parseInt(k.slice(3))} ${s('mesyacyR')[parseInt(k.slice(0, 2)) - 1]}`;
