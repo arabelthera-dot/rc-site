@@ -4,7 +4,7 @@
 // (src/lib/den-razmetka.mjs). Структура блоков — как у «Русских не сдаются» (DenNeSdayutsya.astro); заголовок вкладки —
 // датированный, как у изобретений (DenIzobreteniya.astro): музей датирован (calendar-meta-iskusstvo.json dated:true),
 // «к каждому дню года — событие русской живописи». Игра — «найди деталь» (2D, по имени), 3D и «первенства» нет.
-// Вид — только общие файлы: fonts.css, izobreteniya-den.css, fakty-dnya.css; своих <style> нет.
+// Вид — только общие файлы: fonts.css, izobreteniya-den.css, fakty-dnya.css; своих <style> нет (вид сетки календаря — строка CSS его движка).
 // Порядок: обложка → hero-lead → stamp → daynav → story → факты (10 + 5) → ролик → аудиогид → игра (если есть) →
 // раскраска (если собрана, src/lib/raskraska.mjs) → кадры → викторина → итог → источники → календарь → куда дальше → подвал. Дальше страницу ведёт конвейер src/integrations/full-pages.mjs.
 import fs from 'node:fs';
@@ -35,6 +35,7 @@ import { raskraskaDnya } from '../lib/raskraska.mjs';
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 // Связи — по карточкам дней (Р1016): название и художник дня — из его карточки, календарь музея — только у дня без карточки.
 import { kartochki } from '../lib/dni-shablon.mjs';
+import { kalendarMesyac, kalendarCss } from '../lib/kalendar-mesyac.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
 import { kartinaLd } from '../lib/razmetka.mjs';
 import { kartina as kartinaKartochka } from '../lib/kartiny.mjs';
@@ -504,7 +505,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
     <h2 style="margin-bottom:6px">{kal.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={kal.intro} /></p>
-    <div id="calbox"></div>
+    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL)}></div>
   </div>
 </section><Fragment set:html={posle('calendar')} />
 
