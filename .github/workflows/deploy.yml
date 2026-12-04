@@ -398,6 +398,8 @@ jobs:
           sparse-checkout: |
             tests/smoke
             src/content/days
+            src/content/dni-shablon/iskusstvo
+            src/data/perevod
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -452,6 +454,41 @@ jobs:
           SMOKE_DIST: ${{ github.workspace }}/vylozheno
           SMOKE_IZMENENIYA: ${{ github.workspace }}/izmeneniya.txt
         run: npx --no-install playwright test -c playwright.config.mjs dni.spec.mjs
+      # Дни искусства на телефоне 390 px (Р1027, «да» Сергея — исключение из заморозки Р783): шапка, #rc-naverh, меню ≡,
+      # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs. Режим «тревога»:
+      # красное не роняет zhivoy, а идёт в Telegram (шаг ниже), пока шапка и меню (#2168) и #rc-naverh не на живом сайте;
+      # потом убрать continue-on-error — проверка станет запрещающей. Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
+      - name: дни искусства на 390 px
+        id: p390
+        if: always() && steps.zabor.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 15
+        working-directory: tests/smoke
+        env:
+          SMOKE_KRASNOE: ${{ github.workspace }}/krasnoe-390
+        run: npx --no-install playwright test -c playwright.config.mjs iskusstvo-390.spec.mjs --reporter=list
+      # Тревога (образец — шаг «тревога в Telegram» задачи msk, тот же бот и чат): строка на каждое красное «день · пункт».
+      - name: тревога 390 в Telegram
+        if: always() && steps.p390.outcome == 'failure'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+          ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          krasnoe=$(cat krasnoe-390/*.txt 2>/dev/null | sort || true)
+          [ -n "$krasnoe" ] || krasnoe="проверка не дошла до пунктов — см. журнал шага «дни искусства на 390 px»"
+          { echo "### ❌ Дни искусства на 390 px — красное"; echo '```'; echo "$krasnoe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # sendMessage — до 4096 знаков: список режется, полный — в сводке прогона
+          tekst=$(printf 'Живой сайт, дни искусства на 390 px — красное (%s):\n%s\n%s' "$(printf '%s\n' "$krasnoe" | wc -l)" "$(printf '%s' "$krasnoe" | head -c 3500)" "$ZAPUSK")
+          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
+            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
+            exit 0
+          fi
+          kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
+              "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
+              --data-urlencode "text=${tekst}" || true)
+          echo "Telegram: код $kod"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

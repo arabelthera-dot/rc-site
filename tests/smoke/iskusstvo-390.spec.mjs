@@ -39,15 +39,17 @@ const MENYU = (base) => [`${base}`, `${base}muzei/${MUZEI}/calendar/`, `${base}m
 const putIz = (href, sayt) => new URL(href, sayt).pathname;
 
 const DNI = dniDlyaProverki();
+const NAZVANIE = {}; // день → заголовок живой страницы, для строки тревоги
 test('есть дни искусства для проверки 390', () => { expect(DNI.length, `ни одного дня ${MUZEI} на адресе den`).toBeGreaterThan(0); });
 
-// Красное — в папку SMOKE_KRASNOE: упал — файл «день · пункт», прошёл (в том числе на повторе) — файла нет.
+// Красное — в папку SMOKE_KRASNOE: упал — файл «день «заголовок» · пункт», прошёл (в том числе на повторе) — файла нет.
 test.afterEach(async ({}, info) => {
   if (!KRASNOE || !info.title.includes(' · ')) return;
   const f = path.join(KRASNOE, info.title.replace(/[^0-9a-zа-я-]+/gi, '_') + '.txt');
   if (info.status !== info.expectedStatus) {
     fs.mkdirSync(KRASNOE, { recursive: true });
-    fs.writeFileSync(f, `${info.title}: ${(info.error?.message ?? '').replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0].slice(0, 200)}\n`);
+    const [d, punkt] = info.title.split(' · ');
+    fs.writeFileSync(f, `${d}${NAZVANIE[d] ? ` «${NAZVANIE[d]}»` : ''} · ${punkt}: ${(info.error?.message ?? '').replace(/\u001b\[[0-9;]*m/g, '').split('\n')[0].slice(0, 200)}\n`);
   } else fs.rmSync(f, { force: true });
 });
 
@@ -57,6 +59,7 @@ for (const d of DNI) {
     test.beforeAll(async ({ browser, baseURL }) => {
       page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
       const otvet = await page.goto(stranica(d), { waitUntil: 'load', timeout: 60_000 });
+      NAZVANIE[d] = (await page.title()).split(/\s+[—|–]\s+/)[0];
       expect(otvet?.status(), `код ответа ${stranica(d)}`).toBe(200);
       if (SLOMAT) {
         // Проба: ломается то, что проверяет каждый пункт, — шапка, кнопка «наверх», меню, галерея, белая полоса 20 px.
