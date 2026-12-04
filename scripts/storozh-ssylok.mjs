@@ -1,5 +1,6 @@
 // Сторож ссылок и опасного JS (разбор безопасности 20.10.2026, b-cepochka-postavok.md п. 1, 2).
-// 1) Домены: каждый внешний адрес http(s):// в исходниках страниц — дни (src/content/days), полные страницы
+// 1) Домены: каждый внешний адрес http(s):// в исходниках страниц — дни (src/content/days, русский текст дней
+//    src/content/dni-shablon — Р1017, 04.12.2026), полные страницы
 //    (src/data/full-pages), шаблоны (src/components, src/layouts, src/pages, src/lib, src/data), движки
 //    (public/assets) — сверяется с data/razreshennye-domeny.txt и доменами баз src/data/spravochniki/bazy.json. Ловит и <a href>, которых не видит
 //    vneshnie-hosty.mjs. Запись списка разрешает хост и его поддомены. Новый домен — код 1.
@@ -13,7 +14,7 @@ import path from 'node:path';
 const SPISOK = 'data/razreshennye-domeny.txt';
 // Р676: домены баз-источников — из src/data/spravochniki/bazy.json (один список), в SPISOK их не дублировать.
 const BAZY = 'src/data/spravochniki/bazy.json';
-const KORNI = ['src/content/days', 'src/data', 'src/components', 'src/layouts', 'src/pages', 'src/lib', 'public/assets'];
+const KORNI = ['src/content/days', 'src/content/dni-shablon', 'src/data', 'src/components', 'src/layouts', 'src/pages', 'src/lib', 'public/assets'];
 const RASSH = /\.(?:md|mdx|json|ya?ml|html|astro|js|mjs|ts|css|svg)$/i;
 const URL_RE = /https?:\/\/([A-Za-z0-9.-]+)/g;
 
