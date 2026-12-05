@@ -36,7 +36,7 @@ const s = (k: string) => stroka(lang.code, k);
 const self = Astro.url.pathname;
 const A = (h: string) => (ru || !h ? h : h.replace(/(\bhref\s*=\s*["'])#/g, `$1${self}#`));
 const vspomni = vspomniOn();
-const rolik = rolikRyadom(d.video);
+const rolik = rolikRyadom(d.video, undefined, lang.code);
 const muzeyName = (!ru && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
 const DEVIZ = (!ru && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru;
 const uch = ru && uchitelyuOn() ? uchitelyuIzobreteniya(d) : null; // блок «Учителю» — пока только по-русски
@@ -355,7 +355,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 <script is:inline src="../../assets/museum-return.js" data-museum={d.muzei} data-day={d.key}></script>
 <script is:inline defer src="../../assets/analytics.js"></script>
 
-{d.audioguide && <script is:inline set:html={`window.MUSEUM_AUDIOGUIDE=${JSON.stringify(audiogidDnya(d), null, 2).replace(/</g, '\\u003c')};`}></script>}
+{d.audioguide && <script is:inline set:html={`window.MUSEUM_AUDIOGUIDE=${JSON.stringify(audiogidDnya(d, lang.code), null, 2).replace(/</g, '\\u003c')};`}></script>}
 {d.video && <script is:inline src="../../assets/museum-video.js"></script>}
 {d.audioguide && <script is:inline src="../../assets/museum-audioguide.js"></script>}
 <script type="application/json" data-proof is:inline set:html={`\n${JSON.stringify(d.proof, null, 1)}\n`}></script>
