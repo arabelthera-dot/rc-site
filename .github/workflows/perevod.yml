@@ -84,6 +84,8 @@ jobs:
       actions: read  # счёт падений obratno по прошлым прогонам (Р1035 п.9)
     strategy:
       fail-fast: false
+      # 20 мест GitHub на аккаунт: два перевода по 10 задач стояли все проверки (05.12, Р1044)
+      max-parallel: 5
       matrix:
         yazyki: ${{ fromJSON(needs.plan.outputs.gruppy) }}
     env:
