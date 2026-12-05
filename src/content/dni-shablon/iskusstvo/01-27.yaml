@@ -87,23 +87,23 @@ stavka:
   vopros: Великий князь Константин Константинович купил картину ещё до выставки. Что он сделал с ней потом?
   varianty:
   - Подарил императору
-  - Взял с собой в долгое морское плавание
+  - Взял в морское плавание
   - Отдал в Академию художеств
   verno: 1
-  razbor: Великий князь взял картину в длительное морское путешествие, и это сказалось на красочном слое, так пишет Третьяковская галерея (Лаврус); подробнее — в факте 13.
+  razbor: 'Взял с собой в долгое морское плавание. Краска этого не выдержала: уже в 1882 году картину пришлось реставрировать. Так пишет Третьяковская галерея; подробнее — в факте 13.'
 poryadok:
   kicker: Расставь по порядку
   h2: Куинджи и его картины
   lead: Шесть событий перепутались. Расставьте их от раннего к позднему и нажмите «Проверить». Верный порядок — +10 баллов.
   punkty:
   - kogda: '1873'
-    t: Третьяков покупает «На острове Валааме»
+    t: Написан «На острове Валааме» — Третьяков купит его сразу после выставки
   - kogda: '1876'
     t: «Украинская ночь» попадает к Третьякову
   - kogda: '1880'
     t: Выставка одной «Лунной ночи на Днепре»
   - kogda: '1882'
-    t: Написана «Ночь на Днепре» — авторское повторение
+    t: Куинджи пишет «Ночь на Днепре» — авторское повторение
   - kogda: '1901'
     t: Куинджи снова показывает картины зрителям
   - kogda: '1928'
@@ -115,7 +115,7 @@ kompoziciya:
   sloi:
   - n: Луна и облака
     vid: tochki
-    istochnik: Государственный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
+    istochnik: Виртуальный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
     tochki:
     - - 0.46
       - 0.15
@@ -126,7 +126,7 @@ kompoziciya:
     t: 'Самое светлое пятно — луна в разрыве облаков: отсюда начинается весь свет картины.'
   - n: Лунная дорожка
     vid: tochki
-    istochnik: Государственный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
+    istochnik: Виртуальный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
     tochki:
     - - 0.35
       - 0.78
@@ -137,7 +137,7 @@ kompoziciya:
     t: Отражение луны на воде — вторая светлая точка, она ведёт взгляд вниз, к реке.
   - n: Хаты
     vid: tochki
-    istochnik: Государственный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
+    istochnik: Виртуальный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
     tochki:
     - - 0.62
       - 0.81
@@ -145,10 +145,10 @@ kompoziciya:
       - 0.82
     - - 0.74
       - 0.83
-    t: Хаты с огоньками — тёплый свет рядом с холодным лунным.
+    t: Хаты с огоньками в окнах — едва различимы на тёмном берегу.
   - n: Тёмная даль
     vid: tochki
-    istochnik: Государственный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
+    istochnik: Виртуальный Русский музей, карточка «Лунная ночь на Днепре», Ж-4191
     tochki:
     - - 0.85
       - 0.72
@@ -161,7 +161,7 @@ lead:
   privyazka: '27 января — день рождения Архипа Куинджи (15 января по старому стилю): календарь галереи открывает его «Лунную ночь на Днепре», 1880.'
   kto: Архип Куинджи · художник
   h1: Лунная ночь на Днепре
-  hook: Куинджи написал луну над Днепром так, что свет на холсте кажется настоящим. Как он этого добился и что стало с картиной потом — в фактах дня.
+  hook: Куинджи погасил на холсте всё, кроме луны, — и она светится, будто за рамой настоящее небо.
 stamp:
 - v: '1880'
   k: год, Петербург
@@ -194,9 +194,9 @@ story:
   kicker: Как смотреть
   h2: Луна над Днепром
   abzacy:
-  - '<p>Начните с неба. Полная луна стоит в разрыве облаков, и края облаков вокруг неё светятся. Больше на картине ничего яркого нет: почти всё полотно занимают тёмное небо и тёмная земля.</p>'
-  - <p>Теперь опустите взгляд к реке. Под луной на воде лежит светлая дорожка, а на тёмном берегу едва различимы хаты с огоньками в окнах. Почему этот свет кажется настоящим — в фактах ниже.</p>
-  - <p><b>Художник одним абзацем.</b> Архип Куинджи (1842 (?)–1910) родился в предместье Мариуполя, учился в Академии художеств и сблизился с передвижниками. Павел Третьяков покупал его пейзажи прямо с выставок, а критик Владимир Стасов писал, что Куинджи «внёс новую ноту в искусство». Его ранние, лунные и поздние работы — в галерее ниже.</p>
+  - '<p>Начните с неба. Полная луна стоит в разрыве облаков. Всё остальное почти чёрное: тёмное небо, тёмная земля. Поэтому луна горит так ярко.</p>'
+  - <p>Теперь опустите взгляд к реке. Под луной на воде лежит светлая дорожка, а на тёмном берегу едва различимы хаты с огоньками в окнах. Как эту картину показывали зрителям и почему она светится — в фактах ниже.</p>
+  - <p><b>Художник одним абзацем.</b> Архип Куинджи родился в предместье Мариуполя, учился в Академии художеств и сблизился с передвижниками. Павел Третьяков покупал его пейзажи прямо с выставок, а критик Владимир Стасов писал, что Куинджи «внёс новую ноту в искусство». Его ранние пейзажи, солнечные картины 1879 года, поздние этюды и горы ночью — в галерее ниже.</p>
   - <p>Картина хранится в Государственном Русском музее, инвентарный номер Ж-4191.</p>
 fakty:
 - id: fakty
@@ -215,11 +215,11 @@ fakty:
   - summary: Продана до открытия за 5000 рублей
     det:
     - Ещё до открытия выставки полотно купил великий князь Константин Константинович за баснословные по тем временам 5000 рублей. Картина висела в Мраморном дворце, оттуда в 1928 году пришла в Государственный Русский музей.
-    src: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре» (https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/)
+    src: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре» (https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/) · Виртуальный Русский музей, «Лунная ночь на Днепре» (https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php)
     otryvok: «Ещё до открытия полотно было продано за баснословную по тем временам сумму — 5000 рублей — великому князю Константину Константиновичу»
     stranica: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре»
     href: https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/
-    pometka: один источник
+    pometka: два источника
     n: 2
     kadr:
       src: /muzei/iskusstvo/img/01-27-mramornyy-dvorec-1910-e.jpg
@@ -242,11 +242,11 @@ fakty:
   - summary: Подсветку спрятали от глаз
     det:
     - Для эффекта свечения Куинджи выставил картину в затемнённом зале со специальной боковой подсветкой, скрытой от зрителей. Картина стояла под углом, и лучи скользили по её блестящим местам.
-    src: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре» (https://my.tretyakov.ru/app/masterpiece/10935)
+    src: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре» (https://my.tretyakov.ru/app/masterpiece/10935) · Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре» (https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/)
     otryvok: «Куинджи экспонировал картину в затемненном помещении со специальной боковой подсветкой, скрытой от глаз зрителей»
     stranica: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре»
     href: https://my.tretyakov.ru/app/masterpiece/10935
-    pometka: один источник
+    pometka: два источника
     n: 4
   - summary: «Картина или действительность?»
     det:
@@ -260,11 +260,11 @@ fakty:
   - summary: Секрет свечения — толстый слой краски
     det:
     - Лунный диск и рябь на воде написаны очень пастозно, и свет, отражаясь от этих мест, создаёт сияние. За «фосфорическим» светом стоят опыты Куинджи с составлением и смешением красок.
-    src: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре» (https://my.tretyakov.ru/app/masterpiece/10935)
+    src: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре» (https://my.tretyakov.ru/app/masterpiece/10935) · Виртуальный Русский музей, «Лунная ночь на Днепре» (https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php)
     otryvok: «эффект особого свечения красок возникал при отражении света от чрезмерно пастозных участков живописи — изображения лунного диска и ряби на водной поверхности»
     stranica: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре»
     href: https://my.tretyakov.ru/app/masterpiece/10935
-    pometka: один источник
+    pometka: два источника
     n: 6
   - summary: Друг Менделеева
     det:
@@ -323,11 +323,11 @@ fakty:
   - summary: «Не верит, чтоб краски могли так говорить»
     det:
     - Издатель Алексей Суворин писал, что это «торжество реализма… и зритель стоит перед воспроизведением ее ошеломленный и не верит, чтоб краски могли так говорить». Государственный Русский музей называет картину прямой аналогией с творчеством Гоголя.
-    src: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре» (https://my.tretyakov.ru/app/masterpiece/10935)
+    src: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре» (https://my.tretyakov.ru/app/masterpiece/10935) · Виртуальный Русский музей, «Лунная ночь на Днепре» (https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php)
     otryvok: «зритель стоит перед воспроизведением ее ошеломленный и не верит, чтоб краски могли так говорить»
     stranica: Третьяковская галерея, «Куинджи Архип. Ночь на Днепре»
     href: https://my.tretyakov.ru/app/masterpiece/10935
-    pometka: один источник
+    pometka: два источника
     n: 10
 - id: fakty-dnya
   kicker: Ещё пять фактов
@@ -345,11 +345,11 @@ fakty:
   - summary: Картина потемнела, и Куинджи винил себя
     det:
     - 'Крамской ещё в 1880 году спрашивал: «долговечна ли та комбинация красок, которую открыл художник?» Цвет картины с тех пор заметно потемнел. Позже Куинджи говорил, что «употреблял по неопытности дурные краски» и «теперь он написал бы всё иначе».'
-    src: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре» (https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/)
+    src: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре» (https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/) · Виртуальный Русский музей, «Лунная ночь на Днепре» (https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php)
     otryvok: «употреблял по неопытности дурные краски, которые от времени потухли, подверглись химической реакции»
     stranica: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре»
     href: https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/
-    pometka: один источник
+    pometka: два источника
     n: 12
     kadr:
       src: /muzei/iskusstvo/img/01-27-noch-na-dnepre-etyud.jpg
@@ -372,11 +372,11 @@ fakty:
   - summary: Пять авторских повторений вопреки владельцу
     det:
     - Великий князь не одобрял повторений «главной картины», но Куинджи сделал пять авторских копий. Одна из них, «Ночь на Днепре» 1882 года, хранится в Государственной Третьяковской галерее, ещё одна — в Астраханской картинной галерее.
-    src: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре» (https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/)
+    src: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре» (https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/) · Третьяковская галерея, «Куинджи Архип. Ночь на Днепре» (https://my.tretyakov.ru/app/masterpiece/10935)
     otryvok: «Всего было выполнено пять авторских копий «Лунной ночи»»
     stranica: Третьяковская галерея (Лаврус), «История одной картины. Ночь на Днепре»
     href: https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/
-    pometka: один источник
+    pometka: два источника
     n: 14
     kadr:
       src: /muzei/iskusstvo/img/01-27-noch-na-dnepre-1882.jpg
@@ -407,11 +407,11 @@ fakty:
       height: 1600
 razdely:
 - posle: story
-  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Архип Куинджи — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Тринадцать работ. В первом ряду — ранние пейзажи, от Исаакиевского собора при луне до «Чумацкого тракта». Во втором — картины 1879 года, полные солнца. В третьем — маленькие поздние этюды. В четвёртом — горы ночью, к которым Куинджи вернулся через десять лет после «Лунной ночи».</p>\n    <h3>Ранние пейзажи, 1869–1875</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-isaakievskiy-sobor-1869.jpg\" width=\"1042\" height=\"672\" loading=\"lazy\" decoding=\"async\" alt=\"Ночной город: над крышами купол собора, в небе луна.\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/\" data-license=\"общественное достояние (произведение 1869 года)\"><figcaption><b>«Исаакиевский собор при луне»</b>, 1869<br><span>Смоленский государственный музей-заповедник</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-na-ostrove-valaame.jpg\" width=\"1600\" height=\"966\" loading=\"lazy\" decoding=\"async\" alt=\"Северный пейзаж: тёмный хвойный лес, камни и вода.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20126\" data-license=\"общественное достояние (произведение 1873 года)\"><figcaption><b>«На острове Валааме»</b>, 1873<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-zabytaya-derevnya-1874.jpg\" width=\"1600\" height=\"790\" loading=\"lazy\" decoding=\"async\" alt=\"Бедная деревня под серым небом: покосившиеся избы и пустая дорога.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21660\" data-license=\"общественное достояние (произведение 1874 года)\"><figcaption><b>«Забытая деревня»</b>, 1874<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-chumackiy-trakt-1875.jpg\" width=\"1600\" height=\"788\" loading=\"lazy\" decoding=\"async\" alt=\"Раскисшая дорога в степи, по ней тянется обоз с повозками.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20370\" data-license=\"общественное достояние (произведение 1875 года)\"><figcaption><b>«Чумацкий тракт в Мариуполе»</b>, 1875<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Свет и солнце, 1879</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-berezovaya-roshcha-1879.jpg\" width=\"1600\" height=\"846\" loading=\"lazy\" decoding=\"async\" alt=\"Солнечная поляна в берёзовой роще, белые стволы и тени на траве.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8418\" data-license=\"общественное достояние (произведение 1879 года)\"><figcaption><b>«Берёзовая роща»</b>, 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-berezovaya-roshcha-etyud.jpg\" width=\"1600\" height=\"929\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: берёзы на зелёной поляне.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10858\" data-license=\"общественное достояние (произведение около 1879 года)\"><figcaption><b>«Берёзовая роща. Этюд»</b>, около 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-posle-dozhdya-1879.jpg\" width=\"1600\" height=\"1026\" loading=\"lazy\" decoding=\"async\" alt=\"Луг после грозы: тёмное небо и ярко освещённая трава.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8426\" data-license=\"общественное достояние (произведение 1879 года)\"><figcaption><b>«После дождя»</b>, 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-sever-1879.jpg\" width=\"1221\" height=\"1600\" loading=\"lazy\" decoding=\"async\" alt=\"Северная равнина под высоким небом, одинокие ели.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21853\" data-license=\"общественное достояние (произведение 1879 года)\"><figcaption><b>«Север»</b>, 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Поздние этюды, 1887–1895</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-les-1887.jpg\" width=\"1600\" height=\"951\" loading=\"lazy\" decoding=\"async\" alt=\"Маленький этюд: стволы деревьев в лесу.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21813\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>«Лес»</b>, 1887<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-lesnaya-polyana-1887.jpg\" width=\"1600\" height=\"994\" loading=\"lazy\" decoding=\"async\" alt=\"Маленький этюд: поляна, освещённая солнцем, среди деревьев.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20067\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>«Лесная поляна»</b>, 1887<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-step-1890-e.jpg\" width=\"1600\" height=\"873\" loading=\"lazy\" decoding=\"async\" alt=\"Широкая степь до горизонта под светлым небом.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10916\" data-license=\"общественное достояние (произведение 1890–1895 годов)\"><figcaption><b>«Пейзаж. Степь»</b>, 1890–1895<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Лунные ночи в горах, 1890–1895</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-elbrus-lunnaya-noch.jpg\" width=\"1600\" height=\"1011\" loading=\"lazy\" decoding=\"async\" alt=\"Снежная вершина горы в лунном свете.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21264\" data-license=\"общественное достояние (произведение 1890–1895 годов)\"><figcaption><b>«Эльбрус. Лунная ночь»</b>, 1890–1895<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-daryalskoe-ushchele.jpg\" width=\"1600\" height=\"1066\" loading=\"lazy\" decoding=\"async\" alt=\"Горное ущелье ночью: скалы и лунный свет.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/11040\" data-license=\"общественное достояние (произведение 1890–1895 годов)\"><figcaption><b>«Дарьяльское ущелье»</b>, 1890–1895<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Архип Куинджи — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Тринадцать работ. В первом ряду — ранние пейзажи, от Исаакиевского собора при луне до «Чумацкого тракта». Во втором — картины 1879 года, полные солнца. В третьем — маленькие поздние этюды. В четвёртом — лунные ночи в горах, 1890–1895.</p>\n    <h3>Ранние пейзажи, 1869–1875</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-isaakievskiy-sobor-1869.jpg\" width=\"1042\" height=\"672\" loading=\"lazy\" decoding=\"async\" alt=\"Ночной город: над крышами купол собора, в небе луна.\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-kartini-Kuindzhi/\" data-license=\"общественное достояние (произведение 1869 года)\"><figcaption><b>«Исаакиевский собор при луне»</b>, 1869<br><span>Смоленский государственный музей-заповедник</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-na-ostrove-valaame.jpg\" width=\"1600\" height=\"966\" loading=\"lazy\" decoding=\"async\" alt=\"Северный пейзаж: тёмный хвойный лес, камни и вода.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20126\" data-license=\"общественное достояние (произведение 1873 года)\"><figcaption><b>«На острове Валааме»</b>, 1873<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-zabytaya-derevnya-1874.jpg\" width=\"1600\" height=\"790\" loading=\"lazy\" decoding=\"async\" alt=\"Бедная деревня под серым небом: покосившиеся избы и пустая дорога.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21660\" data-license=\"общественное достояние (произведение 1874 года)\"><figcaption><b>«Забытая деревня»</b>, 1874<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-chumackiy-trakt-1875.jpg\" width=\"1600\" height=\"788\" loading=\"lazy\" decoding=\"async\" alt=\"Раскисшая дорога в степи, по ней тянется обоз с повозками.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20370\" data-license=\"общественное достояние (произведение 1875 года)\"><figcaption><b>«Чумацкий тракт в Мариуполе»</b>, 1875<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Свет и солнце, 1879</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-berezovaya-roshcha-1879.jpg\" width=\"1600\" height=\"846\" loading=\"lazy\" decoding=\"async\" alt=\"Солнечная поляна в берёзовой роще, белые стволы и тени на траве.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8418\" data-license=\"общественное достояние (произведение 1879 года)\"><figcaption><b>«Берёзовая роща»</b>, 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-berezovaya-roshcha-etyud.jpg\" width=\"1600\" height=\"929\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: берёзы на зелёной поляне.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10858\" data-license=\"общественное достояние (произведение около 1879 года)\"><figcaption><b>«Берёзовая роща. Этюд»</b>, около 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-posle-dozhdya-1879.jpg\" width=\"1600\" height=\"1026\" loading=\"lazy\" decoding=\"async\" alt=\"Луг после грозы: тёмное небо и ярко освещённая трава.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8426\" data-license=\"общественное достояние (произведение 1879 года)\"><figcaption><b>«После дождя»</b>, 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-sever-1879.jpg\" width=\"1221\" height=\"1600\" loading=\"lazy\" decoding=\"async\" alt=\"Северная равнина под высоким небом, одинокие ели.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21853\" data-license=\"общественное достояние (произведение 1879 года)\"><figcaption><b>«Север»</b>, 1879<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Поздние этюды, 1887–1895</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-les-1887.jpg\" width=\"1600\" height=\"951\" loading=\"lazy\" decoding=\"async\" alt=\"Маленький этюд: стволы деревьев в лесу.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21813\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>«Лес»</b>, 1887<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-lesnaya-polyana-1887.jpg\" width=\"1600\" height=\"994\" loading=\"lazy\" decoding=\"async\" alt=\"Маленький этюд: поляна, освещённая солнцем, среди деревьев.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20067\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>«Лесная поляна»</b>, 1887<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-step-1890-e.jpg\" width=\"1600\" height=\"873\" loading=\"lazy\" decoding=\"async\" alt=\"Широкая степь до горизонта под светлым небом.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10916\" data-license=\"общественное достояние (произведение 1890–1895 годов)\"><figcaption><b>«Пейзаж. Степь»</b>, 1890–1895<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Лунные ночи в горах, 1890–1895</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-elbrus-lunnaya-noch.jpg\" width=\"1600\" height=\"1011\" loading=\"lazy\" decoding=\"async\" alt=\"Снежная вершина горы в лунном свете.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21264\" data-license=\"общественное достояние (произведение 1890–1895 годов)\"><figcaption><b>«Эльбрус. Лунная ночь»</b>, 1890–1895<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-27-daryalskoe-ushchele.jpg\" width=\"1600\" height=\"1066\" loading=\"lazy\" decoding=\"async\" alt=\"Горное ущелье ночью: скалы и лунный свет.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/11040\" data-license=\"общественное достояние (произведение 1890–1895 годов)\"><figcaption><b>«Дарьяльское ущелье»</b>, 1890–1895<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
 - posle: fakty
-  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"kicker\">Игра дня</div>\n    <h2>Откуда берётся лунный свет</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь карточек о том, как «Лунная ночь» светилась на выставке 1880 года. Разложите их: что было в зале, что на самом холсте, а что сказали зрители. Ошибка — новая попытка; все восемь с первой попытки — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы: свет в зале — электрические лампы, боковая подсветка, скрытая от глаз, картина стоит под углом; краски на холсте — пастозный лунный диск, пастозная рябь на воде, опыты со смешением красок; слова зрителей — «Картина или действительность?» и «не верит, чтоб краски могли так говорить».</p></noscript>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"kicker\">Игра дня</div>\n    <h2>Где прятался секрет лунного света</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь карточек о том, как «Лунная ночь» светилась на выставке 1880 года. Разложите их: что было в зале, что на самом холсте, а что сказали зрители. Ошибка — новая попытка; все восемь с первой попытки — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы: свет в зале — электрические лампы, боковая подсветка, скрытая от глаз, картина стоит под углом; краски на холсте — пастозный лунный диск, пастозная рябь на воде, опыты со смешением красок; слова зрителей — «Картина или действительность?» и «не верит, чтоб краски могли так говорить».</p></noscript>\n  </div>\n</section>"
 - posle: fakty
-  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Как читать подпись к картине</h2><p>Подпись под обложкой читается по порядку: автор, название, год. «Холст, масло» — на чём и чем написано. 105 × 144 см — высота и ширина: холст шире, чем высок, поэтому тёмная даль тянется вдоль горизонта, а луна и её отражение стоят почти посередине. Ж-4191 — инвентарный номер Русского музея, по которому картину находят в собрании.</p></div></section>'
+  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Как читать подпись к картине</h2><p>Подпись под обложкой читается по порядку: автор, название, год. «Холст, масло» — на чём и чем написано. 105 × 144 см — высота и ширина: Холст вытянут вдоль горизонта, поэтому тёмная даль тянется вширь, а луна и её отражение стоят почти посередине. Ж-4191 — инвентарный номер Русского музея, по которому картину находят в собрании.</p></div></section>'
 quiz:
   kicker: Проверь себя
   h2: Четыре вопроса зала
@@ -425,14 +425,14 @@ quiz:
     - Пять
     - Двенадцать
     a: 1
-    e: Всего было выполнено пять авторских копий, хотя великий князь не приветствовал повторений. Подробнее — в факте 14.
-  - q: Что Куинджи одним из первых коммерчески успешных художников начал продавать?
+    e: Куинджи написал пять авторских копий, хотя великий князь не одобрял повторений. Подробнее — в факте 14.
+  - q: Что Куинджи одним из первых среди успешных художников начал продавать?
     o:
     - Олеографические копии своих работ
     - Билеты в свою мастерскую
     - Готовые краски
     a: 0
-    e: Куинджи продавал авторские олеографические копии своих работ. Подробнее — в факте 15.
+    e: Олеографии — печатные цветные копии своих картин. Подробнее — в факте 15.
   - q: С кем Куинджи порвал в 1880 году?
     o:
     - С Академией художеств
@@ -556,7 +556,7 @@ audioguide:
   - <p>«Куинджи дружил с химиком Дмитрием Менделеевым и физиком Фёдором Петрушевским и увлекался законами восприятия цвета.»</p>
   - <p>«С тех пор картина заметно потемнела. Сам Куинджи позже говорил, что по неопытности взял дурные краски.»</p>
   - <p>«Великий князь взял картину в долгое морское путешествие, и уже в тысяча восемьсот восемьдесят втором году её пришлось реставрировать.»</p>
-  - <p>«Куинджи сделал пять авторских копий. Одна из них, «Ночь на Днепре», хранится в Третьяковской галерее. А сама «Лунная ночь» — здесь, в Русском музее.»</p>
+  - <p>«Куинджи сделал пять авторских копий. Одна из них, «Ночь на Днепре», хранится в Третьяковской галерее. А сама «Лунная ночь» хранится в Государственном Русском музее.»</p>
   note: Озвучено синтезом речи — временно, до записи голосом автора музея.
 skripty:
 - js: "(function(){\n  var veshchi=[[\"Электрические лампы\",0],[\"Пастозный лунный диск\",1],[\"«Картина или действительность?»\",2],[\"Боковая подсветка, скрытая от глаз\",0],[\"Опыты со смешением красок\",1],[\"«Не верит, чтоб краски могли так говорить»\",2],[\"Картина стоит под углом\",0],[\"Пастозная рябь на воде\",1]];\n  var otkuda=[\"Свет в зале\",\"Краски на холсте\",\"Слова зрителей\"];\n  var box=document.getElementById(\"sort\"),res=document.getElementById(\"gres-put\");\n  if(!box)return;\n  var i=0,oshibki=0;\n  function show(){\n    box.innerHTML=\"\";\n    if(i>=veshchi.length){\n      res.style.display=\"block\";\n      res.textContent=oshibki?\"Все восемь карточек разобраны. Ошибок по дороге: \"+oshibki+\". Подробнее — в фактах 3–6 и 10.\":\"Все восемь карточек — с первой попытки. +10 баллов. Подробнее — в фактах 3–6 и 10.\";\n      if(!oshibki&&window.rcBall)try{window.rcBall(10,\"game\")}catch(e){}\n      return;\n    }\n    var p=document.createElement(\"p\");p.className=\"karta\";p.innerHTML='<span class=\"n\">'+(i+1)+' из 8</span> '+veshchi[i][0];box.appendChild(p);\n    otkuda.forEach(function(g,j){\n      var b=document.createElement(\"button\");b.type=\"button\";b.className=\"step\";b.textContent=g;\n      b.addEventListener(\"click\",function(){\n        if(j===veshchi[i][1]){b.classList.add(\"done\");i++;setTimeout(show,400);}\n        else{oshibki++;b.classList.add(\"wrong\");setTimeout(function(){b.classList.remove(\"wrong\")},700);}\n      });\n      box.appendChild(b);\n    });\n  }\n  show();\n})();"
