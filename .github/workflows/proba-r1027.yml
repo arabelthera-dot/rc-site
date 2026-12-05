@@ -1,0 +1,49 @@
+# Учебный прогон Р1027 (временный, удаляется до слияния): шаги «mp3 в хранилище» и «тревога в Telegram» — текстом
+# из deploy.yml, хост хранилища недоступен (PROHOD_HOST=127.0.0.1). Видно: 3 попытки, zapas=1, тревога.
+name: proba-r1027
+on:
+  push:
+    branches: [r1027-paket-tishina]
+    paths: ['.github/workflows/proba-r1027.yml']
+permissions:
+  contents: read
+jobs:
+  proba:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            scripts
+            .github
+      - name: шаги из deploy.yml
+        run: |
+          python3 - <<'PY'
+          import yaml
+          w = yaml.safe_load(open('.github/workflows/deploy.yml'))
+          st = {s.get('name'): s for s in w['jobs']['build']['steps']}
+          open('mp3.sh', 'w').write(st['mp3 в хранилище']['run'])
+          tr = {s.get('name'): s for s in w['jobs']['trevoga']['steps']}
+          open('trevoga.sh', 'w').write(tr['тревога в Telegram']['run'])
+          print('if trevoga:', w['jobs']['trevoga']['if'], '| needs:', w['jobs']['trevoga']['needs'])
+          PY
+          cat mp3.sh
+      - name: mp3 в хранилище (хост недоступен)
+        id: mp3
+        env:
+          MEDIA_KLYUCH: proba-ne-klyuch
+          IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
+          PROHOD_HOST: 127.0.0.1
+        run: mkdir -p public/proba && echo x > public/proba/x.mp3 && time bash -e mp3.sh
+      - name: тревога в Telegram
+        if: steps.mp3.outputs.zapas == '1'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+          ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ITOG: "УЧЕБНЫЙ ПРОГОН Р1027 — сборка success, Pages success, пакет success, живая проверка success"
+          MP3_ZAPAS: ${{ steps.mp3.outputs.zapas }}
+        run: bash trevoga.sh
+      - name: итог
+        run: test "${{ steps.mp3.outputs.zapas }}" = 1
