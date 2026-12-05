@@ -63,7 +63,7 @@ zum:
     - x: 0.25
       y: 0.57
       n: низко летящий лебедь
-      d: С чего Рылов писал птиц — в факте 2.
+      d: Как Рылов задумал эту картину — в факте 1.
     - x: 0.71
       y: 0.5
       n: розовое облако
@@ -96,18 +96,18 @@ poryadok:
   h2: Рылов и его лебеди
   lead: Шесть событий перепутались. Расставьте их от раннего к позднему и нажмите «Проверить». Верный порядок — +10 баллов.
   punkty:
-  - kogda: '1894'
-    t: Куинджи берёт Рылова в свою мастерскую
   - kogda: '1901'
     t: Золотая медаль в Мюнхене за картину «С берегов Вятки»
   - kogda: '1904'
     t: Написан «Зелёный шум»
-  - kogda: '1911'
-    t: На Каме Рылов видит стаю лебедей
+  - kogda: '1908'
+    t: Написано «Тихое озеро»
   - kogda: '1918'
     t: Написана картина «В голубом просторе»
   - kogda: '1919'
     t: Картину показывают на 1-й Государственной свободной выставке в Петрограде
+  - kogda: '1928'
+    t: Написано «Зелёное кружево»
 kompoziciya:
   kicker: Композиция
   h2: Как устроен голубой простор
@@ -115,7 +115,7 @@ kompoziciya:
   sloi:
   - n: Лебеди
     vid: tochki
-    istochnik: Государственная Третьяковская галерея, карточка «В голубом просторе», инв. 4415
+    istochnik: Государственная Третьяковская галерея, Лаврус, «Музейный маршрут. 7 шедевров о счастье»
     tochki:
     - - 0.15
       - 0.24
@@ -132,7 +132,7 @@ kompoziciya:
     t: 'Стая идёт по всему небу из угла в угол: птицы — сильные и дикие, их крылья в разных поворотах.'
   - n: Облака
     vid: tochki
-    istochnik: Государственная Третьяковская галерея, карточка «В голубом просторе», инв. 4415
+    istochnik: Государственная Третьяковская галерея, Лаврус, «Музейный маршрут. 7 шедевров о счастье»
     tochki:
     - - 0.35
       - 0.2
@@ -143,14 +143,14 @@ kompoziciya:
     t: Белые облака и синее небо дают бело-синий колорит — суровый северный.
   - n: Корабль
     vid: tochki
-    istochnik: Государственная Третьяковская галерея, карточка «В голубом просторе», инв. 4415
+    istochnik: Государственная Третьяковская галерея, Лаврус, «Музейный маршрут. 7 шедевров о счастье»
     tochki:
     - - 0.17
       - 0.79
-    t: Внизу маленький корабль с надутыми парусами — он идёт туда же, куда летят птицы.
+    t: Внизу маленький корабль с надутыми парусами.
   - n: Скалистая земля
     vid: tochki
-    istochnik: Государственная Третьяковская галерея, карточка «В голубом просторе», инв. 4415
+    istochnik: Государственная Третьяковская галерея, Лаврус, «Музейный маршрут. 7 шедевров о счастье»
     tochki:
     - - 0.69
       - 0.79
@@ -165,7 +165,7 @@ lead:
   privyazka: '29 января — день рождения Аркадия Рылова (17 января 1870 года по старому стилю): календарь галереи открывает его «В голубом просторе», 1918.'
   kto: Аркадий Рылов · художник
   h1: В голубом просторе
-  hook: Полвека с этих лебедей начинали рассказ о советском искусстве — хотя Рылов писал их «вовсе не как гимн революции».
+  hook: С этих лебедей традиционно начинали рассказ о советском искусстве — хотя Рылов писал их «вовсе не как гимн революции».
 stamp:
 - v: '1918'
   k: год
@@ -384,9 +384,9 @@ fakty:
       height: 673
 razdely:
 - posle: story
-  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Аркадий Рылов — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь работ. В первом ряду — Рылов у моря: штиль и крымская скала. Во втором — поздние лесные пейзажи. В третьем — крымские этюды его учителя Архипа Куинджи: с ним ученики и ездили к морю.</p>\n    <h3>Море и Крым, 1909–1917</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-shtil-1917.jpg\" width=\"957\" height=\"572\" loading=\"lazy\" decoding=\"async\" alt=\"Спокойное море без волн, над ним светлое небо.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1917 года)\"><figcaption><b>«Штиль»</b>, 1917<br><span>Пермская государственная художественная галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-skala-uzun-tash.jpg\" width=\"1000\" height=\"610\" loading=\"lazy\" decoding=\"async\" alt=\"Одинокая высокая скала на берегу в Крыму.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (автор умер в 1939 году)\"><figcaption><b>«Скала Узун-Таш»</b><br><span>Частная коллекция</span></figcaption></figure>\n    </div>\n    <h3>Лес и листва, 1928–1933</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-zelenoe-kruzhevo-1928.jpg\" width=\"1600\" height=\"1255\" loading=\"lazy\" decoding=\"async\" alt=\"Тонкие ветви с молодой листвой сплетаются, как кружево, на фоне светлого неба.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/115976\" data-license=\"общественное достояние (произведение 1928 года)\"><figcaption><b>«Зелёное кружево»</b>, 1928<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-na-prirode-1933.jpg\" width=\"1600\" height=\"990\" loading=\"lazy\" decoding=\"async\" alt=\"Летний лес: солнечная поляна, берёзы и густая зелень.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/112410\" data-license=\"общественное достояние (произведение 1933 года)\"><figcaption><b>«На природе»</b>, 1933<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Учитель — Архип Куинджи: крымские этюды</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-krym-uzun-tash.jpg\" width=\"808\" height=\"507\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: крымская скала Узун-таш у моря.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1880-х годов)\"><figcaption><b>Архип Куинджи, «Крым. Узун-таш»</b>, 1880-е<br><span>Частная коллекция</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-bereg-morya-priboy-1887.jpg\" width=\"1000\" height=\"624\" loading=\"lazy\" decoding=\"async\" alt=\"Маленький этюд: волны прибоя набегают на берег.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>Архип Куинджи, «Берег моря. Прибой»</b>, 1887<br><span>Вятский художественный музей имени В. М. и А. М. Васнецовых</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-volna.jpg\" width=\"1006\" height=\"731\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: зелёная морская волна поднимается у берега.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1890-х годов)\"><figcaption><b>Архип Куинджи, «Волна»</b>, 1890-е<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-more.jpg\" width=\"1000\" height=\"756\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: морская вода и небо у берега.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (автор умер в 1910 году)\"><figcaption><b>Архип Куинджи, «Море»</b><br><span>Самарский областной художественный музей</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Аркадий Рылов — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь работ. В первом ряду — Рылов у моря: штиль и крымская скала. Во втором — поздние лесные пейзажи. В третьем — крымские этюды его учителя Архипа Куинджи: по его приглашению ученики и поехали к морю.</p>\n    <h3>Море и Крым</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-shtil-1917.jpg\" width=\"957\" height=\"572\" loading=\"lazy\" decoding=\"async\" alt=\"Спокойное море без волн, над ним светлое небо.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1917 года)\"><figcaption><b>«Штиль»</b>, 1917<br><span>Пермская государственная художественная галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-skala-uzun-tash.jpg\" width=\"1000\" height=\"610\" loading=\"lazy\" decoding=\"async\" alt=\"Одинокая высокая скала на берегу в Крыму.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (автор умер в 1939 году)\"><figcaption><b>«Скала Узун-Таш»</b><br><span>Частная коллекция</span></figcaption></figure>\n    </div>\n    <h3>Лес и листва, 1928–1933</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-zelenoe-kruzhevo-1928.jpg\" width=\"1600\" height=\"1255\" loading=\"lazy\" decoding=\"async\" alt=\"Тонкие ветви с молодой листвой сплетаются, как кружево, на фоне светлого неба.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/115976\" data-license=\"общественное достояние (произведение 1928 года)\"><figcaption><b>«Зелёное кружево»</b>, 1928<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-na-prirode-1933.jpg\" width=\"1600\" height=\"990\" loading=\"lazy\" decoding=\"async\" alt=\"Летний лес: солнечная поляна, берёзы и густая зелень.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/112410\" data-license=\"общественное достояние (произведение 1933 года)\"><figcaption><b>«На природе»</b>, 1933<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Учитель — Архип Куинджи: крымские этюды</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-krym-uzun-tash.jpg\" width=\"808\" height=\"507\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: крымская скала Узун-таш у моря.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1880-х годов)\"><figcaption><b>Архип Куинджи, «Крым. Узун-таш»</b>, 1880-е<br><span>Частная коллекция</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-bereg-morya-priboy-1887.jpg\" width=\"1000\" height=\"624\" loading=\"lazy\" decoding=\"async\" alt=\"Маленький этюд: волны прибоя набегают на берег.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>Архип Куинджи, «Берег моря. Прибой»</b>, 1887<br><span>Вятский художественный музей имени В. М. и А. М. Васнецовых</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-volna.jpg\" width=\"1006\" height=\"731\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: зелёная морская волна поднимается у берега.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (произведение 1890-х годов)\"><figcaption><b>Архип Куинджи, «Волна»</b>, 1890-е<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-29-kuindzhi-more.jpg\" width=\"1000\" height=\"756\" loading=\"lazy\" decoding=\"async\" alt=\"Этюд: морская вода и небо у берега.\" data-source=\"https://www.tg-m.ru/articles/3-2018-60/khudozhestvennaya-praktika-uchenikov-ai-kuindzhi-v-krymu\" data-license=\"общественное достояние (автор умер в 1910 году)\"><figcaption><b>Архип Куинджи, «Море»</b><br><span>Самарский областной художественный музей</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
 - posle: fakty
-  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"kicker\">Игра дня</div>\n    <h2>Кто это сказал</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь карточек: слова и поступки. Решите, чьи они — самого Рылова, его учителей или художника Михаила Нестерова. Ошибка — новая попытка; все восемь с первой попытки — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы: Рылов — «Я в первый раз увидел настоящее море», «Дневной свет надо писать в холодных тонах», «Под окнами шумели березы»; учителя — Куинджи позвал учеников в Крым «цыганским табором» и взял Рылова в мастерскую в 1894 году, Крыжицкий сказал «Да вы музыкант!»; Нестеров — «Рылов не просто пейзажист» и «Глубокий, задушевный поэт».</p></noscript>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"kicker\">Игра дня</div>\n    <h2>Чьи это слова и поступки</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь карточек: слова и поступки. Решите, чьи они — самого Рылова, его учителей или художника Михаила Нестерова. Ошибка — новая попытка; все восемь с первой попытки — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы: Рылов — «Я в первый раз увидел настоящее море», «Дневной свет надо писать в холодных тонах», «Под окнами шумели березы»; учителя — Куинджи позвал учеников в Крым «цыганским табором» и взял Рылова в мастерскую в 1894 году, Крыжицкий сказал «Да вы музыкант!»; Нестеров — «Рылов не просто пейзажист» и «Глубокий, задушевный поэт».</p></noscript>\n  </div>\n</section>"
 - posle: fakty
   html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Как читать подпись к картине</h2><p>Подпись под обложкой читается по порядку: автор, название, год. «Холст, масло» — на чём и чем написано. 109 × 152 см — высота и ширина: холст вытянут вширь, и почти всю его высоту занимает небо с облаками, а море и берег лежат узкой полосой внизу. 4415 — инвентарный номер Государственной Третьяковской галереи, по которому картину находят в собрании.</p></div></section>'
 quiz:
@@ -511,7 +511,7 @@ audioguide:
     title: Северный колорит
   - t: 120
     mark: '2:00'
-    title: Первая выставка
+    title: Свободная выставка 1919 года
   - t: 150
     mark: '2:30'
     title: Не гимн революции
@@ -523,13 +523,13 @@ audioguide:
     title: Море Крыма
   - t: 240
     mark: '4:00'
-    title: Мальчик с Вятки
+    title: Лодка на Вятке
   - t: 270
     mark: '4:30'
     title: Где хранится
   transcript:
   - <p>«Здравствуйте. Перед нами «В голубом просторе» Аркадия Рылова, тысяча девятьсот восемнадцатый год. Белые лебеди летят высоко в синем небе, внизу идёт парусник, у берега — скалы в снегу.»</p>
-  - <p>«В тысяча девятьсот одиннадцатом году на Каме художник увидел, как огромные птицы снизились к воде и поплыли прямо к нему. Замысел он несколько лет держал в тайне.»</p>
+  - <p>«В тысяча девятьсот одиннадцатом году на Каме художник увидел, как огромные птицы снизились к воде и поплыли, по его словам, «к нам». Замысел он несколько лет держал в тайне.»</p>
   - <p>«Живые лебеди позировать не стали бы. Рылов нашёл большое чучело у чучельника и писал с него птиц в разных поворотах полёта.»</p>
   - '<p>«Посмотрите на цвета: белое и синее. Так передана суровая северная атмосфера — картина написана под влиянием скандинавского модерна и Николая Рериха.»</p>'
   - <p>«В тысяча девятьсот девятнадцатом году полотно показали в Петрограде, на первой Государственной свободной выставке. С него начинали историю советского искусства.»</p>
