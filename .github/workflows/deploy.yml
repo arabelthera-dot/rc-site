@@ -549,14 +549,29 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read  # счёт падений indexnow по прошлым прогонам (Р1035 п.9)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           sparse-checkout: |
             scripts/indexnow.mjs
+            scripts/oshibka-shaga.mjs
             src/data/karta-sayta.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - run: node scripts/indexnow.mjs ${{ (github.event_name == 'workflow_dispatch' && !inputs.nochnaya) && '' || '--tolko-svezhie' }}
+      - id: indexnow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs ${{ (github.event_name == 'workflow_dispatch' && !inputs.nochnaya) && '' || '--tolko-svezhie' }}
+      # Р1035 п.9: ошибка IndexNow не молчит — ::error в сводку, счёт падений подряд по прошлым прогонам deploy,
+      # три подряд — тревога в чат сторожа. Выкладка уже прошла, прогон зелёный. Откат — убрать шаг.
+      - name: 'indexnow: ошибка'
+        if: steps.indexnow.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMYA_ZADACHI: indexnow
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+        run: |
+          node scripts/oshibka-shaga.mjs 'indexnow: ошибка' 'IndexNow (сообщение поисковикам) упал'
