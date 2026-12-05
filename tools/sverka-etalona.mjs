@@ -10,7 +10,7 @@ import YAML from 'yaml';
 
 const { SKHEMY } = await import('../src/lib/dni-shablon.mjs');
 const { kartochkaUtv } = await import('../src/lib/skhema-utverzhdeno.mjs');
-const { faktyIzUtverzhdeno } = await import('../src/lib/fakty-iz-utverzhdeno.mjs');
+const { faktyIzUtverzhdeno, dolgPropuskov, propuskVneDolga } = await import('../src/lib/fakty-iz-utverzhdeno.mjs');
 const { rasskazIzUtverzhdeno } = await import('../src/lib/rasskaz-iz-utverzhdeno.mjs');
 const { standartDnya } = await import('../src/lib/standart-dnya.mjs');
 const { kadryXX, bezOsnovaniya } = await import('../src/lib/zakon.mjs');
@@ -44,6 +44,8 @@ export async function sverkaEtalona(muzei, key) {
       // Часть 3: факты из утверждённой карточки (faktyIzUtverzhdeno) — ошибка, если день не на образце без копии.
       const izUtv = faktyIzUtverzhdeno(syro, muzei, key);
       if (izUtv.oshibki.length) oshibki[2].push(...izUtv.oshibki);
+      // День не на образце сверщик фактов пропускает — ошибка, если его нет в долге (п.20 разбора 05.12, Р1035).
+      else if (izUtv.propusk && !dolgPropuskov().includes(izUtv.propusk)) oshibki[2].push(propuskVneDolga(izUtv.propusk));
       else {
         const dano = rasskazIzUtverzhdeno(izUtv.syroe, muzei, key).syroe;
         const r = SKHEMY[muzei].safeParse(dano);

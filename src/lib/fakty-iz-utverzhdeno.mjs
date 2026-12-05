@@ -27,7 +27,9 @@ export function faktyIzUtverzhdeno(syroe, muzei, key, koren = '.') {
 
 function tekstIzUtverzhdeno(syroe, muzei, key, koren) {
   const f = path.join(koren, 'src/data/utverzhdeno', muzei, `${key}.json`);
-  if (!syroe?.fakty || !naObrazce(key, syroe)) return { syroe, oshibki: [] };
+  if (!syroe?.fakty) return { syroe, oshibki: [] };
+  // День не на образце сверщик пропускает, но не молча: propusk → сводка и замок долга (svodkaPropuskov ниже).
+  if (!naObrazce(key, syroe)) return { syroe, oshibki: [], propusk: `${muzei}/${key}` };
   if (!fs.existsSync(f))
     return { syroe, oshibki: [`${muzei}/${key}: день на образце, а копии утверждённого нет (${f}) — запустите scripts/utverzhdeno-kopiya.mjs`] };
   const utv = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -59,4 +61,22 @@ function tekstIzUtverzhdeno(syroe, muzei, key, koren) {
   let i = 0;
   const novye = bloki.map((b) => ({ ...b, udary: (b.udary ?? []).map(() => sTekstom[i++]) }));
   return { syroe: { ...syroe, fakty: Array.isArray(syroe.fakty) ? novye : novye[0] }, oshibki: [] };
+}
+
+// Сводка пропусков (п.20 разбора 05.12, Р1035): propuski — ['<музей>/<ММ-ДД>'] от tekstIzUtverzhdeno. Долг — снимок
+// «fakty-ne-na-obrazce» в src/data/dyry-dolg.json: пропуск вне долга — ошибка, строка долга без пропуска — ошибка
+// (снять строку); долг пуст — любой пропуск ошибка. { oshibki, svodka } — svodka одной строкой с числом дней.
+export const dolgPropuskov = (koren = '.') =>
+  Object.entries(JSON.parse(fs.readFileSync(path.join(koren, 'src/data/dyry-dolg.json'), 'utf8'))['fakty-ne-na-obrazce'] ?? {})
+    .flatMap(([m, dni]) => dni.map((k) => `${m}/${k}`));
+export const propuskVneDolga = (x) =>
+  `${x}: день с фактами не на образце — сверщик фактов его не сверяет с утверждённым; переведите день машиной scripts/yanvar-v-obrazec.mjs (долг «fakty-ne-na-obrazce» в src/data/dyry-dolg.json пополнять нельзя)`;
+export function svodkaPropuskov(propuski, koren = '.') {
+  const dolg = dolgPropuskov(koren);
+  const oshibki = [
+    ...propuski.filter((x) => !dolg.includes(x)).map(propuskVneDolga),
+    ...dolg.filter((x) => !propuski.includes(x)).map((x) => `${x}: день уже на образце или без фактов — снимите строку долга «fakty-ne-na-obrazce» в src/data/dyry-dolg.json`),
+  ];
+  const svodka = `[fakty-iz-utverzhdeno] дней не на образце, факты не сверены с утверждённым — ${propuski.length}${propuski.length ? `: ${propuski.join(', ')}` : ''}`;
+  return { oshibki, svodka };
 }
