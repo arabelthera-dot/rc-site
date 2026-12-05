@@ -1,4 +1,4 @@
-// Сторож рамки «Русские первые» (Р909 п.32): флаг равен реестру data/reestry/vyklyuchateli.json, годы и разница — из подписей, склонение «год/года/лет».
+// Сторож рамки «Русские первые» (Р909 п.32): флаг равен реестру data/vyklyuchateli.json, годы и разница — из подписей, склонение «год/года/лет».
 // Запуск: node tests/russkie-pervye.mjs
 import fs from 'node:fs';
 import assert from 'node:assert/strict';

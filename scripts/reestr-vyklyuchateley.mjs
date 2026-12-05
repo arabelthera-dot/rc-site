@@ -1,4 +1,4 @@
-// Сверка реестра выключателей data/reestry/vyklyuchateli.json с кодом и настройками (Р1035, пп.10–11 разбора заплаток).
+// Сверка реестра выключателей data/vyklyuchateli.json с кодом и настройками (Р1035, пп.10–11 разбора заплаток).
 // Красная: выключатель в коде (const VKL_* / *_VKL / VKLYUCHENO = true|false в src/) не в реестре или с другим значением;
 // строка реестра без выключателя в коде; комментарий в файле выключателя спорит со значением («выключено:» при true,
 // «ИМЯ = false» не после «откат»); vars.X из .github/workflows не в реестре; строка peremennye с zhivaya: true без vars.X
@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const KOREN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const REESTR = 'data/reestry/vyklyuchateli.json';
+export const REESTR = 'data/vyklyuchateli.json';
 const FLAG = /^\s*(?:export\s+)?const\s+([A-Z0-9_]*VKL[A-Z0-9_]*|VKLYUCHENO)\s*=\s*(true|false)\b/;
 const VARS = /\bvars\.([A-Za-z_][A-Za-z0-9_]*)/g;
 

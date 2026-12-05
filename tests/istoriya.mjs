@@ -1,5 +1,5 @@
 // Сторож «Истории дня» и «Вспомни» (п.503, Р745): у каждой карточки дня экраны начинаются обложкой, кончаются игрой,
-// на экране не больше 280 знаков; флаги в коде равны реестру data/reestry/vyklyuchateli.json. Запуск: node tests/istoriya.mjs
+// на экране не больше 280 знаков; флаги в коде равны реестру data/vyklyuchateli.json. Запуск: node tests/istoriya.mjs
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 import assert from 'node:assert/strict';

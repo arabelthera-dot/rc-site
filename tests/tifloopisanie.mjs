@@ -1,4 +1,4 @@
-// Сторож аудиоописания (Р909 п.16): флаг равен реестру data/reestry/vyklyuchateli.json, у каждого дня с обложкой ≥3 абзацев с паспортом,
+// Сторож аудиоописания (Р909 п.16): флаг равен реестру data/vyklyuchateli.json, у каждого дня с обложкой ≥3 абзацев с паспортом,
 // вход озвучки совпадает с движком. Запуск: node tests/tifloopisanie.mjs
 import fs from 'node:fs';
 import yaml from 'js-yaml';
