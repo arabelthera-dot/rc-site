@@ -140,6 +140,11 @@ jobs:
       - name: skryt_do_da — пробы флага дня
         timeout-minutes: 1
         run: node --test tests/vyhod/skryt.test.mjs
+      # Пропуски разборщика таблиц (Р1035 п.22): адаптер 'todo', таблиц нет или музей без адаптера — счёт в сводку,
+      # больше планки в tests/tablicy/propuski.test.mjs — красное. Откат — удалить этот шаг.
+      - name: tablicy-propuski — счёт пропущенных музеев не растёт
+        timeout-minutes: 1
+        run: node --test tests/tablicy/propuski.test.mjs
       # Отчёт «что весит в сборке» (Р1035 п.12): вес папок, рост больше 10 % — тревога с перечнем папок (задача ves в deploy.yml).
       - name: ves-sborki — пробы отчёта веса сборки
         timeout-minutes: 1
