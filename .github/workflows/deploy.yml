@@ -610,16 +610,19 @@ jobs:
             tekst="$tekst. mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём"
             echo "$ITOG" | grep -q -E 'failure|cancelled' || tekst="Выкладка russian-civilization.ru прошла ($ITOG), но mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём: $ZAPUSK"
           fi
+          # Недоставленная тревога — красная задача, не строка notice (Р1027, 05.12.2026): секретов TG_BOT_TOKEN и
+          # TG_STOROZH_CHAT в репозитории нет (бот — только в окружении kanaly), и 47481273076 «спал» при красном zhivoy.
+          # Красный прогон хотя бы уходит письмом GitHub о сбое и виден в списке прогонов.
           if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
-            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
-            exit 0
+            echo "::error::тревога не доставлена: нет секрета TG_BOT_TOKEN / TG_STOROZH_CHAT — $tekst"
+            exit 1
           fi
           kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
               "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
               --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
               --data-urlencode "text=${tekst}" || true)
           echo "Telegram: код $kod"
-          [ "$kod" = 200 ] || echo "::warning::Telegram ответил $kod — тревога не доставлена: $tekst"
+          [ "$kod" = 200 ] || { echo "::error::Telegram ответил $kod — тревога не доставлена: $tekst"; exit 1; }
   # IndexNow (Е6, Р47; «да» Сергея 20.10.2026; Р975 п.11, 01.12.2026): Яндексу и Bing — адреса, изменившиеся за сутки
   # (lastmod карты сайта — правда, дата правки карточки), ручной запуск — ещё и волну 1 целиком. Шлём только после того,
   # как zhivoy увидел на живом сайте маркер этой сборки (/sborka.txt): раньше задача ждала Pages, и поисковик приходил
