@@ -24,6 +24,12 @@
 # Файлы перевода у дня свои (#2124), поэтому группа — на набор карточек (ручной пуск) или на слияние (sha): разные дни идут
 # параллельно, одинаковый набор — по очереди. Ветка заявки — от sha и набора карточек: два ручных пуска на одном main
 # не толкают в одну ветку. Откат — revert заявки (группа снова perevod, ветка avto/perevod-<sha>).
+# Ручной пуск на ветке дня (Р1042, 05.12.2026): день предпросмотра живёт в своей ветке до «да» Сергея, а перевод шёл только
+# с main — эталон 01-10 переводить было нечем (местный NLLB 3.3B: ~15 мин на язык и убит нехваткой памяти). Теперь
+# gh workflow run perevod.yml --ref <ветка> -f fayly=<карточка.yaml> переводит карточку из этой ветки и кладёт файлы строк
+# коммитом в ту же ветку (заявки в main нет); пуск с main и слияния — как были. Как в мире — ручной пуск на выбранной ветке
+# (https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) и push из задания с GITHUB_TOKEN
+# (https://github.com/actions/checkout#push-a-commit-using-the-built-in-token). Откат — revert заявки.
 name: perevod
 on:
   push:
@@ -43,7 +49,7 @@ permissions:
 jobs:
   # какие карточки переводить и группы языков для матрицы
   plan:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || (vars.RC_PEREVOD || '1') != '0')
+    if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && (github.event_name != 'push' || (vars.RC_PEREVOD || '1') != '0')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -172,6 +178,9 @@ jobs:
         with:
           client-id: ${{ vars.RC_APP_CLIENT_ID }}
           private-key: ${{ secrets.RC_APP_KEY }}
+          # Токен только на эту папку и на нужное: пуш ветки, заявка и автослияние (zizmor github-app).
+          permission-contents: write
+          permission-pull-requests: write
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: |
@@ -211,6 +220,11 @@ jobs:
           ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
           echo "$ocenka" | tee -a "$GITHUB_STEP_SUMMARY"
           git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')"
+          # ручной пуск на ветке дня (Р1042): перевод — коммитом в ту же ветку, заявки в main нет
+          if [ "$GITHUB_REF_NAME" != main ]; then
+            git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            echo "- переводы — коммитом в ветку $GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
           git push -q -f origin "$VETKA"
           telo="Машинный перевод дня (Р603, Р686 п.8): NLLB-200, бесплатно и офлайн (Р885).
 
