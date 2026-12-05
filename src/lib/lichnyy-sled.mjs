@@ -8,7 +8,8 @@
 //       кадры «главное» и детали — по золотым точкам zum.sparks. Надписей на картинке нет (Р18): подписи — кнопками вёрстки.
 //  п.25 «Моя картина дня» — после игры (событие rc-igra из iskusstvo-mehaniki.js) карточка: кадр картины без надписей
 //       и подпись вёрсткой; «Отправить другу» — Web Share с файлом кадра, где нельзя — текст и ссылка (как rc-privychka.js).
-// ВЫКЛЮЧЕНО (новое — выключенным, Р28.09): VKLYUCHENO = false; проба — PUBLIC_LICHNYY_SLED=1 npm run build.
+// Включено 30.11 заявкой №2011 (до того было под выключенным флагом, Р28.09), состояние — data/reestry/vyklyuchateli.json;
+// откат — VKLYUCHENO = false и та же строка в реестре.
 // Выключено — страница дня как раньше, байт в байт: блоков, скрипта, вида и событий игр нет.
 const VKLYUCHENO = true;
 export const lichnyySledOn = (env = process.env) => VKLYUCHENO || env.PUBLIC_LICHNYY_SLED === '1';
