@@ -170,6 +170,9 @@ jobs:
         with:
           client-id: ${{ vars.RC_APP_CLIENT_ID }}
           private-key: ${{ secrets.RC_APP_KEY }}
+          # Токен только на эту папку и на нужное: пуш ветки, заявка и автослияние (zizmor github-app).
+          permission-contents: write
+          permission-pull-requests: write
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: |
