@@ -7,7 +7,7 @@
 // (https://culture.pl/en/article/traces-of-polish-culture-in-brazil); машинный перевод с пометкой — как у Weblate
 // (https://docs.weblate.org/en/latest/admin/machine.html).
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { nllb } from './nllb.mjs';
 import { yazyki, poUmolchaniyu } from '../src/lib/yazyki.mjs';
 import { PAPKA, ZAPASNOY, dni, russkieStroki, chitatFayl } from '../src/lib/rossiya-i-vy.mjs';
 
@@ -26,7 +26,7 @@ const zadachi = Object.entries(nuzhno).map(([code, s]) => {
 const vPerevodchik = zadachi.filter((z) => z.kluchi.length)
   .map((z) => ({ code: kodPerevodchika(z.code), teksty: z.kluchi.map((k) => nuzhno[z.code][k]) }));
 const gotovo = vPerevodchik.length
-  ? JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString())
+  ? nllb(vPerevodchik)
   : {};
 
 fs.mkdirSync(PAPKA, { recursive: true });
