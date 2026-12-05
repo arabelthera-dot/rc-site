@@ -8,9 +8,13 @@ import { test, expect } from '@playwright/test';
 // и аудиогид (MUSEUM_AUDIOGUIDE.audioSrc) отдаются: HEAD 200, тип video/mp4 и audio/mpeg, размер = файлу сборки.
 // Окружение: SMOKE_IZMENENIYA — файл со списком путей заявки/выкладки (по строке); SMOKE_DIST — папка выложенной сборки;
 // SMOKE_VYBORKA — сколько дней брать без изменённых (6); SMOKE_MUZEI — только эти музеи (через запятую); SMOKE_DNI — «музей/ММ-ДД,…» вместо всего этого;
+// SMOKE_V_RABOTE — откуда выборка без изменённых: «музей/ММ,…» (по умолчанию V_RABOTE — музеи и месяц в работе, Р520, Р545, Р1027);
 // SMOKE_SLOMAT=1 — заведомо неверный хук (проба: проверка обязана покраснеть).
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const DIST = process.env.SMOKE_DIST ? path.resolve(process.env.SMOKE_DIST) : null;
+// Выборка без изменённых дней — только дни в работе: музеи не в работе живой проверкой не открываются (Р1027: zhivoy
+// красный на /muzei/arhitektura/den/01-01/ — первой по алфавиту шла архитектура, не в работе). Сменился музей — правка здесь.
+const V_RABOTE = 'iskusstvo/01';
 const MES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 const stranica = (d) => `/muzei/${d.split('/')[0]}/den/${d.split('/')[1]}/`;
@@ -44,8 +48,10 @@ function dniDlyaProverki() {
   const izm = f && fs.existsSync(f) ? [...new Set(fs.readFileSync(f, 'utf8').split('\n').map(denIzPuti).filter(Boolean))] : [];
   const izmZhivye = izm.filter((d) => vse.has(d) && vSborke(d));
   if (izmZhivye.length) return izmZhivye.sort();
-  // Выборка: равномерно по отсортированному списку — каждый музей с адресом den попадает, повторяемо от прогона к прогону.
-  const spisok = [...vse].sort(), n = Math.min(+(process.env.SMOKE_VYBORKA || 6), spisok.length);
+  // Выборка: равномерно по отсортированному списку дней в работе (музей/месяц), повторяемо от прогона к прогону.
+  const vRabote = (process.env.SMOKE_V_RABOTE || V_RABOTE).split(',').map((s) => s.trim()).filter(Boolean);
+  const spisok = [...vse].filter((d) => vRabote.some((v) => d.startsWith(`${v}/`) || d.startsWith(`${v}-`))).sort();
+  const n = Math.min(+(process.env.SMOKE_VYBORKA || 6), spisok.length);
   return Array.from({ length: n }, (_, i) => spisok[Math.floor((i * spisok.length) / n)]);
 }
 
