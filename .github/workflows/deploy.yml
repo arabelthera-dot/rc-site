@@ -355,6 +355,65 @@ jobs:
             echo "### 📦 Пакет для забора сервером"
             echo "Релиз \`$TEG\`: sayt.tar.gz $(du -m paket/sayt.tar.gz | cut -f1) МБ, ролики — в хранилище media.russian-civilization.ru."
           } >> "$GITHUB_STEP_SUMMARY"
+  # Что весит в сборке (Р1035 п.12, 05.12.2026): сборка доросла до 1647 МБ, и порог выкладки подняли переменной до 3000,
+  # не найдя причины (ею были ролики mp4 в dist — 01.11 они занимали 781 из 1374 МБ; с Р825 их в сборке нет). Теперь на
+  # каждый выпуск — отчёт по папкам и типам файлов в итоге прогона (scripts/ves-sborki.mjs) и сравнение с прошлым
+  # выпуском: прошлый отчёт лежит в релизе vykladka файлом ves-sborki.json (сервер забирает оттуда только sayt.*).
+  # Рост больше 10 % за выпуск — красная задача и тревога в Telegram с перечнем выросших папок. Выкладку не держит:
+  # от ves никто не зависит. Пять вопросов: задевает — только релиз vykladka (свой файл); нужно — github.token,
+  # TG_BOT_TOKEN/TG_STOROZH_CHAT; без нужного — отчёт есть, тревога строкой в журнале; проверка —
+  # tests/ves-sborki/ves.test.mjs в proverka.yml; откат — убрать эту задачу.
+  ves:
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TEG: vykladka
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: github-pages
+          path: artefakt
+      - name: что весит в сборке
+        id: ves
+        run: |
+          set -uo pipefail
+          mkdir -p dist && tar -xf artefakt/artifact.tar -C dist && rm -rf artefakt
+          gh release download "$TEG" -R "$GITHUB_REPOSITORY" -p ves-sborki.json -O ves-proshlyy.json --clobber 2>/dev/null \
+            || echo "прошлого отчёта в релизе $TEG нет — сравнение со следующего выпуска"
+          kod=0; node scripts/ves-sborki.mjs dist --proshlyy ves-proshlyy.json --vyhod ves-sborki.json --porog 10 || kod=$?
+          if gh release view "$TEG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber ves-sborki.json
+          else
+            echo "::warning::релиза $TEG ещё нет — отчёт не сохранён, сравнение со следующего выпуска"
+          fi
+          [ "$kod" = 0 ] || [ "$kod" = 2 ] || exit "$kod"
+          echo "kod=$kod" >> "$GITHUB_OUTPUT"
+      - name: тревога в Telegram — рост больше 10 %
+        if: steps.ves.outputs.kod == '2'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+          ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TREVOGA: ${{ steps.ves.outputs.trevoga }}
+        run: |
+          tekst="russian-civilization.ru: $TREVOGA. Отчёт: $ZAPUSK"
+          if [ -n "${TG_BOT_TOKEN:-}" ] && [ -n "${TG_STOROZH_CHAT:-}" ]; then
+            kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" --data-urlencode "text=${tekst}" || true)
+            echo "Telegram: код $kod"
+            [ "$kod" = 200 ] || echo "::warning::Telegram ответил $kod — тревога не доставлена"
+          else
+            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
+          fi
+          exit 1
   # Живой сайт после выкладки в Россию (Р536, п. 9) — post-deploy smoke на Playwright, как smoke.yml: машина открывает
   # https://russian-civilization.ru как посетитель — страницы дней, изменённых этой выкладкой (git diff от прошлой
   # успешной выкладки), а нет таких — выборку (tests/smoke/dni.spec.mjs). Страница 200 и равна выложенной сборке, хук
