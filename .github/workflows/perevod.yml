@@ -79,6 +79,9 @@ jobs:
     if: needs.plan.outputs.gruppy != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    permissions:
+      contents: read
+      actions: read  # счёт падений obratno по прошлым прогонам (Р1035 п.9)
     strategy:
       fail-fast: false
       matrix:
@@ -125,11 +128,23 @@ jobs:
       # Обратный перевод на русский (п.168): строки перевода X→ru сверяются с подлинником, подозрительные — в сводку прогона.
       # Только подсказка: ошибка шага не красит прогон и не мешает заявке перевода. Строк на язык — OBRATNO_N (по умолчанию 40).
       - name: obratno
+        id: obratno
         continue-on-error: true
         run: |
           fayly=$(git status --porcelain --untracked-files=all -- src/data/perevod/ | awk '{print $2}' | grep -v '^src/data/perevod/ru/' | grep '\.json$' || true)
           [ -n "$fayly" ] || { echo "Обратный перевод: новых переводов нет."; exit 0; }
           python3 scripts/perevod-obratno.py $fayly | tee -a "$GITHUB_STEP_SUMMARY"
+      # Р1035 п.9: ошибка obratno не молчит — ::error в сводку, счёт падений подряд по прошлым прогонам этой группы языков,
+      # три подряд — тревога в чат сторожа. Прогон по-прежнему зелёный. Откат — убрать шаг.
+      - name: 'obratno: ошибка'
+        if: steps.obratno.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMYA_ZADACHI: perevesti (${{ matrix.yazyki }})
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+        run: |
+          node scripts/oshibka-shaga.mjs 'obratno: ошибка' 'Обратный перевод упал'
   # файлы всех групп языков — в одну заявку
   sdat:
     needs: [plan, perevesti]
@@ -209,7 +224,12 @@ jobs:
           # цикл вышел, а pre-commit, avtosliyanie и proverka остались ждать, заявка BLOCKED. Выход — только после трёх
           # опросов подряд без ждущих; каждый опрос одобряет всё, что ждёт (https://docs.github.com/en/rest/actions/workflow-runs#approve-a-workflow-run-for-a-fork-pull-request)
           tiho=0
+          # Р1032 п.4: одобрять в сбой GitHub бесполезно (02.12 — major outage Actions больше 2 часов). githubstatus
+          # (https://www.githubstatus.com/api) major/critical — ждать до 10 минут; не прошёл — не одобрять, сказать один раз.
+          sboj=; for t in $(seq 20); do sboj=$(curl -fsS -m 10 https://www.githubstatus.com/api/v2/status.json | jq -r .status.indicator | grep -xE 'major|critical' || true); [ -z "$sboj" ] && break; sleep 30; done
+          [ -z "$sboj" ] || echo "::warning::GitHub в сбое ($sboj, githubstatus.com) — проверки заявки #$nomer не одобрены, одобрить после сбоя"
           for i in $(seq 1 18); do
+            [ -n "$sboj" ] && break
             vsego=$(gh api "$zapros" -q '.total_count')
             zhdut=$(gh api "$zapros" -q '.workflow_runs[] | select(.conclusion=="action_required") | .id')
             for id in $zhdut; do gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve"; done

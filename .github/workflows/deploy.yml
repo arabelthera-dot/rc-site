@@ -221,13 +221,20 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: github-pages-zerkalo
-      - name: pauza — Pages отказал, вторая попытка через минуту
+      # Р1032 п.4 (05.12.2026): 02.12 — major outage Actions больше 2 часов, повторы в сбой GitHub только жгут прогоны.
+      # Перед повтором — githubstatus (https://www.githubstatus.com/api): major/critical — ждать до 10 минут, не прошёл —
+      # повтора нет, прогон красный, как прежде. Статус недоступен — повтор идёт. Откат — вернуть sleep 60 без опроса.
+      - id: pauza
+        name: pauza — Pages отказал, вторая попытка через минуту, при сбое GitHub — ждать
         if: steps.deployment.outcome == 'failure'
         run: |
           echo "::warning::deploy-pages — первая попытка не удалась, повтор через минуту"
           sleep 60
+          sboj=; for t in $(seq 20); do sboj=$(curl -fsS -m 10 https://www.githubstatus.com/api/v2/status.json | jq -r .status.indicator | grep -xE 'major|critical' || true); [ -z "$sboj" ] && break; sleep 30; done
+          [ -z "$sboj" ] || echo "::warning::GitHub в сбое ($sboj, githubstatus.com) 10 минут — повтора выкладки нет, перезапустить после сбоя"
+          echo "sboj=$sboj" >> "$GITHUB_OUTPUT"
       - id: povtor
-        if: steps.deployment.outcome == 'failure'
+        if: steps.deployment.outcome == 'failure' && steps.pauza.outputs.sboj == ''
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: github-pages-zerkalo
@@ -542,14 +549,29 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read  # счёт падений indexnow по прошлым прогонам (Р1035 п.9)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           sparse-checkout: |
             scripts/indexnow.mjs
+            scripts/oshibka-shaga.mjs
             src/data/karta-sayta.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - run: node scripts/indexnow.mjs ${{ (github.event_name == 'workflow_dispatch' && !inputs.nochnaya) && '' || '--tolko-svezhie' }}
+      - id: indexnow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs ${{ (github.event_name == 'workflow_dispatch' && !inputs.nochnaya) && '' || '--tolko-svezhie' }}
+      # Р1035 п.9: ошибка IndexNow не молчит — ::error в сводку, счёт падений подряд по прошлым прогонам deploy,
+      # три подряд — тревога в чат сторожа. Выкладка уже прошла, прогон зелёный. Откат — убрать шаг.
+      - name: 'indexnow: ошибка'
+        if: steps.indexnow.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMYA_ZADACHI: indexnow
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+        run: |
+          node scripts/oshibka-shaga.mjs 'indexnow: ошибка' 'IndexNow (сообщение поисковикам) упал'
