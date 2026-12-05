@@ -1,11 +1,12 @@
-// Сторож рамки «Русские первые» (Р909 п.32): флаг выключен, годы и разница — из подписей, склонение «год/года/лет».
+// Сторож рамки «Русские первые» (Р909 п.32): флаг равен реестру data/reestry/vyklyuchateli.json, годы и разница — из подписей, склонение «год/года/лет».
 // Запуск: node tests/russkie-pervye.mjs
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { russkiePervye, let_ } from '../src/lib/russkie-pervye.mjs';
+import { sverkaFlaga } from '../scripts/reestr-vyklyuchateley.mjs';
 
-assert.match(fs.readFileSync('src/lib/russkie-pervye.mjs', 'utf8'), /const VKL_RUSSKIE_PERVYE = false;/, 'рамка должна быть выключена');
+sverkaFlaga('src/lib/russkie-pervye.mjs', 'VKL_RUSSKIE_PERVYE');
 assert.deepEqual([1, 2, 5, 11, 18, 21, 22, 112].map(let_), ['1 год', '2 года', '5 лет', '11 лет', '18 лет', '21 год', '22 года', '112 лет']);
 const den = (ru, zp) => ({ oblozhka: { podpis: ru, data_source: 'https://a.ru/' }, sravnenie: { zapad: { podpis: zp, muzei: 'М', data_source: 'https://b.org/' } } });
 const r = russkiePervye(den('Василий Перов, «Тройка», 1866. Холст, масло. Третьяковская галерея.', 'Жюль Бретон, «Песня жаворонка», 1884. Холст, масло.'));
