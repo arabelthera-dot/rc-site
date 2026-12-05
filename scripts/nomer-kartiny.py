@@ -13,6 +13,9 @@
 Номер, который нашёлся только в чужом месте или в двух разных видах, не ставится — день остаётся без номера
 и печатается в отчёт (заглушек нет). Уже стоящий nomer не трогается: правка руками и Госкаталог главнее.
 nomer_istochnik — откуда номер взят (адрес или «proof»).
+Номер взят со страницы хранителя (адрес https; приписка в скобках отбрасывается) — тот же адрес пишется в istochnik_hranitelya, если поля нет и страница
+открывается (200): без него check-facts-iskusstvo.mjs (вид «б») роняет страницу дня. «proof» и неоткрывшийся адрес —
+поле не ставится, день печатается в отчёт.
 
 Как это делают в мире: у произведения один постоянный учётный номер (object number), подборки ссылаются на него —
 Spectrum, «Object number» (https://collectionstrust.org.uk/spectrum/), Linked Art «Identifiers»
@@ -60,6 +63,16 @@ def nomer_kremlya(url):
     t = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read().decode('utf8', 'ignore')
     m = INV_KR.search(t)
     return f'МК {html.unescape(m.group(1)).strip()}' if m else None
+
+
+def otkryvaetsya(url):
+    """Страница хранителя отвечает 200 — только тогда адрес становится istochnik_hranitelya."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+            return r.status == 200
+    except Exception as e:  # noqa: BLE001 — сеть: поле не ставится, отчёт покажет
+        print(f'  {url} — {type(e).__name__} {e}', file=sys.stderr)
+        return False
 
 
 def iz_proof(day):
@@ -143,6 +156,15 @@ def main():
                 d['nomer'], d['nomer_istochnik'] = n, ist
     bez = [d['date'] for d in kal['days'] if not d.get('nomer')]
     print(f'nomer-kartiny: с номером {len(kal["days"]) - len(bez)} из {len(kal["days"])}; без номера {len(bez)}: {", ".join(bez)}')
+    adres = {d['date']: m.group(0) for d in kal['days'] if (m := re.match(r'https://\S+', d.get('nomer_istochnik') or ''))}
+    nado = [d for d in kal['days'] if not d.get('istochnik_hranitelya') and d['date'] in adres]
+    with ThreadPoolExecutor(6) as ex:
+        for d, ok in zip(nado, ex.map(lambda d: otkryvaetsya(adres[d['date']]), nado)):
+            if ok:
+                d['istochnik_hranitelya'] = adres[d['date']]
+    bez = [d['date'] for d in kal['days'] if not d.get('istochnik_hranitelya')]
+    print(f'nomer-kartiny: istochnik_hranitelya дописан {sum(1 for d in nado if d.get("istochnik_hranitelya"))} из {len(nado)}; '
+          f'без поля {len(bez)}: {", ".join(bez)}')
     if '--proverka' not in sys.argv:
         with open(put, 'w', encoding='utf8') as f:
             json.dump(kal, f, ensure_ascii=False, indent=2)

@@ -107,5 +107,44 @@ if [ -n "$konec" ]; then
 else
   echo "срок сертификата $DOMEN не прочитан (https не отвечает — см. проверку выше)"
 fi
+# Свежесть сборки (Р1032, мера 1 разбора 05.12.2026): SLO «правка из main на живом сайте не позже SVEZHEST_MIN (30) мин».
+# Маркер /sborka.txt («sha прогон», пишет build в deploy.yml) сверяется с main. Отстаёт — возраст считается от самой ранней
+# правки main, которой нет на сайте (compare живой...main, дата коммита); старше порога — одно сообщение, догнал — «догнал».
+# Маркер не прочитан или его коммита нет в main — возраст от первого такого запуска сторожа (.storozh/staraya-s).
+POROG=$(( ${SVEZHEST_MIN:-30} * 60 ))
+zhivoy=$(curl -fsS -m 20 -H 'Cache-Control: no-cache' "$ADRES/sborka.txt?t=$(date +%s)" 2>/dev/null | tr -d '\r' | head -n1 | cut -d' ' -f1 || true)
+if [ -z "${MAIN_SHA:-}" ]; then
+  echo "свежесть сборки: нет MAIN_SHA — не сверяю"
+elif [ "$zhivoy" = "$MAIN_SHA" ]; then
+  echo "свежесть сборки: на сайте main ${MAIN_SHA:0:8}"
+  if [ -f .storozh/staraya-skazal ]; then
+    shli "🟢 Сайт догнал main: $ADRES/sborka.txt = ${MAIN_SHA:0:8} (отставал с $(cat .storozh/staraya-skazal) UTC)."
+  fi
+  rm -f .storozh/staraya-s .storozh/staraya-skazal
+else
+  s=
+  if [ -n "$zhivoy" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
+    s=$(gh api "repos/$GITHUB_REPOSITORY/compare/$zhivoy...$MAIN_SHA" \
+      --jq 'if .status == "ahead" then ([.commits[].commit.committer.date] | min) else empty end' 2>/dev/null || true)
+  fi
+  if [ -n "$s" ]; then
+    s=$(date -u -d "$s" +%s)
+  else
+    [ -f .storozh/staraya-s ] || date -u +%s > .storozh/staraya-s
+    s=$(cat .storozh/staraya-s)
+  fi
+  proshlo=$(( $(date -u +%s) - s ))
+  echo "свежесть сборки: на сайте «${zhivoy:-нет маркера}», main ${MAIN_SHA:0:8}, отстаёт $((proshlo/60)) мин (порог $((POROG/60)))"
+  if [ "$proshlo" -ge "$POROG" ]; then
+    echo "::warning::сайт на старой сборке $((proshlo/60)) мин: «${zhivoy:-нет маркера}», main ${MAIN_SHA:0:8}"
+    echo "### 🔴 Сайт на старой сборке $((proshlo/60)) мин (на сайте «${zhivoy:-нет маркера}», main ${MAIN_SHA:0:8})" >> "$SVODKA"
+    if [ ! -f .storozh/staraya-skazal ]; then
+      shli "🔴 Сайт не обновился: правка main ждёт выкладки $((proshlo/60)) мин (порог $((POROG/60))). На $ADRES/sborka.txt «${zhivoy:-нет маркера}», main ${MAIN_SHA:0:8}. Выкладки: ${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/workflows/deploy.yml Запуск: $ZAPUSK"
+      date -u +%FT%TZ > .storozh/staraya-skazal
+    else
+      echo "об отставании уже сообщали ($(cat .storozh/staraya-skazal)) — молчу, пока не догонит"
+    fi
+  fi
+fi
 date -u +%FT%TZ > .storozh/posledniy   # каталог не пустой — кэш сохранится
 exit 0

@@ -45,9 +45,6 @@ on:
         required: false
 permissions:
   contents: read
-concurrency:
-  group: prevyu-site
-  cancel-in-progress: false
 env:
   PREVYU_REPO: ${{ vars.PREVYU_REPO }}
   VETKA: ${{ vars.PREVYU_VETKA || 'main' }}
@@ -60,6 +57,14 @@ jobs:
       github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion != 'cancelled' &&
       github.event.workflow_run.head_repository.full_name == github.repository))
+    # Очередь — своя у каждой заявки (Р1029), как в rossjrw/pr-preview-action: новый коммит заявки отменяет
+    # её же старый прогон, чужие заявки не трогает. Общая группа prevyu-site теряла запуски: GitHub держит
+    # в группе одного ожидающего, следующий его отменяет (https://docs.github.com/en/actions/using-jobs/using-concurrency),
+    # а в группу попадал и каждый пустой прогон после proverka на main. Группа — у задачи, а не у всего
+    # файла: пропущенная по if задача в очередь не встаёт. Одновременный push разных заявок — повтор ниже.
+    concurrency:
+      group: prevyu-pr-${{ inputs.pr || github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_branch }}
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -157,7 +162,9 @@ jobs:
           S="$RUNNER_TEMP/ssh"; (umask 077; mkdir -p "$S"; printf '%s\n' "$KLYUCH" > "$S/k"; printf '%s\n' "$GITHUB_HOST" > "$S/kh")
           export GIT_SSH_COMMAND="ssh -i $S/k -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/kh -o BatchMode=yes"
           git config --global user.name "rc-prevyu"; git config --global user.email "rc-prevyu@users.noreply.github.com"
-          # несколько заявок сразу: при отказе push — заново со свежей головы ветки
+          # несколько заявок сразу (у каждой своя очередь): отказ push — заново со свежей головы ветки, до 5 раз
+          # (как peaceiris/actions-gh-pages: https://github.com/peaceiris/actions-gh-pages); своя папка pr-N не
+          # пересекается с чужими, поэтому свежий клон + копия = pull --rebase без конфликтов
           for i in 1 2 3 4 5; do
             rm -rf pv && git clone -q --depth 1 --branch "$VETKA" --single-branch "git@github.com:$PREVYU_REPO.git" pv
             rm -rf "pv/prevyu/pr-$PR" && mkdir -p pv/prevyu && cp -r "vyrez/prevyu/pr-$PR" "pv/prevyu/pr-$PR"
@@ -166,7 +173,7 @@ jobs:
             git -C pv commit -q -m "превью заявки rc-site #$PR (${SHA:0:7})"
             git -C pv push -q origin "HEAD:$VETKA" && break
             [ "$i" = 5 ] && { echo "::error::push в $PREVYU_REPO не прошёл"; exit 1; }
-            sleep $((i * 10))
+            sleep $((i * 10 + RANDOM % 10))
           done
       - name: адрес в заявке
         if: steps.v.outputs.ok == '1'
@@ -200,6 +207,10 @@ jobs:
       vars.PREVYU_REPO != '' && ((github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository) ||
       (github.event_name == 'workflow_dispatch' && inputs.ubrat_pr != ''))
+    # уборка не отменяется выкладкой и другой уборкой: своя группа по номерам, без отмены идущей
+    concurrency:
+      group: prevyu-ubrat-${{ github.event.pull_request.number || inputs.ubrat_pr }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -219,6 +230,6 @@ jobs:
             for N in $EST; do git -C pv rm -rq "prevyu/pr-$N"; done
             git -C pv commit -q -m "превью заявок rc-site #${EST# } убрано — заявки закрыты"
             git -C pv push -q origin "HEAD:$VETKA" && { echo "убрано:$EST"; exit 0; }
-            sleep $((i * 10))
+            sleep $((i * 10 + RANDOM % 10))
           done
           echo "::error::не убрано превью #$PR"; exit 1
