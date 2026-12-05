@@ -13,8 +13,7 @@
 // готовится», в календарь, ленты, карту сайта и «этот день» он не идёт. Проверочная сборка заявки (proverka.yml) и её
 // предпросмотр (prevyu.yml) идут с RC_POKAZ_SKRYTYE=1 — день виден целиком, собран из свежего main. «Да» Сергея —
 // заявка, убирающая поле. Как в мире — trunk-based development: незаконченное сливается в main под выключенным флагом
-// (https://trunkbaseddevelopment.com/feature-flags/, Martin Fowler «Feature Toggles» https://martinfowler.com/articles/feature-toggles.html),
-// черновик в статических генераторах — Hugo draft: true и --buildDrafts (https://gohugo.io/methods/page/draft/).
+// (Feature Toggles, Hugo draft: true — ссылки в описании заявки #2190).
 // Флаг читается независимо от RC_PO_DATE. Откат — убрать поле у дня.
 import fs from 'node:fs';
 import YAML from 'yaml';
