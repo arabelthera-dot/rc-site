@@ -143,23 +143,6 @@ jobs:
         run: |
           nomera=$(sort -u "$RUNNER_TEMP/nomera")
           [ -n "$nomera" ] || exit 0
-          # Одобрить проверки, которые встали в «ждёт одобрения» после пуша ключом конвейера.
-          # Р1032 п.4: одобрять в сбой GitHub бесполезно (02.12 — major outage Actions больше 2 часов). githubstatus
-          # (https://www.githubstatus.com/api) major/critical — ждать до 10 минут; не прошёл — не одобрять, сказать один раз.
-          sboj=; for t in $(seq 20); do sboj=$(curl -fsS -m 10 https://www.githubstatus.com/api/v2/status.json | jq -r .status.indicator | grep -xE 'major|critical' || true); [ -z "$sboj" ] && break; sleep 30; done
-          [ -z "$sboj" ] || echo "::warning::GitHub в сбое ($sboj, githubstatus.com) — проверки заявки $nomera не одобрены, одобрить после сбоя"
-          for i in $(seq 1 12); do
-            [ -n "$sboj" ] && break
-            ostalos=0
-            for n in $nomera; do
-              sha=$(gh pr view "$n" --json headRefOid -q .headRefOid)
-              zapros="repos/$GH_REPO/actions/runs?head_sha=$sha&event=pull_request"
-              vsego=$(gh api "$zapros" -q '.total_count')
-              zhdut=$(gh api "$zapros" -q '.workflow_runs[] | select(.conclusion=="action_required") | .id')
-              for id in $zhdut; do gh api -X POST "repos/$GH_REPO/actions/runs/$id/approve" || true; done
-              { [ "${vsego:-0}" -gt 0 ] && [ -z "$zhdut" ]; } || ostalos=1
-            done
-            [ $ostalos -eq 0 ] && { echo "Проверки всех обновлённых заявок идут."; exit 0; }
-            sleep 10
-          done
-          echo "::warning::не у всех обновлённых заявок запустилась проверка за 2 мин"
+          # Одобрить проверки, которые встали в «ждёт одобрения» после пуша, — общая часть (Р1035 п.7).
+          # Рабочая копия — на последней ветке слияния, скрипт берётся из main.
+          bash <(git show origin/main:scripts/odobrit-proverki.sh) $nomera
