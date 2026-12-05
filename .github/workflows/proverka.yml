@@ -103,7 +103,7 @@ jobs:
         run: node scripts/innerhtml-opis.mjs
       # Реестр выключателей (Р1035 пп.10–11, 05.12.2026): VKL_* в коде и vars.X в процессах = data/reestry/vyklyuchateli.json,
       # комментарий не спорит со значением, нет «vars.X != '0'» без запасного значения; просрочка срока — в сводку. Откат — удалить этот шаг.
-      - name: reestr-vyklyuchateley — выключатели и vars.X по реестру
+      - name: reestr-vyklyuchateley — выключатели и переменные по реестру
         timeout-minutes: 1
         env:
           VARS_JSON: ${{ toJSON(vars) }}
