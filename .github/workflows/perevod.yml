@@ -24,6 +24,11 @@
 # Файлы перевода у дня свои (#2124), поэтому группа — на набор карточек (ручной пуск) или на слияние (sha): разные дни идут
 # параллельно, одинаковый набор — по очереди. Ветка заявки — от sha и набора карточек: два ручных пуска на одном main
 # не толкают в одну ветку. Откат — revert заявки (группа снова perevod, ветка avto/perevod-<sha>).
+# Перевод дня предпросмотра (Р1042, 05.12.2026): день-эталон живёт в ветке заявки «НЕ СЛИВАТЬ», в main его карточки нет —
+# ручной пуск с main переводить нечего. Ручной пуск с ветки (gh workflow run perevod.yml --ref <ветка> -f fayly=…) переводит
+# карточку этой ветки, заявка с переводами открывается в ту же ветку (--base <ветка>), не в main. Пуск по слиянию и с main —
+# как раньше. Как в мире — workflow_dispatch берёт файл и код с выбранной ветки (https://docs.github.com/en/actions/
+# managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow). Откат — revert заявки.
 name: perevod
 on:
   push:
@@ -43,7 +48,7 @@ permissions:
 jobs:
   # какие карточки переводить и группы языков для матрицы
   plan:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || (vars.RC_PEREVOD || '1') != '0')
+    if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && (github.event_name != 'push' || (vars.RC_PEREVOD || '1') != '0')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -214,7 +219,7 @@ jobs:
           head -c 60000 "$RUNNER_TEMP/telo-vse.md" > "$RUNNER_TEMP/telo.md"
           cmp -s "$RUNNER_TEMP/telo.md" "$RUNNER_TEMP/telo-vse.md" || printf '\n… обрезано, полный отчёт — %s/actions/runs/%s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/telo.md"
           nomer=$(gh pr list --head "$VETKA" --state open --json number -q '.[0].number')
-          [ -n "$nomer" ] || nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$VETKA" --base main --title "[avto] машинный перевод дня" --body-file "$RUNNER_TEMP/telo.md" | grep -o '[0-9]*$')
+          [ -n "$nomer" ] || nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$VETKA" --base "$GITHUB_REF_NAME" --title "[avto] машинный перевод дня" --body-file "$RUNNER_TEMP/telo.md" | grep -o '[0-9]*$')
           # автослияние — только у слияния дня; ручной пуск (проба, разбор) оставляет заявку человеку
           [ "$GITHUB_EVENT_NAME" = push ] && GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
           echo "- заявка https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
