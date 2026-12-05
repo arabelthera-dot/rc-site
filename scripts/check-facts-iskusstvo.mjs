@@ -145,7 +145,7 @@ export function proveritDen(key, fajly, dolg = new Set()) {
     const d = fajly.shablon; const gde = `dni-shablon/${key}.yaml`;
     obshchee(gde, d); pervoe(gde, d);
     for (const p of GLAVNYE) { const t = vzyat(d, p); if (t != null && !norm(t).includes(norm(z.title))) osh.push({ vid: 'б', gde: `${gde}:${p}`, m: `«${String(t).slice(0, 80)}» — нет названия v2 «${z.title}»` }); }
-    if (!z.istochnik_hranitelya) osh.push({ vid: 'б', gde: 'v2', m: `у ${key} нет istochnik_hranitelya — название не сверено с музеем-хранителем` });
+    if (!z.istochnik_hranitelya) osh.push({ vid: 'б', gde: 'v2', m: `у ${key} нет istochnik_hranitelya — название не сверено с музеем-хранителем (из nomer_istochnik его ставит python3 scripts/nomer-kartiny.py)` });
     else if (!JSON.stringify(d).includes(z.istochnik_hranitelya)) osh.push({ vid: 'б', gde, m: `нет ссылки на страницу хранителя ${z.istochnik_hranitelya}` });
     plyus(osh, 'г', gde, povtoryRazdelov(d, `${key} · «${z.title}»`));
   }

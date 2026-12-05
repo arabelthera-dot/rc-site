@@ -37,6 +37,7 @@ import { raskraskaDnya } from '../lib/raskraska.mjs';
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 // Связи — по карточкам дней (Р1016): название и художник дня — из его карточки, календарь музея — только у дня без карточки.
 import { kartochki } from '../lib/dni-shablon.mjs';
+import { podpisShablona, versiyaShablona } from '../lib/shablon-dnya.mjs';
 import { kalendarMesyac, kalendarCss } from '../lib/kalendar-mesyac.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
 import DenNaverh from '../components/den/DenNaverh.astro';
@@ -117,6 +118,7 @@ const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.m
 // подпись викторины и текст календаря — части шаблона, хоть и скопированы в карточку дня: русский вывод берёт их из строк.
 const itog0 = itogDnya(d.result, ballyZaIgru(d), true, lang.code);
 const itog = ru ? { ...itog0, note: s('iskResultNote') } : itog0;
+const VERSIYA_SHABLONA = versiyaShablona('iskusstvo');
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
 const dm2 = dveMinuty(d, { bez, code: lang.code });
@@ -129,7 +131,9 @@ const vsegoFaktov = faktyBloki.filter((b) => MESTA.includes(b.posle)).sort((a, b
   (b.udary ?? []).forEach((u, i) => nomerFakta.set(u, n + i + 1));
   return n + (b.udary ?? []).length;
 }, 0);
-const kal = ru ? { kicker: s('iskKalH2'), h2: s('iskKalVybor'), intro: s('iskKalIntro') } : (d.kalendar ?? { h2: s('iskKalH2'), intro: s('iskKalIntro') });
+// Подписи шаблона — одна версия на все дни (Р1035): src/lib/shablon-dnya.mjs, карточка их не задаёт
+const pd = (put: string) => podpisShablona('iskusstvo', d, put, s, ru);
+const kal = { kicker: pd('kalendar.kicker'), h2: pd('kalendar.h2'), intro: pd('kalendar.intro') };
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
 // Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
 const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
@@ -197,6 +201,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="rc-shablon" content={`iskusstvo@${VERSIYA_SHABLONA}`}>
 <title>{title}</title>
 <link rel="stylesheet" href={K + 'assets/rc-dizayn.css'}>
 <link rel="stylesheet" href={K + 'assets/fonts.css'}>
@@ -281,12 +286,12 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </div></section>)}
 {d.zum && (<section class="block" id="zoom">
   <div class="wrap">
-    {d.zum.kicker && <div class="kicker">{d.zum.kicker}</div>}
+    <div class="kicker">{pd('zum.kicker')}</div>
     <h2>{d.zum.h2}</h2>
     {d.zum.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.zum.intro} /></p>}
     <p><button class="btn ghost" id="zfs" type="button" hidden>{s('iskZumVesEkran')}</button></p>
     {dt && <p><button class="btn gold" id="gstart" type="button">{s('iskNaydiDetal').replace('{n}', dt.celi.length).replace('{s}', dt.sekund)}</button></p>}
-    {dt && <p id="gceli" style="color:var(--muted);max-width:62ch">{s('iskNaydiDetalCeli').replace('{spisok}', dt.celi.map((c) => c.n).join(', '))}</p>}
+    {dt && <p id="gceli" style="color:var(--muted);max-width:62ch">{s('iskNaydiDetalCeli').replace('{t}', String(d.zum.sparks?.length ?? 0)).replace('{n}', String(dt.celi.length)).replace('{spisok}', dt.celi.map((c) => c.n).join(', '))}</p>}
     {dt && <p id="gres" style="color:var(--muted);max-width:62ch" hidden></p>}
   </div>
 </section>)}
@@ -384,7 +389,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div id="pazl-itog" hidden><h3 style="color:var(--gold)">✦ {pz.t}</h3><p><Fragment set:html={pz.d} /></p></div>
 </div></section>)}
 {por && (<section class="block" id="poryadok"><div class="wrap">
-  {por.kicker && <div class="kicker">{por.kicker}</div>}
+  <div class="kicker">{pd('poryadok.kicker')}</div>
   <h2>{por.h2}</h2>
   {por.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={por.lead} /></p>}
   <p class="por-podskazka" style="color:var(--muted);font-size:14px">{s('iskPoryadokPodskazka')}</p>
@@ -394,7 +399,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
 </div></section>)}
 {km && (<section class="block" id="kompoziciya"><div class="wrap">
-  <div class="kicker">{km.kicker || s('iskKompoziciya')}</div>
+  <div class="kicker">{pd('kompoziciya.kicker')}</div>
   <h2>{km.h2}</h2>
   {km.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={km.lead} /></p>}
   <div class="km-sloi" role="group" aria-label={s('iskSloiSkhemy')}>{km.sloi.map((s, i) => <button type="button" class="btn ghost" aria-pressed="false" aria-controls={`km-t-${i}`} data-sloy={i}>{s.n}</button>)}</div>
@@ -455,7 +460,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">
-    <div class="kicker">{ru ? s('iskQuizKicker') : d.quiz.kicker}</div>
+    <div class="kicker">{pd('quiz.kicker')}</div>
     <h2>{d.quiz.h2}</h2>
     <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.quiz.intro} /></p>
     <div id="quizBox"></div>
@@ -465,7 +470,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {!bez && <section class="block" id="result">
   <div class="wrap">
-    {d.result.kicker && <div class="kicker">{d.result.kicker}</div>}
+    <div class="kicker">{pd('result.kicker')}</div>
     <h2 style="margin-bottom:6px">{d.result.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={itog.intro} /></p>
     <div class="day-result">

@@ -104,6 +104,8 @@ class Dist:
             return f.read()
 
     def fajl(self, put):
+        if put.startswith('http'):  # медиа на своём поддомене (Р266) в dist не лежит
+            return Zhivoj(SAJT).fajl(put)
         p = os.path.join(self.koren, urllib.parse.unquote(put).lstrip('/'))
         if not os.path.isfile(p):
             return None
@@ -111,6 +113,8 @@ class Dist:
             return f.read()
 
     def est(self, put):
+        if put.startswith('http'):
+            return Zhivoj(SAJT).est(put)
         return os.path.isfile(os.path.join(self.koren, urllib.parse.unquote(put).lstrip('/')))
 
     def reestr(self):
@@ -124,7 +128,7 @@ class Zhivoj:
         self.kesh = {}
 
     def _get(self, put, metod='GET'):
-        u = self.sajt + urllib.parse.quote(put, safe='/%:?=&')
+        u = put if put.startswith('http') else self.sajt + urllib.parse.quote(put, safe='/%:?=&')
         for popytka in range(3):
             try:
                 r = urllib.request.urlopen(urllib.request.Request(u, method=metod, headers={'User-Agent': 'rc-gotovnost'}),
@@ -174,10 +178,13 @@ def baza(s, slug, d):
 
 
 def kak_put(src, b):
-    """Адрес картинки/файла на странице → путь своего сайта; чужой адрес → None."""
+    """Адрес картинки/файла на странице → путь своего сайта; свой поддомен (media., Р266) — полный адрес;
+    чужой адрес → None."""
     u = urllib.parse.urlsplit(urllib.parse.urljoin(SAJT + b, src))
     if u.netloc and not u.netloc.endswith('russian-civilization.ru'):
         return None
+    if u.netloc and u.netloc != urllib.parse.urlsplit(SAJT).netloc:
+        return urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, '', ''))
     return u.path
 
 
