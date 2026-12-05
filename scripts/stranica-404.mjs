@@ -5,7 +5,7 @@
 // Как в мире: 404 на каждый язык — Hugo; машинный перевод с пометкой — Weblate
 // (https://docs.weblate.org/en/latest/admin/machine.html).
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { nllb } from './nllb.mjs';
 import { yazyki, poUmolchaniyu } from '../src/lib/yazyki.mjs';
 import { PAPKA, OBOLOCHKA, chitatFayl } from '../src/lib/stranica-404.mjs';
 
@@ -20,7 +20,7 @@ const zadachi = kody.map((code) => {
 const vPerevodchik = zadachi.filter((z) => z.kluchi.length)
   .map((z) => ({ code: kodPerevodchika(z.code), teksty: z.kluchi.map((k) => OBOLOCHKA[k]) }));
 const gotovo = vPerevodchik.length
-  ? JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString())
+  ? nllb(vPerevodchik)
   : {};
 
 fs.mkdirSync(PAPKA, { recursive: true });
