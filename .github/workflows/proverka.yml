@@ -101,6 +101,13 @@ jobs:
       - name: innerhtml-opis — новые небезопасные вставки HTML
         timeout-minutes: 1
         run: node scripts/innerhtml-opis.mjs
+      # Реестр выключателей (Р1035 пп.10–11, 05.12.2026): VKL_* в коде и vars.X в процессах = data/reestry/vyklyuchateli.json,
+      # комментарий не спорит со значением, нет «vars.X != '0'» без запасного значения; просрочка срока — в сводку. Откат — удалить этот шаг.
+      - name: reestr-vyklyuchateley — выключатели и vars.X по реестру
+        timeout-minutes: 1
+        env:
+          VARS_JSON: ${{ toJSON(vars) }}
+        run: node scripts/reestr-vyklyuchateley.mjs
       # Ключи и пароли в коммитах заявки (п.502 плана, Р745, 10.11.2026): gitleaks — только коммиты сверх main.
       # Как в мире — https://github.com/gitleaks/gitleaks#docker. Откат — удалить этот шаг.
       - name: gitleaks — ключей в коммитах заявки нет

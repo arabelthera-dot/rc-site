@@ -42,7 +42,7 @@ const dir = fs.mkdtempSync('/tmp/subtitry-');
 fs.writeFileSync(`${dir}/day-t.vtt`, ru);
 fs.writeFileSync(`${dir}/day-t.en.vtt`, sobratVtt(stroki, 'en', otpechatok(ru)));
 const yazyki = [{ code: 'ru', name: 'Русский' }, { code: 'en', name: 'English' }, { code: 'de', name: 'Deutsch' }];
-assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'iskusstvo'), []);
+assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'iskusstvo', false), []);
 assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'iskusstvo', true), [{ code: 'en', name: 'English', src: '/v/day-t.en.vtt?v=2' }]);
 assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'drugoy', true), []);
 fs.writeFileSync(`${dir}/day-t.vtt`, ru.replace('бочку', 'сани'));
