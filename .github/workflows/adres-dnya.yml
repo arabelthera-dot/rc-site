@@ -126,7 +126,12 @@ jobs:
             sha=$(git rev-parse HEAD)
             zapros="repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$sha&event=pull_request"
             ok=
+            # Р1032 п.4: одобрять в сбой GitHub бесполезно (02.12 — major outage Actions больше 2 часов). githubstatus
+            # (https://www.githubstatus.com/api) major/critical — ждать до 10 минут; не прошёл — не одобрять, сказать один раз.
+            sboj=; for t in $(seq 20); do sboj=$(curl -fsS -m 10 https://www.githubstatus.com/api/v2/status.json | jq -r .status.indicator | grep -xE 'major|critical' || true); [ -z "$sboj" ] && break; sleep 30; done
+            [ -z "$sboj" ] || echo "::warning::GitHub в сбое ($sboj, githubstatus.com) — проверки заявки #$nomer не одобрены, одобрить после сбоя"
             for i in $(seq 1 12); do
+              [ -n "$sboj" ] && break
               vsego=$(gh api "$zapros" -q '.total_count')
               zhdut=$(gh api "$zapros" -q '.workflow_runs[] | select(.conclusion=="action_required") | .id')
               for id in $zhdut; do gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve"; done
