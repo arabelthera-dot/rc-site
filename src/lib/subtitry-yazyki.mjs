@@ -8,8 +8,8 @@
 // Как в мире: WebVTT — https://www.w3.org/TR/webvtt1/ ; дорожка на язык — https://developer.mozilla.org/en-US/docs/Web/HTML/Element/track ;
 // 42 знака в строке — правило стиля субтитров Netflix (ссылка в заявке №2006, раздел «Как это делают в мире»);
 // перевод предложениями с раскладкой по времени — https://github.com/SubtitleEdit/subtitleedit (автоперевод: строки сливаются в предложения и снова делятся).
-// Выключено (Р909: новое — под выключенным флагом): VKL_SUBTITRY_YAZYKI = false — файлы переводов делаются, на странице
-// остаётся одна русская дорожка. Включает Джарвис после проверки 01-01 и 01-02. Откат — удалить этот файл и вызов в rolik-ryadom.mjs.
+// Флаг VKL_SUBTITRY_YAZYKI включён 30.11 заявкой №2011 (Р909: сначала был под выключенным флагом), состояние — data/vyklyuchateli.json.
+// Откат — VKL_SUBTITRY_YAZYKI = false и та же строка в реестре: на странице остаётся одна русская дорожка.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
