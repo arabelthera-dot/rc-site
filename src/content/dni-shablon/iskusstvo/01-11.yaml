@@ -1,5 +1,6 @@
 muzei: iskusstvo
 key: 01-11
+adres: den
 head:
   title: «Шутники. Гостиный двор в Москве» · Илларион Прянишников — Музей русского искусства
   description: '«Шутники» Иллариона Прянишникова: купцы в Гостином дворе заставляют старого чиновника плясать на потеху. Эскиз и картина, лампадка в углу, медаль Академии и споры критики. История, факты, игра и викторина.'
@@ -165,6 +166,16 @@ daynav:
   label: Викторина
 - id: calendar
   label: Календарь
+video:
+  h2: История в 50 секунд
+  klyuch: iskusstvo/11jan-pryanishnikov
+  format: horizontal
+  pole: iskusstvo/11jan-pryanishnikov:horizontal.sec
+  suffix: сек
+  badge: 50 сек
+  poster: video/day-11jan-pryanishnikov-poster.jpg
+  mp4: video/day-11jan-pryanishnikov.mp4
+  note: "Закадровый текст озвучен синтезом речи."
 story:
   kicker: История
   h2: Потеха в торговых рядах
