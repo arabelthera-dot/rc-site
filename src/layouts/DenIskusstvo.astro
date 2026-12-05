@@ -79,7 +79,7 @@ const uch = uchitelyuOn() ? uchitelyuDnya(d, lang.code) : null;
 const sled = lichnyySledOn();
 // Р928 п.8: «Моя коллекция» — кнопкой у героя, ведёт к блоку «Где увидеть вживую» (там отметка и список), если блок есть.
 const kolVid = sled && Boolean(vzhivuyuHtml(d));
-const rolik = rolikRyadom(d.video, d.muzei);
+const rolik = rolikRyadom(d.video, d.muzei, lang.code);
 // Не русская страница — имя и девиз музея из словаря (muzeyImya-/muzeyDeviz-<музей>), нет перевода — как в museums.json.
 const muzeyName = (lang.code !== 'ru' && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
 const DEVIZ = (lang.code !== 'ru' && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru || museum.promise_ru;
@@ -597,7 +597,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <script is:inline type="text/plain" data-pozzhe={POZZHE.kal} src={K + 'assets/museum-return.js'} data-museum={d.muzei} data-day={d.key}></script>
 <script is:inline defer src={K + 'assets/analytics.js'}></script>
 
-{d.audioguide && <script is:inline set:html={`window.MUSEUM_AUDIOGUIDE=${JSON.stringify(audiogidDnya(d), null, 2).replace(/</g, '\\u003c')};`}></script>}
+{d.audioguide && <script is:inline set:html={`window.MUSEUM_AUDIOGUIDE=${JSON.stringify(audiogidDnya(d, lang.code), null, 2).replace(/</g, '\\u003c')};`}></script>}
 {d.video && <script is:inline type="text/plain" data-pozzhe="#video" set:html={`[].forEach.call(document.querySelectorAll('#video video[data-poster]'),function(v){if(!v.getAttribute('poster'))v.setAttribute('poster',v.getAttribute('data-poster'));});`}></script>}
 {d.video && <script is:inline type="text/plain" data-pozzhe="#video" src={K + 'assets/museum-video.js'}></script>}
 {d.audioguide && <script is:inline src={K + 'assets/museum-audioguide.js'}></script>}
