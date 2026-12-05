@@ -2,7 +2,7 @@
 # Одобрить ждущие проверки заявок бота — одна общая часть вместо пяти копий (Р1035, пп.7+15 описи 05.12.2026).
 # Было: adres-dnya, perevod, rolik-na-sait, subtitry-perevod, vetki-svezhie — у каждого свой цикл «одобрить, 10 с, опрос».
 # Зачем: пуш ветки ключом конвейера (github.token) даёт прогоны заявки в «ждёт одобрения» (action_required).
-# Корень — ключ: пуш и заявка ключом приложения (vars.RC_APP_ID) ждущих не дают, тогда здесь три тихих опроса и выход.
+# Корень — ключ: пуш и заявка ключом приложения (vars.RC_APP_CLIENT_ID) ждущих не дают, тогда здесь три тихих опроса и выход.
 # Запуск: bash scripts/odobrit-proverki.sh <заявка>[@<sha>] …   (sha нет — берётся головной коммит заявки)
 # Нужно: GH_TOKEN с правом actions:write; репо — GH_REPO или GITHUB_REPOSITORY. Всегда выход 0, беда — ::warning::.
 # Новая копия «actions/runs/…/approve» в .github/workflows/ — красный pre-commit (хук odno-odobrenie).

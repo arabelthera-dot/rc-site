@@ -111,12 +111,21 @@ jobs:
       FAYLY: ${{ needs.plan.outputs.fayly }}
       PAPKI: ${{ needs.plan.outputs.papki }}
     steps:
+      # Р1035 пп.7+15: ключ приложения rc-konveyer — пуш, заявка и слияние от него запускают проверки без одобрения.
+      # Нет переменной RC_APP_CLIENT_ID — шаг спит, ключи как были (SLIYANIE_TOKEN, github.token).
+      - id: prilozhenie
+        if: vars.RC_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RC_APP_KEY }}
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: |
             /scripts/
             /src/
           sparse-checkout-cone-mode: false
+          token: ${{ steps.prilozhenie.outputs.token || github.token }}
       - run: git sparse-checkout add $PAPKI
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -125,7 +134,9 @@ jobs:
         with:
           pattern: subtitry-*
           path: sobrano
-      - run: |
+      - env:
+          SLIYANIE_TOKEN: ${{ steps.prilozhenie.outputs.token || secrets.SLIYANIE_TOKEN || github.token }}
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git config push.negotiate true
