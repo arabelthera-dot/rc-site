@@ -1,6 +1,30 @@
 muzei: iskusstvo
 key: 01-18
 adres: den
+istochniki: [{"id":"rusmuseumvrm","baza":"sajt-organizacii","nazvanie":"Виртуальный Русский музей · «Крещение», ДРЖ-1891","ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php"},{"id":"rusmuseumvrm-2","baza":"sajt-organizacii","nazvanie":"Виртуальный Русский музей · «Крещение», ДРЖ-3172","ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-3172/index.php"},{"id":"icons-pstgu","baza":"sajt-organizacii","nazvanie":"ПСТГУ, «Древнерусская иконопись» · «Богоявление»","ssylka":"https://icons.pstgu.ru/icon/2818"},{"id":"icon-art-info","baza":"sajt-organizacii","nazvanie":"Иконы и иконописцы · В. Н. Лазарев, «Андрей Рублев и его школа»","ssylka":"https://www.icon-art.info/book_contents.php?book_id=112&chap=2&ch_l2=2"},{"id":"icon-art-info-2","baza":"sajt-organizacii","nazvanie":"Иконы и иконописцы · праздничный ряд Кашинского чина","ssylka":"https://www.icon-art.info/group.php?lng=ru&grp_id=31"},{"id":"icon-art-info-3","baza":"sajt-organizacii","nazvanie":"Иконы и иконописцы · «Крещение»","ssylka":"https://www.icon-art.info/masterpiece.php?mst_id=1487"},{"id":"tbfond","baza":"sajt-organizacii","nazvanie":"Фонд «Во имя святого Михаила Тверского» · Воскресенский собор, Кашин","ssylka":"https://tbfond.ru/voskresenskij-kafedralnyj-sobor-g-kashin/"},{"id":"pravenc","baza":"sajt-organizacii","nazvanie":"Православная энциклопедия · Г. В. Попов, «Кашинский чин»","ssylka":"https://www.pravenc.ru/text/1683971.html"},{"id":"tvereparhia","baza":"sajt-organizacii","nazvanie":"Тверская епархия · «Краткая история Спаса Златоверхого»","ssylka":"https://tvereparhia.ru/news/kratkaja-istorija-spasa-zlatoverhogo-fakty-izvestnye-i-maloizvestnye/"},{"id":"icon-art-info-4","baza":"sajt-organizacii","nazvanie":"Иконы и иконописцы · «Живопись древней Твери», 1974","ssylka":"https://www.icon-art.info/book_contents.php?lng=ru&book_id=141"},{"id":"icon-art-info-5","baza":"sajt-organizacii","nazvanie":"Иконы и иконописцы · В. Н. Лазарев, глава «Тверь»","ssylka":"https://www.icon-art.info/book_contents.php?book_id=7&ch_l2=4&chap=9"}]
+nomer_dnya: "iskusstvo-0118-kreshchenie-tver"
+god_pokaza: 2027
+citaty: []
+podskazki_igry: "net"
+togda_sejchas: "net"
+skvoznye_linii: "net"
+predmet_3d: "net"
+panorama_360: "net"
+staraya_karta: "net"
+marshrut: "net"
+data_sobytiya: "1449-01-18"
+data_uslovnaya: "Дата условная: икона датирована второй четвертью — серединой XV века, точного года нет; 18 января — Крещенский сочельник, день календаря музея."
+chto_sluchilos: "Тверской иконописец написал «Крещение» для праздничного ряда иконостаса — Кашинского чина."
+god: 1449
+god_tochnost: "vek"
+ves: "glavnoe"
+tyazhelaya_tema: "net"
+velichina_chislo: 103
+velichina_edinica: "см"
+velichina_chto: "высота доски тверского «Крещения» — 103 сантиметра"
+etiketka_oblozhki: ["«Крещение», из праздничного чина. Тверь, вторая четверть — середина XV века","Дерево, левкас, темпера, 103 × 81,5 см"]
+slovar: ["tema:ikona"]
+mesto_sobytiya: {"nazvanie":"Тверь","shirota":56.8587,"dolgota":35.9176}
 head:
   title: «Крещение» · Кашинский чин — Музей русского искусства
   description: '«Крещение» из праздничного чина, Тверь, вторая четверть — середина XV века: Иоанн у Иордана, ангелы, горки и луч с неба на доске высотой в метр. Государственный Русский музей.'
@@ -36,6 +60,17 @@ oblozhka:
   width: 915
   height: 1200
   hint: Икона · XV век
+  podpis_kogda: "вторая четверть — середина XV века"
+  podpis_gde: "Тверь"
+  podpis_chto: "«Крещение», из праздничного чина"
+  hranitel: "Государственный Русский музей"
+  nomer_snimka: "net"
+  nomer_predmeta: "ДРЖ-1891"
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php","anonim":true,"god_sozdaniya":"вторая четверть — середина XV века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-1891","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-1891"}
+  podlinnik: {"gde":"net","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php"}
 zum:
   src: /muzei/iskusstvo/img/01-18-kreshchenie-tver-xv.jpg
   width: 915
@@ -154,7 +189,7 @@ lead:
   privyazka: 'Сегодня Крещенский сочельник, вечер накануне праздника. На иконе дня этот праздник показан целиком — от реки до неба.'
   kto: тверской иконописец XV века
   h1: «Крещение»
-  hook: Иоанн касается головы Христа, стоящего в Иордане, — всю историю Крещения тверской мастер уместил на одной доске высотой в метр.
+  hook: "Иоанн касается головы Христа, стоящего в Иордане, а с неба на луче спускается голубь: вся история Крещения на одной доске тверского мастера"
 stamp:
 - v: 103 × 81,5
   k: размер доски, см
@@ -200,6 +235,21 @@ fakty:
       credit: '«Крещение», Тихвин. Середина XVI века. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
       width: 936
       height: 1200
+      podpis_kogda: "середина XVI века"
+      podpis_gde: "Тихвин"
+      podpis_chto: "«Крещение», из праздничного чина Успенского собора Большого Тихвинского монастыря"
+      nomer_snimka: "net"
+      nomer_predmeta: "ДРЖ-3172"
+      glavnoe_na_kartinke: "net"
+      svyashchennoe: true
+      vid: "kartina"
+      prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-3172/index.php","anonim":true,"god_sozdaniya":"середина XVI века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-3172","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-3172"}
+      podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-3172/index.php"}
+      hranitel: "Государственный Русский музей"
+    istochnik: "rusmuseumvrm"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f01"
   - summary: 'Здесь всё рифмуется: склонился Креститель — и склонились горы'
     det:
     - «Изображению склоняющегося над Иисусом Христом Иоанна Крестителя (слева) и группе из четырех ангелов с покровенными руками (справа) вторят две горки, расположенные по сторонам композиции». Руки ангелов скрыты под тканью одежд.
@@ -218,6 +268,21 @@ fakty:
       credit: '«Крещение», фрагмент. Тверь, вторая четверть — середина XV века. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
       width: 686
       height: 924
+      podpis_kogda: "вторая четверть — середина XV века"
+      podpis_gde: "Тверь"
+      podpis_chto: "«Крещение», фрагмент: Креститель, Христос в водах Иордана и ангелы"
+      nomer_snimka: "net"
+      nomer_predmeta: "ДРЖ-1891"
+      glavnoe_na_kartinke: "net"
+      svyashchennoe: true
+      vid: "kartina"
+      prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php","anonim":true,"god_sozdaniya":"вторая четверть — середина XV века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-1891","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-1891"}
+      podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php"}
+      hranitel: "Государственный Русский музей"
+    istochnik: "rusmuseumvrm"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f02"
   - summary: Тверской мастер взял образец из московского Кремля — из иконостаса, связанного с Рублёвым
     det:
     - «Лаконичное композиционное решение памятника из Твери восходит к аналогичной иконе из Благовещенского собора Московского Кремля». В кремлёвском «Крещении» «Креститель и ангелы также изображены склоненными перед Христом». Иконы этой группы Благовещенского иконостаса В. Н. Лазарев приписал Андрею Рублёву.
@@ -236,6 +301,21 @@ fakty:
       credit: 'Андрей Рублёв и мастерская. «Крещение», около 1408. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
       width: 905
       height: 1200
+      podpis_kogda: "около 1408"
+      podpis_gde: "Москва"
+      podpis_chto: "Андрей Рублёв и мастерская, «Крещение»"
+      nomer_snimka: "net"
+      nomer_predmeta: "ДРЖ-2098"
+      glavnoe_na_kartinke: "net"
+      svyashchennoe: true
+      vid: "kartina"
+      prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2098/index.php","anonim":false,"god_sozdaniya":"около 1408","otkuda":"Виртуальный Русский музей · карточка ДРЖ-2098","baza":"rusmuseum","avtor":"Андрей Рублёв и мастерская","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-2098"}
+      podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2098/index.php"}
+      hranitel: "Государственный Русский музей"
+    istochnik: "rusmuseumvrm"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f03"
   - summary: Одна и та же икона — «яркая» в 1963 году и «приглушённая» сегодня
     det:
     - 'В каталоге Антоновой и Мнёвой 1963 года о праздничных иконах этого чина сказано: «Колорит яркий. В нем преобладают краски густо-голубые, голубые». Нынешняя карточка Русского музея пишет о «приглушенных тонах», которые придают композиции «особую гармонию и умиротворенность».'
@@ -245,6 +325,10 @@ fakty:
     href: https://www.icon-art.info/group.php?lng=ru&grp_id=31
     pometka: два источника
     n: 4
+    istochnik: "icon-art-info-2"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f04"
   - summary: Икона выше метра — и это лишь одна клетка девятиметровой стены
     det:
     - 'Размер доски — 103 × 81,5 см: дерево, паволока, левкас, темпера. Она стояла в праздничном ряду иконостаса Воскресенского собора в Кашине. «Главным его украшением стал девятиметровый иконостас, так называемый Кашинский чин, значительная часть которого ныне утрачена».'
@@ -254,6 +338,10 @@ fakty:
     href: https://tbfond.ru/voskresenskij-kafedralnyj-sobor-g-kashin/
     pometka: два источника
     n: 5
+    istochnik: "tbfond"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f05"
   - summary: Живопись XV века освобождали из-под поздних слоёв почти сорок лет
     det:
     - Икону раскрывали в два приёма. Частичное раскрытие в 1937 году сделала А. Н. Суворова, полное — С. И. Голубев. Только после этого «Крещение» показало свою авторскую живопись.
@@ -263,6 +351,10 @@ fakty:
     href: https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php
     pometka: один источник
     n: 6
+    istochnik: "rusmuseumvrm"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f06"
   - summary: Это не лучшая рука чина — но самая важная икона для науки
     det:
     - 'Ведущий мастер Кашинского чина написал «Рождество Христово», «Сретение», «Воскрешение Лазаря» и «Вход Господень в Иерусалим» — «Крещения» в его списке нет. И всё же «Наиболее важна для полноценного стилистического и технико-технологического исследования К. ч. икона «Крещение» (ГРМ)»: именно по ней изучают весь ансамбль.'
@@ -281,6 +373,21 @@ fakty:
       credit: '«Воскрешение Лазаря». Тверь, середина XV века. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
       width: 916
       height: 1200
+      podpis_kogda: "середина XV века"
+      podpis_gde: "Тверь"
+      podpis_chto: "«Воскрешение Лазаря», из праздничного чина"
+      nomer_snimka: "net"
+      nomer_predmeta: "ДРЖ-2723"
+      glavnoe_na_kartinke: "net"
+      svyashchennoe: true
+      vid: "kartina"
+      prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2723/index.php","anonim":true,"god_sozdaniya":"середина XV века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-2723","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-2723"}
+      podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2723/index.php"}
+      hranitel: "Государственный Русский музей"
+    istochnik: "pravenc"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f07"
   - summary: Второй по значению древнерусский иконостас после Троице-Сергиевой лавры
     det:
     - Кашинский чин — «выдающийся, частично сохранившийся ансамбль икон тверского происхождения 2-й четв.- сер. XV в.». Он состоял из пророческого, деисусного и праздничного рядов. «В ряду сохранившихся комплексов он следует за иконостасом Троицкого собора Троице-Сергиевой лавры».
@@ -290,6 +397,10 @@ fakty:
     href: https://www.pravenc.ru/text/1683971.html
     pometka: один источник
     n: 8
+    istochnik: "pravenc"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f08"
   - summary: 'Иконостас родился из пепелища: его писали после пожара, в котором сгорела вся Тверь'
     det:
     - Ансамбль «создан в Твери после пожара 1449 г., когда погорел весь город». Это время великого князя Бориса Александровича Тверского (1425–1461). Город, только что выгоревший дотла, заказал иконостас, который историки ставят вторым на Руси.
@@ -299,6 +410,10 @@ fakty:
     href: https://www.pravenc.ru/text/1683971.html
     pometka: один источник
     n: 9
+    istochnik: "pravenc"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f09"
   - summary: Икона написана для собора, где венчались тверские князья — первого каменного храма Северо-Восточной Руси после нашествия
     det:
     - Спасо-Преображенский собор Твери заложил в 1285 году князь Михаил Ярославич — это первая каменная церковь Северо-Восточной Руси после монголо-татарского нашествия. «В конце XIV в. купол был покрыт золотом, после чего собор стал именоваться «Спасом Златоверхим»». Он «стал традиционным местом венчания тверских правителей».
@@ -308,6 +423,10 @@ fakty:
     href: https://tvereparhia.ru/news/kratkaja-istorija-spasa-zlatoverhogo-fakty-izvestnye-i-maloizvestnye/
     pometka: один источник
     n: 10
+    istochnik: "tvereparhia"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f10"
 - id: fakty-dnya
   kicker: Ещё пять фактов
   h2: Как икона пережила свой собор
@@ -321,6 +440,10 @@ fakty:
     href: https://tvereparhia.ru/news/kratkaja-istorija-spasa-zlatoverhogo-fakty-izvestnye-i-maloizvestnye/
     pometka: два источника
     n: 11
+    istochnik: "tvereparhia"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f11"
   - summary: Икону нашла экспедиция 1919 года, а до музея она добиралась пятнадцать лет
     det:
     - Иконостас в Кашине обнаружила в 1919 году экспедиция музейного отдела Наркомпроса. Праздничные иконы «Вывезены экспедицией музейного отдела Наркомпроса РСФСР в 1926 году». «Крещение» поступило в Русский музей из Центральных государственных реставрационных мастерских в 1934 году.
@@ -330,6 +453,10 @@ fakty:
     href: https://www.icon-art.info/group.php?lng=ru&grp_id=31
     pometka: два источника
     n: 12
+    istochnik: "icon-art-info-2"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f12"
   - summary: 'Праздничный ряд разрезан между двумя столицами: четыре иконы в Москве, три в Петербурге'
     det:
     - Из праздничного ряда известны семь икон. В Государственной Третьяковской галерее — «Рождество Христово», «Вход в Иерусалим», «Вознесение» и «Сошествие Святого Духа». В Государственном Русском музее — «Сретение», «Крещение» и «Воскрешение Лазаря».
@@ -339,6 +466,10 @@ fakty:
     href: https://www.icon-art.info/group.php?lng=ru&grp_id=31
     pometka: один источник
     n: 13
+    istochnik: "icon-art-info-2"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f13"
   - summary: Тверской иконостас писали вместе с москвичами — в разгар соперничества Твери и Москвы
     det:
     - «Тверское княжество успешно соперничало с Москвой в политическом отношении, как и Москва, претендовало на первенствующее положение». При этом Кашинский чин создавали при участии московских мастеров. Но «Политические претензии тверских князей не оправдались, и они проиграли в тяжелой борьбе с московскими князьями».
@@ -348,6 +479,10 @@ fakty:
     href: https://www.icon-art.info/book_contents.php?lng=ru&book_id=141
     pometka: два источника
     n: 14
+    istochnik: "icon-art-info-4"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f14"
   - summary: Тверскую икону узнают по «вибрирующей» краске и прерывистой линии
     det:
     - 'Лазарев выделил приметы Твери: «особая разреженность композиций, наложение жидкой краски в виде прозрачного, как бы вибрирующего слоя, преобладание прерывающейся волнистой линии». Мастерам Кашинского чина свойственна «выразительная, своего рода скорописная манера». И только «Крещение» роднит с Москвой: «Лишь в "Крещении" да в архитектурной кулисе "Сретения" можно отметить определенную иконографическую близость к иконам» Благовещенского собора.'
@@ -357,6 +492,10 @@ fakty:
     href: https://www.icon-art.info/book_contents.php?book_id=7&ch_l2=4&chap=9
     pometka: два источника
     n: 15
+    istochnik: "icon-art-info-5"
+    dlya_voprosa: false
+    sravnenie: "net"
+    id: "f15"
 razdely:
 - posle: story
   html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея</div>\n    <h2>Крещение в Русском музее — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Два ряда икон из Государственного Русского музея. В первом — тверская доска крупным планом и её соседи по иконостасу Спасо-Преображенского собора в Твери. Во втором — то же событие у других русских мастеров.</p>\n    <h3>Тот же тверской иконостас</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-kreshchenie-tver-xv-fragment.jpg\" width=\"686\" height=\"924\" loading=\"lazy\" decoding=\"async\" alt=\"Иоанн в светлом плаще склонился над Христом, стоящим в синей воде; справа — ангелы в красных и зелёных одеждах.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Крещение»</b>, вторая четверть — середина XV века<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-voskreshenie-lazarya-tver-xv.jpg\" width=\"916\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Христос в синем плаще протягивает руку к пещере, где стоит Лазарь в белых пеленах; вокруг толпа, внизу склонились две женщины.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2723/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Воскрешение Лазаря»</b>, середина XV века<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-arhangel-gavriil-tver-xv.jpg\" width=\"574\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Ангел в полный рост в зелёном плаще поверх синей одежды склонил голову влево; в руке у него прозрачная сфера и тонкий жезл, за спиной — рыжие крылья.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_1955/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Архангел Гавриил»</b>, из деисусного чина, середина XV века<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-arhangel-mihail-tver-xv.jpg\" width=\"588\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Ангел в полный рост в красном плаще поверх синей одежды повернулся вправо; в руках у него сфера и тонкий жезл, за спиной — светлые крылья.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2111/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Архангел Михаил»</b>, из деисусного чина, середина XV века<br><span>Государственный Русский музей</span></figcaption></figure>\n    </div>\n    <h3>Крещение у других мастеров</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-kreshchenie-rublev-1408.jpg\" width=\"905\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Креститель на скалистом берегу касается головы Христа, стоящего в синей воде; справа склонились ангелы с золотыми нимбами.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2098/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Крещение»</b>, около 1408<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-kreshchenie-tikhvin-xvi.jpg\" width=\"936\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Христос стоит в тёмной воде между светлыми горами, слева Креститель, справа три ангела; сверху спускается тонкий луч.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-3172/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Крещение»</b>, середина XVI века<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-kreshchenie-master-mikhail.jpg\" width=\"1000\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Тёмная рамка, в центре Христос в голубой воде, слева склонился Креститель, справа ангелы; наверху в круге — фигура в сиянии.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1020/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Крещение (Богоявление)»</b>, конец XVI — начало XVII века<br><span>Государственный Русский музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-18-kreshchenie-oruzheynaya-palata.jpg\" width=\"917\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Маленькая икона Крещения в широком серебряном окладе с узором; в центре Христос в воде между горами.\" data-source=\"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-266/index.php\" data-license=\"общественное достояние (произведение XV–XVII века)\"><figcaption><b>«Крещение»</b>, 1650-е<br><span>Государственный Русский музей</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
@@ -418,6 +557,17 @@ figures:
   credit: '«Крещение», фрагмент. Тверь, вторая четверть — середина XV века. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
   width: 686
   height: 924
+  podpis_kogda: "вторая четверть — середина XV века"
+  podpis_gde: "Тверь"
+  podpis_chto: "«Крещение», фрагмент: Креститель, Христос в водах Иордана и ангелы"
+  nomer_snimka: "net"
+  nomer_predmeta: "ДРЖ-1891"
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php","anonim":true,"god_sozdaniya":"вторая четверть — середина XV века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-1891","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-1891"}
+  podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php"}
+  hranitel: "Государственный Русский музей"
 - src: /muzei/iskusstvo/img/01-18-voskreshenie-lazarya-tver-xv.jpg
   alt: Христос в синем плаще протягивает руку к пещере, где стоит Лазарь в белых пеленах; вокруг толпа, внизу склонились две женщины.
   data_source: https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2723/index.php
@@ -426,6 +576,17 @@ figures:
   credit: '«Воскрешение Лазаря». Тверь, середина XV века. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
   width: 916
   height: 1200
+  podpis_kogda: "середина XV века"
+  podpis_gde: "Тверь"
+  podpis_chto: "«Воскрешение Лазаря», из праздничного чина"
+  nomer_snimka: "net"
+  nomer_predmeta: "ДРЖ-2723"
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2723/index.php","anonim":true,"god_sozdaniya":"середина XV века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-2723","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-2723"}
+  podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2723/index.php"}
+  hranitel: "Государственный Русский музей"
 - src: /muzei/iskusstvo/img/01-18-kreshchenie-rublev-1408.jpg
   alt: Креститель на скалистом берегу касается головы Христа, стоящего в синей воде; справа склонились ангелы с золотыми нимбами.
   data_source: https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2098/index.php
@@ -434,6 +595,17 @@ figures:
   credit: 'Андрей Рублёв и мастерская. «Крещение», около 1408. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
   width: 905
   height: 1200
+  podpis_kogda: "около 1408"
+  podpis_gde: "Москва"
+  podpis_chto: "Андрей Рублёв и мастерская, «Крещение»"
+  nomer_snimka: "net"
+  nomer_predmeta: "ДРЖ-2098"
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2098/index.php","anonim":false,"god_sozdaniya":"около 1408","otkuda":"Виртуальный Русский музей · карточка ДРЖ-2098","baza":"rusmuseum","avtor":"Андрей Рублёв и мастерская","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-2098"}
+  podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2098/index.php"}
+  hranitel: "Государственный Русский музей"
 - src: /muzei/iskusstvo/img/01-18-kreshchenie-tikhvin-xvi.jpg
   alt: Христос стоит в тёмной воде между светлыми горами, слева Креститель, справа три ангела; сверху спускается тонкий луч.
   data_source: https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-3172/index.php
@@ -442,6 +614,17 @@ figures:
   credit: '«Крещение», Тихвин. Середина XVI века. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
   width: 936
   height: 1200
+  podpis_kogda: "середина XVI века"
+  podpis_gde: "Тихвин"
+  podpis_chto: "«Крещение», из праздничного чина Успенского собора Большого Тихвинского монастыря"
+  nomer_snimka: "net"
+  nomer_predmeta: "ДРЖ-3172"
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-3172/index.php","anonim":true,"god_sozdaniya":"середина XVI века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-3172","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-3172"}
+  podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-3172/index.php"}
+  hranitel: "Государственный Русский музей"
 - src: /muzei/iskusstvo/img/01-18-kreshchenie-master-mikhail.jpg
   alt: Тёмная рамка, в центре Христос в голубой воде, слева склонился Креститель, справа ангелы; наверху в круге — фигура в сиянии.
   data_source: https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1020/index.php
@@ -450,6 +633,17 @@ figures:
   credit: 'Мастер Михаил. «Крещение (Богоявление)», конец XVI — начало XVII века. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
   width: 1000
   height: 1200
+  podpis_kogda: "конец XVI — начало XVII века"
+  podpis_gde: "net"
+  podpis_chto: "Мастер Михаил (строгановская школа), «Крещение (Богоявление)»"
+  nomer_snimka: "net"
+  nomer_predmeta: "ДРЖ-1020"
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1020/index.php","anonim":false,"god_sozdaniya":"конец XVI — начало XVII века","otkuda":"Виртуальный Русский музей · карточка ДРЖ-1020","baza":"rusmuseum","avtor":"Мастер Михаил","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-1020"}
+  podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1020/index.php"}
+  hranitel: "Государственный Русский музей"
 - src: /muzei/iskusstvo/img/01-18-kreshchenie-oruzheynaya-palata.jpg
   alt: Маленькая икона Крещения в широком серебряном окладе с узором; в центре Христос в воде между горами.
   data_source: https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-266/index.php
@@ -458,6 +652,17 @@ figures:
   credit: '«Крещение» в серебряном окладе. Оружейная палата, 1650-е. Хранится: Государственный Русский музей. Права: общественное достояние (произведение XV–XVII века).'
   width: 917
   height: 1200
+  podpis_kogda: "1650-е"
+  podpis_gde: "Москва"
+  podpis_chto: "«Крещение» в серебряном окладе с эмалью, Оружейная палата"
+  nomer_snimka: "net"
+  nomer_predmeta: "ДРЖ-266"
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-266/index.php","anonim":true,"god_sozdaniya":"1650-е","otkuda":"Виртуальный Русский музей · карточка ДРЖ-266","baza":"rusmuseum","avtor":"net","pervaya_publikaciya":"Виртуальный Русский музей, инв. ДРЖ-266"}
+  podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-266/index.php"}
+  hranitel: "Государственный Русский музей"
 sources:
 - href: https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-1891/index.php
   title: Виртуальный Русский музей · «Крещение», ДРЖ-1891
