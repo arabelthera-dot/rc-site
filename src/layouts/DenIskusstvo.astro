@@ -175,7 +175,7 @@ const rsk = raskraskaDnya(d);
 const poza = pozaDnya(d);
 const pozaS = poza && { kadr: s('diPozaKadr'), netKamery: s('diPozaNetKamery'), gotovo: s('diPozaGotovo') };
 // Две дорожки и «Игровая комната» (src/lib/dorozhki.mjs) — пока только дни-образцы; ik — игры дня, null — слоя нет.
-const ik = dorozhkiOn(d) ? igryDnya(d, { rsk, g, bez, code: lang.code }) : null;
+const ik = dorozhkiOn(d) ? igryDnya(d, { rsk, g, bez, mo, poza, code: lang.code }) : null;
 const faktyIds = faktyBloki.map((b) => b.id).filter(Boolean);
 const dorR = ik && dorogaRebenka(d, ik, lang.code), dorV = ik && dorogaVzroslogo(d, faktyBloki.find((b) => !b.posle)?.id, lang.code);
 const minut = (n) => s('dorogaMinut').replace('{n}', n);

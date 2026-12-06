@@ -2,7 +2,7 @@
 // (стандарт искусства, 00-svod.md «Изменить 2» и «Изменить 3», альбом образцов п.40–41, Р1103).
 // Образцы: Rijksmuseum — маршруты по залу для семьи и детей (https://www.rijksmuseum.nl/en/families-and-children/family-route),
 // Louvre Kids — отдельный детский вход в те же залы (https://petitlouvre.louvre.fr/jeux-de-piste — «Petit Louvre»).
-// Всё машиной из полей дня, которые уже есть (zum, stavka, pazl, poryadok, kompoziciya, sravnenie, igra, quiz, fakty);
+// Всё машиной из полей дня, которые уже есть (zum, stavka, pazl, poryadok, kompoziciya, sravnenie, ohota za motivom, igra, raskraska, poza, quiz, fakty);
 // новых полей нет. Пока — только дни-образцы DNI; выключатель — PUBLIC_DOROZHKI=0.
 // Разметка — src/layouts/DenIskusstvo.astro (#doroga под кнопками первого экрана, #igrovaya перед играми);
 // вид и поведение — строками ниже, вставляются в страницу как у «Вспомни» (своих файлов в public/ нет).
@@ -13,15 +13,17 @@ export const dorozhkiOn = (d) => process.env.PUBLIC_DOROZHKI !== '0' && DNI.has(
 
 // Игры дня по порядку страницы; «Найди деталь» живёт в зуме у картины, ставка — перед историей (ответ — в ней, Р928),
 // поэтому в комнате у них плитка-ссылка, остальные игры стоят в самой комнате.
-export const igryDnya = (d, { rsk, g, bez, code = 'ru' } = {}) => [
+export const igryDnya = (d, { rsk, g, bez, mo, poza, code = 'ru' } = {}) => [
   d.zum?.detali?.celi?.length && { id: 'zoom', t: stroka(code, 'ikNaydiDetal'), p: stroka(code, 'ikUKartiny'), min: 3 },
   d.stavka?.vopros && { id: 'stavka', t: stroka(code, 'ikStavka'), p: stroka(code, 'ikPeredIstoriey'), min: 1 },
   d.pazl && { id: 'pazl', t: stroka(code, 'ikPazl'), min: 2 },
   d.poryadok && { id: 'poryadok', t: stroka(code, 'ikPoryadok'), min: 2 },
   d.kompoziciya && { id: 'kompoziciya', t: stroka(code, 'ikKompoziciya'), min: 2 },
   d.sravnenie && { id: 'sravnenie', t: stroka(code, 'ikSravnenie'), min: 2 },
+  mo && { id: 'motiv', t: stroka(code, 'moKicker'), min: 2 },
   g && { id: 'games', t: g.h2 || stroka(code, 'ikIgra'), min: 3 },
   rsk && { id: 'raskraska', t: stroka(code, 'ikRaskraska'), min: 3 },
+  poza && { id: 'poza', t: stroka(code, 'diPozaKicker'), min: 2 },
   !bez && d.quiz && { id: 'quiz', t: stroka(code, 'ikViktorina'), min: 2 },
 ].filter(Boolean);
 
@@ -63,7 +65,7 @@ export const dorozhkiCss = (faktyIds = []) => `
 .ik-plitki b{display:block;color:var(--gold)}
 .ik-plitki span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 /* зал комнаты — игры подряд за плитками, одной золотой линией слева */
-:is(#pazl,#poryadok,#kompoziciya,#shtorka,#sravnenie,#games,#raskraska,#quiz){border-left:3px solid rgba(201,168,76,.35)}
+:is(#pazl,#poryadok,#kompoziciya,#shtorka,#sravnenie,#games,#raskraska,#motiv,#poza,#quiz){border-left:3px solid rgba(201,168,76,.35)}
 html[data-doroga="rebenok"] .ik-plitki li:has(a[href="#stavka"]),
 html[data-doroga="rebenok"] :is(#dve-minuty,#stavka,#stavka-sverka,#story,#sudba,#kadry,#sources,#svyazi,#uchitelyu${faktyIds.map((id) => `,#${id}`).join('')}){display:none}
 `;
