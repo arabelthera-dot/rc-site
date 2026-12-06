@@ -76,7 +76,7 @@ const metka = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 // Остановки гида дня — по началам абзацев в mp3, с; строки yaml правятся на месте (кавычки и вид записи — как были).
 function ostanovki(muzei, den, nachala) {
   // гид на языке перевода (r1109, scripts/audiogid-yazyki.mjs) — день «ММ-ДД-<код>», остановки в его yaml, не в русской карточке
-  const yaz = /^\d\d-\d\d-([a-z]{2,3})$/.exec(den);
+  const yaz = /^\d\d-\d\d-([a-z]{2,3}(?:-[A-Za-z]+)?)$/.exec(den);
   const otn = yaz ? `src/data/audiogid-yazyki/${yaz[1]}/${muzei}/${den}.yaml` : `src/content/dni-shablon/${muzei}/${den}.yaml`;
   const f = path.join(KOREN, otn);
   if (!IMYA.test(muzei) || !(yaz || /^\d\d-\d\d$/.test(den)) || !fs.existsSync(f)) return `::warning::${muzei}/${den}: нет ${otn} — остановки гида не пересчитаны`;
