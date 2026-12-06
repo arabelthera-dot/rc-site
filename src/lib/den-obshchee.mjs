@@ -15,7 +15,7 @@ import { rasskazIzUtverzhdeno } from './rasskaz-iz-utverzhdeno.mjs';
 import { stroka } from './yazyki.mjs';
 import { izmerit, razmeryIzFajla } from './kartinki-fajly.mjs';
 import slovar from './slovar-dannye.mjs';
-import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva } from './proverki-kachestva.mjs';
+import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva, preduprezhdeniyaLicenziy } from './proverki-kachestva.mjs';
 import { zapolnitIzKartochek } from './kartiny.mjs';
 
 // Служебные подписи страницы (пункты меню, викторина, итог, аудиогид, ролик) — шаблоном из src/data/stroki/<код>.json (п. 54):
@@ -168,17 +168,23 @@ export function failPublic(muzei, src) {
 }
 export const AUDIO_MIN_SEK = 30;
 // «Весь зал за …» (Р830): длительность — по самому mp3, винительный падеж («за 1 минуту 49 секунд»), без «около».
+// На другом языке (Р1035 п.23) — тоже по mp3, слова «минута/секунда» — Intl.NumberFormat языка; подпись из шаблона
+// и её машинный перевод («около двух минут») не показываются. Язык — d.yazyk: его ставит маршрут переводного дня
+// (src/pages/[yazyk]/muzei/[slug]/den/[key].astro), шаблон дня не трогается — он заморожен (src/lib/shablon-dnya.mjs).
+// Сверка с файлом в сборке — scripts/dlitelnost-podpis.mjs.
 // Нет файла в public (лёгкая копия) — подпись из шаблона как есть.
 const forma = (n, [odin, dva, pyat]) => (n % 10 === 1 && n % 100 !== 11 ? odin : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? dva : pyat);
-export function zaVremya(sek) {
+const edinica = (code, unit, n) => new Intl.NumberFormat(code, { style: 'unit', unit, unitDisplay: 'long' }).format(n);
+export function zaVremya(sek, code = 'ru') {
   const vse = Math.floor(sek), m = Math.floor(vse / 60), s = vse % 60;
+  if (code !== 'ru') return [m && edinica(code, 'minute', m), s && edinica(code, 'second', s)].filter(Boolean).join(' ');
   return [m && `${m} ${forma(m, ['минуту', 'минуты', 'минут'])}`, s && `${s} ${forma(s, ['секунду', 'секунды', 'секунд'])}`].filter(Boolean).join(' ');
 }
-export function audiogidDnya(d) {
+export function audiogidDnya(d, code = d?.yazyk ?? 'ru') {
   if (!d.audioguide) return d.audioguide;
   const f = failPublic(d.muzei, d.audioguide.audioSrc);
   const sek = fs.existsSync(f) ? mp3Sek(fs.readFileSync(f)) : null;
-  return sek ? { ...d.audioguide, durationLabel: zaVremya(sek) } : d.audioguide;
+  return sek ? { ...d.audioguide, durationLabel: zaVremya(sek, code) } : d.audioguide;
 }
 
 const iss = (ctx, p, message) => ctx.addIssue({ code: 'custom', path: p, message });
@@ -266,8 +272,9 @@ const MERY = await izmerit(MERY_DIR, failPublic);
 let preduprezhdeno = false, preduprezhdenoKachestvo = false;
 // Одна карточка — те же шаги, что у загрузчика (и у tools/proverka-dnya.mjs, Р776): факты из утверждённого, размеры
 // из файла, схема музея, путь, стандарт дня, bezMedia. { data | null, oshibki, preduprezhdeniya, kachestvo }.
-// kachestvo — предупреждения проверок качества (Р909), только если день под флагом proverkiKachestva; тогда же
-// мёртвые ссылки источников меняются на ссылку музея-хозяина (src/lib/proverki-kachestva.mjs).
+// kachestvo — предупреждения проверок качества (Р909): лицензии (п.31) — всегда, у всех музеев (Р1035 п.13);
+// повторы и ссылки — если день под флагом proverkiKachestva; тогда же мёртвые ссылки источников меняются
+// на ссылку музея-хозяина (src/lib/proverki-kachestva.mjs).
 export function proveritKartochku(file, muzei, skhema) {
   const key = path.basename(file, '.yaml'), oshibki = [], preduprezhdeniya = [];
   const izUtv = faktyIzUtverzhdeno(YAML.parse(fs.readFileSync(file, 'utf8')), muzei, key);
@@ -282,7 +289,7 @@ export function proveritKartochku(file, muzei, skhema) {
   if (!r.success) return { data: null, oshibki: [`${file}: карточка не прошла схему:\n${r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`], preduprezhdeniya };
   if (r.data.muzei !== muzei || r.data.key !== key) return { data: null, oshibki: [`${file}: muzei/key карточки не совпадают с путём`], preduprezhdeniya };
   oshibki.push(...standartDnya(r.data, syroe));
-  if (!kachestvoVkl(muzei, key)) return { data: bezMedia(r.data), oshibki, preduprezhdeniya, kachestvo: [] };
+  if (!kachestvoVkl(muzei, key)) return { data: bezMedia(r.data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaLicenziy(r.data) };
   const data = zamenaSsylok(r.data);
   return { data: bezMedia(data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaKachestva(data) };
 }
