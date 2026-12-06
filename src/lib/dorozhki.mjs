@@ -1,7 +1,7 @@
 // Две дорожки «Ребёнку · 10 минут» / «Взрослому · весь зал» и «Игровая комната» одним блоком
 // (стандарт искусства, 00-svod.md «Изменить 2» и «Изменить 3», альбом образцов п.40–41, Р1103).
-// Образцы: Rijksmuseum — маршруты по залу для семьи и детей (https://www.rijksmuseum.nl/en/visit/family),
-// Louvre Kids — отдельный детский вход в те же залы (https://www.louvre.fr/en/explore/louvre-kids — «Petit Louvre»).
+// Образцы: Rijksmuseum — маршруты по залу для семьи и детей (https://www.rijksmuseum.nl/en/families-and-children/family-route),
+// Louvre Kids — отдельный детский вход в те же залы (https://petitlouvre.louvre.fr/jeux-de-piste — «Petit Louvre»).
 // Всё машиной из полей дня, которые уже есть (zum, stavka, pazl, poryadok, kompoziciya, sravnenie, igra, quiz, fakty);
 // новых полей нет. Пока — только дни-образцы DNI; выключатель — PUBLIC_DOROZHKI=0.
 // Разметка — src/layouts/DenIskusstvo.astro (#doroga под кнопками первого экрана, #igrovaya перед играми);
