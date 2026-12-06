@@ -168,17 +168,23 @@ export function failPublic(muzei, src) {
 }
 export const AUDIO_MIN_SEK = 30;
 // «Весь зал за …» (Р830): длительность — по самому mp3, винительный падеж («за 1 минуту 49 секунд»), без «около».
+// На другом языке (Р1035 п.23) — тоже по mp3, слова «минута/секунда» — Intl.NumberFormat языка; подпись из шаблона
+// и её машинный перевод («около двух минут») не показываются. Язык — d.yazyk: его ставит маршрут переводного дня
+// (src/pages/[yazyk]/muzei/[slug]/den/[key].astro), шаблон дня не трогается — он заморожен (src/lib/shablon-dnya.mjs).
+// Сверка с файлом в сборке — scripts/dlitelnost-podpis.mjs.
 // Нет файла в public (лёгкая копия) — подпись из шаблона как есть.
 const forma = (n, [odin, dva, pyat]) => (n % 10 === 1 && n % 100 !== 11 ? odin : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? dva : pyat);
-export function zaVremya(sek) {
+const edinica = (code, unit, n) => new Intl.NumberFormat(code, { style: 'unit', unit, unitDisplay: 'long' }).format(n);
+export function zaVremya(sek, code = 'ru') {
   const vse = Math.floor(sek), m = Math.floor(vse / 60), s = vse % 60;
+  if (code !== 'ru') return [m && edinica(code, 'minute', m), s && edinica(code, 'second', s)].filter(Boolean).join(' ');
   return [m && `${m} ${forma(m, ['минуту', 'минуты', 'минут'])}`, s && `${s} ${forma(s, ['секунду', 'секунды', 'секунд'])}`].filter(Boolean).join(' ');
 }
-export function audiogidDnya(d) {
+export function audiogidDnya(d, code = d?.yazyk ?? 'ru') {
   if (!d.audioguide) return d.audioguide;
   const f = failPublic(d.muzei, d.audioguide.audioSrc);
   const sek = fs.existsSync(f) ? mp3Sek(fs.readFileSync(f)) : null;
-  return sek ? { ...d.audioguide, durationLabel: zaVremya(sek) } : d.audioguide;
+  return sek ? { ...d.audioguide, durationLabel: zaVremya(sek, code) } : d.audioguide;
 }
 
 const iss = (ctx, p, message) => ctx.addIssue({ code: 'custom', path: p, message });
