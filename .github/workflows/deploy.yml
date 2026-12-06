@@ -455,6 +455,8 @@ jobs:
             src/content/days
             src/content/dni-shablon/iskusstvo
             src/data/perevod
+            src/data/stroki
+            src/lib
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
