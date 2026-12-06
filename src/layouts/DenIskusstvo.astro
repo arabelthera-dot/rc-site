@@ -12,7 +12,7 @@ import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
 import { q, json, chromeJs, scoreJs, itogDnya, ballyDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
-import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
+import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye, seriyaHtml, seriyaCss, seriyaJs } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
@@ -73,7 +73,7 @@ const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] 
   author: d.head.ld.author ?? redakciyaLd(new URL(import.meta.env.BASE_URL, Astro.site).href),
   ...(zhLd ? { datePublished: d.head.ld.datePublished ?? zhLd.published, dateModified: d.head.ld.dateModified ?? zhLd.modified } : {}) };
 const tiflo = tifloDnya(d, lang.code);
-const vspomni = vspomniOn();
+const vspomni = vspomniOn(d.muzei, d.key);
 const uch = uchitelyuOn() ? uchitelyuDnya(d, lang.code) : null;
 // Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
 const sled = lichnyySledOn();
@@ -243,6 +243,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
   <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
+  {vspomni && <Fragment set:html={`<style>${seriyaCss}</style>${seriyaHtml(s('denSeriyaTitle'))}`} />}
   {/* Р1020 п.3: флаги — только языки, на которые этот день переведён и собран (_gotovo), плюс русский */}
   <Yazyki est={(code) => estPerevod(d.muzei, d.key, code)} svernut />
 </header>
@@ -592,7 +593,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <script is:inline src={K + 'assets/museum-score.js'}></script>
 {!bez && <script is:inline set:html={itogDnyaJs}></script>}{!bez && <script is:inline src={K + 'assets/rc-itog-dnya.js'}></script>}
 <script is:inline set:html={knopkiJs}></script>
-<script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
+<script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}{vspomni && <script is:inline set:html={seriyaJs(lang.code, s('dneyFormy'))}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
 {g && <script is:inline src={`igry/${g.imya}.js`}></script>}
 {rsk && <script is:inline type="text/plain" data-pozzhe="#raskraska" set:html={`window.RC_RASKRASKA=${json(rsk)};`}></script>}
