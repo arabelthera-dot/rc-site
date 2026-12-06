@@ -78,12 +78,12 @@ if (otk.length) oshibki.push(...otk.map((h) => `[отказ ${h.id}] ${h.gde}: $
 else ok('отказы Сергея: 0 совпадений');
 
 // Кадры ГРМ (Р1028): у каждого кадра с адресом rusmuseum/rusmuseumvrm адрес — карточка картины
-// (/data/collections/… или страница картины виртуального филиала), а подпись после podpisHtml/kartochkiGrm
+// (/data/collections/… или страница картины виртуального филиала), а подпись после podpisHtml (кадр с data_source)
 // содержит «Государственный Русский музей» ссылкой на этот адрес. Обходятся все поля карточки: кадры с data_source
-// и готовый HTML с <figure>.
+// и готовый HTML с <figure> — в нём ссылка записана в самой карточке (макет дня заморожен, Р1035).
 if (fs.existsSync(kartochka)) {
   const YAML = (await import('yaml')).default;
-  const { reGrm, grmChuzhoy, podpisHtml, kartochkiGrm } = await import('../src/lib/den-razmetka.mjs');
+  const { reGrm, grmChuzhoy, podpisHtml } = await import('../src/lib/den-razmetka.mjs');
   const karta = (u) => /\/data\/collections\//.test(u) || /^https?:\/\/virtual\.rusmuseumvrm\.ru\/[^?#]*\/collection\//.test(u);
   const ssylka = (html, u) => html.includes(`href="${u}"`)
     && (grmChuzhoy(u) || /Государственный Русский музей<\/a>/.test(html));
@@ -92,7 +92,7 @@ if (fs.existsSync(kartochka)) {
   const obhod = (v, gde) => {
     if (typeof v === 'string') {
       if (!v.includes('<figure')) return;
-      for (const fig of kartochkiGrm(v).match(/<figure\b[^>]*>[^]*?<\/figure>/g) ?? []) {
+      for (const fig of v.match(/<figure\b[^>]*>[^]*?<\/figure>/g) ?? []) {
         const u = fig.match(/data-source="([^"]+)"/)?.[1];
         if (!u || !reGrm.test(u)) continue;
         vsego++;

@@ -192,14 +192,6 @@ export const kartochkaGrm = (html, src) => {
   });
   return gotovo ? chasti.join('') : `${html}${html.trim() ? ' ' : ''}${a(GRM)}`;
 };
-// То же для готовой разметки (разделы и факты дня — HTML из карточки): каждая <figure> с кадром ГРМ.
-export const kartochkiGrm = (html) => String(html).replace(/<figure\b[^>]*>[^]*?<\/figure>/g, (fig) => {
-  const src = fig.match(/<img\b[^>]*\sdata-source="([^"]+)"/)?.[1];
-  if (!src || !reGrm.test(src)) return fig;
-  return /<figcaption\b/.test(fig)
-    ? fig.replace(/(<figcaption\b[^>]*>)([^]*?)(<\/figcaption>)/, (_, o, c, z) => `${o}${kartochkaGrm(c, src)}${z}`)
-    : fig.replace(/<\/figure>$/, `<figcaption>${kartochkaGrm('', src)}</figcaption></figure>`);
-});
 const podpisBezKartochki = (f) => {
   if (!f.credit) return chisto(f.podpis);
   f = { ...f, credit: bezAdresa(f.credit) };

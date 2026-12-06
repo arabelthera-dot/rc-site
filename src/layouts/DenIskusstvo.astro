@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
-import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, kartochkaGrm, kartochkiGrm, stavkaPlashka } from '../lib/den-razmetka.mjs';
+import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
@@ -137,7 +137,7 @@ const kal = { kicker: pd('kalendar.kicker'), h2: pd('kalendar.h2'), intro: pd('k
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
 // Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
 const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
-const faktyHtmlD = (b) => kartochkiGrm(nePerevodit(faktyHtml(skrytOtvet(b), lang.code, sdvig.get(b), sdvig.get(b) === 0 ? vsegoFaktov : undefined), d.ne_perevodit));
+const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b), lang.code, sdvig.get(b), sdvig.get(b) === 0 ? vsegoFaktov : undefined), d.ne_perevodit);
 // Пункт «Порядка» с ответом ставки: до ответа размыт хвост после тире (событие узнаётся, ответ — нет), без тире — весь пункт;
 // под пунктом — короткая плашка stavkaPlashka (Р1010), внутри кнопки ссылку ставить нельзя.
 const porT = (t) => {
@@ -147,7 +147,7 @@ const porT = (t) => {
 };
 // Снимает размытие после «Проверить ставку»; ответ помнится в localStorage — после перезагрузки не прячется снова.
 const POSLE_STAVKI_JS = `(function(){var k='rc-stavka:'+location.pathname,h=document.documentElement;function ok(){h.classList.add('stavka-sdelana')}try{if(localStorage.getItem(k))ok()}catch(e){}if(!document.getElementById('stavka-proverit'))ok();document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#stavka-proverit')){ok();try{localStorage.setItem(k,'1')}catch(e){}}},true)})();`;
-const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => kartochkiGrm(r.html))].map((h) => `\n${h}`).join('');
+const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => r.html)].map((h) => `\n${h}`).join('');
 const o = d.oblozhka;
 // Р928 п.7: у героя srcset до 1600 px — из файла не уже 1600. Обложка дня бывает уменьшенной копией того же холста
 // (01-01: 600 px, зум — 2000 px): тогда в <img> героя идёт файл зума, если соотношение сторон то же (±2 %).
@@ -335,7 +335,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <h2>{d.story.h2}</h2>
     {d.story.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.story.intro} /></p>}
     {d.story.udary && <Fragment set:html={nePerevodit(udaryHtml(d.story.udary, lang.code), d.ne_perevodit)} />}
-    {d.story.abzacy && <Fragment set:html={kartochkiGrm(d.story.abzacy.map((a) => (/^\s*</.test(a) ? a : `<p>${a}</p>`)).join('\n    '))} />}
+    {d.story.abzacy && <Fragment set:html={d.story.abzacy.map((a) => (/^\s*</.test(a) ? a : `<p>${a}</p>`)).join('\n    ')} />}
   </div>
 </section>{st && (<section class="block" id="stavka-sverka" hidden><div class="wrap">
   <div class="kicker">{s('iskSverkaKicker')}</div>
@@ -420,7 +420,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>)}
   {sr.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={sr.lead} /></p>}
   <div class="sr-para">
-    <figure class="sr-k sr-ru"><img src={srRu.src} width={srRu.width} height={srRu.height} loading="lazy" decoding="async" alt={o?.alt ?? sr.h2} data-source={o?.data_source} data-license={o?.license}><figcaption><Fragment set:html={kartochkaGrm(o?.podpis ?? '', o?.data_source)} /></figcaption></figure>
+    <figure class="sr-k sr-ru"><img src={srRu.src} width={srRu.width} height={srRu.height} loading="lazy" decoding="async" alt={o?.alt ?? sr.h2} data-source={o?.data_source} data-license={o?.license}><figcaption><Fragment set:html={o?.podpis ?? ''} /></figcaption></figure>
     <figure class="sr-k sr-zapad"><img src={sr.zapad.src} width={sr.zapad.width} height={sr.zapad.height} loading="lazy" decoding="async" alt={sr.zapad.alt} data-source={sr.zapad.data_source} data-license={sr.zapad.license}><figcaption><Fragment set:html={sr.zapad.podpis} /> <span class="sr-lic">{s('iskIzobrazhenie')}<a href={sr.zapad.data_source} rel="noopener" target="_blank">{sr.zapad.muzei}</a>, {sr.zapad.license}.</span></figcaption></figure>
   </div>
   <h3 class="sr-vopros">{sr.vopros}</h3>
