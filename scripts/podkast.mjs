@@ -9,6 +9,10 @@
 // mp3 — audioguide.audioSrc карточки, длительность — mp3Sek по самому файлу. День уже из full-pages второй раз не берётся.
 // mp3 гидов в хранилище (Р998, 03.12.2026): при MEDIA_AUDIO (ставит deploy.yml, шаг «mp3 в хранилище», только при удачной
 // закачке) enclosure ведёт на MEDIA_BASE — scripts/media-base.mjs убирает эти mp3 из dist. Откат — опустошить vars.MEDIA_AUDIO.
+// Ленты языков (п.26–27 плана, r1109): при флаге podkast_yazyki — /<код>/podkast.xml из гидов на языке
+// src/data/audiogid-yazyki/<код>/<музей>/<ММ-ДД>-<код>.yaml (scripts/audiogid-yazyki.mjs, mp3 — облако rc-rolik). Выпуск — карточка
+// с таким гидом, mp3 которого уже в public/, и переводом дня (src/data/perevod: head.title, lead.hook); ссылка — переводная
+// страница дня. Шапка канала — строки языка portalImya и podkastOpis (src/data/stroki). Нет выпусков у языка — ленты нет.
 // Запуск после astro build: node scripts/podkast.mjs --proba && node scripts/podkast.mjs --dist dist
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,6 +21,9 @@ import { pathToFileURL } from 'node:url';
 import { proverit } from './media-dnya.mjs';
 import { failPublic } from '../src/lib/den-obshchee.mjs';
 import { mp3Sek } from '../src/lib/mp3-sek.mjs';
+import YAML from 'yaml';
+import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
+import { stroka } from '../src/lib/yazyki.mjs';
 
 const args = process.argv.slice(2);
 const DIST = args.includes('--dist') ? args[args.indexOf('--dist') + 1] : 'dist';
@@ -74,31 +81,53 @@ export function vypuski({ full, days, root, kartochki = [] }) {
   return out.sort((a, b) => b.date - a.date || a.link.localeCompare(b.link));
 }
 
+// Выпуски языка code: gidy — src/data/audiogid-yazyki, perevod — src/data/perevod, root — public/.
+export function vypuskiYazyka({ kartochki, root, code, gidy = 'src/data/audiogid-yazyki', perevod = PAPKA_DNYA }) {
+  const out = [];
+  for (const k of kartochki.filter((k) => k.adres === 'den')) {
+    const y = path.join(gidy, code, k.muzei, `${k.key}-${code}.yaml`);
+    if (!fs.existsSync(y)) continue;
+    const src = YAML.parse(fs.readFileSync(y, 'utf8'))?.audioguide?.audioSrc;
+    const p = chitat(perevod, `${k.muzei}-${k.key}`)?.[code] ?? {};
+    if (!src || !p['head.title'] || !p['lead.hook']) continue;
+    const rel = path.posix.relative('public', failPublic(k.muzei, src));
+    const f = path.join(root, rel);
+    if (!fs.existsSync(f)) continue;
+    const sek = mp3Sek(fs.readFileSync(f));
+    if (!sek) { console.log(`::warning::podkast ${code} ${k.muzei}/${k.key}: ${rel} не mp3 — выпуска нет`); continue; }
+    out.push({ ...vypusk(k.muzei, k.key, { title: p['head.title'], hook: p['lead.hook'] }, sek, rel, root),
+      link: `${SITE}/${code}/muzei/${k.muzei}/den/${k.key}/` });
+  }
+  return out.sort((a, b) => b.date - a.date || a.link.localeCompare(b.link));
+}
+
 const hms = (s) => { s = Math.round(s || 0); return [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map((x) => String(x).padStart(2, '0')).join(':'); };
 
-export function lenta(items, audioBase = SITE) {
-  const opis = 'Аудиогиды дней города-музея «Русская цивилизация»: каждый день — победа, открытие или первенство русских, рассказ на несколько минут.';
+export function lenta(items, audioBase = SITE, code = 'ru') {
+  const ru = code === 'ru';
+  const opis = ru ? 'Аудиогиды дней города-музея «Русская цивилизация»: каждый день — победа, открытие или первенство русских, рассказ на несколько минут.' : stroka(code, 'podkastOpis');
+  const imya = ru ? 'Русская цивилизация' : stroka(code, 'portalImya');
+  const doma = ru ? `${SITE}/` : `${SITE}/${code}/`;
   const obl = `${SITE}/${OBLOZHKA}`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:yandex="http://news.yandex.ru" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>Русская цивилизация</title>
-<link>${SITE}/</link>
-<atom:link href="${SITE}/podkast.xml" rel="self" type="application/rss+xml"/>
+<title>${esc(imya)}</title>
+<link>${doma}</link>
+<atom:link href="${doma}podkast.xml" rel="self" type="application/rss+xml"/>
 <description>${esc(opis)}</description>
-<language>ru</language>
-<copyright>© Русская цивилизация</copyright>
-<itunes:author>Русская цивилизация</itunes:author>
+<language>${code}</language>
+<copyright>© ${esc(imya)}</copyright>
+<itunes:author>${esc(imya)}</itunes:author>
 <itunes:summary>${esc(opis)}</itunes:summary>
 <itunes:explicit>false</itunes:explicit>
 <itunes:type>episodic</itunes:type>
 <itunes:image href="${obl}"/>
 <itunes:category text="History"/>
-<itunes:owner><itunes:name>Русская цивилизация</itunes:name><itunes:email>info@russian-civilization.ru</itunes:email></itunes:owner>
-<image><url>${obl}</url><title>Русская цивилизация</title><link>${SITE}/</link></image>
-<yandex:language>ru</yandex:language>
-<yandex:category>История</yandex:category>
-${items.map((v) => `<item>
+<itunes:owner><itunes:name>${esc(imya)}</itunes:name><itunes:email>info@russian-civilization.ru</itunes:email></itunes:owner>
+<image><url>${obl}</url><title>${esc(imya)}</title><link>${doma}</link></image>
+<yandex:language>${code}</yandex:language>
+${ru ? '<yandex:category>История</yandex:category>\n' : ''}${items.map((v) => `<item>
 <title>${esc(v.title)}</title>
 <description>${cdata(v.hook)}</description>
 <itunes:summary>${esc(v.hook)}</itunes:summary>
@@ -169,21 +198,49 @@ if (MAIN && args.includes('--proba')) {
   if (!lenta(v, 'https://media.russian-civilization.ru').includes('url="https://media.russian-civilization.ru/muzei/proba/audio-guide-a-ru.mp3"')) oshibki.push('enclosure не на хранилище при MEDIA_AUDIO');
   if (!xml.includes('Mon, 01 Mar 2027') && !xml.includes('Sun, 28 Feb 2027')) oshibki.push('29.02 не зажато в 2027');
   if (xmlOk('<a><b></a></b>') === '' || xmlOk('<a>&</a>') === '') oshibki.push('проверка XML не ловит брак');
+  // Гид на языке: yaml + mp3 + перевод → выпуск со ссылкой на переводную страницу; без перевода или без mp3 — нет.
+  const gidy = path.join(tmp, 'gidy'), perevod = path.join(tmp, 'perevod');
+  fs.mkdirSync(path.join(gidy, 'en/proba'), { recursive: true }); fs.mkdirSync(perevod, { recursive: true });
+  fs.copyFileSync(path.join(pub, 'audio-guide-a-ru.mp3'), path.join(pub, 'audio-guide-a-en.mp3'));
+  for (const key of ['01-09', '01-10', '01-11']) fs.writeFileSync(path.join(gidy, 'en/proba', `${key}-en.yaml`), `audioguide:\n  audioSrc: ${key === '01-10' ? 'net-en.mp3' : 'audio-guide-a-en.mp3'}\n`);
+  fs.writeFileSync(path.join(perevod, 'proba-01-09.json'), JSON.stringify({ en: { 'head.title': 'Card & <one>', 'lead.hook': 'Hook' } }));
+  fs.writeFileSync(path.join(perevod, 'proba-01-10.json'), JSON.stringify({ en: { 'head.title': 'No mp3', 'lead.hook': 'Hook' } }));
+  const kartY = [...kart, { muzei: 'proba', key: '01-11', adres: 'den', audioguide: { audioSrc: 'audio-guide-a-ru.mp3' } }];
+  const ve = vypuskiYazyka({ kartochki: kartY, root: path.join(tmp, 'public'), code: 'en', gidy, perevod });
+  const xe = lenta(ve, SITE, 'en');
+  if (ve.length !== 1 || ve[0].link !== `${SITE}/en/muzei/proba/den/01-09/` || ve[0].url !== '/muzei/proba/audio-guide-a-en.mp3') oshibki.push(`выпусков языка ${ve.length}, ждали 1 (01-09 на /en/)`);
+  if (xmlOk(xe)) oshibki.push(`XML ленты языка: ${xmlOk(xe)}`);
+  if (!xe.includes('<language>en</language>') || !xe.includes(`${SITE}/en/podkast.xml`) || xe.includes('yandex:category')) oshibki.push('шапка ленты языка не английская');
+  if (lenta(v) !== lenta(v, SITE, 'ru')) oshibki.push('русская лента изменилась');
   fs.rmSync(tmp, { recursive: true, force: true });
   if (oshibki.length) { console.log(`::error::podkast: проба — ${oshibki.join('; ')}`); process.exit(1); }
-  console.log(`podkast: проба зелёная (выпусков ${v.length} из 2, с карточками ${vk.length} из 3, XML цел)`);
+  console.log(`podkast: проба зелёная (выпусков ${v.length} из 2, с карточками ${vk.length} из 3, языка ${ve.length} из 1, XML цел)`);
   process.exit(0);
 }
 
 if (MAIN) {
   const nastroyki = JSON.parse(fs.readFileSync('src/data/nastroyki.json', 'utf8'));
   if (nastroyki.podkast !== true) { console.log('podkast: флаг podkast выключен (src/data/nastroyki.json) — ленты нет'); process.exit(0); }
-  const kartochki = nastroyki.podkast_kartochki === true ? (await import('../src/lib/dni-shablon.mjs')).kartochki() : [];
+  const vseKartochki = nastroyki.podkast_kartochki === true || nastroyki.podkast_yazyki === true ? (await import('../src/lib/dni-shablon.mjs')).kartochki() : [];
+  const kartochki = nastroyki.podkast_kartochki === true ? vseKartochki : [];
   const items = vypuski({ full: 'src/data/full-pages', days: 'src/content/days', root: 'public', kartochki });
-  const xml = lenta(items, process.env.MEDIA_AUDIO ? (process.env.MEDIA_BASE || 'https://media.russian-civilization.ru').replace(/\/+$/, '') : SITE);
+  const audioBase = process.env.MEDIA_AUDIO ? (process.env.MEDIA_BASE || 'https://media.russian-civilization.ru').replace(/\/+$/, '') : SITE;
+  const xml = lenta(items, audioBase);
   const bad = xmlOk(xml);
   if (bad) { console.log(`::error::podkast: лента не XML — ${bad}`); process.exit(1); }
   fs.writeFileSync(path.join(DIST, 'podkast.xml'), xml);
   await oblozhka(DIST);
   console.log(`podkast: ${DIST}/podkast.xml — выпусков ${items.length} (столько дней с гидом на сайте)`);
+  const papkaGidov = 'src/data/audiogid-yazyki';
+  if (nastroyki.podkast_yazyki === true && fs.existsSync(papkaGidov)) {
+    for (const code of fs.readdirSync(papkaGidov).sort()) {
+      const iy = vypuskiYazyka({ kartochki: vseKartochki, root: 'public', code });
+      if (!iy.length) { console.log(`podkast: ${code} — гидов на языке на сайте нет, ленты нет`); continue; }
+      const xy = lenta(iy, audioBase, code);
+      if (xmlOk(xy)) { console.log(`::error::podkast: лента ${code} не XML — ${xmlOk(xy)}`); process.exit(1); }
+      fs.mkdirSync(path.join(DIST, code), { recursive: true });
+      fs.writeFileSync(path.join(DIST, code, 'podkast.xml'), xy);
+      console.log(`podkast: ${DIST}/${code}/podkast.xml — выпусков ${iy.length}`);
+    }
+  }
 }

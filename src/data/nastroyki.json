@@ -8,6 +8,8 @@
   "_podkast": "Подкаст-лента /podkast.xml из аудиогидов дней (п.504, Р746): true — scripts/podkast.mjs после сборки кладёт в dist ленту и обложку 3000×3000; false — ленты нет.",
   "podkast_kartochki": true,
   "_podkast_kartochki": "Дни из карточек dni-shablon (адрес den) в той же ленте /podkast.xml (Р909 п.27, искусство): true — выпуск у каждой карточки с audioguide.audioSrc и готовым днём в days/*.json; false — только дни full-pages, как было.",
+  "podkast_yazyki": false,
+  "_podkast_yazyki": "Аудиогид на языках (п.26–27 плана, r1109): true — scripts/podkast.mjs кладёт ленту языка /<код>/podkast.xml из гидов src/data/audiogid-yazyki, и в плеере дня строка-ссылка на ленту (русская страница — /podkast.xml, страница языка с mp3 языка — /<код>/podkast.xml); false — ни лент языков, ни ссылки, как было.",
   "pwaManifest": false,
   "_pwaManifest": "Ссылка <link rel=\"manifest\"> на /manifest.webmanifest в <head> всех страниц Base.astro (п.507, Р746: приложение RuStore через Bubblewrap). Выключено: с ней Chrome на Android предлагает «Установить приложение» — меняется вид для посетителя. Файл манифеста лежит и без ссылки, сборке Bubblewrap хватает адреса файла. Включить — true.",
   "proverkiKachestva": [
