@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
-import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
+import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka, skrytHronologiyu } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
@@ -149,7 +149,9 @@ const porT = (t) => {
 };
 // Снимает размытие после «Проверить ставку»; ответ помнится в localStorage — после перезагрузки не прячется снова.
 const POSLE_STAVKI_JS = `(function(){var k='rc-stavka:'+location.pathname,h=document.documentElement;function ok(){h.classList.add('stavka-sdelana')}try{if(localStorage.getItem(k))ok()}catch(e){}if(!document.getElementById('stavka-proverit'))ok();document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#stavka-proverit')){ok();try{localStorage.setItem(k,'1')}catch(e){}}},true)})();`;
-const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => inv(r.html))].map((h) => `\n${h}`).join('');
+// Р1018: так же снимает размытие шагов «Хронологии» (skrytHronologiyu) — когда «Расставь по порядку» пройдена (список #por-spisok.gotov).
+const POSLE_PORYADKA_JS = `(function(){var k='rc-poryadok:'+location.pathname,h=document.documentElement;function ok(){h.classList.add('poryadok-proyden')}try{if(localStorage.getItem(k))ok()}catch(e){}if(!document.getElementById('por-proverit'))ok();document.addEventListener('click',function(e){var s=document.getElementById('por-spisok');if(e.target.closest&&e.target.closest('#por-proverit')&&s&&s.classList.contains('gotov')){ok();try{localStorage.setItem(k,'1')}catch(e){}}})})();`;
+const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => inv(skrytHronologiyu(r.html, d, lang.code)))].map((h) => `\n${h}`).join('');
 const o = d.oblozhka;
 // Р928 п.7: у героя srcset до 1600 px — из файла не уже 1600. Обложка дня бывает уменьшенной копией того же холста
 // (01-01: 600 px, зум — 2000 px): тогда в <img> героя идёт файл зума, если соотношение сторон то же (±2 %).
@@ -578,6 +580,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   {s('portalImya')} · {muzeyName}</div></footer>
 
 <script is:inline set:html={POSLE_STAVKI_JS}></script>
+<script is:inline set:html={POSLE_PORYADKA_JS}></script>
 <script is:inline set:html={scoreJs(d, lang.code) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src={K + 'assets/museum-score.js'}></script>
 <script is:inline set:html={knopkiJs}></script>

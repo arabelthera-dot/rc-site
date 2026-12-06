@@ -4,6 +4,7 @@
 // prev/next в window.MUSEUM_CHROME именно в таком виде и переписывает на ближайшие полные страницы.
 import { POMETKI } from './den-obshchee.mjs';
 import { stroka } from './yazyki.mjs';
+import { vydayotStavku } from './dve-minuty.mjs';
 
 export const q = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/</g, '\\u003c')}'`;
 export const json = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
@@ -225,6 +226,29 @@ export const istochnikHtml = (src) => {
 };
 // Р1010: плашка поверх размытого ответа ставки — что это и кнопка-якорь к ставке; после «Проверить» прячется стилем (html.stavka-sdelana).
 export const stavkaPlashka = (code = 'ru', kratko = false) => `<div class="stavka-plashka${kratko ? ' kratko' : ''}"><span>${stroka(code, kratko ? 'iskStavkaPlashkaKratko' : 'iskStavkaPlashka')}</span> <a class="btn gold" href="#stavka">${stroka(code, 'iskDm2StavkaSsylka')}</a></div>`;
+// Р1018: то же для игры «Расставь по порядку» — плашка над размытыми шагами «Хронологии»; после прохождения игры прячется стилем (html.poryadok-proyden).
+export const poryadokPlashka = (code = 'ru') => `<div class="poryadok-plashka kratko"><span>${stroka(code, 'iskPoryadokPlashka')}</span> <a class="btn gold" href="#poryadok">${stroka(code, 'iskPoryadokSsylka')}</a></div>`;
+// Р1018: «Хронология» разбора (список, где каждый пункт <li><b>когда · что</b> — текст</li>) выдавала ответы «Порядка» и ставки.
+// Шаг с годом из poryadok.punkty[].kogda размыт до прохождения игры (класс skryt-poryadok), шаг с верным вариантом ставки — до ставки
+// (skryt-stavka); над списком — плашки с якорем к игре. Классы снимает POSLE_PORYADKA_JS / POSLE_STAVKI_JS в DenIskusstvo.astro.
+const GOD = /\d{4}/g;
+export const skrytHronologiyu = (html, { poryadok, stavka } = {}, code = 'ru') => {
+  const gody = new Set((poryadok?.punkty ?? []).flatMap((p) => String(p.kogda ?? '').match(GOD) ?? []));
+  if (!gody.size && !stavka) return html;
+  return html.replace(/<ul>([\s\S]*?)<\/ul>/g, (vse, vnutri) => {
+    const punkty = vnutri.match(/<li>[\s\S]*?<\/li>/g);
+    if (!punkty || !punkty.every((li) => /^<li><b>/.test(li))) return vse;
+    let por = false, st = false;
+    const novoe = vnutri.replace(/<li>([\s\S]*?)<\/li>/g, (li, t) => {
+      const p = (t.match(/<b>([\s\S]*?)<\/b>/)[1].match(GOD) ?? []).some((g) => gody.has(g));
+      const o = !!stavka && vydayotStavku({ summary: t.replace(/<[^>]+>/g, '') }, stavka);
+      if (!p && !o) return li;
+      por ||= p; st ||= o;
+      return `<li class="${[p && 'skryt-poryadok', o && 'skryt-stavka'].filter(Boolean).join(' ')}"><span>${t}</span></li>`;
+    });
+    return `${por ? poryadokPlashka(code) : ''}${st ? stavkaPlashka(code, true) : ''}<ul>${novoe}</ul>`;
+  });
+};
 export const udarHtml = (u, code = 'ru') => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}>${u.posleStavki ? stavkaPlashka(code) : ''}<details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? stroka(code, 'uznatPodrobnee')}</span><span class="c">${stroka(code, 'svernut')}</span></span></span></summary>
         <div class="det">
 ${u.det.map((p, i) => `          <p>${i === 0 && u.tag ? `<span class="tag">${u.tag}</span>` : ''}${p}</p>`).join('\n')}
