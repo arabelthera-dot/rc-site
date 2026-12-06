@@ -166,3 +166,66 @@ for (const d of DNI) {
     });
   });
 }
+
+// Шапка на всех страницах (О7, Р1070): тот же браузер 390×844 проходит по образцу каждого вида страниц из живой карты
+// сайта (sitemap-volna-*.xml): главная, «Музеи», страница каждого музея, его календарь, таблица и первый день, словарь
+// по разделам, темы, «Сегодня», служебные. На каждой три пункта: видно «Русская цивилизация»; меню разделов (у главной —
+// nav.p-menu, у прочих — ≡ в nav.rc-sitebar, ведёт на главную и к музеям); «↑ Наверх» (#rc-naverh) есть и видна после
+// прокрутки вниз длинной страницы (выше двух экранов). SMOKE_STRANICY — «/путь/,…» вместо выборки по карте.
+const KARTA = ['sitemap-volna-1.xml', 'sitemap-volna-2.xml'];
+function vid(p) {
+  const s = p.split('/').filter(Boolean);
+  if (s[0] === 'muzei' && s.length >= 3) return s.slice(0, 3).join('/');
+  if (s[0] === 'muzei' && s.length === 2) return p;
+  return s.length >= 2 ? s.slice(0, -1).join('/') : s.join('/');
+}
+async function stranicyPoVidam(sayt) {
+  if (process.env.SMOKE_STRANICY) return process.env.SMOKE_STRANICY.split(',').map((s) => s.trim()).filter(Boolean);
+  const vse = [];
+  for (const f of KARTA) {
+    const otvet = await fetch(new URL(f, sayt));
+    if (otvet.ok) vse.push(...((await otvet.text()).match(/<loc>[^<]*/g) ?? []).map((s) => new URL(s.slice(5)).pathname));
+  }
+  const po = new Map();
+  for (const p of vse) if (!po.has(vid(p))) po.set(vid(p), p);
+  return [...po.values()];
+}
+
+test.describe('шапка на всех видах страниц, 390 px', () => {
+  test('все виды страниц · имя, меню и «Наверх»', async ({ browser, baseURL }) => {
+    test.setTimeout(600_000);
+    const stranicy = await stranicyPoVidam(baseURL);
+    if (!process.env.SMOKE_STRANICY) expect(stranicy.length, `в ${KARTA.join(', ')} нет адресов`).toBeGreaterThan(10);
+    const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+    for (const p of stranicy) {
+      const otvet = await page.goto(p, { waitUntil: 'load', timeout: 60_000 });
+      expect.soft(otvet?.status(), `${p} · код ответа`).toBe(200);
+      if (SLOMAT) await page.evaluate(() => {
+        document.querySelectorAll('nav.rc-sitebar, nav.p-menu, #rc-naverh, [data-rc-naverh]').forEach((n) => n.remove());
+      });
+      const glavnaya = p === '/';
+      const imya = (glavnaya ? page.locator('body') : page.locator('nav.rc-sitebar')).getByText('Русская цивилизация', { exact: true }).first();
+      await expect.soft(imya, `${p} · не видно «Русская цивилизация»`).toBeVisible({ timeout: 5_000 });
+      let ssylki;
+      if (glavnaya) {
+        ssylki = page.locator('nav.p-menu a');
+        await expect.soft(ssylki.first(), `${p} · нет меню разделов nav.p-menu`).toBeVisible({ timeout: 5_000 });
+      } else {
+        const knopka = page.locator('nav.rc-sitebar summary, nav.rc-sitebar button').filter({ hasText: '≡' }).first();
+        await expect.soft(knopka, `${p} · в шапке нет меню ≡`).toBeVisible({ timeout: 5_000 });
+        if (await knopka.isVisible()) await knopka.click();
+        ssylki = page.locator('nav.rc-sitebar .rc-sb-spisok a');
+        await expect.soft(ssylki.first(), `${p} · меню ≡ не открылось`).toBeVisible({ timeout: 5_000 });
+      }
+      const est = (await ssylki.evaluateAll((a) => a.filter((x) => x.offsetParent).map((x) => x.getAttribute('href')))).map((h) => putIz(h, baseURL));
+      for (const nado of glavnaya ? ['/muzei/'] : ['/', '/muzei/']) expect.soft(est, `${p} · в меню нет ссылки ${nado}`).toContain(nado);
+      await expect.soft(page.locator('#rc-naverh'), `${p} · нет кнопки «Наверх» #rc-naverh`).toHaveCount(1);
+      const dlinnaya = await page.evaluate(() => document.documentElement.scrollHeight > 2 * innerHeight);
+      if (dlinnaya && await page.locator('#rc-naverh').count()) {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await expect.soft(page.locator('#rc-naverh'), `${p} · «Наверх» не видна после прокрутки вниз`).toBeVisible({ timeout: 5_000 });
+      }
+    }
+    await page.close();
+  });
+});
