@@ -110,6 +110,10 @@
   .adband{background:transparent;border-bottom:none}
 
   footer{padding:40px 0 80px;color:var(--cvet-ffffff-a20);font-size:var(--razmer-12px);text-align:center;font-family:var(--shrift-inter-sans-serif);letter-spacing:.5px}
+  /* Р1018: подвал дня искусства — .2 белого на #060c17 давал 1,6–1,8:1; .62 — ≈7:1 (WCAG 1.4.3 AA ≥ 4,5), вид тот же приглушённый
+     (как rc-polnyy-den.css для трёх музеев); лицензия — без своей .85, иначе 4,8 впритык. */
+  html[data-shablon="den-iskusstvo"] body>footer{color:var(--cvet-ffffff-a62)}
+  html[data-shablon="den-iskusstvo"] body>footer :is(.rc-lic,.dp-err){opacity:1}
   .crumbs{background:var(--cvet-060c17-a60);border-bottom:1px solid var(--card-b);font-family:var(--shrift-inter-sans-serif);font-size:var(--razmer-12-5px)}
   .crumbs .wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
   .crumbs a{color:var(--gold-l);text-decoration:none;white-space:nowrap}

@@ -2,9 +2,8 @@
 # синтаксиса и выражений) и zizmor (подстановки в run, широкие права, незакреплённые actions, опасные запуски).
 # Как в мире — https://docs.zizmor.sh/usage/#use-in-github-actions и https://github.com/rhysd/actionlint/blob/main/docs/usage.md.
 # База старых находок — .github/zizmor.yml. Откат — удалить этот файл.
-# У pull_request без фильтра paths (05.12.2026): cepochka — обязательная проверка ruleset main-proverka, а пропущенный
-# по paths процесс не даёт статуса, и заявка без правок процессов висит «ожидает» (39 заявок стояли BLOCKED).
-# Как в мире — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks#handling-skipped-but-required-checks
+# На заявках — без фильтра путей: cepochka обязательна в правиле main, а пропущенный по путям процесс не даёт
+# отметки, и заявка стоит BLOCKED навсегда (06.12, #2228). Как в мире — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks#handling-skipped-but-required-checks
 name: cepochka
 on:
   # Без paths у pull_request: cepochka обязательна в наборе main-proverka (Р1043), а пропущенный по paths
