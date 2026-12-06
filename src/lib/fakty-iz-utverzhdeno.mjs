@@ -94,7 +94,11 @@ export function istochnikKartochki(u, x) {
   const stroka = x.istochnik.replace(/[;,]?\s*Пометка:[\s\S]*$/, '').trim();
   const { ist } = razobratIstochnik(stroka);
   const svoj = u.href && ist.find((s) => toZhe(s.adres, u.href));
-  const pervyy = ist[0];
+  // Адрес — первая ссылка http, как ssylki() в ns-iz-utverzhdennyh; голое имя сайта перед ней («Belcanto.ru, «…» (https://…)», 01-14) — в подпись.
+  const k = ist.findIndex((s) => /^https?:/i.test(s.adres));
+  const pred = ist[k - 1];
+  const pervyy = k < 0 ? ist[0]
+    : pred && !/^https?:/i.test(pred.adres) && toZhe(pred.adres, ist[k].adres) ? { ...ist[k], imya: [pred.imya, pred.adres, ist[k].imya].filter(Boolean).join(', ') } : ist[k];
   const o = { src: `Источник: ${stroka}` };
   if (svoj) o.href = u.href;
   else if (pervyy) { o.href = /^https?:/.test(pervyy.adres) ? pervyy.adres : `https://${pervyy.adres}`; o.stranica = pervyy.imya || o.href; }
