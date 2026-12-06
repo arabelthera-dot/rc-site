@@ -8,6 +8,12 @@
 // латинские — у fa и ps по умолчанию свой календарь); где месяц при числе — цифра (ja, zh, ko), — название месяца («1月»).
 // portalImya и muzeyImya-<музей> (хвост title дня с условной датой, «1918: Новый год — <музей> — <портал>», titleVkladki)
 // — тоже NLLB, из ru.portalImya и title_ru музея (src/data/museums.json); без них хвост английский (О18, 01-01 на 36 языках).
+// Остальные строки интерфейса (Р1071 О1, 06.12.2026): у 36 языков из 39 в src/data/stroki было 5 строк из 363 — подписи дня
+// (тифлокомментарий, календарь, кнопки, меню) шли запасными английскими. Теперь машина переводит каждую строку ru.json, которой
+// у языка нет: строка — NLLB, заготовки {n}, {d}… должны уцелеть все (не уцелели — строка не пишется, остаётся английская);
+// список и словарь — по значению; числовые формы (…Formy) — по категориям CLDR языка (Intl.PluralRules): для категории берётся
+// число, переводится «<число> <русская форма>», число отрезается. mesyacy — CLDR, как mesyacyR. Строки без русских букв
+// («{n} {zapisey}») переносятся как есть. Язык пишется сразу после перевода — прерванный прогон продолжается с того же места.
 // Готовые строки языка не трогаются. Пишет src/data/stroki/<код>.json (файл, где уже лежит ключ языка, — его же).
 // Запуск: node scripts/perevod-strok.mjs [код,код] — без аргумента все языки сайта, кроме русского.
 // Как в мире: названия месяцев — CLDR (https://cldr.unicode.org/translation/date-time/date-time-names),
@@ -75,4 +81,63 @@ for (const code of kody) {
   if (!novoe.length) continue;
   fs.writeFileSync(`${PAPKA}/${fayly[code] ?? `${code}.json`}`, JSON.stringify(fayl, null, 2) + '\n');
   console.log(code, novoe.join(', '), s.denVIstorii ?? '');
+}
+
+// Остальные строки интерфейса (Р1071 О1) — см. шапку.
+const SVOI = new Set(['mesyacy', 'mesyacyR', 'denVIstorii', ...Object.keys(IMENA)]);
+const KATEGORII = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);
+const RUS = /[а-яё]/i;
+const zagotovki = (t) => (t.match(/\{[^{}]+\}/g) ?? []).sort().join();
+const formy = (v) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).every((k) => KATEGORII.has(k));
+const ruPR = new Intl.PluralRules(poUmolchaniyu);
+function chisloKategorii(code, kat) {
+  const pr = new Intl.PluralRules(code);
+  for (let n = 0; n <= 1000; n++) if (pr.select(n) === kat) return n;
+}
+
+for (const code of kody) {
+  const fayl = chitat(code) ?? { _: `Строки общего шаблона, язык ${code}: машинный перевод (scripts/perevod-strok.mjs, Р603), руками не править.`, [code]: {} };
+  const s = fayl[code];
+  const novoe = [];
+  if (!s.mesyacy) { s.mesyacy = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(code, { month: 'long', ...KALENDAR }).format(Date.UTC(2026, m, 12))); novoe.push('mesyacy'); }
+  // ключ → [русские тексты] и сборка значения из перевода
+  const zadachi = [];
+  for (const [k, v] of Object.entries(ru)) {
+    if (SVOI.has(k) || s[k] != null) continue;
+    if (typeof v === 'string') {
+      if (!RUS.test(v)) { s[k] = v; novoe.push(k); continue; }
+      zadachi.push({ k, teksty: [v], sobrat: ([t]) => (zagotovki(t) === zagotovki(v) ? t : undefined) });
+    } else if (Array.isArray(v)) {
+      zadachi.push({ k, teksty: v, sobrat: (t) => (t.every((x, i) => zagotovki(x) === zagotovki(v[i])) ? t : undefined) });
+    } else if (formy(v)) {
+      // категория без числа до 1000 (many у es, fr, it, pt — миллионы) берёт форму other
+      const vse = new Intl.PluralRules(code).resolvedOptions().pluralCategories;
+      const kat = vse.filter((c) => chisloKategorii(code, c) !== undefined);
+      const chisla = kat.map((c) => chisloKategorii(code, c));
+      zadachi.push({ k, teksty: chisla.map((n) => `${n} ${v[ruPR.select(n)] ?? v.other}`), sobrat: (t) => {
+        const f = Object.fromEntries(kat.map((c, i) => [c, t[i].includes(String(chisla[i])) ? t[i].replace(String(chisla[i]), '').trim() : '']));
+        vse.forEach((c) => { f[c] ??= f.other; });
+        return Object.values(f).every(Boolean) ? f : undefined;
+      } });
+    } else {
+      const kl = Object.keys(v);
+      zadachi.push({ k, teksty: Object.values(v), sobrat: (t) => (t.every((x, i) => zagotovki(x) === zagotovki(v[kl[i]])) ? Object.fromEntries(kl.map((x, i) => [x, t[i]])) : undefined) });
+    }
+  }
+  if (zadachi.length) {
+    const vyhod = nllb([{ code: kodPerevodchika(code), teksty: zadachi.flatMap((z) => z.teksty) }])[kodPerevodchika(code)];
+    let i = 0;
+    const brak = [];
+    for (const z of zadachi) {
+      const t = vyhod.slice(i, i += z.teksty.length);
+      const znachenie = t.every((x) => x?.trim()) ? z.sobrat(t.map((x) => x.trim())) : undefined;
+      if (znachenie === undefined) { brak.push(z.k); continue; }
+      s[z.k] = znachenie;
+      novoe.push(z.k);
+    }
+    if (brak.length) console.log(code, 'не записаны (заготовки или число не уцелели):', brak.join(', '));
+  }
+  if (!novoe.length) continue;
+  fs.writeFileSync(`${PAPKA}/${fayly[code] ?? `${code}.json`}`, JSON.stringify(fayl, null, 2) + '\n');
+  console.log(code, 'строк интерфейса:', novoe.length);
 }
