@@ -136,6 +136,11 @@ jobs:
       - name: porog-povtorov — порог повторов на неизменном наборе
         timeout-minutes: 1
         run: node --test tests/sverka/porog-povtorov.test.mjs
+      # Проверки качества дня (Р909 п.29–31, Р1035 п.13): повторы и ссылки — по флагу proverkiKachestva, лицензии
+      # снимков — у всех музеев всегда; день без флага без п.31 или ложный повтор на датах — красное. Откат — удалить шаг.
+      - name: proverki-kachestva — лицензии у всех музеев, повторы на данных изобретений
+        timeout-minutes: 1
+        run: node tests/proverki-kachestva.mjs
       # Флаг «скрыт до „да“ Сергея» (Р1032 п.7, src/lib/vyhod.mjs): скрытый день на живой сборке не выходит, здесь — выходит.
       - name: skryt_do_da — пробы флага дня
         timeout-minutes: 1
