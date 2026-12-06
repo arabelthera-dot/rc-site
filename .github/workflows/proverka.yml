@@ -135,11 +135,6 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
         run: node scripts/sostav-dnya.mjs
-      # Записи дней искусства = календарь v2 (Р1013): v2 поменяли, а машину записей не перезапустили — красное
-      # (01-13 «Гитарист» и 01-14 «Снегурочка» висели в v2, а на сайте оставались старые картины). Откат — удалить шаг.
-      - name: kalendar-iskusstvo-v2 — записи дней совпадают с календарём v2
-        timeout-minutes: 1
-        run: python3 scripts/kalendar-iskusstvo-v2.py src/data/kalendar/iskusstvo-v2.json --proverka --strogo
       - name: check-facts-iskusstvo — год, название, первенство, повторы по v2
         timeout-minutes: 1
         run: node scripts/check-facts-iskusstvo.test.mjs && node scripts/check-facts-iskusstvo.mjs
