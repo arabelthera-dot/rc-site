@@ -1,0 +1,78 @@
+// Р1042: строки заголовка дня по языку — машиной, руками не править (Р603). Без них title дня на языке собирается
+// из английских строк («12 January in Russian history: Die …»), Р1032 мера 6 (src/lib/yazyk-perevoda.mjs) бракует язык,
+// и флаг не появляется в переключателе (так 35 языков из 37 у iskusstvo 01-12, #2192).
+// denVIstorii — переводом NLLB-200, как у дней (scripts/nllb.mjs → scripts/perevod-nllb.py, Р885); заготовка {d} должна
+// уцелеть; потерялась (es, fr, fa) — вторая попытка: переводится фраза с настоящей датой («12 января в истории России»),
+// дата в переводе находится по CLDR («12 de enero») и заменяется на {d}; не нашлась — строка не пишется.
+// mesyacyR — месяцы при числе («12 января») из CLDR через Intl (в Node полный ICU; календарь григорианский и цифры
+// латинские — у fa и ps по умолчанию свой календарь); где месяц при числе — цифра (ja, zh, ko), — название месяца («1月»).
+// portalImya и muzeyImya-<музей> (хвост title дня с условной датой, «1918: Новый год — <музей> — <портал>», titleVkladki)
+// — тоже NLLB, из ru.portalImya и title_ru музея (src/data/museums.json); без них хвост английский (О18, 01-01 на 36 языках).
+// Готовые строки языка не трогаются. Пишет src/data/stroki/<код>.json (файл, где уже лежит ключ языка, — его же).
+// Запуск: node scripts/perevod-strok.mjs [код,код] — без аргумента все языки сайта, кроме русского.
+// Как в мире: названия месяцев — CLDR (https://cldr.unicode.org/translation/date-time/date-time-names),
+// машинный перевод строк интерфейса — Weblate (https://docs.weblate.org/en/latest/admin/machine.html).
+import fs from 'node:fs';
+import { nllb } from './nllb.mjs';
+import { yazyki, poUmolchaniyu, MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
+
+const PAPKA = 'src/data/stroki';
+const ZAGOTOVKA = '{d}';
+const kodPerevodchika = (code) => code.split('-')[0];
+const tolko = process.argv[2]?.split(',');
+const kody = yazyki.map((y) => y.code).filter((c) => c !== poUmolchaniyu && (!tolko || tolko.includes(c)));
+
+const fayly = Object.fromEntries(fs.readdirSync(PAPKA).filter((f) => f.endsWith('.json'))
+  .flatMap((f) => Object.keys(JSON.parse(fs.readFileSync(`${PAPKA}/${f}`, 'utf8'))).filter((k) => k !== '_').map((k) => [k, f])));
+const chitat = (code) => (fayly[code] ? JSON.parse(fs.readFileSync(`${PAPKA}/${fayly[code]}`, 'utf8')) : null);
+const ru = chitat(poUmolchaniyu)[poUmolchaniyu];
+
+const KALENDAR = { timeZone: 'UTC', calendar: 'gregory', numberingSystem: 'latn' };
+const PRIMER = Date.UTC(2026, 0, 12);
+const RU_PRIMER = ru.denVIstorii.replace(ZAGOTOVKA, `12 ${ru.mesyacyR[0]}`);
+const dataCldr = (code) => new Intl.DateTimeFormat(code, { day: 'numeric', month: 'long', ...KALENDAR }).format(PRIMER);
+
+function mesyacyR(code) {
+  const pri = new Intl.DateTimeFormat(code, { day: 'numeric', month: 'long', ...KALENDAR });
+  const otdelno = new Intl.DateTimeFormat(code, { month: 'long', ...KALENDAR });
+  return Array.from({ length: 12 }, (_, m) => {
+    const d = Date.UTC(2026, m, 12);
+    const mes = pri.formatToParts(d).find((p) => p.type === 'month')?.value;
+    return mes && !/^\p{Nd}+$/u.test(mes) ? mes : otdelno.format(d);
+  });
+}
+
+const muzei = JSON.parse(fs.readFileSync('src/data/museums.json', 'utf8')).museums;
+// Имена: ключ строки → русский текст (название музея в ru.json не лежит — оно в title_ru).
+const IMENA = { portalImya: ru.portalImya,
+  ...Object.fromEntries(MUZEI_S_PEREVODOM.map((m) => [`muzeyImya-${m}`, muzei.find((x) => x.museum_id === `rc:museum:${m}`).title_ru])) };
+const netImen = (code) => Object.keys(IMENA).filter((k) => !chitat(code)?.[code]?.[k]);
+
+const vPerevodchik = kody.filter((c) => !chitat(c)?.[c]?.denVIstorii || netImen(c).length);
+const gotovo = vPerevodchik.length
+  ? nllb(vPerevodchik.map((c) => ({ code: kodPerevodchika(c), teksty: [ru.denVIstorii, RU_PRIMER, ...Object.values(IMENA)] })))
+  : {};
+
+function denVIstorii(code) {
+  const [sZagotovkoy, sDatoy] = gotovo[kodPerevodchika(code)] ?? [];
+  if (sZagotovkoy?.includes(ZAGOTOVKA)) return sZagotovkoy;
+  const data = dataCldr(code);
+  if (sDatoy?.includes(data)) return sDatoy.replace(data, ZAGOTOVKA);
+  if (sZagotovkoy) console.log(code, 'denVIstorii: перевод без {d} и без даты', data, '— не записан:', sZagotovkoy, '|', sDatoy);
+}
+
+for (const code of kody) {
+  const fayl = chitat(code) ?? { _: `Строки общего шаблона, язык ${code}: машинный перевод (scripts/perevod-strok.mjs, Р603), руками не править.`, [code]: {} };
+  const s = fayl[code];
+  const novoe = [];
+  if (!s.mesyacyR) { s.mesyacyR = mesyacyR(code); novoe.push('mesyacyR'); }
+  const perevod = !s.denVIstorii && denVIstorii(code);
+  if (perevod) { s.denVIstorii = perevod; novoe.push('denVIstorii'); }
+  Object.keys(IMENA).forEach((k, i) => {
+    const imya = gotovo[kodPerevodchika(code)]?.[2 + i];
+    if (!s[k] && imya) { s[k] = imya; novoe.push(k); }
+  });
+  if (!novoe.length) continue;
+  fs.writeFileSync(`${PAPKA}/${fayly[code] ?? `${code}.json`}`, JSON.stringify(fayl, null, 2) + '\n');
+  console.log(code, novoe.join(', '), s.denVIstorii ?? '');
+}
