@@ -6,6 +6,8 @@
 # отметки, и заявка стоит BLOCKED навсегда (06.12, #2228). Как в мире — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks#handling-skipped-but-required-checks
 name: cepochka
 on:
+  # Без paths у pull_request: cepochka обязательна в наборе main-proverka (Р1043), а пропущенный по paths
+  # процесс не даёт отметки — заявки без правок процессов висели бы вечно (2228, 06.12). Прогон ~40 с.
   pull_request:
   push:
     branches: [main]
