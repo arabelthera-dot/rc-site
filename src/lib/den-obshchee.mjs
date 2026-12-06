@@ -12,7 +12,8 @@ import { polyaKartinki, polyaFakta, polyaDnya, status } from './forma-dnya.mjs';
 import { standartDnya, nomeraDnej } from './standart-dnya.mjs';
 import { faktyIzUtverzhdeno, svodkaPropuskov } from './fakty-iz-utverzhdeno.mjs';
 import { rasskazIzUtverzhdeno } from './rasskaz-iz-utverzhdeno.mjs';
-import { stroka } from './yazyki.mjs';
+import { stroka, putNaYazyke } from './yazyki.mjs';
+import nastroyki from '../data/nastroyki.json' with { type: 'json' };
 import { izmerit, razmeryIzFajla } from './kartinki-fajly.mjs';
 import slovar from './slovar-dannye.mjs';
 import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva, preduprezhdeniyaLicenziy } from './proverki-kachestva.mjs';
@@ -180,11 +181,16 @@ export function zaVremya(sek, code = 'ru') {
   if (code !== 'ru') return [m && edinica(code, 'minute', m), s && edinica(code, 'second', s)].filter(Boolean).join(' ');
   return [m && `${m} ${forma(m, ['минуту', 'минуты', 'минут'])}`, s && `${s} ${forma(s, ['секунду', 'секунды', 'секунд'])}`].filter(Boolean).join(' ');
 }
+// Ссылка на подкаст-ленту гидов (п.27, r1109; ленты кладёт scripts/podkast.mjs) — в плеере, при флаге podkast_yazyki: русская
+// страница — /podkast.xml; переводная — /<код>/podkast.xml, только когда mp3 гида на языке страницы (с русским mp3 ленты языка нет).
 export function audiogidDnya(d, code = d?.yazyk ?? 'ru') {
   if (!d.audioguide) return d.audioguide;
   const f = failPublic(d.muzei, d.audioguide.audioSrc);
   const sek = fs.existsSync(f) ? mp3Sek(fs.readFileSync(f)) : null;
-  return sek ? { ...d.audioguide, durationLabel: zaVremya(sek, code) } : d.audioguide;
+  if (!sek) return d.audioguide;
+  const lenta = nastroyki.podkast && nastroyki.podkast_yazyki && (code === 'ru' || f.endsWith(`-${code.toLowerCase()}.mp3`))
+    && { href: putNaYazyke('podkast.xml', code, import.meta.env?.BASE_URL ?? '/'), podpis: stroka(code, 'denLentaGida') };
+  return { ...d.audioguide, durationLabel: zaVremya(sek, code), ...(lenta && { lenta }) };
 }
 
 const iss = (ctx, p, message) => ctx.addIssue({ code: 'custom', path: p, message });
