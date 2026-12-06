@@ -110,10 +110,13 @@ for (const code of kody) {
     } else if (Array.isArray(v)) {
       zadachi.push({ k, teksty: v, sobrat: (t) => (t.every((x, i) => zagotovki(x) === zagotovki(v[i])) ? t : undefined) });
     } else if (formy(v)) {
-      const kat = new Intl.PluralRules(code).resolvedOptions().pluralCategories;
+      // категория без числа до 1000 (many у es, fr, it, pt — миллионы) берёт форму other
+      const vse = new Intl.PluralRules(code).resolvedOptions().pluralCategories;
+      const kat = vse.filter((c) => chisloKategorii(code, c) !== undefined);
       const chisla = kat.map((c) => chisloKategorii(code, c));
       zadachi.push({ k, teksty: chisla.map((n) => `${n} ${v[ruPR.select(n)] ?? v.other}`), sobrat: (t) => {
         const f = Object.fromEntries(kat.map((c, i) => [c, t[i].includes(String(chisla[i])) ? t[i].replace(String(chisla[i]), '').trim() : '']));
+        vse.forEach((c) => { f[c] ??= f.other; });
         return Object.values(f).every(Boolean) ? f : undefined;
       } });
     } else {
