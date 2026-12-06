@@ -6,8 +6,8 @@
 //                            → ссылка самого музея-хозяина картины, если она есть в данных дня;
 //   п.31 licenzii(d)       — у каждого снимка лицензия; снимок из Русского музея — отдельная пометка
 //                            (музей заявляет исключительные права на изображения, rusmuseum.ru).
-// Включение — флаг proverkiKachestva в src/data/nastroyki.json: список «музей/ММ-ДД» или «музей» (все дни музея).
-// Пустой список — проверки спят, страница и журнал сборки как прежде.
+// Включение п.29–30 — флаг proverkiKachestva в src/data/nastroyki.json: список «музей/ММ-ДД» или «музей» (все дни музея).
+// п.31 лицензии флагом не выключается: preduprezhdeniyaLicenziy зовётся для каждой карточки каждого музея (Р1035 п.13).
 import fs from 'node:fs';
 
 const NASTROYKI = JSON.parse(fs.readFileSync('src/data/nastroyki.json', 'utf8'));
@@ -29,10 +29,14 @@ const SLUZHEBNYE = new Set(['котор', 'этого', 'этому', 'пото�
   'очень', 'свой', 'своей', 'своих', 'свою', 'своим', 'всего', 'всех', 'были', 'было', 'была', 'будет', 'может', 'между',
   'после', 'перед', 'через', 'здесь', 'теперь', 'уже', 'ещё', 'еще', 'даже', 'него', 'неё', 'нее', 'них', 'того', 'тот',
   'этот', 'эта', 'эти', 'это', 'там', 'где', 'как', 'так', 'для', 'или', 'она', 'они', 'оно']);
-const bezHtml = (s) => String(s).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+// Дата и время — не факт: «2 января 1959 года, 19:41 по московскому времени» совпадает с любой фразой о том же дне.
+const DATA_SLOVO = /^(?:январ|феврал|март|апрел|ма[йяе]|июн|июл|август|сентябр|октябр|ноябр|декабр|год|московск|времен|время|утр|вечер|ночь|ночи)/;
+// Подписи кнопок раскрытия («Узнать подробнее», «Свернуть») — не текст; блочный тег — граница предложения.
+const bezHtml = (s) => String(s).replace(/<(summary|button)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<\/?(?:p|div|li|ul|ol|details|h\d|br|blockquote|figure|figcaption)\b[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
 const osnovy = (s) => new Set(bezHtml(s).toLowerCase().replace(/ё/g, 'е').match(/[a-zа-я0-9]+/g)?.filter((w) =>
-  (w.length >= 4 || /^\d{4}$/.test(w)) && !SLUZHEBNYE.has(w) && !SLUZHEBNYE.has(w.slice(0, 5))).map((w) => w.slice(0, 6)) ?? []);
-const predlozheniya = (s) => bezHtml(s).split(/(?<=[.!?…»])(?<!(?:^|[\s(«])[А-ЯЁA-Z]\.)\s+(?=[А-ЯЁA-Z«"0-9])/).map((x) => x.trim()).filter(Boolean);
+  (w.length >= 4 || /^\d{4}$/.test(w)) && !SLUZHEBNYE.has(w) && !SLUZHEBNYE.has(w.slice(0, 5)) && !DATA_SLOVO.test(w)).map((w) => w.slice(0, 6)) ?? []);
+const predlozheniya = (s) => bezHtml(s).split(/\n+/).flatMap((b) => b.split(/(?<=[.!?…»])(?<!(?:^|[\s(«])[А-ЯЁA-Z]\.)\s+(?=[А-ЯЁA-Z«"0-9])/)).map((x) => x.trim()).filter(Boolean);
 
 // Куски текста дня: [{ blok: 'fakty'|'story'|'sudba', mesto, tekst }]
 export function kuskiTeksta(d) {
@@ -83,15 +87,16 @@ export const izRusskogoMuzeya = (o) => o.prava?.baza === 'rusmuseum'
   || [o.data_source, o.prava?.ssylka, o.podlinnik?.otkuda].some((u) => RUSMUSEUM.test(u ?? ''))
   || [o.hranitel, o.podpis_gde, o.podlinnik?.gde, o.muzei, o.podpis].some((t) => RM_IMYA.test(t ?? ''));
 
-// { bez: [{ put, src, podskazka }], rm: [{ put, src, license }] }. Тот же файл с лицензией в другом месте дня — лицензия есть.
+// { bez: [{ put, src }], rm: [{ put, src, license }] }. Тот же файл с лицензией в другом месте дня — лицензия есть;
+// zum — увеличенный фрагмент той же картины, что обложка: без своей лицензии берёт лицензию обложки.
 export function licenzii(d) {
   const s = snimki(d), poFailu = new Map();
   for (const { o } of s) if (o.license?.trim()) poFailu.set(o.src, o.license);
-  const oblozhka = d.oblozhka?.license;
+  const oblozhka = d.oblozhka?.license?.trim();
   const bez = [], rm = [];
   for (const { put, o } of s) {
-    const license = o.license?.trim() || poFailu.get(o.src);
-    if (!license) bez.push({ put, src: o.src, podskazka: put === 'zum' && oblozhka ? `у обложки той же картины: «${oblozhka}»` : '' });
+    const license = o.license?.trim() || poFailu.get(o.src) || (put === 'zum' ? oblozhka : undefined);
+    if (!license) bez.push({ put, src: o.src });
     if (izRusskogoMuzeya(o)) rm.push({ put, src: o.src, license: license ?? 'нет' });
   }
   return { bez, rm };
@@ -173,8 +178,13 @@ export function preduprezhdeniyaKachestva(d, mertvye = mertvyeSsylki()) {
   const pref = `${d.muzei}/${d.key}`, out = [];
   for (const p of povtory(d)) out.push(`${pref} [п.29 повтор] ${p.gde1} ↔ ${p.gde2} (${Math.round(p.dolya * 100)}%): «${p.fraza1.slice(0, 90)}» ↔ «${p.fraza2.slice(0, 90)}»`);
   for (const n of neotkryvayutsya(d, mertvye)) out.push(`${pref} [п.30 ${n.mertvaya ? 'не открывается' : 'сомнительно'} ${n.kod}] ${n.url} (${n.mesta.slice(0, 3).join(', ')}${n.mesta.length > 3 ? '…' : ''}) → ${!n.mertvaya ? 'не заменяется, проверить ещё раз' : n.zamena ? `замена ${n.zamena.url} — ${n.zamena.pochemu}` : 'ссылки музея-хозяина в данных нет'}`);
-  const l = licenzii(d);
-  for (const b of l.bez) out.push(`${pref} [п.31 нет лицензии] ${b.put}: ${b.src}${b.podskazka ? ` — ${b.podskazka}` : ''}`);
+  return [...out, ...preduprezhdeniyaLicenziy(d)];
+}
+
+// п.31 отдельно: для всех музеев всегда, без флага.
+export function preduprezhdeniyaLicenziy(d) {
+  const pref = `${d.muzei}/${d.key}`, l = licenzii(d), out = [];
+  for (const b of l.bez) out.push(`${pref} [п.31 нет лицензии] ${b.put}: ${b.src}`);
   for (const r of l.rm) out.push(`${pref} [п.31 Русский музей] ${r.put}: ${r.src} — лицензия «${r.license}»; музей заявляет исключительные права на изображения, нужен снимок с основанием`);
   return out;
 }
