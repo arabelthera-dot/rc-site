@@ -7,7 +7,9 @@
 // иначе — из прежней копии, иначе по номерам. Фактов — сколько утвердил Сергей (Р510: меньше можно, 15 не обязательно);
 // «Порядок» обязан назвать ровно те номера, что есть в карточке, — иначе копия не пишется.
 // Проверенные человеком «не повторы» (ne_povtory, см. sverka-utverzhdeno.mjs) тоже берутся из прежней копии.
-// Строка «Источник:» факта в копию не идёт: сверщику она не нужна, а её адреса в src/data ловит storozh-ssylok.
+// Строка «Источник:» факта идёт в копию полем istochnik (r1080, Р1077): текст факта страница берёт из копии, и источник —
+// того же факта, а не старой записи дня (src/lib/fakty-iz-utverzhdeno.mjs). Новый домен в ней ловит storozh-ssylok —
+// разрешить в data/razreshennye-domeny/<музей>--<ММ-ДД>.txt.
 // Запуск: node scripts/utverzhdeno-kopiya.mjs [--muzey X] [--iz ~/workspace/knowledge] [ММ-ДД …]
 //   без --muzey — все музеи, у которых в workspace есть карточки; музей без карточек — строка отчёта, не ошибка.
 import fs from 'node:fs';
@@ -54,7 +56,7 @@ const razdelKadrov = (tekst) => tekst.split(/^КАДРЫ\s*$/m)[1] || '';
 
 export function razobratKartochku(tekst) {
   const stroki = doKadrov(tekst).split('\n');
-  const fakty = [];  // { n, metka, zagolovok, podrobnee }
+  const fakty = [];  // { n, metka, zagolovok, podrobnee, istochnik? }
   let tek = null; let poryadok = null;
   for (const s of stroki) {
     const m = s.match(/^(\d{1,2})\.\s+(?:\(([^)]*)\)\s+)?(.+)$/);
@@ -63,6 +65,8 @@ export function razobratKartochku(tekst) {
     if (p) { poryadok = razobratPoryadok(p[1]); continue; }
     if (!tek) continue;
     if (s.startsWith('Подробнее:')) tek.podrobnee = s.slice(10).trim();
+    const ist = s.match(/^Источники?:\s*(.+)$/);
+    if (ist && !tek.istochnik) tek.istochnik = ist[1].trim();
   }
   return { zagolovok: stroki[0].trim(), fakty, poryadok };
 }
