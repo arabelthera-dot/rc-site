@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
+import { brakYazyka } from '../../src/lib/yazyk-perevoda.mjs';
 
 // День Музея русского искусства на телефоне 390 px (Р1027): машина открывает живую страницу дня в браузере шириной
 // 390×844 (образец — https://playwright.dev/docs/emulation#viewport) и по каждому дню проверяет шесть пунктов:
@@ -26,12 +27,15 @@ function dniDlyaProverki() {
     .map((f) => `${MUZEI}/${f.slice(0, 5)}`).sort();
 }
 // Языки дня — как src/lib/gotovnost-perevoda.mjs (там import.meta.glob, вне Vite не грузится): ключи _gotovo из всех
-// src/data/perevod/<код>/iskusstvo-ММ-ДД.json; русский — всегда; кроме русского нет ни одного — флагов нет вовсе.
+// src/data/perevod/<код>/iskusstvo-ММ-ДД.json, кроме языков с title, h1 или description не на своём языке (Р1032 мера 6);
+// русский — всегда; кроме русского нет ни одного — флагов нет вовсе.
 function yazykiDnya(d) {
   const p = path.join(KOREN, 'src/data/perevod'), imya = `${MUZEI}-${d.split('/')[1]}.json`, est = new Set();
   for (const y of fs.readdirSync(p)) {
     const f = path.join(p, y, imya);
-    if (fs.existsSync(f)) for (const k of Object.keys(JSON.parse(fs.readFileSync(f, 'utf8'))._gotovo ?? {})) est.add(k);
+    if (fs.existsSync(f)) for (const k of Object.keys(JSON.parse(fs.readFileSync(f, 'utf8'))._gotovo ?? {})) {
+      if (!brakYazyka(MUZEI, d.split('/')[1], k, KOREN).length) est.add(k);
+    }
   }
   return est.size ? [...est, 'ru'].sort() : [];
 }
