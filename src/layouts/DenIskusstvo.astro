@@ -6,7 +6,7 @@
 // «к каждому дню года — событие русской живописи». Игра — «найди деталь» (2D, по имени), 3D и «первенства» нет.
 // Вид — только общие файлы: fonts.css, izobreteniya-den.css, fakty-dnya.css; своих <style> нет (вид сетки календаря — строка CSS его движка).
 // Порядок: обложка → hero-lead → stamp → daynav → story → факты (10 + 5) → ролик → аудиогид → игра (если есть) →
-// раскраска (если собрана, src/lib/raskraska.mjs) → кадры → викторина → итог → источники → календарь → куда дальше → подвал. Дальше страницу ведёт конвейер src/integrations/full-pages.mjs.
+// раскраска (если собрана, src/lib/raskraska.mjs) → живая картина (src/lib/poza.mjs) → кадры → викторина → итог → источники → календарь → куда дальше → подвал. Дальше страницу ведёт конвейер src/integrations/full-pages.mjs.
 import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
@@ -34,6 +34,7 @@ import { tifloDnya } from '../lib/tifloopisanie.mjs';
 import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
+import { pozaDnya } from '../lib/poza.mjs';
 // Р928 п.10: «Поделиться» в соцсетях, «Скачать снимок», «Этот художник ещё / та же тема», установка и напоминание — флаги в nastroyki.json, только русская версия.
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 // Связи — по карточкам дней (Р1016): название и художник дня — из его карточки, календарь музея — только у дня без карточки.
@@ -170,6 +171,9 @@ const chrome = chromeJs(d, muzeyName);
 // Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — у каждой свой файл public/assets/iskusstvo-mehaniki/<поле>.js и .css;
 // номер и файлы — реестр src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs), строки — src/data/stroki-mehanik/ru.json (Р902)
 const rsk = raskraskaDnya(d);
+// «Живая картина» (перечень п.18, образец Getty Museum Challenge): повторить позу героя перед камерой — src/lib/poza.mjs, только образцы 01-10..01-12
+const poza = pozaDnya(d);
+const pozaS = poza && { kadr: s('diPozaKadr'), netKamery: s('diPozaNetKamery'), gotovo: s('diPozaGotovo') };
 // Две дорожки и «Игровая комната» (src/lib/dorozhki.mjs) — пока только дни-образцы; ik — игры дня, null — слоя нет.
 const ik = dorozhkiOn(d) ? igryDnya(d, { rsk, g, bez, code: lang.code }) : null;
 const faktyIds = faktyBloki.map((b) => b.id).filter(Boolean);
@@ -243,6 +247,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {!bez && <link rel="stylesheet" href={K + 'assets/rc-itog-dnya.css'}>}
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
+{poza && <link rel="stylesheet" href={K + 'assets/iskusstvo-poza.css'}>}
 </head>
 <body>
 
@@ -508,6 +513,24 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>
   <p id="rsk-schet" role="status" aria-live="polite"></p>
 </div></section>)}
+{poza && (<section class="block" id="poza"><div class="wrap">
+  <div class="kicker">{s('diPozaKicker')}</div>
+  <h2>{s('diPozaH2')}</h2>
+  <p style="color:var(--muted);max-width:62ch">{s('diPozaPoyasnenie')}</p>
+  <img class="pz-kartina" src={poza.src} width={poza.w} height={poza.h} loading="lazy" decoding="async" alt={s('diPozaKartina')}>
+  <div class="pz-scena" id="pz-scena" hidden style={`aspect-ratio:${poza.w}/${poza.h}`}><video id="pz-kamera" playsinline muted aria-label={s('diPozaKadr')}></video><img id="pz-prizrak" src={poza.src} alt=""><div class="pz-schet" id="pz-schet" aria-live="assertive" hidden></div></div>
+  <label class="pz-upr" id="pz-upr" hidden>{s('diPozaProzrachnost')} <input type="range" id="pz-prozrachnost" min="0" max="80" value="40"></label>
+  <canvas id="pz-ryadom" hidden aria-label={s('diPozaRyadom')}></canvas>
+  <div class="pz-knopki">
+    <button type="button" class="btn gold" id="pz-vkl">{s('diPozaKamera')}</button>
+    <button type="button" class="btn gold" id="pz-snyat" hidden>{s('diPozaSnyat')}</button>
+    <button type="button" class="btn ghost" id="pz-otrazit" aria-pressed="true">{s('diPozaOtrazit')}</button>
+    <label class="btn ghost">{s('diPozaFoto')}<input type="file" id="pz-fail" accept="image/*" capture="user"></label>
+    <button type="button" class="btn gold" id="pz-sohranit" hidden>{s('diPozaSohranit')}</button>
+    <button type="button" class="btn ghost" id="pz-eshche" hidden>{s('diPozaEshche')}</button>
+  </div>
+  <p id="pz-status" role="status" aria-live="polite"></p>
+</div></section>)}
 
 {!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
 
@@ -639,6 +662,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {g && <script is:inline src={`igry/${g.imya}.js`}></script>}
 {rsk && <script is:inline type="text/plain" data-pozzhe="#raskraska" set:html={`window.RC_RASKRASKA=${json(rsk)};`}></script>}
 {rsk && <script is:inline type="text/plain" data-pozzhe="#raskraska" src={K + 'assets/iskusstvo-raskraska.js'}></script>}
+{poza && <script is:inline type="text/plain" data-pozzhe="#poza" set:html={`window.RC_POZA=${json({ ...poza, s: pozaS })};`}></script>}
+{poza && <script is:inline type="text/plain" data-pozzhe="#poza" src={K + 'assets/iskusstvo-poza.js'}></script>}
 <script is:inline>window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
 {chrome && <script is:inline set:html={chrome}></script>}
 <script is:inline src={K + 'assets/museum-chrome.js'}></script>
