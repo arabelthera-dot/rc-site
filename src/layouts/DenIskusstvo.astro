@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
-import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
+import { q, json, chromeJs, scoreJs, itogDnya, ballyDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
@@ -118,6 +118,13 @@ const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.m
 // подпись викторины и текст календаря — части шаблона, хоть и скопированы в карточку дня: русский вывод берёт их из строк.
 const itog0 = itogDnya(d.result, ballyZaIgru(d), true, lang.code);
 const itog = ru ? { ...itog0, note: s('iskResultNote') } : itog0;
+// Карточка-итог дня (свод анализа 29.11, 3.2; public/assets/rc-itog-dnya.js): игры — из реестра баллов ballyDnya, викторина последней;
+// у пары [сколько, по сколько] ключи award — <ключ>0…, как dt0… у деталей и q0… у викторины.
+const ITD_IMYA: Record<string, string> = { dt: 'itdDetali', pazl: 'itdPazl', stavka: 'itdStavka', shtorka: 'itdShtorka', sudba: 'itdSudba',
+  poryadok: 'itdPoryadok', kompoziciya: 'itdKompoziciya', sravnenie: 'itdSravnenie', q: 'itdViktorina' };
+const itogIgry = Object.entries(ballyDnya(d)).sort(([a], [b]) => (a === 'q' ? 1 : 0) - (b === 'q' ? 1 : 0))
+  .map(([k, v]) => ({ k, n: Array.isArray(v) ? Number(v[0]) : 1, t: s(ITD_IMYA[k] ?? 'itdIgra') })).filter((x) => x.n > 0);
+const itogDnyaJs = `window.RC_ITOG_DNYA=${json({ igry: itogIgry, s: { zag: s('itdZag'), knopka: s('itdKnopka'), pomnit: s('itdPomnit'), skop: s('itdSkop'), vrc: s('itdVrc'), rc: s('itdRc') } })};`;
 const VERSIYA_SHABLONA = versiyaShablona('iskusstvo');
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
@@ -224,6 +231,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <link rel="stylesheet" href={K + 'assets/fakty-dnya.css'}>
 {(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href={K + 'assets/iskusstvo-zoom.css'}>}
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
+{!bez && <link rel="stylesheet" href={K + 'assets/rc-itog-dnya.css'}>}
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
 </head>
@@ -582,6 +590,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <script is:inline set:html={POSLE_STAVKI_JS}></script>
 <script is:inline set:html={scoreJs(d, lang.code) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src={K + 'assets/museum-score.js'}></script>
+{!bez && <script is:inline set:html={itogDnyaJs}></script>}{!bez && <script is:inline src={K + 'assets/rc-itog-dnya.js'}></script>}
 <script is:inline set:html={knopkiJs}></script>
 <script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
