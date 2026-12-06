@@ -39,6 +39,11 @@
 # (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), job-level
 # if: failure() (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions).
 # Выключатель RC_PEREVOD = '0' гасит и ночь. Откат — revert заявки r1027-perevod-avto.
+# О2 (Р1003, Р603, 06.12.2026): догон брал только искусство — январь изобретений (01-01, 01-04…01-31) не переводился ни разу,
+# на живом сайте 23 страницы дней изобретений из 1209. Теперь догон — по всем музеям с переводом (MUZEI_S_PEREVODOM),
+# сначала дни без страницы на языке, январь раньше февраля; за прогон — DOLG_N карточек (по 2: карточка — до 80 мин
+# на группу языков, срок задания perevesti поднят до 300), прогонов — четыре в сутки; дни, чей перевод ждёт в открытой заявке avto/perevod-…,
+# не берутся второй раз, а ночные прогоны идут по очереди одной группой. Откат — revert заявки r1073-o2-izobreteniya-yazyki.
 name: perevod
 on:
   push:
@@ -51,9 +56,9 @@ on:
         required: false
         default: ""
   schedule:
-    - cron: '17 2 * * *'  # 05:17 по Москве — догон долга (Р1027)
+    - cron: '17 2,8,14,20 * * *'  # 05:17, 11:17, 17:17, 23:17 по Москве — догон долга (Р1027, О2)
 concurrency:
-  group: perevod-${{ inputs.fayly || format('{0}-{1}', github.event_name, github.sha) }}
+  group: perevod-${{ inputs.fayly || (github.event_name == 'schedule' && 'dolg') || format('{0}-{1}', github.event_name, github.sha) }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -63,12 +68,17 @@ jobs:
     if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && (github.event_name == 'workflow_dispatch' || (vars.RC_PEREVOD || '1') != '0')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read  # дни в открытых заявках перевода — не брать второй раз (О2)
     outputs:
       fayly: ${{ steps.plan.outputs.fayly }}
       gruppy: ${{ steps.plan.outputs.gruppy }}
     env:
       FAYLY: ${{ inputs.fayly }}
       IGRY: ${{ vars.RC_PEREVOD_IGRY == '1' }}
+      GH_TOKEN: ${{ github.token }}
+      DOLG_N: 2
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -85,8 +95,12 @@ jobs:
       - id: plan
         run: |
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            FAYLY=$(node scripts/perevod-dolg.mjs iskusstvo)
-            node scripts/perevod-dolg.mjs iskusstvo --podrobno | tee -a "$GITHUB_STEP_SUMMARY"
+            # дни, чей перевод уже в открытой заявке avto/perevod-…: файл ru/<музей>-<ММ-ДД>.json в её списке
+            KROME=$(gh pr list --state open --limit 100 --json headRefName,files \
+              -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .files[].path' \
+              | sed -n 's#^src/data/perevod/ru/\(.*\)\.json$#\1#p' | tr '\n' ' ')
+            FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
+            { echo "Долг перевода (в работу — первые $DOLG_N; уже в заявках: ${KROME:-нет}):"; node scripts/perevod-dolg.mjs --krome="$KROME" --podrobno; } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           [ -n "$FAYLY" ] || [ "$GITHUB_EVENT_NAME" = schedule ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
           # строки игры <музей>-<ММ-ДД>.json → карточка дня, если её ещё нет в списке (Р975 п.29; выключатель RC_PEREVOD_IGRY)
@@ -103,7 +117,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.gruppy != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    # 300: догон берёт по DOLG_N=2 карточки, карточка — до 80 мин на группу языков (06.12, 47638605254); предел GitHub — 360
+    timeout-minutes: 300
     permissions:
       contents: read
       actions: read  # счёт падений obratno по прошлым прогонам (Р1035 п.9)
