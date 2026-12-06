@@ -40,7 +40,7 @@ export function razobratIstochnik(src) {
 }
 
 // Адрес a ссылается на u: совпадает целиком или a — голый сайт (без пути) того же хоста.
-const toZhe = (a, u) => { const ca = chist(a), cu = chist(u); return ca === cu || (!ca.includes('/') && ca === hostAdresa(cu)); };
+export const toZhe = (a, u) => { const ca = chist(a), cu = chist(u); return ca === cu || (!ca.includes('/') && ca === hostAdresa(cu)); };
 
 export function poIstochniku(syroe) {
   const bloki = [syroe.fakty].flat();
