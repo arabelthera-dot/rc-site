@@ -15,7 +15,7 @@ import sharp from 'sharp';
 import { metrikaHtml } from '../lib/metrika.mjs';
 import { igrySchetOn, igrySchetHtml } from '../lib/igry-schet.mjs';
 import { privychkaOn, privychkaJs, blokZavtra } from '../lib/privychka.mjs';
-import { hreflangi, stroka, poUmolchaniyu, yazyk, golovaYazyka } from '../lib/yazyki.mjs';
+import { hreflangi, stroka, poUmolchaniyu, yazyk, golovaYazyka, yazyki } from '../lib/yazyki.mjs';
 import { sitebarHtml, sitebarAssets, whenOfKey, podpiskaHtml } from '../lib/sitebar.mjs';
 import { slabovidHeadJs, slabovidButtonHtml, slabovidCssHtml } from '../lib/slabovid.mjs';
 import { failKalendarya } from '../lib/kalendar-dannye.mjs';
@@ -131,8 +131,51 @@ function checkSitebars(root, base) {
       else if (decode(m[1]) !== title) bad.push(`${name} — название музея «${decode(m[1])}» вместо «${title}»`);
     }
   }
+  // О7 (Р1024): переводы дней <код>/muzei/<музей>/den/<ключ>/ — та же полоса с меню ≡ и «Наверх» (polosaPerevodov)
+  for (const [f, name] of perevodyDney(root)) {
+    const html = fs.readFileSync(f, 'utf8');
+    const bar = /<nav class="rc-sitebar"[^>]*>[\s\S]*?<\/nav>/.exec(html)?.[0];
+    if (!bar) { bad.push(`${name} — нет верхней полосы`); continue; }
+    if (!/data-rc-naverh=/.test(bar) || !/class="rc-sb-link rc-sb-home"/.test(bar) || !/class="rc-sb-menyu"/.test(bar))
+      bad.push(`${name} — в полосе нет имени проекта, меню ≡ или «Наверх»`);
+    if (!html.includes(`${base}assets/rc-sitebar.js`)) bad.push(`${name} — нет rc-sitebar.js («Наверх» не появится)`);
+  }
   if (bad.length) throw new Error(`верхняя полоса навигации (${bad.length}):\n${bad.join('\n')}`);
   return bad.length;
+}
+
+// Переводы дней (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — [файл, адрес] из сборки.
+function perevodyDney(root) {
+  const vse = [];
+  for (const { code } of yazyki) {
+    if (code === poUmolchaniyu) continue;
+    const dir = path.join(root, code, 'muzei');
+    for (const slug of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
+      const den = path.join(dir, slug, 'den');
+      for (const k of fs.existsSync(den) ? fs.readdirSync(den).sort() : []) {
+        const f = path.join(den, k, 'index.html');
+        if (fs.existsSync(f)) vse.push([f, `${code}/muzei/${slug}/den/${k}/`, code, slug, k]);
+      }
+    }
+  }
+  return vse;
+}
+
+// О7 (Р1024): русские дни получают полосу в конвейере ниже, переводы его не проходят — без этого на них нет
+// «Русская цивилизация» на телефоне, меню ≡ и «↑ Наверх». Полоса — на языке страницы (sitebarHtml code), имя музея —
+// как в шапке шаблона дня (muzeyImya-<музей>, нет перевода — title_ru).
+function polosaPerevodov(root, base) {
+  let n = 0;
+  for (const [f, , code, slug, key] of perevodyDney(root)) {
+    let html = fs.readFileSync(f, 'utf8');
+    if (/<nav class="rc-sitebar"/.test(html)) continue;
+    const title = stroka(code, `muzeyImya-${slug}`) || MUSEUMS[slug] || slug;
+    html = html.replace(/<\/head>/i, `${sitebarAssets(base)}\n</head>`)
+      .replace(/<body([^>]*)>/i, (b) => `${b}\n${sitebarHtml({ base, slug, title, here: whenOfKey(key, code), code })}`);
+    fs.writeFileSync(f, html);
+    n++;
+  }
+  console.log(`full-pages: верхняя полоса на переводах дней — ${n} стр.`);
 }
 
 // Шрифты только свои (AI_Projects#175): fonts.googleapis / fonts.gstatic в src/ и public/ — сайт не собирается.
@@ -496,7 +539,7 @@ export default function fullPages() {
         checkNetStaryhKalendarey();
         checkPodpisi();
         checkKadryKartochki();
-        if (!fs.existsSync(SRC)) { checkSitebars(root, base); checkNoGoogleFonts(); return; }
+        if (!fs.existsSync(SRC)) { polosaPerevodov(root, base); checkSitebars(root, base); checkNoGoogleFonts(); return; }
         const bad = [];
         let n = 0;
         let nKal = 0;
@@ -796,6 +839,7 @@ export default function fullPages() {
           }
         }
         if (bad.length) throw new Error(`полные страницы дней:\n${bad.join('\n')}`);
+        polosaPerevodov(root, base);
         checkSitebars(root, base);
         checkNoGoogleFonts();
         console.log(`full-pages: календарь из записей дней — ${kalFaily.join(', ')}; подменено тегов: ${nKal}`);
