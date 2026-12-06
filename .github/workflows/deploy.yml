@@ -68,6 +68,9 @@ jobs:
   build:
     needs: nado
     if: needs.nado.outputs.sobrat == 'true'
+    # zapas=1 — mp3 не легли в хранилище и остались в dist (шаг «mp3 в хранилище», Р1027): читает trevoga.
+    outputs:
+      mp3_zapas: ${{ steps.mp3.outputs.zapas }}
     runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
     # Основной адрес https://russian-civilization.ru/ — сервер msk-new (nginx + Let's Encrypt, с 21.10.2026), задача msk ниже;
     # Pages этого репо — зеркало (свой домен с Pages снят). Индексируется основной адрес.
@@ -141,7 +144,11 @@ jobs:
       # из dist mp3 без местных ссылок (звуки игр …/igry/… остаются), scripts/podkast.mjs — enclosure ленты туда же.
       # vars.MEDIA_AUDIO: пусто — выключено, любое значение — включено. Не удалось — предупреждение, mp3 в dist, как раньше.
       # Откат — опустошить vars.MEDIA_AUDIO.
+      # Р1027 (05.12.2026, прогон 47376996569): одна неудача хранилища уводила mp3 в dist. Теперь rsync — 3 попытки
+      # с паузой 30 и 60 с (повтор с нарастающей паузой, docs.aws.amazon.com «Retry with backoff pattern»); не вышло —
+      # mp3 в dist, выход zapas=1: paket их в бюджет не считает, trevoga шлёт сообщение в Telegram.
       - name: mp3 в хранилище
+        id: mp3
         if: vars.MEDIA_AUDIO != ''
         env:
           MEDIA_KLYUCH: ${{ secrets.MEDIA_SSH_KEY }}
@@ -150,12 +157,19 @@ jobs:
           [ -n "$MEDIA_KLYUCH" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — mp3 из dist"; exit 0; }
           export S="$RUNNER_TEMP/ssh-media-mp3"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
           # без --delete — только докладываем; --checksum — как у роликов (r790); путь упал — следующий (r833)
-          kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
-            --include="*.mp3" --exclude="*" --prune-empty-dirs \
-            -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
-            public/ rcmedia@45.8.146.150: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
+          for popytka in 1 2 3; do
+            kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
+              --include="*.mp3" --exclude="*" --prune-empty-dirs \
+              -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+              public/ rcmedia@${PROHOD_HOST:-45.8.146.150}: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
+            [ "$kod" = 0 ] && break
+            [ "$popytka" = 3 ] || { echo "::warning::mp3 в хранилище: попытка $popytka из 3 не вышла (код $kod) — повтор через $((popytka * 30)) с"; sleep $((popytka * 30)); }
+          done
           rm -rf "$S"
-          [ "$kod" = 0 ] || { echo "::warning::mp3 не доложены в хранилище (rsync $kod) — mp3 из dist"; exit 0; }
+          if [ "$kod" != 0 ]; then
+            echo "::error::mp3 не доложены в хранилище за 3 попытки (код $kod) — mp3 из dist, тревога в Telegram"
+            echo "zapas=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           echo "MEDIA_AUDIO=1" >> "$GITHUB_ENV"
       # Ролики — только в хранилище media.russian-civilization.ru (Р825 задача A, 18.11.2026): mp4 в public/ нет, их
       # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256 и папка рядом (Р997). Сборка выходит без роликов, и
@@ -180,23 +194,14 @@ jobs:
             node scripts/ramka-zerkala.mjs dist &&
             printf '%s\n' "$GITHUB_SHA $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > dist/sborka.txt &&
             echo "сборка $(du -sm dist | cut -f1) МБ, mp4 в ней: $(find dist -type f -name '*.mp4' | wc -l), mp3: $(find dist -type f -name '*.mp3' | wc -l)"
-  deploy:
+  # Зеркало для заграницы (Р815, 18.11.2026): Pages живёт в подпапке /rc-site/, сборка — под корень домена, поэтому
+  # на копии артефакта пути переписываются scripts/zerkalo-podpapka.mjs и выкладывается артефакт github-pages-zerkalo.
+  # Артефакт github-pages (его берут msk и paket для .ru) не меняется. Откат — убрать задачу zerkalo и artifact_name.
+  # Своя задача, а не шаги в deploy (Р1035 п.6, 05.12.2026): загруженный в той же задаче артефакт deploy-pages не
+  # находил («No artifacts named github-pages-zerkalo», прогон 47372064547) — загрузка и выкладка разнесены по задачам.
+  zerkalo:
     needs: build
-    runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.povtor.outputs.page_url }}
-    # Повтор выкладки (Р568, 06.11.2026): прогон 42214452722 — Pages отменил выкладку («Deployment cancelled»/«Timeout
-    # reached»), сайт ждал ручного перезапуска. Образец — docs.github.com, контекст steps: первая попытка с
-    # continue-on-error, вторая — только при steps.deployment.outcome == 'failure', после паузы; та же сборка (артефакт
-    # github-pages). Вторая тоже упала — прогон красный, как прежде. Откат — убрать шаги pauza и povtor.
-    # Зеркало для заграницы (Р815, 18.11.2026): Pages живёт в подпапке /rc-site/, сборка — под корень домена, поэтому
-    # на копии артефакта пути переписываются scripts/zerkalo-podpapka.mjs и выкладывается артефакт github-pages-zerkalo.
-    # Артефакт github-pages (его берут msk и paket для .ru) не меняется. Откат — убрать три шага zerkalo и artifact_name.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -216,25 +221,22 @@ jobs:
           path: zerkalo
           name: github-pages-zerkalo
           retention-days: 1
+  # Выкладка на Pages — одна попытка, без повтора (Р1035 п.6, 05.12.2026; был повтор через 60 с, Р568, Р1032 п.4).
+  # Выкладки идут по одной (concurrency: pages наверху файла), у deploy-pages свои внутренние повторы статуса.
+  # Отказ — красный прогон; отказы за сутки считает сторож (scripts/storozh/storozh.sh), больше одного — Telegram.
+  # Откат — revert заявки.
+  deploy:
+    needs: zerkalo
+    runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
-        with:
-          artifact_name: github-pages-zerkalo
-      # Р1032 п.4 (05.12.2026): 02.12 — major outage Actions больше 2 часов, повторы в сбой GitHub только жгут прогоны.
-      # Перед повтором — githubstatus (https://www.githubstatus.com/api): major/critical — ждать до 10 минут, не прошёл —
-      # повтора нет, прогон красный, как прежде. Статус недоступен — повтор идёт. Откат — вернуть sleep 60 без опроса.
-      - id: pauza
-        name: pauza — Pages отказал, вторая попытка через минуту, при сбое GitHub — ждать
-        if: steps.deployment.outcome == 'failure'
-        run: |
-          echo "::warning::deploy-pages — первая попытка не удалась, повтор через минуту"
-          sleep 60
-          sboj=; for t in $(seq 20); do sboj=$(curl -fsS -m 10 https://www.githubstatus.com/api/v2/status.json | jq -r .status.indicator | grep -xE 'major|critical' || true); [ -z "$sboj" ] && break; sleep 30; done
-          [ -z "$sboj" ] || echo "::warning::GitHub в сбое ($sboj, githubstatus.com) 10 минут — повтора выкладки нет, перезапустить после сбоя"
-          echo "sboj=$sboj" >> "$GITHUB_OUTPUT"
-      - id: povtor
-        if: steps.deployment.outcome == 'failure' && steps.pauza.outputs.sboj == ''
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: github-pages-zerkalo
@@ -333,8 +335,13 @@ jobs:
           if grep -rIl -E -- '-----BEGIN [A-Z ]*PRIVATE KEY-----' dist >/dev/null; then
             echo "::error::paket: в сборке закрытый ключ"; grep -rIl -E -- '-----BEGIN [A-Z ]*PRIVATE KEY-----' dist; exit 1
           fi
-          sayt=$(du -sm dist | cut -f1); echo "paket: сайт без роликов $sayt МБ"
-          [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || { echo "::error::paket: сайт без роликов $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ"; exit 1; }
+          # Бюджет — сайт без медиа (Р1027, 05.12.2026): mp3 гидов, как ролики, живут в хранилище; не легли туда — остаются
+          # в dist запасным путём, и считать их в бюджет значит из-за сбоя хранилища не выложить сайт вовсе (прогон
+          # 47376996569: 1088 МБ, релиз не обновлён, сервер отдавал старую сборку). Бюджет по типу ресурса — как
+          # web.dev «Performance budgets 101»; рост медиа видит ves, запасной путь — тревога trevoga.
+          sayt=$(du -sm --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --files0-from=- | tail -n 1 | cut -f1)
+          echo "paket: сайт без роликов и mp3 $sayt МБ, mp3 в сборке $mp3 МБ"
+          [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || { echo "::error::paket: сайт без роликов и mp3 $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ"; exit 1; }
       - name: релиз vykladka
         run: |
           set -euo pipefail
@@ -569,9 +576,11 @@ jobs:
   # в чат сторожа (TG_STOROZH_CHAT, бот TG_BOT_TOKEN — те же, что storozh.yml; чат агентов, не Сергея). Нет секретов —
   # спит строкой. Как в мире — job-level if: failure() по needs (docs.github.com, «Using conditions to control job
   # execution»). Откат — убрать задачу.
+  # Р1027 (05.12.2026): ещё deploy (Pages) и запасной путь mp3 (build.outputs.mp3_zapas) — сайт выложен, но гиды не в
+  # хранилище, это тоже сообщение, не строка в журнале.
   trevoga:
-    needs: [build, paket, zhivoy]
-    if: failure()
+    needs: [build, deploy, paket, zhivoy]
+    if: failure() || needs.build.outputs.mp3_zapas == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     permissions: {}
@@ -581,19 +590,27 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
           ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          ITOG: "сборка ${{ needs.build.result }}, пакет ${{ needs.paket.result }}, живая проверка ${{ needs.zhivoy.result }}"
+          ITOG: "сборка ${{ needs.build.result }}, Pages ${{ needs.deploy.result }}, пакет ${{ needs.paket.result }}, живая проверка ${{ needs.zhivoy.result }}"
+          MP3_ZAPAS: ${{ needs.build.outputs.mp3_zapas }}
         run: |
           tekst="Выкладка russian-civilization.ru не прошла ($ITOG), сайт в России может быть старым или с браком: $ZAPUSK"
+          if [ "$MP3_ZAPAS" = 1 ]; then
+            tekst="$tekst. mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём"
+            echo "$ITOG" | grep -q -E 'failure|cancelled' || tekst="Выкладка russian-civilization.ru прошла ($ITOG), но mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём: $ZAPUSK"
+          fi
+          # Недоставленная тревога — красная задача, не строка notice (Р1027, 05.12.2026): секретов TG_BOT_TOKEN и
+          # TG_STOROZH_CHAT в репозитории нет (бот — только в окружении kanaly), и 47481273076 «спал» при красном zhivoy.
+          # Красный прогон хотя бы уходит письмом GitHub о сбое и виден в списке прогонов.
           if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
-            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
-            exit 0
+            echo "::error::тревога не доставлена: нет секрета TG_BOT_TOKEN / TG_STOROZH_CHAT — $tekst"
+            exit 1
           fi
           kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
               "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
               --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
               --data-urlencode "text=${tekst}" || true)
           echo "Telegram: код $kod"
-          [ "$kod" = 200 ] || echo "::warning::Telegram ответил $kod — тревога не доставлена: $tekst"
+          [ "$kod" = 200 ] || { echo "::error::Telegram ответил $kod — тревога не доставлена: $tekst"; exit 1; }
   # IndexNow (Е6, Р47; «да» Сергея 20.10.2026; Р975 п.11, 01.12.2026): Яндексу и Bing — адреса, изменившиеся за сутки
   # (lastmod карты сайта — правда, дата правки карточки), ручной запуск — ещё и волну 1 целиком. Шлём только после того,
   # как zhivoy увидел на живом сайте маркер этой сборки (/sborka.txt): раньше задача ждала Pages, и поисковик приходил
