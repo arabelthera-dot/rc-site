@@ -17,6 +17,7 @@
 //   б  название не из v2: в главных полях нет названия v2, в тексте есть «другое» название из drugie_nazvaniya,
 //      у дня со страницей нет istochnik_hranitelya в v2 или ссылки на него в источниках страницы;
 //   в  «первым / впервые / раньше всех / первый в России» без года и сравнения в той же фразе («Перов первым…»);
+//      слова в «…» — цитата источника, не проверяются; год можно словами («тысяча девятьсот третьем году»);
 //   г  повтор между разделами страницы: факт ↔ история ↔ судьба героя (поиск повторов — scripts/sverka-utverzhdeno.mjs);
 //   д  постоянный номер картины (поле nomer в v2: Госкаталог, иначе инвентарный номер держателя) повторяется за год —
 //      одна картина на двух днях (Р937, отклонение 1 анализа стандартов 30.11); дни без номера — предупреждение.
@@ -75,8 +76,12 @@ export function drugieImena(tekst, drugie) {
 // в. Первенство без года и сравнения в той же фразе.
 const PERVENSTVO = /(?<![а-яё])(первым|впервые|раньше всех|перв(?:ый|ая|ое) (?:в мире|в россии|русск\S*|картин\S* о))(?![а-яё])/i;
 const SRAVNENIE = /(?<![а-яё])(раньше|позже|прежде|до|за \d+ (?:год|лет)|чем|опередил\S*)(?![а-яё])/i;
+// Год словами — так пишет текст аудиогида: «тысяча восемьсот шестьдесят девятого года».
+const GOD = /\d{4}|(?<![а-яё])тысяч[аи] (?:шестьсот|семьсот|восемьсот|девятьсот)(?![а-яё])/i;
+// Слова в «…» — дословная цитата источника (отрывок, «я впервые познал» Грабаря), не своё первенство: вырезаются.
+const bezCitat = (f) => { let s = f; for (let d = ''; d !== s;) { d = s; s = s.replace(/«[^«»]*»/g, ''); } return s; };
 export function pervenstvo(tekst) {
-  return frazy(tekst).filter((f) => PERVENSTVO.test(f) && !(/\d{4}/.test(f) && SRAVNENIE.test(f))).map((f) => f.slice(0, 140));
+  return frazy(tekst).filter((f) => { const s = bezCitat(f); return PERVENSTVO.test(s) && !(GOD.test(s) && SRAVNENIE.test(s)); }).map((f) => f.slice(0, 140));
 }
 // г. Разделы страницы для поиска повторов: факты, история, судьба героя.
 export function razdelyStranicy(d) {
@@ -140,7 +145,7 @@ export function proveritDen(key, fajly, dolg = new Set()) {
     const d = fajly.shablon; const gde = `dni-shablon/${key}.yaml`;
     obshchee(gde, d); pervoe(gde, d);
     for (const p of GLAVNYE) { const t = vzyat(d, p); if (t != null && !norm(t).includes(norm(z.title))) osh.push({ vid: 'б', gde: `${gde}:${p}`, m: `«${String(t).slice(0, 80)}» — нет названия v2 «${z.title}»` }); }
-    if (!z.istochnik_hranitelya) osh.push({ vid: 'б', gde: 'v2', m: `у ${key} нет istochnik_hranitelya — название не сверено с музеем-хранителем` });
+    if (!z.istochnik_hranitelya) osh.push({ vid: 'б', gde: 'v2', m: `у ${key} нет istochnik_hranitelya — название не сверено с музеем-хранителем (из nomer_istochnik его ставит python3 scripts/nomer-kartiny.py)` });
     else if (!JSON.stringify(d).includes(z.istochnik_hranitelya)) osh.push({ vid: 'б', gde, m: `нет ссылки на страницу хранителя ${z.istochnik_hranitelya}` });
     plyus(osh, 'г', gde, povtoryRazdelov(d, `${key} · «${z.title}»`));
   }
