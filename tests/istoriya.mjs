@@ -1,13 +1,13 @@
 // Сторож «Истории дня» и «Вспомни» (п.503, Р745): у каждой карточки дня экраны начинаются обложкой, кончаются игрой,
-// на экране не больше 280 знаков; флаги в коде выключены. Запуск: node tests/istoriya.mjs
+// на экране не больше 280 знаков; флаги в коде равны реестру data/vyklyuchateli.json. Запуск: node tests/istoriya.mjs
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 import assert from 'node:assert/strict';
 import { ekrany, korotko, DO_ZNAKOV } from '../src/lib/istoriya.mjs';
+import { sverkaFlaga } from '../scripts/reestr-vyklyuchateley.mjs';
 
-const kod = fs.readFileSync('src/lib/istoriya.mjs', 'utf8');
-assert.match(kod, /const VKL_ISTORIYA = false;/, 'История дня должна быть выключена');
-assert.match(kod, /const VKL_VSPOMNI = false;/, '«Вспомни» должно быть выключено');
+sverkaFlaga('src/lib/istoriya.mjs', 'VKL_ISTORIYA');
+sverkaFlaga('src/lib/istoriya.mjs', 'VKL_VSPOMNI');
 assert.equal(korotko('а'.repeat(400)).length <= DO_ZNAKOV, true);
 let n = 0;
 for (const muzei of fs.readdirSync('src/content/dni-shablon')) {

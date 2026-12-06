@@ -1,0 +1,54 @@
+# П.2 описи разбора заплаток (Р1035, 05.12.2026): медиа-адрес (MEDIA_BASE) из нескольких сетей. Раз в час ролик и mp3
+# одного дня (берутся с живой страницы) — напрямую и через Globalping из России (домашние сети и дата-центры), Германии,
+# США, Турции; провал два раза подряд → одно сообщение в чат сторожа (scripts/storozh/media-tochki.mjs).
+# Почему: роликов не было видно из-за границы и через VPN (гео-фильтр прежнего сервера, 18.11), а проверки, которая это
+# заметила бы, не было — storozh.yml смотрит только страницы, globalping.yml — раз в сутки и без медиа.
+# Пять вопросов: задевает — ничего, только читает сайт и медиа снаружи и пишет в чат сторожа; нужно — секреты
+# TG_BOT_TOKEN и TG_STOROZH_CHAT (те же, что storozh.yml); без нужного — замер идёт, отправка пишет «спит», работа зелёная;
+# проверка — ручной пуск, proba=true шлёт пробное «сбой»; откат — переменная MEDIA_DOSTUP = '0' (расписание спит) или удалить файл.
+name: media-dostup
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      proba:
+        description: 'Проба — отправить пробное сообщение «сбой медиа» (ничего не трогается)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write   # отметка «медиа не открывается» между запусками хранится в кэше
+concurrency:
+  group: media-dostup
+  cancel-in-progress: false
+jobs:
+  zamer:
+    if: github.event_name == 'workflow_dispatch' || (vars.MEDIA_DOSTUP || '1') != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: scripts/storozh/media-tochki.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .storozh-media
+          key: media-dostup-${{ github.run_id }}
+          restore-keys: media-dostup-
+      - name: Замер
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+          MEDIA_BASE: ${{ vars.MEDIA_BASE }}
+          PROBA: ${{ github.event_name == 'workflow_dispatch' && inputs.proba }}
+        run: node scripts/storozh/media-tochki.mjs
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: always()
+        with:
+          path: .storozh-media
+          key: media-dostup-${{ github.run_id }}

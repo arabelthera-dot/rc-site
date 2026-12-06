@@ -5,7 +5,7 @@
 # Зовёт scripts/perevod-dnya.mjs: stdin {"zadachi": [{"code", "teksty": [...], "s"?}]} → stdout {"<code>": [...]} в том же порядке;
 # "s" — язык подлинника (по умолчанию ru), code — основной подтег языка сайта (zh, не zh-Hans). scripts/perevod-obratno.py
 # берёт perevesti() отсюда (import), модель грузится один раз.
-import json, os, re, sys
+import fcntl, faulthandler, json, os, re, sys, threading, time
 import ctranslate2, tokenizers
 from huggingface_hub import snapshot_download
 
@@ -35,8 +35,51 @@ def pochistit(ru, t):
         t = re.sub(r'\s*[.。।۔።]$', '', t)
     return t
 
+# Сторож (Р1032 п.7): NLLB, бывает, виснет после загрузки модели — прогон 47043043298 сняли только по таймауту задания через
+# 150 мин. Каждый готовый кусок перевода — пульс; нет пульса NLLB_STOROZH секунд (5 мин) — стек всех потоков в stderr и
+# выход с кодом 75 (EX_TEMPFAIL), вызывающий (scripts/nllb.mjs) пускает перевод заново один раз. Сторож — отдельный поток:
+# CTranslate2 на время перевода отпускает GIL, и сторож просыпается и при зависшем переводе. Как в мире — пульс и сторож systemd
+# (WatchdogSec, https://www.freedesktop.org/software/systemd/man/latest/sd_notify.html#WATCHDOG=1).
+STOROZH = int(os.environ.get('NLLB_STOROZH', '300'))
+SBOY = 75
+pulsy = {'t': None, 'kuskov': 0, 'skazano': 0.0}
+
+
+def puls():
+    pulsy['t'] = time.monotonic()
+    pulsy['kuskov'] += 1
+    if pulsy['t'] - pulsy['skazano'] >= 60:  # раз в минуту — строка в журнал, видно, что перевод идёт
+        pulsy['skazano'] = pulsy['t']
+        print(f"perevod: готово кусков {pulsy['kuskov']}", file=sys.stderr, flush=True)
+
+
+def storozh():
+    while True:
+        time.sleep(5)
+        if pulsy['t'] is not None and time.monotonic() - pulsy['t'] > STOROZH:
+            print(f"perevod: сторож — нет вывода {STOROZH} с (готово кусков {pulsy['kuskov']}), перевод снят, стек:", file=sys.stderr, flush=True)
+            faulthandler.dump_traceback(file=sys.stderr, all_threads=True)
+            os._exit(SBOY)
+
+
+# Замок на машину (Р1027): две модели 3.3B разом не влезают в память — 05.12 два помощника пустили perevod-dnya (01-10 и
+# 01-11), первого снял SIGKILL. Перед загрузкой модели — flock на /tmp/rc-nllb.lock (NLLB_ZAMOK): второй ждёт, пока первый
+# выйдет; замок держится до конца процесса и снимается ядром сам, даже при падении. Сторож заведён после замка — ожидание
+# не считается зависанием. Как в мире — flock(1)/flock(2): https://man7.org/linux/man-pages/man1/flock.1.html
+zamok = open(os.environ.get('NLLB_ZAMOK', '/tmp/rc-nllb.lock'), 'a')
+try:
+    fcntl.flock(zamok, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    print(f'perevod: жду замок NLLB ({zamok.name}) — модель занята другим переводом', file=sys.stderr, flush=True)
+    nachalo = time.monotonic()
+    fcntl.flock(zamok, fcntl.LOCK_EX)
+    print(f'perevod: замок NLLB взят, ждал {time.monotonic() - nachalo:.0f} с', file=sys.stderr, flush=True)
+
 papka = snapshot_download(os.environ.get('NLLB_MODEL', 'OpenNMT/nllb-200-3.3B-ct2-int8'))
 tok = tokenizers.Tokenizer.from_file(os.path.join(papka, 'tokenizer.json'))
+if __name__ == '__main__':  # сторож — только у запуска из Node; perevod-obratno.py импортирует без него
+    pulsy['t'] = time.monotonic()
+    threading.Thread(target=storozh, daemon=True).start()
 model = ctranslate2.Translator(papka, device='cpu', compute_type='int8', inter_threads=1, intra_threads=os.cpu_count() or 4)
 
 
@@ -54,6 +97,7 @@ def perevesti(teksty, s, t):
     for i, r in zip(gde, out):
         ids = [tok.token_to_id(x) for x in r.hypotheses[0][1:]]
         gotovo[i].append(tok.decode(ids, skip_special_tokens=True))
+        puls()
     return [pochistit(ru, ' '.join(g)) for ru, g in zip(teksty, gotovo)]
 
 
@@ -64,4 +108,5 @@ if __name__ == '__main__':
         s = z.get('s', 'ru')
         print(f"perevod: {s}→{z['code']}, строк {len(z['teksty'])}", file=sys.stderr)
         out[z['code']] = perevesti(z['teksty'], s, z['code']) if z['teksty'] else []
+        puls()
     json.dump(out, sys.stdout, ensure_ascii=False)
