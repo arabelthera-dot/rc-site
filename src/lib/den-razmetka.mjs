@@ -170,7 +170,37 @@ const bezPovtora = (podpis, credit) => {
   if (/Права:/.test(podpis)) credit = credit.replace(/(^|\s)Права:[^]*$/, '');
   return [podpis, credit.trim()];
 };
-export const podpisHtml = (f) => {
+// Снимок с сайта Русского музея (Р1028, О13): в подписи — «Государственный Русский музей» ссылкой на карточку картины
+// (адрес — data_source кадра). Название уже в подписи — оно и становится ссылкой; короткое «Русский музей» — полным;
+// нет — дописывается. Картина другого музея с портала rusmuseumvrm.ru (…/collections/museums/<музей>/…) — хранитель
+// назван в подписи, ссылка на карточку — доменом, как в строке источника (Р833).
+export const reGrm = /^https?:\/\/(?:[\w-]+\.)*rusmuseum(?:vrm)?\.ru\//i;
+export const grmChuzhoy = (src) => /\/collections\/museums\//.test(src);
+const GRM = 'Государственный Русский музей';
+export const kartochkaGrm = (html, src) => {
+  if (!src || !reGrm.test(src) || html.includes(`href="${src}"`)) return html;
+  const a = (t) => `<a class="kartochka" href="${src}" rel="noopener" target="_blank">${t}</a>`;
+  if (grmChuzhoy(src)) return `${html} ${a(src.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/[/?#].*$/, ''))}`;
+  // замена — только в тексте, не внутри тегов и не внутри чужой ссылки
+  let gotovo = false;
+  let vSsylke = false;
+  const chasti = html.split(/(<[^>]+>)/).map((c) => {
+    if (c.startsWith('<')) { if (/^<a[\s>]/i.test(c)) vSsylke = true; else if (/^<\/a>/i.test(c)) vSsylke = false; return c; }
+    if (gotovo || vSsylke) return c;
+    const r = c.replace(/(?:Государственный |(?<![\p{L}] ?))Русский музей(?!\p{L})/u, (m) => { gotovo = true; return a(GRM); });
+    return r;
+  });
+  return gotovo ? chasti.join('') : `${html}${html.trim() ? ' ' : ''}${a(GRM)}`;
+};
+// То же для готовой разметки (разделы и факты дня — HTML из карточки): каждая <figure> с кадром ГРМ.
+export const kartochkiGrm = (html) => String(html).replace(/<figure\b[^>]*>[^]*?<\/figure>/g, (fig) => {
+  const src = fig.match(/<img\b[^>]*\sdata-source="([^"]+)"/)?.[1];
+  if (!src || !reGrm.test(src)) return fig;
+  return /<figcaption\b/.test(fig)
+    ? fig.replace(/(<figcaption\b[^>]*>)([^]*?)(<\/figcaption>)/, (_, o, c, z) => `${o}${kartochkaGrm(c, src)}${z}`)
+    : fig.replace(/<\/figure>$/, `<figcaption>${kartochkaGrm('', src)}</figcaption></figure>`);
+});
+const podpisBezKartochki = (f) => {
   if (!f.credit) return chisto(f.podpis);
   f = { ...f, credit: bezAdresa(f.credit) };
   const [p, c] = bezPovtora(/Хранится:/.test(f.credit) ? f.podpis.replace(reHranit, '').trim() : f.podpis, f.credit);
@@ -180,6 +210,7 @@ export const podpisHtml = (f) => {
   const credit = chisto(/[.!?»]$/.test(podpis) ? c.replace(/^\p{Ll}/u, (b) => b.toUpperCase()) : c);
   return `${podpis} <span class="credit">${credit}</span>`;
 };
+export const podpisHtml = (f) => kartochkaGrm(podpisBezKartochki(f), f.data_source);
 export const kadrHtml = (f, code = 'ru') => `<figure class="${f.klass ? `fig ${f.klass}` : 'fig'}"><img src="${f.src}"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} loading="lazy" decoding="async" alt="${f.alt.replace(/"/g, '&quot;')}" data-source="${f.data_source}" data-license="${f.license.replace(/"/g, '&quot;')}"${opisanieAttr(f)}><figcaption>${podpisHtml(f)}</figcaption>${opisanieHtml(f, code)}</figure>`;
 // «Источник: Название — https://…» (Р833): адрес в строке источника — живой ссылкой с коротким текстом-доменом, как в
 // утверждённом (<a href>…>ngregion.ru</a>). Адрес без https, но с путём («sm2.bmstu.ru/o-kafedre/…») — тоже ссылка; строка
