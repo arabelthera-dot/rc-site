@@ -25,6 +25,7 @@
     { "imya": "MAIL_SENDER_NAME", "znachenie": null, "po_umolchaniyu": "пусто — письма дня некому слать", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "MEDIA_AUDIO", "znachenie": "1", "po_umolchaniyu": "пусто — звук гидов лежит на сайте, не в хранилище", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "MEDIA_BASE", "znachenie": "https://media.russian-civilization.ru", "po_umolchaniyu": "пусто — медиа с адреса сайта", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
+    { "imya": "MEDIA_DOSTUP", "znachenie": null, "po_umolchaniyu": "пусто — замер медиа-адреса из нескольких точек раз в час идёт; '0' — спит (Р1035 п.2, #2204)", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "MEDIA_KARTINKI", "znachenie": null, "po_umolchaniyu": "пусто — картинки на сайте, шаг выкладки в хранилище пропущен", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "PREVYU_REPO", "znachenie": "arabelthera-dot/rc-museum-preview", "po_umolchaniyu": "предпросмотр не выкладывается", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "PREVYU_VETKA", "znachenie": "site", "po_umolchaniyu": "ветка main хранилища предпросмотра", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
@@ -53,6 +54,7 @@
     { "imya": "STOROZH_ADRES", "znachenie": "https://russian-civilization.ru", "po_umolchaniyu": "тот же адрес сайта", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "STOROZH_VKL", "znachenie": "1", "po_umolchaniyu": "сторож по расписанию спит", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "SVEZHEST_MIN", "znachenie": null, "po_umolchaniyu": "30 минут", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
-    { "imya": "VETKI_SVEZHIE", "znachenie": "1", "po_umolchaniyu": "сторож свежести веток спит", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" }
+    { "imya": "VETKI_SVEZHIE", "znachenie": "1", "po_umolchaniyu": "сторож свежести веток спит", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
+    { "imya": "VYKLADKA_POROG", "znachenie": null, "po_umolchaniyu": "1 — больше одного отказа выкладки Pages за московские сутки → одно сообщение сторожа (Р1035 п.6, #2211)", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" }
   ]
 }
