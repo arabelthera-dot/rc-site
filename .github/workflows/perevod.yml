@@ -44,6 +44,15 @@
 # сначала дни без страницы на языке, январь раньше февраля; за прогон — DOLG_N карточек (по 2: карточка — до 80 мин
 # на группу языков, срок задания perevesti поднят до 300), прогонов — четыре в сутки; дни, чей перевод ждёт в открытой заявке avto/perevod-…,
 # не берутся второй раз, а ночные прогоны идут по очереди одной группой. Откат — revert заявки r1073-o2-izobreteniya-yazyki.
+# Догон цепочкой (О2, 06.12.2026): расписание GitHub срабатывает редко — за сутки до 06.12 17:00 UTC storozh (каждые 20 мин)
+# пошёл 3 раза из 72, adres-dnya (каждый час) — 3 из 24, perevod (4 в сутки) — ни разу; при 2 карточках за прогон январь
+# изобретений (29 карточек) не догонялся. Теперь прогон долга, сдавший заявку, сам запускает следующий
+# (gh workflow run perevod.yml -f dolg=true), пока долг не кончится; ничего не перевёл — цепочка стоит до расписания.
+# Расписание остаётся толчком. Ручной пуск долга: gh workflow run perevod.yml -f dolg=true. Как в мире — пуск следующего
+# прогона из прогона через workflow_dispatch (GITHUB_TOKEN его запускает: https://docs.github.com/en/actions/how-tos/
+# write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow) и предупреждение
+# GitHub о пропуске расписания под нагрузкой (https://docs.github.com/en/actions/reference/workflows-and-actions/
+# events-that-trigger-workflows#schedule). Откат — revert заявки avto-o2-1206-2250.
 name: perevod
 on:
   push:
@@ -55,10 +64,14 @@ on:
         description: "карточки дня через пробел; пусто — изменённые последним слиянием"
         required: false
         default: ""
+      dolg:
+        description: "догон долга перевода (как по расписанию)"
+        type: boolean
+        default: false
   schedule:
     - cron: '17 2,8,14,20 * * *'  # 05:17, 11:17, 17:17, 23:17 по Москве — догон долга (Р1027, О2)
 concurrency:
-  group: perevod-${{ inputs.fayly || (github.event_name == 'schedule' && 'dolg') || format('{0}-{1}', github.event_name, github.sha) }}
+  group: perevod-${{ inputs.fayly || ((github.event_name == 'schedule' || inputs.dolg) && 'dolg') || format('{0}-{1}', github.event_name, github.sha) }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -74,8 +87,10 @@ jobs:
     outputs:
       fayly: ${{ steps.plan.outputs.fayly }}
       gruppy: ${{ steps.plan.outputs.gruppy }}
+      ostatok: ${{ steps.plan.outputs.ostatok }}
     env:
       FAYLY: ${{ inputs.fayly }}
+      DOLG: ${{ github.event_name == 'schedule' || inputs.dolg == true }}
       IGRY: ${{ vars.RC_PEREVOD_IGRY == '1' }}
       GH_TOKEN: ${{ github.token }}
       DOLG_N: 2
@@ -90,19 +105,21 @@ jobs:
             /package-lock.json
           sparse-checkout-cone-mode: false
       # ночью список — долг перевода (Р1027): нужны src/lib и пакет yaml
-      - if: github.event_name == 'schedule'
+      - if: github.event_name == 'schedule' || inputs.dolg
         run: npm ci --ignore-scripts --no-audit --no-fund
       - id: plan
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+          if [ "$DOLG" = true ]; then
             # дни, чей перевод уже в открытой заявке avto/perevod-…: файл ru/<музей>-<ММ-ДД>.json в её списке
             KROME=$(gh pr list --state open --limit 100 --json headRefName,files \
               -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .files[].path' \
               | sed -n 's#^src/data/perevod/ru/\(.*\)\.json$#\1#p' | tr '\n' ' ')
             FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
+            # сколько карточек долга останется после этого прогона — sdat запускает следующий прогон (цепочка, О2)
+            echo "ostatok=$(( $(node scripts/perevod-dolg.mjs --krome="$KROME" | wc -w) - $(echo $FAYLY | wc -w) ))" >> "$GITHUB_OUTPUT"
             { echo "Долг перевода (в работу — первые $DOLG_N; уже в заявках: ${KROME:-нет}):"; node scripts/perevod-dolg.mjs --krome="$KROME" --podrobno; } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
-          [ -n "$FAYLY" ] || [ "$GITHUB_EVENT_NAME" = schedule ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
+          [ -n "$FAYLY" ] || [ "$DOLG" = true ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
           # строки игры <музей>-<ММ-ДД>.json → карточка дня, если её ещё нет в списке (Р975 п.29; выключатель RC_PEREVOD_IGRY)
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "$IGRY" = true ]; then
             for s in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- ':(glob)src/data/igry/stroki/*.json'); do
@@ -203,6 +220,9 @@ jobs:
       # deploy.yml (GitHub Docs «Triggering a workflow from a workflow»; #1574, 18.11 — сайт не выложился). Нет секрета — github.token.
       SLIYANIE_TOKEN: ${{ secrets.SLIYANIE_TOKEN || github.token }}
       FAYLY: ${{ needs.plan.outputs.fayly }}
+      DOLG: ${{ github.event_name == 'schedule' || inputs.dolg == true }}
+      OSTATOK: ${{ needs.plan.outputs.ostatok }}
+      RC_PEREVOD: ${{ vars.RC_PEREVOD || '1' }}
     steps:
       # Р1035 пп.7+15: ключ приложения rc-konveyer — пуш, заявка и слияние от него запускают проверки без одобрения.
       # Нет переменной RC_APP_CLIENT_ID — шаг спит, ключи как были (SLIYANIE_TOKEN, github.token).
@@ -277,8 +297,13 @@ jobs:
           nomer=$(gh pr list --head "$VETKA" --state open --json number -q '.[0].number')
           [ -n "$nomer" ] || nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$VETKA" --base main --title "[avto] машинный перевод дня" --body-file "$RUNNER_TEMP/telo.md" | grep -o '[0-9]*$')
           # автослияние — у слияния дня и ночного догона (Р1027); ручной пуск (проба, разбор) оставляет заявку человеку
-          [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
+          { [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] || [ "$DOLG" = true ]; } && GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
           echo "- заявка https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
+          # цепочка догона (О2; выключатель RC_PEREVOD = '0' её гасит): заявка сдана, долг остался — следующий прогон сразу, не ждать редкого расписания
+          if [ "$DOLG" = true ] && [ "$RC_PEREVOD" != 0 ] && [ "${OSTATOK:-0}" -gt 0 ]; then
+            gh workflow run perevod.yml --ref main -f dolg=true
+            echo "- долг: осталось $OSTATOK карточек — запущен следующий прогон догона" >> "$GITHUB_STEP_SUMMARY"
+          fi
           # ждущие проверки заявки — общая часть (Р1035 п.7; Р975 п.4б «три тихих опроса» — в ней): одобрить, пока не пойдут
           bash scripts/odobrit-proverki.sh "$nomer@$(git rev-parse HEAD)"
   # тревога (Р1027): упал план, перевод группы языков или заявка — день остаётся без языков; сообщение в чат сторожа
