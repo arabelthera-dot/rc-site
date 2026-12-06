@@ -18,7 +18,18 @@ const IMYA = { 3: 'pzLegko', 4: 'pzSredne', 5: 'pzTrudno', 6: 'pzMaster' };
 export function urovniPazla(pz, code = 'ru') {
   const setki = [...new Set([3, 4, 6, pz.setka])].sort((a, b) => a - b);
   const re = new RegExp('из (' + Object.values(CHAST).join('|') + ') (частей|плиток|кусочков)');
-  return setki.map((n) => ({ n, imya: stroka(code, IMYA[n]) + ' · ' + n + '×' + n, h2: pz.h2.replace(re, (m, c, sl) => 'из ' + CHAST[n] + ' ' + sl), vybran: n === pz.setka }));
+  // число частей в h2 — из уровня (Р1016): нет в h2 русского «из девяти частей» (перевод, другая фраза) — h2 по строке iskPazlZag, иначе «nine-part» висит при 6×6
+  const h2 = re.test(pz.h2) ? (n) => pz.h2.replace(re, (m, c, sl) => 'из ' + CHAST[n] + ' ' + sl) : (n) => stroka(code, 'iskPazlZag').replace('{n}', n * n);
+  return setki.map((n) => ({ n, imya: stroka(code, IMYA[n]) + ' · ' + n + '×' + n, h2: h2(n), vybran: n === pz.setka }));
+}
+
+// Галерея художника (Р1027): блок razdely с <section id="galereya">; картины — <img> до конца секции; лента — .gal-row.
+export const GALEREYA_MIN = 8;
+export function galereyaHudozhnika(d) {
+  const html = (d.razdely ?? []).map((r) => r.html).find((h) => /<section\b[^>]*\bid=["']galereya["']/.test(h));
+  if (!html) return null;
+  const sekciya = html.split(/<section\b[^>]*\bid=["']galereya["'][^>]*>/)[1].split(/<\/section>/)[0];
+  return /class=["'][^"']*\bgal-row\b/.test(sekciya) ? { kartin: (sekciya.match(/<img\b/gi) ?? []).length } : null;
 }
 
 export const skhemaIskusstvo = z.object({
@@ -59,6 +70,13 @@ export const skhemaIskusstvo = z.object({
   zamokObshchiy(d, ctx, {});
   // Р879: лента картин художника (блок #kadry) не пуста на любом адресе; собирает scripts/lenta-iskusstvo.py из карточек музея-хранителя.
   if (!d.figures.length) ctx.addIssue({ code: 'custom', path: ['figures'], message: `лента картин пуста (Р879) — собрать: python3 scripts/lenta-iskusstvo.py ${d.key}` });
+  // ЗАМОК галереи художника (Р1027): на адресе den в razdely есть <section id="galereya"> с лентой .gal-row и в ней
+  // не меньше GALEREYA_MIN картин; тот же порог — на живом сайте, tests/smoke/iskusstvo-390.spec.mjs.
+  if (d.adres === 'den') {
+    const gal = galereyaHudozhnika(d);
+    if (!gal) ctx.addIssue({ code: 'custom', path: ['razdely'], message: 'ЗАМОК галереи (Р1027): нет галереи художника — <section id="galereya"> с лентой .gal-row в razdely' });
+    else if (gal.kartin < GALEREYA_MIN) ctx.addIssue({ code: 'custom', path: ['razdely'], message: `ЗАМОК галереи (Р1027): в галерее художника ${gal.kartin} картин, нужно не меньше ${GALEREYA_MIN}` });
+  }
   if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && d.sravnenie.verno >= d.sravnenie.varianty.length) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && !fs.existsSync(`public${d.sravnenie.zapad.src}`)) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'zapad', 'src'], message: `нет файла public${d.sravnenie.zapad.src}` });

@@ -249,3 +249,8 @@ html body .support .sup-btns button,html body .support .sup-btns .sup-action{min
 .mh-more,#calcard a,.calcard>a,footer a,nav.crumbs a,.dp-foot a,.dp-err a,.wayrow a,.p-today__go{
   display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap);box-sizing:border-box}
 main li>a{display:inline-block;min-height:var(--tap);padding-block:12px;box-sizing:border-box}
+/* Р1025: поле поиска и кнопка «Найти» (страница 404 и др.) без своего стиля рисовались браузером белыми — узкая белая полоса
+   на тёмной странице. Тёмная схема элементов формы (color-scheme, MDN) и вид по умолчанию; :where — вес 0, свои стили главнее. */
+:root{color-scheme:dark}
+:where(input:not([type]),input[type=text],input[type=search],textarea,select){background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:var(--skruglenie-12px);padding:10px 14px;font-family:inherit;font-size:var(--razmer-14px);min-height:var(--tap)}
+:where(form) :where(button:not([class])){background:var(--gold);color:var(--ink);border:none;border-radius:var(--skruglenie-12px);padding:0 18px;font-family:inherit;font-size:var(--razmer-14px);font-weight:600;min-height:var(--tap);cursor:pointer}
