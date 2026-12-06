@@ -10,10 +10,11 @@ import YAML from 'yaml';
 
 const { SKHEMY } = await import('../src/lib/dni-shablon.mjs');
 const { kartochkaUtv } = await import('../src/lib/skhema-utverzhdeno.mjs');
-const { faktyIzUtverzhdeno } = await import('../src/lib/fakty-iz-utverzhdeno.mjs');
+const { faktyIzUtverzhdeno, dolgPropuskov, propuskVneDolga } = await import('../src/lib/fakty-iz-utverzhdeno.mjs');
 const { rasskazIzUtverzhdeno } = await import('../src/lib/rasskaz-iz-utverzhdeno.mjs');
 const { standartDnya } = await import('../src/lib/standart-dnya.mjs');
 const { kadryXX, bezOsnovaniya } = await import('../src/lib/zakon.mjs');
+const { zapolnitIzKartochek } = await import('../src/lib/kartiny.mjs');
 
 // Музеи, у которых «три строки до сборки» (тема/главный кадр) уже полями и под замком (Р878 шаг 2).
 const MUZEI_NOVOGO_ETALONA = new Set(['iskusstvo']);
@@ -44,8 +45,14 @@ export async function sverkaEtalona(muzei, key) {
       // Часть 3: факты из утверждённой карточки (faktyIzUtverzhdeno) — ошибка, если день не на образце без копии.
       const izUtv = faktyIzUtverzhdeno(syro, muzei, key);
       if (izUtv.oshibki.length) oshibki[2].push(...izUtv.oshibki);
+      // День не на образце сверщик фактов пропускает — ошибка, если его нет в долге (п.20 разбора 05.12, Р1035).
+      else if (izUtv.propusk && !dolgPropuskov().includes(izUtv.propusk)) oshibki[2].push(propuskVneDolga(izUtv.propusk));
       else {
         const dano = rasskazIzUtverzhdeno(izUtv.syroe, muzei, key).syroe;
+        // Поля картины по `kartina: <id>` (src, размеры, права, подпись) — из её карточки, как в загрузчике
+        // (proveritKartochku, Р968 п.2); без этого день со ссылкой на картину ложно красный по zum/oblozhka.
+        const izKartin = zapolnitIzKartochek(dano, muzei);
+        oshibki[3].push(...izKartin.oshibki);
         const r = SKHEMY[muzei].safeParse(dano);
         if (!r.success) {
           for (const i of r.error.issues) {

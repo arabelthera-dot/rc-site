@@ -8,9 +8,14 @@ import { test, expect } from '@playwright/test';
 // и аудиогид (MUSEUM_AUDIOGUIDE.audioSrc) отдаются: HEAD 200, тип video/mp4 и audio/mpeg, размер = файлу сборки.
 // Окружение: SMOKE_IZMENENIYA — файл со списком путей заявки/выкладки (по строке); SMOKE_DIST — папка выложенной сборки;
 // SMOKE_VYBORKA — сколько дней брать без изменённых (6); SMOKE_MUZEI — только эти музеи (через запятую); SMOKE_DNI — «музей/ММ-ДД,…» вместо всего этого;
+// SMOKE_V_RABOTE — откуда выборка без изменённых: «музей/ММ,…» (по умолчанию V_RABOTE — музеи и месяц в работе, Р520, Р545, Р1027);
+// Скрытый день (skryt_do_da) проверяется наоборот: хука на живом нет (Р1032 п.7).
 // SMOKE_SLOMAT=1 — заведомо неверный хук (проба: проверка обязана покраснеть).
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const DIST = process.env.SMOKE_DIST ? path.resolve(process.env.SMOKE_DIST) : null;
+// Выборка без изменённых дней — только дни в работе: музеи не в работе живой проверкой не открываются (Р1027: zhivoy
+// красный на /muzei/arhitektura/den/01-01/ — первой по алфавиту шла архитектура, не в работе). Сменился музей — правка здесь.
+const V_RABOTE = 'iskusstvo/01';
 const MES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 const stranica = (d) => `/muzei/${d.split('/')[0]}/den/${d.split('/')[1]}/`;
@@ -44,8 +49,10 @@ function dniDlyaProverki() {
   const izm = f && fs.existsSync(f) ? [...new Set(fs.readFileSync(f, 'utf8').split('\n').map(denIzPuti).filter(Boolean))] : [];
   const izmZhivye = izm.filter((d) => vse.has(d) && vSborke(d));
   if (izmZhivye.length) return izmZhivye.sort();
-  // Выборка: равномерно по отсортированному списку — каждый музей с адресом den попадает, повторяемо от прогона к прогону.
-  const spisok = [...vse].sort(), n = Math.min(+(process.env.SMOKE_VYBORKA || 6), spisok.length);
+  // Выборка: равномерно по отсортированному списку дней в работе (музей/месяц), повторяемо от прогона к прогону.
+  const vRabote = (process.env.SMOKE_V_RABOTE || V_RABOTE).split(',').map((s) => s.trim()).filter(Boolean);
+  const spisok = [...vse].filter((d) => vRabote.some((v) => d.startsWith(`${v}/`) || d.startsWith(`${v}-`))).sort();
+  const n = Math.min(+(process.env.SMOKE_VYBORKA || 6), spisok.length);
   return Array.from({ length: n }, (_, i) => spisok[Math.floor((i * spisok.length) / n)]);
 }
 
@@ -55,6 +62,14 @@ const norm = (s) => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#1
 const hukKartochki = (d) => {
   const f = path.join(KOREN, 'src/content/days', `${d}.json`);
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).hook ?? null : null;
+};
+// Скрыт до «да» Сергея (Р1032 п.7, src/lib/vyhod.mjs): поле skryt_do_da: true в записи days или карточке шаблона.
+// Такой день живая проверка открывает наоборот: страница 200, хука дня на ней нет — день на живом не виден.
+const skrytDen = (d) => {
+  const j = path.join(KOREN, 'src/content/days', `${d}.json`);
+  const y = path.join(KOREN, 'src/content/dni-shablon', `${d}.yaml`);
+  return (fs.existsSync(j) && JSON.parse(fs.readFileSync(j, 'utf8')).skryt_do_da === true)
+    || (fs.existsSync(y) && /^skryt_do_da:\s*true\s*$/m.test(fs.readFileSync(y, 'utf8')));
 };
 // Адрес файла со страницы: «/x» — от корня, иначе — от <base href> (или папки музея, как failPublic).
 const adresFaila = (d, src, base) => (src.startsWith('/') || /^https?:/.test(src) ? src : (base || `/muzei/${d.split('/')[0]}/`) + src);
@@ -76,6 +91,11 @@ for (const d of DNI) {
       expect(html === vyl, `${put}: живая страница не совпадает с выложенной сборкой — сайт в России старый`).toBe(true);
     }
     const huk = hukKartochki(d);
+    if (skrytDen(d)) {
+      if (huk) expect(norm(html).includes(norm(huk)), `${put}: день скрыт до «да» Сергея (skryt_do_da), а хук «${huk}» на живом виден`).toBe(false);
+      console.log(`${d}: 200, скрыт до «да» Сергея — хука на живом нет`);
+      return;
+    }
     expect(huk, `нет хука в карточке src/content/days/${d}.json`).toBeTruthy();
     const ozhidaem = process.env.SMOKE_SLOMAT === '1' ? `${huk} заведомо неверный хук пробы` : huk;
     expect(norm(html).includes(norm(ozhidaem)), `${put}: на странице нет хука карточки «${ozhidaem}»`).toBe(true);

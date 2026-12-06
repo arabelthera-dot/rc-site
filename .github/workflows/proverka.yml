@@ -101,6 +101,13 @@ jobs:
       - name: innerhtml-opis — новые небезопасные вставки HTML
         timeout-minutes: 1
         run: node scripts/innerhtml-opis.mjs
+      # Реестр выключателей (Р1035 пп.10–11, 05.12.2026): VKL_* в коде и vars.X в процессах = data/vyklyuchateli.json,
+      # комментарий не спорит со значением, нет «vars.X != '0'» без запасного значения; просрочка срока — в сводку. Откат — удалить этот шаг.
+      - name: reestr-vyklyuchateley — выключатели и переменные по реестру
+        timeout-minutes: 1
+        env:
+          VARS_JSON: ${{ toJSON(vars) }}
+        run: node scripts/reestr-vyklyuchateley.mjs
       # Ключи и пароли в коммитах заявки (п.502 плана, Р745, 10.11.2026): gitleaks — только коммиты сверх main.
       # Как в мире — https://github.com/gitleaks/gitleaks#docker. Откат — удалить этот шаг.
       - name: gitleaks — ключей в коммитах заявки нет
@@ -131,6 +138,29 @@ jobs:
       - name: check-facts-iskusstvo — год, название, первенство, повторы по v2
         timeout-minutes: 1
         run: node scripts/check-facts-iskusstvo.test.mjs && node scripts/check-facts-iskusstvo.mjs
+      # Порог повторов фактов (Р1035 п.14): на неизменном наборе размеченных пар известные повторы ловятся
+      # не реже, разные факты не чаще записанной планки; правка модели сравнения или POROG хуже планки — красное.
+      - name: porog-povtorov — порог повторов на неизменном наборе
+        timeout-minutes: 1
+        run: node --test tests/sverka/porog-povtorov.test.mjs
+      # Проверки качества дня (Р909 п.29–31, Р1035 п.13): повторы и ссылки — по флагу proverkiKachestva, лицензии
+      # снимков — у всех музеев всегда; день без флага без п.31 или ложный повтор на датах — красное. Откат — удалить шаг.
+      - name: proverki-kachestva — лицензии у всех музеев, повторы на данных изобретений
+        timeout-minutes: 1
+        run: node tests/proverki-kachestva.mjs
+      # Флаг «скрыт до „да“ Сергея» (Р1032 п.7, src/lib/vyhod.mjs): скрытый день на живой сборке не выходит, здесь — выходит.
+      - name: skryt_do_da — пробы флага дня
+        timeout-minutes: 1
+        run: node --test tests/vyhod/skryt.test.mjs
+      # Пропуски разборщика таблиц (Р1035 п.22): адаптер 'todo', таблиц нет или музей без адаптера — счёт в сводку,
+      # больше планки в tests/tablicy/propuski.test.mjs — красное. Откат — удалить этот шаг.
+      - name: tablicy-propuski — счёт пропущенных музеев не растёт
+        timeout-minutes: 1
+        run: node --test tests/tablicy/propuski.test.mjs
+      # Отчёт «что весит в сборке» (Р1035 п.12): вес папок, рост больше 10 % — тревога с перечнем папок (задача ves в deploy.yml).
+      - name: ves-sborki — пробы отчёта веса сборки
+        timeout-minutes: 1
+        run: node --test tests/ves-sborki/ves.test.mjs
       # Замок кадров дня (Р408, Р90, Р536 п. 4; возвращён из архива Р627 по Р801, 17.11.2026): по карточкам
       # src/content/dni-shablon/<музей>/ — разных кадров ≥ 6, повтор по pHash (Хэмминг ≤ 8) и тот же файл дважды — брак,
       # адрес Википедии или Викисклада — брак, кадра нет в public/ — брак. Недобор лечит машина:
@@ -187,6 +217,9 @@ jobs:
           RC_PROBA_RTL: '1'
           # п.497 (Р745): проверочная сборка — со страницами /god/, /vek/ и фильтрами поиска; живой сайт (deploy.yml) — без.
           PUBLIC_VREMYA: '1'
+          # Р1032 п.7: дни со skryt_do_da (в main, на живом скрыты) в проверочной сборке видны — их проверяют замки,
+          # а prevyu.yml выкладывает из этой сборки предпросмотр дня. Живой сайт (deploy.yml) собирается без переменной.
+          RC_POKAZ_SKRYTYE: '1'
       # Р531, аудит п.15: сборка не оставляет грязной копии — всё, что она пишет, либо в dist, либо в .gitignore.
       # Новый сгенерированный файл в git → красный здесь, а не тихий шум в чужих заявках.
       - name: сборка не оставила грязной копии
@@ -241,6 +274,8 @@ jobs:
         run: node scripts/vneshnie-hosty.mjs --dist dist
       - name: Личной почты в сборке нет (разбор безопасности 20.10)
         run: node scripts/pochta-v-sborke.mjs dist
+      - name: dlitelnost-podpis — подпись длины гида и ролика = файл (Р1035 п.23)
+        run: node scripts/dlitelnost-podpis.mjs --dist dist
       - name: polnota — старые адреса не умирают
         continue-on-error: ${{ format('{0}', vars.REDIR_STROGO) == '0' }}
         timeout-minutes: 2
@@ -248,7 +283,12 @@ jobs:
   brauzer:
     needs: [filtr, sborka]
     if: needs.filtr.outputs.sborka == 'true'
-    runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
+    runs-on: ubuntu-24.04
+    # Р1035 п.21: браузер — из готового образа Playwright, без установки на каждом прогоне (кэш, три попытки по 180 с).
+    # Тег образа = версия playwright в package-lock; разошлись — шаг «obraz» красный. В образе есть Node 22 и git.
+    container:
+      image: mcr.microsoft.com/playwright:v1.55.1-noble
+      options: --user 1001
     # 25, не 15 (27.10.2026): oshibki-js ~3,5, glazami ~2,5, Lighthouse обрывался на 15-й минуте (#515, #516, #520).
     # 45, не 25 (r561, 06.11.2026): prohod-igr проходит все игры и съедает свои 10; oshibki-js обрывался на 25-й (#876).
     timeout-minutes: 45
@@ -258,6 +298,8 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+      - name: obraz — начало подготовки
+        run: echo "nachalo=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -271,35 +313,16 @@ jobs:
       - run: tar -xf /tmp/dist.tar && rm /tmp/dist.tar
       # Корень для Lighthouse (lighthouserc.json: staticDistDir /tmp/root).
       - run: ln -s "$PWD/dist" /tmp/root
-      - name: glazami — версия браузера
-        id: pw
-        run: echo "versiya=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
-      - name: glazami — браузер из кэша
-        id: pw-kesh
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.versiya }}-chromium
-      - name: glazami — браузер
-        id: pw-ustanovka
-        timeout-minutes: 10
+      # Автопроверка: тег образа = playwright из package.json и браузер этой версии лежит в образе; иначе красное, не тихий пропуск.
+      - name: obraz — версия образа и браузер, время подготовки в сводке
         run: |
-          echo "Кэш браузера: ${{ steps.pw-kesh.outputs.cache-hit == 'true' && 'hit' || 'miss' }} (playwright ${{ steps.pw.outputs.versiya }})"
-          # Системные пакеты — один раз и без timeout: убитый timeout'ом npx
-          # оставлял живой apt-get с замком dpkg, и попытки 2 и 3 падали сразу.
-          npx --no-install playwright install-deps chromium || exit 1
-          for i in 1 2 3; do
-            timeout 180 npx --no-install playwright install chromium && exit 0
-            echo "::warning::playwright install: попытка $i не удалась"
-          done
-          exit 1
-      - name: glazami — браузер в кэш
-        if: steps.pw-kesh.outputs.cache-hit != 'true' && steps.pw-ustanovka.outcome == 'success'
-        continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.versiya }}-chromium
+          nuzhno=$(node -p "require('playwright/package.json').version")
+          teg=$(grep -o 'mcr.microsoft.com/playwright:v[0-9.]*' .github/workflows/proverka.yml | head -1)
+          echo "playwright в package-lock: $nuzhno, образ: $teg"
+          [ "$teg" = "mcr.microsoft.com/playwright:v$nuzhno" ] || { echo "::error::образ $teg не совпадает с playwright $nuzhno — поменяй тег container.image у brauzer в proverka.yml"; exit 1; }
+          node -e "const p=require('playwright').chromium.executablePath();if(!require('fs').existsSync(p)){console.log('::error::в образе нет chromium '+p);process.exit(1)}console.log('chromium:',p)"
+          sek=$(( $(date +%s) - nachalo ))
+          echo "brauzer: подготовка (образ, npm ci, dist) — ${sek} с; chromium из образа $teg, установки нет" | tee -a "$GITHUB_STEP_SUMMARY"
       # Замок ошибок JS (задание r253, 24.10.2026): карикатура 01-01…01-04 сыпала SyntaxError на каждой прокрутке,
       # а проверки молчали. Каждая полная страница дня — загрузка и прокрутка до низа; ошибка JS — заявка красная.
       - name: oshibki-js — на полных страницах дней нет ошибок JS

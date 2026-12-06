@@ -20,7 +20,7 @@
 // (https://docs.weblate.org/en/latest/admin/machine.html), открытый переводчик — https://github.com/facebookresearch/fairseq/tree/nllb .
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { nllb } from './nllb.mjs';
 import YAML from 'yaml';
 import { zapisatPerevod, ustarevshie, gotovnost } from '../src/lib/otpechatok.mjs';
 import { dlinnye } from '../src/lib/potolok-dliny.mjs';
@@ -91,7 +91,7 @@ function doperevesti(kuda, fayl, ne) {
     return { code, mesta, teksty: [...new Set(mesta.map((m) => vstavit(SLOVA, m.c.t, code)))] };
   }).filter((z) => z.teksty.length);
   if (!zadachi.length) return;
-  const gotovo = JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: zadachi.map((z) => ({ code: kodPerevodchika(z.code), teksty: z.teksty })) }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString());
+  const gotovo = nllb(zadachi.map((z) => ({ code: kodPerevodchika(z.code), teksty: z.teksty })));
   for (const z of zadachi) for (const { k, c } of z.mesta) {
     const t = gotovo[kodPerevodchika(z.code)][z.teksty.indexOf(vstavit(SLOVA, c.t, z.code))];
     zapisatPerevod(fayl, z.code, k, fayl[z.code][k].replaceAll(c.t, c.a ? t.replaceAll('"', '&quot;') : t));
@@ -134,7 +134,7 @@ function perevesti(spisok, zhestko) {
   const zadachi = KODY.map((code) => ({ code, teksty: dni.flatMap((x) => spisok(x, code).flatMap((k) => kuskiTerminov(x, k, code, zhestko).filter((c) => c.p).map((c) => c.t))) })).filter((z) => dni.some((x) => spisok(x, z.code).length));
   if (!zadachi.length) return;
   const vPerevodchik = zadachi.filter((z) => z.teksty.length).map((z) => ({ ...z, code: kodPerevodchika(z.code) }));
-  const gotovo = vPerevodchik.length ? JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], { input: JSON.stringify({ zadachi: vPerevodchik }), maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'] }).toString()) : {};
+  const gotovo = vPerevodchik.length ? nllb(vPerevodchik) : {};
   for (const { code } of zadachi) {
     let i = 0;
     for (const x of dni) for (const k of spisok(x, code)) {
