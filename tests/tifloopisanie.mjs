@@ -1,12 +1,13 @@
-// Сторож аудиоописания (Р909 п.16): флаг выключен, у каждого дня с обложкой ≥3 абзацев с паспортом,
+// Сторож аудиоописания (Р909 п.16): флаг равен реестру data/vyklyuchateli.json, у каждого дня с обложкой ≥3 абзацев с паспортом,
 // вход озвучки совпадает с движком. Запуск: node tests/tifloopisanie.mjs
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { tifloTekst, mesto } from '../src/lib/tifloopisanie.mjs';
+import { sverkaFlaga } from '../scripts/reestr-vyklyuchateley.mjs';
 
-assert.match(fs.readFileSync('src/lib/tifloopisanie.mjs', 'utf8'), /const VKL_TIFLO = false;/, 'аудиоописание должно быть выключено');
+sverkaFlaga('src/lib/tifloopisanie.mjs', 'VKL_TIFLO');
 assert.equal(mesto(0.1, 0.9), 'Слева внизу');
 assert.equal(mesto(0.5, 0.5), 'В центре');
 let n = 0;
