@@ -44,6 +44,20 @@ export function vyrez({ dist, out, prefix, stranicy }) {
     return null;
   }
 
+  // mp3 гида искусства — относительной строкой в JSON гида ("audioSrc": "audio-guide-….mp3"), а PUT берёт только пути
+  // от корня: гид в превью был 404 (Р1042, 01-11). Путь — от <base href> страницы (так его поймёт плеер), без неё —
+  // от папки страницы, как zamenitAudio в scripts/media-base.mjs.
+  function mp3Stranicy(t, p) {
+    const baza = t.match(/<base\s[^>]*href=["'](?:https:\/\/russian-civilization\.ru)?(\/[^"']*)["']/i)?.[1];
+    const ot = baza ? baza.replace(/^\/+/, '').replace(/[^/]*$/, '') : `${path.posix.dirname(p)}/`;
+    const r = [];
+    for (const m of t.matchAll(/["']([^"'\s<>:/][^"'\s<>:]*?\.mp3)(?:[?#][^"'\s<>]*)?["']/gi)) {
+      const c = kuda(path.posix.join(ot, m[1]));
+      if (c) r.push(c);
+    }
+    return r;
+  }
+
   const vzyat = new Set(nachalo);
   const ochered = [...nachalo];
   const dobavit = (p) => { if (!vzyat.has(p)) { vzyat.add(p); ochered.push(p); } };
@@ -61,6 +75,7 @@ export function vyrez({ dist, out, prefix, stranicy }) {
         }
       } else dobavit(c);
     }
+    if (p.endsWith('.html')) for (const c of mp3Stranicy(t, p)) dobavit(c);
   }
 
   // Свои файлы — с приставкой. Прочие страницы и ролики — на живой сайт, но только в href/src/poster/content
