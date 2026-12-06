@@ -10,7 +10,7 @@ import { mp3Sek } from './mp3-sek.mjs';
 import { rolikEst } from '../../scripts/hranilishche-rolikov.mjs';
 import { polyaKartinki, polyaFakta, polyaDnya, status } from './forma-dnya.mjs';
 import { standartDnya, nomeraDnej } from './standart-dnya.mjs';
-import { faktyIzUtverzhdeno } from './fakty-iz-utverzhdeno.mjs';
+import { faktyIzUtverzhdeno, svodkaPropuskov } from './fakty-iz-utverzhdeno.mjs';
 import { rasskazIzUtverzhdeno } from './rasskaz-iz-utverzhdeno.mjs';
 import { stroka } from './yazyki.mjs';
 import { izmerit, razmeryIzFajla } from './kartinki-fajly.mjs';
@@ -168,17 +168,23 @@ export function failPublic(muzei, src) {
 }
 export const AUDIO_MIN_SEK = 30;
 // «Весь зал за …» (Р830): длительность — по самому mp3, винительный падеж («за 1 минуту 49 секунд»), без «около».
+// На другом языке (Р1035 п.23) — тоже по mp3, слова «минута/секунда» — Intl.NumberFormat языка; подпись из шаблона
+// и её машинный перевод («около двух минут») не показываются. Язык — d.yazyk: его ставит маршрут переводного дня
+// (src/pages/[yazyk]/muzei/[slug]/den/[key].astro), шаблон дня не трогается — он заморожен (src/lib/shablon-dnya.mjs).
+// Сверка с файлом в сборке — scripts/dlitelnost-podpis.mjs.
 // Нет файла в public (лёгкая копия) — подпись из шаблона как есть.
 const forma = (n, [odin, dva, pyat]) => (n % 10 === 1 && n % 100 !== 11 ? odin : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? dva : pyat);
-export function zaVremya(sek) {
+const edinica = (code, unit, n) => new Intl.NumberFormat(code, { style: 'unit', unit, unitDisplay: 'long' }).format(n);
+export function zaVremya(sek, code = 'ru') {
   const vse = Math.floor(sek), m = Math.floor(vse / 60), s = vse % 60;
+  if (code !== 'ru') return [m && edinica(code, 'minute', m), s && edinica(code, 'second', s)].filter(Boolean).join(' ');
   return [m && `${m} ${forma(m, ['минуту', 'минуты', 'минут'])}`, s && `${s} ${forma(s, ['секунду', 'секунды', 'секунд'])}`].filter(Boolean).join(' ');
 }
-export function audiogidDnya(d) {
+export function audiogidDnya(d, code = d?.yazyk ?? 'ru') {
   if (!d.audioguide) return d.audioguide;
   const f = failPublic(d.muzei, d.audioguide.audioSrc);
   const sek = fs.existsSync(f) ? mp3Sek(fs.readFileSync(f)) : null;
-  return sek ? { ...d.audioguide, durationLabel: zaVremya(sek) } : d.audioguide;
+  return sek ? { ...d.audioguide, durationLabel: zaVremya(sek, code) } : d.audioguide;
 }
 
 const iss = (ctx, p, message) => ctx.addIssue({ code: 'custom', path: p, message });
@@ -275,17 +281,19 @@ export function proveritKartochku(file, muzei, skhema) {
   if (izUtv.oshibki.length) return { data: null, oshibki: izUtv.oshibki, preduprezhdeniya };
   // Рассказ и викторина — только из утверждённого (r833, rasskaz-iz-utverzhdeno.mjs).
   const syroe = rasskazIzUtverzhdeno(izUtv.syroe, muzei, key).syroe;
+  // День не на образце сверщик фактов пропустил — в сводку загрузчика и замок долга (svodkaPropuskov).
+  const propusk = izUtv.propusk;
   // Автор, название, годы, музей, номер, права и снимок картины — из её карточки (Р968 п.2, src/lib/kartiny.mjs).
   const izKartin = zapolnitIzKartochek(syroe, muzei);
-  if (izKartin.oshibki.length) return { data: null, oshibki: izKartin.oshibki.map((o) => `${file}: ${o}`), preduprezhdeniya };
+  if (izKartin.oshibki.length) return { data: null, oshibki: izKartin.oshibki.map((o) => `${file}: ${o}`), preduprezhdeniya, propusk };
   if (path.dirname(path.dirname(file)) === MERY_DIR) preduprezhdeniya.push(...razmeryIzFajla(syroe, muzei, MERY, failPublic, file));
   const r = skhema.safeParse(syroe);
-  if (!r.success) return { data: null, oshibki: [`${file}: карточка не прошла схему:\n${r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`], preduprezhdeniya };
-  if (r.data.muzei !== muzei || r.data.key !== key) return { data: null, oshibki: [`${file}: muzei/key карточки не совпадают с путём`], preduprezhdeniya };
+  if (!r.success) return { data: null, oshibki: [`${file}: карточка не прошла схему:\n${r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`], preduprezhdeniya, propusk };
+  if (r.data.muzei !== muzei || r.data.key !== key) return { data: null, oshibki: [`${file}: muzei/key карточки не совпадают с путём`], preduprezhdeniya, propusk };
   oshibki.push(...standartDnya(r.data, syroe));
-  if (!kachestvoVkl(muzei, key)) return { data: bezMedia(r.data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaLicenziy(r.data) };
+  if (!kachestvoVkl(muzei, key)) return { data: bezMedia(r.data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaLicenziy(r.data), propusk };
   const data = zamenaSsylok(r.data);
-  return { data: bezMedia(data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaKachestva(data) };
+  return { data: bezMedia(data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaKachestva(data), propusk };
 }
 // Карточки читаются и проверяются один раз на процесс сборки: страница дня зовёт загрузчик для себя и соседей,
 // повтор стоил ~1 с × 2 на страницу — сборка упиралась в лимит 15 мин (Р819). В astro dev (import.meta.env.DEV) —
@@ -300,13 +308,14 @@ export function zagruzitKartochki(DIR, skhemy) {
 }
 function zagruzit(DIR, skhemy) {
   if (!fs.existsSync(DIR)) return [];
-  const oshibki = [], preduprezhdeniya = [], kachestvo = [];
+  const oshibki = [], preduprezhdeniya = [], kachestvo = [], propuski = [];
   const vse = fs.readdirSync(DIR).sort().flatMap((muzei) => {
     const files = fs.readdirSync(path.join(DIR, muzei)).filter((f) => f.endsWith('.yaml')).sort();
     if (files.length && !skhemy[muzei]) throw new Error(`${DIR}/${muzei}: у музея нет схемы карточки дня`);
     return files.flatMap((f) => {
       const k = proveritKartochku(path.join(DIR, muzei, f), muzei, skhemy[muzei]);
       oshibki.push(...k.oshibki); preduprezhdeniya.push(...k.preduprezhdeniya); kachestvo.push(...k.kachestvo ?? []);
+      if (k.propusk) propuski.push(k.propusk);
       return k.data ? [k.data] : [];
     });
   });
@@ -314,6 +323,11 @@ function zagruzit(DIR, skhemy) {
   if (preduprezhdeniya.length && !preduprezhdeno) { preduprezhdeno = true; console.warn(`[kartinki-fajly] размеры в карточке не совпали с файлом — ${preduprezhdeniya.length}:\n${preduprezhdeniya.join('\n')}`); }
   if (kachestvo.length && !preduprezhdenoKachestvo) { preduprezhdenoKachestvo = true; console.warn(`[proverki-kachestva] предупреждений ${kachestvo.length}:\n${kachestvo.join('\n')}`); }
   oshibki.push(...nomeraDnej(vse));
+  if (DIR === MERY_DIR) {
+    const p = svodkaPropuskov(propuski);
+    console.log(p.svodka);
+    oshibki.push(...p.oshibki);
+  }
   if (oshibki.length) throw new Error(`карточки дней (${DIR}) — ошибок ${oshibki.length}:\n${oshibki.join('\n')}`);
   return vse;
 }
