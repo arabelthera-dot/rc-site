@@ -7,7 +7,8 @@
 // Звук — тот же облачный конвейер, что аудиогид (rc-rolik audiogid.yml, edge-tts): scripts/tifloopisanie.mjs пишет
 // src/data/tifloopisanie/<музей>/tiflo-ММ-ДД.yaml (transcript = эти абзацы), выпуск кладёт tiflo-ММ-ДД.mp3 в
 // public/muzei/<музей>/. Имя «tiflo-…», а не «ММ-ДД»: rolik-na-sait.mjs пересчитывает остановки гида только у дня ММ-ДД.
-// Блок на странице — при флаге (VKL_TIFLO или PUBLIC_TIFLO=1), выключено: страницы дней ждут показа Сергею (Р904).
+// Блок на странице — при флаге VKL_TIFLO или PUBLIC_TIFLO=1; включён 30.11 заявкой №2011, состояние — data/vyklyuchateli.json;
+// откат — VKL_TIFLO = false и та же строка в реестре.
 import fs from 'node:fs';
 import path from 'node:path';
 import { stroka } from './yazyki.mjs';

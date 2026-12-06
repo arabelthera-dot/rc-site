@@ -32,6 +32,8 @@ import { blokDrugieMuzei } from '../lib/etot-den.mjs';
 import { temyOn, blokPoTeme } from '../lib/temy.mjs';
 import { REDAKCIYA, LICENZIYA, redakciyaLd, licenziyaHtml, zhurnal, zhurnalHtml } from '../lib/redakciya.mjs';
 import { kartochki } from '../lib/dni-shablon.mjs';
+import { zaVremya, failPublic } from '../lib/den-obshchee.mjs';
+import { mp3Sek } from '../lib/mp3-sek.mjs';
 import { ukorotitTitle } from '../lib/title-vkladki.mjs';
 import { stiliVKlassy, CELI_CSS } from '../lib/svoi-stili.mjs';
 import { vyshel } from '../lib/vyhod.mjs';
@@ -330,6 +332,15 @@ const RU_CA = (() => { try { const h = JSON.parse(fs.readFileSync('src/data/tls-
 const RU_CA_NOTE = ' <span class="rc-ruca">(откроется в Яндекс Браузере)</span>';
 export const podpisRuCa = (html) => !RU_CA.length ? html : html.replace(/<a\b[^>]*\bhref=["']https?:\/\/(?:www\.)?([^/"':]+)[^>]*>([\s\S]*?)<\/a>(?! <span class="rc-ruca">)/gi,
   (m, host, text) => (RU_CA.includes(host) && !/Яндекс Браузере/.test(text) ? m + RU_CA_NOTE : m));
+// Р1035 п.23: подпись длины гида на полной странице — из самого mp3, как у карточки (audiogidDnya); ручная не доходит.
+export function podpisGida(html, muzei) {
+  return html.replace(/(MUSEUM_AUDIOGUIDE\s*=\s*\{[\s\S]*?)<\/script>/, (blok) => {
+    const src = blok.match(/audioSrc["']?\s*:\s*(['"])([^'"]+)\1/)?.[2];
+    const f = src && failPublic(muzei, src);
+    const sek = f && fs.existsSync(f) ? mp3Sek(fs.readFileSync(f)) : null;
+    return sek ? blok.replace(/(durationLabel["']?\s*:\s*)(['"])[^'"]*\2/, (m, a, q) => `${a}${q}${zaVremya(sek)}${q}`) : blok;
+  });
+}
 const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function chromeConfig(html) {
   const win = {};
@@ -547,7 +558,7 @@ export default function fullPages() {
             else if (OLD_KAL.test(html)) { OLD_KAL.lastIndex = 0; bad.push(`${museum}/${key} — тег старого calendar-*.js, а записей дней нет`); continue; }
             if (staraya || shablon) { fs.mkdirSync(path.dirname(out), { recursive: true }); html = html.replace(/<meta\s+name=["']robots["'][^>]*>\s*/gi, '').replace(/<head([^>]*)>/i, '<head$1>\n<meta name="robots" content="noindex">'); }
             if (!/<head[^>]*>/i.test(html)) { bad.push(`${museum}/${key} — нет <head>`); continue; }
-            html = podpisRuCa(html);
+            html = podpisGida(podpisRuCa(html), museum);
             if (polnye.length) {
               const { prev, next } = polnyeSosedi(polnye, key);
               html = perepisatSosedey(html, { prev: prev && sosedInfo(prev), next: next && sosedInfo(next) });
