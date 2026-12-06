@@ -14,6 +14,7 @@
 Astro (https://docs.astro.build/en/guides/content-collections/) и data-файлы Eleventy (https://www.11ty.dev/docs/data-global/).
 
 Запуск: python3 scripts/kalendar-iskusstvo-v2.py [путь к iskusstvo-v2.json] [--proverka — только отчёт, без записи]
+  [--strogo — вместе с --proverka: записи дней разошлись с календарём (машину не перезапустили) — выход 1; шаг CI, Р1013]
 """
 import glob, json, os, re, sys
 
@@ -152,6 +153,8 @@ def main():
     if povtory:
         sys.exit(1)
     if '--proverka' in sys.argv:
+        if '--strogo' in sys.argv and novye:
+            sys.exit('календарь v2 изменён, записи дней — нет: запустить python3 scripts/kalendar-iskusstvo-v2.py src/data/kalendar/iskusstvo-v2.json')
         return
     for k, r in zapisi.items():
         if k not in NE_TROGAT:
