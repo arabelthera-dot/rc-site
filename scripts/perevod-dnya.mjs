@@ -28,6 +28,7 @@ import { pamyat, slovar, podskazki, vstavit } from '../src/lib/perevod-pamyat.mj
 import { PAPKA_DNYA, PAPKA_IGR, chitat, zapisat } from '../src/lib/perevod-papki.mjs';
 import { perevodimyeStroki, skhemaMuzeya, kuski, doslovnye } from '../src/lib/perevod-polya.mjs';
 import { chitatPamyat, zapisatPamyat, dobavit, izPamyati } from '../src/lib/pamyat-segmentov.mjs';
+import { latinizirovat } from '../src/lib/latinica.mjs';
 
 const VSE = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
 const TOLKO = process.env.PEREVOD_YAZYKI?.split(',').map((c) => c.trim()).filter(Boolean);
@@ -41,7 +42,10 @@ const kodPerevodchika = (code) => code.split('-')[0];
 // --doperevod — то же, но русские куски, оставшиеся в готовом переводе дословно (кусок стал переводимым: подпись прав кадра
 // data-license, Р1021), переводятся по одному и встают на место — строка целиком в модель не идёт, остальной перевод не меняется.
 const DOPEREVOD = process.argv.includes('--doperevod');
-const PROVERKA = DOPEREVOD || process.argv.includes('--proverka');
+// --latinica — то же, что --proverka, но имена, оставшиеся в переводе кириллицей, пишутся латиницей (src/lib/latinica.mjs);
+// обычный прогон делает это сам после переводчика. Руками: node scripts/perevod-dnya.mjs --latinica <карточка.yaml>…
+const LATINICA = process.argv.includes('--latinica');
+const PROVERKA = DOPEREVOD || LATINICA || process.argv.includes('--proverka');
 // кириллица в переводе t строки k вне дословных кусков (src/lib/perevod-polya.mjs doslovnye: теги, шифры, библиография)
 const kirillica = (code, ru, k, t, ne) => !!(code in RUSSKIE ? RUSSKIE[code] : KIR)?.test(doslovnye(ru, k, ne).reduce((s, x) => s.replaceAll(x, ' '), t));
 
@@ -156,6 +160,15 @@ perevesti((x, code) => x.nado[code], false);
 const bezTerminov = new Map(dni.map((x) => [x, Object.fromEntries(KODY.map((code) => [code, x.slova.length
   ? x.nado[code].filter((k) => podskazki(x.slova, perevodimoe(x.fayl.ru[k], x.ne), x.fayl[code]?.[k] ?? '', code).length || kirillicaVPerevode(x, k, code)) : []]))]));
 perevesti((x, code) => bezTerminov.get(x)[code], true);
+// Р975 п.2: имя, которое модель оставила кириллицей и повтором не исправить, — латиницей (src/lib/latinica.mjs); у uk и kk кириллица своя
+const staroeX = new Map(dni.map((x) => [x, new Set(ustarevshie(x.fayl).map((u) => `${u.code} ${u.kluch}`))]));
+if (!PROVERKA || LATINICA) for (const x of dni) for (const code of KODY.filter((c) => !(c in RUSSKIE))) {
+  for (const [k, t] of Object.entries(x.fayl[code] ?? {})) {
+    if (!(k in x.fayl.ru) || staroeX.get(x).has(`${code} ${k}`)) continue;
+    const l = latinizirovat(t, doslovnye(x.fayl.ru[k], k, x.ne), x.fayl.ru[k]);
+    if (l !== t) { zapisatPerevod(x.fayl, code, k, l); x.sdelano.add(code); x.latinicey = (x.latinicey ?? 0) + 1; }
+  }
+}
 function pomehi(x, code) {
   const out = { pustye: [], kirillica: [], terminy: [] };
   for (const [k, ru] of Object.entries(x.fayl.ru)) {
@@ -181,7 +194,7 @@ for (const x of dni) {
   }
   zapisat(x.papka, x.kuda, x.fayl, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
   const n = Object.keys(x.fayl.ru).length;
-  console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}, предложений из памяти ${x.predlozheniy ?? 0}, терминов словаря подставлено ${x.terminov ?? 0}`);
+  console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}, предложений из памяти ${x.predlozheniy ?? 0}, терминов словаря подставлено ${x.terminov ?? 0}, имён латиницей ${x.latinicey ?? 0}`);
   for (const u of dlinnye(x.fayl)) console.log(`длинно: ${u.code} ${u.kluch} ${u.dlina} > ${u.potolok}`);
 }
 // Р968 п.5: принятые переводы дня — в память предложений (src/data/perevod-pamyat/)

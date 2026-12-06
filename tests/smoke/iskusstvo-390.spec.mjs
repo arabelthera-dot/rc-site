@@ -166,3 +166,101 @@ for (const d of DNI) {
     });
   });
 }
+
+// Шапка на всех страницах (О7, Р1070; все музеи — Р1078): тот же браузер 390×844 проходит по образцу каждого вида страниц
+// из живой карты сайта (sitemap-volna-*.xml): главная, «Музеи», страница каждого музея, его календарь, таблица, словарь
+// по разделам, темы, «Сегодня», служебные — и по DNEY_NA_MUZEY дня каждого музея с днями (первый, средний, последний
+// из январских в карте — январь в работе, Р553; январских меньше — из всех). На каждой три пункта: видно «Русская цивилизация»; меню разделов (у главной — nav.p-menu, у прочих — ≡
+// в nav.rc-sitebar, ведёт на главную и к музеям); «↑ Наверх» (#rc-naverh) есть и видна после прокрутки вниз длинной
+// страницы (выше двух экранов). Музей — отдельный тест: красное в тревоге видно по музею, тайм-аут на музей свой.
+// SMOKE_STRANICY — «/путь/,…» вместо выборки по карте (одним тестом).
+const KARTA = ['sitemap-volna-1.xml', 'sitemap-volna-2.xml'];
+const DNEY_NA_MUZEY = 3;
+const MUZEEV_S_DNYAMI_MIN = 12;
+const DEN = /^\/muzei\/([^/]+)\/den\/[^/]+\/$/;
+function vid(p) {
+  const s = p.split('/').filter(Boolean);
+  if (s[0] === 'muzei' && s.length >= 3) return s.slice(0, 3).join('/');
+  if (s[0] === 'muzei' && s.length === 2) return p;
+  return s.length >= 2 ? s.slice(0, -1).join('/') : s.join('/');
+}
+// Выборка из карты: { prochie: [образец каждого вида, кроме дней], dni: { музей: [дни] } }.
+async function vyborka(sayt) {
+  if (process.env.SMOKE_STRANICY) return { prochie: process.env.SMOKE_STRANICY.split(',').map((s) => s.trim()).filter(Boolean), dni: {} };
+  const vse = [];
+  for (const f of KARTA) {
+    const otvet = await fetch(new URL(f, sayt));
+    if (otvet.ok) vse.push(...((await otvet.text()).match(/<loc>[^<]*/g) ?? []).map((s) => new URL(s.slice(5)).pathname));
+  }
+  const po = new Map(), dni = {};
+  for (const p of vse) {
+    const m = p.match(DEN);
+    if (m) (dni[m[1]] ??= []).push(p);
+    else if (!po.has(vid(p))) po.set(vid(p), p);
+  }
+  for (const [muzei, spisok] of Object.entries(dni)) {
+    const vse = [...new Set(spisok)].sort(), yanvar = vse.filter((p) => p.includes('/den/01-'));
+    const s = yanvar.length >= DNEY_NA_MUZEY ? yanvar : vse;
+    dni[muzei] = [...new Set([s[0], s[Math.floor(s.length / 2)], s[s.length - 1]])].slice(0, DNEY_NA_MUZEY);
+  }
+  return { prochie: [...po.values()], dni };
+}
+async function shapka(page, p, baseURL) {
+  const otvet = await page.goto(p, { waitUntil: 'load', timeout: 60_000 });
+  expect.soft(otvet?.status(), `${p} · код ответа`).toBe(200);
+  if (SLOMAT) await page.evaluate(() => {
+    document.querySelectorAll('nav.rc-sitebar, nav.p-menu, #rc-naverh, [data-rc-naverh]').forEach((n) => n.remove());
+  });
+  const glavnaya = p === '/';
+  const imya = (glavnaya ? page.locator('body') : page.locator('nav.rc-sitebar')).getByText('Русская цивилизация', { exact: true }).first();
+  await expect.soft(imya, `${p} · не видно «Русская цивилизация»`).toBeVisible({ timeout: 5_000 });
+  let ssylki;
+  if (glavnaya) {
+    ssylki = page.locator('nav.p-menu a');
+    await expect.soft(ssylki.first(), `${p} · нет меню разделов nav.p-menu`).toBeVisible({ timeout: 5_000 });
+  } else {
+    const knopka = page.locator('nav.rc-sitebar summary, nav.rc-sitebar button').filter({ hasText: '≡' }).first();
+    await expect.soft(knopka, `${p} · в шапке нет меню ≡`).toBeVisible({ timeout: 5_000 });
+    if (await knopka.isVisible()) await knopka.click();
+    ssylki = page.locator('nav.rc-sitebar .rc-sb-spisok a');
+    await expect.soft(ssylki.first(), `${p} · меню ≡ не открылось`).toBeVisible({ timeout: 5_000 });
+  }
+  const est = (await ssylki.evaluateAll((a) => a.filter((x) => x.offsetParent).map((x) => x.getAttribute('href')))).map((h) => putIz(h, baseURL));
+  for (const nado of glavnaya ? ['/muzei/'] : ['/', '/muzei/']) expect.soft(est, `${p} · в меню нет ссылки ${nado}`).toContain(nado);
+  // шире экрана — телефон сжимает страницу, «Наверх» и меню уезжают за край (Р1024, 06.12: календарь искусства 486 px)
+  const shirina = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect.soft(shirina, `${p} · страница шире экрана 390 px`).toBeLessThanOrEqual(391);
+  await expect.soft(page.locator('#rc-naverh'), `${p} · нет кнопки «Наверх» #rc-naverh`).toHaveCount(1);
+  const dlinnaya = await page.evaluate(() => document.documentElement.scrollHeight > 2 * innerHeight);
+  if (dlinnaya && await page.locator('#rc-naverh').count()) {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.soft(page.locator('#rc-naverh'), `${p} · «Наверх» не видна после прокрутки вниз`).toBeVisible({ timeout: 5_000 });
+  }
+}
+const telefon = (browser, baseURL) => browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+
+// Список музеев с днями нужен до объявления тестов: карта читается один раз при загрузке файла (верхний await в ESM).
+const SAYT = process.env.SMOKE_URL || 'https://russian-civilization.ru';
+const VYBORKA = await vyborka(SAYT).catch((e) => ({ prochie: [], dni: {}, oshibka: String(e) }));
+
+test.describe('шапка на всех видах страниц, 390 px', () => {
+  test('все виды страниц · имя, меню и «Наверх»', async ({ browser, baseURL }) => {
+    test.setTimeout(600_000);
+    expect(VYBORKA.oshibka, `карта сайта не прочиталась`).toBeUndefined();
+    if (!process.env.SMOKE_STRANICY) {
+      expect(VYBORKA.prochie.length, `в ${KARTA.join(', ')} нет адресов`).toBeGreaterThan(10);
+      expect(Object.keys(VYBORKA.dni).length, `музеев с днями в карте меньше ${MUZEEV_S_DNYAMI_MIN}`).toBeGreaterThanOrEqual(MUZEEV_S_DNYAMI_MIN);
+    }
+    const page = await telefon(browser, baseURL);
+    for (const p of VYBORKA.prochie) await shapka(page, p, baseURL);
+    await page.close();
+  });
+  for (const [muzei, dni] of Object.entries(VYBORKA.dni)) {
+    test(`${muzei} · имя, меню и «Наверх» в днях ${dni.map((p) => p.split('/')[4]).join(', ')}`, async ({ browser, baseURL }) => {
+      test.setTimeout(240_000);
+      const page = await telefon(browser, baseURL);
+      for (const p of dni) await shapka(page, p, baseURL);
+      await page.close();
+    });
+  }
+});

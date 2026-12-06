@@ -68,6 +68,9 @@ jobs:
   build:
     needs: nado
     if: needs.nado.outputs.sobrat == 'true'
+    # zapas=1 — mp3 не легли в хранилище и остались в dist (шаг «mp3 в хранилище», Р1027): читает trevoga.
+    outputs:
+      mp3_zapas: ${{ steps.mp3.outputs.zapas }}
     runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
     # Основной адрес https://russian-civilization.ru/ — сервер msk-new (nginx + Let's Encrypt, с 21.10.2026), задача msk ниже;
     # Pages этого репо — зеркало (свой домен с Pages снят). Индексируется основной адрес.
@@ -141,7 +144,11 @@ jobs:
       # из dist mp3 без местных ссылок (звуки игр …/igry/… остаются), scripts/podkast.mjs — enclosure ленты туда же.
       # vars.MEDIA_AUDIO: пусто — выключено, любое значение — включено. Не удалось — предупреждение, mp3 в dist, как раньше.
       # Откат — опустошить vars.MEDIA_AUDIO.
+      # Р1027 (05.12.2026, прогон 47376996569): одна неудача хранилища уводила mp3 в dist. Теперь rsync — 3 попытки
+      # с паузой 30 и 60 с (повтор с нарастающей паузой, docs.aws.amazon.com «Retry with backoff pattern»); не вышло —
+      # mp3 в dist, выход zapas=1: paket их в бюджет не считает, trevoga шлёт сообщение в Telegram.
       - name: mp3 в хранилище
+        id: mp3
         if: vars.MEDIA_AUDIO != ''
         env:
           MEDIA_KLYUCH: ${{ secrets.MEDIA_SSH_KEY }}
@@ -150,12 +157,19 @@ jobs:
           [ -n "$MEDIA_KLYUCH" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — mp3 из dist"; exit 0; }
           export S="$RUNNER_TEMP/ssh-media-mp3"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
           # без --delete — только докладываем; --checksum — как у роликов (r790); путь упал — следующий (r833)
-          kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
-            --include="*.mp3" --exclude="*" --prune-empty-dirs \
-            -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
-            public/ rcmedia@45.8.146.150: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
+          for popytka in 1 2 3; do
+            kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
+              --include="*.mp3" --exclude="*" --prune-empty-dirs \
+              -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+              public/ rcmedia@${PROHOD_HOST:-45.8.146.150}: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
+            [ "$kod" = 0 ] && break
+            [ "$popytka" = 3 ] || { echo "::warning::mp3 в хранилище: попытка $popytka из 3 не вышла (код $kod) — повтор через $((popytka * 30)) с"; sleep $((popytka * 30)); }
+          done
           rm -rf "$S"
-          [ "$kod" = 0 ] || { echo "::warning::mp3 не доложены в хранилище (rsync $kod) — mp3 из dist"; exit 0; }
+          if [ "$kod" != 0 ]; then
+            echo "::error::mp3 не доложены в хранилище за 3 попытки (код $kod) — mp3 из dist, тревога в Telegram"
+            echo "zapas=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           echo "MEDIA_AUDIO=1" >> "$GITHUB_ENV"
       # Ролики — только в хранилище media.russian-civilization.ru (Р825 задача A, 18.11.2026): mp4 в public/ нет, их
       # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256 и папка рядом (Р997). Сборка выходит без роликов, и
@@ -249,7 +263,7 @@ jobs:
     # Пока окружение без правил — поведение прежнее.
     environment: msk-new
     # 40, а не 20 (r790): первая выкладка после закрытия везёт всё слитое с 13.11 разом; обычная с --checksum — минуты.
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: read
     outputs:
@@ -293,7 +307,7 @@ jobs:
     needs: build
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: write
     env:
@@ -321,8 +335,13 @@ jobs:
           if grep -rIl -E -- '-----BEGIN [A-Z ]*PRIVATE KEY-----' dist >/dev/null; then
             echo "::error::paket: в сборке закрытый ключ"; grep -rIl -E -- '-----BEGIN [A-Z ]*PRIVATE KEY-----' dist; exit 1
           fi
-          sayt=$(du -sm dist | cut -f1); echo "paket: сайт без роликов $sayt МБ"
-          [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || { echo "::error::paket: сайт без роликов $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ"; exit 1; }
+          # Бюджет — сайт без медиа (Р1027, 05.12.2026): mp3 гидов, как ролики, живут в хранилище; не легли туда — остаются
+          # в dist запасным путём, и считать их в бюджет значит из-за сбоя хранилища не выложить сайт вовсе (прогон
+          # 47376996569: 1088 МБ, релиз не обновлён, сервер отдавал старую сборку). Бюджет по типу ресурса — как
+          # web.dev «Performance budgets 101»; рост медиа видит ves, запасной путь — тревога trevoga.
+          sayt=$(du -sm --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --files0-from=- | tail -n 1 | cut -f1)
+          echo "paket: сайт без роликов и mp3 $sayt МБ, mp3 в сборке $mp3 МБ"
+          [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || { echo "::error::paket: сайт без роликов и mp3 $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ"; exit 1; }
       - name: релиз vykladka
         run: |
           set -euo pipefail
@@ -418,12 +437,14 @@ jobs:
     if: needs.msk.outputs.est == 'true' && vars.RU_MOST == ''
     # Свой исполнитель в России при RC_RUNNER_RF = '1' (r790, см. задачу msk): из облака закрытый сервер не открыть.
     runs-on: ${{ vars.RC_RUNNER_RF == '1' && fromJSON('["self-hosted","rf"]') || 'ubuntu-24.04' }}
-    # 40, а не 15: до 20 минут — ожидание забора сборки сервером, остальное — проверка.
-    timeout-minutes: 40
+    # 50: до 20 минут — ожидание забора сборки сервером, до 25 — шаг 390 (с Р1078 — и дни всех музеев), остальное — дни.
+    timeout-minutes: 50
     # zabrano — сервер забрал именно эту сборку (шаг «ждём забора»): по нему IndexNow зовёт поисковик на новую страницу,
     # даже если дальше сверка дней нашла брак. Выход задачи вычисляется и при красной задаче (docs.github.com, jobs.<id>.outputs).
     outputs:
       zabrano: ${{ steps.zabor.outcome == 'success' }}
+      # красное шага 390 строками «страница · пункт» — его шлёт в Telegram задача trevoga (Р1078)
+      krasnoe390: ${{ steps.krasnoe390.outputs.spisok }}
     permissions:
       actions: read
       contents: read
@@ -436,6 +457,8 @@ jobs:
             src/content/days
             src/content/dni-shablon/iskusstvo
             src/data/perevod
+            src/data/stroki
+            src/lib
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -491,40 +514,29 @@ jobs:
           SMOKE_IZMENENIYA: ${{ github.workspace }}/izmeneniya.txt
         run: npx --no-install playwright test -c playwright.config.mjs dni.spec.mjs
       # Дни искусства на телефоне 390 px (Р1027, «да» Сергея — исключение из заморозки Р783): шапка, #rc-naverh, меню ≡,
-      # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs. Режим «тревога»:
-      # красное не роняет zhivoy, а идёт в Telegram (шаг ниже), пока шапка и меню (#2168) и #rc-naverh не на живом сайте;
-      # потом убрать continue-on-error — проверка станет запрещающей. Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
-      - name: дни искусства на 390 px
+      # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs; там же (О7, Р1070)
+      # шапка всех видов страниц по живой карте сайта и по 3 январских дня каждого из 12 музеев с днями (Р1078):
+      # «Русская цивилизация», меню разделов, «↑ Наверх». Проверка запрещающая (Р1070, без continue-on-error с #2242):
+      # красное роняет zhivoy и уходит в Telegram задачей trevoga. Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
+      - name: дни искусства, дни всех музеев и шапка всех страниц на 390 px
         id: p390
         if: always() && steps.zabor.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 25
         working-directory: tests/smoke
         env:
           SMOKE_KRASNOE: ${{ github.workspace }}/krasnoe-390
         run: npx --no-install playwright test -c playwright.config.mjs iskusstvo-390.spec.mjs --reporter=list
-      # Тревога (образец — шаг «тревога в Telegram» задачи msk, тот же бот и чат): строка на каждое красное «день · пункт».
-      - name: тревога 390 в Telegram
+      # Красное 390 — в сводку прогона и выходом задачи в trevoga (Р1078): прежде шаг сам слал в Telegram секретами
+      # репозитория, а их там нет (бот — только в окружении kanaly) — «::notice::спит», и красное никуда не уходило.
+      - name: красное 390 — в сводку и тревогу
+        id: krasnoe390
         if: always() && steps.p390.outcome == 'failure'
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
-          ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           krasnoe=$(cat krasnoe-390/*.txt 2>/dev/null | sort || true)
-          [ -n "$krasnoe" ] || krasnoe="проверка не дошла до пунктов — см. журнал шага «дни искусства на 390 px»"
-          { echo "### ❌ Дни искусства на 390 px — красное"; echo '```'; echo "$krasnoe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$krasnoe" ] || krasnoe="проверка не дошла до пунктов — см. журнал шага «… на 390 px»"
+          { echo "### ❌ Живой сайт на 390 px — красное"; echo '```'; echo "$krasnoe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           # sendMessage — до 4096 знаков: список режется, полный — в сводке прогона
-          tekst=$(printf 'Живой сайт, дни искусства на 390 px — красное (%s):\n%s\n%s' "$(printf '%s\n' "$krasnoe" | wc -l)" "$(printf '%s' "$krasnoe" | head -c 3500)" "$ZAPUSK")
-          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
-            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
-            exit 0
-          fi
-          kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
-              "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
-              --data-urlencode "text=${tekst}" || true)
-          echo "Telegram: код $kod"
+          { echo "spisok<<KONEC_390"; printf '%s\n' "$krasnoe" | head -c 3000; echo; echo "KONEC_390"; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
@@ -557,11 +569,18 @@ jobs:
   # в чат сторожа (TG_STOROZH_CHAT, бот TG_BOT_TOKEN — те же, что storozh.yml; чат агентов, не Сергея). Нет секретов —
   # спит строкой. Как в мире — job-level if: failure() по needs (docs.github.com, «Using conditions to control job
   # execution»). Откат — убрать задачу.
+  # Р1027 (05.12.2026): ещё deploy (Pages) и запасной путь mp3 (build.outputs.mp3_zapas) — сайт выложен, но гиды не в
+  # хранилище, это тоже сообщение, не строка в журнале.
+  # Р1078 (06.12.2026): «спит» — корень: секретов TG_BOT_TOKEN и TG_STOROZH_CHAT в репозитории нет, бот лежит только в
+  # окружении kanaly (kanaly.yml). Задача берёт секреты оттуда (environment — docs.github.com, «Using environments for
+  # deployment»: секреты окружения видны только задаче, которая на него ссылается; правил защиты у kanaly нет, прогон
+  # не ждёт одобрения). Красное 390 из zhivoy — в том же сообщении списком «страница · пункт».
   trevoga:
-    needs: [build, paket, zhivoy]
-    if: failure()
+    needs: [build, deploy, paket, zhivoy]
+    if: failure() || needs.build.outputs.mp3_zapas == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 2
+    environment: kanaly
     permissions: {}
     steps:
       - name: тревога в Telegram
@@ -569,19 +588,31 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
           ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          ITOG: "сборка ${{ needs.build.result }}, пакет ${{ needs.paket.result }}, живая проверка ${{ needs.zhivoy.result }}"
+          ITOG: "сборка ${{ needs.build.result }}, Pages ${{ needs.deploy.result }}, пакет ${{ needs.paket.result }}, живая проверка ${{ needs.zhivoy.result }}"
+          MP3_ZAPAS: ${{ needs.build.outputs.mp3_zapas }}
+          KRASNOE_390: ${{ needs.zhivoy.outputs.krasnoe390 }}
         run: |
           tekst="Выкладка russian-civilization.ru не прошла ($ITOG), сайт в России может быть старым или с браком: $ZAPUSK"
-          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
-            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
-            exit 0
+          if [ "$MP3_ZAPAS" = 1 ]; then
+            tekst="$tekst. mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём"
+            echo "$ITOG" | grep -q -E 'failure|cancelled' || tekst="Выкладка russian-civilization.ru прошла ($ITOG), но mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём: $ZAPUSK"
+          fi
+          [ -z "$KRASNOE_390" ] || tekst=$(printf '%s\n\nНа 390 px красное (%s):\n%s' "$tekst" "$(printf '%s\n' "$KRASNOE_390" | grep -c .)" "$KRASNOE_390")
+          # Недоставленная тревога — красная задача, не строка notice (Р1027, 05.12.2026): секретов TG_BOT_TOKEN и
+          # TG_STOROZH_CHAT в репозитории нет (бот — только в окружении kanaly), и 47481273076 «спал» при красном zhivoy.
+          # Красный прогон хотя бы уходит письмом GitHub о сбое и виден в списке прогонов.
+          # С Р1078 секреты берутся из окружения kanaly (бот там есть); каких нет — пишется по имени.
+          net=""; [ -n "${TG_BOT_TOKEN:-}" ] || net="$net TG_BOT_TOKEN"; [ -n "${TG_STOROZH_CHAT:-}" ] || net="$net TG_STOROZH_CHAT"
+          if [ -n "$net" ]; then
+            echo "::error::тревога не доставлена: в окружении kanaly и в репозитории нет секрета:$net — $tekst"
+            exit 1
           fi
           kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
               "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
               --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
               --data-urlencode "text=${tekst}" || true)
           echo "Telegram: код $kod"
-          [ "$kod" = 200 ] || echo "::warning::Telegram ответил $kod — тревога не доставлена: $tekst"
+          [ "$kod" = 200 ] || { echo "::error::Telegram ответил $kod — тревога не доставлена: $tekst"; exit 1; }
   # IndexNow (Е6, Р47; «да» Сергея 20.10.2026; Р975 п.11, 01.12.2026): Яндексу и Bing — адреса, изменившиеся за сутки
   # (lastmod карты сайта — правда, дата правки карточки), ручной запуск — ещё и волну 1 целиком. Шлём только после того,
   # как zhivoy увидел на живом сайте маркер этой сборки (/sborka.txt): раньше задача ждала Pages, и поисковик приходил

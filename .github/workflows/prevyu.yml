@@ -17,6 +17,16 @@
 # Выкладывается не весь сайт (~2,4 ГБ), а вырез: страницы дня и всё, на что они ссылаются (~11 МБ на день);
 # прочие ссылки ведут на живой сайт. Закрыто от поисковиков: <meta name="robots" content="noindex, nofollow">.
 # Чьи заявки: из этого репо, меняющие день — src/content/dni-shablon/**, src/content/days/**.
+# Не готово — не показывается (Р1029, О17 плана Р1057): 04.12 превью 01-17/01-18 ушли без шапки и «↑ Наверх» —
+# proverka собрала dist из заявки, слитой с main на момент её пуша, а «↑ Наверх» влили в main через минуту; новый
+# main сборку заявки не перезапускает. Поэтому до выкладки: (1) сборка должна содержать свежий main — коммиты main
+# после начала прогона proverka, которых нет в ветке и которые меняют каркас сайта (src/ кроме src/content/,
+# public/assets/, astro.config.mjs, package*.json), делают превью «не готов: влить main»; (2) вырез открывается
+# на 390 px (scripts/prevyu-390.mjs: шапка «Русская цивилизация», меню ≡, «↑ Наверх» у дней искусства).
+# Красное — вырез не выкладывается, в заявке вместо списка адресов «⛔ превью не готово» с причиной.
+# Образец — preview-проверка до показа ссылки (Vercel Deployment Checks:
+# https://vercel.com/docs/deployment-checks) и сверка «ветка позади main» по compare API GitHub
+# (https://docs.github.com/en/rest/commits/commits#compare-two-commits).
 # Пять вопросов: задевает — только подпапку prevyu/ репозитория превью и комментарий в заявке; main, Pages rc-site,
 # российский сервер не трогает; нужно — PREVYU_REPO и PREVYU_DEPLOY_KEY; без них — спит строкой в журнале,
 # заявку не держит (в защите main не стоит); проверка — ручной пуск: gh workflow run prevyu.yml -f pr=N
@@ -104,7 +114,35 @@ jobs:
                     s#^src/content/days/([a-z-]+)/([0-9]{2}-[0-9]{2})\.(yaml|json)$#muzei/\1/den/\2#p' faily.txt | sort -u > den.txt
           [ -s den.txt ] || { echo "::notice::заявка #$PR день не меняет"; exit 0; }
           N=$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts" --jq '[.artifacts[]|select(.name=="dist" and (.expired|not))]|length')
-          [ "$N" = 1 ] || { echo "::notice::в прогоне proverka $RUN_ID нет сборки dist — превью нет"; exit 0; }
+          if [ "$N" != 1 ]; then
+            echo "::notice::в прогоне proverka $RUN_ID нет сборки dist — превью нет"
+            # новая сборка красная — старый адрес в заявке ведёт на прежний, несвежий вырез; снять ссылки (О17)
+            ID=$(gh api --paginate "repos/$REPO/issues/$PR/comments" --jq '.[]|select(.body|startswith("<!-- prevyu -->"))|.id' | head -1)
+            if [ -n "$ID" ]; then
+              printf '%s\n' '<!-- prevyu -->' "**⛔ Превью не готово** (коммит ${SHA:0:7}) — не показывать; ссылок нет, пока не исправлено:" '' \
+                "сборка заявки красная (proverka $RUN_ID) — вырезать нечего; прежнее превью было от старого коммита." \
+                '' "Исправить красное в заявке и запушить — превью пересоберётся." > body.md
+              gh api -X PATCH "repos/$REPO/issues/comments/$ID" -F body=@body.md >/dev/null
+            fi
+            exit 0
+          fi
+          # свежесть сборки (О17): коммиты main после начала proverka вошли в сборку, только если они есть в ветке
+          NACHALO=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .created_at)
+          : > nesvezhee.txt
+          for C in $(gh api "repos/$REPO/commits?sha=main&since=$NACHALO&per_page=100" --jq '.[].sha'); do
+            case "$(gh api "repos/$REPO/compare/$C...$SHA" --jq .status)" in ahead|identical) continue ;; esac
+            if gh api "repos/$REPO/commits/$C" --jq '.files[].filename' | grep -vE '^src/content/' \
+              | grep -qE '^(src/|public/assets/|astro\.config\.mjs$|package(-lock)?\.json$)'; then
+              gh api "repos/$REPO/commits/$C" --jq '"\(.sha[0:9]) \(.commit.message|split("\n")[0])"' >> nesvezhee.txt
+            fi
+          done
+          if [ -s nesvezhee.txt ]; then
+            echo "::warning::сборка ${SHA:0:7} без свежего main: $(wc -l < nesvezhee.txt) коммит(ов) каркаса — превью не готово"
+            cat nesvezhee.txt
+            echo "gotov=0" >> "$GITHUB_OUTPUT"
+            { echo "сборка заявки взята до свежего main — в ней нет:"; sed 's/^/- /' nesvezhee.txt
+              echo; echo "Влить main в ветку и запушить (git merge origin/main) — превью пересоберётся."; } > ne-gotov.md
+          else echo "gotov=1" >> "$GITHUB_OUTPUT"; fi
           { echo ok=1; echo "pr=$PR"; echo "sha=$SHA"; echo "run=$RUN_ID"; } >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.k.outputs.ok == '1'
@@ -114,6 +152,7 @@ jobs:
           path: glavnaya
           sparse-checkout: |
             scripts/prevyu-vyrez.mjs
+            scripts/prevyu-390.mjs
             tools/okno-nedeli.mjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -130,14 +169,19 @@ jobs:
         env:
           PR: ${{ steps.k.outputs.pr }}
           SHA: ${{ steps.k.outputs.sha }}
+          GOTOV: ${{ steps.k.outputs.gotov }}
         run: |
+          # сборка без свежего main — вырезать нечего, в заявку уйдёт «не готово» (О17)
+          [ "$GOTOV" = 1 ] || { { echo ok=1; echo gotov=0; } >> "$GITHUB_OUTPUT"; exit 0; }
           mkdir -p site && tar -xf /tmp/a/dist.tar -C site && rm -rf /tmp/a
-          : > stranicy.txt
+          : > stranicy.txt; : > s390.txt
           while read -r s; do
             alt=$(echo "$s" | sed -E 's#/den-shablon/#/DEN/#; s#/den/#/den-shablon/#; s#/DEN/#/den/#')
             if [ -f "site/dist/$s/index.html" ]; then echo "$s/" >> stranicy.txt
             elif [ -f "site/dist/$alt/index.html" ]; then echo "$alt/" >> stranicy.txt
-            else echo "::warning::в сборке нет страницы $s"; fi
+            else echo "::warning::в сборке нет страницы $s"; continue; fi
+            # день из dni-shablon/iskusstvo рисует DenIskusstvo — у него обязана быть «↑ Наверх» (О17)
+            case "$s" in muzei/iskusstvo/den-shablon/*) echo "--naverh $(tail -1 stranicy.txt)" ;; *) tail -1 stranicy.txt ;; esac >> s390.txt
           done < den.txt
           [ -s stranicy.txt ] || { echo "::warning::страниц дня в сборке нет — превью нет"; exit 0; }
           node glavnaya/scripts/prevyu-vyrez.mjs --dist site/dist --out "vyrez/prevyu/pr-$PR" \
@@ -153,8 +197,23 @@ jobs:
               || echo "::warning::окно недели не собрано — превью дней выложено без него"
           fi
           echo ok=1 >> "$GITHUB_OUTPUT"
+          # телефон 390 px (О17): вырез под своим адресом на 127.0.0.1, сервер — свой pid; Playwright — версии сайта
+          if [ ! -f glavnaya/scripts/prevyu-390.mjs ]; then echo gotov=1 >> "$GITHUB_OUTPUT"; exit 0; fi
+          mkdir -p "srv/${PREVYU_REPO#*/}" && ln -s "$PWD/vyrez/prevyu" "srv/${PREVYU_REPO#*/}/prevyu"
+          python3 -m http.server 8390 --bind 127.0.0.1 --directory srv >/dev/null 2>&1 & SRV=$!
+          (cd glavnaya && npm i -q --no-save --no-package-lock --no-audit --no-fund playwright@1.55.1 >/dev/null \
+            && npx --no-install playwright install --with-deps chromium >/dev/null)
+          if node glavnaya/scripts/prevyu-390.mjs --adres "http://127.0.0.1:8390/${PREVYU_REPO#*/}/prevyu/pr-$PR" \
+              $(cat s390.txt) > krasnoe-390.txt; then echo gotov=1 >> "$GITHUB_OUTPUT"
+          else
+            echo gotov=0 >> "$GITHUB_OUTPUT"
+            { echo "на телефоне 390 px не видно:"; { grep ' · ' krasnoe-390.txt || tail -3 krasnoe-390.txt; } | sed 's/^/- /'
+              echo; echo "Обычно это сборка без свежего main — влить main в ветку и запушить."; } > ne-gotov.md
+          fi
+          cat krasnoe-390.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          kill "$SRV"
       - name: выкладка в репозиторий превью
-        if: steps.v.outputs.ok == '1'
+        if: steps.v.outputs.ok == '1' && steps.v.outputs.gotov == '1'
         env:
           PR: ${{ steps.k.outputs.pr }}
           SHA: ${{ steps.k.outputs.sha }}
@@ -180,10 +239,18 @@ jobs:
         env:
           PR: ${{ steps.k.outputs.pr }}
           SHA: ${{ steps.k.outputs.sha }}
+          GOTOV: ${{ steps.v.outputs.gotov }}
         run: |
           MARK='<!-- prevyu -->'
           ADRES="https://${PREVYU_REPO%%/*}.github.io/${PREVYU_REPO#*/}"
-          {
+          # не готово — без адресов: в список на показ не попадает (О17), причина — тем, кто чинит
+          if [ "$GOTOV" != 1 ]; then {
+            echo "$MARK"
+            echo "**⛔ Превью не готово** (коммит ${SHA:0:7}) — не показывать; ссылок нет, пока не исправлено:"
+            echo
+            cat ne-gotov.md
+          } > body.md
+          else {
             echo "$MARK"
             echo "**Превью заявки** — страница дня, как будет после слияния (коммит ${SHA:0:7}); открывается без входа,"
             echo "появляется через 1–2 минуты после этого комментария; закрыта от поисковиков:"
@@ -194,7 +261,7 @@ jobs:
               echo "**Окно недели** — все дни заявки одной страницей: обложка, хук, ссылки и отличия от живого сайта:"
               echo "$ADRES/prevyu/pr-$PR/okno/"
             fi
-          } > body.md
+          } > body.md; fi
           cat body.md >> "$GITHUB_STEP_SUMMARY"
           ID=$(gh api --paginate "repos/$REPO/issues/$PR/comments" --jq ".[]|select(.body|startswith(\"$MARK\"))|.id" | head -1)
           if [ -n "$ID" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$ID" -F body=@body.md >/dev/null
