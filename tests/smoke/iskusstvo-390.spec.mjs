@@ -219,6 +219,9 @@ test.describe('шапка на всех видах страниц, 390 px', () =
       }
       const est = (await ssylki.evaluateAll((a) => a.filter((x) => x.offsetParent).map((x) => x.getAttribute('href')))).map((h) => putIz(h, baseURL));
       for (const nado of glavnaya ? ['/muzei/'] : ['/', '/muzei/']) expect.soft(est, `${p} · в меню нет ссылки ${nado}`).toContain(nado);
+      // шире экрана — телефон сжимает страницу, «Наверх» и меню уезжают за край (Р1024, 06.12: календарь искусства 486 px)
+      const shirina = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect.soft(shirina, `${p} · страница шире экрана 390 px`).toBeLessThanOrEqual(391);
       await expect.soft(page.locator('#rc-naverh'), `${p} · нет кнопки «Наверх» #rc-naverh`).toHaveCount(1);
       const dlinnaya = await page.evaluate(() => document.documentElement.scrollHeight > 2 * innerHeight);
       if (dlinnaya && await page.locator('#rc-naverh').count()) {
