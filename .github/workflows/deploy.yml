@@ -512,9 +512,10 @@ jobs:
           SMOKE_IZMENENIYA: ${{ github.workspace }}/izmeneniya.txt
         run: npx --no-install playwright test -c playwright.config.mjs dni.spec.mjs
       # Дни искусства на телефоне 390 px (Р1027, «да» Сергея — исключение из заморозки Р783): шапка, #rc-naverh, меню ≡,
-      # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs. Проверка запрещающая
+      # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs; там же (О7, Р1070)
+      # шапка всех видов страниц по живой карте сайта: «Русская цивилизация», меню разделов, «↑ Наверх». Проверка запрещающая
       # (Р1070): красное роняет zhivoy и идёт в Telegram (шаг ниже). Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
-      - name: дни искусства на 390 px
+      - name: дни искусства и шапка всех страниц на 390 px
         id: p390
         if: always() && steps.zabor.outcome == 'success'
         timeout-minutes: 15
