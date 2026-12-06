@@ -218,4 +218,16 @@ const probely = [...r.oshibki, ...standartDnya({ ...r.syroe, key, muzei }, r.syr
 console.log(`${muzei}/${key}: правок ${pravki.length}, новых полей вверху ${novoeVverhu.length}, источников ${istochniki.length}`);
 for (const z of zametki) console.log(`  ! ${z}`);
 console.log(probely.length ? `пробелы стандарта (${probely.length}):\n${probely.map((x) => `  ${x}`).join('\n')}` : 'пробелов стандарта нет');
-if (zapisat) { fs.writeFileSync(f, t); console.log(`записано: ${f}; дальше — node scripts/zapolnit-dnya.mjs ${muzei} ${key}`); }
+if (zapisat) { fs.writeFileSync(f, t); console.log(`записано: ${f}; дальше — node scripts/zapolnit-dnya.mjs ${muzei} ${key}`); snyatDolg(); }
+// День на образце — снять его из долга пропусков сверщика фактов (п.20 разбора 05.12, Р1035): строка
+// «fakty-ne-na-obrazce» в src/data/dyry-dolg.json переписывается на месте, остальной файл не трогается.
+function snyatDolg() {
+  const d = 'src/data/dyry-dolg.json', s = fs.readFileSync(d, 'utf8');
+  const dolg = JSON.parse(s)['fakty-ne-na-obrazce'] ?? {};
+  if (!dolg[muzei]?.includes(key)) return;
+  dolg[muzei] = dolg[muzei].filter((k) => k !== key);
+  if (!dolg[muzei].length) delete dolg[muzei];
+  const stroka = `{ ${Object.entries(dolg).map(([m, dni]) => `"${m}": [${dni.map((k) => `"${k}"`).join(', ')}]`).join(', ')} }`.replace('{  }', '{}');
+  fs.writeFileSync(d, s.replace(/^(  "fakty-ne-na-obrazce": ).*$/m, `$1${stroka}`));
+  console.log(`снято из долга пропусков сверщика фактов: ${muzei}/${key} (${d})`);
+}
