@@ -142,7 +142,9 @@ export async function zapolnitDen(muzei, den, file = `src/content/dni-shablon/${
   let staryj = '';
   const ds = k.data_sobytiya == null ? '' : String(k.data_sobytiya);
   const pusto = k.data_staryj_stil == null || String(k.data_staryj_stil).trim() === '';
-  if (/^\d{3,4}-\d\d-\d\d$/.test(ds) && ds.padStart(10, '0') < NOVYJ_STIL && ds.padStart(10, '0') >= GRIGORIANSKIJ && pusto) {
+  // У условной даты дня события нет — старый стиль не считается (standart-dnya, пункт 5).
+  const uslovnaya = k.data_uslovnaya != null && String(k.data_uslovnaya).trim() !== '';
+  if (/^\d{3,4}-\d\d-\d\d$/.test(ds) && ds.padStart(10, '0') < NOVYJ_STIL && ds.padStart(10, '0') >= GRIGORIANSKIJ && pusto && !uslovnaya) {
     const raschet = staryjStil(ds);
     const yavnye = yavnyeStarye(tekst, +raschet.slice(0, 4));
     if (yavnye.length && !yavnye.includes(raschet.padStart(10, '0'))) {
