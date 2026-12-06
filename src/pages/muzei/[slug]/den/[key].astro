@@ -26,6 +26,7 @@ import { yazyk, razobratPut, stroka, strelkaVpered, strelkaNazad } from '../../.
 import { zhurnal, zhurnalHtml } from '../../../../lib/redakciya.mjs';
 import { podvalDnyaHtml } from '../../../../lib/podval-dnya.mjs';
 import { titleVkladki, titleIstorii } from '../../../../lib/title-vkladki.mjs';
+import { kartinaDnya } from '../../../../lib/kartiny.mjs';
 export async function getStaticPaths() {
   const museums = await getCollection('museums');
   const days = (await getCollection('days')).sort((a, b) => a.data.key.localeCompare(b.data.key));
@@ -98,6 +99,8 @@ const zakryt = soon || chernovik;
 // Ежедневная привычка (Р289 п.1): «Завтра в музеях» и серия — только у готового дня и при включённом флаге.
 const privychka = !soon && privychkaOn() ? blokZavtra(base, d.key) : '';
 const near = soon ? nearestReady(own, d.key) : undefined;
+// Карточка картины дня (Р968 п.2, src/data/kartiny) — id в разметке статьи; видимый текст пока из карточки дня.
+const kartinaId = kartinaDnya(m.slug, d.key)?.id;
 // «Проверено: дата» и журнал исправлений (Е5) — из истории git карточки, не из её полей (схема заморожена).
 const zh = soon ? undefined : zhurnal(m.slug, d.key);
 const title = empty ? 'День готовится' : d.title;
@@ -186,7 +189,7 @@ const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, pa
     {m.slogan_ru && <div class="museum-slog">{m.slogan_ru}</div>}
   </header>
 
-  <article class="dp">
+  <article class="dp" data-kartina={kartinaId}>
     {cover && (
       <figure class="hero-scene">
         <a href={cover.src} target="_blank" rel="noopener" aria-label="Открыть картинку целиком"><img src={cover.src} alt={alt(cover)} aria-describedby={opis(cover)} /></a>

@@ -4,8 +4,9 @@
 # База старых находок — .github/zizmor.yml. Откат — удалить этот файл.
 name: cepochka
 on:
+  # Без paths у pull_request: cepochka обязательна в наборе main-proverka (Р1043), а пропущенный по paths
+  # процесс не даёт отметки — заявки без правок процессов висели бы вечно (2228, 06.12). Прогон ~40 с.
   pull_request:
-    paths: ['.github/workflows/**', '.github/zizmor.yml']
   push:
     branches: [main]
     paths: ['.github/workflows/**', '.github/zizmor.yml']

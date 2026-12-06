@@ -15,7 +15,8 @@ import { rasskazIzUtverzhdeno } from './rasskaz-iz-utverzhdeno.mjs';
 import { stroka } from './yazyki.mjs';
 import { izmerit, razmeryIzFajla } from './kartinki-fajly.mjs';
 import slovar from './slovar-dannye.mjs';
-import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva } from './proverki-kachestva.mjs';
+import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva, preduprezhdeniyaLicenziy } from './proverki-kachestva.mjs';
+import { zapolnitIzKartochek } from './kartiny.mjs';
 
 // Служебные подписи страницы (пункты меню, викторина, итог, аудиогид, ролик) — шаблоном из src/data/stroki/<код>.json (п. 54):
 // нет поля в карточке — берётся строка оттуда; есть — карточка как раньше. Своё имя пункта (игра, «Развилка») — в карточке.
@@ -265,20 +266,24 @@ const MERY = await izmerit(MERY_DIR, failPublic);
 let preduprezhdeno = false, preduprezhdenoKachestvo = false;
 // Одна карточка — те же шаги, что у загрузчика (и у tools/proverka-dnya.mjs, Р776): факты из утверждённого, размеры
 // из файла, схема музея, путь, стандарт дня, bezMedia. { data | null, oshibki, preduprezhdeniya, kachestvo }.
-// kachestvo — предупреждения проверок качества (Р909), только если день под флагом proverkiKachestva; тогда же
-// мёртвые ссылки источников меняются на ссылку музея-хозяина (src/lib/proverki-kachestva.mjs).
+// kachestvo — предупреждения проверок качества (Р909): лицензии (п.31) — всегда, у всех музеев (Р1035 п.13);
+// повторы и ссылки — если день под флагом proverkiKachestva; тогда же мёртвые ссылки источников меняются
+// на ссылку музея-хозяина (src/lib/proverki-kachestva.mjs).
 export function proveritKartochku(file, muzei, skhema) {
   const key = path.basename(file, '.yaml'), oshibki = [], preduprezhdeniya = [];
   const izUtv = faktyIzUtverzhdeno(YAML.parse(fs.readFileSync(file, 'utf8')), muzei, key);
   if (izUtv.oshibki.length) return { data: null, oshibki: izUtv.oshibki, preduprezhdeniya };
   // Рассказ и викторина — только из утверждённого (r833, rasskaz-iz-utverzhdeno.mjs).
   const syroe = rasskazIzUtverzhdeno(izUtv.syroe, muzei, key).syroe;
+  // Автор, название, годы, музей, номер, права и снимок картины — из её карточки (Р968 п.2, src/lib/kartiny.mjs).
+  const izKartin = zapolnitIzKartochek(syroe, muzei);
+  if (izKartin.oshibki.length) return { data: null, oshibki: izKartin.oshibki.map((o) => `${file}: ${o}`), preduprezhdeniya };
   if (path.dirname(path.dirname(file)) === MERY_DIR) preduprezhdeniya.push(...razmeryIzFajla(syroe, muzei, MERY, failPublic, file));
   const r = skhema.safeParse(syroe);
   if (!r.success) return { data: null, oshibki: [`${file}: карточка не прошла схему:\n${r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`], preduprezhdeniya };
   if (r.data.muzei !== muzei || r.data.key !== key) return { data: null, oshibki: [`${file}: muzei/key карточки не совпадают с путём`], preduprezhdeniya };
   oshibki.push(...standartDnya(r.data, syroe));
-  if (!kachestvoVkl(muzei, key)) return { data: bezMedia(r.data), oshibki, preduprezhdeniya, kachestvo: [] };
+  if (!kachestvoVkl(muzei, key)) return { data: bezMedia(r.data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaLicenziy(r.data) };
   const data = zamenaSsylok(r.data);
   return { data: bezMedia(data), oshibki, preduprezhdeniya, kachestvo: preduprezhdeniyaKachestva(data) };
 }

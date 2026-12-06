@@ -9,9 +9,19 @@
     if(h === hidden) return;
     hidden = h;
     bar.classList[h ? 'add' : 'remove']('rc-sb-hidden');
+    if(h) zakryt();
     root.style.setProperty('--rc-bar-vis', h ? '0px' : H + 'px');
   }
   root.style.setProperty('--rc-bar-vis', H + 'px');
+  /* Меню ≡ (Р1024, WAI-ARIA disclosure): закрыть по Esc, по клику мимо и когда полоса прячется */
+  var menyu = bar.querySelector('.rc-sb-menyu details');
+  function zakryt(){ if(menyu && menyu.open) menyu.open = false; }
+  if(menyu){
+    document.addEventListener('click', function(e){ if(!menyu.contains(e.target)) zakryt(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && menyu.open){ zakryt(); menyu.querySelector('summary').focus(); }
+    });
+  }
   window.addEventListener('scroll', function(){
     var y = window.pageYOffset || 0;
     if(y <= H) set(false);

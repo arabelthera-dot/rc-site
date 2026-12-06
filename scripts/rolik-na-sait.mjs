@@ -2,7 +2,7 @@
 // Пять вопросов до изменения (Сергей, 28.09.2026):
 // Что задевает — public/muzei/<музей>/video/ (обложки, субтитры .vtt и текст .txt, если есть в выпуске), public/muzei/<музей>/<audioSrc>.mp3 (гид) и файл
 //   выпуска public/video/registry/<реестр>/<imya>.json; в дне — только остановки гида (audioguide.stops[].t, mark; r833), ключ video уже указывает на выпуск.
-//   mp4 (Р825) — не в public/, а в папку $MEDIA_VYHOD (путь от корня сайта) и строкой в src/data/hranilishche-rolikov.sha256;
+//   mp4 (Р825) — не в public/, а в папку $MEDIA_VYHOD (путь от корня сайта) и строкой в src/data/hranilishche-rolikov/<ролик>.sha256 (Р997);
 //   rolik-na-sait.yml докладывает папку в хранилище media.russian-civilization.ru до push заявки.
 // Что нужно — выпуски rc-rolik: render.yml публикует vypusk-<день>-<прогон> (по полю sajt в days/<день>.json),
 //   audiogid.yml — vypusk-ag-<музей>-<день>-<прогон> (по muzei и audioguide.audioSrc дня); в каждом vypusk.json.
@@ -24,7 +24,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { chitat, zapisatVypusk } from './reestr-rolikov.mjs';
-import { dopisat, MANIFEST } from './hranilishche-rolikov.mjs';
+import { dopisat, MANIFEST, PAPKA } from './hranilishche-rolikov.mjs';
 
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PUB = path.join(KOREN, 'public');
@@ -97,8 +97,9 @@ function ostanovki(muzei, den, nachala) {
 
 function spisok() {
   // новые сначала: «дата тег» по строке
-  const tegi = gh('api', '--paginate', `repos/${ROLIK}/releases?per_page=100`, '-q', '.[] | select((.tag_name | startswith("vypusk-")) and (.prerelease | not)) | "\\(.created_at) \\(.tag_name)"')
-    .split('\n').filter(Boolean).sort().reverse().map((s) => s.split(' ')[1]);
+  const stroki = gh('api', '--paginate', `repos/${ROLIK}/releases?per_page=100`, '-q', '.[] | select((.tag_name | startswith("vypusk-")) and (.prerelease | not)) | "\\(.created_at) \\(.tag_name)"')
+    .split('\n').filter(Boolean).sort().reverse().map((s) => s.split(' '));
+  const tegi = stroki.map((s) => s[1]), sozdan = new Map(stroki.map(([d, t]) => [t, Date.parse(d)]));
   // все заявки выпусков одним запросом: тег взят, если он в имени ветки или в ссылке тела заявки
   const zayavki = JSON.parse(gh('pr', 'list', '-R', SAIT, '--state', 'all', '-L', '2000', '--search', 'head:avto/rolik-', '--json', 'headRefName,state,body,isCrossRepository'))
     .filter((z) => z.headRefName.startsWith('avto/rolik-') && !z.isCrossRepository)
@@ -122,6 +123,11 @@ function spisok() {
     dni.get(den).tegi.push(teg);
   }
   for (const { vetka: v, tegi: t } of dni.values()) console.log(`${v} ${t.join(' ')}`);
+  // Р1035 п.15: выпуск без заявки дольше часа — машина его уже пропускала (расписание раз в час) — в сводку прогона
+  const zastryal = [...dni.values()].flatMap((d) => d.tegi).filter((t) => Date.now() - sozdan.get(t) > 3600e3);
+  for (const t of zastryal) console.error(`::warning::выпуск ${t} без заявки ${Math.floor((Date.now() - sozdan.get(t)) / 3600e3)} ч`);
+  if (zastryal.length && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    `### Выпуски без заявки дольше часа: ${zastryal.length}\n${zastryal.map((t) => `- https://github.com/${ROLIK}/releases/tag/${t}`).join('\n')}\n`);
 }
 
 function primenit(teg) {
@@ -177,7 +183,7 @@ function primenit(teg) {
         vzyat(`day-${imya}${x}`, `${VIDEO}/day-${imya}${x}`);
       }
       const fail = (suf, w, h, x) => ({ file: `${vypusk}/day-${imya}${suf}.mp4`, local: mp4(suf), v, w, h, sec: x.sec, mb: x.mb });
-      fajly.push(MANIFEST, path.relative(KOREN, zapisatVypusk(PUB, vypusk, {
+      fajly.push(`${PAPKA}/`, path.relative(KOREN, zapisatVypusk(PUB, vypusk, {
         title: `История в ${sekund(Math.round(m.fajly['16x9'].sec))}`,
         note: 'Закадровый текст озвучен синтезом речи.',
         horizontal: fail('', 1920, 1080, m.fajly['16x9']),

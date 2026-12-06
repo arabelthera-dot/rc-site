@@ -15,7 +15,8 @@ import { q, json, chromeJs as chromeJsF, scoreJs, itogDnya, ballyZaIgru, schetNo
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
-import { stroka } from '../lib/yazyki.mjs';
+import { stroka, yazyk, razobratPut, poUmolchaniyu } from '../lib/yazyki.mjs';
+import { failKalendarya } from '../lib/kalendar-dannye.mjs';
 import { podlinnikChitatHtml, videlVkl, videlDannye } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
@@ -24,12 +25,23 @@ import IgraRamka from '../components/den/IgraRamka.astro';
 import { uchitelyuOn, uchitelyuIzobreteniya } from '../lib/uchitelyu.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
 const { d, museum } = Astro.props;
+// Переводная страница /<код>/muzei/izobreteniya/den/ММ-ДД/ (Р1003): тот же шаблон, строки — из src/data/stroki/<код>.json,
+// данные дня — уже переведённая карточка ([yazyk]/…/[key].astro). Конвейер full-pages.mjs её не ведёт, поэтому относительные
+// адреса держит <base> на папку музея, а якоря «#раздел» пишутся от адреса самой страницы (иначе ушли бы на папку музея).
+// Русская страница — прежняя байт в байт: s(k) на ru даёт те же слова, A — тождество.
+const BASE = import.meta.env.BASE_URL;
+const lang = yazyk(razobratPut(Astro.url.pathname, BASE).code);
+const ru = lang.code === poUmolchaniyu;
+const s = (k: string) => stroka(lang.code, k);
+const self = Astro.url.pathname;
+const A = (h: string) => (ru || !h ? h : h.replace(/(\bhref\s*=\s*["'])#/g, `$1${self}#`));
 const vspomni = vspomniOn();
 const rolik = rolikRyadom(d.video);
-const muzeyName = museum.title_ru;
-const uch = uchitelyuOn() ? uchitelyuIzobreteniya(d) : null;
+const muzeyName = (!ru && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
+const DEVIZ = (!ru && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru;
+const uch = ru && uchitelyuOn() ? uchitelyuIzobreteniya(d) : null; // блок «Учителю» — пока только по-русски
 // Заголовок вкладки и og:title — из даты, года и события карточки (Р286 п.4); у пробы без них — как в карточке.
-const MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MES = s('mesyacyR');
 // День и месяц — дата события, а не день музея (Р831): у дня с data_uslovnaya — data_sobytiya, если она другая
 // и того же года; совпала с днём музея (условная) — только год. Год уже в конце события («… (1879)») — не дважды.
 const dm = (k: string) => `${parseInt(k.slice(3))} ${MES[parseInt(k.slice(0, 2)) - 1]} `;
@@ -40,8 +52,8 @@ const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
 // Р975 п.12: день с датой события — «1 января в истории России: <хук>» (src/lib/title-vkladki.mjs); og:title прежний.
 // Без даты (условная, Р831) или без хука — как было.
-const title = den && d.lead?.hook ? titleIstorii(stroka('ru', 'denVIstorii').replace('{d}', den.trim()), d.lead.hook)
-  : kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
+const title = den && d.lead?.hook ? titleIstorii(s('denVIstorii').replace('{d}', den.trim()), d.lead.hook)
+  : kogda ? titleVkladki(kogda, muzeyName, ru ? undefined : s('portalImya')) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
 const videl = videlVkl(d); // Р975 п.21: «Я видел вживую» под «Где увидеть подлинник»
 // Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
@@ -54,9 +66,9 @@ const r3 = d.igra.rc3d, m3 = d.igra.model3d, est3d = !!(r3 || m3);
 const dannymi = !!(d.igra.mehanika && d.igra.dannye);
 // «Итог дня» — по тому, дают ли баллы игры на странице (ballyDnya: сцена rc3d, игра на данных, свои скрипты дня),
 // а не по словам карточки (Р831): модель .glb и 2D-запас баллов не дают.
-const itog = itogDnya(d.result, ballyZaIgru(d), true);
+const itog = itogDnya(d.result, ballyZaIgru(d), true, lang.code);
 const e = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const pravilaHtml = (p: string[]) => `<div class="igra-pravila" data-igra-pravila><h2>Как играть</h2><ol class="igra-pravila-shagi">${p.map((x) => `<li>${x}</li>`).join('')}</ol></div>`;
+const pravilaHtml = (p: string[]) => `<div class="igra-pravila" data-igra-pravila><h2>${s('izoKakIgrat')}</h2><ol class="igra-pravila-shagi">${p.map((x) => `<li>${x}</li>`).join('')}</ol></div>`;
 const rc3dHtml = r3 ? `<div class="igra-dnya" id="games" data-igra-dnya><div id="rc3d" data-s="${r3.scen}"${r3.zastavka ? ` data-zastavka="${r3.zastavka}"` : ''}>
 <section class="block rc3-blok rc3-den" id="games-3d">
   <div class="wrap">
@@ -66,13 +78,13 @@ const rc3dHtml = r3 ? `<div class="igra-dnya" id="games" data-igra-dnya><div id=
     <div class="lab rc3" data-sostoyanie="zhdet">
       <div class="rc3-stage" id="rc3dStage" data-igra-scena role="img" aria-label="${e(r3.alt)}">${r3.zastavka ? '<video class="rc3-video" id="rc3dVideo" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>' : ''}</div>
       <div class="rc3-under">
-        <p class="rc3-hint" id="rc3dHint">Нажми «Играть»: загрузится 3D-сцена (${r3.razmer}).</p>
-        <div class="lab-btns"><button class="btn gold" type="button" id="rc3dRun">Играть</button></div>
+        <p class="rc3-hint" id="rc3dHint">${s('izo3dNazhmi')} (${r3.razmer}).</p>
+        <div class="lab-btns"><button class="btn gold" type="button" id="rc3dRun">${s('izo3dIgrat')}</button></div>
         <div class="rc3-load" id="rc3dLoad" hidden>
           <div class="rc3-load-bar" id="rc3dLoadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="rc3dLoadT"><span id="rc3dLoadFill"></span></div>
-          <p class="rc3-load-t" id="rc3dLoadT">Загрузка 3D: 0 %</p>
+          <p class="rc3-load-t" id="rc3dLoadT">${s('izo3dZagruzka')}: 0 %</p>
         </div>
-        <noscript><div class="noscript-box">Для 3D нужен JavaScript.</div></noscript>
+        <noscript><div class="noscript-box">${s('izo3dNuzhenJs')}</div></noscript>
       </div>
     </div>
     ${pravilaHtml(r3.pravila)}
@@ -85,11 +97,11 @@ const m3Html = m3 ? `<div class="igra-dnya" id="games" data-igra-dnya data-glb="
     <h2>${m3.h2}</h2>
     <p class="igd-lead">${m3.lead}</p>
     <div class="igd-stage" id="igdStage" data-igra-scena role="img" aria-label="${e(m3.alt)}">
-      <div class="igd-load" id="igdLoad"><div class="igd-bar"><span id="igdFill"></span></div><p class="igd-t" id="igdT">Загрузка 3D (${m3.razmer})…</p></div>
+      <div class="igd-load" id="igdLoad"><div class="igd-bar"><span id="igdFill"></span></div><p class="igd-t" id="igdT">${s('izo3dZagruzka')} (${m3.razmer})…</p></div>
     </div>
-    ${m3.chasti.length ? `<div class="igd-chasti" data-igd-chasti><h3>Из чего она сделана — нажми на часть</h3>${m3.chasti.map((x) => `<details data-uzel="${x.uzel}"><summary>${x.nazvanie}</summary><p>${x.fakt}</p></details>`).join('')}</div>` : ''}
+    ${m3.chasti.length ? `<div class="igd-chasti" data-igd-chasti><h3>${s('izo3dChasti')}</h3>${m3.chasti.map((x) => `<details data-uzel="${x.uzel}"><summary>${x.nazvanie}</summary><p>${x.fakt}</p></details>`).join('')}</div>` : ''}
     ${pravilaHtml(m3.pravila)}
-    <noscript><div class="noscript-box">Для 3D нужен JavaScript.</div></noscript>
+    <noscript><div class="noscript-box">${s('izo3dNuzhenJs')}</div></noscript>
   </div>
 </section></div>` : '';
 // Скрипты 2D-запаса — по порядку, как раньше на странице: игра, вторая игра. -dop (igra.dop) — не игра, а чат, развилка
@@ -106,17 +118,17 @@ const o = d.oblozhka;
 // Блоки фактов (один или несколько, Р302): без posle — на своём месте сразу после story, с posle — после указанного блока.
 // nav — подпись чипа в полосе разделов (#secnav берёт data-nav); без nav чипа нет, как раньше.
 // r833: у первого блока на своём месте без nav чип «Факты» — как в утверждённом феврале.
-const faktyBloki = [d.fakty ?? []].flat().map((b, i, v) => (!b.nav && !b.posle && v.findIndex((x) => !x.posle) === i ? { ...b, nav: 'Факты' } : b));
-const kal = d.kalendar ?? { h2: 'Календарь изобретений', intro: 'Выбери любой день — узнаешь, что русские сделали первыми в мире. Листай месяцы стрелками.' };
+const faktyBloki = [d.fakty ?? []].flat().map((b, i, v) => (!b.nav && !b.posle && v.findIndex((x) => !x.posle) === i ? { ...b, nav: s('denNav').fakty } : b));
+const kal = d.kalendar ?? { h2: s('izoKalH2'), intro: s('izoKalIntro') };
 // Уникальные разделы дня (карточка razdely, Р286) — разметкой 1:1 сразу после своего блока; нет — пусто.
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
-const faktyHtmlD = (b) => nePerevodit(faktyHtml(b), d.ne_perevodit);
+const faktyHtmlD = (b) => nePerevodit(faktyHtml(b, lang.code), d.ne_perevodit);
 const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => r.html)].map((h) => `\n${h}`).join('');
 ---
 <!DOCTYPE html>
-<html lang="ru" data-museum={d.muzei} data-shablon="den-izobreteniya" data-lupa-vse>
+<html lang={lang.code} dir={ru ? undefined : lang.dir} data-museum={d.muzei} data-shablon="den-izobreteniya" data-lupa-vse>
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8">{!ru && <base href={`${BASE}muzei/${d.muzei}/`} />}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <link rel="stylesheet" href="../../assets/rc-dizayn.css">
@@ -141,15 +153,15 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 <body>
 
 <header class="top">
-  <div class="b1">Русская цивилизация</div>
-  <div class="b2">Первый цифровой музей достижений России · Цивилизация первенств — что Россия дала миру раньше всех</div>
+  <div class="b1">{s('portalImya')}</div>
+  <div class="b2">{s('portalSub')} · {s('slogan')}</div>
   <div class="b3">{muzeyName}</div>
-  <div class="b4">365 изобретений. Все русские. Все первые</div>
-  <div class="score" id="scoreBox" title="Баллы знаний за этот день">⭐ <span id="score">0</span> / 100</div>
+  <div class="b4">{DEVIZ}</div>
+  <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
 </header>
 
-<nav class="crumbs" aria-label="Хлебные крошки"><div class="wrap">
-  <a href="../../index.html">Русская цивилизация</a>
+<nav class="crumbs" aria-label={s('denKroshki')}><div class="wrap">
+  <a href="../../index.html">{s('portalImya')}</a>
   <span class="sep">›</span>
   <a href="index.html">{muzeyName}</a>
   <span class="sep">›</span>
@@ -162,27 +174,27 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 </div>
 <figcaption class="scene-caption">
   <div class="wrap">
-    <div class="scene-cap"><Fragment set:html={podpisHtml(o)} /></div>
+    <div class="scene-cap"><Fragment set:html={A(podpisHtml(o))} /></div>
     <span class="scene-hint">{o.hint}</span>
   </div>
-</figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o)} />}
+</figcaption>{o.opisanie_dlinnoe && <Fragment set:html={A(opisanieHtml(o, lang.code))} />}
 </figure>)}
 
 <header class="hero-lead">
   <div class="wrap">
     <div class="date-chip">{d.lead.data}</div>
-    <p class="date-origin"><Fragment set:html={d.lead.privyazka} /></p>
-    <div class="who"><Fragment set:html={d.lead.kto} /></div>
+    <p class="date-origin"><Fragment set:html={A(d.lead.privyazka)} /></p>
+    <div class="who"><Fragment set:html={A(d.lead.kto)} /></div>
     <div class="museum">{muzeyName}</div>
-    <h1><Fragment set:html={d.lead.h1} /></h1>
-    <p class="hook"><Fragment set:html={d.lead.hook} /></p>
+    <h1><Fragment set:html={A(d.lead.h1)} /></h1>
+    <p class="hook"><Fragment set:html={A(d.lead.hook)} /></p>
     <div class="hero-btns">
-      <button class="btn gold" id="readBtn" type="button">Читать историю ↓</button>
-      {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">🎧 Слушать аудиогид</button>}
+      <button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>
+      {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}
     </div>
   </div>
 </header>
-<Fragment set:html={igraHtml} />
+<Fragment set:html={A(igraHtml)} />
 {dannymi && <IgraRamka igra={d.igra} />}
 
 <div class="hero-under">
@@ -193,11 +205,11 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
   </div>
 </div>
 
-<nav class="daynav" aria-label="Разделы дня">
+<nav class="daynav" aria-label={s('denRazdely')}>
   <div class="wrap">
-    {daynav.map((n) => <a href={`#${n.id}`}>{n.label}</a>)}
+    {daynav.map((n) => <a href={ru ? `#${n.id}` : `${self}#${n.id}`}>{n.label}</a>)}
   </div>
-</nav><Fragment set:html={posle('daynav')} />
+</nav><Fragment set:html={A(posle('daynav'))} />
 
 {/* Р383: история и факты — сразу после полосы разделов, до документа, ролика, аудиогида и игры (факты 18-го были на 7-м
     экране из 23). Сторож вида (tests/vid-dnya.mjs) берёт порядок из собранного 01-13 — он тоже из этого шаблона. */}
@@ -205,80 +217,80 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
   <div class="wrap">
     <div class="kicker">{d.story.kicker}</div>
     <h2>{d.story.h2}</h2>
-    {d.story.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.story.intro} /></p>}
-    {d.story.udary && <Fragment set:html={nePerevodit(udaryHtml(d.story.udary), d.ne_perevodit)} />}
-    {d.story.abzacy && <Fragment set:html={d.story.abzacy.join('\n    ')} />}
+    {d.story.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={A(d.story.intro)} /></p>}
+    {d.story.udary && <Fragment set:html={A(nePerevodit(udaryHtml(d.story.udary, lang.code), d.ne_perevodit))} />}
+    {d.story.abzacy && <Fragment set:html={A(d.story.abzacy.join('\n    '))} />}
   </div>
-</section><Fragment set:html={posle('story')} />
+</section><Fragment set:html={A(posle('story'))} />
 
-<Fragment set:html={faktyBloki.filter((b) => !b.posle).map(faktyHtmlD).join('\n')} /><Fragment set:html={posle('fakty')} />
+<Fragment set:html={A(faktyBloki.filter((b) => !b.posle).map(faktyHtmlD).join('\n'))} /><Fragment set:html={A(posle('fakty'))} />
 
-<section class="wrap" id="dokument" data-proof-block aria-label="Документ первенства"></section><Fragment set:html={posle('dokument')} />
+<section class="wrap" id="dokument" data-proof-block aria-label={s('izoDokument')}></section><Fragment set:html={A(posle('dokument'))} />
 
 {d.video && (<section class="block" id="video">
   <div class="wrap">
-    <div class="kicker">Видео дня</div>
+    <div class="kicker">{s('denVideoKicker')}</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">{rolik.h2}</h2><span style="background:var(--gold-g);color:var(--gold);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:3px 14px;font-size:12px;font-weight:600;font-family:'Inter',sans-serif" data-rc-video-field={d.video.pole} data-rc-video-suffix={d.video.suffix}>{rolik.badge}</span></div>
-    <p style="color:var(--muted);margin-top:0"><Fragment set:html={d.lead.hook} /></p>
+    <p style="color:var(--muted);margin-top:0"><Fragment set:html={A(d.lead.hook)} /></p>
     <!-- Адрес ролика подставляет ../../assets/museum-video.js из video/registry.json (16:9 на компьютере, 9:16 на телефоне).
          Путь ниже — запасной, на случай недоступного реестра. -->
     <video controls playsinline preload="none" poster={rolik.poster} data-rc-video={d.video.klyuch} data-rc-format={d.video.format} style="width:100%;aspect-ratio:16/9;background:#050c18;border-radius:14px;display:block;box-shadow:0 8px 40px rgba(0,0,0,.5)">
       <source src={rolik.mp4} type="video/mp4">
-      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang="ru" label="Русский">}
-      Ваш браузер не поддерживает видео.
+      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang="ru" label={s('diSubtitryRusskie')}>}
+      {s('denVideoNet')}
     </video>
-    <p style="font-size:13px;color:var(--muted);margin-top:10px"><Fragment set:html={d.video.note} /></p>
-    {rolik.tekst && (<details class="deepd" style="margin-top:14px"><summary>Текст ролика</summary>{rolik.tekst.map((x) => <p>{x}</p>)}</details>)}
+    <p style="font-size:13px;color:var(--muted);margin-top:10px"><Fragment set:html={A(d.video.note)} /></p>
+    {rolik.tekst && (<details class="deepd" style="margin-top:14px"><summary>{s('denVideoTekst')}</summary>{rolik.tekst.map((x) => <p>{x}</p>)}</details>)}
   </div>
-</section>)}<Fragment set:html={posle('video')} />
+</section>)}<Fragment set:html={A(posle('video'))} />
 
-{d.audioguide && <section class="block" id="audioguide"></section>}<Fragment set:html={posle('audioguide')} />
+{d.audioguide && <section class="block" id="audioguide"></section>}<Fragment set:html={A(posle('audioguide'))} />
 
 
-<Fragment set:html={posle('igra')} />
+<Fragment set:html={A(posle('igra'))} />
 
 {/* Кадры дня — блок #kadry сразу после игры, как у 13 янв.; вид — общие правила #kadry в izobreteniya-den.css. */}
-{d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={A(podpisHtml(f))} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={A(opisanieHtml(f, lang.code))} />}</figure>)}</div></section>)}<Fragment set:html={A(posle('kadry'))} />
 
 <section class="block" id="pervenstvo">
   <div class="wrap">
     <div class="kicker">{d.pervenstvo.kicker}</div>
     <h2>{d.pervenstvo.h2}</h2>
     <div class="border-box">
-      <p style="margin-top:0"><Fragment set:html={d.pervenstvo.granica} /></p>
-      <p style="margin-bottom:0"><Fragment set:html={d.pervenstvo.net} /></p>
+      <p style="margin-top:0"><Fragment set:html={A(d.pervenstvo.granica)} /></p>
+      <p style="margin-bottom:0"><Fragment set:html={A(d.pervenstvo.net)} /></p>
     </div>
     {d.pervenstvo.stroki.length > 0 && <table class="ctx">
       <thead><tr>{d.pervenstvo.kolonki.map((k) => <th scope="col">{k}</th>)}</tr></thead>
       <tbody>
-        {d.pervenstvo.stroki.map((r) => <tr>{r.map((t) => <td><Fragment set:html={t} /></td>)}</tr>)}
+        {d.pervenstvo.stroki.map((r) => <tr>{r.map((t) => <td><Fragment set:html={A(t)} /></td>)}</tr>)}
       </tbody>
     </table>}
   </div>
-</section><Fragment set:html={posle('pervenstvo')} />
+</section><Fragment set:html={A(posle('pervenstvo'))} />
 
-{vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
+{vspomni && <Fragment set:html={A(`<style>${vspomniCss}</style>${vspomniHtml}`)} />}<section class="block" id="quiz">
   <div class="wrap">
     <div class="kicker">{d.quiz.kicker}</div>
     <h2>{d.quiz.h2}</h2>
-    <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.quiz.intro} /></p>
+    <p style="color:var(--muted);max-width:62ch"><Fragment set:html={A(d.quiz.intro)} /></p>
     <div id="quizBox"></div>
-    <noscript><div class="noscript-box"><Fragment set:html={d.quiz.noscript} /></div></noscript>
+    <noscript><div class="noscript-box"><Fragment set:html={A(d.quiz.noscript)} /></div></noscript>
   </div>
-</section><Fragment set:html={posle('quiz')} />
+</section><Fragment set:html={A(posle('quiz'))} />
 
 <section class="block" id="result">
   <div class="wrap">
     {d.result.kicker && <div class="kicker">{d.result.kicker}</div>}
     <h2 style="margin-bottom:6px">{d.result.h2}</h2>
-    <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={itog.intro} /></p>
+    <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={A(itog.intro)} /></p>
     <div class="day-result">
-      <div class="dr-score" id="dayTxt">{schetNol(d)}</div>
+      <div class="dr-score" id="dayTxt">{schetNol(d, lang.code)}</div>
       <div class="dr-bar"><i id="dayBar" style="width:0%"></i></div>
-      <div class="dr-note"><Fragment set:html={itog.note} /></div>
+      <div class="dr-note"><Fragment set:html={A(itog.note)} /></div>
     </div>
   </div>
-</section><Fragment set:html={posle('result')} />
+</section><Fragment set:html={A(posle('result'))} />
 {uch && (<section class="block" id="uchitelyu"><div class="wrap">
   <div class="kicker">Учителю</div>
   <h2>Урок на 15 минут: {d.lead.h1}</h2>
@@ -291,52 +303,52 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 </div></section>)}
 
 
-<Fragment set:html={podlinnikChitatHtml(d, undefined, videl)} />
+<Fragment set:html={A(podlinnikChitatHtml(d, undefined, videl))} />
 <section class="block" id="sources">
   <div class="wrap">
-    <div class="kicker">Источники</div>
-    <h2>На чём стоит страница</h2>
+    <div class="kicker">{s('denIstochnikiKicker')}</div>
+    <h2>{s('denIstochnikiH2')}</h2>
     <ul class="sources">
-      {d.sources.map((s) => 'html' in s ? <li><Fragment set:html={s.html} /></li> : <li><a href={s.href} rel="noopener" target="_blank"><Fragment set:html={s.title} /></a>{s.pometka ? ` ${s.pometka}` : ''}: <Fragment set:html={s.note} /></li>)}
+      {d.sources.map((s) => 'html' in s ? <li><Fragment set:html={A(s.html)} /></li> : <li><a href={s.href} rel="noopener" target="_blank"><Fragment set:html={A(s.title)} /></a>{s.pometka ? ` ${s.pometka}` : ''}: <Fragment set:html={A(s.note)} /></li>)}
     </ul>
   </div>
-</section><Fragment set:html={posle('sources')} />
+</section><Fragment set:html={A(posle('sources'))} />
 
 <section class="block" id="calendar">
   <div class="wrap">
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
     <h2 style="margin-bottom:6px">{kal.h2}</h2>
-    <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={kal.intro} /></p>
+    <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={A(kal.intro)} /></p>
     <div id="calbox"></div>
   </div>
-</section><Fragment set:html={posle('calendar')} />
+</section><Fragment set:html={A(posle('calendar'))} />
 
 <section class="block kd" id="kuda-dalshe">
   <div class="wrap">
-    <div class="kd-kicker">Куда дальше</div>
-    <h2>Музей продолжается</h2>
-    <Fragment set:html={kudaHtml(d.kuda, muzeyName, 'Все изобретения — по залам и по дням года.')} />
+    <div class="kd-kicker">{s('kudaDalshe')}</div>
+    <h2>{s('muzeyProdolzhaetsya')}</h2>
+    <Fragment set:html={A(kudaHtml(d.kuda, muzeyName, s('izoKudaVse'), lang.code))} />
   </div>
-</section><Fragment set:html={posle('kuda-dalshe')} />
+</section><Fragment set:html={A(posle('kuda-dalshe'))} />
 
 {/* Перевод строки перед <footer> — явно: compressHTML его съедает, а конвейер ставит <main> до «\n<footer» (WCAG, Б10). */}
 <Fragment set:html={'\n'} /><footer><div class="wrap">
-  <div class="slog">Цивилизация первенств — что Россия дала миру раньше всех</div>
-  Русская цивилизация · {muzeyName}</div></footer>
+  <div class="slog">{s('slogan')}</div>
+  {s('portalImya')} · {muzeyName}</div></footer>
 
-<script is:inline set:html={scoreJs(d) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
+<script is:inline set:html={scoreJs(d, lang.code) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src="../../assets/museum-score.js"></script>
 <script is:inline set:html={knopkiJs}></script>
 {est3d && <script is:inline src="../../assets/igra-dnya.js"></script>}{r3 && <script is:inline src="igry/rc3d-den.js"></script>}
 {d.igra.dop && <script is:inline src={`igry/${d.igra.imya}-dop.js`}></script>}
-<script is:inline set:html={quizJs(d)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
+<script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
 <script is:inline>window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
 {chromeJs && <script is:inline set:html={chromeJs}></script>}
 <script is:inline src="../../assets/museum-chrome.js"></script>
 <script is:inline set:html={`window.MUSEUM_SUPPORT={museum:${q(muzeyName)}};`}></script>
 <script is:inline src="../../assets/museum-support.js"></script>
-<script is:inline src={`calendar-${d.muzei}.js`}></script>
+<script is:inline src={ru ? `calendar-${d.muzei}.js` : `${BASE}muzei/${d.muzei}/${failKalendarya(d.muzei, BASE).name}`}></script>
 <script is:inline set:html={`window.MUSEUM_CALENDAR_INITIAL='${d.key}';`}></script>
 <script is:inline src="../../assets/museum-calendar-month.js"></script>
 <script is:inline set:html={`window.MUSEUM_RETURN=${json({ riddle: d.return })};`}></script>

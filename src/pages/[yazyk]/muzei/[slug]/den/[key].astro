@@ -6,11 +6,12 @@
 // Как в мире: отдельный адрес на язык с подпапкой и пометками hreflang — Google Search Central «Localized versions».
 import { getCollection } from 'astro:content';
 import DenIskusstvo from '../../../../../layouts/DenIskusstvo.astro';
+import DenIzobreteniya from '../../../../../layouts/DenIzobreteniya.astro';
 import { kartochki } from '../../../../../lib/dni-shablon.mjs';
 import { MUZEI_S_PEREVODOM, putNaYazyke } from '../../../../../lib/yazyki.mjs';
 import { PAPKA_DNYA, chitat } from '../../../../../lib/perevod-papki.mjs';
 
-const SHABLONY_DNYA = { iskusstvo: DenIskusstvo };
+const SHABLONY_DNYA = { iskusstvo: DenIskusstvo, izobreteniya: DenIzobreteniya };
 
 export async function getStaticPaths() {
   const museums = await getCollection('museums');
