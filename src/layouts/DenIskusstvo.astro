@@ -37,6 +37,7 @@ import { raskraskaDnya } from '../lib/raskraska.mjs';
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 // Связи — по карточкам дней (Р1016): название и художник дня — из его карточки, календарь музея — только у дня без карточки.
 import { kartochki } from '../lib/dni-shablon.mjs';
+import { estOhota, kuskiDnya, kadrStil, zonaTochki, motivyVDrugihDnyah, ohotaJs } from '../lib/ohota-motiv.mjs';
 import { podpisShablona, versiyaShablona } from '../lib/shablon-dnya.mjs';
 import { kalendarMesyac, kalendarCss } from '../lib/kalendar-mesyac.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
@@ -93,6 +94,8 @@ const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d, undefined
 const svz = ru && vklyucheno('svyaziKartin', d.muzei) ? svyazi(d.muzei, d.key, undefined, [...kartochki().filter((c) => c.key !== d.key), d]) : null;
 const estSvyazi = svz && (svz.hudozhnik || svz.temy.length);
 const pwa = ru && vklyucheno('pwaMuzeya', d.muzei);
+// п.29 «Охота за мотивом»: кусок холста крупно — найди на картине; тема точки связывает дни (src/lib/ohota-motiv.mjs)
+const mo = vklyucheno('ohotaMotiv', d.muzei) && estOhota(d) ? { kuski: kuskiDnya(d), drugie: motivyVDrugihDnyah(d, kartochki()) } : null;
 const kogdaDen = (k: string) => `${parseInt(k.slice(3))} ${s('mesyacyR')[parseInt(k.slice(0, 2)) - 1]}`;
 // Музей датирован: заголовок вкладки и og:title — «2 января 1834: <событие>» (как у изобретений, Р286 п.4).
 // День и месяц — дата события, а не день музея (Р831): у дня с data_uslovnaya — data_sobytiya, если другая и того же года.
@@ -431,6 +434,23 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <p class="sr-src">{s('iskIstochnikiSr')}{sr.istochniki.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener" target="_blank">{s.t}</a></>)}</p>
   </div>
 </div></section>)}
+{mo && (<section class="block" id="motiv" data-m={JSON.stringify({ da: s('moDa'), net: s('moNet'), dalshe: s('moDalshe'), snova: s('moSnova') })}><div class="wrap">
+  <div class="kicker">{s('moKicker')}</div>
+  <h2>{s('moH2')}</h2>
+  <p style="color:var(--muted);max-width:62ch">{s('moLead')}</p>
+  <div class="mo-igra">
+    <div>{mo.kuski.map((p, i) => <div class="mo-kusok" role="img" aria-label={`${s('moKusok')} ${i + 1}`} hidden={i > 0} data-x={p.x} data-y={p.y} data-z={zonaTochki(p)} data-n={p.n} data-d={p.d} style={kadrStil(d.zum, p)}></div>)}<p class="mo-schet" aria-live="polite"></p></div>
+    <div class="mo-holst" role="group" aria-label={s('moHolst')}><img src={d.zum.src} width={d.zum.width} height={d.zum.height} loading="lazy" decoding="async" alt=""><span class="mo-tochka" hidden></span></div>
+  </div>
+  <p style="color:var(--muted);font-size:14px">{s('moBezMyshi')}</p>
+  <div class="gkbd-zony">{ZONY.map((z, i) => <button type="button" class="btn ghost" data-mz={i}>{z}</button>)}</div>
+  <p class="mo-otvet" role="status" aria-live="polite"></p>
+  <p><button type="button" class="btn gold mo-dalshe" hidden>{s('moDalshe')}</button></p>
+  {mo.drugie.map((t) => (<div><h3>{t.tema[0].toUpperCase() + t.tema.slice(1)}: {s('moDrugieDni')}</h3>
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{t.dni.map((x) => <li><a class="chip" href={adresRu(`den/${x.key}/?motiv=${x.nomer}#motiv`)}>{kogdaDen(x.key)} · {x.h1} · {x.kusok.n}</a></li>)}</ul></div>))}
+</div></section>)}
+{mo && <style is:inline set:html={'#motiv .mo-igra{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:16px;align-items:start}#motiv .mo-kusok{aspect-ratio:1;background-repeat:no-repeat;border:2px solid var(--gold,#b8913a);border-radius:6px}#motiv .mo-holst{position:relative;cursor:crosshair}#motiv .mo-holst img{width:100%;height:auto;display:block}#motiv .mo-tochka{position:absolute;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--gold,#b8913a);border-radius:50%;pointer-events:none}#motiv .mo-schet{color:var(--muted);font-size:14px;margin:6px 0 0}@media (max-width:520px){#motiv .mo-igra{grid-template-columns:1fr 2fr;gap:10px}}'}></style>}
+{mo && <script is:inline set:html={ohotaJs}></script>}
 {g && (<section class="block" id="games" data-igra={g.imya}>
   <div class="wrap">
     {g.kicker && <div class="kicker">{g.kicker}</div>}
