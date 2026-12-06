@@ -127,11 +127,57 @@ const chisto = (s) => s.replace(/(?<!\.)\.\.(?=\s|<|$)/g, '.').replace(/[ \u00a0
 const reGkAdres = /[.;,]?\s*«?Источник: goskatalog\.ru»?\.?$/;
 const bezAdresa = (c) => c.replace(/,\s*goskatalog\.ru(?![/#\w])/g, '')
   .replace(reGkAdres, /Госкаталог №/.test(c) ? '' : '. Источник: Госкаталог Музейного фонда РФ');
+// Повтор подписи и credit (Р1010, 01-14 «Снегурочка»: «Виктор Васнецов, «…», 1895. … Русский музей, Р-13345 В. М. Васнецов.
+// «…», 1895. Хранится: Государственный Русский музей. Права: …»): credit несёт те же автора, «название», год и держателя.
+// Из credit уходит только то, что подпись уже называет; права и всё новое остаются. Нет автора в подписи — он ставится впереди.
+const prosto = (s) => s.replace(/[«»"„“]/g, '').replace(/ё/g, 'е').replace(/[\s\u00a0]+/g, ' ').trim().toLowerCase();
+const nazvanieKonec = (s, i) => {
+  for (let d = 0; i < s.length; i += 1) {
+    if (s[i] === '«') d += 1;
+    else if (s[i] === '»' && --d === 0) return i + 1;
+  }
+  return -1;
+};
+const reGod = /^,\s*(\d{4}(?:[–-]\d{2,4})?(?:-е)?)\.\s*/;
+const golovaCredit = (c) => {
+  const i = c.indexOf('«');
+  const avtor = c.slice(0, Math.max(i, 0)).trim().replace(/[.,]$/, '');
+  if (i < 0 || /[.!?:]/.test(avtor.replace(/(^|\s)\p{Lu}\./gu, ''))) return null;
+  const k = nazvanieKonec(c, i);
+  const g = k < 0 ? null : reGod.exec(c.slice(k));
+  return g && { avtor, nazvanie: c.slice(i, k), god: g[1], dlina: k + g[0].length };
+};
+const bezPovtora = (podpis, credit) => {
+  const p = prosto(podpis);
+  const h = golovaCredit(credit);
+  if (h && p.includes(prosto(h.nazvanie)) && podpis.includes(h.god)) {
+    credit = credit.slice(h.dlina);
+    const familiya = h.avtor.split(/\s+/).pop();
+    // автор считается названным, только если стоит впереди: «Перов написал рассказ» в пояснении — не подпись автора
+    const vperedi = prosto(podpis.slice(0, Math.max(podpis.indexOf('«'), 0)));
+    if (familiya && !vperedi.includes(prosto(familiya))) podpis = `${h.avtor}, ${podpis.trim()}`;
+  }
+  credit = credit.replace(/(^|\s)Хранится:\s*([^]*?)\.(?=\s+\p{Lu}[^\s.]*:|\s*$)\s*/u, (cel, pered, gde) => {
+    const g = prosto(gde);
+    if (p.includes(g)) return pered;
+    // в подписи «Третьяковская галерея», в credit полное «Государственная …» — полное встаёт в подпись, не теряется
+    const kratko = gde.replace(/^Государственн\S*\s+/u, '');
+    if (kratko === gde || !podpis.includes(kratko)) return cel;
+    const i = podpis.lastIndexOf(kratko);
+    podpis = podpis.slice(0, i) + gde + podpis.slice(i + kratko.length);
+    return pered;
+  });
+  if (/Права:/.test(podpis)) credit = credit.replace(/(^|\s)Права:[^]*$/, '');
+  return [podpis, credit.trim()];
+};
 export const podpisHtml = (f) => {
   if (!f.credit) return chisto(f.podpis);
   f = { ...f, credit: bezAdresa(f.credit) };
-  const podpis = chisto(/Хранится:/.test(f.credit) ? f.podpis.replace(reHranit, '').trim() : f.podpis);
-  const credit = chisto(/[.!?»]$/.test(podpis) ? f.credit.replace(/^\p{Ll}/u, (b) => b.toUpperCase()) : f.credit);
+  const [p, c] = bezPovtora(/Хранится:/.test(f.credit) ? f.podpis.replace(reHranit, '').trim() : f.podpis, f.credit);
+  if (!c) return chisto(p);
+  // повтор убран, а подпись без точки в конце («…, Р-13345 Права: …») — точка, иначе сведения слипаются
+  const podpis = chisto(c !== f.credit.trim() && !/[.!?»]$/.test(p) ? `${p}.` : p);
+  const credit = chisto(/[.!?»]$/.test(podpis) ? c.replace(/^\p{Ll}/u, (b) => b.toUpperCase()) : c);
   return `${podpis} <span class="credit">${credit}</span>`;
 };
 export const kadrHtml = (f, code = 'ru') => `<figure class="${f.klass ? `fig ${f.klass}` : 'fig'}"><img src="${f.src}"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} loading="lazy" decoding="async" alt="${f.alt.replace(/"/g, '&quot;')}" data-source="${f.data_source}" data-license="${f.license.replace(/"/g, '&quot;')}"${opisanieAttr(f)}><figcaption>${podpisHtml(f)}</figcaption>${opisanieHtml(f, code)}</figure>`;
@@ -154,35 +200,41 @@ export const istochnikHtml = (src) => {
   });
   return n > 1 ? html.replace(/^Источник:/, 'Источники:') : html;
 };
-export const udarHtml = (u, code = 'ru') => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}><details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? stroka(code, 'uznatPodrobnee')}</span><span class="c">${stroka(code, 'svernut')}</span></span></span></summary>
+// Р1010: плашка поверх размытого ответа ставки — что это и кнопка-якорь к ставке; после «Проверить» прячется стилем (html.stavka-sdelana).
+export const stavkaPlashka = (code = 'ru', kratko = false) => `<div class="stavka-plashka${kratko ? ' kratko' : ''}"><span>${stroka(code, kratko ? 'iskStavkaPlashkaKratko' : 'iskStavkaPlashka')}</span> <a class="btn gold" href="#stavka">${stroka(code, 'iskDm2StavkaSsylka')}</a></div>`;
+export const udarHtml = (u, code = 'ru') => `<li${u.find || u.posleStavki ? ` class="${[u.find && 'find', u.posleStavki && 'posle-stavki'].filter(Boolean).join(' ')}"` : ''}>${u.posleStavki ? stavkaPlashka(code) : ''}<details><summary><span>${u.summary}<span class="more-lbl"><span class="o">${u.podrobnee ?? stroka(code, 'uznatPodrobnee')}</span><span class="c">${stroka(code, 'svernut')}</span></span></span></summary>
         <div class="det">
 ${u.det.map((p, i) => `          <p>${i === 0 && u.tag ? `<span class="tag">${u.tag}</span>` : ''}${p}</p>`).join('\n')}
           <p class="src-note">${istochnikHtml(u.src)}</p>${u.otryvok ? `
           <blockquote class="fakt-otryvok">${u.otryvok}</blockquote>` : ''}
         </div></details>${u.pometka ? `<p class="fakt-ist">${POMETKI.includes(u.pometka) ? `<span class="fakt-pometka">${u.pometka}</span> ` : ''}<a href="${u.href}" rel="noopener" target="_blank">${u.stranica}</a></p>` : ''}${u.kadr ? kadrHtml(u.kadr, code) : ''}</li>`;
-export const udaryHtml = (list, code = 'ru') => `<ol class="udary">\n${list.map((u) => `      ${udarHtml(u, code)}`).join('\n')}\n    </ol>`;
+// Сквозной счёт фактов страницы (Р1010): s — сколько фактов стоит выше (второй блок — 11–15), у каждого факта якорь
+// #fakt-N для ссылок «→ факт N» слоя «За 2 минуты»; без s — как раньше, счёт блока с единицы.
+export const udaryHtml = (list, code = 'ru', s) => `<ol class="udary"${s ? ` start="${s + 1}" style="counter-reset:u ${s}"` : ''}>\n${list.map((u, i) => `      ${s === undefined ? udarHtml(u, code) : udarHtml(u, code).replace(/^<li/, `<li id="fakt-${s + i + 1}"`)}`).join('\n')}\n    </ol>`;
 // Заголовок блока фактов (Р383, недостаток 18-го): крупно — «10 фактов о …» (слово-число кикера заменяется цифрой, счёт —
 // по списку ударов), красивое название h2 — строкой под ним. Кикер без слова-числа («Факты дня») — как раньше.
 const CHISLA = ['один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять', 'одиннадцать', 'двенадцать',
   'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать', 'двадцать'];
 const reChislo = new RegExp(`^((?:Ещё|Еще)\\s+)?(${CHISLA.join('|')})(?=\\s+факт)`, 'i');
-export const faktyZag = (b) => {
+// vsego — фактов на странице всего (сквозной счёт, Р1016): первый блок называет их все, «Ещё N» — свои
+export const faktyZag = (b, vsego) => {
   const m = reChislo.exec(b.kicker ?? '');
   if (!m) return `<div class="kicker">${b.kicker}</div>\n    <h2>${b.h2}</h2>`;
-  const zag = `<h2 class="fakty-zag">${b.kicker.replace(reChislo, (_, esh) => `${esh ?? ''}${b.udary.length}`)}</h2>`;
+  const zag = `<h2 class="fakty-zag">${b.kicker.replace(reChislo, (_, esh) => `${esh ?? ''}${!esh && vsego ? vsego : b.udary.length}`)}</h2>`;
   // h2 «Факты дня» — не название, а повтор заголовка: подзаголовком не ставим
   return /^факты дня$/i.test(b.h2.trim()) ? zag : `${zag}\n    <p class="fakty-pod">${b.h2}</p>`;
 };
-export const faktyHtml = (b, code = 'ru') => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
+export const faktyHtml = (b, code = 'ru', s, vsego) => `<section class="block" id="${b.id}"${b.nav ? ` data-nav="${b.nav}"` : ''}>
   <div class="wrap">
-    ${faktyZag(b)}
-    ${udaryHtml(b.udary, code)}${b.dop ? `\n${b.dop}` : ''}
+    ${faktyZag(b, vsego)}
+    ${udaryHtml(b.udary, code, s)}${b.dop ? `\n${b.dop}` : ''}
   </div>
 </section>`;
 // «Куда дальше»: карточки дня + «Весь музей» (podpisMuzeya — строка под ссылкой) + «Город-музей».
-export const kudaHtml = (kuda, muzeyName, podpisMuzeya, code = 'ru') => `<div class="kd-grid">\n${kuda.map((k) => `      <div class="kd-card${k.main ? ' main' : ''}"><span class="kd-lbl">${k.lbl}</span><a href="${k.href}">${k.title} <span class="kd-arr">→</span></a>\n        <p>${k.hook}</p></div>`).join('\n')}
-      <div class="kd-card"><span class="kd-lbl">${stroka(code, 'kudaVesMuzey')}</span><a href="index.html">${muzeyName} <span class="kd-arr">→</span></a>
+// adres — разворот относительных ссылок (переводная страница дня идёт мимо full-pages.mjs, Р1021); у русской — как есть.
+export const kudaHtml = (kuda, muzeyName, podpisMuzeya, code = 'ru', adres = (u) => u) => `<div class="kd-grid">\n${kuda.map((k) => `      <div class="kd-card${k.main ? ' main' : ''}"><span class="kd-lbl">${k.lbl}</span><a href="${adres(k.href)}">${k.title} <span class="kd-arr">→</span></a>\n        <p>${k.hook}</p></div>`).join('\n')}
+      <div class="kd-card"><span class="kd-lbl">${stroka(code, 'kudaVesMuzey')}</span><a href="${adres('index.html')}">${muzeyName} <span class="kd-arr">→</span></a>
         <p>${podpisMuzeya}</p></div>
-      <div class="kd-card main"><span class="kd-lbl">${stroka(code, 'kudaGorodMuzey')}</span><a href="../../index.html">${stroka(code, 'portalImya')} <span class="kd-arr">→</span></a>
+      <div class="kd-card main"><span class="kd-lbl">${stroka(code, 'kudaGorodMuzey')}</span><a href="${adres('../../index.html')}">${stroka(code, 'portalImya')} <span class="kd-arr">→</span></a>
         <p>${stroka(code, 'kudaVseMuzei')}</p></div>
     </div>`;

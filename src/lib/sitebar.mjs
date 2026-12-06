@@ -13,6 +13,18 @@ export const whenOfKey = (key, code = poUmolchaniyu) => `${parseInt(key.slice(3)
 const poiskLink = (base, code) => (globalThis.process?.env?.RC_POISK === '1'
   ? `<li class="rc-sb-poisk"><a class="rc-sb-link" href="${base}poisk/">${esc(stroka(code, 'poisk'))}</a></li>` : '');
 
+// Меню ≡ (Р1024, 04.12.2026): Главная, Календарь музея, Все музеи, Поиск — раскрытие по образцу WAI-ARIA
+// disclosure (<details>/<summary>, работает без скрипта; закрытие по Esc и клику мимо — rc-sitebar.js).
+// Пока только текущий музей (Р553); с меню «Русская цивилизация» видна и на телефоне (rc-sitebar.css).
+const S_MENYU = new Set(['iskusstvo']);
+const menyuHtml = (base, slug, s) => {
+  const p = (href, k) => `<li><a class="rc-sb-link" href="${href}">${s(k)}</a></li>`;
+  return `<li class="rc-sb-menyu"><details><summary class="rc-sb-link" aria-label="${s('menyu')}">`
+    + `<span aria-hidden="true">≡</span></summary><ul class="rc-sb-spisok">`
+    + p(base, 'glavnaya') + p(`${base}muzei/${slug}/calendar/`, 'kalendarMuzeyaMenyu') + p(`${base}muzei/`, 'vseMuzei')
+    + (globalThis.process?.env?.RC_POISK === '1' ? p(`${base}poisk/`, 'poisk') : '') + '</ul></details></li>';
+};
+
 // here — «где ты» (дата, «Календарь»); нет here — страница музея: второй уровень без ссылки.
 // vozrast — готовый знак 436-ФЗ (src/lib/vozrast.mjs znakHtml), последним пунктом справа.
 // code — язык страницы: подписи полосы из словаря (Г20, src/data/stroki/<код>.json); по умолчанию русский.
@@ -22,11 +34,13 @@ export function sitebarHtml({ base, slug, title, here, vozrast = '', code = poUm
   const museum = here
     ? `<a class="rc-sb-link rc-sb-museum" href="${base}muzei/${slug}/" title="${t}">${t}</a>`
     : `<span class="rc-sb-link rc-sb-museum" aria-current="page" title="${t}">${t}</span>`;
-  return `<nav class="rc-sitebar" aria-label="${s('gdeVy')}"><ol>`
+  const menyu = S_MENYU.has(slug);
+  return `<nav class="rc-sitebar"${menyu ? ' data-rc-menyu' : ''} aria-label="${s('gdeVy')}"><ol>`
     + `<li><a class="rc-sb-link rc-sb-home" href="${base}">${s('portalImya')}</a></li>`
     + `<li class="rc-sb-m">${museum}</li>`
     + (here ? `<li class="rc-sb-here" aria-current="page"><span class="rc-sb-link">${esc(here)}</span></li>` : '')
-    + `${poiskLink(base, code)}${vozrast ? `<li class="rc-sb-vozrast">${vozrast}</li>` : ''}</ol></nav>`;
+    + `${poiskLink(base, code)}${vozrast ? `<li class="rc-sb-vozrast">${vozrast}</li>` : ''}`
+    + `${menyu ? menyuHtml(base, slug, s) : ''}</ol></nav>`;
 }
 
 export const TG_CHANNEL = 'https://t.me/russian_civilization_ru';
