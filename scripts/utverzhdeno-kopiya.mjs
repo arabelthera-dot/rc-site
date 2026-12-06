@@ -55,8 +55,13 @@ const razdelKadrov = (tekst) => tekst.split(/^КАДРЫ\s*$/m)[1] || '';
 export function razobratKartochku(tekst) {
   const stroki = doKadrov(tekst).split('\n');
   const fakty = [];  // { n, metka, zagolovok, podrobnee }
-  let tek = null; let poryadok = null;
+  let tek = null; let poryadok = null; let tema = null; let glavnyyKadr = null;
   for (const s of stroki) {
+    // Р878 ч.2: «Тема: герой — X; предмет — Y» и «Главный кадр: что · база: Б» — три строки до сборки.
+    const t = !tek && s.match(/^Тема:\s*герой\s*—\s*(.+?);\s*предмет\s*—\s*(.+)$/);
+    if (t) { tema = { geroi: t[1].trim(), predmet: t[2].trim() }; continue; }
+    const g = !tek && s.match(/^Главный кадр:\s*(.+?)\s*·\s*база:\s*(.+)$/);
+    if (g) { glavnyyKadr = { chto: g[1].trim(), baza: g[2].trim() }; continue; }
     const m = s.match(/^(\d{1,2})\.\s+(?:\(([^)]*)\)\s+)?(.+)$/);
     if (m) { tek = { n: +m[1], metka: m[2] || '', zagolovok: m[3].trim(), podrobnee: '' }; fakty.push(tek); continue; }
     const p = s.match(/^Порядок на странице:\s*(.+)$/);
@@ -64,7 +69,7 @@ export function razobratKartochku(tekst) {
     if (!tek) continue;
     if (s.startsWith('Подробнее:')) tek.podrobnee = s.slice(10).trim();
   }
-  return { zagolovok: stroki[0].trim(), fakty, poryadok };
+  return { zagolovok: stroki[0].trim(), fakty, poryadok, ...(tema ? { tema } : {}), ...(glavnyyKadr ? { glavnyyKadr } : {}) };
 }
 
 // Привязка кадра (Р514, единый вид): «к факту: N» / «к факту: обложка» / «к факту: галерея»; прежнее «Факт к кадру: N»
@@ -120,6 +125,8 @@ export function zapisDnya(ist, key, prezhnij = {}, iz = IZ) {
   if (!poryadok) return { oshibka: `«Порядок на странице» (${k.poryadok.join(', ')}) не совпадает с номерами фактов карточки (${nomera.join(', ')})` };
   const zapis = { key, zagolovok: k.zagolovok, poryadok, fakty: k.fakty, kadry,
     ...(prezhnij.ne_povtory ? { ne_povtory: prezhnij.ne_povtory } : {}),
+    ...((k.tema || prezhnij.tema) ? { tema: k.tema || prezhnij.tema } : {}),
+    ...((k.glavnyyKadr || prezhnij.glavnyyKadr) ? { glavnyyKadr: k.glavnyyKadr || prezhnij.glavnyyKadr } : {}),
     iz: { kartochka: `knowledge/${kp}`, material: kadry.length ? (mp ? `knowledge/${mp}` : `knowledge/${kp}#КАДРЫ`) : null } };
   return { zapis, tekst };
 }
