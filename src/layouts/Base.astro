@@ -200,10 +200,9 @@ const csp = import.meta.env.PUBLIC_CSP === '1' ? CSP : undefined; // Р64: вы�
   <InlineCss file="rc-slabovid-knopka.css" />
   <Fragment set:html={slabovidCssHtml(base)} />
   {/* верхняя полоса — первый экран, 5 КБ: внутрь <head> вместо блокирующего запроса (Б10, 20.10) */}
-  {museum && museumTitle && <>
-    <InlineCss file="rc-sitebar.css" />
-    <script is:inline defer src={`${base}assets/rc-sitebar.js`}></script>
-  </>}
+  {/* Р1070: на всех страницах — полоса с меню ≡ и «↑ Наверх» (её ставит rc-sitebar.js, подпись — data-rc-naverh) */}
+  <InlineCss file="rc-sitebar.css" />
+  <script is:inline defer src={`${base}assets/rc-sitebar.js`} data-rc-naverh={s('denNaverh')}></script>
   {/* печать урока (Б22) — только для бумаги, отрисовку экрана не держит; лупу на кадр (Р178) ставит сборка — src/integrations/lupa.mjs */}
   <link rel="stylesheet" media="print" href={`${base}assets/rc-pechat.css`} />
   <script type="application/ld+json" set:html={ldJson} />
@@ -216,14 +215,16 @@ const csp = import.meta.env.PUBLIC_CSP === '1' ? CSP : undefined; // Р64: вы�
 <body>
   <Yazyki />
   <Fragment set:html={slabovidButtonHtml()} />
-  {/* Страницы музеев — единая верхняя полоса (Сергей 17.10) вместо крошек и кнопки «назад» */}
+  {/* Единая верхняя полоса (Сергей 17.10) вместо крошек и кнопки «назад»: страницы музеев — с музеем,
+      прочие страницы портала (Р1070, О7) — с крошками страницы; у главной своё меню (index.astro .p-menu) */}
   {museum && museumTitle && <SiteBar slug={museum} title={museumTitle} here={here} vozrast={znakHtml(vz)} />}
-  {/* Знак 436-ФЗ: на страницах музеев — в полосе, на прочих — в верхнем углу (absolute, без сдвига вёрстки) */}
-  {!(museum && museumTitle) && <div class="rc-vozrast-ugol"><Fragment set:html={znakHtml(vz)} /></div>}
+  {!(museum && museumTitle) && kind !== 'home' && <SiteBar kroshki={crumbs} vozrast={znakHtml(vz)} />}
+  {/* Знак 436-ФЗ: на страницах с полосой — в полосе, на главной — в верхнем углу (absolute, без сдвига вёрстки) */}
+  {kind === 'home' && !(museum && museumTitle) && <div class="rc-vozrast-ugol"><Fragment set:html={znakHtml(vz)} /></div>}
   {rod && <Fragment set:html={roditelyuHtml(rod)} />}
-  {!(museum && museumTitle) && back && <a class="backbtn" href={back.href}><span class="ar">←</span>{back.label}</a>}
+  {kind === 'home' && !(museum && museumTitle) && back && <a class="backbtn" href={back.href}><span class="ar">←</span>{back.label}</a>}
   <slot name="header" />
-  {!(museum && museumTitle) && crumbs.length > 0 && (
+  {kind === 'home' && !(museum && museumTitle) && crumbs.length > 0 && (
     <nav class="crumbs">
       <a href={base}>{s('portalImya')}</a>
       {crumbs.map((c) => (<> › {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>))}
