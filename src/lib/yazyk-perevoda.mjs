@@ -52,6 +52,16 @@ function stroki(koren) {
 // Как stroka() в src/lib/yazyki.mjs: нет строки у языка — английская, затем русская.
 const stroka = (koren, code, k) => { const s = stroki(koren); return s[code]?.[k] ?? s.en?.[k] ?? s.ru?.[k]; };
 
+// Строки, из которых шаблон дня собирает title: «<дата> в истории России: <хук>» или, у дня с условной датой,
+// «1918: <событие> — <музей> — <портал>» (titleVkladki). Нет своей строки у языка — stroka() подставит английскую,
+// и хвост «— Museum of Russian Art — Russian Civilization» уйдёт на hi, uk, de… (О18: 01-01 на 36 языках, 06.12).
+// Ветку условной даты tekstyDnya не повторяет — поэтому проверяется само наличие строк.
+const STROKI_TITLE = (muzei) => ['denVIstorii', 'mesyacyR', 'portalImya', `muzeyImya-${muzei}`];
+/** Строки title, которых у языка code нет в src/data/stroki (на странице встали бы английские). */
+export function netStrokTitle(code, muzei, koren = '.') {
+  return STROKI_TITLE(muzei).filter((k) => stroki(koren)[code]?.[k] == null);
+}
+
 /** Тексты страницы дня на языке code: { title, h1, description }; поля нет в переводе — null. */
 export function tekstyDnya(code, key, perevod, koren = '.') {
   const p = perevod ?? {};
@@ -69,10 +79,10 @@ export function brakYazyka(muzei, key, code, koren = '.') {
   if (!keshBraka.has(id)) {
     const f = path.join(koren, 'src/data/perevod', code, `${muzei}-${key}.json`);
     const perevod = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))[code] : null;
-    keshBraka.set(id, Object.entries(tekstyDnya(code, key, perevod, koren)).flatMap(([pole, tekst]) => {
+    keshBraka.set(id, [...Object.entries(tekstyDnya(code, key, perevod, koren)).flatMap(([pole, tekst]) => {
       const prichina = tekst == null ? 'нет перевода' : chuzhoyYazyk(code, tekst);
       return prichina ? [{ pole, prichina, tekst }] : [];
-    }));
+    }), ...netStrokTitle(code, muzei, koren).map((k) => ({ pole: 'title', prichina: `нет строки ${k} в src/data/stroki`, tekst: null }))]);
   }
   return keshBraka.get(id);
 }

@@ -512,13 +512,11 @@ jobs:
           SMOKE_IZMENENIYA: ${{ github.workspace }}/izmeneniya.txt
         run: npx --no-install playwright test -c playwright.config.mjs dni.spec.mjs
       # Дни искусства на телефоне 390 px (Р1027, «да» Сергея — исключение из заморозки Р783): шапка, #rc-naverh, меню ≡,
-      # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs. Режим «тревога»:
-      # красное не роняет zhivoy, а идёт в Telegram (шаг ниже), пока шапка и меню (#2168) и #rc-naverh не на живом сайте;
-      # потом убрать continue-on-error — проверка станет запрещающей. Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
+      # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs. Проверка запрещающая
+      # (Р1070): красное роняет zhivoy и идёт в Telegram (шаг ниже). Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
       - name: дни искусства на 390 px
         id: p390
         if: always() && steps.zabor.outcome == 'success'
-        continue-on-error: true
         timeout-minutes: 15
         working-directory: tests/smoke
         env:
