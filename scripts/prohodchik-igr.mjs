@@ -307,6 +307,9 @@ async function proyti(browser, base, id, rezhim = '') {
   let itog;
   try {
     palec.shag('открыть страницу');
+    // Р1018: на телефоне плашка cookie встаёт после прокрутки первого экрана — в середине игры она закрыла бы низ поля.
+    // Проходчик — посетитель, который уже ответил «Нет» раньше: выбор в localStorage до загрузки страницы.
+    await page.addInitScript(() => { try { localStorage.setItem('rc-cookie', 'net'); } catch {} });
     await page.goto(new URL(id, base).href, { waitUntil: 'load', timeout: 30_000 });
     await page.waitForTimeout(800);
     // Плашка cookie внизу закрывает пол-экрана телефона — посетитель сначала её закрывает, так и проходчик.
