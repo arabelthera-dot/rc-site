@@ -2,9 +2,6 @@
 # синтаксиса и выражений) и zizmor (подстановки в run, широкие права, незакреплённые actions, опасные запуски).
 # Как в мире — https://docs.zizmor.sh/usage/#use-in-github-actions и https://github.com/rhysd/actionlint/blob/main/docs/usage.md.
 # База старых находок — .github/zizmor.yml. Откат — удалить этот файл.
-# cepochka — обязательная проверка правила ветки main (с 05.12.2026), поэтому на pull_request идёт без фильтра paths:
-# прогон, пропущенный фильтром, не даёт статуса, и заявка без правки процессов стоит «ожидается» навсегда.
-# Как в мире — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks#handling-skipped-but-required-checks
 name: cepochka
 on:
   # Без paths у pull_request: cepochka обязательна в наборе main-proverka (Р1043), а пропущенный по paths
