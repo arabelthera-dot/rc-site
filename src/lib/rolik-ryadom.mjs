@@ -14,7 +14,8 @@ const PUB = path.join(process.cwd(), 'public');
 // Длина ролика на странице (Р830/Р831): заголовок «История в N секунд» и бейдж — от horizontal.sec записи выпуска,
 // как title в scripts/rolik-na-sait.mjs и бейдж в museum-video.js (Math.round). Число в yaml дня отставало при замене ролика.
 // На другом языке (Р1035 п.23) заголовок — машинный перевод yaml с числом шаблона: число в нём меняется на длину mp4
-// теми же цифрами, какими написан перевод (41 → 47, ৪১ → ৪৭). Сверка с файлом в сборке — scripts/dlitelnost-podpis.mjs.
+// теми же цифрами, какими написан перевод (41 → 47, ৪১ → ৪৭). Язык — video.yazyk от маршрута переводного дня.
+// Сверка с файлом в сборке — scripts/dlitelnost-podpis.mjs.
 const CIFRY = /\p{Nd}+/gu;
 // Цифры в Юникоде идут подряд 0…9 одним блоком на письменность: ноль блока — первая цифра, перед которой не цифра.
 const nolBloka = (cp) => { while (/\p{Nd}/u.test(String.fromCodePoint(cp - 1))) cp -= 1; return cp; };
@@ -23,7 +24,7 @@ export const chisloVZagolovke = (h2, n) => { const m = String(h2 ?? '').match(CI
 const sekund = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'секунду' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'секунды' : 'секунд'}`;
 
 // muzei — для дорожек субтитров на языках перевода (subtitry-yazyki.mjs, Р909 п.28; выключено флагом VKL_SUBTITRY_YAZYKI)
-export function rolikRyadom(video, muzei, code = 'ru') {
+export function rolikRyadom(video, muzei, code = video?.yazyk ?? 'ru') {
   if (!video) return {};
   const f = path.join(PUB, 'video/registry', `${video.klyuch}.json`);
   if (!fs.existsSync(f)) throw new Error(`ролика «${video.klyuch}» нет в public/video/registry/ (файл ${video.klyuch}.json)`);
