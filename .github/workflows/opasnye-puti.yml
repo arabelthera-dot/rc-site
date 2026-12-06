@@ -14,9 +14,9 @@ on:
 permissions:
   contents: read
   pull-requests: read
-concurrency:
-  group: opasnye-puti-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# Без concurrency (Р1057, 06.12.2026): две метки подряд давали два прогона на одном коммите, отмена одного
+# ложилась в самый новый набор проверок — «cancelled» обязательной проверки держит автослияние (#2255 стояла
+# 20 минут при зелёном перезапуске). Прогон — 5 секунд и читает метку с заявки, параллельные прогоны безвредны.
 jobs:
   opasnye-puti:
     runs-on: ubuntu-latest
