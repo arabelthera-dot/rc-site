@@ -120,6 +120,9 @@ export function zapisDnya(ist, key, prezhnij = {}, iz = IZ) {
   if (!poryadok) return { oshibka: `«Порядок на странице» (${k.poryadok.join(', ')}) не совпадает с номерами фактов карточки (${nomera.join(', ')})` };
   const zapis = { key, zagolovok: k.zagolovok, poryadok, fakty: k.fakty, kadry,
     ...(prezhnij.ne_povtory ? { ne_povtory: prezhnij.ne_povtory } : {}),
+    // «Три строки до сборки» (Р878 ч.2) в карточке не пишутся — вписаны в копию, при новой копии их не терять.
+    ...(prezhnij.tema ? { tema: prezhnij.tema } : {}),
+    ...(prezhnij.glavnyyKadr ? { glavnyyKadr: prezhnij.glavnyyKadr } : {}),
     iz: { kartochka: `knowledge/${kp}`, material: kadry.length ? (mp ? `knowledge/${mp}` : `knowledge/${kp}#КАДРЫ`) : null } };
   return { zapis, tekst };
 }
