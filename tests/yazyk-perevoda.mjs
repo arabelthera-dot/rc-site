@@ -1,7 +1,7 @@
 // Язык переведённой страницы дня (Р1032 мера 6): title, h1 и description на языке адреса, иначе флага нет.
 // Запуск: node tests/yazyk-perevoda.mjs
 import assert from 'node:assert/strict';
-import { chuzhoyYazyk, tekstyDnya } from '../src/lib/yazyk-perevoda.mjs';
+import { chuzhoyYazyk, netStrokTitle, tekstyDnya } from '../src/lib/yazyk-perevoda.mjs';
 
 // брак из разбора 05.12: de/01-05 — английская приставка у немецкого хука
 assert.equal(chuzhoyYazyk('de', '5 January in Russian history: Kein Name, kein Lächeln'), 'английский');
@@ -26,4 +26,7 @@ const t = tekstyDnya('en', '01-05', { 'lead.hook': 'No name', 'lead.h1': 'Portra
 assert.equal(t.title, '5 January in Russian history: No name');
 assert.deepEqual([t.h1, t.description], ['Portrait', 'About']);
 assert.equal(tekstyDnya('de', '01-05', {}).h1, null, 'нет поля в переводе — null (на странице осталась бы русская карточка)');
+// хвост title дня с условной датой (01-01) — из строк языка; нет строки — брак (О18: «— Museum of Russian Art — Russian Civilization» на hi)
+assert.deepEqual(netStrokTitle('en', 'iskusstvo'), []);
+assert.deepEqual(netStrokTitle('xx', 'iskusstvo'), ['denVIstorii', 'mesyacyR', 'portalImya', 'muzeyImya-iskusstvo']);
 console.log('yazyk-perevoda: ок');

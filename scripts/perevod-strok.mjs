@@ -6,13 +6,15 @@
 // дата в переводе находится по CLDR («12 de enero») и заменяется на {d}; не нашлась — строка не пишется.
 // mesyacyR — месяцы при числе («12 января») из CLDR через Intl (в Node полный ICU; календарь григорианский и цифры
 // латинские — у fa и ps по умолчанию свой календарь); где месяц при числе — цифра (ja, zh, ko), — название месяца («1月»).
+// portalImya и muzeyImya-<музей> (хвост title дня с условной датой, «1918: Новый год — <музей> — <портал>», titleVkladki)
+// — тоже NLLB, из ru.portalImya и title_ru музея (src/data/museums.json); без них хвост английский (О18, 01-01 на 36 языках).
 // Готовые строки языка не трогаются. Пишет src/data/stroki/<код>.json (файл, где уже лежит ключ языка, — его же).
 // Запуск: node scripts/perevod-strok.mjs [код,код] — без аргумента все языки сайта, кроме русского.
 // Как в мире: названия месяцев — CLDR (https://cldr.unicode.org/translation/date-time/date-time-names),
 // машинный перевод строк интерфейса — Weblate (https://docs.weblate.org/en/latest/admin/machine.html).
 import fs from 'node:fs';
 import { nllb } from './nllb.mjs';
-import { yazyki, poUmolchaniyu } from '../src/lib/yazyki.mjs';
+import { yazyki, poUmolchaniyu, MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
 
 const PAPKA = 'src/data/stroki';
 const ZAGOTOVKA = '{d}';
@@ -40,9 +42,15 @@ function mesyacyR(code) {
   });
 }
 
-const vPerevodchik = kody.filter((c) => !chitat(c)?.[c]?.denVIstorii);
+const muzei = JSON.parse(fs.readFileSync('src/data/museums.json', 'utf8')).museums;
+// Имена: ключ строки → русский текст (название музея в ru.json не лежит — оно в title_ru).
+const IMENA = { portalImya: ru.portalImya,
+  ...Object.fromEntries(MUZEI_S_PEREVODOM.map((m) => [`muzeyImya-${m}`, muzei.find((x) => x.museum_id === `rc:museum:${m}`).title_ru])) };
+const netImen = (code) => Object.keys(IMENA).filter((k) => !chitat(code)?.[code]?.[k]);
+
+const vPerevodchik = kody.filter((c) => !chitat(c)?.[c]?.denVIstorii || netImen(c).length);
 const gotovo = vPerevodchik.length
-  ? nllb(vPerevodchik.map((c) => ({ code: kodPerevodchika(c), teksty: [ru.denVIstorii, RU_PRIMER] })))
+  ? nllb(vPerevodchik.map((c) => ({ code: kodPerevodchika(c), teksty: [ru.denVIstorii, RU_PRIMER, ...Object.values(IMENA)] })))
   : {};
 
 function denVIstorii(code) {
@@ -60,6 +68,10 @@ for (const code of kody) {
   if (!s.mesyacyR) { s.mesyacyR = mesyacyR(code); novoe.push('mesyacyR'); }
   const perevod = !s.denVIstorii && denVIstorii(code);
   if (perevod) { s.denVIstorii = perevod; novoe.push('denVIstorii'); }
+  Object.keys(IMENA).forEach((k, i) => {
+    const imya = gotovo[kodPerevodchika(code)]?.[2 + i];
+    if (!s[k] && imya) { s[k] = imya; novoe.push(k); }
+  });
   if (!novoe.length) continue;
   fs.writeFileSync(`${PAPKA}/${fayly[code] ?? `${code}.json`}`, JSON.stringify(fayl, null, 2) + '\n');
   console.log(code, novoe.join(', '), s.denVIstorii ?? '');
