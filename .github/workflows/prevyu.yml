@@ -114,7 +114,18 @@ jobs:
                     s#^src/content/days/([a-z-]+)/([0-9]{2}-[0-9]{2})\.(yaml|json)$#muzei/\1/den/\2#p' faily.txt | sort -u > den.txt
           [ -s den.txt ] || { echo "::notice::заявка #$PR день не меняет"; exit 0; }
           N=$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts" --jq '[.artifacts[]|select(.name=="dist" and (.expired|not))]|length')
-          [ "$N" = 1 ] || { echo "::notice::в прогоне proverka $RUN_ID нет сборки dist — превью нет"; exit 0; }
+          if [ "$N" != 1 ]; then
+            echo "::notice::в прогоне proverka $RUN_ID нет сборки dist — превью нет"
+            # новая сборка красная — старый адрес в заявке ведёт на прежний, несвежий вырез; снять ссылки (О17)
+            ID=$(gh api --paginate "repos/$REPO/issues/$PR/comments" --jq '.[]|select(.body|startswith("<!-- prevyu -->"))|.id' | head -1)
+            if [ -n "$ID" ]; then
+              printf '%s\n' '<!-- prevyu -->' "**⛔ Превью не готово** (коммит ${SHA:0:7}) — не показывать; ссылок нет, пока не исправлено:" '' \
+                "сборка заявки красная (proverka $RUN_ID) — вырезать нечего; прежнее превью было от старого коммита." \
+                '' "Исправить красное в заявке и запушить — превью пересоберётся." > body.md
+              gh api -X PATCH "repos/$REPO/issues/comments/$ID" -F body=@body.md >/dev/null
+            fi
+            exit 0
+          fi
           # свежесть сборки (О17): коммиты main после начала proverka вошли в сборку, только если они есть в ветке
           NACHALO=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .created_at)
           : > nesvezhee.txt
