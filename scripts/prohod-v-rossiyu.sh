@@ -19,9 +19,11 @@ otvet() {
   return 1
 }
 
+# PROHOD_HOST — другой адрес для учебного прогона с недоступным хостом (Р1027); по умолчанию сервер 45.8.146.150.
+H="${PROHOD_HOST:-45.8.146.150}"
 if [ "${1:-}" = "--" ]; then
   shift
-  if otvet 45.8.146.150 22; then SSH_MOST="" "$@"; else echo "::error::сервер 45.8.146.150:22 не ответил баннером SSH" >&2; exit 1; fi
+  if otvet "$H" 22; then SSH_MOST="" "$@"; else echo "::error::сервер $H:22 не ответил баннером SSH" >&2; exit 1; fi
 else
-  if otvet 45.8.146.150 22; then exit 0; else echo "::error::сервер 45.8.146.150:22 не ответил баннером SSH" >&2; exit 1; fi
+  if otvet "$H" 22; then exit 0; else echo "::error::сервер $H:22 не ответил баннером SSH" >&2; exit 1; fi
 fi

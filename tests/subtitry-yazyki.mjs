@@ -1,12 +1,13 @@
-// Сторож субтитров на языках перевода (Р909 п.28): флаг выключен, предложения собираются из строк и делятся по паузе,
+// Сторож субтитров на языках перевода (Р909 п.28): флаг равен реестру data/vyklyuchateli.json, предложения собираются из строк и делятся по паузе,
 // перевод раскладывается по строкам не длиннее предела во времени предложения. Запуск: node tests/subtitry-yazyki.mjs
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {
   ruVtt, imyaPerevoda, razobratVtt, predlozheniya, razlozhit, sobratVtt, otpechatok, dorozhkiPerevoda,
 } from '../src/lib/subtitry-yazyki.mjs';
+import { sverkaFlaga } from '../scripts/reestr-vyklyuchateley.mjs';
 
-assert.match(fs.readFileSync('src/lib/subtitry-yazyki.mjs', 'utf8'), /const VKL_SUBTITRY_YAZYKI = false;/, 'дорожки переводов должны быть выключены');
+sverkaFlaga('src/lib/subtitry-yazyki.mjs', 'VKL_SUBTITRY_YAZYKI');
 assert.ok(ruVtt('public/muzei/iskusstvo/video/day-02jan-troyka.vtt'));
 assert.ok(!ruVtt('day-02jan-troyka.en.vtt'));
 assert.equal(imyaPerevoda('a/day-x.vtt', 'zh-Hans'), 'a/day-x.zh-Hans.vtt');
@@ -41,10 +42,10 @@ const dir = fs.mkdtempSync('/tmp/subtitry-');
 fs.writeFileSync(`${dir}/day-t.vtt`, ru);
 fs.writeFileSync(`${dir}/day-t.en.vtt`, sobratVtt(stroki, 'en', otpechatok(ru)));
 const yazyki = [{ code: 'ru', name: 'Русский' }, { code: 'en', name: 'English' }, { code: 'de', name: 'Deutsch' }];
-assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'iskusstvo'), []);
+assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'iskusstvo', false), []);
 assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'iskusstvo', true), [{ code: 'en', name: 'English', src: '/v/day-t.en.vtt?v=2' }]);
 assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'drugoy', true), []);
 fs.writeFileSync(`${dir}/day-t.vtt`, ru.replace('бочку', 'сани'));
 assert.deepEqual(dorozhkiPerevoda(`${dir}/day-t.vtt`, '/v/day-t.vtt?v=2', yazyki, 'iskusstvo', true), [], 'устаревший перевод не показывается');
 fs.rmSync(dir, { recursive: true });
-console.log('subtitry-yazyki: флаг выключен, предложения и раскладка в порядке');
+console.log('subtitry-yazyki: флаг по реестру, предложения и раскладка в порядке');
