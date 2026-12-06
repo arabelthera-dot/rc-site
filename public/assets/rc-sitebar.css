@@ -81,3 +81,13 @@ body:has(> nav.rc-sitebar) .backbtn{display:none!important}
 .rc-sosedi a{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .rc-sosedi .rc-sosed-next{margin-inline-start:auto;text-align:end}
 .rc-sosedi a:focus-visible{outline:2px solid var(--cvet-d9b95c);outline-offset:2px}
+/* «↑ Наверх» (Р1070): кнопку ставит rc-sitebar.js на всех страницах; справа внизу над сердцем «Поддержать»
+   (#heart: bottom 82 + 46 px, museum-support.js); под соседними днями — запас под колонку ❤ и «Наверх» */
+#rc-naverh{position:fixed;right:12px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:58;min-height:44px;min-width:44px;padding:0 16px;
+  border:1px solid var(--cvet-c8a24a-a45,rgba(200,162,74,.45));border-radius:22px;background:var(--cvet-0b0d11-a94,rgba(11,13,17,.94));
+  color:var(--gold,#c8a24a);font:600 16px/1 var(--shrift-inter-system-ui-sans-serif,system-ui,sans-serif);cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+#rc-naverh.on{opacity:1;visibility:visible;transform:none}
+#rc-naverh:focus-visible{outline:2px solid var(--gold,#c8a24a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#rc-naverh{transition:none}}
+body .rc-sosedi{margin-bottom:calc(136px + env(safe-area-inset-bottom,0px))}

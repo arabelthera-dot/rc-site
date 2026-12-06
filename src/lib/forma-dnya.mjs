@@ -177,6 +177,8 @@ export const polyaDnya = (slovar) => ({
   god: z.number().int().optional(),
   god_tochnost: z.enum(['tochno', 'okolo', 'desyatiletie', 'vek']).optional(),
   god_pokaza: z.number().int().min(2026).optional(),
+  // Скрыт до «да» Сергея (Р1032 п.7): день в main, на живом не виден, в предпросмотре заявки виден (src/lib/vyhod.mjs).
+  skryt_do_da: z.literal(true).optional(),
   ves: z.enum(['glavnoe', 'vtoroe', 'obychnoe']).optional(),
   tyazhelaya_tema: z.union([z.literal(NET), z.array(z.enum(TYAZHELYE))]).optional(),
   istochniki: z.array(istochnik).optional(),

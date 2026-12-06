@@ -106,7 +106,9 @@ if (fs.existsSync('public/video/registry.json') && fs.existsSync('public/assets/
 
 // 4. сценарий ролика дня в rc-rolik (п. 31)
 const [mm, dd] = key.split('-');
-const id = (muzei === 'ne-sdayutsya' ? 'ns' : '') + dd + MES[Number(mm) - 1];
+// имя сценария — как в rc-rolik scripts/scenarij.mjs (MUZEI): НС ns+ДДмес, изобретения ДДмес, искусство ММ-ДД
+// (klyuchDnya: 10jan занят изобретениями — с ДДмес искусство 01-10 рендерило ролик изобретений, r1032)
+const id = muzei === 'iskusstvo' ? key : (muzei === 'ne-sdayutsya' ? 'ns' : '') + dd + MES[Number(mm) - 1];
 shag(4, `сценарий ролика days/${id}.json в ${ROLIK}`);
 const dayFile = `days/${id}.json`;
 const izRolika = (ref) => {
@@ -122,7 +124,7 @@ else {
   if (z && (scenarij = izRolika(z.headRefName))) vetkaRolika = z.headRefName;
   // нет заявки — ветки rc-rolik с днём в имени (r780-ns27feb, r780-izobreteniya-02-27), новее — раньше
   const vetki = (vyvod('gh', ['api', '--paginate', `repos/${ROLIK}/branches?per_page=100`, '--jq', '.[].name']) || '').split('\n')
-    .filter((v) => v.includes(id) || v.includes(`${muzei}-${key}`)).sort().reverse();
+    .filter((v) => (id !== key && v.includes(id)) || v.includes(`${muzei}-${key}`)).sort().reverse(); // ММ-ДД без музея — чужая ветка
   for (const v of vetki) {
     if (scenarij) break;
     if ((scenarij = izRolika(v))) vetkaRolika = v;
