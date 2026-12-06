@@ -6,7 +6,7 @@
 // своего подлинника, время по порядку и внутри ролика, строка не длиннее предела. Зовёт .github/workflows/subtitry-perevod.yml.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { nllb } from './nllb.mjs';
 import {
   MUZEI_SUBTITROV, ruVtt, imyaPerevoda, otpechatok, otpechatokFaila, razobratVtt, predlozheniya, razlozhit, sobratVtt,
 } from '../src/lib/subtitry-yazyki.mjs';
@@ -68,10 +68,7 @@ if (!raboty.length) { console.log(`Субтитры: переводы свежи
 const kodPerevodchika = (code) => code.split('-')[0];
 const zadachi = nuzhno.map((code) => ({ code, teksty: raboty.filter((r) => r.kody.includes(code)).flatMap((r) => r.pr.map((p) => p.t)) }))
   .filter((z) => z.teksty.length);
-const otvet = JSON.parse(execFileSync('python3', ['scripts/perevod-nllb.py'], {
-  input: JSON.stringify({ zadachi: zadachi.map((z) => ({ code: kodPerevodchika(z.code), teksty: z.teksty })) }),
-  maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'inherit'],
-}).toString());
+const otvet = nllb(zadachi.map((z) => ({ code: kodPerevodchika(z.code), teksty: z.teksty })));
 
 for (const { code } of zadachi) {
   const perevod = [...otvet[kodPerevodchika(code)]];
