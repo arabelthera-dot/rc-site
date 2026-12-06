@@ -7,8 +7,11 @@
 // ВЫКЛЮЧЕНЫ: проба у себя — PUBLIC_ISTORIYA=1 / PUBLIC_VSPOMNI=1 npm run build. Включение — VKL_* = true заявкой после снимков.
 const VKL_ISTORIYA = false;
 const VKL_VSPOMNI = false;
+// Образцы (Р1102, Р1107, п.84): «Вспомни» и серия дней в шапке включены только на этих днях — обкатка до всех дней.
+const VSPOMNI_DNI = { iskusstvo: ['01-10', '01-11', '01-12'] };
 export const istoriyaOn = () => VKL_ISTORIYA || process.env.PUBLIC_ISTORIYA === '1';
-export const vspomniOn = () => VKL_VSPOMNI || process.env.PUBLIC_VSPOMNI === '1';
+export const vspomniOn = (muzei, key) => VKL_VSPOMNI || process.env.PUBLIC_VSPOMNI === '1'
+  || Boolean(muzei && VSPOMNI_DNI[muzei]?.includes(key));
 
 export const DO_ZNAKOV = 280;
 const bezTegov = (s) => String(s ?? '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -72,4 +75,25 @@ export const vspomniJs = `(function(){
   w.appendChild(exp);
   var a=mk('a','','Открыть тот день →'); a.href='../'+best.split('/')[1]+'/'; if(best.split('/')[0]!==tut.m) a.href='../../../'+best.split('/')[0]+'/den/'+best.split('/')[1]+'/';
   w.appendChild(a); box.hidden=false;
+})();`;
+
+// Серия дней в шапке рядом со счётом (п.84, свод анализа искусства 29.11, раздел 4 «Изменить» п.1): сколько дней подряд
+// человек открывает страницы дней — как серия Duolingo и Wordle, только без учётной записи: ключ rc-seriya в localStorage
+// { d: "ГГГГ-ММ-ДД" последнего захода по часам устройства, n: дней подряд }. Пропустил день — серия снова с 1.
+// Слово «день» — формы dneyFormy словаря языка страницы, выбор формы — Intl.PluralRules (как chislo в yazyki.mjs).
+export const seriyaHtml = (zag) => `<div class="score rc-seriya" id="rcSeriya" hidden title="${zag}">🔥 <span id="rcSeriyaN">1</span> <span id="rcSeriyaSl"></span></div>`;
+export const seriyaCss = '.rc-seriya{margin-left:8px;white-space:nowrap}';
+export const seriyaJs = (lang, formy) => `(function(){
+  var KEY='rc-seriya', F=${JSON.stringify(formy).replace(/</g, '\\u003c')}, L=${JSON.stringify(lang)};
+  var box=document.getElementById('rcSeriya'); if(!box) return;
+  var den=function(t){ var x=new Date(t); return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); };
+  var now=new Date(); now.setHours(12,0,0,0);
+  var seg=den(now), vchera=den(now.getTime()-864e5), r={};
+  try{ r=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
+  var n=r.d===seg ? (r.n||1) : r.d===vchera ? (r.n||0)+1 : 1;
+  try{ localStorage.setItem(KEY, JSON.stringify({d:seg, n:n})); }catch(e){}
+  var kat='other'; try{ kat=new Intl.PluralRules(L).select(n); }catch(e){}
+  document.getElementById('rcSeriyaN').textContent=n;
+  document.getElementById('rcSeriyaSl').textContent=F[kat]||F.other;
+  box.hidden=false;
 })();`;
