@@ -121,6 +121,8 @@ const itog = ru ? { ...itog0, note: s('iskResultNote') } : itog0;
 const VERSIYA_SHABLONA = versiyaShablona('iskusstvo');
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
+// Вход на телефоне (Р1103, свод 3.1): картина → заголовок → три факта → сама ставка → кнопки «читать/слушать» и путь 5 минут;
+// кнопки шапки дня при слое переезжают в его конец (#dve-minuty-dalshe), ставка стоит сразу за фактами, а не после зума.
 const dm2 = dveMinuty(d, { bez, code: lang.code });
 const faktyBloki = [d.fakty ?? []].flat();
 // Сквозной счёт фактов (Р1010): номера 1–15 идут по порядку блоков на странице (posle — место блока), не из поля n. Блок с чужим posle на страницу не выходит — в счёт не входит.
@@ -269,20 +271,29 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <div class="museum">{muzeyName}</div>
     <h1><Fragment set:html={d.lead.h1} /></h1>
     <p class="hook"><Fragment set:html={d.lead.hook} /></p>
-    <div class="hero-btns">
+    {!dm2 && (<div class="hero-btns">
       <button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>
       {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}
       {kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">{s('diMoyaKollekciya')}</a>}
-    </div>
+    </div>)}
   </div>
 </header>
 
 {dm2 && (<section class="block" id="dve-minuty" aria-label={s('iskDm2')}><div class="wrap">
   <div class="kicker">{s('iskDm2Kicker')}</div>
   <ul class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} />{nomerFakta.has(u) && <a class="dm-k" href={`#fakt-${nomerFakta.get(u)}`}>{strelkaVpered(lang.dir)} {s('iskDm2KFaktu')} {nomerFakta.get(u)}</a>}</li>)}</ul>
-  {dm2.stavka && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
+  {dm2.stavka && !st && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
+</div></section>)}
+{st && (<section class="block" id="stavka"><div class="wrap">
+  <div class="kicker">{s('iskStavkaKicker')}</div>
+  <h2>{st.vopros}</h2>
+  <p style="color:var(--muted)">{s('iskStavkaLead')}</p>
+  <div class="stavka-varianty" id="stavka-varianty">{st.varianty.map((v) => <button type="button" class="btn ghost">{v}</button>)}</div>
+  <p id="stavka-prinyata" hidden>{s('iskStavkaPrinyata')}</p>
+</div></section>)}
+{dm2 && (<section class="block" id="dve-minuty-dalshe" aria-label={s('iskDm2Put')}><div class="wrap">
   {dm2.put.length > 1 && (<nav class="dm-put" aria-label={s('iskDm2Put')}><span class="dm-put-z">{s('iskDm2Put')}</span><ol>{dm2.put.map((sh) => <li><a href={sh.href}><b>{sh.t}</b> <span>{sh.p}</span></a></li>)}</ol></nav>)}
-  <p class="dm-chas"><a class="btn ghost" href="#story">{s('iskDm2Chas')}</a>{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>
+  <p class="dm-chas"><button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>{d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}{kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">{s('diMoyaKollekciya')}</a>}{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>
 </div></section>)}
 {d.zum && (<section class="block" id="zoom">
   <div class="wrap">
@@ -322,13 +333,6 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>
 </nav><Fragment set:html={posle('daynav')} />
 
-{st && (<section class="block" id="stavka"><div class="wrap">
-  <div class="kicker">{s('iskStavkaKicker')}</div>
-  <h2>{st.vopros}</h2>
-  <p style="color:var(--muted)">{s('iskStavkaLead')}</p>
-  <div class="stavka-varianty" id="stavka-varianty">{st.varianty.map((v) => <button type="button" class="btn ghost">{v}</button>)}</div>
-  <p id="stavka-prinyata" hidden>{s('iskStavkaPrinyata')}</p>
-</div></section>)}
 <section class="block" id="story">
   <div class="wrap">
     <div class="kicker">{d.story.kicker}</div>
