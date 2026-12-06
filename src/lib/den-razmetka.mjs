@@ -43,8 +43,7 @@ export const ballyDnya = (d) => {
   if (d.sudba) a.sudba = 5;
   // M-134 «Расставь по порядку» — весь порядок верен
   if (d.poryadok) a.poryadok = 10;
-  // M-135 композиция — все слои схемы открыты
-  if (d.kompoziciya) a.kompoziciya = 5;
+  // M-135 композиция баллов не даёт: открыть слои — не ответ (баллы только за верный ответ, Р1110 п.32)
   // «Сравнение с мировой живописью» — верный ответ до разбора (как ставка M-30)
   if (d.sravnenie) a.sravnenie = 5;
   a.q = [d.quiz.voprosy.length, d.quiz.ball];
