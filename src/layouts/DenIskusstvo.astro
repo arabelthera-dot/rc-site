@@ -187,7 +187,8 @@ const pzU = pz && urovniPazla(pz, lang.code); // три уровня пазла 
 const pzVm = pz && process.env.PUBLIC_PAZL_VMESTE !== '0';
 // Ярус 2 (Р889): M-136 судьба героя (sudba); шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
 const sb = d.sudba, esk = d.shtorka?.eskiz;
-// M-134 «Расставь по порядку» (poryadok); на странице пункты в перемешанном порядке, проверка — по индексу
+// M-134 «Расставь по порядку» (poryadok); на странице пункты в перемешанном порядке, проверка — по индексу;
+// год пункта в разметку не идёт (подсказка порядка, Р1110 п.33) — RC_MEH.poryadok.kogda, скрипт ставит его после верной проверки
 const por = d.poryadok;
 // M-135 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками
 // M-137 «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор
@@ -200,7 +201,7 @@ const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="$
   : s.vid === 'liniya' ? `<polyline points="${kmPt(s.tochki)}"/>`
   : s.vid === 'oblast' ? `<polygon points="${kmPt(s.tochki)}"/>`
   : s.tochki.map(([x, y]) => `<circle cx="${Math.round(x * 1000)}" cy="${Math.round(y * kmH)}" r="28"/>`).join('');
-const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src, urovni: pzU }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
+const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src, urovni: pzU }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length, kogda: por.punkty.map((p) => p.kogda) }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
 // Механики страницы — только те, что заданы в карточке дня, в порядке реестра
 const mehAkt = meh ? mehaniki.filter((m) => meh[m.pole]) : [];
 const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || s('iskShtorkaKicker'), title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
@@ -434,7 +435,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <h2>{por.h2}</h2>
   {por.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={por.lead} /></p>}
   <p class="por-podskazka" style="color:var(--muted);font-size:14px">{s('iskPoryadokPodskazka')}</p>
-  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={porT(p.t)} /></span></button>{d.stavka && nazyvaetOtvet(p.t, d.stavka) && <Fragment set:html={stavkaPlashka(lang.code, true)} />}</li>)}</ol>
+  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-t"><Fragment set:html={porT(p.t)} /></span></button>{d.stavka && nazyvaetOtvet(p.t, d.stavka) && <Fragment set:html={stavkaPlashka(lang.code, true)} />}</li>)}</ol>
   <button class="btn gold" id="por-proverit" type="button">{s('iskProveritPoryadok')}</button>
   <p id="por-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
@@ -449,7 +450,6 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <svg viewBox={`0 0 1000 ${kmH}`} preserveAspectRatio="none" aria-hidden="true">{km.sloi.map((s, i) => <g class={`km-g km-${s.vid}`} data-sloy={i}><Fragment set:html={kmSvg(s)} /></g>)}</svg>
   </div>
   <div class="km-teksty" aria-live="polite">{km.sloi.map((s, i) => <p class="km-t" id={`km-t-${i}`} data-sloy={i}><b>{s.n}.</b> <Fragment set:html={s.t} /></p>)}</div>
-  <p id="km-itog" role="status" style="color:var(--gold)" hidden>{s('iskSloiOtkryty')}</p>
 </div></section>)}
 {shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
 {sr && (<section class="block" id="sravnenie"><div class="wrap">
