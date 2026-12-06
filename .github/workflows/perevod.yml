@@ -276,6 +276,8 @@ jobs:
           git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')"
           # ручной пуск на ветке дня (Р1042): перевод — коммитом в ту же ветку, заявки в main нет
           if [ "$GITHUB_REF_NAME" != main ]; then
+            # Р1107: пока шёл перевод, в ветку дня могли прийти коммиты — без rebase пуш отклонён и перевод теряется
+            git pull -q --rebase origin "$GITHUB_REF_NAME"
             git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"
             echo "- переводы — коммитом в ветку $GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi

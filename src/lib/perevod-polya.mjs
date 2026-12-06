@@ -101,9 +101,9 @@ export function kuski(tekst, spisok = []) {
 // русское слово, оставшееся в переводе как в подлиннике (автор «О. С. Щенникова», название статьи), — не брак.
 const BIBLIOGRAFIYA = /(?:^|\.)(?:sources\.\d+\.title|udary\.\d+\.stranica)$/;
 /** Дословные куски строки k для проверки перевода на кириллицу: шифры, ne_perevodit, теги — и в библиографии слова подлинника.
- *  Длинные первыми: кусок «"» иначе ломает тег. */
-export function doslovnye(ru, k, spisok = []) {
+ *  Длинные первыми: кусок «"» иначе ломает тег. bibliografiya=false — без слов подлинника: для прохода латиницы, Р1107. */
+export function doslovnye(ru, k, spisok = [], bibliografiya = true) {
   const out = kuski(ru, spisok).filter((c) => !c.p && c.t).map((c) => c.t);
-  if (BIBLIOGRAFIYA.test(k)) out.push(...(ru.match(/[а-яё][а-яё-]*/giu) ?? []));
+  if (bibliografiya && BIBLIOGRAFIYA.test(k)) out.push(...(ru.match(/[а-яё][а-яё-]*/giu) ?? []));
   return [...new Set(out)].sort((a, b) => b.length - a.length);
 }

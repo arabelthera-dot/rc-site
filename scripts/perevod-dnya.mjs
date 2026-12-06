@@ -165,7 +165,8 @@ const staroeX = new Map(dni.map((x) => [x, new Set(ustarevshie(x.fayl).map((u) =
 if (!PROVERKA || LATINICA) for (const x of dni) for (const code of KODY.filter((c) => !(c in RUSSKIE))) {
   for (const [k, t] of Object.entries(x.fayl[code] ?? {})) {
     if (!(k in x.fayl.ru) || staroeX.get(x).has(`${code} ${k}`)) continue;
-    const l = latinizirovat(t, doslovnye(x.fayl.ru[k], k, x.ne), x.fayl.ru[k]);
+    // Р1107: название источника, переведённое не целиком («Qalereyası · И. М. Прянишников»), — имя латиницей; целиком на языке подлинника — как есть
+    const l = t === x.fayl.ru[k] ? t : latinizirovat(t, doslovnye(x.fayl.ru[k], k, x.ne, false), x.fayl.ru[k]);
     if (l !== t) { zapisatPerevod(x.fayl, code, k, l); x.sdelano.add(code); x.latinicey = (x.latinicey ?? 0) + 1; }
   }
 }
