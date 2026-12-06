@@ -2,7 +2,7 @@
  * «Судьба героя» — кто изображён и что с ним было потом; карточки открываются по одной, точка героя — на холсте зума.
  * Общее (RC_MEH, $, award, строки) — obshchee.js; номер механики — src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs). */
 (function () {
-  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s;
+  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, itog = H.itog, s = H.s;
 
   /* ─ Судьба героя ─ без скрипта видны все карточки; со скриптом — первая, остальные по кнопке «Что было потом» */
   var SB = M.sudba, sbBox = $('sudba');
@@ -11,7 +11,7 @@
     var vseOtkryty = function () {
       var ok = true;
       paneli.forEach(function (p) { if (p.querySelector('.sudba-k[hidden]')) ok = false; });
-      if (ok) dat(['sudba', 5]);
+      if (ok) { dat(['sudba', 5]); itog('sudba', true, 'sudba'); }
     };
     paneli.forEach(function (p) {
       var kk = p.querySelectorAll('.sudba-k'), btn = p.querySelector('.sudba-dalshe'), n = 1;
