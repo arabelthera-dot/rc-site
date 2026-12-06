@@ -97,8 +97,9 @@ function ostanovki(muzei, den, nachala) {
 
 function spisok() {
   // новые сначала: «дата тег» по строке
-  const tegi = gh('api', '--paginate', `repos/${ROLIK}/releases?per_page=100`, '-q', '.[] | select((.tag_name | startswith("vypusk-")) and (.prerelease | not)) | "\\(.created_at) \\(.tag_name)"')
-    .split('\n').filter(Boolean).sort().reverse().map((s) => s.split(' ')[1]);
+  const stroki = gh('api', '--paginate', `repos/${ROLIK}/releases?per_page=100`, '-q', '.[] | select((.tag_name | startswith("vypusk-")) and (.prerelease | not)) | "\\(.created_at) \\(.tag_name)"')
+    .split('\n').filter(Boolean).sort().reverse().map((s) => s.split(' '));
+  const tegi = stroki.map((s) => s[1]), sozdan = new Map(stroki.map(([d, t]) => [t, Date.parse(d)]));
   // все заявки выпусков одним запросом: тег взят, если он в имени ветки или в ссылке тела заявки
   const zayavki = JSON.parse(gh('pr', 'list', '-R', SAIT, '--state', 'all', '-L', '2000', '--search', 'head:avto/rolik-', '--json', 'headRefName,state,body,isCrossRepository'))
     .filter((z) => z.headRefName.startsWith('avto/rolik-') && !z.isCrossRepository)
@@ -122,6 +123,11 @@ function spisok() {
     dni.get(den).tegi.push(teg);
   }
   for (const { vetka: v, tegi: t } of dni.values()) console.log(`${v} ${t.join(' ')}`);
+  // Р1035 п.15: выпуск без заявки дольше часа — машина его уже пропускала (расписание раз в час) — в сводку прогона
+  const zastryal = [...dni.values()].flatMap((d) => d.tegi).filter((t) => Date.now() - sozdan.get(t) > 3600e3);
+  for (const t of zastryal) console.error(`::warning::выпуск ${t} без заявки ${Math.floor((Date.now() - sozdan.get(t)) / 3600e3)} ч`);
+  if (zastryal.length && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    `### Выпуски без заявки дольше часа: ${zastryal.length}\n${zastryal.map((t) => `- https://github.com/${ROLIK}/releases/tag/${t}`).join('\n')}\n`);
 }
 
 function primenit(teg) {
