@@ -263,7 +263,7 @@ jobs:
     # Пока окружение без правил — поведение прежнее.
     environment: msk-new
     # 40, а не 20 (r790): первая выкладка после закрытия везёт всё слитое с 13.11 разом; обычная с --checksum — минуты.
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: read
     outputs:
@@ -307,7 +307,7 @@ jobs:
     needs: build
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: write
     env:
@@ -437,12 +437,14 @@ jobs:
     if: needs.msk.outputs.est == 'true' && vars.RU_MOST == ''
     # Свой исполнитель в России при RC_RUNNER_RF = '1' (r790, см. задачу msk): из облака закрытый сервер не открыть.
     runs-on: ${{ vars.RC_RUNNER_RF == '1' && fromJSON('["self-hosted","rf"]') || 'ubuntu-24.04' }}
-    # 40, а не 15: до 20 минут — ожидание забора сборки сервером, остальное — проверка.
-    timeout-minutes: 40
+    # 50: до 20 минут — ожидание забора сборки сервером, до 25 — шаг 390 (с Р1078 — и дни всех музеев), остальное — дни.
+    timeout-minutes: 50
     # zabrano — сервер забрал именно эту сборку (шаг «ждём забора»): по нему IndexNow зовёт поисковик на новую страницу,
     # даже если дальше сверка дней нашла брак. Выход задачи вычисляется и при красной задаче (docs.github.com, jobs.<id>.outputs).
     outputs:
       zabrano: ${{ steps.zabor.outcome == 'success' }}
+      # красное шага 390 строками «страница · пункт» — его шлёт в Telegram задача trevoga (Р1078)
+      krasnoe390: ${{ steps.krasnoe390.outputs.spisok }}
     permissions:
       actions: read
       contents: read
@@ -513,38 +515,28 @@ jobs:
         run: npx --no-install playwright test -c playwright.config.mjs dni.spec.mjs
       # Дни искусства на телефоне 390 px (Р1027, «да» Сергея — исключение из заморозки Р783): шапка, #rc-naverh, меню ≡,
       # флаги = языки с _gotovo, галерея лентой ≥ 8, светлые полосы — tests/smoke/iskusstvo-390.spec.mjs; там же (О7, Р1070)
-      # шапка всех видов страниц по живой карте сайта: «Русская цивилизация», меню разделов, «↑ Наверх». Проверка запрещающая
-      # (Р1070): красное роняет zhivoy и идёт в Telegram (шаг ниже). Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
-      - name: дни искусства и шапка всех страниц на 390 px
+      # шапка всех видов страниц по живой карте сайта и по 3 январских дня каждого из 12 музеев с днями (Р1078):
+      # «Русская цивилизация», меню разделов, «↑ Наверх». Проверка запрещающая (Р1070, без continue-on-error с #2242):
+      # красное роняет zhivoy и уходит в Telegram задачей trevoga. Отчёт — списком в журнале (html-отчёт dni.spec не затирается).
+      - name: дни искусства, дни всех музеев и шапка всех страниц на 390 px
         id: p390
         if: always() && steps.zabor.outcome == 'success'
-        timeout-minutes: 15
+        timeout-minutes: 25
         working-directory: tests/smoke
         env:
           SMOKE_KRASNOE: ${{ github.workspace }}/krasnoe-390
         run: npx --no-install playwright test -c playwright.config.mjs iskusstvo-390.spec.mjs --reporter=list
-      # Тревога (образец — шаг «тревога в Telegram» задачи msk, тот же бот и чат): строка на каждое красное «день · пункт».
-      - name: тревога 390 в Telegram
+      # Красное 390 — в сводку прогона и выходом задачи в trevoga (Р1078): прежде шаг сам слал в Telegram секретами
+      # репозитория, а их там нет (бот — только в окружении kanaly) — «::notice::спит», и красное никуда не уходило.
+      - name: красное 390 — в сводку и тревогу
+        id: krasnoe390
         if: always() && steps.p390.outcome == 'failure'
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
-          ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           krasnoe=$(cat krasnoe-390/*.txt 2>/dev/null | sort || true)
-          [ -n "$krasnoe" ] || krasnoe="проверка не дошла до пунктов — см. журнал шага «дни искусства на 390 px»"
-          { echo "### ❌ Дни искусства на 390 px — красное"; echo '```'; echo "$krasnoe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$krasnoe" ] || krasnoe="проверка не дошла до пунктов — см. журнал шага «… на 390 px»"
+          { echo "### ❌ Живой сайт на 390 px — красное"; echo '```'; echo "$krasnoe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           # sendMessage — до 4096 знаков: список режется, полный — в сводке прогона
-          tekst=$(printf 'Живой сайт, дни искусства на 390 px — красное (%s):\n%s\n%s' "$(printf '%s\n' "$krasnoe" | wc -l)" "$(printf '%s' "$krasnoe" | head -c 3500)" "$ZAPUSK")
-          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
-            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
-            exit 0
-          fi
-          kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
-              "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
-              --data-urlencode "text=${tekst}" || true)
-          echo "Telegram: код $kod"
+          { echo "spisok<<KONEC_390"; printf '%s\n' "$krasnoe" | head -c 3000; echo; echo "KONEC_390"; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
@@ -579,11 +571,16 @@ jobs:
   # execution»). Откат — убрать задачу.
   # Р1027 (05.12.2026): ещё deploy (Pages) и запасной путь mp3 (build.outputs.mp3_zapas) — сайт выложен, но гиды не в
   # хранилище, это тоже сообщение, не строка в журнале.
+  # Р1078 (06.12.2026): «спит» — корень: секретов TG_BOT_TOKEN и TG_STOROZH_CHAT в репозитории нет, бот лежит только в
+  # окружении kanaly (kanaly.yml). Задача берёт секреты оттуда (environment — docs.github.com, «Using environments for
+  # deployment»: секреты окружения видны только задаче, которая на него ссылается; правил защиты у kanaly нет, прогон
+  # не ждёт одобрения). Красное 390 из zhivoy — в том же сообщении списком «страница · пункт».
   trevoga:
     needs: [build, deploy, paket, zhivoy]
     if: failure() || needs.build.outputs.mp3_zapas == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 2
+    environment: kanaly
     permissions: {}
     steps:
       - name: тревога в Telegram
@@ -593,17 +590,21 @@ jobs:
           ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           ITOG: "сборка ${{ needs.build.result }}, Pages ${{ needs.deploy.result }}, пакет ${{ needs.paket.result }}, живая проверка ${{ needs.zhivoy.result }}"
           MP3_ZAPAS: ${{ needs.build.outputs.mp3_zapas }}
+          KRASNOE_390: ${{ needs.zhivoy.outputs.krasnoe390 }}
         run: |
           tekst="Выкладка russian-civilization.ru не прошла ($ITOG), сайт в России может быть старым или с браком: $ZAPUSK"
           if [ "$MP3_ZAPAS" = 1 ]; then
             tekst="$tekst. mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём"
             echo "$ITOG" | grep -q -E 'failure|cancelled' || tekst="Выкладка russian-civilization.ru прошла ($ITOG), но mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём: $ZAPUSK"
           fi
+          [ -z "$KRASNOE_390" ] || tekst=$(printf '%s\n\nНа 390 px красное (%s):\n%s' "$tekst" "$(printf '%s\n' "$KRASNOE_390" | grep -c .)" "$KRASNOE_390")
           # Недоставленная тревога — красная задача, не строка notice (Р1027, 05.12.2026): секретов TG_BOT_TOKEN и
           # TG_STOROZH_CHAT в репозитории нет (бот — только в окружении kanaly), и 47481273076 «спал» при красном zhivoy.
           # Красный прогон хотя бы уходит письмом GitHub о сбое и виден в списке прогонов.
-          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
-            echo "::error::тревога не доставлена: нет секрета TG_BOT_TOKEN / TG_STOROZH_CHAT — $tekst"
+          # С Р1078 секреты берутся из окружения kanaly (бот там есть); каких нет — пишется по имени.
+          net=""; [ -n "${TG_BOT_TOKEN:-}" ] || net="$net TG_BOT_TOKEN"; [ -n "${TG_STOROZH_CHAT:-}" ] || net="$net TG_STOROZH_CHAT"
+          if [ -n "$net" ]; then
+            echo "::error::тревога не доставлена: в окружении kanaly и в репозитории нет секрета:$net — $tekst"
             exit 1
           fi
           kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
