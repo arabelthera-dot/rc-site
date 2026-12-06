@@ -50,6 +50,7 @@ jobs:
           PROBA: ${{ github.event_name == 'workflow_dispatch' && inputs.proba }}
           SROK_DNEY: ${{ vars.SROK_DNEY || '14' }}
           SVEZHEST_MIN: ${{ vars.SVEZHEST_MIN || '30' }}
+          VYKLADKA_POROG: ${{ vars.VYKLADKA_POROG || '1' }}
           MAIN_SHA: ${{ github.ref == 'refs/heads/main' && github.sha || '' }}
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/storozh/storozh.sh
