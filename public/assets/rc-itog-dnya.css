@@ -1,0 +1,13 @@
+/* Карточка-итог дня (public/assets/rc-itog-dnya.js) — в блоке «Итог дня» шаблона DenIskusstvo; квадраты — вёрстка, не картинка (Р18). */
+.itd{margin-top:18px;padding:16px 18px;border:1px solid var(--line,rgba(0,0,0,.15));border-radius:14px;background:var(--card,rgba(255,255,255,.04));max-width:520px}
+.itd-zag{font-weight:700;margin-bottom:8px}
+.itd-igry{list-style:none;margin:0;padding:0}
+.itd-igry li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line,rgba(0,0,0,.12))}
+.itd-t{min-width:0;overflow-wrap:anywhere}
+.itd-kv{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.itd-kv i{width:16px;height:16px;border-radius:3px;background:var(--muted,#999);opacity:.35}
+.itd-kv i.on{background:var(--gold,#c9a227);opacity:1}
+.itd-ball{font-weight:700;margin:10px 0}
+.itd-knopki{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.itd-st{color:var(--muted);font-size:.92em;overflow-wrap:anywhere}
+.itd-pomnit{color:var(--muted);font-size:.88em;margin:10px 0 0}
