@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   zamer:
-    if: github.event_name == 'workflow_dispatch' || vars.MEDIA_DOSTUP != '0'
+    if: github.event_name == 'workflow_dispatch' || (vars.MEDIA_DOSTUP || '1') != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

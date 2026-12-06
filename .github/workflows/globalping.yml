@@ -2,7 +2,7 @@
 # Турции, ЕС и США через бесплатный открытый API Globalping (scripts/globalping.mjs, без ключа и аккаунта).
 # Отчёт — в журнал прогона (Summary) и файлом-приложением; не открылось хоть откуда — карточка (issue) «globalping», одна открытая.
 # Пять вопросов: задевает — ничего, только читает сайт; нужно — github.token (issues: write); без нужного — красный прогон
-# без карточки; проверка — ручной пуск workflow_dispatch; откат — удалить файл или переменная GLOBALPING = '0' (расписание спит).
+# без карточки; проверка — ручной пуск workflow_dispatch; откат — удалить файл или переменная GLOBALPING = '0' (расписание спит; не задана — работает).
 name: globalping
 on:
   schedule:
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   zamer:
-    if: github.event_name == 'workflow_dispatch' || vars.GLOBALPING != '0'
+    if: github.event_name == 'workflow_dispatch' || (vars.GLOBALPING || '1') != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
