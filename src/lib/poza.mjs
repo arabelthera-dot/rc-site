@@ -1,0 +1,20 @@
+// «Живая картина» — повторите позу героя (перечень п.18; образец — вызов Getty Museum Challenge, 2020:
+// https://www.getty.edu/news/getty-artworks-recreated-with-household-items-by-creative-geniuses-around-the-world/).
+// Посетитель повторяет позу героя картины тем, что есть дома, и снимает себя: картина просвечивает поверх камеры,
+// чтобы встать так же; снимок кладётся рядом с картиной и сохраняется на этот телефон. Сервера нет, снимок никуда не уходит.
+// Своего поля в карточке нет: картина — oblozhka.src (нет — zum.src). Надписей на снимке нет (Р18): подписи — вёрсткой.
+// Обкатывается на образцах (Р1102): только дни DNI; остальные дни — без блока, байт в байт как раньше.
+// Флаг PUBLIC_POZA=0 выключает блок на всех днях (откат без правки кода).
+// Игра — public/assets/iskusstvo-poza.js, вид — public/assets/iskusstvo-poza.css.
+
+const DNI = { iskusstvo: ['01-10', '01-11', '01-12'] };
+
+export const pozaOn = (env = process.env) => env.PUBLIC_POZA !== '0';
+
+/** Картина для «Живой картины» или null: { src, w, h, imya }. */
+export function pozaDnya(d, env = process.env) {
+  if (!pozaOn(env) || !DNI[d.muzei]?.includes(d.key)) return null;
+  const k = d.oblozhka?.src ? d.oblozhka : d.zum;
+  if (!k?.src || !k.width || !k.height) return null;
+  return { src: k.src, w: k.width, h: k.height, imya: `zhivaya-kartina-${d.key}.jpg` };
+}

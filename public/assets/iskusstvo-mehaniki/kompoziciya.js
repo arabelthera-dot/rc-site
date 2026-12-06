@@ -2,9 +2,10 @@
  * «Композиция» — схема поверх полотна: слои (линии, центр, рама) включаются кнопкой, тапом по схеме, стрелками ←/→.
  * Общее (RC_MEH, $, award, строки) — obshchee.js; номер механики — src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs). */
 (function () {
-  var H = window.RC_MEHI, M = H.M, $ = H.$, dat = H.dat, s = H.s;
+  var H = window.RC_MEHI, M = H.M, $ = H.$, itog = H.itog;
 
-  /* ─ Композиция ─ без скрипта видны все слои и все пояснения; со скриптом — по одному слою */
+  /* ─ Композиция ─ без скрипта видны все слои и все пояснения; со скриптом — по одному слою.
+   * Баллов нет: открыть слой — не ответ (обр. список п.32, Р1110); все слои открыты — отметка в «Моей картине дня» (Р1103) */
   var KM = M.kompoziciya, km = $('kompoziciya');
   if (KM && km) {
     km.classList.add('km-js');
@@ -13,7 +14,7 @@
       kb2[i].setAttribute('aria-pressed', vkl ? 'true' : 'false');
       kg[i].classList.toggle('on', vkl); kt[i].classList.toggle('on', vkl);
       if (vkl) videl[i] = 1;
-      if (!dano && Object.keys(videl).length === KM.n) { dano = true; dat(['kompoziciya', 5]); $('km-itog').hidden = false; }
+      if (!dano && Object.keys(videl).length === KM.n) { dano = true; itog('kompoziciya', true, 'kompoziciya'); }
     };
     kb2.forEach(function (b, i) {
       b.addEventListener('click', function () { pokazSloy(i, b.getAttribute('aria-pressed') !== 'true'); });

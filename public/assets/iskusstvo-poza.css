@@ -1,0 +1,19 @@
+/* «Живая картина» — повторите позу героя (перечень п.18) — DenIskusstvo, блок #poza, скрипт iskusstvo-poza.js */
+.pz-kartina{display:block;max-width:420px;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:14px 0 12px}
+#poza[data-sost="kamera"] .pz-kartina,#poza[data-sost="gotovo"] .pz-kartina{display:none}
+.pz-scena{position:relative;max-width:520px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1b1712;margin:14px 0 12px}
+.pz-scena video,.pz-scena img{position:absolute;inset:0;width:100%;height:100%}
+.pz-scena video{object-fit:cover}
+.pz-scena video.zerkalo{transform:scaleX(-1)}
+.pz-scena img{object-fit:fill;pointer-events:none}
+.pz-schet{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 96px var(--shrift-inter-sans-serif,system-ui,sans-serif);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pz-schet[hidden],.pz-scena[hidden],#pz-ryadom[hidden],#poza [hidden]{display:none}
+#pz-ryadom{display:block;max-width:720px;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:14px 0 12px}
+.pz-upr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px;color:var(--muted);font-size:14px}
+.pz-upr input[type=range]{width:160px;accent-color:var(--gold)}
+.pz-knopki{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pz-knopki .btn{font-size:14px;padding:10px 16px}
+.pz-knopki .btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.pz-knopki label.btn{cursor:pointer}
+.pz-knopki input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+#pz-status{color:var(--muted);font-size:14px;margin-top:10px}

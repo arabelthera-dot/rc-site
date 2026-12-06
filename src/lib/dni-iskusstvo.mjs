@@ -35,9 +35,10 @@ export function galereyaHudozhnika(d) {
 export const skhemaIskusstvo = z.object({
   ...obshchiePolya(BLOKI_ISKUSSTVO),
   igra: z.object({ imya: z.string().regex(/^[a-z0-9-]+$/).optional(), kicker: str.optional(), h2: str.optional(), lead: str.optional() }).optional(),
-  zum: z.object({ src: z.string(), width: z.number(), height: z.number(), kicker: str.optional(), h2: str.optional(), intro: str.optional(), sparks: z.array(z.object({ x: z.number(), y: z.number(), t: z.string(), d: z.string() })).optional(),
+  zum: z.object({ src: z.string(), width: z.number(), height: z.number(), kicker: str.optional(), h2: str.optional(), intro: str.optional(), sparks: z.array(z.object({ x: z.number(), y: z.number(), t: z.string(), d: z.string(), tema: str.optional() })).optional(),
+    // tema — мотив точки для сквозной «Охоты за мотивом» (п.29, src/lib/ohota-motiv.mjs): одинаковая тема связывает дни
     // M-16 «Найди деталь» (Р889 ярус 1): цели на холсте зума, x/y — доли ширины/высоты; d — пояснение после находки
-    detali: z.object({ sekund: z.number().int().min(20).max(180).default(60), celi: z.array(z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1), n: z.string(), d: str.optional() })).min(2).max(6) }).optional() }).optional(),
+    detali: z.object({ sekund: z.number().int().min(20).max(180).default(60), celi: z.array(z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1), n: z.string(), d: str.optional(), tema: str.optional() })).min(2).max(6) }).optional() }).optional(),
   // M-130 «Собери пазл картины»: холст зума режется на setka×setka; собрал — открывается деталь (t/d)
   pazl: z.object({ setka: z.number().int().min(3).max(5).default(3), kicker: str.optional(), h2: str, lead: str.optional(), t: str, d: str }).optional(),
   // M-30 «Ставка до ответа»: вопрос — до рассказа, сверка — после него

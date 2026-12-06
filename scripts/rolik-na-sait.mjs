@@ -17,6 +17,7 @@
 // Остановки гида (r833): новый mp3 — новые начала абзацев (abzacy в vypusk.json от audiogid.yml); primenit ставит их
 //   в audioguide.stops[].t и mark дня src/content/dni-shablon/<музей>/<ММ-ДД>.yaml, остановка i — абзац i. Остановок не столько,
 //   сколько абзацев, или старый выпуск без abzacy — остановки как были, предупреждение в выводе. Заголовки остановок не трогает.
+//   Гид на языке перевода — день «ММ-ДД-<код>» (r1109): остановки в src/data/audiogid-yazyki/<код>/<музей>/<день>.yaml.
 //   Разово по готовым начала: node scripts/rolik-na-sait.mjs ostanovki <музей> <ММ-ДД> <начало,начало,…>
 import fs from 'node:fs';
 import path from 'node:path';
@@ -74,8 +75,11 @@ function denVypuska(m) {
 const metka = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 // Остановки гида дня — по началам абзацев в mp3, с; строки yaml правятся на месте (кавычки и вид записи — как были).
 function ostanovki(muzei, den, nachala) {
-  const f = path.join(KOREN, 'src/content/dni-shablon', muzei, `${den}.yaml`);
-  if (!IMYA.test(muzei) || !/^\d\d-\d\d$/.test(den) || !fs.existsSync(f)) return `::warning::${muzei}/${den}: нет src/content/dni-shablon/${muzei}/${den}.yaml — остановки гида не пересчитаны`;
+  // гид на языке перевода (r1109, scripts/audiogid-yazyki.mjs) — день «ММ-ДД-<код>», остановки в его yaml, не в русской карточке
+  const yaz = /^\d\d-\d\d-([a-z]{2,3}(?:-[A-Za-z]+)?)$/.exec(den);
+  const otn = yaz ? `src/data/audiogid-yazyki/${yaz[1]}/${muzei}/${den}.yaml` : `src/content/dni-shablon/${muzei}/${den}.yaml`;
+  const f = path.join(KOREN, otn);
+  if (!IMYA.test(muzei) || !(yaz || /^\d\d-\d\d$/.test(den)) || !fs.existsSync(f)) return `::warning::${muzei}/${den}: нет ${otn} — остановки гида не пересчитаны`;
   const stroki = fs.readFileSync(f, 'utf8').split('\n'), otstup = (x) => x.length - x.trimStart().length;
   const ag = stroki.findIndex((x) => /^audioguide:\s*$/.test(x));
   const st = stroki.findIndex((x, i) => i > ag && ag >= 0 && /^\s+stops:\s*$/.test(x));

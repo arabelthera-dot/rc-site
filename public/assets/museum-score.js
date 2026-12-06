@@ -141,13 +141,15 @@
       try { localStorage.setItem(kluch, JSON.stringify(hran)); } catch (e) {}
     }
     render();
+    document.dispatchEvent(new CustomEvent('rc-schet', { detail: { k: key } }));  // карточка-итог дня (rc-itog-dnya.js)
   };
 
   window.museumScore = {
     value: value,                          // 0–100, то, что видит посетитель
     raw: function () { return raw; },      // сырые очки страницы
     max: function () { return max; },
-    rank: function () { return rank(value()); }
+    rank: function () { return rank(value()); },
+    est: function (k) { return !!earned[k]; }  // награда набрана (в том числе до перезагрузки, pomnit)
   };
 
   function init() { setDenominator(); render(); }

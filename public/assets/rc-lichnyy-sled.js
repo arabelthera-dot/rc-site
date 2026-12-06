@@ -147,7 +147,8 @@
 
   /* ─ п.25 «Моя картина дня» после игры ─ */
   var IGRY = { detali: ['Все детали найдены', 'Детали в этот раз не нашлись'], pazl: ['Пазл собран', ''], stavka: ['Ставка сыграла', 'Ставка не сыграла'],
-    poryadok: ['Всё по порядку', ''], sravnenie: ['Сравнение угадано', 'Сравнение не угадано'] };
+    poryadok: ['Всё по порядку', ''], sravnenie: ['Сравнение угадано', 'Сравнение не угадано'],
+    kompoziciya: ['Композиция разобрана', ''], sudba: ['Судьба героя прочитана', ''] };
   function kopirovat(s) {
     if (navigator.clipboard && w.isSecureContext) return navigator.clipboard.writeText(s);
     return Promise.reject();
