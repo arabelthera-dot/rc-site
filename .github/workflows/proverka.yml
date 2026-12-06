@@ -148,6 +148,11 @@ jobs:
       - name: proverki-kachestva — лицензии у всех музеев, повторы на данных изобретений
         timeout-minutes: 1
         run: node tests/proverki-kachestva.mjs
+      # Запас утверждённых карточек (Р975 п.25): дней подряд после последнего собранного — в сводку прогона, цель 14–21.
+      # Только отчёт, заявку не держит; красное — только если сломан сам счёт. Откат — удалить этот шаг.
+      - name: zapas-kartochek — запас утверждённых карточек вперёд
+        timeout-minutes: 1
+        run: node tests/zapas-kartochek.mjs && node tools/zapas-kartochek.mjs
       # Флаг «скрыт до „да“ Сергея» (Р1032 п.7, src/lib/vyhod.mjs): скрытый день на живой сборке не выходит, здесь — выходит.
       - name: skryt_do_da — пробы флага дня
         timeout-minutes: 1
