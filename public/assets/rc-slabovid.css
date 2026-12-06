@@ -162,9 +162,12 @@ html.rc-slabovid[data-rc-sv-color="b"],html.rc-slabovid[data-rc-sv-color="b"] bo
 html.rc-slabovid[data-rc-sv-color="b"] body,html.rc-slabovid[data-rc-sv-color="b"] body *{color:var(--cvet-ffffff)!important;-webkit-text-fill-color:var(--cvet-ffffff)!important;border-color:var(--cvet-ffffff)!important}
 html.rc-slabovid[data-rc-sv-color="b"] body :is(a,a *){color:var(--cvet-ffeb3b)!important;-webkit-text-fill-color:var(--cvet-ffeb3b)!important}
 html.rc-slabovid[data-rc-sv-color="b"] body :is(button,.btn,.gbtn,.sharebtn,.cta){background:var(--cvet-000000)!important}
+/* Р1103: белый фон шапки картины (выше) — в цветовых схемах свой; иначе жёлтая ссылка «карточка» в подписи на белом (01-10, контраст 1:1) */
+html.rc-slabovid[data-rc-sv-color="b"] body :is(.hero,.hero-lead,.hero-copy,.hero-under,.mh-cover,.mh-title,.p-hero,.scene-caption) :is(h1,h2,h3,p,figcaption,blockquote,small,.inner,.museum,.who,.eyebrow,.chip,.hook,.down,.b1,.scene-cap,.scene-hint){background-color:var(--cvet-000000)!important}
 html.rc-slabovid[data-rc-sv-color="g"],html.rc-slabovid[data-rc-sv-color="g"] body,html.rc-slabovid[data-rc-sv-color="g"] body :is(nav,header,footer,dialog,[role=dialog],.rc-sitebar,.rc-sub,.rc-cookie,.sharerow,#rc-sv-panel){background-color:var(--cvet-9dd1ff)!important}
 html.rc-slabovid[data-rc-sv-color="g"] body,html.rc-slabovid[data-rc-sv-color="g"] body *{color:var(--cvet-063462)!important;-webkit-text-fill-color:var(--cvet-063462)!important;border-color:var(--cvet-063462)!important}
 html.rc-slabovid[data-rc-sv-color="g"] body :is(button,.btn,.gbtn,.sharebtn,.cta){background:var(--cvet-9dd1ff)!important}
+html.rc-slabovid[data-rc-sv-color="g"] body :is(.hero,.hero-lead,.hero-copy,.hero-under,.mh-cover,.mh-title,.p-hero,.scene-caption) :is(h1,h2,h3,p,figcaption,blockquote,small,.inner,.museum,.who,.eyebrow,.chip,.hook,.down,.b1,.scene-cap,.scene-hint){background-color:var(--cvet-9dd1ff)!important}
 /* блок «Поддержать» держит белый фон и в тёмных схемах — иначе жёлтые ссылки «Б/Ч» на белом (axe, 30.11): фон и цвет — по схеме */
 html.rc-slabovid[data-rc-sv-color="b"] body .support :is(#rc-sv-x,.sup-l,p,b,a){background:var(--cvet-000000)!important;color:var(--cvet-ffffff)!important;-webkit-text-fill-color:var(--cvet-ffffff)!important}
 html.rc-slabovid[data-rc-sv-color="b"] body .support :is(#rc-sv-x,a,a *){color:var(--cvet-ffeb3b)!important;-webkit-text-fill-color:var(--cvet-ffeb3b)!important}
