@@ -84,6 +84,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read  # дни в открытых заявках перевода — не брать второй раз (О2)
+      actions: read  # дни, которые сейчас переводит другой прогон perevod.yml, — тоже (О2, Р1100)
     outputs:
       fayly: ${{ steps.plan.outputs.fayly }}
       gruppy: ${{ steps.plan.outputs.gruppy }}
@@ -114,6 +115,15 @@ jobs:
             KROME=$(gh pr list --state open --limit 100 --json headRefName,files \
               -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .files[].path' \
               | sed -n 's#^src/data/perevod/ru/\(.*\)\.json$#\1#p' | tr '\n' ' ')
+            # и дни, которые переводит идущий или ждущий прогон perevod.yml: строка «v-rabote:» (или FAYLY ручного пуска) в его plan.
+            # Без этого догон брал те же карточки, что ручной прогон рядом (06.12: изобретения 01-01, 01-04 — дважды по 3 часа).
+            for r in $(gh run list -w perevod.yml --limit 30 --json databaseId,status -q '.[] | select(.status != "completed") | .databaseId'); do
+              [ "$r" = "$GITHUB_RUN_ID" ] && continue
+              for j in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/jobs" -q '.jobs[] | select(.name == "plan" and .conclusion == "success") | .id'); do
+                KROME="$KROME$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$j/logs" | grep -E 'v-rabote: |FAYLY: ' \
+                  | grep -o 'dni-shablon/[a-z-]*/[0-9][0-9]-[0-9][0-9]\.yaml' | sed 's#dni-shablon/\(.*\)/\(.*\)\.yaml#\1-\2#' | tr '\n' ' ')"
+              done
+            done
             FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
             # сколько карточек долга останется после этого прогона — sdat запускает следующий прогон (цепочка, О2)
             echo "ostatok=$(( $(node scripts/perevod-dolg.mjs --krome="$KROME" | wc -w) - $(echo $FAYLY | wc -w) ))" >> "$GITHUB_OUTPUT"
@@ -128,6 +138,7 @@ jobs:
             done
           fi
           echo "fayly=$FAYLY" >> "$GITHUB_OUTPUT"
+          echo "v-rabote: $FAYLY"  # по этой строке догон в соседнем прогоне не берёт те же карточки
           [ -n "${FAYLY// }" ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
           echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));console.log(JSON.stringify(g))")" >> "$GITHUB_OUTPUT"
   perevesti:
@@ -303,6 +314,11 @@ jobs:
           if [ "$DOLG" = true ] && [ "$RC_PEREVOD" != 0 ] && [ "${OSTATOK:-0}" -gt 0 ]; then
             gh workflow run perevod.yml --ref main -f dolg=true
             echo "- долг: осталось $OSTATOK карточек — запущен следующий прогон догона" >> "$GITHUB_STEP_SUMMARY"
+          # перевод по слиянию дня тоже толкает догон (Р1100): цепочка остановилась (упала, отменена) — следующее слияние её поднимает,
+          # не ждём расписания (06.12: после #2269 догон не шёл). Долга нет — догон кончится на plan за минуту; идёт — встанет в очередь группы dolg.
+          elif [ "$GITHUB_EVENT_NAME" = push ] && [ "$RC_PEREVOD" != 0 ]; then
+            gh workflow run perevod.yml --ref main -f dolg=true
+            echo "- запущен догон долга перевода" >> "$GITHUB_STEP_SUMMARY"
           fi
           # ждущие проверки заявки — общая часть (Р1035 п.7; Р975 п.4б «три тихих опроса» — в ней): одобрить, пока не пойдут
           bash scripts/odobrit-proverki.sh "$nomer@$(git rev-parse HEAD)"
