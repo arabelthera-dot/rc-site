@@ -6,11 +6,12 @@
 // Как в мире: отдельный адрес на язык с подпапкой и пометками hreflang — Google Search Central «Localized versions».
 import { getCollection } from 'astro:content';
 import DenIskusstvo from '../../../../../layouts/DenIskusstvo.astro';
+import DenIzobreteniya from '../../../../../layouts/DenIzobreteniya.astro';
 import { kartochki } from '../../../../../lib/dni-shablon.mjs';
 import { MUZEI_S_PEREVODOM, putNaYazyke } from '../../../../../lib/yazyki.mjs';
 import { PAPKA_DNYA, chitat } from '../../../../../lib/perevod-papki.mjs';
 
-const SHABLONY_DNYA = { iskusstvo: DenIskusstvo };
+const SHABLONY_DNYA = { iskusstvo: DenIskusstvo, izobreteniya: DenIzobreteniya };
 
 export async function getStaticPaths() {
   const museums = await getCollection('museums');
@@ -30,7 +31,10 @@ export async function getStaticPaths() {
 const { d, m } = Astro.props;
 const { yazyk } = Astro.params;
 const adres = new URL(putNaYazyke(`muzei/${d.muzei}/den/${d.key}/`, yazyk, import.meta.env.BASE_URL), Astro.site).href;
-const den = d.head ? { ...d, head: { ...d.head, canonical: adres, og: d.head.og ? { ...d.head.og, url: adres } : d.head.og } } : d;
+// Язык страницы — в запись дня (Р1035 п.23): длина гида и ролика подписывается на нём (audiogidDnya, rolikRyadom),
+// шаблон дня для этого не правится — он заморожен до эталонных дней (src/lib/shablon-dnya.mjs).
+const sYazykom = { ...d, yazyk, video: d.video && { ...d.video, yazyk } };
+const den = d.head ? { ...sYazykom, head: { ...d.head, canonical: adres, og: d.head.og ? { ...d.head.og, url: adres } : d.head.og } } : sYazykom;
 const ShablonDnya = SHABLONY_DNYA[d.muzei];
 ---
 <ShablonDnya d={den} museum={m} />

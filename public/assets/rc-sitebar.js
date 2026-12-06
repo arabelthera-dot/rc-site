@@ -2,6 +2,27 @@
    Липкие элементы страницы с верхом у края (шапка, #secnav museum-chrome.js, .daynav, прогресс расследования)
    сдвигаются на высоту видимой полосы через --rc-bar-vis, чтобы полоса их не перекрывала. Без зависимостей. */
 (function(){
+  /* «↑ Наверх» (Р1020 п.4, Р1070 — на всех страницах): справа внизу над сердцем «Поддержать», видна ниже одного экрана,
+     гаснет выше половины (запас — не мигает у порога, Р1021). Подпись на языке страницы — data-rc-naverh у полосы
+     (src/lib/sitebar.mjs) или у этого скрипта (главная, Base.astro). Своя кнопка у страницы (#rc-naverh) — не дублируем. */
+  var nv = document.getElementById('rc-naverh'), nvPodpis = document.querySelector('[data-rc-naverh]');
+  if(!nv && nvPodpis){
+    nv = document.createElement('button'); nv.type = 'button'; nv.id = 'rc-naverh';
+    nv.textContent = nvPodpis.getAttribute('data-rc-naverh');
+    nv.setAttribute('aria-label', nv.textContent.replace(/^[↑\s]+/, ''));
+    document.body.appendChild(nv);
+    var tiho = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'), zhdu = 0, vidna = false;
+    var obnovit = function(){ zhdu = 0; var y = window.pageYOffset || 0, h = window.innerHeight || 700;
+      if(!vidna && y > h) vidna = true; else if(vidna && y < h * 0.5) vidna = false;
+      nv.classList.toggle('on', vidna); };
+    var chut = function(){ if(!zhdu) zhdu = requestAnimationFrame(obnovit); };
+    window.addEventListener('scroll', chut, { passive: true }); window.addEventListener('resize', chut); obnovit();
+    nv.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: tiho && tiho.matches ? 'auto' : 'smooth' });
+      var h1 = document.querySelector('h1');
+      if(h1){ if(!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    });
+  }
   var bar = document.querySelector('nav.rc-sitebar');
   if(!bar) return;
   var root = document.documentElement, H = bar.offsetHeight || 52, last = window.pageYOffset || 0, hidden = false;
@@ -9,9 +30,19 @@
     if(h === hidden) return;
     hidden = h;
     bar.classList[h ? 'add' : 'remove']('rc-sb-hidden');
+    if(h) zakryt();
     root.style.setProperty('--rc-bar-vis', h ? '0px' : H + 'px');
   }
   root.style.setProperty('--rc-bar-vis', H + 'px');
+  /* Меню ≡ (Р1024, WAI-ARIA disclosure): закрыть по Esc, по клику мимо и когда полоса прячется */
+  var menyu = bar.querySelector('.rc-sb-menyu details');
+  function zakryt(){ if(menyu && menyu.open) menyu.open = false; }
+  if(menyu){
+    document.addEventListener('click', function(e){ if(!menyu.contains(e.target)) zakryt(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && menyu.open){ zakryt(); menyu.querySelector('summary').focus(); }
+    });
+  }
   window.addEventListener('scroll', function(){
     var y = window.pageYOffset || 0;
     if(y <= H) set(false);

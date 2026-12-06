@@ -10,6 +10,8 @@ import { adres } from '../../scripts/reestr-rolikov.mjs';
 
 const PUB = path.join(process.cwd(), 'public');
 const PAPKA = 'public/video/registry';
+// mp4 лежат в хранилище, не на сайте (Р825): contentUrl — от MEDIA_BASE, как у карты видео (src/integrations/karta-volnami.mjs).
+const MEDIA_BASE = (process.env.MEDIA_BASE || 'https://media.russian-civilization.ru').replace(/\/+$/, '');
 
 // Дата выхода ролика на сайт — первый коммит файла выпуска (один git log на сборку). Мелкий клон или нет git — пусто.
 let daty;
@@ -50,7 +52,7 @@ export function rolikLd({ klyuch, name, description, sayt, oblozhka, stranica, i
   const uploadDate = datyVypuskov().get(klyuch);
   const duration = dlitelnost(h.sec);
   return { '@context': 'https://schema.org', '@type': 'VideoObject', ...(stranica ? { '@id': `${stranica}#rolik` } : {}), name,
-    ...(description ? { description } : {}), thumbnailUrl, ...(uploadDate ? { uploadDate } : {}), contentUrl: abs(h),
+    ...(description ? { description } : {}), thumbnailUrl, ...(uploadDate ? { uploadDate } : {}), contentUrl: `${MEDIA_BASE}/${adres(h, '')}`,
     ...(duration ? { duration } : {}), ...(h.w && h.h ? { width: h.w, height: h.h } : {}), encodingFormat: 'video/mp4', inLanguage };
 }
 

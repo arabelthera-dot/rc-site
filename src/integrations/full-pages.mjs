@@ -15,7 +15,7 @@ import sharp from 'sharp';
 import { metrikaHtml } from '../lib/metrika.mjs';
 import { igrySchetOn, igrySchetHtml } from '../lib/igry-schet.mjs';
 import { privychkaOn, privychkaJs, blokZavtra } from '../lib/privychka.mjs';
-import { hreflangi, stroka, poUmolchaniyu, yazyk, golovaYazyka } from '../lib/yazyki.mjs';
+import { hreflangi, stroka, poUmolchaniyu, yazyk, golovaYazyka, yazyki } from '../lib/yazyki.mjs';
 import { sitebarHtml, sitebarAssets, whenOfKey, podpiskaHtml } from '../lib/sitebar.mjs';
 import { slabovidHeadJs, slabovidButtonHtml, slabovidCssHtml } from '../lib/slabovid.mjs';
 import { failKalendarya } from '../lib/kalendar-dannye.mjs';
@@ -32,6 +32,8 @@ import { blokDrugieMuzei } from '../lib/etot-den.mjs';
 import { temyOn, blokPoTeme } from '../lib/temy.mjs';
 import { REDAKCIYA, LICENZIYA, redakciyaLd, licenziyaHtml, zhurnal, zhurnalHtml } from '../lib/redakciya.mjs';
 import { kartochki } from '../lib/dni-shablon.mjs';
+import { zaVremya, failPublic } from '../lib/den-obshchee.mjs';
+import { mp3Sek } from '../lib/mp3-sek.mjs';
 import { ukorotitTitle } from '../lib/title-vkladki.mjs';
 import { stiliVKlassy, CELI_CSS } from '../lib/svoi-stili.mjs';
 import { vyshel } from '../lib/vyhod.mjs';
@@ -129,7 +131,98 @@ function checkSitebars(root, base) {
       else if (decode(m[1]) !== title) bad.push(`${name} — название музея «${decode(m[1])}» вместо «${title}»`);
     }
   }
+  // О7 (Р1024): переводы дней <код>/muzei/<музей>/den/<ключ>/ — та же полоса с меню ≡ и «Наверх» (polosaPerevodov)
+  for (const [f, name] of perevodyDney(root)) {
+    const html = fs.readFileSync(f, 'utf8');
+    const bar = /<nav class="rc-sitebar"[^>]*>[\s\S]*?<\/nav>/.exec(html)?.[0];
+    if (!bar) { bad.push(`${name} — нет верхней полосы`); continue; }
+    if (!/data-rc-naverh=/.test(bar) || !/class="rc-sb-link rc-sb-home"/.test(bar) || !/class="rc-sb-menyu"/.test(bar))
+      bad.push(`${name} — в полосе нет имени проекта, меню ≡ или «Наверх»`);
+    if (!html.includes(`${base}assets/rc-sitebar.js`)) bad.push(`${name} — нет rc-sitebar.js («Наверх» не появится)`);
+  }
   if (bad.length) throw new Error(`верхняя полоса навигации (${bad.length}):\n${bad.join('\n')}`);
+  return bad.length;
+}
+
+// Переводы дней (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — [файл, адрес] из сборки.
+function perevodyDney(root) {
+  const vse = [];
+  for (const { code } of yazyki) {
+    if (code === poUmolchaniyu) continue;
+    const dir = path.join(root, code, 'muzei');
+    for (const slug of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
+      const den = path.join(dir, slug, 'den');
+      for (const k of fs.existsSync(den) ? fs.readdirSync(den).sort() : []) {
+        const f = path.join(den, k, 'index.html');
+        if (fs.existsSync(f)) vse.push([f, `${code}/muzei/${slug}/den/${k}/`, code, slug, k]);
+      }
+    }
+  }
+  return vse;
+}
+
+// О7 (Р1024): русские дни получают полосу в конвейере ниже, переводы его не проходят — без этого на них нет
+// «Русская цивилизация» на телефоне, меню ≡ и «↑ Наверх». Полоса — на языке страницы (sitebarHtml code), имя музея —
+// как в шапке шаблона дня (muzeyImya-<музей>, нет перевода — title_ru).
+function polosaPerevodov(root, base) {
+  let n = 0;
+  for (const [f, , code, slug, key] of perevodyDney(root)) {
+    let html = fs.readFileSync(f, 'utf8');
+    if (/<nav class="rc-sitebar"/.test(html)) continue;
+    const title = stroka(code, `muzeyImya-${slug}`) || MUSEUMS[slug] || slug;
+    html = html.replace(/<\/head>/i, `${sitebarAssets(base)}\n</head>`)
+      .replace(/<body([^>]*)>/i, (b) => `${b}\n${sitebarHtml({ base, slug, title, here: whenOfKey(key, code), code })}`);
+    fs.writeFileSync(f, html);
+    n++;
+  }
+  console.log(`full-pages: верхняя полоса на переводах дней — ${n} стр.`);
+}
+
+// О7 (Р1024): HTML из public/ (karta-muzeev, tablo, пробы) в конвейер выше не попадает — без этого на них нет
+// «Русская цивилизация», меню ≡ и «↑ Наверх», а checkSitebars их не видел. Любая страница с <body> без полосы
+// получает её (крошка — <title> страницы); главная — своё меню nav.p-menu; файлы подтверждения поисковиков и
+// переадресации (meta refresh, redirects Astro) — не страницы.
+const PEREADRESACIYA = /<meta[^>]+http-equiv=["']?refresh/i;
+const NE_STRANICA = /^(?:google[0-9a-f]+|yandex_[0-9a-f]+)\.html$/;
+function vseHtml(root) {
+  const vse = [];
+  const obhod = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) obhod(f);
+      else if (e.name.endsWith('.html') && !NE_STRANICA.test(e.name)) vse.push(f);
+    }
+  };
+  obhod(root);
+  return vse.filter((f) => f !== path.join(root, 'index.html'));
+}
+export function polosaStatichnyh(root, base) {
+  let n = 0;
+  for (const f of vseHtml(root)) {
+    let html = fs.readFileSync(f, 'utf8');
+    if (/<nav class="rc-sitebar"/.test(html) || PEREADRESACIYA.test(html) || !/<body[^>]*>/i.test(html) || !/<\/head>/i.test(html)) continue;
+    const imya = decode((/<title>([^<]*)<\/title>/i.exec(html)?.[1] ?? '').trim()) || path.basename(path.dirname(f));
+    html = html.replace(/<\/head>/i, `${sitebarAssets(base)}\n</head>`)
+      .replace(/<body([^>]*)>/i, (b) => `${b}\n${sitebarHtml({ base, kroshki: [{ label: imya }] })}`);
+    fs.writeFileSync(f, html);
+    n++;
+  }
+  console.log(`full-pages: верхняя полоса на страницах вне конвейера — ${n} стр.`);
+  return n;
+}
+export function checkPolosaVezde(root, base) {
+  const bad = [];
+  for (const f of vseHtml(root)) {
+    const html = fs.readFileSync(f, 'utf8');
+    if (PEREADRESACIYA.test(html) || !/<body[^>]*>/i.test(html)) continue;
+    const bar = /<nav class="rc-sitebar"[^>]*>[\s\S]*?<\/nav>/.exec(html)?.[0];
+    const name = path.relative(root, f);
+    if (!bar) bad.push(`${name} — нет верхней полосы`);
+    else if (!/data-rc-naverh=/.test(bar) || !/class="rc-sb-link rc-sb-home"/.test(bar) || !/class="rc-sb-menyu"/.test(bar))
+      bad.push(`${name} — в полосе нет имени проекта, меню ≡ или «Наверх»`);
+    else if (!html.includes(`${base}assets/rc-sitebar.js`)) bad.push(`${name} — нет rc-sitebar.js («Наверх» не появится)`);
+  }
+  if (bad.length) throw new Error(`страницы без верхней полосы (${bad.length}):\n${bad.slice(0, 50).join('\n')}`);
   return bad.length;
 }
 
@@ -330,6 +423,15 @@ const RU_CA = (() => { try { const h = JSON.parse(fs.readFileSync('src/data/tls-
 const RU_CA_NOTE = ' <span class="rc-ruca">(откроется в Яндекс Браузере)</span>';
 export const podpisRuCa = (html) => !RU_CA.length ? html : html.replace(/<a\b[^>]*\bhref=["']https?:\/\/(?:www\.)?([^/"':]+)[^>]*>([\s\S]*?)<\/a>(?! <span class="rc-ruca">)/gi,
   (m, host, text) => (RU_CA.includes(host) && !/Яндекс Браузере/.test(text) ? m + RU_CA_NOTE : m));
+// Р1035 п.23: подпись длины гида на полной странице — из самого mp3, как у карточки (audiogidDnya); ручная не доходит.
+export function podpisGida(html, muzei) {
+  return html.replace(/(MUSEUM_AUDIOGUIDE\s*=\s*\{[\s\S]*?)<\/script>/, (blok) => {
+    const src = blok.match(/audioSrc["']?\s*:\s*(['"])([^'"]+)\1/)?.[2];
+    const f = src && failPublic(muzei, src);
+    const sek = f && fs.existsSync(f) ? mp3Sek(fs.readFileSync(f)) : null;
+    return sek ? blok.replace(/(durationLabel["']?\s*:\s*)(['"])[^'"]*\2/, (m, a, q) => `${a}${q}${zaVremya(sek)}${q}`) : blok;
+  });
+}
 const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function chromeConfig(html) {
   const win = {};
@@ -485,7 +587,7 @@ export default function fullPages() {
         checkNetStaryhKalendarey();
         checkPodpisi();
         checkKadryKartochki();
-        if (!fs.existsSync(SRC)) { checkSitebars(root, base); checkNoGoogleFonts(); return; }
+        if (!fs.existsSync(SRC)) { polosaPerevodov(root, base); polosaStatichnyh(root, base); checkSitebars(root, base); checkPolosaVezde(root, base); checkNoGoogleFonts(); return; }
         const bad = [];
         let n = 0;
         let nKal = 0;
@@ -547,7 +649,7 @@ export default function fullPages() {
             else if (OLD_KAL.test(html)) { OLD_KAL.lastIndex = 0; bad.push(`${museum}/${key} — тег старого calendar-*.js, а записей дней нет`); continue; }
             if (staraya || shablon) { fs.mkdirSync(path.dirname(out), { recursive: true }); html = html.replace(/<meta\s+name=["']robots["'][^>]*>\s*/gi, '').replace(/<head([^>]*)>/i, '<head$1>\n<meta name="robots" content="noindex">'); }
             if (!/<head[^>]*>/i.test(html)) { bad.push(`${museum}/${key} — нет <head>`); continue; }
-            html = podpisRuCa(html);
+            html = podpisGida(podpisRuCa(html), museum);
             if (polnye.length) {
               const { prev, next } = polnyeSosedi(polnye, key);
               html = perepisatSosedey(html, { prev: prev && sosedInfo(prev), next: next && sosedInfo(next) });
@@ -785,7 +887,10 @@ export default function fullPages() {
           }
         }
         if (bad.length) throw new Error(`полные страницы дней:\n${bad.join('\n')}`);
+        polosaPerevodov(root, base);
+        polosaStatichnyh(root, base);
         checkSitebars(root, base);
+        checkPolosaVezde(root, base);
         checkNoGoogleFonts();
         console.log(`full-pages: календарь из записей дней — ${kalFaily.join(', ')}; подменено тегов: ${nKal}`);
         console.log(`full-pages: ${n} дней — полная страница; верхняя полоса и имя музея в шапке проверены; Google-шрифтов нет`);

@@ -89,6 +89,8 @@ export function proizvedeniyaLd({ museum, images = [], url, absolyut }) {
 // шаблона: автор, год, техника, размер и музей из prava/hranitel, чего нет — из подписи формата museum-core
 // «Автор, «Название», год. Техника. Размер. Музей.». Музей-хранитель — holdingArchive (свойство ArchiveComponent,
 // schema.org для «где хранится предмет»). Права — одной строкой copyrightNotice, та же строка, что data-license обложки.
+// Есть карточка картины (oblozhka.kartina, Р968 п.2) — автор, название, годы, техника, размер и номер из неё,
+// подпись не разбирается; музей — свой hranitel обложки, если он есть (загрузчик иначе берёт его из карточки).
 const sm = (v) => ({ '@type': 'QuantitativeValue', value: Number(v.replace(',', '.')), unitCode: 'CMT' });
 const sBolshoy = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -100,25 +102,28 @@ const PODPIS = /^([^«]+?),\s*«(.+?)»,\s*([^.]+)\.\s*(.*)$/;
 const MUZEY = /музе|галере|собрани|коллекци|лавр|собор/i;
 const PODPIS_BEZ_AVTORA = /^«(.+?)»,\s*([^.]+)\.\s*(.*)$/;
 
-/** creator — Person: avtor(imya) даёт узел с датами (src/lib/kartina-ld.mjs), без него — только имя. */
-export function kartinaLd({ oblozhka: o, url, absolyut, id = 'kartina', avtor, avtorDnya, inLanguage }) {
+/** creator — Person: avtor(imya) даёт узел с датами (src/lib/kartina-ld.mjs), без него — только имя.
+ *  kartochka (Р968 п.2, src/data/kartiny) — поля картины из карточки вместо разбора подписи; узел тот же (#kartina). */
+export function kartinaLd({ oblozhka: o, url, absolyut, id = 'kartina', avtor, avtorDnya, inLanguage, kartochka: k }) {
   const podpis = String(o?.podpis ?? '').trim();
   // Подпись с «…» в начале — без автора, даже если в названии запятая («Чаепитие в Мытищах, близ Москвы»).
-  const b = podpis.startsWith('«') && avtorDnya ? PODPIS_BEZ_AVTORA.exec(podpis) : null;
-  const p = b ? [b[0], avtorDnya, b[1], b[2], b[3]] : PODPIS.exec(podpis);
+  const b = !k && podpis.startsWith('«') && avtorDnya ? PODPIS_BEZ_AVTORA.exec(podpis) : null;
+  const p = k ? [, k.avtor, k.nazvanie, k.gody, [k.tehnika, k.razmer].filter(Boolean).join('. ')]
+    : b ? [b[0], avtorDnya, b[1], b[2], b[3]] : PODPIS.exec(podpis);
   if (!o?.src || !p) return undefined;
   const [, imya, name, god, rest] = p;
   const razmer = /(\d+(?:,\d+)?)\s*[×x]\s*(\d+(?:,\d+)?)\s*см\.?/.exec(rest);
-  const tehnika = rest.split(/\.\s+/)[0];
-  const sTehnikoy = tehnika && !/\d/.test(tehnika) && (razmer || GRAFIKA.test(tehnika) || /холст|дерев|картон|масло|темпер/i.test(tehnika));
-  const muzey = o.hranitel ?? o.muzei ?? (razmer ? rest.slice(razmer.index + razmer[0].length) : sTehnikoy ? rest.slice(tehnika.length) : MUZEY.test(rest) ? rest : '').replace(/^[\s.]+|\.\s*$/g, '');
-  const goda = String(o.prava?.god_sozdaniya ?? god).trim();
+  const tehnika = k ? k.tehnika ?? '' : rest.split(/\.\s+/)[0];
+  const sTehnikoy = k ? Boolean(tehnika) && !/\d/.test(tehnika)
+    : tehnika && !/\d/.test(tehnika) && (razmer || GRAFIKA.test(tehnika) || /холст|дерев|картон|масло|темпер/i.test(tehnika));
+  const muzey = o.hranitel ?? k?.hranitel ?? o.muzei ?? (razmer ? rest.slice(razmer.index + razmer[0].length) : sTehnikoy ? rest.slice(tehnika.length) : MUZEY.test(rest) ? rest : '').replace(/^[\s.]+|\.\s*$/g, '');
+  const goda = String(k ? god : o.prava?.god_sozdaniya ?? god).trim();
   const prava = o.license ? sBolshoy(o.license.trim()) : '';
   const grafika = sTehnikoy && GRAFIKA.test(tehnika);
-  const kto = o.prava?.avtor ?? imya;
+  const kto = k ? imya : o.prava?.avtor ?? imya;
   const creator = /^неизвестн/i.test(kto) ? undefined : avtor ? avtor(kto, { smert: o.prava?.god_smerti_avtora }) : { '@type': 'Person', name: kto };
   return { '@context': 'https://schema.org', '@type': ['VisualArtwork', ...(grafika ? [] : ['Painting']), 'ArchiveComponent'], '@id': `${url}#${id}`, name,
-    ...(creator ? { creator } : {}), ...(/^\d{4}$/.test(goda) ? { dateCreated: goda } : {}), artform: grafika ? 'графика' : 'живопись',
+    ...(k?.nomer ? { identifier: k.nomer } : {}), ...(creator ? { creator } : {}), ...(/^\d{4}$/.test(goda) ? { dateCreated: goda } : {}), artform: grafika ? 'графика' : 'живопись',
     ...(sTehnikoy ? { artMedium: tehnika } : {}), ...(razmer ? { height: sm(razmer[1]), width: sm(razmer[2]) } : {}),
     ...(muzey ? { holdingArchive: { '@type': ['Museum', 'ArchiveOrganization'], name: muzey } } : {}),
     image: { ...kadrLd({ src: absolyut(o.src), license: o.license ?? '', text: o.podpis }), ...(prava ? { copyrightNotice: prava } : {}) },

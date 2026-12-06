@@ -35,6 +35,11 @@
   .hero-scene canvas.scene,.hero-scene img.scene{width:100%;height:100%;display:block;object-fit:cover}
   .scene-caption{background:var(--cvet-060d18);padding:11px 0 12px}
   .scene-caption .wrap{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  details.scene-cap summary{list-style:none;cursor:pointer}
+  /* общий минимум касания 44px (sitebar) растил подпись на треть строки; подпись во всю ширину и так больше 24px (WCAG 2.5.8) */
+  [data-shablon="den-iskusstvo"] .scene-caption .scene-cap>summary{min-height:0}
+  details.scene-cap summary::-webkit-details-marker{display:none}
+  .scene-cap-m{display:none}
   .scene-cap{font-size:var(--razmer-13-5px);line-height:1.6;color:var(--muted);border-inline-start:2px solid var(--cvet-c9a84c-a40);padding-inline-start:14px;flex:1 1 420px}
   .scene-hint{flex:0 0 auto;font-family:var(--shrift-inter-sans-serif);font-size:var(--razmer-12-5px);letter-spacing:.4px;color:var(--cvet-e4c97a);
     background:var(--cvet-c9a84c-a10);border:1px solid var(--cvet-c9a84c-a34);border-radius:var(--skruglenie-24px);padding:7px 16px;font-weight:600}
@@ -105,6 +110,10 @@
   .adband{background:transparent;border-bottom:none}
 
   footer{padding:40px 0 80px;color:var(--cvet-ffffff-a20);font-size:var(--razmer-12px);text-align:center;font-family:var(--shrift-inter-sans-serif);letter-spacing:.5px}
+  /* Р1018: подвал дня искусства — .2 белого на #060c17 давал 1,6–1,8:1; .62 — ≈7:1 (WCAG 1.4.3 AA ≥ 4,5), вид тот же приглушённый
+     (как rc-polnyy-den.css для трёх музеев); лицензия — без своей .85, иначе 4,8 впритык. */
+  html[data-shablon="den-iskusstvo"] body>footer{color:var(--cvet-ffffff-a62)}
+  html[data-shablon="den-iskusstvo"] body>footer :is(.rc-lic,.dp-err){opacity:1}
   .crumbs{background:var(--cvet-060c17-a60);border-bottom:1px solid var(--card-b);font-family:var(--shrift-inter-sans-serif);font-size:var(--razmer-12-5px)}
   .crumbs .wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
   .crumbs a{color:var(--gold-l);text-decoration:none;white-space:nowrap}
@@ -223,6 +232,13 @@
 .chat-row{display:flex;gap:10px;margin-top:12px}
 .chat-row input{flex:1;min-width:0;padding:12px 16px;font-size:var(--razmer-15px)}
 .chat-note{font-size:var(--razmer-12px);color:var(--muted);margin-top:8px}
+/* Р1025: поле и кнопка чата без своего стиля в разделе дня (искусство 01-11) рисовались браузером белыми — узкая белая полоса
+   на тёмной странице. Тёмная схема для элементов формы (color-scheme, MDN) и вид поля/кнопки по умолчанию; :where — вес 0,
+   свой стиль дня (#chatin, .chat-row …) главнее. */
+:root{color-scheme:dark}
+:where(#chatrow){display:flex;gap:8px;margin-top:10px}
+:where(#chatin,.chat-row input,#chatrow input){flex:1;min-width:0;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--ink);font-family:inherit;font-size:var(--razmer-14px)}
+:where(#chatgo,.chat-row button,#chatrow button){flex:none;min-height:42px;background:var(--gold);border:none;color:var(--dark);border-radius:22px;padding:0 18px;font-family:inherit;font-size:var(--razmer-14px);font-weight:600;cursor:pointer}
 .theme-btnrow{text-align:center;margin:14px 0 4px}
 .theme-list{padding:0;overflow:hidden}
 .theme-head{padding:14px 20px;background:var(--cvet-c9a84c-a8);border-bottom:1px solid var(--cvet-c9a84c-a15);color:var(--gold-l);font-weight:600;font-size:var(--razmer-14px);letter-spacing:.5px}
@@ -284,7 +300,13 @@
   [data-shablon="den-iskusstvo"] .hero-scene{height:30vh;min-height:220px;max-height:260px}
   [data-shablon="den-iskusstvo"] .scene-caption{padding:6px 0 6px}
   [data-shablon="den-iskusstvo"] .scene-caption .wrap{gap:4px}
-  [data-shablon="den-iskusstvo"] .scene-cap{font-size:var(--razmer-12px);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  [data-shablon="den-iskusstvo"] .scene-cap{font-size:var(--razmer-12px);line-height:1.4}
+  /* Р1010: две строки до касания (Р928 п.8), касание — подпись целиком; обрыв по строке без «…» (line-clamp ставил «см.…»), метка «ещё ▸» — в конце второй строки, высоту не растит */
+  [data-shablon="den-iskusstvo"] .scene-cap:not([open]) summary{display:flex;align-items:flex-end;gap:8px}
+  [data-shablon="den-iskusstvo"] .scene-cap:not([open]) .scene-cap-t{flex:1 1 auto;min-width:0;max-height:2.8em;overflow:hidden}
+  [data-shablon="den-iskusstvo"] .scene-cap-m{display:inline;flex:none;color:var(--gold);white-space:nowrap}
+  [data-shablon="den-iskusstvo"] .scene-cap[open] .scene-cap-m{margin-inline-start:8px}
+  [data-shablon="den-iskusstvo"] .scene-cap[open] .scene-cap-m .o,[data-shablon="den-iskusstvo"] .scene-cap:not([open]) .scene-cap-m .c{display:none}
   [data-shablon="den-iskusstvo"] .scene-hint{display:none}
   [data-shablon="den-iskusstvo"] #tiflo{margin-top:6px !important}
   [data-shablon="den-iskusstvo"] .hero-lead{padding:10px 0 22px}
@@ -295,5 +317,16 @@
   [data-shablon="den-iskusstvo"] .hero-lead h1{order:-1;margin-top:0}
 }
 /* Р928 п.8: ответ ставки не раньше ставки — факт и хвост пункта «Порядка» размыты до «Проверить» (POSLE_STAVKI_JS в DenIskusstvo.astro) */
-html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .posle-stavki{filter:blur(6px);user-select:none}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .posle-stavki:not(li),
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>:not(.stavka-plashka){filter:blur(6px);user-select:none}
 html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki details{pointer-events:none}
+/* Р1010: плашка «Этот факт — ответ на ставку» поверх размытого факта (одна клетка сетки с details) и короткая — под пунктом «Порядка» */
+.stavka-plashka{display:none}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki{display:grid}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>*{grid-column:1}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>details,
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] li.posle-stavki>.stavka-plashka{grid-row:1}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;position:relative;z-index:1;align-self:center;justify-self:center;margin:6px 0;padding:10px 14px;background:var(--surface);border:1px solid var(--cvet-c9a84c-a45);border-radius:var(--skruglenie-12px);color:var(--ink);font-size:var(--razmer-14px);line-height:1.4;text-align:center}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka .btn{padding:8px 16px;font-size:var(--razmer-14px);text-decoration:none}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka.kratko{justify-content:flex-start;margin:6px 0 2px;padding:6px 10px;font-size:var(--razmer-13px)}
+html:not(.stavka-sdelana)[data-shablon="den-iskusstvo"] .stavka-plashka.kratko .btn{padding:5px 12px;font-size:var(--razmer-13px)}

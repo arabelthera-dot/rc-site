@@ -17,9 +17,10 @@
 #shtorka .fl-eyebrow{color:var(--gold)}
 /* Слой «за 2 минуты» и путь «5 минут» (Р909 п.15, src/lib/dve-minuty.mjs) */
 #dve-minuty{padding-top:28px;padding-bottom:28px}
-.dm-fakty{counter-reset:dm;list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:10px;max-width:72ch}
-.dm-fakty li{counter-increment:dm;position:relative;padding-block:12px;padding-inline:48px 14px;background:var(--card);border:1px solid var(--card-b);border-radius:12px;line-height:1.5}
-.dm-fakty li::before{content:counter(dm);position:absolute;inset-inline-start:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--gold-g);color:var(--gold);font-size:13px;line-height:24px;text-align:center;font-weight:700}
+.dm-fakty{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:10px;max-width:72ch}
+.dm-fakty li{padding-block:12px;padding-inline:14px;background:var(--card);border:1px solid var(--card-b);border-radius:12px;line-height:1.5}
+/* без своего счёта (Р1010): номер — только у самого факта, сюда — ссылка «→ факт N» */
+.dm-fakty .dm-k{color:var(--gold-l);white-space:nowrap;margin-inline-start:6px}
 .dm-stavka{max-width:72ch;border-inline-start:3px solid var(--gold);padding-inline-start:12px;margin:0 0 16px;line-height:1.5}
 .dm-stavka b{color:var(--gold)}
 .dm-stavka a{color:var(--gold-l);white-space:nowrap}

@@ -59,7 +59,8 @@ a.cday:hover,a.cday:focus{text-decoration:none}
    низ календаря не закрыт плавающим сердцем (#heart: bottom 82px + 46px) — 17.10 */
 #calcard{scroll-margin-top:72px;scroll-margin-bottom:140px}
 #calyear{padding-bottom:140px}
-#calcard .crow{margin-top:8px;font-size:var(--razmer-13px);line-height:1.5}
+/* длинная ссылка источника в карточке не распирает страницу на телефоне (Р1024, 06.12: календарь искусства был 486 px при экране 390) */
+#calcard .crow{margin-top:8px;font-size:var(--razmer-13px);line-height:1.5;overflow-wrap:anywhere}
 #calcard .crow span{color:var(--gold,var(--cvet-c9a24a));opacity:.85;letter-spacing:1px;text-transform:uppercase;font-size:var(--razmer-10-5px);margin-inline-end:6px}
 
 .council{background:var(--panel);border:1px solid var(--cvet-c9a84c-a20);border-radius:var(--skruglenie-14px);padding:15px;font-size:var(--razmer-13-5px);margin-top:14px}
@@ -249,3 +250,8 @@ html body .support .sup-btns button,html body .support .sup-btns .sup-action{min
 .mh-more,#calcard a,.calcard>a,footer a,nav.crumbs a,.dp-foot a,.dp-err a,.wayrow a,.p-today__go{
   display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap);box-sizing:border-box}
 main li>a{display:inline-block;min-height:var(--tap);padding-block:12px;box-sizing:border-box}
+/* Р1025: поле поиска и кнопка «Найти» (страница 404 и др.) без своего стиля рисовались браузером белыми — узкая белая полоса
+   на тёмной странице. Тёмная схема элементов формы (color-scheme, MDN) и вид по умолчанию; :where — вес 0, свои стили главнее. */
+:root{color-scheme:dark}
+:where(input:not([type]),input[type=text],input[type=search],textarea,select){background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:var(--skruglenie-12px);padding:10px 14px;font-family:inherit;font-size:var(--razmer-14px);min-height:var(--tap)}
+:where(form) :where(button:not([class])){background:var(--gold);color:var(--ink);border:none;border-radius:var(--skruglenie-12px);padding:0 18px;font-family:inherit;font-size:var(--razmer-14px);font-weight:600;min-height:var(--tap);cursor:pointer}

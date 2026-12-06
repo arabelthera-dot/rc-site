@@ -1,0 +1,61 @@
+// Долг перевода (Р1027, 05.12.2026): карточки дней музеев с переводом, у которых перевода нет вовсе, нет какого-то языка
+// из src/data/yazyki.json или русский текст карточки изменился после перевода. Прогон perevod.yml по слиянию бывает
+// отменён или падает (03.12: пять отменённых и один упавший за сутки) — и день остаётся без языков, никто не узнаёт.
+// Ночной прогон perevod.yml берёт этот список и переводит его тем же scripts/perevod-dnya.mjs. Языки, переведённые,
+// но не прошедшие машинную проверку (нет в _gotovo), долгом не считаются: повтор того же NLLB даёт тот же перевод.
+// Печатает пути карточек через пробел; --podrobno — по строке на карточку с причиной. Музеи — аргументами
+// (node scripts/perevod-dolg.mjs iskusstvo), без них — все MUZEI_S_PEREVODOM.
+// О2 (Р1003, 06.12.2026): ночь брала только искусство — изобретения 01-01, 01-04…01-31 не переведены ни на один язык
+// (23 страницы из 1209). Теперь ночь берёт все музеи с переводом; список — сначала дни без страницы на языке, внутри — по дате
+// (январь раньше февраля, музеи вперемешку),
+// --do=N — только первые N карточек (прогон перевода укладывается в срок задания), --krome="izobreteniya-01-05 …" — дни,
+// чей перевод уже ждёт в открытой заявке avto/perevod-…, не берутся второй раз.
+// Как в мире — сверка желаемого и сделанного по расписанию (reconciliation loop: https://kubernetes.io/docs/concepts/architecture/controller/).
+import fs from 'node:fs';
+import path from 'node:path';
+import YAML from 'yaml';
+import { ustarevshie } from '../src/lib/otpechatok.mjs';
+import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
+import { perevodimyeStroki, skhemaMuzeya } from '../src/lib/perevod-polya.mjs';
+import { MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
+
+const DIR = 'src/content/dni-shablon';
+const KODY = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
+const KIR = /[а-яё]/i;
+
+export async function dolg(muzei_ = MUZEI_S_PEREVODOM) {
+  const out = [];
+  for (const muzei of muzei_.filter((m) => fs.existsSync(path.join(DIR, m)))) {
+    const skhema = await skhemaMuzeya(muzei);
+    for (const f of fs.readdirSync(path.join(DIR, muzei)).filter((x) => /^\d\d-\d\d\.yaml$/.test(x)).sort()) {
+      const kart = path.join(DIR, muzei, f);
+      const d = YAML.parse(fs.readFileSync(kart, 'utf8'));
+      if (d.adres !== 'den') continue; // переводная страница строится только у дня на основном адресе
+      const fayl = chitat(PAPKA_DNYA, `${muzei}-${f.slice(0, 5)}`);
+      let prichina = null;
+      if (!fayl) prichina = 'перевода нет';
+      else {
+        const ru = skhema ? perevodimyeStroki(d, skhema) : null;
+        const net = KODY.filter((c) => !Object.keys(fayl[c] ?? {}).length);
+        if (net.length) prichina = `нет языков: ${net.join(', ')}`;
+        else if (ru && Object.entries(ru).some(([k, t]) => KIR.test(t) && fayl.ru?.[k] !== t)) prichina = 'текст карточки изменился';
+        else if (ustarevshie(fayl).some((u) => u.prichina !== 'net-ru')) prichina = 'перевод устарел';
+      }
+      if (prichina) out.push({ kart, prichina });
+    }
+  }
+  // сначала дни без страницы на языке (перевода нет, нет языков), потом устаревшие — устаревший перевод страницу не прячет
+  const rang = (x) => (x.prichina === 'перевода нет' || x.prichina.startsWith('нет языков') ? 0 : 1);
+  return out.sort((a, b) => rang(a) - rang(b) || path.basename(a.kart).localeCompare(path.basename(b.kart)));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const muzei = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  const opc = (imya) => process.argv.find((a) => a.startsWith(`--${imya}=`))?.slice(imya.length + 3);
+  const krome = new Set((opc('krome') ?? '').split(/\s+/).filter(Boolean));
+  const vse = (await dolg(muzei.length ? muzei : undefined))
+    .filter((x) => !krome.has(`${x.kart.split('/').at(-2)}-${path.basename(x.kart, '.yaml')}`));
+  const spisok = opc('do') ? vse.slice(0, Number(opc('do'))) : vse;
+  if (process.argv.includes('--podrobno')) for (const x of spisok) console.log(`${x.kart} — ${x.prichina}`);
+  else console.log(spisok.map((x) => x.kart).join(' '));
+}

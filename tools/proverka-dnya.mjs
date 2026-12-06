@@ -5,7 +5,8 @@
 //   запись src/content/days/<музей>/ММ-ДД.json — схема days из src/content.config.ts (shemaDnya);
 //   копия src/data/utverzhdeno/<музей>/ММ-ДД.json — kartochkaUtv;
 //   кадры XX века — kadryXX с фильтром по дню (закон показа, src/lib/zakon.mjs);
-//   отказы Сергея — правила строками в src/data/otkazy-pravila.json (src/lib/otkazy-pravila.mjs, Р975 п.24).
+//   отказы Сергея — правила строками в src/data/otkazy-pravila.json (src/lib/otkazy-pravila.mjs, Р975 п.24);
+//   кадры ГРМ — подпись называет музей и ведёт на карточку картины (Р1028), функции подписи из src/lib/den-razmetka.mjs.
 // Ошибки — теми же строками, что в сборке; есть ошибка — выход 1. Нет файла медиа — предупреждение, не ошибка.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,6 +76,44 @@ const { proveritOtkazy } = await import('../src/lib/otkazy-pravila.mjs');
 const otk = proveritOtkazy(muzei, key);
 if (otk.length) oshibki.push(...otk.map((h) => `[отказ ${h.id}] ${h.gde}: ${h.prichina} (${h.ssylka}) — «${h.kusok}»`));
 else ok('отказы Сергея: 0 совпадений');
+
+// Кадры ГРМ (Р1028): у каждого кадра с адресом rusmuseum/rusmuseumvrm адрес — карточка картины
+// (/data/collections/… или страница картины виртуального филиала), а подпись после podpisHtml (кадр с data_source)
+// содержит «Государственный Русский музей» ссылкой на этот адрес. Обходятся все поля карточки: кадры с data_source
+// и готовый HTML с <figure> — в нём ссылка записана в самой карточке (макет дня заморожен, Р1035).
+if (fs.existsSync(kartochka)) {
+  const YAML = (await import('yaml')).default;
+  const { reGrm, grmChuzhoy, podpisHtml } = await import('../src/lib/den-razmetka.mjs');
+  const karta = (u) => /\/data\/collections\//.test(u) || /^https?:\/\/virtual\.rusmuseumvrm\.ru\/[^?#]*\/collection\//.test(u);
+  const ssylka = (html, u) => html.includes(`href="${u}"`)
+    && (grmChuzhoy(u) || /Государственный Русский музей<\/a>/.test(html));
+  const grm = [];
+  let vsego = 0;
+  const obhod = (v, gde) => {
+    if (typeof v === 'string') {
+      if (!v.includes('<figure')) return;
+      for (const fig of v.match(/<figure\b[^>]*>[^]*?<\/figure>/g) ?? []) {
+        const u = fig.match(/data-source="([^"]+)"/)?.[1];
+        if (!u || !reGrm.test(u)) continue;
+        vsego++;
+        if (!karta(u)) grm.push(`${gde}: кадр ГРМ ведёт не на карточку картины — ${u}`);
+        else if (!ssylka(fig, u)) grm.push(`${gde}: в подписи кадра нет ссылки «Государственный Русский музей» на ${u}`);
+      }
+    } else if (Array.isArray(v)) v.forEach((x, i) => obhod(x, `${gde}[${i}]`));
+    else if (v && typeof v === 'object') {
+      if (typeof v.data_source === 'string' && reGrm.test(v.data_source)) {
+        vsego++;
+        const u = v.data_source;
+        if (!karta(u)) grm.push(`${gde}: кадр ГРМ ведёт не на карточку картины — ${u}`);
+        else if (!ssylka(podpisHtml(v), u)) grm.push(`${gde}: в подписи кадра нет ссылки «Государственный Русский музей» на ${u}`);
+      }
+      for (const [k, x] of Object.entries(v)) obhod(x, gde ? `${gde}.${k}` : k);
+    }
+  };
+  obhod(YAML.parse(fs.readFileSync(kartochka, 'utf8')), '');
+  if (grm.length) oshibki.push(...grm.map((s) => `[кадры ГРМ, Р1028] ${kartochka} ${s}`));
+  else ok(`кадры ГРМ: ${vsego}, без карточки и подписи 0`);
+}
 
 if (oshibki.length) {
   console.error(`\n✗ ${muzei}/${key} — ошибок ${oshibki.length}:\n${oshibki.join('\n')}`);

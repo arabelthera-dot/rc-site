@@ -8,6 +8,9 @@
 # (по умолчанию https://russian-civilization.ru — сертификат Let's Encrypt на msk-new с 21.10.2026).
 # Б21 (опись Р84, 21.10.2026): тот же запуск проверяет срок сертификата — меньше 14 дней (переменная SROK_DNEY)
 # → одно сообщение «истекает» в тот же чат, продлён — «продлён» (scripts/storozh/storozh.sh).
+# Р1032 (мера 1 разбора 05.12.2026): тот же запуск сверяет /sborka.txt на живом сайте с main — правка main не на сайте
+# дольше SVEZHEST_MIN (переменная, 30 мин) → одно сообщение в тот же чат, догнал — «догнал». MAIN_SHA только при запуске
+# с main (расписание); ручной пуск с ветки сверку пропускает. GH_TOKEN — сравнение коммитов (contents: read).
 name: storozh
 on:
   schedule:
@@ -46,6 +49,10 @@ jobs:
           ADRES: ${{ vars.STOROZH_ADRES || 'https://russian-civilization.ru' }}
           PROBA: ${{ github.event_name == 'workflow_dispatch' && inputs.proba }}
           SROK_DNEY: ${{ vars.SROK_DNEY || '14' }}
+          SVEZHEST_MIN: ${{ vars.SVEZHEST_MIN || '30' }}
+          VYKLADKA_POROG: ${{ vars.VYKLADKA_POROG || '1' }}
+          MAIN_SHA: ${{ github.ref == 'refs/heads/main' && github.sha || '' }}
+          GH_TOKEN: ${{ github.token }}
         run: bash scripts/storozh/storozh.sh
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: always()
