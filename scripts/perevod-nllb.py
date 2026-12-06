@@ -5,7 +5,7 @@
 # Зовёт scripts/perevod-dnya.mjs: stdin {"zadachi": [{"code", "teksty": [...], "s"?}]} → stdout {"<code>": [...]} в том же порядке;
 # "s" — язык подлинника (по умолчанию ru), code — основной подтег языка сайта (zh, не zh-Hans). scripts/perevod-obratno.py
 # берёт perevesti() отсюда (import), модель грузится один раз.
-import faulthandler, json, os, re, sys, threading, time
+import fcntl, faulthandler, json, os, re, sys, threading, time
 import ctranslate2, tokenizers
 from huggingface_hub import snapshot_download
 
@@ -61,6 +61,19 @@ def storozh():
             faulthandler.dump_traceback(file=sys.stderr, all_threads=True)
             os._exit(SBOY)
 
+
+# Замок на машину (Р1027): две модели 3.3B разом не влезают в память — 05.12 два помощника пустили perevod-dnya (01-10 и
+# 01-11), первого снял SIGKILL. Перед загрузкой модели — flock на /tmp/rc-nllb.lock (NLLB_ZAMOK): второй ждёт, пока первый
+# выйдет; замок держится до конца процесса и снимается ядром сам, даже при падении. Сторож заведён после замка — ожидание
+# не считается зависанием. Как в мире — flock(1)/flock(2): https://man7.org/linux/man-pages/man1/flock.1.html
+zamok = open(os.environ.get('NLLB_ZAMOK', '/tmp/rc-nllb.lock'), 'a')
+try:
+    fcntl.flock(zamok, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    print(f'perevod: жду замок NLLB ({zamok.name}) — модель занята другим переводом', file=sys.stderr, flush=True)
+    nachalo = time.monotonic()
+    fcntl.flock(zamok, fcntl.LOCK_EX)
+    print(f'perevod: замок NLLB взят, ждал {time.monotonic() - nachalo:.0f} с', file=sys.stderr, flush=True)
 
 papka = snapshot_download(os.environ.get('NLLB_MODEL', 'OpenNMT/nllb-200-3.3B-ct2-int8'))
 tok = tokenizers.Tokenizer.from_file(os.path.join(papka, 'tokenizer.json'))
