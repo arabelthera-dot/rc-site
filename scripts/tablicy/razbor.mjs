@@ -2,6 +2,9 @@
 // Адаптер музея — только конфиг в adaptery.json: файлы, колонки по заголовку; особый — ne-sdayutsya (блоки).
 // Режим: node scripts/tablicy/razbor.mjs --sverka — таблица против записей src/content/days; только отчёт,
 // записи не пишет, выход всегда 0 (заявку роняют только сборка и битые ссылки).
+// Пропуски (Р1035 п.22): музей с адаптером 'todo', без таблиц на диске или с записями дней без адаптера не разбирается —
+// раньше молча строкой в середине вывода; теперь — итоговая строка «пропущено музеев N из M» (и в сводку GitHub),
+// храповик tests/tablicy/propuski.test.mjs не даёт счёту расти.
 // --zapis [slug] — в существующих записях меняет только hook на старшую версию таблицы (norm расходится);
 // хук таблицы «—»/пусто не трогает, новых файлов не создаёт, остальные поля и формат (indent 2 + \n) — как были.
 import fs from 'node:fs';
@@ -131,6 +134,32 @@ export function approved(slug) {
   return c;
 }
 
+// Музеи, которые разборщик не разбирает: todo — адаптер не описан; netTablic — таблиц нет на диске;
+// bezAdaptera — записи дней есть, адаптера нет (раньше не обходились вовсе). vsego — музеев в адаптерах и днях.
+export function propuski(adaptery = ADAPTERY, days = DAYS, est = (slug) => approved(slug)) {
+  const slugs = Object.keys(adaptery).filter((k) => !k.startsWith('_'));
+  const p = { todo: [], netTablic: [], bezAdaptera: [] };
+  for (const slug of slugs) {
+    if (adaptery[slug] === 'todo') p.todo.push(slug);
+    else if (!est(slug)) p.netTablic.push(slug);
+  }
+  if (fs.existsSync(days)) for (const e of fs.readdirSync(days, { withFileTypes: true }))
+    if (e.isDirectory() && !(e.name in adaptery)) p.bezAdaptera.push(e.name);
+  p.vsego = slugs.length + p.bezAdaptera.length;
+  p.chislo = p.todo.length + p.netTablic.length + p.bezAdaptera.length;
+  return p;
+}
+
+// Итоговая строка пропусков — в вывод и в сводку прогона GitHub (GITHUB_STEP_SUMMARY), если она есть.
+export function svodkaPropuskov(p = propuski()) {
+  const chasti = [['todo', p.todo], ['таблиц нет', p.netTablic], ['без адаптера', p.bezAdaptera]]
+    .filter(([, v]) => v.length).map(([k, v]) => `${k}: ${v.join(', ')}`);
+  const s = `пропущено музеев: ${p.chislo} из ${p.vsego}${chasti.length ? ` (${chasti.join('; ')})` : ''}`;
+  console.log(s);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `tablicy/razbor: ${s}\n`);
+  return s;
+}
+
 function sverka() {
   console.log('музей: дат в таблице / совпало / (из них = старой версии) / хук расходится / нет записи / нет в таблице');
   for (const slug of Object.keys(ADAPTERY).filter((k) => !k.startsWith('_'))) {
@@ -158,6 +187,7 @@ function sverka() {
     if (noTab.length) console.log(`  нет в таблице: ${noTab.join(', ')}`);
     if (pusto.length) console.log(`  пустой день по таблице (совпало): ${pusto.join(', ')}`);
   }
+  svodkaPropuskov();
 }
 
 function zapis(only) {
@@ -176,12 +206,14 @@ function zapis(only) {
     }
     console.log(`${slug}: изменено ${n}`);
   }
+  svodkaPropuskov();
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const zi = process.argv.indexOf('--zapis');
   if (process.argv.includes('--sverka')) sverka();
   else if (zi > 0) zapis(process.argv[zi + 1]?.startsWith('--') ? undefined : process.argv[zi + 1]);
-  else console.log('Запуск: node scripts/tablicy/razbor.mjs --sverka | --zapis [slug]   (отчёт / хуки записей по старшей версии)');
+  else if (process.argv.includes('--propuski')) svodkaPropuskov();
+  else console.log('Запуск: node scripts/tablicy/razbor.mjs --sverka | --zapis [slug] | --propuski   (отчёт / хуки записей по старшей версии / счёт пропущенных музеев)');
   process.exitCode = 0;
 }

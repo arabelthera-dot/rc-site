@@ -81,6 +81,17 @@ jobs:
             esac
           done 3< "$RUNNER_TEMP/vse"
           [ -s "$RUNNER_TEMP/dirty" ] && echo "est=1" >> "$GITHUB_OUTPUT" || echo "Заявок с конфликтом нет."
+      # Р1035 пп.7+15: ключ приложения rc-konveyer — пуш, заявка и слияние от него запускают проверки без одобрения.
+      # Нет переменной RC_APP_CLIENT_ID — шаг спит, ключи как были (SLIYANIE_TOKEN, github.token).
+      - id: prilozhenie
+        if: steps.spisok.outputs.est == '1' && vars.RC_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RC_APP_KEY }}
+          # Токен только на эту папку и на пуш: слияние main в ветку может нести правки .github/workflows (zizmor github-app).
+          permission-contents: write
+          permission-workflows: write
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.spisok.outputs.est == '1'
         with:
@@ -90,7 +101,7 @@ jobs:
             /*
             !/public/
           sparse-checkout-cone-mode: false
-          token: ${{ secrets.SLIYANIE_TOKEN || github.token }}
+          token: ${{ steps.prilozhenie.outputs.token || secrets.SLIYANIE_TOKEN || github.token }}
       - name: soyuz — слить main в ветку, списки дописываются union
         if: steps.spisok.outputs.est == '1'
         run: |
@@ -143,23 +154,6 @@ jobs:
         run: |
           nomera=$(sort -u "$RUNNER_TEMP/nomera")
           [ -n "$nomera" ] || exit 0
-          # Одобрить проверки, которые встали в «ждёт одобрения» после пуша ключом конвейера.
-          # Р1032 п.4: одобрять в сбой GitHub бесполезно (02.12 — major outage Actions больше 2 часов). githubstatus
-          # (https://www.githubstatus.com/api) major/critical — ждать до 10 минут; не прошёл — не одобрять, сказать один раз.
-          sboj=; for t in $(seq 20); do sboj=$(curl -fsS -m 10 https://www.githubstatus.com/api/v2/status.json | jq -r .status.indicator | grep -xE 'major|critical' || true); [ -z "$sboj" ] && break; sleep 30; done
-          [ -z "$sboj" ] || echo "::warning::GitHub в сбое ($sboj, githubstatus.com) — проверки заявки $nomera не одобрены, одобрить после сбоя"
-          for i in $(seq 1 12); do
-            [ -n "$sboj" ] && break
-            ostalos=0
-            for n in $nomera; do
-              sha=$(gh pr view "$n" --json headRefOid -q .headRefOid)
-              zapros="repos/$GH_REPO/actions/runs?head_sha=$sha&event=pull_request"
-              vsego=$(gh api "$zapros" -q '.total_count')
-              zhdut=$(gh api "$zapros" -q '.workflow_runs[] | select(.conclusion=="action_required") | .id')
-              for id in $zhdut; do gh api -X POST "repos/$GH_REPO/actions/runs/$id/approve" || true; done
-              { [ "${vsego:-0}" -gt 0 ] && [ -z "$zhdut" ]; } || ostalos=1
-            done
-            [ $ostalos -eq 0 ] && { echo "Проверки всех обновлённых заявок идут."; exit 0; }
-            sleep 10
-          done
-          echo "::warning::не у всех обновлённых заявок запустилась проверка за 2 мин"
+          # Одобрить проверки, которые встали в «ждёт одобрения» после пуша, — общая часть (Р1035 п.7).
+          # Рабочая копия — на последней ветке слияния, скрипт берётся из main.
+          bash <(git show origin/main:scripts/odobrit-proverki.sh) $nomera
