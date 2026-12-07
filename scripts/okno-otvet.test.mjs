@@ -70,3 +70,9 @@ test('принято: карточка без key — не врёт «вписа
   assert.match(prinyat(k, { muzey: 'muzey', den: '01-05' }, 2400, '2026-12-07'), /не вписан/);
   assert.equal(chitat(k, 'src/content/dni-shablon/muzey/01-05.yaml'), y);
 });
+
+test('workflow отвечает и в наряд, и в заявку — без gh pr comment', () => {
+  const wf = fs.readFileSync(new URL('../.github/workflows/okno-otvet.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(wf.replace(/^\s*#.*$/gm, ''), /gh pr comment/);
+  assert.match(wf, /gh issue comment "\$OKNO_PR"/);
+});
