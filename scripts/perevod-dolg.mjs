@@ -10,18 +10,26 @@
 // (январь раньше февраля, музеи вперемешку),
 // --do=N — только первые N карточек (прогон перевода укладывается в срок задания), --krome="izobreteniya-01-05 …" — дни,
 // чей перевод уже ждёт в открытой заявке avto/perevod-…, не берутся второй раз.
+// О2 (Р1115, 07.12.2026): язык без _gotovo из-за имён кириллицей, переведённый до латиницы (src/lib/latinica.mjs, #2261),
+// — долг «имена кириллицей»: прогон perevod-dnya.mjs сам пишет их латиницей; иск. 01-07 и изобр. 01-01 стояли на 19 и 17 языках из 39.
 // Как в мире — сверка желаемого и сделанного по расписанию (reconciliation loop: https://kubernetes.io/docs/concepts/architecture/controller/).
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { ustarevshie } from '../src/lib/otpechatok.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
-import { perevodimyeStroki, skhemaMuzeya } from '../src/lib/perevod-polya.mjs';
+import { latinizirovat } from '../src/lib/latinica.mjs';
+import { doslovnye, perevodimyeStroki, skhemaMuzeya } from '../src/lib/perevod-polya.mjs';
 import { MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
 
 const DIR = 'src/content/dni-shablon';
 const KODY = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
 const KIR = /[а-яё]/i;
+const RUSSKIE = ['uk', 'kk']; // кириллица своя — латиницей не пишется (как в perevod-dnya.mjs)
+
+// языки, не готовые только из-за имени кириллицей, которое латиница исправит (без устаревших строк — их берёт «перевод устарел»)
+const kirillicaImen = (fayl, ne) => KODY.filter((c) => !RUSSKIE.includes(c) && !fayl._gotovo?.[c]
+  && Object.entries(fayl[c] ?? {}).some(([k, t]) => k in fayl.ru && latinizirovat(t, doslovnye(fayl.ru[k], k, ne), fayl.ru[k]) !== t));
 
 export async function dolg(muzei_ = MUZEI_S_PEREVODOM) {
   const out = [];
@@ -40,12 +48,13 @@ export async function dolg(muzei_ = MUZEI_S_PEREVODOM) {
         if (net.length) prichina = `нет языков: ${net.join(', ')}`;
         else if (ru && Object.entries(ru).some(([k, t]) => KIR.test(t) && fayl.ru?.[k] !== t)) prichina = 'текст карточки изменился';
         else if (ustarevshie(fayl).some((u) => u.prichina !== 'net-ru')) prichina = 'перевод устарел';
+        else if (kirillicaImen(fayl, [].concat(d.ne_perevodit ?? [])).length) prichina = `имена кириллицей: ${kirillicaImen(fayl, [].concat(d.ne_perevodit ?? [])).join(', ')}`;
       }
       if (prichina) out.push({ kart, prichina });
     }
   }
-  // сначала дни без страницы на языке (перевода нет, нет языков), потом устаревшие — устаревший перевод страницу не прячет
-  const rang = (x) => (x.prichina === 'перевода нет' || x.prichina.startsWith('нет языков') ? 0 : 1);
+  // сначала дни без страницы на языке (перевода нет, нет языков, имена кириллицей), потом устаревшие — устаревший перевод страницу не прячет
+  const rang = (x) => (x.prichina === 'перевода нет' || /^(нет языков|имена кириллицей)/.test(x.prichina) ? 0 : 1);
   return out.sort((a, b) => rang(a) - rang(b) || path.basename(a.kart).localeCompare(path.basename(b.kart)));
 }
 
