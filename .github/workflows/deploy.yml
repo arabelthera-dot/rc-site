@@ -130,10 +130,10 @@ jobs:
           [ -n "$MEDIA_KLYUCH" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — картинки из dist"; exit 0; }
           export S="$RUNNER_TEMP/ssh-media"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
           # без --delete — только докладываем; --checksum — как у роликов (r790); путь упал — следующий (r833)
-          kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
+          kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --timeout=300 --chmod=D755,F644 --stats --include="*/" \
             --include="*.jpg" --include="*.jpeg" --include="*.png" --include="*.webp" --include="*.avif" --include="*.gif" --include="*.svg" \
             --exclude="*" --prune-empty-dirs \
-            -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+            -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 $SSH_MOST" \
             public/ rcmedia@45.8.146.150: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
           rm -rf "$S"
           [ "$kod" = 0 ] || { echo "::warning::картинки не доложены в хранилище (rsync $kod) — картинки из dist"; exit 0; }
@@ -157,10 +157,12 @@ jobs:
           [ -n "$MEDIA_KLYUCH" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — mp3 из dist"; exit 0; }
           export S="$RUNNER_TEMP/ssh-media-mp3"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
           # без --delete — только докладываем; --checksum — как у роликов (r790); путь упал — следующий (r833)
+          # --timeout=300 и ServerAlive: связь замерла — rsync выходит с кодом и идёт повтор, а не висит до 6 ч предела
+          # задачи (прогон 47794240852: шаг стоял 15+ мин при норме 5 с, выкладка и окно Р975 п.27 не доходили до сайта).
           for popytka in 1 2 3; do
-            kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="*/" \
+            kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --timeout=300 --chmod=D755,F644 --stats --include="*/" \
               --include="*.mp3" --exclude="*" --prune-empty-dirs \
-              -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+              -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 $SSH_MOST" \
               public/ rcmedia@${PROHOD_HOST:-45.8.146.150}: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
             [ "$kod" = 0 ] && break
             [ "$popytka" = 3 ] || { echo "::warning::mp3 в хранилище: попытка $popytka из 3 не вышла (код $kod) — повтор через $((popytka * 30)) с"; sleep $((popytka * 30)); }
