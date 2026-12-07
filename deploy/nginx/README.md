@@ -13,8 +13,11 @@
 # 404 на языке перевода (Р975 п.2)
 
 Сборка кладёт «Такой страницы нет» на каждый язык перевода — `/<код>/404/` (список — `src/data/stranica-404/`). Без правки сервера под `/<код>/…` отдаётся русская `/404.html` и подменяется на языковую в браузере (скрипт в `src/pages/404.astro`). Чтобы сервер сразу отвечал на языке (и поисковики, и проверки без JS видели свой язык), — две вставки и `nginx -t && nginx -s reload`:
-- в `http { }`: `map $uri $rc_yazyk { "~^/([A-Za-z]{2,3}(-[A-Za-z]{2,4})?)/" $1; default -; }` (в кавычках — в выражении есть `{}`);
-- в `server { }` сайта вместо `error_page 404 /404.html;`: `error_page 404 @rc404; location @rc404 { try_files /$rc_yazyk/404/index.html /404.html =404; }`.
+Правило лежит файлами (r-avto-o1, 07.12.2026), на сервер — так же, как `rc-redirects.map`: `curl -so /srv/rc-site/rc-404-yazyk-http.conf https://raw.githubusercontent.com/arabelthera-dot/rc-site/main/deploy/nginx/rc-404-yazyk-http.conf` и то же для `rc-404-yazyk-server.conf`; затем:
+- в `http { }`: `include /srv/rc-site/rc-404-yazyk-http.conf;` (это `map $uri $rc_yazyk …`);
+- в `server { }` сайта вместо `error_page 404 /404.html;`: `include /srv/rc-site/rc-404-yazyk-server.conf;` (это `error_page 404 @rc404;` и `location @rc404 { try_files … }`).
+
+Проба до сервера: `scripts/nginx-404-proba.sh [путь к nginx]` — настоящий nginx без root во временной папке на порту 18404, тот же `try_files $uri $uri/ $uri.html`, что на сервере; 8 адресов (`/de/…`, `/zh-Hans/…` → своя 404; `/net/`, `/og/…`, `/te/…` без файла → русская; код 404 сохраняется). 07.12.2026 прошла на nginx 1.22.1 (пакет Debian, `dpkg -x` без установки); со старой строкой `error_page 404 /404.html;` — 3 сбоя и код 1.
 
 Списка языков в правиле нет (r1133, 07.12.2026): прежняя строка перечисляла 39 кодов руками, и язык, добавленный после, молча оставался бы с русской 404. Теперь сервер берёт первый сегмент адреса и отдаёт `/<сегмент>/404/index.html`, если сборка её положила, иначе — русскую `/404.html` (так и для русских разделов вроде `/og/…`). Код ответа остаётся 404: `error_page` без `=` его не меняет, `try_files` в именованном location отдаёт файл, а не переадресует. Как в мире — nginx.org: [error_page](https://nginx.org/en/docs/http/ngx_http_core_module.html#error_page) с именованным location, [try_files](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files), [map](https://nginx.org/en/docs/http/ngx_http_map_module.html) с выделением из регулярного выражения.
 
