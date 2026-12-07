@@ -79,6 +79,10 @@ on:
         description: "перевести недостающие строки интерфейса (src/data/stroki) без карточек"
         type: boolean
         default: false
+      povtor:
+        description: "который подряд повтор догона после падения (ставит машина, задание trevoga)"
+        required: false
+        default: "0"
   schedule:
     - cron: '17 2,8,14,20 * * *'  # 05:17, 11:17, 17:17, 23:17 по Москве — догон долга (Р1027, О2)
 concurrency:
@@ -395,8 +399,29 @@ jobs:
     if: failure()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
-    permissions: {}
+    permissions:
+      actions: write
     steps:
+      # Догон после падения (О2, п.4 учёта, 07.12.2026): цепочку продолжал только сдавший заявку прогон, а расписание perevod
+      # не срабатывает (см. шапку) — 47802677517 упал на сдаче в 15:37, догон стоял до ручного пуска в 16:09. Теперь упавший
+      # прогон долга сам запускает следующий, но не больше POVTOROV раз подряд: падение от постоянной причины не крутится по кругу
+      # (успешная сдача обнуляет счёт — её пуск идёт без povtor). Сдача прошла — следующий уже запущен ею, здесь не трогаем.
+      # Как в мире — повтор с пределом попыток (max_attempts у https://github.com/nick-fields/retry) и пуск прогона из прогона
+      # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+      # Откат — убрать этот шаг и вход povtor.
+      - name: догон после падения
+        if: (github.event_name == 'schedule' || inputs.dolg == true) && needs.sdat.result != 'success' && vars.RC_PEREVOD != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POVTOR: ${{ inputs.povtor || '0' }}
+          POVTOROV: 2
+        run: |
+          if [ "$POVTOR" -ge "$POVTOROV" ]; then
+            echo "::warning::догон упал $((POVTOR + 1)) раз подряд — цепочка стоит до расписания или ручного пуска (gh workflow run perevod.yml -f dolg=true)"
+            exit 0
+          fi
+          gh workflow run perevod.yml -R "$GITHUB_REPOSITORY" --ref main -f dolg=true -f povtor=$((POVTOR + 1))
+          echo "- догон упал — запущен повтор $((POVTOR + 1)) из $POVTOROV" >> "$GITHUB_STEP_SUMMARY"
       - name: тревога в Telegram
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
