@@ -341,9 +341,13 @@ jobs:
           # в dist запасным путём, и считать их в бюджет значит из-за сбоя хранилища не выложить сайт вовсе (прогон
           # 47376996569: 1088 МБ, релиз не обновлён, сервер отдавал старую сборку). Бюджет по типу ресурса — как
           # web.dev «Performance budgets 101»; рост медиа видит ves, запасной путь — тревога trevoga.
-          sayt=$(du -sm --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --files0-from=- | tail -n 1 | cut -f1)
+          # Р1127 (07.12.2026): сайт растёт страницами и переводами, и неподвижный бюджет 1000 МБ уронил выкладку на
+          # 1052 МБ (прогон 47799553489), хотя Pages и сервер такой сайт принимают. Бюджет теперь предупреждает, а не
+          # валит: вес — настоящий (--apparent-size, как ves-sborki.mjs; блоки диска давали +80 МБ на 23 тыс. файлов),
+          # внезапный рост ловит ves (>10 %), ролики — проверка mp4 выше. Валит только настоящий предел — шаг «сайт в релиз».
+          sayt=$(du -sm --apparent-size --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --apparent-size --files0-from=- | tail -n 1 | cut -f1)
           echo "paket: сайт без роликов и mp3 $sayt МБ, mp3 в сборке $mp3 МБ"
-          [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || { echo "::error::paket: сайт без роликов и mp3 $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ"; exit 1; }
+          [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || echo "::warning::paket: сайт без роликов и mp3 $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ — выкладка идёт, прогноз до предела — в шаге «сайт в релиз»"
       - name: релиз vykladka
         run: |
           set -euo pipefail
@@ -357,12 +361,25 @@ jobs:
           tar -czf paket/sayt.tar.gz -C dist .
           (cd paket && sha256sum sayt.tar.gz > sayt.sha256)
           echo "paket: sayt.tar.gz $(du -m paket/sayt.tar.gz | cut -f1) МБ, $(cat paket/sayt.sha256)"
+          # Настоящий предел (Р1127): файл релиза GitHub — меньше 2 ГиБ. Прогноз до запуска: прирост архива к прошлому
+          # выпуску и сколько таких выпусков осталось до предела; меньше 20 — предупреждение, за пределом — отказ.
+          predel=$((2 * 1024 * 1024 * 1024 - 64 * 1024 * 1024))
+          razmer=$(stat -c %s paket/sayt.tar.gz)
+          bylo=$(gh release view "$TEG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[]|select(.name=="sayt.tar.gz").size' 2>/dev/null || echo 0)
+          prirost=$(( razmer - ${bylo:-0} ))
+          if [ "${bylo:-0}" -gt 0 ] && [ "$prirost" -gt 0 ]; then ostalos=$(( (predel - razmer) / prirost )); else ostalos=-1; fi
+          prognoz="архив $((razmer / 1048576)) МБ из $((predel / 1048576)) МБ предела, к прошлому выпуску $((prirost / 1048576)) МБ"
+          [ "$ostalos" -ge 0 ] && prognoz="$prognoz, до предела ~$ostalos таких выпусков"
+          echo "paket: прогноз — $prognoz"
+          [ "$razmer" -le "$predel" ] || { echo "::error::paket: $prognoz — больше предела файла релиза GitHub (2 ГиБ), сборку делить на части"; exit 1; }
+          if [ "$ostalos" -ge 0 ] && [ "$ostalos" -lt 20 ]; then echo "::warning::paket: $prognoz — пора делить сборку на части"; fi
           gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz
           # sayt.sha256 — последним: сервер видит новый хэш, только когда архив уже на месте.
           gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256
           {
             echo "### 📦 Пакет для забора сервером"
             echo "Релиз \`$TEG\`: sayt.tar.gz $(du -m paket/sayt.tar.gz | cut -f1) МБ, ролики — в хранилище media.russian-civilization.ru."
+            echo "Прогноз роста: $prognoz."
           } >> "$GITHUB_STEP_SUMMARY"
   # Что весит в сборке (Р1035 п.12, 05.12.2026): сборка доросла до 1647 МБ, и порог выкладки подняли переменной до 3000,
   # не найдя причины (ею были ролики mp4 в dist — 01.11 они занимали 781 из 1374 МБ; с Р825 их в сборке нет). Теперь на
