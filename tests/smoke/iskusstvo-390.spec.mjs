@@ -11,7 +11,7 @@ import { vyshel } from '../../src/lib/vyhod.mjs';
 // (и русский), каждая ссылка 200 и с оформлением (все <link rel=stylesheet> 200, text/css); галерея — #galereya
 // идёт лентой (прокрутка вбок) и в ней не меньше 8 картин (тот же порог — замок сборки в src/lib/dni-iskusstvo.mjs);
 // полосы — на снимке всей страницы нет светлых полос (строки, где ≥ 90% точек rgb > 220, подряд не выше 40 px).
-// Окружение: SMOKE_DNI — «iskusstvo/ММ-ДД,…» вместо всех выпущенных карточек с «adres: den» (RC_PO_DATE — как у сборки); SMOKE_KRASNOE — папка, куда
+// Окружение: SMOKE_DNI — «iskusstvo/ММ-ДД,…» вместо всех выпущенных карточек с «adres: den» (RC_PO_DATE — из окружения шага); SMOKE_KRASNOE — папка, куда
 // пишется красное «день · пункт» строкой на файл (для тревоги в Телеграм, deploy.yml задача zhivoy);
 // SMOKE_SLOMAT=1 — каждый пункт заведомо ломается (проба: все пункты обязаны покраснеть).
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
