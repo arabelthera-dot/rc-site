@@ -192,7 +192,13 @@ for (const x of dni) {
     const prochie = Object.fromEntries(Object.entries(TOLKO ? x.fayl._gotovo ?? {} : {}).filter(([c]) => !KODY.includes(c)));
     x.fayl._gotovo = { ...prochie, ...gotovy };
   }
-  zapisat(x.papka, x.kuda, x.fayl, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
+  // Р1125 п.4: группа матрицы perevod.yml (PEREVOD_YAZYKI) пишет только ru и свои языки. Раньше chitat() поднимал все 39 языков
+  // и zapisat() переписывал их файлы в каждой группе: шаг obratno (git status) сверял обратным переводом все 39 языков
+  // в каждой из 10 групп — 35–92 мин на задачу из 1–2,5 ч (прогон 47700031735), а артефакт группы вёз чужие старые файлы,
+  // которые sdat кладёт поверх свежих. Как в мире — каждый шард матрицы отдаёт только свою часть
+  // (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations).
+  const svoi = TOLKO ? Object.fromEntries(Object.entries(x.fayl).filter(([k]) => k.startsWith('_') || k === 'ru' || KODY.includes(k))) : x.fayl;
+  zapisat(x.papka, x.kuda, svoi, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
   const n = Object.keys(x.fayl.ru).length;
   console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}, предложений из памяти ${x.predlozheniy ?? 0}, терминов словаря подставлено ${x.terminov ?? 0}, имён латиницей ${x.latinicey ?? 0}`);
   for (const u of dlinnye(x.fayl)) console.log(`длинно: ${u.code} ${u.kluch} ${u.dlina} > ${u.potolok}`);
