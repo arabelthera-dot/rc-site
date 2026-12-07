@@ -11,6 +11,8 @@
 # Р1032 (мера 1 разбора 05.12.2026): тот же запуск сверяет /sborka.txt на живом сайте с main — правка main не на сайте
 # дольше SVEZHEST_MIN (переменная, 30 мин) → одно сообщение в тот же чат, догнал — «догнал». MAIN_SHA только при запуске
 # с main (расписание); ручной пуск с ветки сверку пропускает. GH_TOKEN — сравнение коммитов (contents: read).
+# Р975 п.27 (07.12.2026): тот же запуск сверяет «принято» из окна недели с живым okno-otvety.json (scripts/storozh/okno.mjs),
+# не дошло дольше OKNO_MIN (переменная, 120 мин) → одно сообщение на день музея. Нужно issues: read.
 name: storozh
 on:
   schedule:
@@ -23,6 +25,7 @@ on:
         default: false
 permissions:
   contents: read
+  issues: read     # сторож окна читает комментарии с ответами Сергея (scripts/storozh/okno.mjs)
   actions: write   # отметка «сайт лежит» между запусками хранится в кэше
 concurrency:
   group: storozh
@@ -35,7 +38,10 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: scripts/storozh
+          sparse-checkout: |
+            scripts/storozh
+            scripts/okno-otvet.mjs
+          sparse-checkout-cone-mode: false
       # Отметка прошлого состояния: файл .storozh/lezhit есть — в прошлый раз сайт лежал.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -52,6 +58,7 @@ jobs:
           SVEZHEST_MIN: ${{ vars.SVEZHEST_MIN || '30' }}
           VYKLADKA_POROG: ${{ vars.VYKLADKA_POROG || '1' }}
           MAIN_SHA: ${{ github.ref == 'refs/heads/main' && github.sha || '' }}
+          OKNO_MIN: ${{ vars.OKNO_MIN || '120' }}
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/storozh/storozh.sh
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
