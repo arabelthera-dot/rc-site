@@ -31,7 +31,7 @@ const noLic = cards.filter((f) => !f.lic).length;
       <section id={g.m.slug}>
         <h2>{g.m.title_ru}</h2>
         {g.cards.length > 0 && (
-          <table class="avtory-tablica">
+          <div class="avtory-prokrutka" role="region" aria-label={`Кадры: ${g.m.title_ru}`} tabindex="0"><table class="avtory-tablica">
             <thead><tr><th>Кадр</th><th>Автор и источник</th><th>Лицензия</th><th>День</th></tr></thead>
             <tbody>{g.cards.map((f) => (
               <tr>
@@ -40,11 +40,11 @@ const noLic = cards.filter((f) => !f.lic).length;
                 <td>{licName(f.credit) || <span class="lic-net">не указана</span>}</td>
                 <td><a href={dayUrl(f.museum, f.key)}>{f.title || f.key}</a></td>
               </tr>))}</tbody>
-          </table>)}
+          </table></div>)}
         {g.pages.length > 0 && (
           <details>
             <summary>Кадры полных страниц дней: {g.pages.length}</summary>
-            <table class="avtory-tablica">
+            <div class="avtory-prokrutka" role="region" aria-label={`Кадры полных страниц: ${g.m.title_ru}`} tabindex="0"><table class="avtory-tablica">
               <thead><tr><th>Кадр</th><th>Подпись на странице</th><th>Лицензия</th><th>День</th></tr></thead>
               <tbody>{g.pages.map((f) => (
                 <tr>
@@ -53,7 +53,7 @@ const noLic = cards.filter((f) => !f.lic).length;
                   <td>{pageLic(f) && f.lic ? pageLic(f) : <span class="lic-net">{pageLic(f) || 'не указана'}</span>}</td>
                   <td><a href={dayUrl(f.museum, f.key)}>{f.key}</a></td>
                 </tr>))}</tbody>
-            </table>
+            </table></div>
           </details>)}
       </section>))}
   </div>
@@ -61,6 +61,9 @@ const noLic = cards.filter((f) => !f.lic).length;
 <style>
   .avtory { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
   .avtory-oglavlenie ul { columns: 2; padding-left: 1.2rem; }
+  /* широкая таблица листается внутри себя, страница не шире экрана 390 (Р1024, О7) */
+  .avtory-prokrutka { max-width: 100%; overflow-x: auto; }
+  .avtory-tablica td { overflow-wrap: anywhere; }
   .avtory-tablica { width: 100%; border-collapse: collapse; margin: .5rem 0 1.5rem; font-size: var(--razmer-92rem); }
   .avtory-tablica th, .avtory-tablica td { border-bottom: 1px solid var(--cvet-000000-a12); padding: .45rem .5rem; text-align: left; vertical-align: top; }
   .avtory-tablica img { display: block; width: 96px; height: auto; max-height: 96px; object-fit: cover; margin-bottom: .25rem; }

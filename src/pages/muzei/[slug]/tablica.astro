@@ -23,11 +23,13 @@ const withImg = days.filter((d) => (d.data.images ?? []).length > 0).length;
 <Base title={`${s('tablicaGoda')} · ${m.title_ru}`} description={`${m.title_ru}: ${s('tablicaOpisanie')}`} museum={m.slug} museumTitle={m.title_ru} here={s('tablicaGoda')}>
   <header slot="header"><div class="b1">{m.title_ru}</div><h1>{s('tablicaGoda')}</h1></header>
   <p class="calstat">{s('zapisey')} <b>{days.length}</b> · {s('sKartinkoy')} <b>{withImg}</b></p>
+  <div class="tablica-prokrutka" role="region" aria-label={s('tablicaGoda')} tabindex="0">
   <table class="yadro-tablica">
     <thead><tr><th>{s('stolbecData')}</th><th>{s('stolbecNazvanie')}</th><th>{s('stolbecHuk')}</th><th>{s('stolbecKartinka')}</th></tr></thead>
     <tbody>{days.map((d) => (
       <tr data-k={d.data.key}><td>{date(d.data.key)}</td><td><a href={`${base}muzei/${m.slug}/den/${d.data.key}/`}>{d.data.title}</a></td>
         <td>{d.data.hook ?? '—'}</td><td>{(d.data.images ?? []).length > 0 ? s('est') : s('net')}</td></tr>))}</tbody>
   </table>
+  </div>
   <Fragment slot="footer"><a href={`${base}muzei/${m.slug}/calendar/`}>{`${strelkaNazad(lang.dir)} ${s('kalendarMuzeya')}`}</a> · <a href={`${base}muzei/${m.slug}/`}>{s('vMuzey')}</a></Fragment>
 </Base>
