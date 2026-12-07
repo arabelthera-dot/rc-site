@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { brakYazyka } from '../../src/lib/yazyk-perevoda.mjs';
+import { skryt } from '../../src/lib/vyhod.mjs';
 
 // День Музея русского искусства на телефоне 390 px (Р1027): машина открывает живую страницу дня в браузере шириной
 // 390×844 (образец — https://playwright.dev/docs/emulation#viewport) и по каждому дню проверяет шесть пунктов:
@@ -20,11 +21,14 @@ const SLOMAT = process.env.SMOKE_SLOMAT === '1';
 const KRASNOE = process.env.SMOKE_KRASNOE ? path.resolve(process.env.SMOKE_KRASNOE) : null;
 
 const stranica = (d) => `/muzei/${MUZEI}/den/${d.split('/')[1]}/`;
+// Скрытый до «да» Сергея день (skryt_do_da, src/lib/vyhod.mjs) живая сборка не выпускает — на его адресе «День готовится»;
+// проверка его пропускает тем же skryt(), что и сборка (r1136: 01-27 краснел «нет #galereya»).
+const vyshelZhivoy = (d) => !skryt({ muzei: MUZEI, key: d.split('/')[1] }, KOREN);
 function dniDlyaProverki() {
-  if (process.env.SMOKE_DNI) return process.env.SMOKE_DNI.split(',').map((s) => s.trim()).filter((d) => d.startsWith(`${MUZEI}/`));
+  if (process.env.SMOKE_DNI) return process.env.SMOKE_DNI.split(',').map((s) => s.trim()).filter((d) => d.startsWith(`${MUZEI}/`)).filter(vyshelZhivoy);
   const sh = path.join(KOREN, 'src/content/dni-shablon', MUZEI);
   return fs.readdirSync(sh).filter((f) => /^\d\d-\d\d\.ya?ml$/.test(f) && /^adres: den$/m.test(fs.readFileSync(path.join(sh, f), 'utf8')))
-    .map((f) => `${MUZEI}/${f.slice(0, 5)}`).sort();
+    .map((f) => `${MUZEI}/${f.slice(0, 5)}`).filter(vyshelZhivoy).sort();
 }
 // Языки дня — как src/lib/gotovnost-perevoda.mjs (там import.meta.glob, вне Vite не грузится): ключи _gotovo из всех
 // src/data/perevod/<код>/iskusstvo-ММ-ДД.json, кроме языков с title, h1 или description не на своём языке (Р1032 мера 6);
@@ -111,7 +115,7 @@ for (const d of DNI) {
 
     test(`${d} · галерея художника лентой, не меньше ${GALEREYA_MIN}`, async () => {
       const g = page.locator('#galereya');
-      await expect(g, 'нет галереи художника #galereya').toHaveCount(1);
+      await expect(g, `#galereya на странице не ровно одна: ${await g.count()} (0 — нет галереи, 2+ — блок выведен дважды)`).toHaveCount(1);
       const lenta = await g.locator('.gal-row').first().evaluate((el) => {
         const s = getComputedStyle(el);
         return { flex: s.display.includes('flex') || s.display.includes('grid'), vbok: /auto|scroll/.test(s.overflowX) && el.scrollWidth > el.clientWidth };
