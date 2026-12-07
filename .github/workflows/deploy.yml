@@ -211,7 +211,21 @@ jobs:
         with:
           sparse-checkout: scripts/zerkalo-podpapka.mjs
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      # Р1129 (07.12.2026): закачка сборки ~1 ГБ обычно 35–91 с, но 47815571297 висела 26,5 мин без единой строки
+      # (download-artifact v4 предела не ставит) — Pages ждал зеркало, коммит дошёл до сайта через 42 мин.
+      # Предел шагу 5 мин и вторая попытка (timeout-minutes шага, документация GitHub Actions). Откат — снять пару шагов.
+      - id: artefakt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        timeout-minutes: 5
+        continue-on-error: true
+        with:
+          name: github-pages
+          path: artefakt
+      - if: steps.artefakt.outcome != 'success'
+        run: echo "::warning::закачка сборки не уложилась в 5 мин (${{ github.job }}) — вторая попытка"
+      - if: steps.artefakt.outcome != 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        timeout-minutes: 10
         with:
           name: github-pages
           path: artefakt
@@ -319,7 +333,19 @@ jobs:
       TEG: vykladka
       RU_SAYT_MAX_MB: ${{ vars.RU_SAYT_MAX_MB }}
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      # Предел 5 мин и вторая попытка — как в zerkalo (Р1129): пакет ждёт забор сервера для .ru.
+      - id: artefakt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        timeout-minutes: 5
+        continue-on-error: true
+        with:
+          name: github-pages
+          path: artefakt
+      - if: steps.artefakt.outcome != 'success'
+        run: echo "::warning::закачка сборки не уложилась в 5 мин (${{ github.job }}) — вторая попытка"
+      - if: steps.artefakt.outcome != 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        timeout-minutes: 10
         with:
           name: github-pages
           path: artefakt
