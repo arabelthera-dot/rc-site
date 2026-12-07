@@ -52,6 +52,7 @@ jobs:
           PUBLIC_POCHTA: ${{ vars.PUBLIC_POCHTA }}
           PUBLIC_POCHTA_FORMA: ${{ vars.PUBLIC_POCHTA_FORMA }}
         run: |
+          node scripts/proverka-tls.mjs
           node scripts/yazyk-perevoda.mjs > /dev/null || true
           node scripts/reestr-rolikov.mjs
           free -m
@@ -59,7 +60,7 @@ jobs:
           start=$(date +%s)
           /usr/bin/time -v -o time.txt node --max-old-space-size=${{ matrix.lim }} ./node_modules/astro/bin/astro.mjs build > build.log 2>&1
           kod=$?
-          tail -30 build.log
+          tail -40 build.log
           html=$(find dist -name '*.html' 2>/dev/null | wc -l)
           perev=$(find dist -path 'dist/*/muzei/*/den/*/index.html' 2>/dev/null | grep -v '^dist/muzei/' | wc -l)
           rss=$(awk -F': ' '/Maximum resident/{print int($2/1024)}' time.txt)
