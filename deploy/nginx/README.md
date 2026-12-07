@@ -12,8 +12,11 @@
 
 # 404 на языке перевода (Р975 п.2)
 
-Сборка кладёт «Такой страницы нет» на каждый язык перевода — `/<код>/404/` (список — `src/data/stranica-404/`). Без правки сервера под `/<код>/…` отдаётся русская `/404.html` и подменяется на языковую в браузере (скрипт в `src/pages/404.astro`). Чтобы сервер сразу отвечал на языке (и поисковики, и проверки без JS видели свой язык), в `server { }` сайта — одна строка, коды через `|`:
-- `location ~ ^/(en|zh-Hans|es|ar|fr|de|pt|hi|he|fa|bn|ur|id|ja|ko|vi|tr|it|pl|uk|nl|th|ta|te|mr|gu|kn|pa|sw|ms|uz|az|kk|my|am|ro|ha|ps|km)/ { error_page 404 /$1/404/; try_files $uri $uri/ $uri.html =404; }`
+Сборка кладёт «Такой страницы нет» на каждый язык перевода — `/<код>/404/` (список — `src/data/stranica-404/`). Без правки сервера под `/<код>/…` отдаётся русская `/404.html` и подменяется на языковую в браузере (скрипт в `src/pages/404.astro`). Чтобы сервер сразу отвечал на языке (и поисковики, и проверки без JS видели свой язык), — две вставки и `nginx -t && nginx -s reload`:
+- в `http { }`: `map $uri $rc_yazyk { "~^/([A-Za-z]{2,3}(-[A-Za-z]{2,4})?)/" $1; default -; }` (в кавычках — в выражении есть `{}`);
+- в `server { }` сайта вместо `error_page 404 /404.html;`: `error_page 404 @rc404; location @rc404 { try_files /$rc_yazyk/404/index.html /404.html =404; }`.
 
-Проверка: `curl -s https://russian-civilization.ru/en/net-takoy/ | grep -o '<html lang="[^"]*"'` → `lang="en"`, код ответа 404.
-Откат: убрать строку, `nginx -t && nginx -s reload` — снова русская 404 с подменой в браузере.
+Списка языков в правиле нет (r1133, 07.12.2026): прежняя строка перечисляла 39 кодов руками, и язык, добавленный после, молча оставался бы с русской 404. Теперь сервер берёт первый сегмент адреса и отдаёт `/<сегмент>/404/index.html`, если сборка её положила, иначе — русскую `/404.html` (так и для русских разделов вроде `/og/…`). Код ответа остаётся 404: `error_page` без `=` его не меняет, `try_files` в именованном location отдаёт файл, а не переадресует. Как в мире — nginx.org: [error_page](https://nginx.org/en/docs/http/ngx_http_core_module.html#error_page) с именованным location, [try_files](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files), [map](https://nginx.org/en/docs/http/ngx_http_map_module.html) с выделением из регулярного выражения.
+
+Проверка: `curl -s -o /dev/null -w '%{http_code}' https://russian-civilization.ru/de/net-takoy-stranicy-xyz/` → `404`, `curl -s https://russian-civilization.ru/de/net-takoy-stranicy-xyz/ | grep -o '<html lang="[^"]*"'` → `lang="de"`; `/net-takoy/` и `/og/net-takoy/` → `lang="ru"`.
+Откат: вернуть `error_page 404 /404.html;`, убрать `map` и `location @rc404`, `nginx -t && nginx -s reload` — снова русская 404 с подменой в браузере.
