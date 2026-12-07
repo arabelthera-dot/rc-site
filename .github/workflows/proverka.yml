@@ -200,6 +200,7 @@ jobs:
             node_modules/.cache/rc-og-den
             node_modules/.cache/rc-kartinki
             node_modules/.cache/rc-dz
+            node_modules/.cache/rc-tls
           key: rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'public/**') }}
           restore-keys: |
             rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
