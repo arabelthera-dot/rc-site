@@ -35,11 +35,15 @@ export function yazyk(code) {
 // src/data/perevod/<код>/<музей>-<ММ-ДД>.json (scripts/perevod-dnya.mjs, папка на язык — perevod-papki.mjs) есть его раздел; прочие страницы — по ready:true.
 // Пока ни один язык, кроме русского, не готов — пусто: пометок и связей перевода нет, русский вывод прежний.
 const DEN_RE = /^muzei\/([^/]+)\/den\/(\d\d-\d\d)\/$/;
+// В кэше — только _gotovo и коды языков со строками, не сами строки (Р1127): иначе к концу сборки в памяти лежали бы
+// все файлы переводов и память росла бы с каждой переводной страницей.
 const perevody = new Map();
 function perevodDnya(museum, key) {
   const id = `${museum}-${key}`;
   if (!perevody.has(id)) {
-    perevody.set(id, chitat(PAPKA_DNYA, id) ?? {});
+    const fayl = chitat(PAPKA_DNYA, id) ?? {};
+    const est = Object.keys(fayl).filter((k) => !k.startsWith('_') && Object.keys(fayl[k] ?? {}).length);
+    perevody.set(id, { _gotovo: fayl._gotovo, est: new Set(est) });
   }
   return perevody.get(id);
 }
@@ -59,8 +63,8 @@ export function yazykiStranicy(rest) {
   const drugie = gotovye.filter((y) => y.code !== poUmolchaniyu);
   if (!drugie.length) return [];
   if (!den) return drugie;
-  const fayl = perevodDnya(den[1], den[2]);
-  return drugie.filter((y) => Object.keys(fayl[y.code] ?? {}).length);
+  const { est } = perevodDnya(den[1], den[2]);
+  return drugie.filter((y) => est.has(y.code));
 }
 
 /** Пометки hreflang: русский, языки перевода страницы и x-default (русский). Код языка — BCP 47 (yazyki.json). */
