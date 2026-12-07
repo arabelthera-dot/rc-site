@@ -89,9 +89,12 @@ def perevesti(teksty, s, t):
         for k in KONEC.split(tekst.strip().translate(KAVYCHKI)):
             gde.append(i); kuski.append(k)
     src = [[KODY[s]] + tok.encode(k, add_special_tokens=False).tokens + ['</s>'] for k in kuski]
-    # translate_iterable — пачками по ~256 токенов, а не весь день разом: одним translate_batch на 400 кусков 3.3B съедает
-    # больше 9 ГБ и падает по памяти (OOM на пробе 01-02, 29.11.2026); у раннера GitHub памяти 7–16 ГБ
-    out = model.translate_iterable(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=256, batch_type='tokens',
+    # translate_iterable — пачками по ~1024 токена, а не весь день разом: одним translate_batch на 400 кусков 3.3B съедает
+    # больше 9 ГБ и падает по памяти (OOM на пробе 01-02, 29.11.2026); у раннера GitHub памяти 7–16 ГБ.
+    # 1024 вместо 256 (Р1125 п.4, 07.12.2026): замер на своём сервере, 64 куска ru→en — 113 с против 205–215 с, 62 из 64
+    # дословно те же, пик памяти 5,3 ГБ. Как в мире — https://opennmt.net/CTranslate2/performance.html (пачка больше —
+    # быстрее на CPU). Откат — вернуть 256.
+    out = model.translate_iterable(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=1024, batch_type='tokens',
                                    beam_size=4, max_decoding_length=256, repetition_penalty=1.1)
     gotovo = [[] for _ in teksty]
     for i, r in zip(gde, out):
