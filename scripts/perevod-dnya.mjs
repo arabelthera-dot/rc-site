@@ -165,7 +165,8 @@ const staroeX = new Map(dni.map((x) => [x, new Set(ustarevshie(x.fayl).map((u) =
 if (!PROVERKA || LATINICA) for (const x of dni) for (const code of KODY.filter((c) => !(c in RUSSKIE))) {
   for (const [k, t] of Object.entries(x.fayl[code] ?? {})) {
     if (!(k in x.fayl.ru) || staroeX.get(x).has(`${code} ${k}`)) continue;
-    const l = latinizirovat(t, doslovnye(x.fayl.ru[k], k, x.ne), x.fayl.ru[k]);
+    // Р1107: название источника, переведённое не целиком («Qalereyası · И. М. Прянишников»), — имя латиницей; целиком на языке подлинника — как есть
+    const l = t === x.fayl.ru[k] ? t : latinizirovat(t, doslovnye(x.fayl.ru[k], k, x.ne, false), x.fayl.ru[k]);
     if (l !== t) { zapisatPerevod(x.fayl, code, k, l); x.sdelano.add(code); x.latinicey = (x.latinicey ?? 0) + 1; }
   }
 }
@@ -192,7 +193,10 @@ for (const x of dni) {
     const prochie = Object.fromEntries(Object.entries(TOLKO ? x.fayl._gotovo ?? {} : {}).filter(([c]) => !KODY.includes(c)));
     x.fayl._gotovo = { ...prochie, ...gotovy };
   }
-  zapisat(x.papka, x.kuda, x.fayl, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
+  // Р1103: прогон на части языков (PEREVOD_YAZYKI, часть матрицы perevod.yml) пишет только ru и свои языки — иначе он срезает
+  // у чужих языков строки, которых нет в ru, и его файл при сборке частей затирает перевод той части, где язык переводился (#2267: de −120 строк)
+  zapisat(x.papka, x.kuda, TOLKO ? Object.fromEntries(Object.entries(x.fayl).filter(([k]) => k.startsWith('_') || k === 'ru' || KODY.includes(k))) : x.fayl,
+    x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
   const n = Object.keys(x.fayl.ru).length;
   console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}, предложений из памяти ${x.predlozheniy ?? 0}, терминов словаря подставлено ${x.terminov ?? 0}, имён латиницей ${x.latinicey ?? 0}`);
   for (const u of dlinnye(x.fayl)) console.log(`длинно: ${u.code} ${u.kluch} ${u.dlina} > ${u.potolok}`);
