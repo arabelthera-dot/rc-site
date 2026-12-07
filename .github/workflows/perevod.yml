@@ -334,7 +334,14 @@ jobs:
           # клон частичный: ушёл main — push без переговоров шлёт всё дерево, HTTP 500 (Р820, как в rolik-na-sait.yml)
           git config push.negotiate true
           VETKA="avto/perevod-${GITHUB_SHA::8}-$(printf %s "$FAYLY" | sha1sum | cut -c1-8)"
-          git switch -q -C "$VETKA"
+          # Перевод идёт часами, main за это время меняет .github/workflows/: ветка от старого коммита прогона «правит» их
+          # обратно, и GitHub отказывает ключу без права workflows (47802677517, 07.12: 10 групп за 5 ч пропали). Ветка — от свежего main.
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            git fetch -q --depth=1 origin main
+            git switch -q -C "$VETKA" FETCH_HEAD
+          else
+            git switch -q -C "$VETKA"
+          fi
           # у каждого языка свой файл (src/lib/perevod-papki.mjs): группы не пересекаются, ru/ у всех одинаковый
           vyvod=""
           for a in sobrano/*/; do
