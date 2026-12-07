@@ -109,6 +109,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       DOLG_N: 2  # тяжёлых карточек; лёгкие (кириллица в переводе) — попутно, до 20 (scripts/perevod-dolg.mjs)
       SVOI_N: ${{ vars.RC_RUNNER_PEREVOD || '0' }}
+      OBLAKO_DOLG: ${{ vars.RC_PEREVOD_OBLAKO_DOLG || '5' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -150,7 +151,15 @@ jobs:
           # свой сервер — только догону долга (О2, 07.12): прогоны по слиянию ждали его часами (см. perevesti)
           [ "$DOLG" = true ] || SVOI_N=0
           # мест матрицы — 5 облачных + SVOI_N своих: группа своего сервера не ждёт облачные (см. perevesti)
-          echo "mesta=$(( 5 + $(node -e "console.log(Math.min(10,Math.max(0,parseInt(process.env.SVOI_N,10)||0)))") ))" >> "$GITHUB_OUTPUT"
+          # Догон — одной волной (О2 п.4, 07.12.2026): 9 облачных групп в 5 местах шли двумя волнами, группа на 2 карточки —
+          # 1,5–2,7 ч (по 17–42 мин на язык), прогон 47802677517 — 4,5+ ч на 2 карточки, долг января — 77 карточек. Прогоны
+          # догона идут по одному (группа perevod-dolg), поэтому у догона облачных мест RC_PEREVOD_OBLAKO_DOLG (до 15 из 20 машин
+          # GitHub у открытого репо); машино-часы те же, прогон короче вдвое. Как в мире — max-parallel матрицы
+          # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#defining-the-maximum-number-of-concurrent-jobs)
+          # и предел одновременных заданий (https://docs.github.com/en/actions/reference/limits#job-concurrency-limits-for-github-hosted-runners).
+          # Откат — переменную очистить (снова 5).
+          OBLAKO=5; [ "$DOLG" = true ] && OBLAKO=$(node -e "console.log(Math.min(15,Math.max(5,parseInt(process.env.OBLAKO_DOLG,10)||5)))")
+          echo "mesta=$(( OBLAKO + $(node -e "console.log(Math.min(10,Math.max(0,parseInt(process.env.SVOI_N,10)||0)))") ))" >> "$GITHUB_OUTPUT"
           # последние SVOI_N групп — на свой сервер, остальные — в облако (смешанно, см. perevesti)
           echo "svoi=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));const n=Math.max(0,parseInt(process.env.SVOI_N,10)||0);console.log(JSON.stringify(n?g.slice(-n):[]))")" >> "$GITHUB_OUTPUT"
   perevesti:
