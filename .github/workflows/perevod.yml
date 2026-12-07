@@ -107,7 +107,7 @@ jobs:
       IGRY: ${{ vars.RC_PEREVOD_IGRY == '1' }}
       STROKI: ${{ inputs.stroki == true }}
       GH_TOKEN: ${{ github.token }}
-      DOLG_N: 2
+      DOLG_N: 2  # тяжёлых карточек; лёгкие (кириллица в переводе) — попутно, до 20 (scripts/perevod-dolg.mjs)
       SVOI_N: ${{ vars.RC_RUNNER_PEREVOD || '0' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -132,7 +132,7 @@ jobs:
             FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
             # сколько карточек долга останется после этого прогона — sdat запускает следующий прогон (цепочка, О2)
             echo "ostatok=$(( $(node scripts/perevod-dolg.mjs --krome="$KROME" | wc -w) - $(echo $FAYLY | wc -w) ))" >> "$GITHUB_OUTPUT"
-            { echo "Долг перевода (в работу — первые $DOLG_N; уже в заявках: ${KROME:-нет}):"; node scripts/perevod-dolg.mjs --krome="$KROME" --podrobno; } | tee -a "$GITHUB_STEP_SUMMARY"
+            { echo "Долг перевода (в работу — первые $DOLG_N тяжёлых и до 20 лёгких; уже в заявках: ${KROME:-нет}):"; node scripts/perevod-dolg.mjs --krome="$KROME" --podrobno; } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           [ -n "$FAYLY" ] || [ "$DOLG" = true ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
           # строки игры <музей>-<ММ-ДД>.json → карточка дня, если её ещё нет в списке (Р975 п.29; выключатель RC_PEREVOD_IGRY)
