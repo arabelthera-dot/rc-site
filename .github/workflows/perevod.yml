@@ -53,11 +53,18 @@
 # write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow) и предупреждение
 # GitHub о пропуске расписания под нагрузкой (https://docs.github.com/en/actions/reference/workflows-and-actions/
 # events-that-trigger-workflows#schedule). Откат — revert заявки avto-o2-1206-2250.
+# Строки интерфейса сами (О1 п.2, 07.12.2026): scripts/perevod-strok.mjs запускали помощники руками по языку — новые строки ru.json
+# (#2299 — 67 штук) неделями висели английскими: 07.12 у te, th, tr, uk, ur, vi нет 67–76 строк из 431. Теперь каждая группа
+# perevesti после дня переводит недостающие строки своих языков (перевод только того, чего нет, — готовые не трогаются), файлы
+# языков src/data/stroki/<код>.json идут отдельным артефактом (только изменённые — у групп разные файлы) в ту же заявку;
+# слияние правки ru.json само запускает прогон, ручной пуск — gh workflow run perevod.yml -f stroki=true. Как в мире —
+# Weblate: машинный перевод при обновлении исходника (https://docs.weblate.org/en/latest/admin/machine.html#automatic-translation).
+# Откат — revert заявки avto-o1-1207-1405-stroki-sami.
 name: perevod
 on:
   push:
     branches: [main]
-    paths: ['src/content/dni-shablon/**', 'src/data/igry/stroki/*.json']
+    paths: ['src/content/dni-shablon/**', 'src/data/igry/stroki/*.json', 'src/data/stroki/ru.json']
   workflow_dispatch:
     inputs:
       fayly:
@@ -66,6 +73,10 @@ on:
         default: ""
       dolg:
         description: "догон долга перевода (как по расписанию)"
+        type: boolean
+        default: false
+      stroki:
+        description: "перевести недостающие строки интерфейса (src/data/stroki) без карточек"
         type: boolean
         default: false
   schedule:
@@ -92,6 +103,7 @@ jobs:
       FAYLY: ${{ inputs.fayly }}
       DOLG: ${{ github.event_name == 'schedule' || inputs.dolg == true }}
       IGRY: ${{ vars.RC_PEREVOD_IGRY == '1' }}
+      STROKI: ${{ inputs.stroki == true }}
       GH_TOKEN: ${{ github.token }}
       DOLG_N: 2
     steps:
@@ -128,7 +140,9 @@ jobs:
             done
           fi
           echo "fayly=$FAYLY" >> "$GITHUB_OUTPUT"
-          [ -n "${FAYLY// }" ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
+          # правка ru.json слита — строки интерфейса переводятся и без карточек (О1 п.2)
+          [ "$GITHUB_EVENT_NAME" = push ] && ! git diff --quiet HEAD~1 HEAD -- src/data/stroki/ru.json && STROKI=true
+          [ -n "${FAYLY// }" ] || [ "$STROKI" = true ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
           echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));console.log(JSON.stringify(g))")" >> "$GITHUB_OUTPUT"
   perevesti:
     needs: plan
@@ -183,7 +197,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           pip install -q ctranslate2 tokenizers huggingface_hub
       - run: |
-          node scripts/perevod-dnya.mjs $FAYLY | tee vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -z "${FAYLY// }" ] || node scripts/perevod-dnya.mjs $FAYLY | tee vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"
           mkdir -p src/data/perevod src/data/igry/stroki
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -193,6 +207,20 @@ jobs:
             src/data/perevod-pamyat/
             src/data/igry/stroki/
             vyvod.txt
+          retention-days: 3
+      # строки интерфейса группы (О1 п.2): только недостающие; изменённые файлы — в novye-stroki/, иначе неизменённые
+      # копии других групп при сборке в sdat затёрли бы их переводы
+      - name: stroki
+        continue-on-error: true  # упали строки — переводы дня и obratno идут дальше
+        run: |
+          node scripts/perevod-strok.mjs "$PEREVOD_YAZYKI" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p novye-stroki/src/data/stroki
+          for f in $(git diff --name-only -- src/data/stroki/; git ls-files --others --exclude-standard -- src/data/stroki/); do cp "$f" novye-stroki/src/data/stroki/; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: perevod-stroki-${{ strategy.job-index }}
+          path: novye-stroki/
+          if-no-files-found: ignore
           retention-days: 3
       # Обратный перевод на русский (п.168): строки перевода X→ru сверяются с подлинником, подозрительные — в сводку прогона.
       # Только подсказка: ошибка шага не красит прогон и не мешает заявке перевода. Строк на язык — OBRATNO_N (по умолчанию 40).
@@ -277,13 +305,14 @@ jobs:
             [ -d "$a/src/data" ] && cp -r "$a/src/data/." src/data/
             [ -f "$a/vyvod.txt" ] && vyvod="$vyvod$(cat "$a/vyvod.txt")"$'\n'
           done
-          git add --sparse src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/
+          git add --sparse src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/ src/data/stroki/
           git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
           # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
           # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
-          ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
+          ocenka=""
+          [ -z "$(git diff --cached --name-only -- src/data/perevod/)" ] || ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
           echo "$ocenka" | tee -a "$GITHUB_STEP_SUMMARY"
-          git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')"
+          git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')$(git diff --cached --quiet -- src/data/stroki/ || echo ' + строки интерфейса')"
           # ручной пуск на ветке дня (Р1042): перевод — коммитом в ту же ветку, заявки в main нет
           if [ "$GITHUB_REF_NAME" != main ]; then
             git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"
