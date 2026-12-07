@@ -3,7 +3,7 @@
 // проход оптимизатором по репозиторию (squoosh/imagemin), дальше — по новым файлам перед коммитом.
 // 1) --siroty: картинки public/, имени которых (и имени без расширения — скрипты собирают адрес из частей) нет ни в
 //    одном тексте src/, public/, scripts/, data/ и корня — удаляются. Только при полной public/ (CI): в лёгкой копии
-//    без public/ ссылки не видны. Не трогаются igry/, vendor/, assets/ и всё под muzei/iskusstvo/ (скрытые дни, Р1118).
+//    без public/ ссылки не видны. Не трогаются og/, igry/, vendor/, assets/ и всё под muzei/iskusstvo/ (скрытые дни, Р1118).
 // 2) JPEG больше 300 КБ вне muzei/iskusstvo/ — mozjpeg q85 тем же размером в пикселях, если выходит на 10% меньше.
 //    Кадр с поворотом EXIF и не-sRGB — не пережимается (sharp потерял бы поворот / цвет).
 // 3) все JPEG — jpegtran без потерь (-optimize -progressive; пиксели те же), если выходит меньше. С поворотом EXIF —
@@ -23,7 +23,8 @@ const run = promisify(execFile);
 const KARTINKA = /\.(?:jpe?g|png|webp|gif|avif)$/i;
 const TEKST = /\.(?:html?|css|js|mjs|cjs|ts|tsx|jsx|astro|mdx?|json|ya?ml|xml|webmanifest|txt|vtt|svg|tsv|csv|njk)$/i;
 const IMYA = /[^\s"'()<>,`\\/=:;|]+?\.(?:jpe?g|png|webp|gif|avif)(?=[^a-z0-9]|$)/gi;
-const NE_TROGAT = /(?:^|\/)(?:igry|vendor|assets)\//;
+// og/ — карточки пересылки: адрес собирается шаблоном og/${museum}_index.jpg (Base.astro, og-den.mjs), имени в текстах нет.
+const NE_TROGAT = /(?:^|\/)(?:igry|vendor|assets)\/|^og\//;
 const ISKUSSTVO = /^muzei\/iskusstvo\//;
 const MB = 1048576;
 
@@ -104,7 +105,7 @@ async function proba() {
     'public/muzei/a/page.js': 'f="img/zastavka";p.src=f+".webp"',
     'public/muzei/a/img/est.jpg': k, 'public/muzei/a/img/abs x.jpg': k, 'public/muzei/a/img/rel.jpg': k,
     'public/muzei/a/img/sirota.jpg': k, 'public/muzei/a/img/zastavka.webp': k,
-    'public/muzei/a/igry/tex/trava_1k.jpg': k, 'public/muzei/iskusstvo/den/01-27/skryt.jpg': k,
+    'public/muzei/a/igry/tex/trava_1k.jpg': k, 'public/og/a_index.jpg': k, 'public/muzei/iskusstvo/den/01-27/skryt.jpg': k,
     'public/muzei/a/img/krupnyj.jpg': krupnyj, 'public/muzei/iskusstvo/img/krupnyj.jpg': krupnyj,
   };
   for (const [p, v] of Object.entries(fajly)) { fs.mkdirSync(path.dirname(path.join(d, p)), { recursive: true }); fs.writeFileSync(path.join(d, p), v); }
@@ -116,7 +117,7 @@ async function proba() {
   if (!est('public/muzei/a/img/sirota.jpg')) oshibki.push('без --zapisat файл удалён');
   await szhat(d, [path.join(d, 'public')], { siroty: true, zapisat: true });
   for (const p of ['est.jpg', 'abs x.jpg', 'rel.jpg', 'zastavka.webp']) if (!est(`public/muzei/a/img/${p}`)) oshibki.push(`убран нужный ${p}`);
-  for (const p of ['public/muzei/a/igry/tex/trava_1k.jpg', 'public/muzei/iskusstvo/den/01-27/skryt.jpg']) if (!est(p)) oshibki.push(`убран неприкасаемый ${p}`);
+  for (const p of ['public/muzei/a/igry/tex/trava_1k.jpg', 'public/og/a_index.jpg', 'public/muzei/iskusstvo/den/01-27/skryt.jpg']) if (!est(p)) oshibki.push(`убран неприкасаемый ${p}`);
   if (est('public/muzei/a/img/sirota.jpg')) oshibki.push('сирота осталась');
   if (fs.statSync(path.join(d, 'public/muzei/a/img/krupnyj.jpg')).size >= krupnyj.length * 0.9) oshibki.push('крупный JPEG не пережат');
   if (await pikseli('public/muzei/iskusstvo/img/krupnyj.jpg') !== iskDo) oshibki.push('пиксели искусства изменились');
