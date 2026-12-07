@@ -415,7 +415,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {d.audioguide && <section class="block" id="audioguide"></section>}<Fragment set:html={posle('audioguide')} />
 
-{ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{/* Блоки razdely с posle: kadry — один раз, в той ветке (с игрой ik или без), что выводит кадры; без условия шли дважды (r1136, 01-01). */}
+{ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}{ik && <Fragment set:html={posle('kadry')} />}
 {ik && (<section class="block" id="igrovaya"><div class="wrap">
   <div class="kicker">{s('ikKicker')}</div>
   <h2>{s('ikH2')}</h2>
@@ -536,7 +537,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <p id="pz-status" role="status" aria-live="polite"></p>
 </div></section>)}
 
-{!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={inv(podpisHtml(f))} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={inv(podpisHtml(f))} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}{!ik && <Fragment set:html={posle('kadry')} />}
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">

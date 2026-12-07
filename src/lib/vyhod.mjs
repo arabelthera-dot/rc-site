@@ -39,12 +39,14 @@ const chitat = (f) => {
 const godKartochki = (muzei, key) => chitat(`src/content/dni-shablon/${muzei}/${key}.yaml`)?.god_pokaza;
 
 const skrytVFaile = (f) => chitat(f)?.skryt_do_da === true;
-/** Скрыт ли день до «да» Сергея: поле в самой записи, в записи days или в карточке dni-shablon того же дня. */
-export function skryt(d) {
+/** Скрыт ли день до «да» Сергея: поле в самой записи, в записи days или в карточке dni-shablon того же дня.
+ *  koren — корень репозитория для вызова не из него (живая проверка 390 идёт из tests/smoke); по умолчанию — текущая папка. */
+export function skryt(d, koren = '') {
   if (d?.skryt_do_da === true) return true;
   const muzei = d?.museum ?? d?.muzei;
   if (!muzei || !/^\d\d-\d\d$/.test(d?.key ?? '')) return false;
-  return skrytVFaile(`src/content/days/${muzei}/${d.key}.json`) || skrytVFaile(`src/content/dni-shablon/${muzei}/${d.key}.yaml`);
+  const p = (f) => (koren ? `${koren}/${f}` : f);
+  return skrytVFaile(p(`src/content/days/${muzei}/${d.key}.json`)) || skrytVFaile(p(`src/content/dni-shablon/${muzei}/${d.key}.yaml`));
 }
 
 /** Вышел ли день к моменту сборки: d — запись days ({ museum, key }) или карточка dni-shablon ({ muzei, key }). */
