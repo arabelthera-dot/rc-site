@@ -32,14 +32,17 @@ permissions:
 # Нынешнее «один работает, ждёт один самый свежий» и даёт из 10 слияний подряд не больше двух выкладок.
 # Р1129 (07.12.2026): живая проверка (zhivoy) и IndexNow вынесены в zhivoy.yml (workflow_run) — замок держат только
 # сборка, пакет и Pages; прежде следующее слияние ждало ещё ~10 мин сверки живого сайта (47811414232: 15 мин в очереди).
-concurrency:
-  group: pages
-  cancel-in-progress: false
+# Р1129 (07.12.2026): замок разнесён по задачам (job-level concurrency, docs.github.com «Control the concurrency of
+# workflows and jobs»): build — группа sborka, paket — vykladka, deploy — pages; в каждой по-прежнему один работает и
+# ждёт один самый свежий, cancel-in-progress: false. Прежде замок на весь прогон держал сборку следующего слияния, пока
+# прошлый прогон выкладывал зеркало Pages (47832881350 ждал 8 мин, 47815571297 — 7,5 мин из-за закачки в zerkalo), и до
+# релиза для .ru доходило за 12–23 мин. Сборки идут по одной, поэтому пакеты ложатся в релиз в порядке коммитов.
+# Откат — вернуть concurrency: pages сюда и снять три группы у задач.
 jobs:
   # «Уже собрано сегодня — выйти» (Б11, задача L): для запуска по расписанию и для ночного вызова извне
   # (workflow_dispatch с nochnaya=true) — есть ли с московской полуночи запуск этого же deploy.yml с успешной
   # задачей build (любой: по расписанию, по слиянию в main, ручной). Есть — сборка и выкладка пропускаются.
-  # Запуски deploy.yml идут по одному (concurrency: pages), поэтому двух проверяющих одновременно не бывает.
+  # Ночные попытки разнесены на 30 мин, сборка ~6 мин и идёт по одной (группа sborka) — двух проверяющих одновременно не бывает.
   # Слияние в main и ручной запуск собирают всегда. Ошибка API — собираем (лишняя сборка лучше вчерашнего сайта).
   nado:
     runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
@@ -70,6 +73,9 @@ jobs:
   build:
     needs: nado
     if: needs.nado.outputs.sobrat == 'true'
+    concurrency:
+      group: sborka
+      cancel-in-progress: false
     # zapas=1 — mp3 не легли в хранилище и остались в dist (шаг «mp3 в хранилище», Р1027): читает trevoga.
     outputs:
       mp3_zapas: ${{ steps.mp3.outputs.zapas }}
@@ -240,11 +246,14 @@ jobs:
           name: github-pages-zerkalo
           retention-days: 1
   # Выкладка на Pages — одна попытка, без повтора (Р1035 п.6, 05.12.2026; был повтор через 60 с, Р568, Р1032 п.4).
-  # Выкладки идут по одной (concurrency: pages наверху файла), у deploy-pages свои внутренние повторы статуса.
+  # Выкладки идут по одной (concurrency: pages у задачи), у deploy-pages свои внутренние повторы статуса.
   # Отказ — красный прогон; отказы за сутки считает сторож (scripts/storozh/storozh.sh), больше одного — Telegram.
   # Откат — revert заявки.
   deploy:
     needs: zerkalo
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
     permissions:
       contents: read
@@ -324,6 +333,9 @@ jobs:
   paket:
     needs: build
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    concurrency:
+      group: vykladka
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
