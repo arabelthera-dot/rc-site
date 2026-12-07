@@ -22,16 +22,23 @@ import { mskIso } from './msk.mjs';
 const vkl = () => process.env.RC_PO_DATE || '';
 const moment = () => (vkl() === '1' ? new Date() : new Date(vkl()));
 
-const godKartochki = (muzei, key) => {
-  const f = `src/content/dni-shablon/${muzei}/${key}.yaml`;
-  return fs.existsSync(f) ? YAML.parse(fs.readFileSync(f, 'utf8'))?.god_pokaza : undefined;
+// Файл дня разбирается один раз на сборку (Р1129): vyshel зовут на каждый вызов kartochki(), а их на русской странице
+// дня несколько — разбор всех YAML заново стоил ~1,5 с за вызов (~3 с с RC_PO_DATE). В astro dev — без кэша.
+const FAYLY = new Map();
+const chitat = (f) => {
+  const razobrat = () => {
+    if (!fs.existsSync(f)) return null;
+    const t = fs.readFileSync(f, 'utf8');
+    return f.endsWith('.json') ? JSON.parse(t) : YAML.parse(t);
+  };
+  if (import.meta.env?.DEV) return razobrat();
+  if (!FAYLY.has(f)) FAYLY.set(f, razobrat());
+  return FAYLY.get(f);
 };
 
-const skrytVFaile = (f) => {
-  if (!fs.existsSync(f)) return false;
-  const t = fs.readFileSync(f, 'utf8');
-  return (f.endsWith('.json') ? JSON.parse(t) : YAML.parse(t))?.skryt_do_da === true;
-};
+const godKartochki = (muzei, key) => chitat(`src/content/dni-shablon/${muzei}/${key}.yaml`)?.god_pokaza;
+
+const skrytVFaile = (f) => chitat(f)?.skryt_do_da === true;
 /** Скрыт ли день до «да» Сергея: поле в самой записи, в записи days или в карточке dni-shablon того же дня. */
 export function skryt(d) {
   if (d?.skryt_do_da === true) return true;

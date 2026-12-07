@@ -29,7 +29,16 @@ export function kalendarMuzeya(slug, days, base) {
 }
 
 // Записи музея с диска — для интеграции (мимо getCollection), с тем же transform: title = title || hook.
+// Читаются один раз на процесс сборки: шаблонный день зовёт это для календаря и файла календаря — повтор стоил
+// ~365 чтений JSON на страницу (Р1129). В astro dev — без кэша, как zagruzitKartochki (src/lib/den-obshchee.mjs).
+// Записи только читаются — вызывающие их не меняют.
+const ZAPISI = new Map();
 export function zapisiMuzeya(slug) {
+  if (import.meta.env?.DEV) return chitatZapisi(slug);
+  if (!ZAPISI.has(slug)) ZAPISI.set(slug, chitatZapisi(slug));
+  return ZAPISI.get(slug);
+}
+function chitatZapisi(slug) {
   const dir = path.join('src/content/days', slug);
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => {
@@ -39,7 +48,14 @@ export function zapisiMuzeya(slug) {
 }
 
 // Файл данных для полных страниц: window.MUSEUM_CALENDAR (+ EMPTY) и короткий хеш содержимого для имени.
+const FAYLY = new Map();
 export function failKalendarya(slug, base) {
+  if (import.meta.env?.DEV) return sobratFail(slug, base);
+  const k = `${slug}\0${base}`;
+  if (!FAYLY.has(k)) FAYLY.set(k, sobratFail(slug, base));
+  return FAYLY.get(k);
+}
+function sobratFail(slug, base) {
   const days = zapisiMuzeya(slug);
   if (!days.length) return null;
   const { cal, empty } = kalendarMuzeya(slug, days, base);
