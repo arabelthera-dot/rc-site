@@ -1,8 +1,10 @@
 // Ответ из окна недели — сам на сайт (Р975 п.27). Звено между комментарием и выкладкой:
 // кнопка окна (tools/okno-nedeli.mjs) → Телеграм → ~/workspace/tools/okno-otvet.py пишет комментарий в заявку
 // с меткой <!-- okno-otvet:<музей>/<ММ-ДД> --> → .github/workflows/okno-otvet.yml зовёт этот скрипт → заявка
-// с автослиянием → deploy.yml. «Принято» ложится в src/data/okno-otvety/<музей>.json (его показывает адрес
-// /muzei/<музей>/okno-otvety.json) и, если у дня ещё нет pokazan_sergeyu, — в карточку дня (п.174).
+// с автослиянием → deploy.yml. «Принято» ложится в src/data/okno-otvety/<музей>/<ММ-ДД>.json (адрес
+// /muzei/<музей>/okno-otvety.json собирает их вместе) и, если у дня ещё нет pokazan_sergeyu, — в карточку дня (п.174).
+// Файл на день, не общий на музей: три «Принять» подряд — три заявки, и каждая трогает только свои файлы,
+// иначе вторая заявка упиралась в конфликт по соседней строке общего журнала (07.12, #2401/#2402).
 // Текст страниц скрипт не трогает; «правка» — слово человеку, скрипт только сообщает её workflow.
 // Образец — ChatOps: команда в комментарии заявки запускает workflow, он сам вносит изменение
 // (https://github.com/peter-evans/slash-command-dispatch, GitHub Docs «Events that trigger workflows: issue_comment»).
@@ -31,14 +33,11 @@ export function razobrat(telo) {
 
 const segodnya = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(new Date());
 
-// «Принято»: запись в журнал музея; pokazan_sergeyu — только если его у дня ещё нет (первое «да» не переписывается).
+// «Принято»: запись дня в журнал музея; pokazan_sergeyu — только если его у дня ещё нет (первое «да» не переписывается).
 export function prinyat(koren, { muzey, den, proba }, pr, data) {
-  const zhurnal = path.join(koren, 'src/data/okno-otvety', `${muzey}.json`);
-  const vse = fs.existsSync(zhurnal) ? JSON.parse(fs.readFileSync(zhurnal, 'utf8')) : {};
-  vse[den] = { prinyato: data, pr: Number(pr), ...(proba ? { proba: true } : {}) };
-  const sort = Object.fromEntries(Object.keys(vse).sort().map((k) => [k, vse[k]]));
+  const zhurnal = path.join(koren, 'src/data/okno-otvety', muzey, `${den}.json`);
   fs.mkdirSync(path.dirname(zhurnal), { recursive: true });
-  fs.writeFileSync(zhurnal, JSON.stringify(sort, null, 2) + '\n');
+  fs.writeFileSync(zhurnal, JSON.stringify({ prinyato: data, pr: Number(pr), ...(proba ? { proba: true } : {}) }, null, 2) + '\n');
   const karta = path.join(koren, 'src/content/dni-shablon', muzey, `${den}.yaml`);
   if (proba || !fs.existsSync(karta)) return 'журнал';
   const y = fs.readFileSync(karta, 'utf8');
