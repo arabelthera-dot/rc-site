@@ -43,6 +43,8 @@ export function prinyat(koren, { muzey, den, proba }, pr, data) {
   if (proba || !fs.existsSync(karta)) return 'журнал';
   const y = fs.readFileSync(karta, 'utf8');
   if (/^pokazan_sergeyu:/m.test(y)) return 'журнал (pokazan_sergeyu уже есть)';
+  // Нет строки key — вставить некуда: сказать об этом в заявке, а не отчитаться «вписано» впустую.
+  if (!/^key: .*\n/m.test(y)) return 'журнал (у карточки нет key — pokazan_sergeyu не вписан)';
   fs.writeFileSync(karta, y.replace(/^(key: .*\n)/m, `$1pokazan_sergeyu: {"data":"${data}"}\n`));
   return 'журнал + pokazan_sergeyu';
 }
