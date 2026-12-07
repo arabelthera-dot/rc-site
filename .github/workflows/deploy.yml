@@ -173,6 +173,11 @@ jobs:
             echo "zapas=1" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "MEDIA_AUDIO=1" >> "$GITHUB_ENV"
+      # Вес сборки (r1135): scripts/szhat-dist.mjs в конце "build" ужимает JPEG без потерь утилитой jpegtran — её
+      # ставим здесь (на ubuntu-24.04 её нет). Без неё скрипт лишь предупреждает и сборка тяжелее на ~10 МБ.
+      # Откат — удалить шаг.
+      - name: jpegtran для веса сборки
+        run: command -v jpegtran >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libjpeg-turbo-progs; }
       # Ролики — только в хранилище media.russian-civilization.ru (Р825 задача A, 18.11.2026): mp4 в public/ нет, их
       # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256 и папка рядом (Р997). Сборка выходит без роликов, и
       # прежний перенос mp4 в артефакт video-sajta (Р263, r284) убран вместе с ним из msk и paket.
