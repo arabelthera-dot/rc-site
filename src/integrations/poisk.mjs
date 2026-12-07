@@ -49,6 +49,8 @@ export default function poisk() {
             let html = fs.readFileSync(fp, 'utf8');
             // Заглушка дня — noindex; в превью-сборке (PUBLIC_NOINDEX=1) noindex у всех, там отличаем по тексту.
             if ((ownNoindex && /<meta name="robots" content="noindex"/.test(html)) || /День готовится/.test(html)) { skip++; continue; }
+            // Р1129: <style> и <script> pagefind не индексирует, а это ⅗ байт страницы — в копию не идут (индекс побайтно тот же, 19,7 → 15,5 с).
+            html = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
             html = /<main\b/.test(html) ? html.replace(/<main\b/, '<main data-pagefind-body') : html.replace(/<body\b/, '<body data-pagefind-body');
             // п.497 (Р745): фильтры дня — век, музей, что в дне, место (src/lib/vremya.mjs); выключено без PUBLIC_VREMYA=1.
             const den = /^muzei\/([^/]+)\/den\/(\d\d-\d\d)\//.exec(razobratPut('/' + rel).rest);
