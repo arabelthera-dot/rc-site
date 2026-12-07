@@ -1,0 +1,42 @@
+# Разовый проход по картинкам public/ (п.89, Р1127, Р1129): scripts/szhat-public.mjs --siroty --zapisat — сироты
+# удаляются, JPEG ужимаются в исходниках, результат коммитом в эту же ветку. Полной public/ на сервере агентов нет (диск),
+# поэтому проход — здесь. Задание одноразовое: после прохода файл удаляется из ветки следующим коммитом исполнителя
+# (токен GitHub Actions не может менять .github/workflows), в main оно не попадает.
+# Как в мире — разовая оптимизация картинок в репозитории (https://github.com/calibreapp/image-actions).
+name: szhat-public
+on:
+  push:
+    branches: [r1135-p89-ves-sborki]
+    paths: [.github/workflows/szhat-public.yml]
+permissions:
+  contents: write
+jobs:
+  prohod:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libjpeg-turbo-progs
+      - run: node scripts/szhat-public.mjs --proba
+      - name: проход
+        run: |
+          echo "public до: $(du -sm public | cut -f1) МБ"
+          node scripts/szhat-public.mjs --siroty --zapisat --spisok szhat-public-spisok.txt
+          echo "public после: $(du -sm public | cut -f1) МБ"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: szhat-public-spisok
+          path: szhat-public-spisok.txt
+      - name: коммит в ветку
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u public
+          git diff --cached --quiet && { echo "менять нечего"; exit 0; }
+          git commit -q -m "п.89: картинки public/ — сироты удалены, JPEG ужаты один раз (scripts/szhat-public.mjs)"
+          git push origin HEAD:r1135-p89-ves-sborki
