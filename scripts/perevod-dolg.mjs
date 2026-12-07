@@ -4,7 +4,7 @@
 // Ночной прогон perevod.yml берёт этот список и переводит его тем же scripts/perevod-dnya.mjs. Языки, переведённые,
 // но не прошедшие машинную проверку (нет в _gotovo), долгом не считались: повтор того же NLLB даёт тот же перевод (кроме кириллицы — ниже).
 // Печатает пути карточек через пробел; --podrobno — по строке на карточку с причиной. Музеи — аргументами
-// (node scripts/perevod-dolg.mjs iskusstvo), без них — все MUZEI_S_PEREVODOM.
+// (node scripts/perevod-dolg.mjs iskusstvo), без них — все MUZEI_PEREVODA.
 // О2 (Р1003, 06.12.2026): ночь брала только искусство — изобретения 01-01, 01-04…01-31 не переведены ни на один язык
 // (23 страницы из 1209). Теперь ночь берёт все музеи с переводом; список — сначала дни без страницы на языке, внутри — по дате
 // (январь раньше февраля, музеи вперемешку),
@@ -20,7 +20,7 @@ import { ustarevshie } from '../src/lib/otpechatok.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
 import { latinizirovat, ostatki, RUSSKIE } from '../src/lib/latinica.mjs';
 import { doslovnye, perevodimyeStroki, skhemaMuzeya } from '../src/lib/perevod-polya.mjs';
-import { MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
+import { MUZEI_PEREVODA, MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
 
 const DIR = 'src/content/dni-shablon';
 const KODY = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
@@ -36,7 +36,7 @@ const kirillicaImen = (fayl, ne) => KODY.filter((c) => !(c in RUSSKIE) && !fayl.
 const kirillicaOstalas = (fayl, ne) => KODY.filter((c) => !fayl._gotovo?.[c]
   && Object.entries(fayl[c] ?? {}).some(([k, t]) => k in fayl.ru && ostatki(t, doslovnye(fayl.ru[k], k, ne), c, () => '') !== t));
 
-export async function dolg(muzei_ = MUZEI_S_PEREVODOM) {
+export async function dolg(muzei_ = MUZEI_PEREVODA) {
   const out = [];
   for (const muzei of muzei_.filter((m) => fs.existsSync(path.join(DIR, m)))) {
     const skhema = await skhemaMuzeya(muzei);
@@ -59,9 +59,13 @@ export async function dolg(muzei_ = MUZEI_S_PEREVODOM) {
       if (prichina) out.push({ kart, prichina });
     }
   }
-  // сначала дни без страницы на языке (перевода нет, нет языков, имена или прочая кириллица в переводе), потом устаревшие — устаревший перевод страницу не прячет
-  const rang = (x) => (x.prichina === 'перевода нет' || /^(нет языков|имена кириллицей|кириллица в переводе)/.test(x.prichina) ? 0 : 1);
-  return out.sort((a, b) => rang(a) - rang(b) || path.basename(a.kart).localeCompare(path.basename(b.kart)));
+  // сначала дни без страницы на языке (перевода нет, нет языков, имена или прочая кириллица в переводе), потом дни музеев,
+  // чьи страницы на языках ещё не строятся (MUZEI_PEREVODA без MUZEI_S_PEREVODOM — перевод впрок), потом устаревшие — устаревший перевод страницу не прячет
+  const rang = (x) => (!MUZEI_S_PEREVODOM.includes(x.kart.split('/').at(-2)) ? 1
+    : x.prichina === 'перевода нет' || /^(нет языков|имена кириллицей|кириллица в переводе)/.test(x.prichina) ? 0 : 2);
+  // месяц — раньше ранга: работа идёт по январю (пункт 4 учёта — январь на 40 языках), февраль не обгоняет январский долг
+  const mesyac = (x) => path.basename(x.kart).slice(0, 2);
+  return out.sort((a, b) => mesyac(a).localeCompare(mesyac(b)) || rang(a) - rang(b) || path.basename(a.kart).localeCompare(path.basename(b.kart)));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

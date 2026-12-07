@@ -52,6 +52,11 @@ function perevodDnya(museum, key) {
 // (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — язык дня там есть, когда он прошёл машинную проверку (_gotovo),
 // независимо от ready:true всего сайта.
 export const MUZEI_S_PEREVODOM = ['iskusstvo', 'izobreteniya'];
+// О2, пункт 4 учёта (07.12.2026): музеи, чьи дни переводятся ночным долгом (scripts/perevod-dolg.mjs). Шире MUZEI_S_PEREVODOM:
+// перевод — долгий (2 карточки за прогон), а страница музея на языке ждёт многоязычного шаблона дня. «Не сдаются» — половина
+// пункта 4 (1209 страниц из 2418) — не переводились вовсе: долг брал только MUZEI_S_PEREVODOM. Переводы копятся заранее,
+// страницы появятся, когда музей встанет в MUZEI_S_PEREVODOM (и в SHABLONY_DNYA src/pages/[yazyk]/muzei/[slug]/den/[key].astro).
+export const MUZEI_PEREVODA = [...MUZEI_S_PEREVODOM, 'ne-sdayutsya'];
 
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {
