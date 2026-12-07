@@ -179,6 +179,39 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
   const slovar = [...new Set(tx.flatMap((t) => t.slova))].sort();
   const estPrefiks = (p) => prefiks(slovar, p);
   const vTekste = (t, w, flex) => (flex ? osnovy(w).some((o) => prefiks(t.slova, o)) : prefiks(t.slova, w) && t.slova.includes(w));
+  // Обратный индекс (Р1129): слово словаря → номера текстов с ним. Перебираются не все ~95 тыс. текстов на каждый вариант,
+  // а только тексты с самым редким словом варианта; дальше — та же проверка vTekste и тот же порядок текстов, находки те же.
+  const poSlovu = new Map();
+  tx.forEach((t, i) => { for (const w of t.slova) { const a = poSlovu.get(w); if (a) a.push(i); else poSlovu.set(w, [i]); } });
+  const nakopleno = [0];
+  for (const w of slovar) nakopleno.push(nakopleno.at(-1) + poSlovu.get(w).length);
+  const otrezok = (p) => {
+    let lo = 0, hi = slovar.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (slovar[m] < p) lo = m + 1; else hi = m; }
+    let a = lo; hi = slovar.length;
+    while (a < hi) { const m = (a + hi) >> 1; if (slovar[m].startsWith(p)) a = m + 1; else hi = m; }
+    return [lo, a];
+  };
+  // Отрезки словаря, где лежит слово: точное — одно слово, со словоформой — все слова на каждую основу.
+  const otrezki = (w, flex) => {
+    if (!flex) { const i = otrezok(w)[0]; return slovar[i] === w ? [[i, i + 1]] : []; }
+    return osnovy(w).map(otrezok);
+  };
+  const metka = new Int32Array(tx.length);
+  let nomerMetki = 0;
+  const kandidaty = (slova) => {
+    let luchshie = null, ves = Infinity;
+    for (const [w, flex] of slova) {
+      const o = otrezki(w, flex);
+      const v = o.reduce((a, [lo, hi]) => a + nakopleno[hi] - nakopleno[lo], 0);
+      if (v < ves) { ves = v; luchshie = o; }
+    }
+    if (!luchshie) return tx.map((_, i) => i);
+    nomerMetki++;
+    const nomera = [];
+    for (const [lo, hi] of luchshie) for (let j = lo; j < hi; j++) for (const i of poSlovu.get(slovar[j])) if (metka[i] !== nomerMetki) { metka[i] = nomerMetki; nomera.push(i); }
+    return nomera.sort((a, b) => a - b);
+  };
   for (const s of [...sn, korotkie(root)]) {
     const dney = s.data_snimka ? Math.floor((segodnya - new Date(s.data_snimka)) / 864e5) : Infinity;
     if (s.data_snimka !== null && dney > 14) starye.push(`${s.fayl}: снимок ${s.data_snimka || 'без даты'} — старше 14 дней`);
@@ -189,7 +222,7 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
         const flex = (w) => v.slovoforma && w.length > 1;
         if (!words.every((w) => (flex(w) ? osnovy(w).some(estPrefiks) : estPrefiks(w)))) continue;
         const { re, syroy } = matcher(v);
-        for (const t of tx) {
+        for (const t of v.adres ? tx : kandidaty(words.map((w) => [w, flex(w)])).map((i) => tx[i])) {
           if (v.adres ? !t.niz.includes(v.tekst) : !words.every((w) => vTekste(t, w, flex(w)))) continue;
           // Отчество — не фамилия: «Александра Ивановича» не «Александр Иванов» (01-02 Казарский, 01-30 Катюшкин, r565);
           // слово варианта, само похожее на отчество («юрьевич»), так не снимается.
@@ -216,7 +249,7 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
         const reF = slovo(fam);
         const reI = slovo(im);
         const v = { tekst: `${fam} + ${im}` };
-        for (const t of tx) {
+        for (const t of kandidaty([[fam, true], [im, true]]).map((i) => tx[i])) {
           if (!vTekste(t, fam, true) || !vTekste(t, im, true) || bylo.has(`${t.gde}|${z.imya}`)) continue;
           const sl = t.norm.split(' ');
           const i = sl.findIndex((w, j) => reF.test(w) && !OTCHESTVO.test(w)
