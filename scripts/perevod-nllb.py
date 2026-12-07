@@ -88,7 +88,12 @@ def perevesti(teksty, s, t):
     for i, tekst in enumerate(teksty):
         for k in KONEC.split(tekst.strip().translate(KAVYCHKI)):
             gde.append(i); kuski.append(k)
-    src = [[KODY[s]] + tok.encode(k, add_special_tokens=False).tokens + ['</s>'] for k in kuski]
+    # Одинаковый кусок — в модель один раз (О2, 07.12.2026): подписи «Госкаталог…», лицензии, названия источников
+    # повторяются в карточке и между карточками прогона — 17–19% кусков (izobreteniya 01-01+01-02: 935 → 759,
+    # 01-03+01-04: 943 → 780), а переводились каждый заново. Как в мире — повтор сегмента переводится один раз
+    # (https://docs.weblate.org/en/latest/admin/memory.html). Откат — edinye = kuski.
+    edinye = list(dict.fromkeys(kuski))
+    src = [[KODY[s]] + tok.encode(k, add_special_tokens=False).tokens + ['</s>'] for k in edinye]
     # translate_iterable — пачками по ~1024 токена, а не весь день разом: одним translate_batch на 400 кусков 3.3B съедает
     # больше 9 ГБ и падает по памяти (OOM на пробе 01-02, 29.11.2026); у раннера GitHub памяти 7–16 ГБ.
     # 1024 вместо 256 (Р1125 п.4, 07.12.2026): замер на своём сервере, 64 куска ru→en — 113 с против 205–215 с, 62 из 64
@@ -96,11 +101,14 @@ def perevesti(teksty, s, t):
     # быстрее на CPU). Откат — вернуть 256.
     out = model.translate_iterable(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=1024, batch_type='tokens',
                                    beam_size=4, max_decoding_length=256, repetition_penalty=1.1)
-    gotovo = [[] for _ in teksty]
-    for i, r in zip(gde, out):
+    perevody = {}
+    for k, r in zip(edinye, out):
         ids = [tok.token_to_id(x) for x in r.hypotheses[0][1:]]
-        gotovo[i].append(tok.decode(ids, skip_special_tokens=True))
+        perevody[k] = tok.decode(ids, skip_special_tokens=True)
         puls()
+    gotovo = [[] for _ in teksty]
+    for i, k in zip(gde, kuski):
+        gotovo[i].append(perevody[k])
     return [pochistit(ru, ' '.join(g)) for ru, g in zip(teksty, gotovo)]
 
 
