@@ -1,0 +1,83 @@
+# Р1127, только ветка r1127-zamer: замер памяти сборки — старый/новый код × текущие переводы/28 000 заглушек.
+name: zamer-r1127
+on:
+  push:
+    branches: [r1127-zamer]
+permissions:
+  contents: read
+jobs:
+  zamer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kod: staryy, ob: seychas, lim: 12288 }
+          - { kod: novyy, ob: seychas, lim: 12288 }
+          - { kod: staryy, ob: z28k, lim: 12288 }
+          - { kod: novyy, ob: z28k, lim: 12288 }
+          - { kod: staryy, ob: seychas, lim: 2048 }
+          - { kod: novyy, ob: z28k, lim: 2048 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            node_modules/.astro
+            node_modules/.cache/rc-og-den
+            node_modules/.cache/rc-kartinki
+            node_modules/.cache/rc-dz
+          key: rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'public/**') }}
+          restore-keys: |
+            rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            rc-sborka-${{ runner.os }}-
+      - if: matrix.kod == 'staryy'
+        run: git checkout d98e74432 -- src/lib/gotovnost-perevoda.mjs src/lib/yazyki.mjs 'src/pages/[yazyk]/muzei/[slug]/den/[key].astro'
+      - if: matrix.ob == 'z28k'
+        run: node .github/zamer/zaglushki.mjs
+      - name: сборка с замером
+        env:
+          RC_POISK: ${{ vars.RC_POISK }}
+          PUBLIC_PODDERZHKA: ${{ vars.PUBLIC_PODDERZHKA }}
+          PUBLIC_CSP: ${{ vars.PUBLIC_CSP }}
+          PUBLIC_POCHTA: ${{ vars.PUBLIC_POCHTA }}
+          PUBLIC_POCHTA_FORMA: ${{ vars.PUBLIC_POCHTA_FORMA }}
+        run: |
+          node scripts/yazyk-perevoda.mjs > /dev/null || true
+          node scripts/reestr-rolikov.mjs
+          free -m
+          set +e
+          start=$(date +%s)
+          /usr/bin/time -v -o time.txt node --max-old-space-size=${{ matrix.lim }} ./node_modules/astro/bin/astro.mjs build > build.log 2>&1
+          kod=$?
+          tail -30 build.log
+          html=$(find dist -name '*.html' 2>/dev/null | wc -l)
+          perev=$(find dist -path 'dist/*/muzei/*/den/*/index.html' 2>/dev/null | grep -v '^dist/muzei/' | wc -l)
+          rss=$(awk -F': ' '/Maximum resident/{print int($2/1024)}' time.txt)
+          echo "ZAMER kod=${{ matrix.kod }} ob=${{ matrix.ob }} lim=${{ matrix.lim }} vyhod=$kod pik_MB=$rss sek=$(( $(date +%s) - start )) html=$html perevodnyh_den=$perev" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -d dist ]; then (cd dist && find . -name '*.html' -print0 | sort -z | xargs -0 sha256sum) > hash.txt; echo "HASH vsego=$(sha256sum < hash.txt)"; fi
+          exit $kod
+      - if: matrix.ob == 'seychas' && matrix.lim == 12288
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hash-${{ matrix.kod }}
+          path: hash.txt
+  sravnenie:
+    needs: zamer
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - run: |
+          wc -l hash-*/hash.txt
+          if diff hash-staryy/hash.txt hash-novyy/hash.txt > d.txt; then echo "SRAVNENIE: html до и после совпали полностью ($(wc -l < hash-novyy/hash.txt) файлов)" | tee -a "$GITHUB_STEP_SUMMARY"
+          else echo "SRAVNENIE: различаются $(grep -c '^>' d.txt) файлов" | tee -a "$GITHUB_STEP_SUMMARY"; head -40 d.txt; fi
