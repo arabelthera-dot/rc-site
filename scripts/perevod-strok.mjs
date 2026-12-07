@@ -90,6 +90,14 @@ const RUS = /[а-яё]/i;
 const zagotovki = (t) => (t.match(/\{[^{}]+\}/g) ?? []).sort().join();
 const formy = (v) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).every((k) => KATEGORII.has(k));
 const ruPR = new Intl.PluralRules(poUmolchaniyu);
+// Четвёртая попытка (О1, 07.12.2026): после трёх оставалось 17 строк на 10 языках (ps 5, ha 3, he 2…: формы, {t} {n} {spisok},
+// «·»). Строка переводится с английской строки сайта (она тоже машинная и уже собрана), а не с русской: у английского
+// подлинника NLLB держит числа и метки лучше. Только для недоставшихся строк; первые три попытки — по-прежнему с русского.
+// Как в мире — перевод через язык-посредник (pivot), «No Language Left Behind», раздел 8.6
+// (https://arxiv.org/abs/2207.04672), и запасной язык перевода в Weblate (https://docs.weblate.org/en/latest/admin/machine.html).
+const EN = 'en';
+const en = chitat(EN)?.[EN] ?? {};
+const enPR = new Intl.PluralRules(EN);
 // Вторая попытка (О1, 07.12.2026): NLLB теряет заготовки {q}, {t}, {n} {dney} — у каждого языка оставалось 14–21 строка
 // из 431 английскими. Заготовки заменяются числами-метками 701, 702… (число переводчик переносит), после перевода метки
 // возвращаются: цифры письменности языка (৭০১, ۷۰۱) читаются как латинские, запятая или слитность между соседними
@@ -120,9 +128,9 @@ function razmaskirovat(t, ru) {
 }
 // Число категории — с 1, ноль последним (О1, 07.12.2026): «0 дней» NLLB пишет словом («ningún día», «brak dni») — число
 // терялось, и формы не собирались у 15 языков (es, fr, pt, pl, uk, fa…: one, many или other выпадали на 0).
-function chisloKategorii(code, kat) {
+function chisloKategorii(code, kat, ot = 1) {
   const pr = new Intl.PluralRules(code);
-  for (let n = 1; n <= 1000; n++) if (pr.select(n) === kat) return n;
+  for (let n = ot; n <= 1000; n++) if (pr.select(n) === kat) return n;
   if (pr.select(0) === kat) return 0;
 }
 
@@ -137,45 +145,61 @@ for (const code of kody) {
     if (SVOI.has(k) || s[k] != null) continue;
     if (typeof v === 'string') {
       if (!RUS.test(v)) { s[k] = v; novoe.push(k); continue; }
-      zadachi.push({ k, teksty: [v], sobrat: ([t]) => (zagotovki(t) === zagotovki(v) ? t : undefined) });
+      zadachi.push({ k, teksty: [v], izEn: typeof en[k] === 'string' ? [en[k]] : undefined, sobrat: ([t]) => (zagotovki(t) === zagotovki(v) ? t : undefined) });
     } else if (Array.isArray(v)) {
-      zadachi.push({ k, teksty: v, sobrat: (t) => (t.every((x, i) => zagotovki(x) === zagotovki(v[i])) ? t : undefined) });
+      zadachi.push({ k, teksty: v, izEn: Array.isArray(en[k]) && en[k].length === v.length ? en[k] : undefined, sobrat: (t) => (t.every((x, i) => zagotovki(x) === zagotovki(v[i])) ? t : undefined) });
     } else if (formy(v)) {
       // категория без числа до 1000 (many у es, fr, it, pt — миллионы) берёт форму other; цифры письменности (۵, ৫) — латинские
       const vse = new Intl.PluralRules(code).resolvedOptions().pluralCategories;
       const kat = vse.filter((c) => chisloKategorii(code, c) !== undefined);
       const chisla = kat.map((c) => chisloKategorii(code, c));
+      // с английского — двузначное число категории, кроме one: «2 days» NLLB пишет словом и с английского (ha «kwana biyu»)
+      const chislaEn = kat.map((c, i) => (c === 'one' ? chisla[i] : chisloKategorii(code, c, 10) ?? chisla[i]));
       // вторая попытка — в рамке «Всего: <число> <форма>»: без рамки «1 день» NLLB пишет словом («Un día», «Dois dias»),
       // в рамке цифра остаётся (es, pt, nl, fa — все формы, проверено 07.12.2026); форма — текст после числа
-      zadachi.push({ k, ramka: true, teksty: chisla.map((n) => `${n} ${v[ruPR.select(n)] ?? v.other}`), sobrat: (t, vRamke) => {
+      zadachi.push({ k, ramka: true, teksty: chisla.map((n) => `${n} ${v[ruPR.select(n)] ?? v.other}`),
+        chislaEn, izEn: formy(en[k]) ? chislaEn.map((n) => `${n} ${en[k][enPR.select(n)] ?? en[k].other}`) : undefined, sobrat: (t, vRamke, ch = chisla) => {
         const lat = t.map((x) => [...x].map((c) => CIFRY.get(c) ?? c).join(''));
-        const forma = (x, n) => (!x.includes(n) ? '' : vRamke ? x.slice(x.indexOf(n) + n.length).trim() : x.replace(n, '').trim());
-        const f = Object.fromEntries(kat.map((c, i) => [c, forma(lat[i], String(chisla[i]))]));
+        // в рамке форма — после числа, а где число за словом (ha «Jimlar: Tambayoyi 25») — между двоеточием рамки и числом
+        const forma = (x, n) => {
+          if (!x.includes(n)) return '';
+          if (!vRamke) return x.replace(n, '').trim();
+          const posle = x.slice(x.indexOf(n) + n.length).trim();
+          if (posle) return posle;
+          const pered = x.slice(0, x.indexOf(n));
+          const dvoetochie = Math.max(pered.lastIndexOf(':'), pered.lastIndexOf('：'));
+          return dvoetochie < 0 ? '' : pered.slice(dvoetochie + 1).trim();
+        };
+        const f = Object.fromEntries(kat.map((c, i) => [c, forma(lat[i], String(ch[i]))]));
         // other без целого числа (pl, uk — только дроби) берёт many, как русская запасная форма
         vse.forEach((c) => { f[c] ??= f.other ?? f.many ?? f.few; });
         return Object.values(f).every(Boolean) ? f : undefined;
       } });
     } else {
       const kl = Object.keys(v);
-      zadachi.push({ k, teksty: Object.values(v), sobrat: (t) => (t.every((x, i) => zagotovki(x) === zagotovki(v[kl[i]])) ? Object.fromEntries(kl.map((x, i) => [x, t[i]])) : undefined) });
+      zadachi.push({ k, teksty: Object.values(v), izEn: en[k] && kl.every((x) => typeof en[k][x] === 'string') ? kl.map((x) => en[k][x]) : undefined, sobrat: (t) => (t.every((x, i) => zagotovki(x) === zagotovki(v[kl[i]])) ? Object.fromEntries(kl.map((x, i) => [x, t[i]])) : undefined) });
     }
   }
   let ostalos = zadachi;
-  for (const popytka of [0, 1, 2]) {
-    if (!ostalos.length) break;
+  for (const popytka of [0, 1, 2, 3]) {
+    const izEn = popytka === 3;
+    if (izEn && code === EN) break;
+    const vRabote = izEn ? ostalos.filter((z) => z.izEn) : ostalos;
+    if (!vRabote.length) break;
     const maska = popytka > 0;
-    const tekst = (z, t) => (!maska ? t : z.ramka ? `${RAMKI[popytka - 1]}${t}` : zamaskirovat(popytka === 2 ? t.replace(/\s*·\s*/g, ': ') : t));
-    const vyhod = nllb([{ code: kodPerevodchika(code), teksty: ostalos.flatMap((z) => z.teksty.map((t) => tekst(z, t))) }])[kodPerevodchika(code)];
+    const tekst = (z, t) => (!maska ? t : izEn ? (z.ramka ? `Total: ${t}` : zamaskirovat(t)) : z.ramka ? `${RAMKI[popytka - 1]}${t}` : zamaskirovat(popytka === 2 ? t.replace(/\s*·\s*/g, ': ') : t));
+    const podlinnik = (z) => (izEn ? z.izEn : z.teksty);
+    const vyhod = nllb([{ code: kodPerevodchika(code), ...(izEn && { s: EN }), teksty: vRabote.flatMap((z) => podlinnik(z).map((t) => tekst(z, t))) }])[kodPerevodchika(code)];
     let i = 0;
-    const brak = [];
-    for (const z of ostalos) {
-      const t = vyhod.slice(i, i += z.teksty.length).map((x, j) => (maska ? razmaskirovat(x ?? '', z.teksty[j]) : x));
-      const znachenie = t.every((x) => x?.trim()) ? z.sobrat(t.map((x) => x.trim()), maska) : undefined;
+    const brak = izEn ? ostalos.filter((z) => !z.izEn) : [];
+    for (const z of vRabote) {
+      const t = vyhod.slice(i, i += z.teksty.length).map((x, j) => (maska ? razmaskirovat(x ?? '', podlinnik(z)[j]) : x));
+      const znachenie = t.every((x) => x?.trim()) ? z.sobrat(t.map((x) => x.trim()), maska, izEn ? z.chislaEn : undefined) : undefined;
       if (znachenie === undefined) { brak.push(z); continue; }
       s[z.k] = znachenie;
       novoe.push(z.k);
     }
-    if (brak.length) console.log(code, ['заготовки или число не уцелели — вторая попытка с метками (формы — в рамке):', 'третья попытка (рамка «Число:», «·» → «:»):', 'не записаны и в третий раз'][popytka], brak.map((z) => z.k).join(', '));
+    if (brak.length) console.log(code, ['заготовки или число не уцелели — вторая попытка с метками (формы — в рамке):', 'третья попытка (рамка «Число:», «·» → «:»):', 'четвёртая попытка — с английской строки сайта:', 'не записаны и в четвёртый раз'][popytka], brak.map((z) => z.k).join(', '));
     ostalos = brak;
   }
   if (!novoe.length) continue;
