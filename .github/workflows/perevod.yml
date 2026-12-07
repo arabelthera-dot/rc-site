@@ -98,6 +98,7 @@ jobs:
     outputs:
       fayly: ${{ steps.plan.outputs.fayly }}
       gruppy: ${{ steps.plan.outputs.gruppy }}
+      mesta: ${{ steps.plan.outputs.mesta }}
       svoi: ${{ steps.plan.outputs.svoi }}
       ostatok: ${{ steps.plan.outputs.ostatok }}
     env:
@@ -145,7 +146,9 @@ jobs:
           # правка ru.json слита — строки интерфейса переводятся и без карточек (О1 п.2)
           [ "$GITHUB_EVENT_NAME" = push ] && ! git diff --quiet HEAD~1 HEAD -- src/data/stroki/ru.json && STROKI=true
           [ -n "${FAYLY// }" ] || [ "$STROKI" = true ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
-          echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));console.log(JSON.stringify(g))")" >> "$GITHUB_OUTPUT"
+          echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));const n=Math.min(g.length,Math.max(0,parseInt(process.env.SVOI_N,10)||0));console.log(JSON.stringify(n?g.slice(-n).concat(g.slice(0,-n)):g))")" >> "$GITHUB_OUTPUT"
+          # мест матрицы — 5 облачных + SVOI_N своих: группа своего сервера не ждёт облачные (см. perevesti)
+          echo "mesta=$(( 5 + $(node -e "console.log(Math.min(10,Math.max(0,parseInt(process.env.SVOI_N,10)||0)))") ))" >> "$GITHUB_OUTPUT"
           # последние SVOI_N групп — на свой сервер, остальные — в облако (смешанно, см. perevesti)
           echo "svoi=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));const n=Math.max(0,parseInt(process.env.SVOI_N,10)||0);console.log(JSON.stringify(n?g.slice(-n):[]))")" >> "$GITHUB_OUTPUT"
   perevesti:
@@ -168,8 +171,10 @@ jobs:
       actions: read  # счёт падений obratno по прошлым прогонам (Р1035 п.9)
     strategy:
       fail-fast: false
-      # 20 мест GitHub на аккаунт: два перевода по 10 задач стояли все проверки (05.12, Р1044)
-      max-parallel: 5
+      # 20 мест GitHub на аккаунт: два перевода по 10 задач стояли все проверки (05.12, Р1044) — облаку 5 мест.
+      # Группы своего сервера идут в матрице первыми и сверх этих 5 (needs.plan.outputs.mesta = 5 + SVOI_N): при пределе 5
+      # на всех группа ha,ps,km стояла последней и ждала облачные (07.12, 47802677517: свой сервер простаивал, 5 в очереди).
+      max-parallel: ${{ fromJSON(needs.plan.outputs.mesta || '5') }}
       matrix:
         yazyki: ${{ fromJSON(needs.plan.outputs.gruppy) }}
     env:
