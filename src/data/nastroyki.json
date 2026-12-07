@@ -8,6 +8,8 @@
   "_podkast": "Подкаст-лента /podkast.xml из аудиогидов дней (п.504, Р746): true — scripts/podkast.mjs после сборки кладёт в dist ленту и обложку 3000×3000; false — ленты нет.",
   "podkast_kartochki": true,
   "_podkast_kartochki": "Дни из карточек dni-shablon (адрес den) в той же ленте /podkast.xml (Р909 п.27, искусство): true — выпуск у каждой карточки с audioguide.audioSrc и готовым днём в days/*.json; false — только дни full-pages, как было.",
+  "podkast_yazyki": false,
+  "_podkast_yazyki": "Аудиогид на языках (п.26–27 плана, r1109): true — scripts/podkast.mjs кладёт ленту языка /<код>/podkast.xml из гидов src/data/audiogid-yazyki, и в плеере дня строка-ссылка на ленту (русская страница — /podkast.xml, страница языка с mp3 языка — /<код>/podkast.xml); false — ни лент языков, ни ссылки, как было.",
   "pwaManifest": false,
   "_pwaManifest": "Ссылка <link rel=\"manifest\"> на /manifest.webmanifest в <head> всех страниц Base.astro (п.507, Р746: приложение RuStore через Bubblewrap). Выключено: с ней Chrome на Android предлагает «Установить приложение» — меняется вид для посетителя. Файл манифеста лежит и без ссылки, сборке Bubblewrap хватает адреса файла. Включить — true.",
   "proverkiKachestva": [
@@ -15,6 +17,8 @@
     "izobreteniya"
   ],
   "_proverkiKachestva": "Три машинные проверки качества дня (Р909, п.29–31, src/lib/proverki-kachestva.mjs): повтор факта между fakty, story и sudba; источник не открывается — на странице ставится ссылка музея-хозяина картины из данных дня (список мёртвых — scripts/proverki-kachestva.mjs --seti --zapis); у снимка нет лицензии, снимок из Русского музея — отдельная пометка. Только предупреждения в журнал сборки и tools/proverka-dnya.mjs, не ошибки. Список «музей/ММ-ДД» или «музей» (все дни музея) включает повторы и ссылки; лицензии (п.31) флагом не выключаются — проверяются у всех музеев всегда (Р1035 п.13). Включает Джарвис.",
+  "ohotaMotiv": ["iskusstvo"],
+  "_ohotaMotiv": "«Охота за мотивом» на странице дня (перечень образцов п.29, src/lib/ohota-motiv.mjs): кусок холста крупно — найди его на картине; одинаковый мотив (поле tema у точек зума) связывает дни музея. Блок только у дня, где у точек зума есть tema. Пустой список — выключено.",
   "podelitsyaSoc": [
     "iskusstvo"
   ],

@@ -85,6 +85,7 @@ const ZHANRY = [
   { id: 'leto', nazvanie: 'Лето', slova: ['летн', 'лет[оау]\\b', 'сенокос', 'жатв'] },
   { id: 'osen', nazvanie: 'Осень', slova: ['осен'] },
   { id: 'prazdnik', nazvanie: 'Праздник и ярмарка', slova: ['праздн', 'ярмар', 'маслениц', 'рождеств', 'ёлк', 'ёлоч', 'гуляни'] },
+  { id: 'avangard', nazvanie: 'Авангард', slova: ['авангард', 'кубизм', 'кубофутур', 'футуризм', 'супремат'] },
 ];
 const TEMY = [...temy.temy, ...ZHANRY].map((t) => ({
   id: t.id, nazvanie: t.nazvanie, re: t.slova.map((s) => new RegExp(s, 'iu')),
