@@ -82,7 +82,9 @@ export const vspomniJs = `(function(){
 // { d: "ГГГГ-ММ-ДД" последнего захода по часам устройства, n: дней подряд }. Пропустил день — серия снова с 1.
 // Слово «день» — формы dneyFormy словаря языка страницы, выбор формы — Intl.PluralRules (как chislo в yazyki.mjs).
 export const seriyaHtml = (zag) => `<div class="score rc-seriya" id="rcSeriya" hidden title="${zag}">🔥 <span id="rcSeriyaN">1</span> <span id="rcSeriyaSl"></span></div>`;
-export const seriyaCss = '.rc-seriya{margin-left:8px;white-space:nowrap}';
+// Обе плашки с классом score, а у header.top .score в общем izobreteniya-den.css — position:absolute: без обёртки
+// серия ложилась поверх счёта (живые 01-10..12, 07.12). Обёртка .rc-schet занимает место счёта, внутри — flex в ряд.
+export const seriyaCss = 'header.top .rc-schet{display:flex;gap:6px;align-items:center;background:none;border:0;padding:0;cursor:auto}header.top .rc-schet .score{position:static;white-space:nowrap}';
 export const seriyaJs = (lang, formy) => `(function(){
   var KEY='rc-seriya', F=${JSON.stringify(formy).replace(/</g, '\\u003c')}, L=${JSON.stringify(lang)};
   var box=document.getElementById('rcSeriya'); if(!box) return;
