@@ -9,12 +9,13 @@ import path from 'node:path';
 import { getCollection } from 'astro:content';
 import DenIskusstvo from '../../../../../layouts/DenIskusstvo.astro';
 import DenIzobreteniya from '../../../../../layouts/DenIzobreteniya.astro';
+import DenNeSdayutsya from '../../../../../layouts/DenNeSdayutsya.astro';
 import { kartochki } from '../../../../../lib/dni-shablon.mjs';
 import { MUZEI_S_PEREVODOM, putNaYazyke } from '../../../../../lib/yazyki.mjs';
 import { PAPKA_DNYA, chitat } from '../../../../../lib/perevod-papki.mjs';
 import { gidYazyka } from '../../../../../lib/audiogid-yazyki.mjs';
 
-const SHABLONY_DNYA = { iskusstvo: DenIskusstvo, izobreteniya: DenIzobreteniya };
+const SHABLONY_DNYA = { iskusstvo: DenIskusstvo, izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya };
 
 // Память не растёт с числом языков (Р1127, 07.12.2026): Astro держит props всех адресов до конца сборки, поэтому
 // в props — только ссылка на общую русскую карточку; копия с переводом собирается при выводе своей страницы
