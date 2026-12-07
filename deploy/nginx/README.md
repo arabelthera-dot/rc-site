@@ -1,4 +1,4 @@
-# 301 для старых адресов (nginx, сервер msk-new)
+# 301 для старых адресов (nginx, сервер 45.8.146.150 — FirstVDS с 28.11.2026; прежний msk-new 185.149.145.227 снят)
 
 Карта `rc-redirects.map` строится из `src/data/redirects.json`: `node scripts/nginx-redirects.mjs` (`--check` — сверка). Заглушки meta refresh в сборке остаются запасным путём.
 Файл не входит в выкладку rsync (она пишет только в `/srv/rc-site/www`) — кладётся на сервер руками: `curl -so /srv/rc-site/rc-redirects.map https://raw.githubusercontent.com/arabelthera-dot/rc-site/main/deploy/nginx/rc-redirects.map`.
