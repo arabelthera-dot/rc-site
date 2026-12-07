@@ -133,7 +133,13 @@ jobs:
   perevesti:
     needs: plan
     if: needs.plan.outputs.gruppy != '[]'
-    runs-on: ubuntu-latest
+    # Свой сервер (Р1125 п.3, 07.12.2026): переменная репо RC_RUNNER_PEREVOD = '1' — задачи перевода идут на наши исполнители
+    # с метками self-hosted, perevod (/home/agent/actions-runner-N; хук ACTIONS_RUNNER_HOOK_JOB_STARTED пускает на них только
+    # этот файл по push в main, расписанию и ручному пуску), 20 машин GitHub остаются проверкам заявок; пусто — облако GitHub.
+    # Как в мире — https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners и
+    # https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
+    # (fromJSON-список меток, как RC_RUNNER_RF в deploy.yml). Откат — переменную очистить.
+    runs-on: ${{ vars.RC_RUNNER_PEREVOD == '1' && fromJSON('["self-hosted","perevod"]') || 'ubuntu-latest' }}
     # 300: догон берёт по DOLG_N=2 карточки, карточка — до 80 мин на группу языков (06.12, 47638605254); предел GitHub — 360
     timeout-minutes: 300
     permissions:
@@ -158,14 +164,18 @@ jobs:
             /package.json
             /package-lock.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      # модель NLLB-200 3.3B int8 (~3,2 ГБ) — из кэша, нет — скачает perevod-nllb.py с Hugging Face
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      # модель NLLB-200 3.3B int8 (~3,2 ГБ) — из кэша, нет — скачает perevod-nllb.py с Hugging Face.
+      # На своём сервере модель уже лежит в ~/.cache/huggingface, общем для исполнителей: кэш GitHub не качаем и не распаковываем
+      # туда же параллельно. Python 3.11 там — заранее в кэше инструментов исполнителя (сервер на Debian, у setup-python
+      # сборки только под Ubuntu: https://github.com/actions/setup-python/blob/main/docs/advanced-usage.md#using-setup-python-with-a-self-hosted-runner).
+      - if: runner.environment == 'github-hosted'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/huggingface
           key: ${{ runner.os }}-nllb-200-3.3b
@@ -244,7 +254,7 @@ jobs:
             /package-lock.json
           sparse-checkout-cone-mode: false
           token: ${{ steps.prilozhenie.outputs.token || github.token }}
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0

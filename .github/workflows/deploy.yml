@@ -101,7 +101,7 @@ jobs:
       # Свой кэш Astro у withastro/action выключен (cache: false) — он лишь дублировал бы node_modules/.astro.
       # Как в мире — docs.github.com «Caching dependencies». Откат — удалить шаг и строку cache: false.
       - name: кэш сборки — og, картинки, лупа, Astro
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             node_modules/.astro
@@ -459,7 +459,7 @@ jobs:
             src/data/perevod
             src/data/stroki
             src/lib
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -636,7 +636,7 @@ jobs:
             scripts/oshibka-shaga.mjs
             src/data/karta-sayta.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - id: indexnow
