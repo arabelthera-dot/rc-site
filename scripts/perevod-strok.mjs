@@ -95,7 +95,10 @@ const ruPR = new Intl.PluralRules(poUmolchaniyu);
 // возвращаются: цифры письменности языка (৭০১, ۷۰۱) читаются как латинские, запятая или слитность между соседними
 // заготовками («701,702») — как в русской строке. Метка потерялась или повторилась — строка не пишется.
 const METKA = 701;
-const RAMKA = 'Всего: ';
+// Третья попытка (О1, 07.12.2026): осталось 32 строки на 21 языке — рамка «Всего:» у he, ha, ps, fr, ur отдавала число
+// словом («יום אחד», «deux»), а «·» между частями строки сбивал перевод (ps, fa, tr теряли метку). В рамке «Число:» цифра
+// уцелела у he, fa, ur, fr, ps (проба 07.12.2026), «·» во второй раз заменяется двоеточием.
+const RAMKI = ['Всего: ', 'Число: '];
 const ZAG = /\{[^{}]+\}/g;
 const CIFRY = new Map(Intl.supportedValuesOf('numberingSystem').flatMap((ns) => {
   try { const f = new Intl.NumberFormat(`en-u-nu-${ns}`, { useGrouping: false }); return [...'0123456789'].map((d) => [f.format(Number(d)), d]).filter(([c]) => [...c].length === 1); } catch { return []; }
@@ -103,7 +106,8 @@ const CIFRY = new Map(Intl.supportedValuesOf('numberingSystem').flatMap((ns) => 
 const zamaskirovat = (t) => { let i = 0; return t.replace(ZAG, () => String(METKA + i++)); };
 function razmaskirovat(t, ru) {
   const z = ru.match(ZAG) ?? [];
-  let x = [...t].map((c) => CIFRY.get(c) ?? c).join('');
+  // слитые метки («701702», fa и my) — порознь, промежуток возвращается ниже по русской строке
+  let x = [...t].map((c) => CIFRY.get(c) ?? c).join('').replace(new RegExp(`(${METKA}|${METKA + 1}|${METKA + 2})(?=${METKA + 1}|${METKA + 2}|${METKA + 3})`, 'g'), '$1 ');
   const najdeno = x.match(/\d+/g) ?? [];
   if (z.some((_, i) => najdeno.filter((n) => n === String(METKA + i)).length !== 1)) return '';
   z.forEach((_, i) => { x = x.replace(String(METKA + i), `\u0000${i}\u0000`); });
@@ -157,9 +161,11 @@ for (const code of kody) {
     }
   }
   let ostalos = zadachi;
-  for (const maska of [false, true]) {
+  for (const popytka of [0, 1, 2]) {
     if (!ostalos.length) break;
-    const vyhod = nllb([{ code: kodPerevodchika(code), teksty: ostalos.flatMap((z) => z.teksty.map((t) => (!maska ? t : z.ramka ? `${RAMKA}${t}` : zamaskirovat(t)))) }])[kodPerevodchika(code)];
+    const maska = popytka > 0;
+    const tekst = (z, t) => (!maska ? t : z.ramka ? `${RAMKI[popytka - 1]}${t}` : zamaskirovat(popytka === 2 ? t.replace(/\s*·\s*/g, ': ') : t));
+    const vyhod = nllb([{ code: kodPerevodchika(code), teksty: ostalos.flatMap((z) => z.teksty.map((t) => tekst(z, t))) }])[kodPerevodchika(code)];
     let i = 0;
     const brak = [];
     for (const z of ostalos) {
@@ -169,7 +175,7 @@ for (const code of kody) {
       s[z.k] = znachenie;
       novoe.push(z.k);
     }
-    if (brak.length) console.log(code, maska ? 'не записаны и с метками' : 'заготовки или число не уцелели — вторая попытка с метками (формы — в рамке):', brak.map((z) => z.k).join(', '));
+    if (brak.length) console.log(code, ['заготовки или число не уцелели — вторая попытка с метками (формы — в рамке):', 'третья попытка (рамка «Число:», «·» → «:»):', 'не записаны и в третий раз'][popytka], brak.map((z) => z.k).join(', '));
     ostalos = brak;
   }
   if (!novoe.length) continue;
