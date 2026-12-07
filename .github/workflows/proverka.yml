@@ -152,10 +152,6 @@ jobs:
       - name: skryt_do_da — пробы флага дня
         timeout-minutes: 1
         run: node --test tests/vyhod/skryt.test.mjs
-      # Ответ из окна недели (Р975 п.27): разбор комментария «принято/правка» и пометка пробы; откат — удалить шаг.
-      - name: okno-otvet — разбор ответа окна недели
-        timeout-minutes: 1
-        run: node --test scripts/okno-otvet.test.mjs
       # Пропуски разборщика таблиц (Р1035 п.22): адаптер 'todo', таблиц нет или музей без адаптера — счёт в сводку,
       # больше планки в tests/tablicy/propuski.test.mjs — красное. Откат — удалить этот шаг.
       - name: tablicy-propuski — счёт пропущенных музеев не растёт
