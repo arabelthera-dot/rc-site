@@ -208,10 +208,17 @@ jobs:
       - run: |
           npm ci --ignore-scripts --no-audit --no-fund
           pip install -q ctranslate2 tokenizers huggingface_hub
+      # Р1078 (07.12): по одной карточке — perevod-dnya.mjs пишет файлы только в конце прохода, и отмена или таймаут
+      # на второй карточке стирали готовую первую (47787081279: 10 групп отменены после 1,5 ч, сдано 0). Модель и так
+      # грузится на каждый вызов (scripts/nllb.mjs), лишнего времени нет. Выгрузка — always(): при отмене и таймауте
+      # GitHub выполняет шаги с always() (https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#always),
+      # sdat (тоже always()) сдаёт готовые карточки. Откат — вернуть один вызов на все $FAYLY и убрать if.
       - run: |
-          [ -z "${FAYLY// }" ] || node scripts/perevod-dnya.mjs $FAYLY | tee vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"
           mkdir -p src/data/perevod src/data/igry/stroki
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          : > vyvod.txt
+          for f in $FAYLY; do node scripts/perevod-dnya.mjs "$f" | tee -a vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"; done
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: perevod-${{ strategy.job-index }}
           path: |
