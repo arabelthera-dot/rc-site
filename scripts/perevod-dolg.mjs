@@ -8,7 +8,7 @@
 // О2 (Р1003, 06.12.2026): ночь брала только искусство — изобретения 01-01, 01-04…01-31 не переведены ни на один язык
 // (23 страницы из 1209). Теперь ночь берёт все музеи с переводом; список — сначала дни без страницы на языке, внутри — по дате
 // (январь раньше февраля, музеи вперемешку),
-// --do=N — только первые N карточек (прогон перевода укладывается в срок задания), --krome="izobreteniya-01-05 …" — дни,
+// --do=N — только первые N тяжёлых карточек и до 20 лёгких (прогон перевода укладывается в срок задания), --krome="izobreteniya-01-05 …" — дни,
 // чей перевод уже ждёт в открытой заявке avto/perevod-…, не берутся второй раз.
 // О2 (Р1115, 07.12.2026): язык без _gotovo из-за имён кириллицей, переведённый до латиницы (src/lib/latinica.mjs, #2261),
 // — долг «имена кириллицей»: прогон perevod-dnya.mjs сам пишет их латиницей; иск. 01-07 и изобр. 01-01 стояли на 19 и 17 языках из 39.
@@ -74,7 +74,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const krome = new Set((opc('krome') ?? '').split(/\s+/).filter(Boolean));
   const vse = (await dolg(muzei.length ? muzei : undefined))
     .filter((x) => !krome.has(`${x.kart.split('/').at(-2)}-${path.basename(x.kart, '.yaml')}`));
-  const spisok = opc('do') ? vse.slice(0, Number(opc('do'))) : vse;
+  // --do=N — N тяжёлых карточек (перевода нет, нет языков, текст изменился, устарел); лёгкие — имена и прочая кириллица в
+  // переводе, в NLLB идут только обороты, группа языков тратит на них минуты — едут в том же прогоне, но не больше LEGKIH.
+  // Раньше лёгкие шли в счёт N: 13 таких карточек января стояли в начале очереди и брали 7 прогонов цепочки по ~20 мин,
+  // дни без перевода ждали (07.12, пункт 4 учёта). Как в мире — упаковка по весу, а не по штукам: Kubernetes scheduler
+  // оценивает узел по запрошенным ресурсам пода, а не по числу подов (https://kubernetes.io/docs/concepts/scheduling-eviction/resource-bin-packing/).
+  const LEGKIH = 20;
+  const legkaya = (x) => /^(имена кириллицей|кириллица в переводе)/.test(x.prichina);
+  const spisok = !opc('do') ? vse : (() => {
+    let tyazh = 0, legk = 0;
+    return vse.filter((x) => (legkaya(x) ? legk++ < LEGKIH : tyazh++ < Number(opc('do'))));
+  })();
   if (process.argv.includes('--podrobno')) for (const x of spisok) console.log(`${x.kart} — ${x.prichina}`);
   else console.log(spisok.map((x) => x.kart).join(' '));
 }
