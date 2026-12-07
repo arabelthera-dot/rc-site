@@ -2,7 +2,7 @@ name: okno-otvet
 # Р975 п.27: ответ Сергея из окна недели — сам на сайт в тот же день, без агента.
 # Цепочка: кнопка «Принять / Правка» окна (tools/okno-nedeli.mjs) → Телеграм Джарвису → ~/workspace/tools/okno-otvet.py
 # кладёт комментарий с меткой <!-- okno-otvet:<музей>/<ММ-ДД> --> в заявку дня → этот workflow:
-#   «принято» — scripts/okno-otvet.mjs пишет src/data/okno-otvety/<музей>.json (и pokazan_sergeyu, если его ещё нет),
+#   «принято» — scripts/okno-otvet.mjs пишет src/data/okno-otvety/<музей>/<ММ-ДД>.json (и pokazan_sergeyu, если его ещё нет),
 #               заявка [avto] с автослиянием → deploy.yml; видно по https://russian-civilization.ru/muzei/<музей>/okno-otvety.json;
 #   «правка»  — текст страницы машина не правит: наряд-карточка (issue) исполнителю со ссылкой на комментарий.
 # Ответ может прийти и в наряд (issue), не только в заявку: день уже на живом сайте и заявки у него нет (Р1078 —
@@ -14,8 +14,11 @@ name: okno-otvet
 on:
   issue_comment:
     types: [created]
+# Группа своя на каждый комментарий: в общей группе GitHub держит один ожидающий прогон, следующий его отменяет
+# (GitHub Docs «Control the concurrency of workflows and jobs») — 07.12 из трёх «Принять» подряд дошли два, 01-11 пропал.
+# Заявки друг другу не мешают: каждая пишет только свой файл дня (scripts/okno-otvet.mjs).
 concurrency:
-  group: okno-otvet
+  group: okno-otvet-${{ github.event.comment.id }}
   cancel-in-progress: false
 permissions:
   contents: read

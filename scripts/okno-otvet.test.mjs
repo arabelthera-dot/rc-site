@@ -43,7 +43,7 @@ const chitat = (k, f) => fs.readFileSync(path.join(k, f), 'utf8');
 test('принято: журнал и pokazan_sergeyu сразу после key', () => {
   const k = koren('muzei: muzey\nkey: 01-05\nadres: den\n');
   assert.equal(prinyat(k, { muzey: 'muzey', den: '01-05', proba: false }, 2400, '2026-12-07'), 'журнал + pokazan_sergeyu');
-  assert.deepEqual(JSON.parse(chitat(k, 'src/data/okno-otvety/muzey.json')), { '01-05': { prinyato: '2026-12-07', pr: 2400 } });
+  assert.deepEqual(JSON.parse(chitat(k, 'src/data/okno-otvety/muzey/01-05.json')), { prinyato: '2026-12-07', pr: 2400 });
   assert.equal(chitat(k, 'src/content/dni-shablon/muzey/01-05.yaml'),
     'muzei: muzey\nkey: 01-05\npokazan_sergeyu: {"data":"2026-12-07"}\nadres: den\n');
 });
@@ -60,7 +60,7 @@ test('принято: проба и день без карточки — тол�
   const k = koren(y);
   assert.equal(prinyat(k, { muzey: 'muzey', den: '01-05', proba: true }, 2326, '2026-12-07'), 'журнал');
   assert.equal(chitat(k, 'src/content/dni-shablon/muzey/01-05.yaml'), y);
-  assert.equal(JSON.parse(chitat(k, 'src/data/okno-otvety/muzey.json'))['01-05'].proba, true);
+  assert.equal(JSON.parse(chitat(k, 'src/data/okno-otvety/muzey/01-05.json')).proba, true);
   assert.equal(prinyat(koren(), { muzey: 'muzey', den: '01-06' }, 2400, '2026-12-07'), 'журнал');
 });
 
@@ -75,4 +75,17 @@ test('workflow отвечает и в наряд, и в заявку — без 
   const wf = fs.readFileSync(new URL('../.github/workflows/okno-otvet.yml', import.meta.url), 'utf8');
   assert.doesNotMatch(wf.replace(/^\s*#.*$/gm, ''), /gh pr comment/);
   assert.match(wf, /gh issue comment "\$OKNO_PR"/);
+});
+
+test('два дня подряд — разные файлы, общий журнал не трогается', () => {
+  const k = koren();
+  prinyat(k, { muzey: 'muzey', den: '01-10' }, 2401, '2026-12-07');
+  prinyat(k, { muzey: 'muzey', den: '01-11' }, 2402, '2026-12-07');
+  assert.deepEqual(fs.readdirSync(path.join(k, 'src/data/okno-otvety/muzey')).sort(), ['01-10.json', '01-11.json']);
+  assert.equal(fs.existsSync(path.join(k, 'src/data/okno-otvety/muzey.json')), false);
+});
+
+test('workflow: своя группа на комментарий — ответ в очереди не выбивается следующим', () => {
+  const wf = fs.readFileSync(new URL('../.github/workflows/okno-otvet.yml', import.meta.url), 'utf8');
+  assert.match(wf, /group: okno-otvet-\$\{\{ github\.event\.comment\.id \}\}/);
 });
