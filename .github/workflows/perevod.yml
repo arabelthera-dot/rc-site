@@ -410,7 +410,7 @@ jobs:
       # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
       # Откат — убрать этот шаг и вход povtor.
       - name: догон после падения
-        if: (github.event_name == 'schedule' || inputs.dolg == true) && needs.sdat.result != 'success' && vars.RC_PEREVOD != '0'
+        if: (github.event_name == 'schedule' || inputs.dolg == true) && needs.sdat.result != 'success' && (vars.RC_PEREVOD || '1') != '0'
         env:
           GH_TOKEN: ${{ github.token }}
           POVTOR: ${{ inputs.povtor || '0' }}
