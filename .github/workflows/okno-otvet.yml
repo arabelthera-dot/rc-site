@@ -83,8 +83,11 @@ jobs:
             echo "- $muzey $den принято → https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
             bash scripts/odobrit-proverki.sh "$nomer@$(git rev-parse HEAD)" ;;
           pravka)
-            karta=$(gh issue create --title "Правка из окна: $muzey $den" \
+            # Проба машины проходит тот же путь, но наряд с пометкой «[проба]» и сразу закрыт — исполнителю не висит.
+            proba=$(sed -n 's/^proba=//p' "$RUNNER_TEMP/okno.txt"); pref=''; [ "$proba" = 1 ] && pref='[проба] '
+            karta=$(gh issue create --title "${pref}Правка из окна: $muzey $den" \
               --body "Сергей из окна недели: «$stroka». Комментарий: $OKNO_SSYLKA (заявка №$OKNO_PR). Текст страницы машина не правит — исполнителю." | tail -1)
+            [ "$proba" = 1 ] && gh issue close "$karta" --reason "not planned" --comment "Проба машины (Р975 п.27), не ответ Сергея — путь «правка» пройден."
             gh pr comment "$OKNO_PR" --body "окно: $muzey $den правка → наряд $karta"
             echo "- $muzey $den правка → $karta" >> "$GITHUB_STEP_SUMMARY" ;;
           *) echo "не ответ окна — пропуск" ;;
