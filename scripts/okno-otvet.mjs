@@ -7,13 +7,14 @@
 // Образец — ChatOps: команда в комментарии заявки запускает workflow, он сам вносит изменение
 // (https://github.com/peter-evans/slash-command-dispatch, GitHub Docs «Events that trigger workflows: issue_comment»).
 // Запуск: OKNO_TELO="<текст комментария>" node scripts/okno-otvet.mjs --pr 2299 [--data 2026-12-07] [--koren .]
-// Выход: stdout — строки «ключ=значение» для $GITHUB_OUTPUT (deystvie=prinyato|pravka|net, muzey, den, stroka).
+// Выход: stdout — строки «ключ=значение» для $GITHUB_OUTPUT (deystvie=prinyato|pravka|net, muzey, den, stroka, proba=1 у пробы машины).
 import fs from 'node:fs';
 import path from 'node:path';
 
 const METKA = /<!--\s*okno-otvet:([a-z][a-z0-9-]*)\/(\d\d-\d\d)\s*-->/;
 const PRINYATO = /\*\*(\d\d-\d\d): принято Сергеем\*\*/;
-const PRAVKA = /\*\*(\d\d-\d\d): правка: ([\s\S]*?)\*\*/;
+// Правка — вся строка до « (музей)»: «**» внутри слов Сергея не обрывает текст.
+const PRAVKA = /^\*\*(\d\d-\d\d): правка: (.*)\*\* \([a-z][a-z0-9-]*\)$/m;
 const PROBA = /_Проба машины \(Р975 п\.27\)/;
 
 export function razobrat(telo) {
@@ -53,7 +54,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const muzei = JSON.parse(fs.readFileSync(path.join(koren, 'src/data/museums.json'), 'utf8'));
   const est = (Array.isArray(muzei) ? muzei : muzei.museums || Object.values(muzei)).some((m) => (m.slug || m.id) === o.muzey);
   if (o.deystvie !== 'net' && !est) { console.error(`okno-otvet: музея «${o.muzey}» нет в museums.json`); process.exit(1); }
-  const vyhod = { deystvie: o.deystvie, muzey: o.muzey || '', den: o.den || '' };
+  const vyhod = { deystvie: o.deystvie, muzey: o.muzey || '', den: o.den || '', proba: o.proba ? '1' : '' };
   if (o.deystvie === 'prinyato') vyhod.stroka = prinyat(koren, o, a.pr || 0, a.data || segodnya());
   if (o.deystvie === 'pravka') vyhod.stroka = o.tekst.replace(/\s+/g, ' ').slice(0, 300);
   for (const [k, v] of Object.entries(vyhod)) console.log(`${k}=${v}`);
