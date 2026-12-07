@@ -195,12 +195,44 @@ for (const code of kody) {
     for (const z of vRabote) {
       const t = vyhod.slice(i, i += z.teksty.length).map((x, j) => (maska ? razmaskirovat(x ?? '', podlinnik(z)[j]) : x));
       const znachenie = t.every((x) => x?.trim()) ? z.sobrat(t.map((x) => x.trim()), maska, izEn ? z.chislaEn : undefined) : undefined;
-      if (znachenie === undefined) { brak.push(z); continue; }
+      if (znachenie === undefined) { if (izEn) z.vyhodEn = t; brak.push(z); continue; }
       s[z.k] = znachenie;
       novoe.push(z.k);
     }
     if (brak.length) console.log(code, ['заготовки или число не уцелели — вторая попытка с метками (формы — в рамке):', 'третья попытка (рамка «Число:», «·» → «:»):', 'четвёртая попытка — с английской строки сайта:', 'не записаны и в четвёртый раз'][popytka], brak.map((z) => z.k).join(', '));
     ostalos = brak;
+  }
+  // Пятая попытка (О1, 07.12.2026): осталось 6 форм у ar, fr, he, ha, ps — «1» NLLB пишет словом и с английского, при любой
+  // рамке («סך הכל: שאלה אחת», «إجمالي: سؤال واحد», «Jimlar: Tambaya ɗaya», «ټولټال: یوه پوښتنه»; проба 07.12.2026).
+  // Форма one — перевод «Total: 1 <слово>» без слова «один»: «один» — слово, общее у переводов двух существительных,
+  // чьи английские слова не пересекаются («один день» и «одна точка», не «day» и «open day»); остаток — форма.
+  const bezOne = ostalos.filter((z) => z.ramka && z.vyhodEn);
+  if (bezOne.length) {
+    const vseFormy = Object.keys(ru).filter((k) => formy(ru[k]) && formy(en[k]) && en[k].one);
+    const odin = nllb([{ code: kodPerevodchika(code), s: EN, teksty: vseFormy.map((k) => `Total: 1 ${en[k].one}`) }])[kodPerevodchika(code)];
+    const slova = (x) => (x ?? '').replace(/^[^:：]*[:：]/, '').replace(/[.。]$/, '').trim().split(/\s+/).filter(Boolean);
+    const enSlova = vseFormy.map((k) => new Set(en[k].one.toLowerCase().split(/\s+/)));
+    const chislo = new Set();
+    vseFormy.forEach((_, a) => vseFormy.forEach((_, b) => {
+      if (b <= a || [...enSlova[a]].some((w) => enSlova[b].has(w))) return;
+      const sb = new Set(slova(odin[b]));
+      slova(odin[a]).forEach((w) => sb.has(w) && chislo.add(w));
+    }));
+    for (const z of bezOne) {
+      const i = vseFormy.indexOf(z.k);
+      const j = z.chislaEn.indexOf(1);
+      const vse = slova(odin[i]);
+      const ostatok = vse.filter((w) => !chislo.has(w) && !/\d/.test([...w].map((c) => CIFRY.get(c) ?? c).join('')));
+      // ничего не снято — «один» не опознан (ha «Tambaya ɗaya»: «ɗaya» у одного слова), форма не пишется
+      const forma = ostatok.length < vse.length ? ostatok.join(' ') : '';
+      if (i < 0 || j < 0 || !forma) continue;
+      const znachenie = z.sobrat(z.vyhodEn.map((x, n) => (n === j ? `Total: 1 ${forma}` : x)), true, z.chislaEn);
+      if (znachenie === undefined) continue;
+      s[z.k] = znachenie;
+      novoe.push(z.k);
+      ostalos = ostalos.filter((x) => x !== z);
+    }
+    if (ostalos.length) console.log(code, 'не записаны и в пятый раз (one без слова «один»):', ostalos.map((z) => z.k).join(', '));
   }
   if (!novoe.length) continue;
   fs.writeFileSync(`${PAPKA}/${fayly[code] ?? `${code}.json`}`, JSON.stringify(fayl, null, 2) + '\n');
