@@ -47,7 +47,7 @@
       li.forEach(function (e, k) { var ok = Number(e.dataset.i) === k; if (ok) verno++; e.classList.toggle('verno', ok); e.classList.toggle('neverno', !ok); });
       if (verno === li.length) {
         gotovo = true; dat(['poryadok', 10]); spisok.classList.add('gotov');
-        spisok.querySelectorAll('.por-kogda').forEach(function (k) { k.hidden = false; });
+        li.forEach(function (e) { var k = document.createElement('span'); k.className = 'por-kogda'; k.textContent = (PR.kogda || [])[Number(e.dataset.i)] || ''; e.querySelector('.por-b').insertBefore(k, e.querySelector('.por-t')); });
         $('por-schet').textContent = s('poryadok.vse');
         if ($('por-itog')) $('por-itog').hidden = false;
         this.hidden = true;

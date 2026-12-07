@@ -6,13 +6,13 @@
 // «к каждому дню года — событие русской живописи». Игра — «найди деталь» (2D, по имени), 3D и «первенства» нет.
 // Вид — только общие файлы: fonts.css, izobreteniya-den.css, fakty-dnya.css; своих <style> нет (вид сетки календаря — строка CSS его движка).
 // Порядок: обложка → hero-lead → stamp → daynav → story → факты (10 + 5) → ролик → аудиогид → игра (если есть) →
-// раскраска (если собрана, src/lib/raskraska.mjs) → кадры → викторина → итог → источники → календарь → куда дальше → подвал. Дальше страницу ведёт конвейер src/integrations/full-pages.mjs.
+// раскраска (если собрана, src/lib/raskraska.mjs) → живая картина (src/lib/poza.mjs) → кадры → викторина → итог → источники → календарь → куда дальше → подвал. Дальше страницу ведёт конвейер src/integrations/full-pages.mjs.
 import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
-import { q, json, chromeJs, scoreJs, itogDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
-import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '../lib/istoriya.mjs';
+import { q, json, chromeJs, scoreJs, itogDnya, ballyDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
+import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye, seriyaHtml, seriyaCss, seriyaJs } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
 import { bezOchkov } from '../lib/vozrast.mjs';
@@ -26,6 +26,7 @@ import YazykiGolova from '../components/den/YazykiGolova.astro';
 import Yazyki from '../components/Yazyki.astro';
 import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
 import { dveMinuty, nazyvaetOtvet } from '../lib/dve-minuty.mjs';
+import { dorozhkiOn, igryDnya, dorogaRebenka, dorogaVzroslogo, dorozhkiCss, DOROZHKI_JS } from '../lib/dorozhki.mjs';
 import { russkiePervyeOn, russkiePervye } from '../lib/russkie-pervye.mjs';
 // Аудиоописание картины для незрячих (Р909 п.16): блок под картиной — только при флаге, выключено.
 import { tifloDnya } from '../lib/tifloopisanie.mjs';
@@ -33,10 +34,12 @@ import { tifloDnya } from '../lib/tifloopisanie.mjs';
 import { uchitelyuOn, uchitelyuDnya } from '../lib/uchitelyu.mjs';
 import { lichnyySledOn, vzhivuyuHtml, oboiHtml, kartinaDannye } from '../lib/lichnyy-sled.mjs';
 import { raskraskaDnya } from '../lib/raskraska.mjs';
+import { pozaDnya } from '../lib/poza.mjs';
 // Р928 п.10: «Поделиться» в соцсетях, «Скачать снимок», «Этот художник ещё / та же тема», установка и напоминание — флаги в nastroyki.json, только русская версия.
 import { vklyucheno, podelitsya, skachat, svyazi, SAYT } from '../lib/iskusstvo-dobavki.mjs';
 // Связи — по карточкам дней (Р1016): название и художник дня — из его карточки, календарь музея — только у дня без карточки.
 import { kartochki } from '../lib/dni-shablon.mjs';
+import { estOhota, kuskiDnya, kadrStil, zonaTochki, motivyVDrugihDnyah, ohotaJs } from '../lib/ohota-motiv.mjs';
 import { podpisShablona, versiyaShablona } from '../lib/shablon-dnya.mjs';
 import { kalendarMesyac, kalendarCss } from '../lib/kalendar-mesyac.mjs';
 import DenGlossariy from '../components/den/DenGlossariy.astro';
@@ -73,7 +76,7 @@ const ldStatya = { ...d.head.ld, ...(kartina ? { about: { '@id': kartina['@id'] 
   author: d.head.ld.author ?? redakciyaLd(new URL(import.meta.env.BASE_URL, Astro.site).href),
   ...(zhLd ? { datePublished: d.head.ld.datePublished ?? zhLd.published, dateModified: d.head.ld.dateModified ?? zhLd.modified } : {}) };
 const tiflo = tifloDnya(d, lang.code);
-const vspomni = vspomniOn();
+const vspomni = vspomniOn(d.muzei, d.key);
 const uch = uchitelyuOn() ? uchitelyuDnya(d, lang.code) : null;
 // Личный след (Р909, п.22–25): «Где увидеть вживую», «видел подлинник», обои, «Моя картина дня». Выключено — страница прежняя.
 const sled = lichnyySledOn();
@@ -93,6 +96,8 @@ const snimok = ru && vklyucheno('skachatSnimok', d.muzei) ? skachat(d, undefined
 const svz = ru && vklyucheno('svyaziKartin', d.muzei) ? svyazi(d.muzei, d.key, undefined, [...kartochki().filter((c) => c.key !== d.key), d]) : null;
 const estSvyazi = svz && (svz.hudozhnik || svz.temy.length);
 const pwa = ru && vklyucheno('pwaMuzeya', d.muzei);
+// п.29 «Охота за мотивом»: кусок холста крупно — найди на картине; тема точки связывает дни (src/lib/ohota-motiv.mjs)
+const mo = vklyucheno('ohotaMotiv', d.muzei) && estOhota(d) ? { kuski: kuskiDnya(d), drugie: motivyVDrugihDnyah(d, kartochki()) } : null;
 const kogdaDen = (k: string) => `${parseInt(k.slice(3))} ${s('mesyacyR')[parseInt(k.slice(0, 2)) - 1]}`;
 // Музей датирован: заголовок вкладки и og:title — «2 января 1834: <событие>» (как у изобретений, Р286 п.4).
 // День и месяц — дата события, а не день музея (Р831): у дня с data_uslovnaya — data_sobytiya, если другая и того же года.
@@ -118,9 +123,18 @@ const g = d.igra?.imya ? { ...d.igra, html: fs.readFileSync(`src/data/igry/${d.m
 // подпись викторины и текст календаря — части шаблона, хоть и скопированы в карточку дня: русский вывод берёт их из строк.
 const itog0 = itogDnya(d.result, ballyZaIgru(d), true, lang.code);
 const itog = ru ? { ...itog0, note: s('iskResultNote') } : itog0;
+// Карточка-итог дня (свод анализа 29.11, 3.2; public/assets/rc-itog-dnya.js): игры — из реестра баллов ballyDnya, викторина последней;
+// у пары [сколько, по сколько] ключи award — <ключ>0…, как dt0… у деталей и q0… у викторины.
+const ITD_IMYA: Record<string, string> = { dt: 'itdDetali', pazl: 'itdPazl', stavka: 'itdStavka', shtorka: 'itdShtorka', sudba: 'itdSudba',
+  poryadok: 'itdPoryadok', kompoziciya: 'itdKompoziciya', sravnenie: 'itdSravnenie', q: 'itdViktorina' };
+const itogIgry = Object.entries(ballyDnya(d)).sort(([a], [b]) => (a === 'q' ? 1 : 0) - (b === 'q' ? 1 : 0))
+  .map(([k, v]) => ({ k, n: Array.isArray(v) ? Number(v[0]) : 1, t: s(ITD_IMYA[k] ?? 'itdIgra') })).filter((x) => x.n > 0);
+const itogDnyaJs = `window.RC_ITOG_DNYA=${json({ igry: itogIgry, s: { zag: s('itdZag'), knopka: s('itdKnopka'), pomnit: s('itdPomnit'), skop: s('itdSkop'), vrc: s('itdVrc'), rc: s('itdRc') } })};`;
 const VERSIYA_SHABLONA = versiyaShablona('iskusstvo');
 const bez = bezOchkov(d.muzei, d.key);
 // Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
+// Вход на телефоне (Р1103, свод 3.1): картина → заголовок → три факта → сама ставка → кнопки «читать/слушать» и путь 5 минут;
+// кнопки шапки дня при слое переезжают в его конец (#dve-minuty-dalshe), ставка стоит сразу за фактами, а не после зума.
 const dm2 = dveMinuty(d, { bez, code: lang.code });
 const faktyBloki = [d.fakty ?? []].flat();
 // Сквозной счёт фактов (Р1010): номера 1–15 идут по порядку блоков на странице (posle — место блока), не из поля n. Блок с чужим posle на страницу не выходит — в счёт не входит.
@@ -157,6 +171,14 @@ const chrome = chromeJs(d, muzeyName);
 // Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — у каждой свой файл public/assets/iskusstvo-mehaniki/<поле>.js и .css;
 // номер и файлы — реестр src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs), строки — src/data/stroki-mehanik/ru.json (Р902)
 const rsk = raskraskaDnya(d);
+// «Живая картина» (перечень п.18, образец Getty Museum Challenge): повторить позу героя перед камерой — src/lib/poza.mjs, только образцы 01-10..01-12
+const poza = pozaDnya(d);
+const pozaS = poza && { kadr: s('diPozaKadr'), netKamery: s('diPozaNetKamery'), gotovo: s('diPozaGotovo') };
+// Две дорожки и «Игровая комната» (src/lib/dorozhki.mjs) — пока только дни-образцы; ik — игры дня, null — слоя нет.
+const ik = dorozhkiOn(d) ? igryDnya(d, { rsk, g, bez, mo, poza, code: lang.code }) : null;
+const faktyIds = faktyBloki.map((b) => b.id).filter(Boolean);
+const dorR = ik && dorogaRebenka(d, ik, lang.code), dorV = ik && dorogaVzroslogo(d, faktyBloki.find((b) => !b.posle)?.id, lang.code);
+const minut = (n) => s('dorogaMinut').replace('{n}', n);
 // цифра на краске — белая на тёмной, тёмная на светлой (яркость по ITU-R BT.601)
 const tyomnaya = (h: string) => 0.299 * parseInt(h.slice(1, 3), 16) + 0.587 * parseInt(h.slice(3, 5), 16) + 0.114 * parseInt(h.slice(5, 7), 16) < 140;
 const dt = d.zum?.detali, pz = d.pazl, st = d.stavka;
@@ -165,7 +187,8 @@ const pzU = pz && urovniPazla(pz, lang.code); // три уровня пазла 
 const pzVm = pz && process.env.PUBLIC_PAZL_VMESTE !== '0';
 // Ярус 2 (Р889): M-136 судьба героя (sudba); шторка эскиз→полотно M-47 (shtorka.eskiz) — museum-firstlook.js
 const sb = d.sudba, esk = d.shtorka?.eskiz;
-// M-134 «Расставь по порядку» (poryadok); на странице пункты в перемешанном порядке, проверка — по индексу
+// M-134 «Расставь по порядку» (poryadok); на странице пункты в перемешанном порядке, проверка — по индексу;
+// год пункта в разметку не идёт (подсказка порядка, Р1110 п.33) — RC_MEH.poryadok.kogda, скрипт ставит его после верной проверки
 const por = d.poryadok;
 // M-135 «Композиция» (kompoziciya): схема SVG поверх холста зума, слои включаются кнопками
 // M-137 «Сравнение с мировой живописью» (sravnenie): рядом — одна западная работа; сначала ответ «чем русская иначе», потом разбор
@@ -178,7 +201,7 @@ const kmSvg = (s) => s.vid === 'rama' ? `<rect x="6" y="6" width="988" height="$
   : s.vid === 'liniya' ? `<polyline points="${kmPt(s.tochki)}"/>`
   : s.vid === 'oblast' ? `<polygon points="${kmPt(s.tochki)}"/>`
   : s.tochki.map(([x, y]) => `<circle cx="${Math.round(x * 1000)}" cy="${Math.round(y * kmH)}" r="28"/>`).join('');
-const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src, urovni: pzU }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
+const meh = (dt || pz || st || sb || por || km || sr) && { ar: d.zum ? d.zum.height / d.zum.width : 1, detali: dt, pazl: pz && { ...pz, src: d.zum.src, urovni: pzU }, stavka: st, sudba: sb && { geroi: sb.geroi.map((h) => ({ x: h.x, y: h.y })) }, poryadok: por && { n: por.punkty.length, kogda: por.punkty.map((p) => p.kogda) }, kompoziciya: km && { n: km.sloi.length }, sravnenie: sr && { verno: sr.verno, varianty: sr.varianty } };
 // Механики страницы — только те, что заданы в карточке дня, в порядке реестра
 const mehAkt = meh ? mehaniki.filter((m) => meh[m.pole]) : [];
 const shtorka = esk && [{ mount: '#shtorka .wrap', eyebrow: d.shtorka.kicker || s('iskShtorkaKicker'), title: d.shtorka.h2, lead: d.shtorka.lead, mode: 'shutter', ratio: `${o.width}/${o.height}`, award: { key: 'shtorka', points: 5 },
@@ -222,8 +245,10 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <link rel="stylesheet" href={K + 'assets/fakty-dnya.css'}>
 {(d.zum || meh || shtorka || dm2) && <link rel="stylesheet" href={K + 'assets/iskusstvo-zoom.css'}>}
 {sled && <link rel="stylesheet" href={K + 'assets/rc-lichnyy-sled.css'}>}
+{!bez && <link rel="stylesheet" href={K + 'assets/rc-itog-dnya.css'}>}
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
+{poza && <link rel="stylesheet" href={K + 'assets/iskusstvo-poza.css'}>}
 </head>
 <body>
 
@@ -233,6 +258,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
   <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
+  {vspomni && <Fragment set:html={`<style>${seriyaCss}</style>${seriyaHtml(s('denSeriyaTitle'))}`} />}
   {/* Р1020 п.3: флаги — только языки, на которые этот день переведён и собран (_gotovo), плюс русский */}
   <Yazyki est={(code) => estPerevod(d.muzei, d.key, code)} svernut />
 </header>
@@ -269,20 +295,36 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <div class="museum">{muzeyName}</div>
     <h1><Fragment set:html={d.lead.h1} /></h1>
     <p class="hook"><Fragment set:html={d.lead.hook} /></p>
-    <div class="hero-btns">
+    {!dm2 && (<div class="hero-btns">
       <button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>
       {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}
       {kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">{s('diMoyaKollekciya')}</a>}
-    </div>
+    </div>)}
+    {ik && <Fragment set:html={`<style>${dorozhkiCss(faktyIds)}</style>`} />}
+    {ik && (<div class="doroga" id="doroga" role="group" aria-label={s('doroga')}>
+      <div class="kicker">{s('doroga')}</div>
+      <div class="doroga-k"><button class="btn ghost" type="button" data-doroga-k="rebenok" aria-pressed="false">{s('dorogaRebenok')}</button><button class="btn ghost" type="button" data-doroga-k="vzrosly" aria-pressed="false">{s('dorogaVzrosly')}</button></div>
+      <ol class="doroga-put" data-doroga-put="rebenok" hidden>{dorR.map((x) => <li><a href={`#${x.id}`}>{x.t}</a>{x.min && ` · ${minut(x.min)}`}</li>)}</ol>
+      <ol class="doroga-put" data-doroga-put="vzrosly" hidden>{dorV.map((x) => <li><a href={`#${x.id}`}>{x.t}</a></li>)}</ol>
+    </div>)}
   </div>
 </header>
 
 {dm2 && (<section class="block" id="dve-minuty" aria-label={s('iskDm2')}><div class="wrap">
   <div class="kicker">{s('iskDm2Kicker')}</div>
   <ul class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} />{nomerFakta.has(u) && <a class="dm-k" href={`#fakt-${nomerFakta.get(u)}`}>{strelkaVpered(lang.dir)} {s('iskDm2KFaktu')} {nomerFakta.get(u)}</a>}</li>)}</ul>
-  {dm2.stavka && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
+  {dm2.stavka && !st && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
+</div></section>)}
+{st && (<section class="block" id="stavka"><div class="wrap">
+  <div class="kicker">{s('iskStavkaKicker')}</div>
+  <h2>{st.vopros}</h2>
+  <p style="color:var(--muted)">{s('iskStavkaLead')}</p>
+  <div class="stavka-varianty" id="stavka-varianty">{st.varianty.map((v) => <button type="button" class="btn ghost">{v}</button>)}</div>
+  <p id="stavka-prinyata" hidden>{s('iskStavkaPrinyata')}</p>
+</div></section>)}
+{dm2 && (<section class="block" id="dve-minuty-dalshe" aria-label={s('iskDm2Put')}><div class="wrap">
   {dm2.put.length > 1 && (<nav class="dm-put" aria-label={s('iskDm2Put')}><span class="dm-put-z">{s('iskDm2Put')}</span><ol>{dm2.put.map((sh) => <li><a href={sh.href}><b>{sh.t}</b> <span>{sh.p}</span></a></li>)}</ol></nav>)}
-  <p class="dm-chas"><a class="btn ghost" href="#story">{s('iskDm2Chas')}</a>{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>
+  <p class="dm-chas"><button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>{d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}{kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">{s('diMoyaKollekciya')}</a>}{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>
 </div></section>)}
 {d.zum && (<section class="block" id="zoom">
   <div class="wrap">
@@ -322,13 +364,6 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>
 </nav><Fragment set:html={posle('daynav')} />
 
-{st && (<section class="block" id="stavka"><div class="wrap">
-  <div class="kicker">{s('iskStavkaKicker')}</div>
-  <h2>{st.vopros}</h2>
-  <p style="color:var(--muted)">{s('iskStavkaLead')}</p>
-  <div class="stavka-varianty" id="stavka-varianty">{st.varianty.map((v) => <button type="button" class="btn ghost">{v}</button>)}</div>
-  <p id="stavka-prinyata" hidden>{s('iskStavkaPrinyata')}</p>
-</div></section>)}
 <section class="block" id="story">
   <div class="wrap">
     <div class="kicker">{d.story.kicker}</div>
@@ -376,6 +411,13 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {d.audioguide && <section class="block" id="audioguide"></section>}<Fragment set:html={posle('audioguide')} />
 
+{ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{ik && (<section class="block" id="igrovaya"><div class="wrap">
+  <div class="kicker">{s('ikKicker')}</div>
+  <h2>{s('ikH2')}</h2>
+  <p style="color:var(--muted);max-width:62ch">{s('ikLead')}</p>
+  <ul class="ik-plitki">{ik.map((x) => <li><a href={`#${x.id}`}><b>{x.t}</b><span>{x.p ?? minut(x.min)}</span></a></li>)}</ul>
+</div></section>)}
 {pz && (<section class="block" id="pazl"><div class="wrap">
   {pz.kicker && <div class="kicker">{pz.kicker}</div>}
   <h2 id="pazl-h2">{pzU.find((u) => u.vybran).h2}</h2>
@@ -393,7 +435,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <h2>{por.h2}</h2>
   {por.lead && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={por.lead} /></p>}
   <p class="por-podskazka" style="color:var(--muted);font-size:14px">{s('iskPoryadokPodskazka')}</p>
-  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-kogda" hidden>{p.kogda}</span><span class="por-t"><Fragment set:html={porT(p.t)} /></span></button>{d.stavka && nazyvaetOtvet(p.t, d.stavka) && <Fragment set:html={stavkaPlashka(lang.code, true)} />}</li>)}</ol>
+  <ol class="por-spisok" id="por-spisok">{por.punkty.map((p, i) => <li class="por-p" data-i={i}><button type="button" class="por-b"><span class="por-t"><Fragment set:html={porT(p.t)} /></span></button>{d.stavka && nazyvaetOtvet(p.t, d.stavka) && <Fragment set:html={stavkaPlashka(lang.code, true)} />}</li>)}</ol>
   <button class="btn gold" id="por-proverit" type="button">{s('iskProveritPoryadok')}</button>
   <p id="por-schet" role="status" aria-live="polite" style="color:var(--muted);font-size:14px"></p>
   {por.itog && <div id="por-itog" hidden><p><Fragment set:html={por.itog} /></p></div>}
@@ -408,7 +450,6 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <svg viewBox={`0 0 1000 ${kmH}`} preserveAspectRatio="none" aria-hidden="true">{km.sloi.map((s, i) => <g class={`km-g km-${s.vid}`} data-sloy={i}><Fragment set:html={kmSvg(s)} /></g>)}</svg>
   </div>
   <div class="km-teksty" aria-live="polite">{km.sloi.map((s, i) => <p class="km-t" id={`km-t-${i}`} data-sloy={i}><b>{s.n}.</b> <Fragment set:html={s.t} /></p>)}</div>
-  <p id="km-itog" role="status" style="color:var(--gold)" hidden>{s('iskSloiOtkryty')}</p>
 </div></section>)}
 {shtorka && <section class="block" id="shtorka"><div class="wrap"></div></section>}
 {sr && (<section class="block" id="sravnenie"><div class="wrap">
@@ -431,6 +472,23 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <p class="sr-src">{s('iskIstochnikiSr')}{sr.istochniki.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener" target="_blank">{s.t}</a></>)}</p>
   </div>
 </div></section>)}
+{mo && (<section class="block" id="motiv" data-m={JSON.stringify({ da: s('moDa'), net: s('moNet'), dalshe: s('moDalshe'), snova: s('moSnova') })}><div class="wrap">
+  <div class="kicker">{s('moKicker')}</div>
+  <h2>{s('moH2')}</h2>
+  <p style="color:var(--muted);max-width:62ch">{s('moLead')}</p>
+  <div class="mo-igra">
+    <div>{mo.kuski.map((p, i) => <div class="mo-kusok" role="img" aria-label={`${s('moKusok')} ${i + 1}`} hidden={i > 0} data-x={p.x} data-y={p.y} data-z={zonaTochki(p)} data-n={p.n} data-d={p.d} style={kadrStil(d.zum, p)}></div>)}<p class="mo-schet" aria-live="polite"></p></div>
+    <div class="mo-holst" role="group" aria-label={s('moHolst')}><img src={d.zum.src} width={d.zum.width} height={d.zum.height} loading="lazy" decoding="async" alt=""><span class="mo-tochka" hidden></span></div>
+  </div>
+  <p style="color:var(--muted);font-size:14px">{s('moBezMyshi')}</p>
+  <div class="gkbd-zony">{ZONY.map((z, i) => <button type="button" class="btn ghost" data-mz={i}>{z}</button>)}</div>
+  <p class="mo-otvet" role="status" aria-live="polite"></p>
+  <p><button type="button" class="btn gold mo-dalshe" hidden>{s('moDalshe')}</button></p>
+  {mo.drugie.map((t) => (<div><h3>{t.tema[0].toUpperCase() + t.tema.slice(1)}: {s('moDrugieDni')}</h3>
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px">{t.dni.map((x) => <li><a class="chip" href={adresRu(`den/${x.key}/?motiv=${x.nomer}#motiv`)}>{kogdaDen(x.key)} · {x.h1} · {x.kusok.n}</a></li>)}</ul></div>))}
+</div></section>)}
+{mo && <style is:inline set:html={'#motiv .mo-igra{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:16px;align-items:start}#motiv .mo-kusok{aspect-ratio:1;background-repeat:no-repeat;border:2px solid var(--gold,#b8913a);border-radius:6px}#motiv .mo-holst{position:relative;cursor:crosshair}#motiv .mo-holst img{width:100%;height:auto;display:block}#motiv .mo-tochka{position:absolute;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--gold,#b8913a);border-radius:50%;pointer-events:none}#motiv .mo-schet{color:var(--muted);font-size:14px;margin:6px 0 0}@media (max-width:520px){#motiv .mo-igra{grid-template-columns:1fr 2fr;gap:10px}}'}></style>}
+{mo && <script is:inline set:html={ohotaJs}></script>}
 {g && (<section class="block" id="games" data-igra={g.imya}>
   <div class="wrap">
     {g.kicker && <div class="kicker">{g.kicker}</div>}
@@ -455,8 +513,26 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>
   <p id="rsk-schet" role="status" aria-live="polite"></p>
 </div></section>)}
+{poza && (<section class="block" id="poza"><div class="wrap">
+  <div class="kicker">{s('diPozaKicker')}</div>
+  <h2>{s('diPozaH2')}</h2>
+  <p style="color:var(--muted);max-width:62ch">{s('diPozaPoyasnenie')}</p>
+  <img class="pz-kartina" src={poza.src} width={poza.w} height={poza.h} loading="lazy" decoding="async" alt={s('diPozaKartina')}>
+  <div class="pz-scena" id="pz-scena" hidden style={`aspect-ratio:${poza.w}/${poza.h}`}><video id="pz-kamera" playsinline muted aria-label={s('diPozaKadr')}></video><img id="pz-prizrak" src={poza.src} alt=""><div class="pz-schet" id="pz-schet" aria-live="assertive" hidden></div></div>
+  <label class="pz-upr" id="pz-upr" hidden>{s('diPozaProzrachnost')} <input type="range" id="pz-prozrachnost" min="0" max="80" value="40"></label>
+  <canvas id="pz-ryadom" hidden aria-label={s('diPozaRyadom')}></canvas>
+  <div class="pz-knopki">
+    <button type="button" class="btn gold" id="pz-vkl">{s('diPozaKamera')}</button>
+    <button type="button" class="btn gold" id="pz-snyat" hidden>{s('diPozaSnyat')}</button>
+    <button type="button" class="btn ghost" id="pz-otrazit" aria-pressed="true">{s('diPozaOtrazit')}</button>
+    <label class="btn ghost">{s('diPozaFoto')}<input type="file" id="pz-fail" accept="image/*" capture="user"></label>
+    <button type="button" class="btn gold" id="pz-sohranit" hidden>{s('diPozaSohranit')}</button>
+    <button type="button" class="btn ghost" id="pz-eshche" hidden>{s('diPozaEshche')}</button>
+  </div>
+  <p id="pz-status" role="status" aria-live="polite"></p>
+</div></section>)}
 
-{d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">
@@ -576,14 +652,18 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   {s('portalImya')} · {muzeyName}</div></footer>
 
 <script is:inline set:html={POSLE_STAVKI_JS}></script>
+{ik && <script is:inline set:html={DOROZHKI_JS}></script>}
 <script is:inline set:html={scoreJs(d, lang.code) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src={K + 'assets/museum-score.js'}></script>
+{!bez && <script is:inline set:html={itogDnyaJs}></script>}{!bez && <script is:inline src={K + 'assets/rc-itog-dnya.js'}></script>}
 <script is:inline set:html={knopkiJs}></script>
-<script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
+<script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}{vspomni && <script is:inline set:html={seriyaJs(lang.code, s('dneyFormy'))}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
 {g && <script is:inline src={`igry/${g.imya}.js`}></script>}
 {rsk && <script is:inline type="text/plain" data-pozzhe="#raskraska" set:html={`window.RC_RASKRASKA=${json(rsk)};`}></script>}
 {rsk && <script is:inline type="text/plain" data-pozzhe="#raskraska" src={K + 'assets/iskusstvo-raskraska.js'}></script>}
+{poza && <script is:inline type="text/plain" data-pozzhe="#poza" set:html={`window.RC_POZA=${json({ ...poza, s: pozaS })};`}></script>}
+{poza && <script is:inline type="text/plain" data-pozzhe="#poza" src={K + 'assets/iskusstvo-poza.js'}></script>}
 <script is:inline>window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
 {chrome && <script is:inline set:html={chrome}></script>}
 <script is:inline src={K + 'assets/museum-chrome.js'}></script>

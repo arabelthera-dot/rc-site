@@ -14,7 +14,8 @@
        lead:'Голос ведёт от каравана бочек в Баку до гиперболоидной башни…',
        stops:[{t:0,mark:'0:00',title:'Зал чёрного золота'}, {t:49,mark:'0:49',title:'…'}],
        transcript:['<p>«Мы входим в зал чёрного золота…</p>','<p>…</p>'],
-       note:'Озвучено синтезом речи — временно, до записи голосом автора музея.'
+       note:'Озвучено синтезом речи — временно, до записи голосом автора музея.',
+       lenta:{href:'/muzei/iskusstvo/audiogid.xml',podpis:'Лента аудиогида (RSS)…'}  // необязательно: ссылка на ленту для подкастов
      };</script>
      <script src="../assets/museum-audioguide.js"></script>
 
@@ -53,6 +54,7 @@
   + '.agtext p{font-size:14.5px;color:var(--muted);margin:9px 0}'
   + '@media(max-width:600px){.agbox{padding:18px 16px}.agttl{font-size:19px}.agbtn{width:50px;height:50px;font-size:17px}}';
   css += '.ag-note{font-size:12px;color:var(--muted);opacity:.75;margin:14px 0 0}';
+  css += '.aglenta{color:var(--gold)}';
   var styleEl = document.createElement('style');
   styleEl.textContent = css;
   document.head.appendChild(styleEl);
@@ -79,6 +81,7 @@
       + '<audio id="agaudio" data-src="'+esc(CFG.audioSrc)+'" preload="none" controls style="width:100%;margin:14px 0 0;border-radius:10px;display:none"></audio>'
       + '<div class="agnav"><span class="lbl">Перейти к остановке:</span>'+stopsHtml+'</div>'
       + (CFG.transcript && CFG.transcript.length ? '<details class="agtext"><summary>Текст экскурсии — читать глазами</summary>'+CFG.transcript.map(function(t){return /^\s*</.test(t)?t:'<p>'+String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>';}).join('')+'</details>' : '')
+      + (CFG.lenta && CFG.lenta.href ? '<p class="ag-note"><a class="aglenta" href="'+esc(CFG.lenta.href)+'" type="application/rss+xml">'+esc(CFG.lenta.podpis)+'</a></p>' : '')
       + (CFG.note ? '<p class="ag-note">'+esc(CFG.note)+'</p>' : '')
     + '</div>'
     + '</div>';

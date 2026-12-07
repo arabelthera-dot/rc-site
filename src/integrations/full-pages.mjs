@@ -178,6 +178,54 @@ function polosaPerevodov(root, base) {
   console.log(`full-pages: верхняя полоса на переводах дней — ${n} стр.`);
 }
 
+// О7 (Р1024): HTML из public/ (karta-muzeev, tablo, пробы) в конвейер выше не попадает — без этого на них нет
+// «Русская цивилизация», меню ≡ и «↑ Наверх», а checkSitebars их не видел. Любая страница с <body> без полосы
+// получает её (крошка — <title> страницы); главная — своё меню nav.p-menu; файлы подтверждения поисковиков и
+// переадресации (meta refresh, redirects Astro) — не страницы.
+const PEREADRESACIYA = /<meta[^>]+http-equiv=["']?refresh/i;
+const NE_STRANICA = /^(?:google[0-9a-f]+|yandex_[0-9a-f]+)\.html$/;
+function vseHtml(root) {
+  const vse = [];
+  const obhod = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) obhod(f);
+      else if (e.name.endsWith('.html') && !NE_STRANICA.test(e.name)) vse.push(f);
+    }
+  };
+  obhod(root);
+  return vse.filter((f) => f !== path.join(root, 'index.html'));
+}
+export function polosaStatichnyh(root, base) {
+  let n = 0;
+  for (const f of vseHtml(root)) {
+    let html = fs.readFileSync(f, 'utf8');
+    if (/<nav class="rc-sitebar"/.test(html) || PEREADRESACIYA.test(html) || !/<body[^>]*>/i.test(html) || !/<\/head>/i.test(html)) continue;
+    const imya = decode((/<title>([^<]*)<\/title>/i.exec(html)?.[1] ?? '').trim()) || path.basename(path.dirname(f));
+    html = html.replace(/<\/head>/i, `${sitebarAssets(base)}\n</head>`)
+      .replace(/<body([^>]*)>/i, (b) => `${b}\n${sitebarHtml({ base, kroshki: [{ label: imya }] })}`);
+    fs.writeFileSync(f, html);
+    n++;
+  }
+  console.log(`full-pages: верхняя полоса на страницах вне конвейера — ${n} стр.`);
+  return n;
+}
+export function checkPolosaVezde(root, base) {
+  const bad = [];
+  for (const f of vseHtml(root)) {
+    const html = fs.readFileSync(f, 'utf8');
+    if (PEREADRESACIYA.test(html) || !/<body[^>]*>/i.test(html)) continue;
+    const bar = /<nav class="rc-sitebar"[^>]*>[\s\S]*?<\/nav>/.exec(html)?.[0];
+    const name = path.relative(root, f);
+    if (!bar) bad.push(`${name} — нет верхней полосы`);
+    else if (!/data-rc-naverh=/.test(bar) || !/class="rc-sb-link rc-sb-home"/.test(bar) || !/class="rc-sb-menyu"/.test(bar))
+      bad.push(`${name} — в полосе нет имени проекта, меню ≡ или «Наверх»`);
+    else if (!html.includes(`${base}assets/rc-sitebar.js`)) bad.push(`${name} — нет rc-sitebar.js («Наверх» не появится)`);
+  }
+  if (bad.length) throw new Error(`страницы без верхней полосы (${bad.length}):\n${bad.slice(0, 50).join('\n')}`);
+  return bad.length;
+}
+
 // Шрифты только свои (AI_Projects#175): fonts.googleapis / fonts.gstatic в src/ и public/ — сайт не собирается.
 // Комментарии (/* */, <!-- -->, //) не считаются; node_modules и scripts/import-legacy.mjs вне проверки.
 const TEXT = /\.(?:html?|css|js|mjs|cjs|ts|astro|json|md|svg|xml|txt)$/i;
@@ -539,7 +587,7 @@ export default function fullPages() {
         checkNetStaryhKalendarey();
         checkPodpisi();
         checkKadryKartochki();
-        if (!fs.existsSync(SRC)) { polosaPerevodov(root, base); checkSitebars(root, base); checkNoGoogleFonts(); return; }
+        if (!fs.existsSync(SRC)) { polosaPerevodov(root, base); polosaStatichnyh(root, base); checkSitebars(root, base); checkPolosaVezde(root, base); checkNoGoogleFonts(); return; }
         const bad = [];
         let n = 0;
         let nKal = 0;
@@ -840,7 +888,9 @@ export default function fullPages() {
         }
         if (bad.length) throw new Error(`полные страницы дней:\n${bad.join('\n')}`);
         polosaPerevodov(root, base);
+        polosaStatichnyh(root, base);
         checkSitebars(root, base);
+        checkPolosaVezde(root, base);
         checkNoGoogleFonts();
         console.log(`full-pages: календарь из записей дней — ${kalFaily.join(', ')}; подменено тегов: ${nKal}`);
         console.log(`full-pages: ${n} дней — полная страница; верхняя полоса и имя музея в шапке проверены; Google-шрифтов нет`);

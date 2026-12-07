@@ -51,6 +51,9 @@ const sm = (n) => (/,/.test(n) ? 'сантиметра' : /1$/.test(n) && !/11$/
   : /[234]$/.test(n) && !/1[234]$/.test(n) ? 'сантиметра' : 'сантиметров');
 const razmery = (s) => s.replace(/(\d+(?:,\d+)?)\s*[×x]\s*(\d+(?:,\d+)?)\s*см\.?/g, (_, a, b) => `${a} на ${b} ${sm(b)}.`);
 
+// Паспорт вслух — без «Права: …» до конца подписи: это для страницы, незрячему слушателю — шум (Р1103, свод 4 Добавить 5).
+const bezPrav = (s) => s.replace(/\s*Права:.*$/, '').trim();
+
 // Общий вид: длинное описание; нет — alt без ««Название» Автора:» в начале (это уже сказано в паспорте).
 function obshchiyVid(o) {
   if (o.opisanie_dlinnoe) return chist(o.opisanie_dlinnoe);
@@ -66,7 +69,7 @@ export function tifloTekst(d, code = 'ru') {
   const sh = d.zum?.width || o.width, vy = d.zum?.height || o.height;
   const forma = sh && vy ? S(Math.abs(sh / vy - 1) < 0.08 ? 'tfKvadrat' : sh > vy ? 'tfShirina' : 'tfVysota') : '';
   const abz = [];
-  abz.push([S('tfVvod'), tochka(code === 'ru' ? razmery(chist(o.podpis)) : chist(o.podpis)),
+  abz.push([S('tfVvod'), tochka(code === 'ru' ? razmery(bezPrav(chist(o.podpis))) : chist(o.podpis)),
     forma && S('tfHolst').replace('{forma}', forma)].filter(Boolean).join(' '));
   const vid = obshchiyVid(o);
   if (vid) abz.push(`${S('tfChtoIzobr')} ${vid}`);

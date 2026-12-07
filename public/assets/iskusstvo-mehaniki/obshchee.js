@@ -1,7 +1,7 @@
 /* Общее для механик дня искусства (Р889) — DenIskusstvo; грузится раньше файлов механик (<поле>.js).
  * Данные из карточки дня — window.RC_MEH, строки интерфейса — window.RC_MEH_STROKI (словарь src/data/stroki-mehanik/<язык>.json, Р902).
  * s('detali.vremya', { n: 2, m: 5 }) — строка словаря, {n}/{m} заменяются значениями.
- * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka, sudba, poryadok, kompoziciya, sravnenie. */
+ * Баллы — общий award() (museum-score.js), реестр ключей — ballyDnya (src/lib/den-razmetka.mjs): dt0…, pazl, stavka, sudba, poryadok, sravnenie (композиция баллов не даёт). */
 (function () {
   var S = window.RC_MEH_STROKI || {};
   window.RC_MEHI = {
