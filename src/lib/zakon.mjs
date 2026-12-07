@@ -149,6 +149,48 @@ export function sverkaReestrov(root = '.', opts = {}) {
   return sverkaTekstov(teksty(root), root, opts);
 }
 
+/**
+ * Адреса экстремистских материалов (≈2,3 тыс.) — один проход Ахо — Корасик (как grep -F) по всем текстам вместо
+ * includes каждого адреса в каждом из ~95 тыс. текстов (Р1129, замер 07.12: 30 с из 38 сверки).
+ * Находки те же: адрес → номера текстов по возрастанию, где он стоит подстрокой в t.niz.
+ */
+function adresaVTekstah(adresa, tx) {
+  const go = [new Map()], fail = [0], out = [[]];
+  adresa.forEach((a, k) => {
+    let u = 0;
+    for (let i = 0; i < a.length; i++) {
+      const c = a.charCodeAt(i);
+      let n = go[u].get(c);
+      if (n === undefined) { n = go.length; go.push(new Map()); fail.push(0); out.push([]); go[u].set(c, n); }
+      u = n;
+    }
+    out[u].push(k);
+  });
+  const q = [...go[0].values()];
+  for (let h = 0; h < q.length; h++) {
+    const u = q[h];
+    for (const [c, n] of go[u]) {
+      let f = fail[u];
+      while (f && !go[f].has(c)) f = fail[f];
+      fail[n] = go[f].get(c) ?? 0;
+      if (out[fail[n]].length) out[n] = out[n].concat(out[fail[n]]);
+      q.push(n);
+    }
+  }
+  const est = adresa.map(() => []);
+  tx.forEach((t, i) => {
+    const s = t.niz;
+    let u = 0;
+    for (let j = 0; j < s.length; j++) {
+      const c = s.charCodeAt(j);
+      while (u && !go[u].has(c)) u = fail[u];
+      u = go[u].get(c) ?? 0;
+      for (const k of out[u]) if (est[k].at(-1) !== i) est[k].push(i);
+    }
+  });
+  return new Map(adresa.map((a, k) => [a, est[k]]));
+}
+
 /** Е1 по любым текстам (сборка — все карточки и страницы, пост в каналы — его хуки): тот же разбор и те же исключения. */
 export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut = false } = {}) {
   const { isk, zhdut: zh } = isklyucheniya(root);
@@ -212,7 +254,9 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
     for (const [lo, hi] of luchshie) for (let j = lo; j < hi; j++) for (const i of poSlovu.get(slovar[j])) if (metka[i] !== nomerMetki) { metka[i] = nomerMetki; nomera.push(i); }
     return nomera.sort((a, b) => a - b);
   };
-  for (const s of [...sn, korotkie(root)]) {
+  const vseSnimki = [...sn, korotkie(root)];
+  const poAdresu = adresaVTekstah([...new Set(vseSnimki.flatMap((s) => (s.zapisi || []).flatMap((z) => (z.varianty || []).filter((v) => v.adres).map((v) => v.tekst))))], tx);
+  for (const s of vseSnimki) {
     const dney = s.data_snimka ? Math.floor((segodnya - new Date(s.data_snimka)) / 864e5) : Infinity;
     if (s.data_snimka !== null && dney > 14) starye.push(`${s.fayl}: снимок ${s.data_snimka || 'без даты'} — старше 14 дней`);
     for (const z of s.zapisi || []) {
@@ -222,7 +266,7 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
         const flex = (w) => v.slovoforma && w.length > 1;
         if (!words.every((w) => (flex(w) ? osnovy(w).some(estPrefiks) : estPrefiks(w)))) continue;
         const { re, syroy } = matcher(v);
-        for (const t of v.adres ? tx : kandidaty(words.map((w) => [w, flex(w)])).map((i) => tx[i])) {
+        for (const t of v.adres ? poAdresu.get(v.tekst).map((i) => tx[i]) : kandidaty(words.map((w) => [w, flex(w)])).map((i) => tx[i])) {
           if (v.adres ? !t.niz.includes(v.tekst) : !words.every((w) => vTekste(t, w, flex(w)))) continue;
           // Отчество — не фамилия: «Александра Ивановича» не «Александр Иванов» (01-02 Казарский, 01-30 Катюшкин, r565);
           // слово варианта, само похожее на отчество («юрьевич»), так не снимается.
