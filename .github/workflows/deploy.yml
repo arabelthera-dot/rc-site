@@ -341,7 +341,9 @@ jobs:
           # в dist запасным путём, и считать их в бюджет значит из-за сбоя хранилища не выложить сайт вовсе (прогон
           # 47376996569: 1088 МБ, релиз не обновлён, сервер отдавал старую сборку). Бюджет по типу ресурса — как
           # web.dev «Performance budgets 101»; рост медиа видит ves, запасной путь — тревога trevoga.
-          sayt=$(du -sm --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --files0-from=- | tail -n 1 | cut -f1)
+          # Считаются байты файлов (--apparent-size), не блоки диска раннера: на 23 тыс. файлов блоки по 4 КБ дают +80 МБ
+          # (прогон 47799553489: du 1052 МБ при 970 МБ байтов в ves) — бюджет падал без роста сайта.
+          sayt=$(du -sm --apparent-size --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --apparent-size --files0-from=- | tail -n 1 | cut -f1)
           echo "paket: сайт без роликов и mp3 $sayt МБ, mp3 в сборке $mp3 МБ"
           [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || { echo "::error::paket: сайт без роликов и mp3 $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ"; exit 1; }
       - name: релиз vykladka
