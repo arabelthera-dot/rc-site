@@ -544,6 +544,8 @@ jobs:
         working-directory: tests/smoke
         env:
           SMOKE_KRASNOE: ${{ github.workspace }}/krasnoe-390
+          # выход по дате — как у сборки (src/lib/vyhod.mjs): будущий день на сайте — «День готовится», его не судим
+          RC_PO_DATE: ${{ vars.RC_PO_DATE }}
         run: npx --no-install playwright test -c playwright.config.mjs iskusstvo-390.spec.mjs --reporter=list
       # Красное 390 — в сводку прогона и выходом задачи в trevoga (Р1078): прежде шаг сам слал в Telegram секретами
       # репозитория, а их там нет (бот — только в окружении kanaly) — «::notice::спит», и красное никуда не уходило.

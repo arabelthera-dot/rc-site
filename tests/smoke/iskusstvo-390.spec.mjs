@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { brakYazyka } from '../../src/lib/yazyk-perevoda.mjs';
+import { vyshel } from '../../src/lib/vyhod.mjs';
 
 // День Музея русского искусства на телефоне 390 px (Р1027): машина открывает живую страницу дня в браузере шириной
 // 390×844 (образец — https://playwright.dev/docs/emulation#viewport) и по каждому дню проверяет шесть пунктов:
@@ -10,7 +11,7 @@ import { brakYazyka } from '../../src/lib/yazyk-perevoda.mjs';
 // (и русский), каждая ссылка 200 и с оформлением (все <link rel=stylesheet> 200, text/css); галерея — #galereya
 // идёт лентой (прокрутка вбок) и в ней не меньше 8 картин (тот же порог — замок сборки в src/lib/dni-iskusstvo.mjs);
 // полосы — на снимке всей страницы нет светлых полос (строки, где ≥ 90% точек rgb > 220, подряд не выше 40 px).
-// Окружение: SMOKE_DNI — «iskusstvo/ММ-ДД,…» вместо всех карточек с «adres: den»; SMOKE_KRASNOE — папка, куда
+// Окружение: SMOKE_DNI — «iskusstvo/ММ-ДД,…» вместо всех выпущенных карточек с «adres: den» (RC_PO_DATE — как у сборки); SMOKE_KRASNOE — папка, куда
 // пишется красное «день · пункт» строкой на файл (для тревоги в Телеграм, deploy.yml задача zhivoy);
 // SMOKE_SLOMAT=1 — каждый пункт заведомо ломается (проба: все пункты обязаны покраснеть).
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -24,7 +25,15 @@ function dniDlyaProverki() {
   if (process.env.SMOKE_DNI) return process.env.SMOKE_DNI.split(',').map((s) => s.trim()).filter((d) => d.startsWith(`${MUZEI}/`));
   const sh = path.join(KOREN, 'src/content/dni-shablon', MUZEI);
   return fs.readdirSync(sh).filter((f) => /^\d\d-\d\d\.ya?ml$/.test(f) && /^adres: den$/m.test(fs.readFileSync(path.join(sh, f), 'utf8')))
-    .map((f) => `${MUZEI}/${f.slice(0, 5)}`).sort();
+    .map((f) => `${MUZEI}/${f.slice(0, 5)}`).filter(vyshelNaSayte).sort();
+}
+// Только выпущенные дни: скрытый до «да» (skryt_do_da) и будущий при RC_PO_DATE живая сборка рисует «День готовится» —
+// у заглушки нет галереи, и 47805244810 покраснел на iskusstvo/01-27. Та же vyshel(), что у сайта и у
+// scripts/proverka-shablona-dnya.mjs; она читает src/content/… от корня, а шаг идёт из tests/smoke — потому chdir.
+function vyshelNaSayte(d) {
+  const bylo = process.cwd();
+  process.chdir(KOREN);
+  try { return vyshel({ muzei: MUZEI, key: d.split('/')[1] }); } finally { process.chdir(bylo); }
 }
 // Языки дня — как src/lib/gotovnost-perevoda.mjs (там import.meta.glob, вне Vite не грузится): ключи _gotovo из всех
 // src/data/perevod/<код>/iskusstvo-ММ-ДД.json, кроме языков с title, h1 или description не на своём языке (Р1032 мера 6);
