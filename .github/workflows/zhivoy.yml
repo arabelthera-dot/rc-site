@@ -51,9 +51,10 @@ jobs:
           if [ -z "$RUN" ]; then
             RUN=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs" -f branch=main -f status=success -f per_page=1 --jq '.workflow_runs[0].id')
           fi
-          read -r vetka sha < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.head_branch) \(.head_sha)"')
+          read -r vetka sha sobytie < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.head_branch) \(.head_sha) \(.event)"')
           zadachi=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" --jq '[.jobs[] | {(.name): .conclusion}] | add')
-          paket=$(jq -r '.paket // "net"' <<<"$zadachi"); pages=$(jq -r '.deploy // "net"' <<<"$zadachi")
+          # Пакет — шаги задачи build (п.89, 08.12.2026); задача paket — у прогонов до переноса. По расписанию build пакет не кладёт.
+          paket=$(jq -r --arg e "$sobytie" '.paket // (if $e == "schedule" then null else .build end) // "net"' <<<"$zadachi"); pages=$(jq -r '.deploy // "net"' <<<"$zadachi")
           echo "deploy $RUN: ветка $vetka, коммит $sha, пакет $paket, Pages $pages"
           proverit=false; [ "$vetka" = main ] && [ "$paket" = success ] && proverit=true
           printf 'run=%s\nsha=%s\nproverit=%s\npages=%s\n' "$RUN" "$sha" "$proverit" "$pages" >> "$GITHUB_OUTPUT"
@@ -64,7 +65,7 @@ jobs:
   # (одна открытая на всё: следующий брак — комментарием к ней). Без секрета (msk спит) — не запускается.
   # Пять вопросов: задевает — ничего, только читает сайт; нужно — github.token (actions/issues); без нужного — красный
   # прогон без карточки; проверка — zhivoy-sayt.yml на заявке; откат — убрать эту задачу.
-  # После переезда (pereezd-sayta-2811) сборку на сервер везёт не msk, а забор: paket кладёт её в релиз vykladka, сервер
+  # После переезда (pereezd-sayta-2811) сборку на сервер везёт не msk, а забор: пакет (шаги build, прежде задача paket) кладёт её в релиз vykladka, сервер
   # раз в 5 минут забирает (scripts/server/zabrat-sayt.sh). Поэтому zhivoy ждёт paket, затем маркер /sborka.txt этой
   # сборки на живом сайте (до 20 минут) и только потом сверяет (прогон 46690042281: сверка 16:26:50, релиз 16:27:35).
   zhivoy:
