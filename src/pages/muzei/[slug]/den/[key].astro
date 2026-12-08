@@ -27,6 +27,7 @@ import { zhurnal, zhurnalHtml } from '../../../../lib/redakciya.mjs';
 import { podvalDnyaHtml } from '../../../../lib/podval-dnya.mjs';
 import { titleVkladki, titleIstorii } from '../../../../lib/title-vkladki.mjs';
 import { kartinaDnya } from '../../../../lib/kartiny.mjs';
+import { navDnya } from '../../../../lib/sosedi-dnya.mjs';
 export async function getStaticPaths() {
   const museums = await getCollection('museums');
   const days = (await getCollection('days')).sort((a, b) => a.data.key.localeCompare(b.data.key));
@@ -58,23 +59,8 @@ const { d, m, prev, next, keys, own, empty = false, shablon } = Astro.props;
 // Общий шаблон дня по музею (r602): карточка с `adres: den` рисуется им.
 const SHABLONY_DNYA = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya, iskusstvo: DenIskusstvo };
 const ShablonDnya = shablon && SHABLONY_DNYA[shablon.muzei];
-// Р798 п.4: ссылки на соседние дни у шаблонного дня — машиной из карточек соседей (руками в карточке устаревали:
-// «запись готовится», старый хук соседа). Название — из крошки соседа, хук — из его подводки, адрес — свой.
-const sosed = (x) => { if (!x) return undefined;
-  const k = kartochki().find((c) => c.muzei === shablon.muzei && c.key === x.key && c.adres === 'den');
-  const imya = (k?.kroshka ?? '').split(' · ').slice(1).join(' · ') || k?.lead?.h1 || x.title;
-  return { key: x.key, imya, hook: k?.lead?.hook ?? x.hook ?? '' }; };
-const navDnya = (sh) => { if (!sh) return sh;
-  const nazad = sosed(prev), vpered = sosed(next), u = (k) => `${import.meta.env.BASE_URL}muzei/${sh.muzei}/den/${k}/`;
-  const whenS = (k) => `${parseInt(k.slice(3))} ${['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][parseInt(k.slice(0, 2)) - 1]}`;
-  const kuda = (sh.kuda ?? []).flatMap((e) => { const s = /^Следующ/.test(e.lbl) ? vpered : /^Предыдущ/.test(e.lbl) ? nazad : null;
-    if (s === null) return [e]; if (!s) return [];
-    return [{ ...e, href: u(s.key), title: `${whenS(s.key)} — ${s.imya}`, hook: s.hook }]; });
-  const ch = sh.chrome ? { ...sh.chrome,
-    prev: nazad ? { href: u(nazad.key), title: `${whenS(nazad.key)} · ${nazad.imya}` } : undefined,
-    next: vpered ? { href: u(vpered.key), title: `${whenS(vpered.key)} · ${vpered.imya}` } : undefined } : sh.chrome;
-  return { ...sh, kuda, chrome: ch }; };
-const shablonNav = navDnya(shablon);
+// Р798 п.4: ссылки на соседние дни у шаблонного дня — машиной из карточек соседей (src/lib/sosedi-dnya.mjs).
+const shablonNav = navDnya(shablon, prev, next, import.meta.env.BASE_URL);
 const base = import.meta.env.BASE_URL;
 // «Поддержать проект» — на всех страницах (Р88, 21.10.2026, заменяет Р31); выключение — PUBLIC_PODDERZHKA=0.
 const podderzhka = import.meta.env.PUBLIC_PODDERZHKA !== '0';
