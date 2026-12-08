@@ -68,6 +68,14 @@ istochniki:
   baza: sajt-organizacii
   nazvanie: Азбука веры · «Прерванное венчание (Двоеженец)»
   ssylka: https://azbyka.ru/art/prervannoe-venchanie-dvoezhenecz/
+- id: rusmuseum-avtoportret
+  baza: rusmuseum
+  nazvanie: Виртуальный Русский музей · В. В. Пукирев, «Автопортрет», 1868
+  ssylka: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7539/index.php
+- id: rijksmuseum
+  baza: sajt-organizacii
+  nazvanie: Рейксмюсеум · Йозеф Исраэлс, «Еврейская свадьба», 1903
+  ssylka: https://www.rijksmuseum.nl/nl/collectie/object/SK-A-2598--cde75467a65e0e592a34fc4d15e86afb
 nomer_dnya: iskusstvo-0122-pukirev-neravnyy-brak
 god_pokaza: 2027
 citaty: []
@@ -163,14 +171,17 @@ zum:
   - x: 0.32
     y: 0.62
     t: Кольцо
+    tema: руки
     d: Обручальное кольцо в руке священника — середина всей сцены.
   - x: 0.75
     y: 0.08
     t: Иконостас
+    tema: храм
     d: 'Над головами — резной золочёный иконостас: венчание идёт у самого алтаря.'
   - x: 0.1
     y: 0.7
     t: Золотая риза
+    tema: одежда
     d: Священник стоит к нам почти спиной — видно тяжёлое золотое облачение и седую голову.
   detali:
     sekund: 60
@@ -178,18 +189,22 @@ zum:
     - x: 0.36
       y: 0.71
       n: книга
+      tema: храм
       d: Под рукой священника на аналое лежит раскрытая книга.
     - x: 0.75
       y: 0.74
       n: браслет
+      tema: украшения
       d: На запястье невесты — тонкий браслет.
     - x: 0.22
       y: 0.09
       n: лампада
+      tema: храм
       d: Слева под сводом висит лампада.
     - x: 0.68
       y: 0.35
       n: венок
+      tema: головной убор
       d: На голове невесты — венок из мелких цветов поверх фаты.
 pazl:
   setka: 3
@@ -257,6 +272,37 @@ kompoziciya:
     - - 0.7
       - 0.97
     t: Нижний край холста режет фигуры у колен. Подробнее — в факте 13.
+sravnenie:
+  h2: "Две свадьбы: «Неравный брак» Пукирева и «Еврейская свадьба» Йозефа Исраэлса"
+  lead: "В 1862 году Василий Пукирев написал венчание старика и юной бесприданницы в московской церкви, а в 1903 году голландец Йозеф Исраэлс — еврейскую свадьбу. В середине обеих картин — обручальное кольцо. Сравните их и решите сами, в чём сила Пукирева."
+  zapad:
+    src: /muzei/iskusstvo/media/israels-evreyskaya-svadba.jpg
+    width: 1600
+    height: 1485
+    alt: "Полутёмная комната; в середине жених в цилиндре и чёрном сюртуке и невеста в белом платье и фате стоят под полосатым покрывалом, жених надевает кольцо ей на палец; слева у горящей свечи старик в цилиндре, вокруг гости, справа девочка с букетом."
+    podpis: "Йозеф Исраэлс, «Еврейская свадьба», 1903. Холст, масло. 137 × 148 см. Рейксмюсеум, Амстердам."
+    muzei: Рейксмюсеум, Амстердам
+    data_source: https://www.rijksmuseum.nl/nl/collectie/object/SK-A-2598--cde75467a65e0e592a34fc4d15e86afb
+    license: общественное достояние, CC0
+  vopros: "Чем «Неравный брак» Пукирева сильнее «Еврейской свадьбы» Исраэлса?"
+  varianty:
+  - "Пукирев написал холст крупнее и показал гостей во весь рост, с ног до головы"
+  - "Пукирев превращает обряд в обвинение: светом он отделяет невесту от жениха и его свиты, обрезает фигуры у колен, чтобы зритель стоял в толпе, и ставит за невестой несогласного свидетеля со скрещёнными руками"
+  - "Пукирев написал счастливую свадьбу, где жених и невеста освещены одинаково и смотрят на кольцо"
+  verno: 1
+  razbor:
+  - "По данным Рейксмюсеума, Йозеф Исраэлс родился в 1824 году, так что «Еврейскую свадьбу» он написал в 79 лет. Его холст — 137 × 148 см, у Пукирева — 173 × 136,5 см. Пукирев, по данным Русского музея, родился в 1832 году, и «Неравный брак» — работа молодого художника."
+  - "Рейксмюсеум описывает сцену Исраэлса так: пара стоит под молитвенным покрывалом, жених надевает кольцо на палец невесты, слева старик в цилиндре у горящей свечи, вокруг гости. Это тихое семейное торжество: свет ложится на жениха и невесту вместе, и оба смотрят на кольцо."
+  - "У Пукирева кольцо держит священник, а невеста от жениха отделена светом. Skillbox Media пишет: «Жених и его свита остаются в тени, пока невесту-бесприданницу заливает «божественный свет»». Холст режет фигуры у колен, и мы стоим среди гостей рядом с молодым человеком со скрещёнными руками. После такой картины историк Костомаров взял назад своё намерение жениться на молодой особе."
+  istochniki:
+  - t: "Рейксмюсеум · Jozef Israëls, «Jewish Wedding», 1903, SK-A-2598"
+    href: https://www.rijksmuseum.nl/nl/collectie/object/SK-A-2598--cde75467a65e0e592a34fc4d15e86afb
+  - t: "Третьяковская галерея · В. В. Пукирев, «Неравный брак», 1862"
+    href: https://my.tretyakov.ru/app/masterpiece/8446
+  - t: "Виртуальный Русский музей · Пукирев В. В."
+    href: https://rusmuseumvrm.ru/reference/classifier/author/pukirev_vv/index.php
+  - t: 'Skillbox Media · Е. Шеремет, «Картина с остросоциальным сюжетом: «Неравный брак» Василия Пукирева»'
+    href: https://skillbox.ru/media/design/kartina-s-ostrosocialnym-syuzhetom-neravnyy-brak-vasiliya-pukireva/
 kroshka: 22 января · «Неравный брак» Пукирева
 lead:
   data: 22 января · 1862
@@ -569,7 +615,11 @@ razdely:
 - posle: fakty
   html: "<section class=\"block\" id=\"razbor\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Контекст</div>\n    <h2>Свадьба как сделка</h2>\n    <p>Через одиннадцать лет после «Неравного брака» Пукирев вернулся к свадьбе и написал «Приём приданого по росписи»: в комнате с изразцовой печью женщины разбирают платья, ткани и сундук невесты.</p>\n  </div>\n</section>"
 - posle: fakty
-  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Пройдите картину слева направо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Нажимайте на детали в том порядке, в каком они стоят на холсте — от левого края к правому. Ошибка — начинаем заново.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n#chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}\n#chat .chip{background:none;border:1px solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}\n#chat .chip:hover{border-color:var(--gold);color:var(--gold)}\n#chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}\n#chatlog .u{color:var(--gold);margin-top:10px}\n#chatlog .a{margin-top:4px}\n#chatrow{display:flex;gap:8px;margin-top:10px}\n#chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}\n#chatgo{background:var(--gold);border:none;color:#000;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Пройдите картину слева направо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Нажимайте на детали в том порядке, в каком они стоят на холсте — от левого края к правому. Ошибка — начинаем заново.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>"
+- posle: fakty
+  html: "<section class=\"block\" id=\"slova\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Словарь</div>\n    <h2>Трудные слова дня</h2>\n    <ul>\n      <li><b>Венчание</b> — церковный обряд брака: жениху и невесте надевают кольца и венцы, священник читает молитвы.</li>\n      <li><b>Шафер</b> — друг жениха или невесты на венчании; шаферы держат венцы над головами молодых.</li>\n      <li><b>Аналой</b> — высокий столик с наклонной крышкой, на него в церкви кладут книгу, икону или крест.</li>\n      <li><b>Риза</b> — парадное облачение священника, часто из золотой парчи.</li>\n      <li><b>Иконостас</b> — стена с иконами, которая отделяет алтарь от остальной церкви.</li>\n      <li><b>Лампада</b> — небольшой светильник с маслом и фитилём, его зажигают перед иконами.</li>\n      <li><b>Флёрдоранж</b> — цветы апельсинового дерева; из них плели свадебные венки невест.</li>\n      <li><b>Бесприданница</b> — девушка без приданого, то есть без имущества, которое невеста приносила в семью мужа.</li>\n      <li><b>Декольте</b> — глубокий вырез платья, открывающий шею, плечи и грудь.</li>\n      <li><b>Богадельня</b> — дом, где на средства благотворителей жили старые и бедные люди.</li>\n      <li><b>Академик, профессор</b> — звания Академии художеств; профессор — старшее.</li>\n      <li><b>Авторское повторение</b> — вариант картины, который написал сам художник, а не копиист.</li>\n    </ul>\n  </div>\n</section>\n"
+- posle: result
+  html: "<section class=\"block\" id=\"chat\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Вопросы художнику</div>\n    <h2>Спросите Пукирева</h2>\n    <div id=\"chatlog\"><div class=\"a\">— Я Василий Пукирев, автор «Неравного брака». Ответы собраны из материалов Третьяковской галереи, Русского музея, журнала «Родина» и Skillbox Media.</div></div>\n    <div class=\"chips\">\n      <button class=\"chip\">Кого вы написали?</button>\n      <button class=\"chip\">Почему вы стоите со скрещёнными руками?</button>\n      <button class=\"chip\">С кого вы писали жениха?</button>\n      <button class=\"chip\">Что стало с невестой?</button>\n      <button class=\"chip\">Как картина попала к Третьякову?</button>\n    </div>\n    <div id=\"chatrow\"><input id=\"chatin\" placeholder=\"Ваш вопрос художнику…\"><button id=\"chatgo\" aria-label=\"Спросить\">→</button></div>\n  </div>\n</section>\n"
 quiz:
   kicker: Проверь себя
   h2: Четыре вопроса зала
@@ -766,6 +816,36 @@ figures:
     gde: Государственная Третьяковская галерея
     otkuda: https://my.tretyakov.ru/app/masterpiece/21948
   hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-22-avtoportret.jpg
+  alt: 'Овальный портрет: темноволосый мужчина с бородой и усами, в чёрном сюртуке и белом воротничке, на красно-коричневом фоне; правая рука лежит на меху внизу слева'
+  data_source: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7539/index.php
+  license: общественное достояние (автор умер в 1890 году, срок охраны истёк)
+  podpis: 'Ещё одна работа Пукирева: «Автопортрет», 1868. Государственный Русский музей'
+  credit: 'В. В. Пукирев. «Автопортрет», 1868. Холст, масло, 86 × 69 см. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1890 году, срок охраны истёк)'
+  width: 985
+  height: 1200
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1868'
+  podpis_gde: Государственный Русский музей
+  podpis_chto: «Автопортрет»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1890
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7539/index.php
+    avtor: Василий Пукирев
+    god_sozdaniya: '1868'
+    anonim: false
+    otkuda: Виртуальный Русский музей · «Автопортрет»
+    baza: rusmuseum
+  podlinnik:
+    gde: Государственный Русский музей
+    otkuda: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7539/index.php
+  hranitel: Государственный Русский музей
 sources:
 - href: https://my.tretyakov.ru/app/masterpiece/8446
   title: Третьяковская галерея · В. В. Пукирев, «Неравный брак», 1862
@@ -806,6 +886,12 @@ sources:
 - href: https://my.tretyakov.ru/app/masterpiece/47756
   title: Третьяковская галерея · «Голова старика», 1861–1862
   note: этюд головы старика
+- href: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-7539/index.php
+  title: Виртуальный Русский музей · В. В. Пукирев, «Автопортрет», 1868
+  note: автопортрет художника
+- href: https://www.rijksmuseum.nl/nl/collectie/object/SK-A-2598--cde75467a65e0e592a34fc4d15e86afb
+  title: Рейксмюсеум — Йозеф Исраэлс, «Еврейская свадьба», 1903
+  note: западная картина для сравнения
 kuda:
 - lbl: Музей русского искусства
   href: index.html
@@ -876,4 +962,5 @@ audioguide:
   note: Озвучено синтезом речи — временно, до записи голосом автора музея.
 skripty:
 - js: "(function(){\nvar steps=[\"Золотая риза священника\",\"Орденский крест на груди жениха\",\"Венок на голове невесты\",\"Скрещённые руки молодого человека у края\"];\nvar order=[0,1,2,3],shuf=[0,1,2,3],next=0,done=false;\nvar gres=document.getElementById('gres-put');\nfunction buildSort(){\n  shuf=[0,1,2,3].sort(function(){return Math.random()-.5;});\n  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n}\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n    next++;\n    if(next===4){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> Взгляд идёт от священника через жениха и невесту к молодому человеку у самого края холста.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();\n"
+- js: "(function(){\nvar kb=[{\"k\": [\"кого\", \"кто\", \"изображ\", \"написал\", \"сюжет\", \"венчани\"], \"a\": \"Венчание в тесной церкви. Священник в золотой ризе держит обручальное кольцо, перед ним старик с орденским крестом и девушка в белом платье и фате. Я закончил этот холст в 1862 году.\"}, {\"k\": [\"скрещ\", \"руки\", \"шафер\", \"себя\", \"автопортрет\", \"молодой\", \"усат\"], \"a\": \"Шафером на той свадьбе был купец Сергей Михайлович Варенцов. Он увидел себя на картине и запротестовал: сам собирался жениться на другой. Я согласился переписать фигуру и поставил на это место себя.\"}, {\"k\": [\"жених\", \"старик\", \"полторац\", \"цициан\", \"повар\", \"орден\"], \"a\": \"Жениха я собрал из трёх человек: фигуру взял с портрета предводителя дворянства Полторацкого, голову — князя Цицианова, а ещё в нём есть черты повара дома Варенцовых Владимира Ивановича.\"}, {\"k\": [\"невест\", \"варенцова\", \"сухов\", \"богадельн\", \"судьб\", \"стало с\"], \"a\": \"В 1907 году художник В. Сухов нарисовал старушку с подписью: «Прасковья Матвеевна Варенцова, с которой 44 года назад художник В. В. Пукирев написал свою известную картину». Этот рисунок Третьяковская галерея приобрела в 2002 году.\"}, {\"k\": [\"третьяк\", \"купил\", \"попал\", \"музей\", \"где\", \"рубл\", \"цен\"], \"a\": \"Мой друг, коллекционер Александр Борисовский, купил полотно прямо на выставке. В 1871 году его приобрёл Павел Третьяков за 1500 рублей серебром. Сейчас картина в Государственной Третьяковской галерее в Москве.\"}, {\"k\": [\"свет\", \"тень\", \"тени\", \"темн\"], \"a\": \"Невесту заливает свет, а жених со свитой стоят в тени. Светом я разделил церковь на два мира.\"}, {\"k\": [\"старух\", \"венк\", \"флердоранж\", \"женщин\"], \"a\": \"Рядом с женихом стоят две пожилые женщины в венках из флёрдоранжа. Людмила Полозова из Третьяковской галереи пишет, что это «предыдущие жены» жениха — будущее, которое ждёт невесту.\"}, {\"k\": [\"плать\", \"декольте\", \"бальн\", \"наряд\"], \"a\": \"На невесте не свадебное, а бальное платье с открытыми руками. В то время появиться в церкви в декольте считалось недопустимым.\"}, {\"k\": [\"настоящ\", \"правд\", \"реальн\", \"карзинкин\", \"кулишк\", \"1860\"], \"a\": \"В основе картины — драма моего друга и ученика Сергея Варенцова. В 1860 году в церкви Трёх святителей на Кулишках венчались Андрей Карзинкин и Софья Рыбникова: родители невесты предпочли влюблённому в неё Варенцову более богатого жениха.\"}, {\"k\": [\"профессор\", \"академик\", \"звани\", \"наград\", \"выставк\"], \"a\": \"Академиком я стал в 1860 году. В 1863 году картину показали на академической выставке, и в том же году я стал профессором — за «Неравный брак».\"}, {\"k\": [\"костомаров\", \"репин\", \"зрител\", \"генерал\", \"отменил\"], \"a\": \"Историк Николай Костомаров, увидев картину, взял назад своё намерение жениться на молодой особе. А Илья Репин вспоминал, что она «испортила много крови не одному старому генералу».\"}, {\"k\": [\"родил\", \"детств\", \"учил\", \"икон\", \"откуда\", \"семь\", \"биограф\"], \"a\": \"Я родился в 1832 году в селе Лужники Тульской губернии, в крестьянской семье. В детстве был учеником-подмастерьем иконописца, а в 1847–1858 годах учился в Московском училище живописи и ваяния у Мокрицкого, Васильева и Зарянко. Потом сам преподавал там в рисовальном классе.\"}, {\"k\": [\"одной картины\", \"другие\", \"ещё\", \"еще\", \"двоежен\", \"прерван\", \"приданого\"], \"a\": \"Меня зовут художником одной картины. Но я писал и другое: «Приём приданого по росписи» 1873 года, «Прерванное венчание (Двоеженец)» 1877 года, а в 1868 году — свой автопортрет, он хранится в Русском музее.\"}, {\"k\": [\"повтор\", \"вариант\", \"минск\", \"дуров\", \"копи\", \"беларус\"], \"a\": \"В 1875 году я написал авторский вариант картины. Он долго жил у знаменитых дрессировщиков Дуровых, и там его принимали за копию. Теперь он в Национальном художественном музее Республики Беларусь.\"}];\nvar log=document.getElementById('chatlog');\nvar chips=[].slice.call(document.querySelectorAll('#chat .chips .chip'));\nfunction ask(q){var d=document.createElement('div');d.className='u';d.textContent='— '+q;log.appendChild(d);var ql=q.toLowerCase().replace(/ё/g,'е'),best=-1,top=0;kb.forEach(function(e,i){var s=0;e.k.forEach(function(k){if(ql.indexOf(k.replace(/ё/g,'е'))>=0)s+=k.length;});if(s>top){top=s;best=i;}});var a=document.createElement('div');a.className='a';if(best>=0){a.textContent='— '+kb[best].a;log.appendChild(a);}else{a.textContent='— На такой вопрос ответа в документах нет. Выберите один из этих:';log.appendChild(a);var w=document.createElement('div');w.className='chips';chips.forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c.textContent;b.addEventListener('click',function(){ask(c.textContent);});w.appendChild(b);});log.appendChild(w);}log.scrollTop=log.scrollHeight;}\nchips.forEach(function(c){c.addEventListener('click',function(){ask(c.textContent);});});\ndocument.getElementById('chatgo').addEventListener('click',function(){var v=document.getElementById('chatin').value.trim();if(v){ask(v);document.getElementById('chatin').value='';}});\ndocument.getElementById('chatin').addEventListener('keydown',function(e){if(e.key==='Enter'){document.getElementById('chatgo').click();}});\n})();\n"
 proof: {}
