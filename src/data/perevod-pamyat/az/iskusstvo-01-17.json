@@ -1,0 +1,929 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"А в годы самой войны Кипренский взялся за карандаш.": {
+   "t": "\"Və müharibə illərində Kiprinski qələmi götürdü.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"А в годы самой войны Кипренский взялся за карандаш. По понятиям Академии рисунок был лишь подготовкой к картине маслом. Но Кипренский придал огромное значение карандашным портретам героев тысяча восемьсот двенадцатого года - итальянским карандашом и углем.\"": {
+   "t": "\"Və müharibə illərində Kiprinski qələmi götürdü. Akademiyanın anlayışına görə rəsm yalnız yağlı boya üçün hazırlıq idi. Ancaq Kiprenski min səkkiz yüz on ikinci ilin qəhrəmanlarının qələm portretlərinə — italyan qələmi və kömürü ilə böyük əhəmiyyət verdi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вглядитесь в лицо.": {
+   "t": "\"Üzünüzə baxın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вглядитесь в лицо. Историки искусства видят в глазах гусара тревогу: его ждут военные грозы. Портрет написан в тысяча восемьсот девятом году, но война с Наполеоном уже близко.\"": {
+   "t": "\"Üzünüzə baxın. İncəsənət tarixçiləri hüsarın gözlərində narahatlıq görürlər: onu müharibə qasırğası gözləyir. Portret min səkkiz yüz doqquzuncu ildə çəkilmişdir, lakin Napoleonla müharibə yaxınlaşır\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вот и весь зал. Итог дня такой: четыре цвета, гроза за спиной и гусар, которого долго звали чужим именем. Теперь попробуйте сами. В глубоком зуме найдите эфес сабли и кивер, в ставке угадайте, сколько цветов в палитре, соберите пазл и расставьте по порядку жизнь художника.\"": {
+   "t": "\"Bütün zal. Günün nəticəsi belədir: dörd rəng, arxada fırtına və uzun müddət yad adla çağırılan quş. İndi özünüz cəhd edin. Dərin bir zümzümə ilə efes qılıncını və kiverini tapın, rəng paletində neçə rəng olduğunu təxmin edin, bulmacaları yığın və sənətkarın həyatını sıralayın\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Год литературы\" · \"Певцы во стане русских воинов\"": {
+   "t": "\"Ədəbiyyat ili\" · \"Rus döyüşçülərinin düşərgəsindəki müğənnilər\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Дмитрий Донской на Куликовом поле\"": {
+   "t": "\"Dmitri Donskaya Kulikova meydanında\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"За спиной гусара - пейзаж с темным предгрозовым небом.": {
+   "t": "\"Hüsarın arxasındakı mənzərə qaranlıq göyün fırtınadan əvvəlki görünüşüdür.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"За спиной гусара - пейзаж с темным предгрозовым небом. Слева светлеет облако, а сам гусар ярко освещен. Свет и буря работают как прожектор на сцене: фигура выходит вперед, фон отступает.\"": {
+   "t": "\"Hüsarın arxasındakı mənzərə qaranlıq göyün fırtınadan əvvəlki görünüşüdür. Solda bir bulud parlayır və hüsarın özü parlaq işıqlandırılır. İşıq və fırtına səhnədəki işıqlandırıcı kimi işləyir: fiqur irəli gedir, fon geri çəkilməkdədir\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Здравствуйте. Мы в зале русской живописи, перед портретом, который Орест Кипренский написал в Москве в тысяча восемьсот девятом году. Холст высотой сто шестьдесят два сантиметра, и гусар на нем почти в натуральную величину. Посмотрите, как он стоит: подбоченясь, свободно, будто только что остановился.\"": {
+   "t": "\"Xoş gəlmisiniz. Biz rus rəssamlıq zalındayıq, Orest Kiprenski tərəfindən 1918-ci ildə Moskvada çəkilmiş portret qarşısındayıq. Təpənin hündürlüyü yüz altmış iki santimetrdir. Üstündəki hüsar isə demək olar ki, həqiqi ölçüyə bərabərdir. Baxın, necə dayanır: ayaq üstə, sərbəst, sanki yeni dayandı\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Конечно, братец, плохо, да с одной стороны хорошо\".": {
+   "t": "\"Təbii ki, qardaşım, pisdir, amma bir tərəfdən yaxşıdır\".",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Кто же перед нами?": {
+   "t": "\"Bizim qarşımızda kim var?",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Кто же перед нами? Долгое время портрет считали изображением поэта-партизана Дениса Давыдова. Но настоящий Денис был маленького роста, с носом \"пуговкой\", а с холста смотрит статный усач. Художник запечатлел его двоюродного брата - Евграфа Владимировича Давыдова.\"": {
+   "t": "\"Bizim qarşımızda kim var? Uzun müddət portret şair-partizan Denis Davydovun təsviri hesab olunurdu. Lakin əsl Denis kiçik boylu, burnu sarmaşıqlı idi. Rəssam onun əmisi qardaşı Yevqraf Vladimiroviç Davıdovu təsvir etdi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Молодой садовник\"": {
+   "t": "\"Gənc bağban\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Помог мундир.": {
+   "t": "\"Uniform kömək etdi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Помог мундир. На холсте форма лейб-гвардии Гусарского полка. Евдоким Давыдов служил кавалергардом, а его форма была совсем другой. Денис стал полковником только к концу тысяча восемьсот двенадцатого года и в другом полку. А Евграф в тысяча восемьсот девятом году уже был полковником лейб-гусаров.\"": {
+   "t": "\"Uniform kömək etdi. Kətan üzərində Gusar alayının leyb-qvardiya forması var. Yevdokim Davıdov kavalergarda xidmət edirdi, onun forması isə tamamilə fərqli idi. Denis yalnız min səkkiz yüz on ikinci ilin sonunda və başqa bir alayda polkovnik oldu. Evqraf isə min səkkiz yüz doqquzuncu ildə leyb-gusarların polkovniki idi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет А. И. Кусова\"": {
+   "t": "\"A. İ. Kusovun portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет А. К. Швальбе (отца художника)\"": {
+   "t": "\"A. K. Şvalbenin portreti (rəssamın atası) \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет Б. Торвальдсена\"": {
+   "t": "\"B. Torvaldsenin portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет И. В. Кусова\"": {
+   "t": "\"İ. V. Kusovun portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет военного\"": {
+   "t": "\"Hərbçinin portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет генерала Д. В. Вындомского\"": {
+   "t": "\"General D.V. Vyndomskinin portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "\"Leyb-qusar polkovniki E. V. Davıdovun portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" - алый ментик перед грозой": {
+   "t": "\"Leyb-qusar polkovniki E.V. Davidovun portreti\" — fırtınanın qarşısındakı çəhrayı mantik",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" · Орест Кипренский - Музей русского искусства": {
+   "t": "\"Leyb-qusar polkovniki E. V. Davidovun portreti\" · Orest Kipr — Rus sənəti muzeyi",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" Ореста Кипренского": {
+   "t": "\"Leyb-qusar polkovniki E. V. Davıdovun portret\" Orest Kiprenski",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Почему же гусара так долго считали поэтом Денисом Давыдовым?": {
+   "t": "\"Niyə o qədər uzun müddət hüsarı şair Denis Davidov hesab edirdilər?",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Почему же гусара так долго считали поэтом Денисом Давыдовым? Кипренский создал кистью тот обобщенный образ лихого гусара, который Денис Давыдов создавал пером. Русский музей называет портрет манифестом героя тысяча восемьсот двенадцатого года - написанным за три года до Бородина.\"": {
+   "t": "\"Niyə o qədər uzun müddət hüsarı şair Denis Davidov hesab edirdilər? Kiprenski Denis Davydovun qələm ilə yaratdığı ümumi bir hüsar obrazını fırça ilə yaratdı. Rusiya Muzeyi portreti Borodindən üç il əvvəl yazılmış min səkkiz yüz on ikinci ilin qəhrəmanının manifesti adlandırır\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Пустяки, заживет\"": {
+   "t": "\"Uşaqlar, sağalacaq\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"С одной стороны хорошо\"": {
+   "t": "\"Bir tərəfdən yaxşı\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Служу Отечеству\"": {
+   "t": "\"Vətənə xidmət edirəm\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Теперь посмотрите на цвет.": {
+   "t": "\"İndi rəngə baxın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Теперь посмотрите на цвет. Вся картина построена на четырех красках: ярко-красный, белый, черный и золотой. Алый ментик с золотым шитьем, белые лосины, черные сапоги и кивер, золото сабли. Отсюда ее праздничный, мажорный настрой.\"": {
+   "t": "\"İndi rəngə baxın. Bütün rəsm dörd rəngdən ibarətdir: parlaq qırmızı, ağ, qara və qızıl. Qızıl tikili sarı köynək, ağ şalvarlar, qara ayaqqabılar və kiver, qızıl qılınclar. Ona görə də bayram əhval-ruhiyyəsi var\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Через четыре года, в Битве народов под Лейпцигом, генерал-майору Евграфу Давыдову ядром оторвало кисть правой руки и левую ногу по колено.": {
+   "t": "\"Dörd il sonra, Leypsiqdəki Xalqların Döyüşündə general-mayor Yevgraf Davidovun sağ qolunun və sol ayağının dizinə qədər nüvəsi parçalanır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Через четыре года, в Битве народов под Лейпцигом, генерал-майору Евграфу Давыдову ядром оторвало кисть правой руки и левую ногу по колено. На сочувствие он отвечал: \"Хорошо, братец... Конечно, братец, плохо, да с одной стороны хорошо\". Тот самый характер, что на холсте.\"": {
+   "t": "\"Dörd il sonra, Leypsiqdəki Xalqların Döyüşündə general-mayor Yevgraf Davidovun sağ qolunun və sol ayağının dizinə qədər nüvəsi parçalanır. O, rəğbətlə cavab verdi: \"Yaxşı, qardaş... Əlbəttə, qardaşım, pisdir, amma bir tərəfdən yaxşıdır\". Eyni xarakter, kətan üzərindəki\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Читатели газет в Неаполе\"": {
+   "t": "\"Neapol qəzetini oxuyanlar\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "17 января · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "17 yanvar · \"Leyb-qusar polkovniki E. V. Davydovun portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "17 января · 1809": {
+   "t": "17 yanvar · 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "2022 · А. Замостьянов, \"Русский Вандик\"": {
+   "t": "2022 · A. Zamostiyanov, \"Rus Vandiqi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "4 цвета": {
+   "t": "4 rəng",
+   "iz": "iskusstvo-01-17"
+  },
+  "5 минут": {
+   "t": "5 dəqiqə",
+   "iz": "iskusstvo-01-17"
+  },
+  "А Евграф в тысяча восемьсот девятом году уже был полковником лейб-гусаров.\"": {
+   "t": "Evqraf isə min səkkiz yüz doqquzuncu ildə leyb-gusarların polkovniki idi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Акварелью": {
+   "t": "Akvarel",
+   "iz": "iskusstvo-01-17"
+  },
+  "Алый ментик с золотым шитьем, белые лосины, черные сапоги и кивер, золото сабли.": {
+   "t": "Qızıl tikili sarı köynək, ağ şalvarlar, qara ayaqqabılar və kiver, qızıl qılınclar.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Алый ментик, золотое шитье, белые лосины, черные сапоги и кивер - глаз сразу собирает эту яркую фигуру.": {
+   "t": "Ağ rəngli köynək, qızıl tikişlər, ağ şalvarlar, qara ayaqqabılar və kiver — göz dərhal bu parlaq fiquru toplayır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Артефакт, Министерство культуры РФ · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Artefakt, Rusiya Federasiyasının Mədəniyyət Nazirliyi · \"Leyb-qusar polkovniki E. V. Davydovun portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Блог Государственного исторического музея · Ю. Земкина, \"Другой Давыдов\"": {
+   "t": "Dövlət Tarix Muzeyi Blogu · Y. Zemkin, \"Davudların Digəri\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Брюллова": {
+   "t": "Brullova",
+   "iz": "iskusstvo-01-17"
+  },
+  "В Неаполе написаны \"Читатели газет\"": {
+   "t": "Neapolda \"Qəzet oxuyanlar\" yazılıb",
+   "iz": "iskusstvo-01-17"
+  },
+  "В глубоком зуме найдите эфес сабли и кивер, в ставке угадайте, сколько цветов в палитре, соберите пазл и расставьте по порядку жизнь художника.\"": {
+   "t": "Dərin bir zümzümə ilə efes qılıncını və kiverini tapın, rəng paletində neçə rəng olduğunu təxmin edin, bulmacaları yığın və sənətkarın həyatını sıralayın\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "В них видят тревогу: гусара ждут военные грозы.": {
+   "t": "Onlarda narahatlıq görürlər: hüsarları hərbi fırtınalar gözləyir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Венчание Кипренского в Риме": {
+   "t": "Romada Kiprenskinin toy mərasimi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Верный ответ - четыре: ярко-красный, белый, черный и золотой.": {
+   "t": "Doğru cavablar dörddür: parlaq qırmızı, ağ, qara və qızıl.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Верный ответ - четыре: ярко-красный, белый, черный и золотой. Из них построена вся картина.": {
+   "t": "Doğru cavablar dörddür: parlaq qırmızı, ağ, qara və qızıl. Onlar bütün rəsm əsərinin əsasını təşkil edir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · \"Орест Адамович Кипренский. К 235-летию со дня рождения\"": {
+   "t": "Virtual Rusiya Muzeyi · \"Orest Adamoviç Kipr. 235 illik yubileyinə\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · выставка \"1812 год\"": {
+   "t": "Rusiya Muzeyi · \"1812 il\" virtual sərgisi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный филиал Русского музея · Михайловский дворец, \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Rusiya Muzeyi · Mixaylov sarayının virtual filialı, \"Leyb-qusar polkovniki E. V. Davydovun portretləri\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Вся картина построена на четырех красках: ярко-красный, белый, черный и золотой.": {
+   "t": "Bütün rəsm dörd rəngdən ibarətdir: parlaq qırmızı, ağ, qara və qızıl.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Голос ведет по залу картины Ореста Кипренского \"Портрет лейб-гусарского полковника Е. В. Давыдова\".": {
+   "t": "Səs Orest Kiprenskinin \"Leyb-qusar polkovniki E. V. Davidovun portreti\" adlı rəsm əsərini salonda aparır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гроза": {
+   "t": "Şimşək",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гроза за спиной": {
+   "t": "Arxada fırtına",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар Кипренского 1809 года: четыре цвета и гроза за спиной, тревога в глазах и имя, которое долго было чужим.": {
+   "t": "1809-cu il Kipr qusarı: dörd rəng və arxasında fırtına, gözlərində narahatlıq və uzun müddət yad olan bir ad.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар в рост человека": {
+   "t": "İnsan ölçüsündə hussar",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар как образ эпохи": {
+   "t": "Hussar dövrün simvolu kimi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар стоит подбоченясь - свободно и уверенно, будто только что остановился.": {
+   "t": "Qüssar bir az əvvəl dayandığı kimi sərbəst və əmin şəkildə uzanır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар ярко освещен, а фон за ним темный.": {
+   "t": "Hussar parlaq işıqlandırılmışdır, onun arxasında isə qaranlıq.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусарская сумка висит у самых сапог.": {
+   "t": "Qüssar çantası ayaqqabıların üstündə asılır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Дата условная: известен только год картины, 1809; 17 января - день календаря музея.": {
+   "t": "Şərti tarix: yalnız rəsm ili, 1809; 17 yanvar — muzeyin təqvim günü məlumdur.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Дата условная: известен только год картины, 1809; 17 января - день календаря музея. Старый стиль не ставится: у дня картины нет.": {
+   "t": "Şərti tarix: yalnız rəsm ili, 1809; 17 yanvar — muzeyin təqvim günü məlumdur. Köhnə üslubdan istifadə etmək olmaz: gündə rəsm yoxdur.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Две точки - на небе: гроза собирается за спиной гусара.": {
+   "t": "İki nöqtə — göydə: fırtına güsarın arxasında toplanır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Денис стал полковником только к концу тысяча восемьсот двенадцатого года и в другом полку.": {
+   "t": "Denis yalnız min səkkiz yüz on ikinci ilin sonunda və başqa bir alayda polkovnik oldu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Для викторины включите сценарии в браузере.": {
+   "t": "Viktoriya üçün brauzerinizdə skriptləri açın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Для викторины включите сценарии в браузере. Ответы: 1 - итальянским карандашом и углем; 2 - Рубенса; 3 - \"с одной стороны хорошо\"; 4 - польскими эмигрантами.": {
+   "t": "Viktoriya üçün brauzerinizdə skriptləri açın. Cavablar: 1 — İtalyan qələmi və kömür; 2 — Rubens; 3 — \"bir tərəfdən yaxşı\"; 4 — Polşa mühacirləri.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Долгое время портрет считали изображением поэта-партизана Дениса Давыдова.": {
+   "t": "Uzun müddət portret şair-partizan Denis Davydovun təsviri hesab olunurdu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евграф Давыдов тяжело ранен под Лейпцигом": {
+   "t": "Yevgraf Davıdov Leypsiqdə ağır yaralanır",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евграф вместо Дениса, тревога в глазах, ранение под Лейпцигом, Пушкин, Уффици": {
+   "t": "Denis əvəzinə Yevgraf, gözlərindəki narahatlıq, Leypsiqdə yaralanma, Puşkin, Uffitsi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евдоким Давыдов служил кавалергардом, а его форма была совсем другой.": {
+   "t": "Yevdokim Davıdov kavalergarda xidmət edirdi, onun forması isə tamamilə fərqli idi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Дмитрий Донской на Куликовом поле\", 1805.": {
+   "t": "Kiprenskinin daha bir əsəri: \"Dmitriy Donskaya Kulikova polda\", 1805.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Дмитрий Донской на Куликовом поле\", 1805. Государственный Русский музей": {
+   "t": "Kiprenskinin daha bir əsəri: \"Dmitriy Donskaya Kulikova polda\", 1805. Dövlət Rusiya Muzeyi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Портрет военного\", 1813.": {
+   "t": "Kiprenskinin daha bir əsəri: \"Hərbçinin portreti\", 1813.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Портрет военного\", 1813. Государственный Русский музей": {
+   "t": "Kiprenskinin daha bir əsəri: \"Hərbçinin portreti\", 1813. Dövlət Rusiya Muzeyi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Живопись": {
+   "t": "Rəssamlıq",
+   "iz": "iskusstvo-01-17"
+  },
+  "Жизнь Кипренского и его гусара": {
+   "t": "Kiprli və onun gusarının həyatı",
+   "iz": "iskusstvo-01-17"
+  },
+  "Журнал \"Искусство\"": {
+   "t": "\"Sənət\" jurnalı",
+   "iz": "iskusstvo-01-17"
+  },
+  "Журнал \"Историк\"": {
+   "t": "\"Tarixçi\" jurnalı",
+   "iz": "iskusstvo-01-17"
+  },
+  "За ней - листва и темное небо.": {
+   "t": "Onun arxasında yarpaqlar və qaranlıq göy var.",
+   "iz": "iskusstvo-01-17"
+  },
+  "За чью работу знатоки принимали портрет отца Кипренского?": {
+   "t": "Mütəxəssislər Kiprenskinin atasının portretini kimin işi hesab edirdilər?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Золотое шитье": {
+   "t": "Qızıl tikmə",
+   "iz": "iskusstvo-01-17"
+  },
+  "Золоченая сабля - еще одно золото на холсте.": {
+   "t": "Qızıl qılınc — kətan üzərindəki daha bir qızıldır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Из них построена вся картина.": {
+   "t": "Onlar bütün rəsm əsərinin əsasını təşkil edir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Из этих четырех цветов построена вся картина.": {
+   "t": "Bütün rəsm bu dörd rəngdən ibarətdir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Историки искусства видят в глазах гусара тревогу: его ждут военные грозы.": {
+   "t": "İncəsənət tarixçiləri hüsarın gözlərində narahatlıq görürlər: onu müharibə qasırğası gözləyir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянским карандашом и углем": {
+   "t": "İtalyan qələmi və kömür",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянским карандашом и углем - абрисом, штрихом, растушевкой.": {
+   "t": "İtalyan qələmi və kömür — abris, ştrix, kreslo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянскими карбонариями": {
+   "t": "İtalyan karbonarları ilə",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итог дня такой: четыре цвета, гроза за спиной и гусар, которого долго звали чужим именем.": {
+   "t": "Günün nəticəsi belədir: dörd rəng, arxada fırtına və uzun müddət yad adla çağırılan quş.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Как устроен портрет гусара": {
+   "t": "Hussarın portretinin quruluşu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашные портреты героев войны": {
+   "t": "Müharibə qəhrəmanlarının qələm portretləri",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашный портрет генерала в мундире с эполетами; лицо проработано тонкой растушевкой, мундир намечен штрихом.": {
+   "t": "Epoletli mundirdə generalın qələm portreti; üzü incə bir çiçəklə işlənmişdir, mundir ştrixlə müəyyən edilmişdir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашный портрет молодого военного в мундире с высоким воротником; лицо в три четверти.": {
+   "t": "Gənc hərbçinin yüksək boyunlu uniformada qələm portreti; üzü dörddə üçdür.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Картина · 1809": {
+   "t": "Rəsm · 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кем современники считали героев картины \"Читатели газет в Неаполе\"?": {
+   "t": "\"Neapol qəzet oxucuları\" əsərinin qəhrəmanlarını müasirləri kim hesab edirdilər?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский в Русском музее - листайте вправо": {
+   "t": "Rusiya Muzeyi -dəki Kipr dili — sağa çevirin",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский написал холст в Москве в 1809 году, когда ему было двадцать семь лет.": {
+   "t": "Kiprenski 1809-cu ildə, iyirmi yeddi yaşında Moskvada kətan çəkdi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский написал холст в Москве в 1809 году, когда ему было двадцать семь лет. Посмотрите на позу: гусар стоит свободно, подбоченясь, а лицо у него серьезное.": {
+   "t": "Kiprenski 1809-cu ildə, iyirmi yeddi yaşında Moskvada kətan çəkdi. Bu duruşa diqqət yetirin: hüsar sərbəst dayanıb, üzü ciddi görünür.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский писал русских путешественников, но современники видели в них польских эмигрантов.": {
+   "t": "Kiprenski rus səyyahlarını yazırdı, lakin müasirləri onları polyak mühacirlər kimi görürdülər.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет Е. В. Давыдова": {
+   "t": "Kiprenski E. V. Davıdovun portretini çəkir",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет Пушкина": {
+   "t": "Kiprenski Puşkinin portretini çəkir",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет отца, А. К. Швальбе": {
+   "t": "Kiprenski atasının portretini çəkir, A. K. Şvalbe",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский создал кистью тот обобщенный образ лихого гусара, который Денис Давыдов создавал пером.": {
+   "t": "Kiprenski Denis Davydovun qələm ilə yaratdığı ümumi bir hüsar obrazını fırça ilə yaratdı.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кистью и пером": {
+   "t": "Kağız və qələm",
+   "iz": "iskusstvo-01-17"
+  },
+  "Конечно, братец, плохо, да с одной стороны хорошо\".": {
+   "t": "Əlbəttə, qardaşım, pisdir, amma bir tərəfdən yaxşıdır\".",
+   "iz": "iskusstvo-01-17"
+  },
+  "Левицкого": {
+   "t": "Levitski",
+   "iz": "iskusstvo-01-17"
+  },
+  "Мариучча и венчание в Риме": {
+   "t": "Mariuçça və Roma nikahı",
+   "iz": "iskusstvo-01-17"
+  },
+  "Молодой темноволосый мужчина в белом шейном платке с бантом и с красным отворотом, рука лежит на перчатках.": {
+   "t": "Qara saçlı, ağ rəngli bir kəllə geyinmiş, qırmızı pərdəsi olan gənc kişi. Əli əlcəklərdədir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "На алом ментике блестит золото - два из четырех цветов картины рядом.": {
+   "t": "Mentikanın üstündə qızıl parıldayır — rəsmdəki dörd rəngdən ikisi yan-yana.",
+   "iz": "iskusstvo-01-17"
+  },
+  "На сочувствие он отвечал: \"Хорошо, братец...": {
+   "t": "O, rəğbətlə cavab verdi: \"Yaxşı, qardaş...",
+   "iz": "iskusstvo-01-17"
+  },
+  "На холсте форма лейб-гвардии Гусарского полка.": {
+   "t": "Kətan üzərində Gusar alayının leyb-qvardiya forması var.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Нажимайте их от раннего к позднему.": {
+   "t": "Onları erkən-gec basın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета и позы, а потом узнайте, кто он на самом деле.": {
+   "t": "Rəng və pozlardan başlayın, sonra isə onun kim olduğunu öyrənin.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета.": {
+   "t": "Rənglə başlayın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета. Алый ментик, золотое шитье, белые лосины, черные сапоги и кивер - глаз сразу собирает эту яркую фигуру. За ней - листва и темное небо. Разглядывать детали удобнее по кадрам ниже.": {
+   "t": "Rənglə başlayın. Ağ rəngli köynək, qızıl tikişlər, ağ şalvarlar, qara ayaqqabılar və kiver — göz dərhal bu parlaq fiquru toplayır. Onun arxasında yarpaqlar və qaranlıq göy var. Detalları aşağıdakı kadrlardan görmək daha rahatdır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Небо перед грозой": {
+   "t": "Göy fırtınadan əvvəl",
+   "iz": "iskusstvo-01-17"
+  },
+  "Но Кипренский придал огромное значение карандашным портретам героев тысяча восемьсот двенадцатого года - итальянским карандашом и углем.\"": {
+   "t": "Ancaq Kiprenski min səkkiz yüz on ikinci ilin qəhrəmanlarının qələm portretlərinə — italyan qələmi və kömürü ilə böyük əhəmiyyət verdi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Но настоящий Денис был маленького роста, с носом \"пуговкой\", а с холста смотрит статный усач.": {
+   "t": "Lakin əsl Denis kiçik boylu, burnu sarmaşıqlı idi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский. \"Дмитрий Донской на Куликовом поле\", 1805. Холст, масло, 118 × 167 см. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "O. A. Kiprenski. \"Dmitri Donskaya Kulikov sahəsində\", 1805. Xalça, yağ, 118 × 167 sm. Dövlət Rusiya Muzeyi tərəfindən saxlanılır Hüquqlar: ictimai mülkiyyət (müəllif 1836-cı ildə vəfat etmişdir).",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский. \"Портрет военного\", 1813. Бумага, итальянский карандаш, 29,5 × 23,4 см. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "O. A. Kiprenski. \"Hərbçinin portreti\", 1813. Kağız, italyan qələmi, 29,5 × 23,4 sm. Dövlət Rusiya Muzeyi tərəfindən saxlanılır Hüquqlar: ictimai mülkiyyət (müəllif 1836-cı ildə vəfat etmişdir).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на глазах.": {
+   "t": "Bir nöqtə gözümüzün önündədir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на глазах. В них видят тревогу: гусара ждут военные грозы.": {
+   "t": "Bir nöqtə gözümüzün önündədir. Onlarda narahatlıq görürlər: hüsarları hərbi fırtınalar gözləyir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на лице.": {
+   "t": "Bir nöqtə — üzündə.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на лице. Гусар ярко освещен, а фон за ним темный.": {
+   "t": "Bir nöqtə — üzündə. Hussar parlaq işıqlandırılmışdır, onun arxasında isə qaranlıq.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Он писал портреты современников, последние годы прожил в Италии и умер в Риме.": {
+   "t": "O, müasirlərinin portretlərini çəkir, son illərində İtaliyada yaşayır və Romada ölür.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский (1782-1836) - портретист эпохи романтизма.": {
+   "t": "Orest Adamoviç Kiprenski (1782-1836) — romantizm dövrünün portretçisi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский (1782-1836) - портретист эпохи романтизма. Он писал портреты современников, последние годы прожил в Италии и умер в Риме.": {
+   "t": "Orest Adamoviç Kiprenski (1782-1836) — romantizm dövrünün portretçisi. O, müasirlərinin portretlərini çəkir, son illərində İtaliyada yaşayır və Romada ölür.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский · художник": {
+   "t": "Orest Adamoviç Kiprenski · rəssam",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский": {
+   "t": "Orest Kipr",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский пишет \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Orest Kiprenski \"Leyb-qusar polkovniki E. V. Davıdovun portretini\" yazır",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809": {
+   "t": "Orest Kiprenski, \"Leyb-qusar polkovniki E. V. Davıdovun portreti\", 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809.": {
+   "t": "Orest Kipr, \"Leyb-qusar polkovniki E. V. Davıdovun portreti\", 1809.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809. Холст, масло, 162 × 116 см. Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "Orest Kipr, \"Leyb-qusar polkovniki E. V. Davıdovun portreti\", 1809. Xalça, yağ, 162 × 116 sm. Dövlət Rusiya Muzeyi. Hüquqlar: ictimai mülkiyyət (müəllif 1836-cı ildə vəfat etmişdir).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Ответы: 1 - итальянским карандашом и углем; 2 - Рубенса; 3 - \"с одной стороны хорошо\"; 4 - польскими эмигрантами.": {
+   "t": "Cavablar: 1 — İtalyan qələmi və kömür; 2 — Rubens; 3 — \"bir tərəfdən yaxşı\"; 4 — Polşa mühacirləri.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Отсюда ее праздничный, мажорный настрой.\"": {
+   "t": "Ona görə də bayram əhval-ruhiyyəsi var\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Перед вами гусар в алом ментике, написанный Кипренским в 1809 году.": {
+   "t": "Bu, 1809-cu ildə Kiprenski tərəfindən çəkilmiş alom mentikli hussardır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Перед вами гусар в алом ментике, написанный Кипренским в 1809 году. Начните с цвета и позы, а потом узнайте, кто он на самом деле.": {
+   "t": "Bu, 1809-cu ildə Kiprenski tərəfindən çəkilmiş alom mentikli hussardır. Rəng və pozlardan başlayın, sonra isə onun kim olduğunu öyrənin.",
+   "iz": "iskusstvo-01-17"
+  },
+  "По понятиям Академии рисунок был лишь подготовкой к картине маслом.": {
+   "t": "Akademiyanın anlayışına görə rəsm yalnız yağlı boya üçün hazırlıq idi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Под Лейпцигом": {
+   "t": "Leypsiq yaxınlığında",
+   "iz": "iskusstvo-01-17"
+  },
+  "Подсказал мундир": {
+   "t": "Bir üniforma təklif",
+   "iz": "iskusstvo-01-17"
+  },
+  "Польскими эмигрантами": {
+   "t": "Polşa mühacirləri",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портрет А. К. Швальбе приписывали Рубенсу и Ван-Дейку.": {
+   "t": "A. K. Şvalbenin portretini Rubens və Van-Deykə aid edirlər.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портрет написан в тысяча восемьсот девятом году, но война с Наполеоном уже близко.\"": {
+   "t": "Portret min səkkiz yüz doqquzuncu ildə çəkilmişdir, lakin Napoleonla müharibə yaxınlaşır\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портреты и картины из собрания Русского музея: от портрета отца 1804 года до портрета Торвальдсена 1833-го, от Куликова поля до римского садовника и рисунков военных лет.": {
+   "t": "Rusiya Muzeyi kolleksiyasındakı portretlər və rəsmlər: 1804-cü ildə atasının portretindən 1833-cü ildə Torvaldsenin portretinə qədər, Kulikov sahəsindən Roma bağçısına və müharibə illərinin rəsmlərinə qədər.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите на гусара целиком: алый ментик, белые лосины, черный кивер, золото шитья и сабли.": {
+   "t": "Hussarların bütövlüyünə baxın: qırmızı mantik, ağ loxins, qara kiver, qızıl tikmə və qılınclar.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите на позу: гусар стоит свободно, подбоченясь, а лицо у него серьезное.": {
+   "t": "Bu duruşa diqqət yetirin: hüsar sərbəst dayanıb, üzü ciddi görünür.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "Hüquqlar: ictimai mülkiyyət (müəllif 1836-cı ildə vəfat etmişdir).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Путь художника": {
+   "t": "Rəssamın yolu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Разглядывать детали удобнее по кадрам ниже.": {
+   "t": "Detalları aşağıdakı kadrlardan görmək daha rahatdır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Раненый князь в красном плаще у дерева, над ним склонились воины; справа полуобнаженный воин указывает рукой; небо грозовое.": {
+   "t": "Ağacın yanında qırmızı paltolu yaralı şahzadə, hərbçilər onun üstünə əyilmişdilər; sağda yarımçılpaq bir döyüşçü əl göstərir; göy fırtınalıdır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рассмотрите гусара от кивера до сапог": {
+   "t": "Kiverdən tutmuş ayaqqabılara qədər hussarı nəzərdən keçirin",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рисунки 1812 года": {
+   "t": "1812-ci ilin rəsmləri",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рисунки 1812-1813 годов": {
+   "t": "1812-1813-cü illərin rəsmləri",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рубенса": {
+   "t": "Rubens",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рука на бедре": {
+   "t": "Əli bacakda",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Дмитрий Донской на Куликовом поле\"": {
+   "t": "Rusiya Muzeyi · \"Dmitri Donskaya Kulikova polda\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Портрет военного\"": {
+   "t": "Rusiya Muzeyi · \"Hərbi Portret\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Rusiya Muzeyi · \"Leyb-qusar polkovniki E. V. Davydovun portreti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · О. А. Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809": {
+   "t": "Rusiya Muzeyi · O. A. Kiprenski, \"Leyb-qusar polkovniki E. V. Davydovun portreti\", 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей называет портрет манифестом героя тысяча восемьсот двенадцатого года - написанным за три года до Бородина.\"": {
+   "t": "Rusiya Muzeyi portreti Borodindən üç il əvvəl yazılmış min səkkiz yüz on ikinci ilin qəhrəmanının manifesti adlandırır\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей называет этот холст манифестом: эталон героя войны 1812 года появился за три года до Бородина.": {
+   "t": "Rusiya Muzeyi bu kətanı manifest adlandırır: 1812-ci il müharibəsi qəhrəmanının etalonu Borodindən üç il əvvəl ortaya çıxdı.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Свет": {
+   "t": "İşıq",
+   "iz": "iskusstvo-01-17"
+  },
+  "Свет и буря работают как прожектор на сцене: фигура выходит вперед, фон отступает.\"": {
+   "t": "İşıq və fırtına səhnədəki işıqlandırıcı kimi işləyir: fiqur irəli gedir, fon geri çəkilməkdədir\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Светлое облако и темная туча за спиной: буря еще впереди.": {
+   "t": "Arxasında ağ bulud və qaranlıq bulud: fırtına hələ də irəlidədir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой мужчина в темной шубе с меховым воротником и белом шейном платке держит трость; фон темный.": {
+   "t": "Qaranlıq paltarda, kürk boyunbağı və ağ rəngli eşşək geyinmiş boz kişi qamçı tutur; fon qaranlıqdır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой мужчина с вьющимися волосами смотрит вверх; темный плащ, красный шейный платок, рука на подлокотнике.": {
+   "t": "Qaranlıq paltolu, qırmızı boyunbağılı ağsaqqal kişi başını yuxarı qaldırır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой полный мужчина в черном сюртуке с орденами сидит в золоченом кресле, рука на книге; позади карта.": {
+   "t": "Qara geyimli, qızıl kürsüdə oturan ağ rəngli bir adam əlində kitab, arxasında isə xəritə.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Семь событий перепутались.": {
+   "t": "Yeddi hadisə bir-birinə qarışdı.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Семь событий перепутались. Расставьте их от раннего к позднему и нажмите \"Проверить\". Верный порядок - +10 баллов.": {
+   "t": "Yeddi hadisə bir-birinə qarışdı. Onları erkən-axır sıraya salın və \"Bax\" düyməsini basın. Düzgün qaydada — +10 bal.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сколько цветов в палитре картины Кипренского?": {
+   "t": "Kiprenski rəsminin paletində neçə rəng var?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сколько цветов в палитре картины?": {
+   "t": "Rəsmdə neçə rəng var?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Слева светлеет облако, а сам гусар ярко освещен.": {
+   "t": "Solda bir bulud parlayır və hüsarın özü parlaq işıqlandırılır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сначала откройте светящиеся точки, потом за минуту найдите четыре детали сами.": {
+   "t": "Əvvəlcə işıqlı nöqtələri açın, sonra bir dəqiqə ərzində dörd hissəni özünüz tapın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Соберите гусара из девяти частей": {
+   "t": "Doqquz hissədən ibarət güsarı toplayın",
+   "iz": "iskusstvo-01-17"
+  },
+  "Стихи Дениса Давыдова и портрет Кипренского рисовали одного и того же лихого гусара - поэт пером, художник кистью.": {
+   "t": "Denis Davydovun şeirləri və Kiprenskinin portreti eyni şən hüsarı — şairi qələm, rəssamı fırça ilə təsvir edirdi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Темноволосый юноша в берете и белой рубахе склонил голову на руку, лежащую на камне; в другой руке садовый нож, рядом цветы и ручей.": {
+   "t": "Qaranlıq saçlı, ağ köynəkli bir gənc başını daşın üstündə uzanmış əlinə çevirdi; digər əlində bağ bıçağı, yanında çiçəklər və bulaqlar var idi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тот самый характер, что на холсте.\"": {
+   "t": "Eyni xarakter, kətan üzərindəki\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тревога в глазах": {
+   "t": "Gözlərdə narahatlıq",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Автопортрет\" Кипренского, 1828": {
+   "t": "Tretyakov Qalereyası · Kiprinski \"Özünü portret\", 1828",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Девочка в маковом венке (Мариучча)\"": {
+   "t": "Tretyakov Qalereyası · \"Kəpənək taclı qız (Mariuçça) \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Читатели газет в Неаполе\"": {
+   "t": "Tretyakov Qalereyası · \"Neapol qəzet oxucuları\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тушью и пером": {
+   "t": "Tuş və qələm",
+   "iz": "iskusstvo-01-17"
+  },
+  "Усатый гусар с темными кудрями в алом ментике с золотым шитьем стоит почти в рост, рука на бедре, другая на эфесе сабли; слева внизу черный кивер с белым плюмажем, за спиной темное небо.": {
+   "t": "Qaranlıq qıvrımlı, qızıl tikilmiş alt paltar geyimli bıyıqlı hussar demək olar ki, boyda dayanır, bir əli budunda, digəri qılınc efesindədir; soldan aşağıda ağ tüylü qara kiver, arxasında qaranlıq göy.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Французскими офицерами": {
+   "t": "Fransız zabitləri tərəfindən",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст почти в рост человека, и деталей на нем много.": {
+   "t": "Kətan, demək olar ki, insan ölçüsündədir və üzərində bir çox detal var.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст почти в рост человека, и деталей на нем много. Сначала откройте светящиеся точки, потом за минуту найдите четыре детали сами.": {
+   "t": "Kətan, demək olar ki, insan ölçüsündədir və üzərində bir çox detal var. Əvvəlcə işıqlı nöqtələri açın, sonra bir dəqiqə ərzində dörd hissəni özünüz tapın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст хранится в Государственном Русском музее в Петербурге, инвентарный номер": {
+   "t": "Xalça Peterburqda Dövlət Rusiya Muzeyi, inventar nömrəsi saxlanılır",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 162 × 116 см": {
+   "t": "Xalça, yağ, 162 × 116 sm",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 162 × 116 см.": {
+   "t": "Xalça, yağ, 162 × 116 sm.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Художник запечатлел его двоюродного брата - Евграфа Владимировича Давыдова.\"": {
+   "t": "Rəssam onun əmisi qardaşı Yevqraf Vladimiroviç Davıdovu təsvir etdi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Чем Кипренский рисовал портреты героев войны 1812 года?": {
+   "t": "Kiprenski 1812-ci il müharibəsi qəhrəmanlarının portretlərini nə ilə çəkirdi?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Черный кивер с белым пером лежит слева внизу.": {
+   "t": "Aşağıda sol tərəfdə ağ tüylü qara kiver var.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре": {
+   "t": "Dörd",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре цвета": {
+   "t": "Dörd rəng",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре: ярко-красный, белый, черный и золотой.": {
+   "t": "Dörd: parlaq qırmızı, ağ, qara və qızıl.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре: ярко-красный, белый, черный и золотой. Из них построена вся картина.": {
+   "t": "Dörd: parlaq qırmızı, ağ, qara və qızıl. Onlar bütün rəsm əsərinin əsasını təşkil edir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Что ответил Евграф Давыдов, потеряв под Лейпцигом руку и ногу?": {
+   "t": "Yevgraf Davıdov Leypsiqdə bir qol və bir ayağını itirdikdən sonra nə cavab verdi?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Чужое имя": {
+   "t": "Yad ad",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть работ и событий из жизни Кипренского перепутались.": {
+   "t": "Altı əsər və Kiprenskinin həyatından hadisələr bir-birinə qarışdı.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть работ и событий из жизни Кипренского перепутались. Нажимайте их от раннего к позднему.": {
+   "t": "Altı əsər və Kiprenskinin həyatından hadisələr bir-birinə qarışdı. Onları erkən-gec basın.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть точек - на красном, золотом, белом и черном.": {
+   "t": "Altı nöqtə — qırmızı, qızıl, ağ və qara rəngdə.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть точек - на красном, золотом, белом и черном. Из этих четырех цветов построена вся картина.": {
+   "t": "Altı nöqtə — qırmızı, qızıl, ağ və qara rəngdə. Bütün rəsm bu dörd rəngdən ibarətdir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шнуры с кистями свисают на белые лосины.": {
+   "t": "Kələmli iplər ağ şalvarlara asılır.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Этого гусара долго принимали за поэта Дениса Давыдова, а на холсте его двоюродный брат Евграф.": {
+   "t": "Bu husarı uzun müddət şair Denis Davydov kimi qəbul edirdilər, kətan üzərində isə onun əmisi qardaşı Yevqraf idi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Я. Белошапкина": {
+   "t": "Mən Ağbaşım",
+   "iz": "iskusstvo-01-17"
+  },
+  "атрибуция по мундиру, внешность Дениса Давыдова, ответ Евграфа Давыдова": {
+   "t": "Denis Davidovun xarici görünüşü, Yevqraf Davydovun cavabı",
+   "iz": "iskusstvo-01-17"
+  },
+  "в палитре картины": {
+   "t": "rəsm palitrində",
+   "iz": "iskusstvo-01-17"
+  },
+  "воспоминания Гальберга, автопортрет 1828 года": {
+   "t": "Galberqin xatirələri, 1828-ci ildə çəkilmiş avtoportret",
+   "iz": "iskusstvo-01-17"
+  },
+  "гусар Кипренского и гусар из стихов Дениса Давыдова": {
+   "t": "Kipr hüsarı və Denis Davidovun şeirlərindən olan hüsarlar",
+   "iz": "iskusstvo-01-17"
+  },
+  "кивер с плюмажем": {
+   "t": "palıdlı kiver",
+   "iz": "iskusstvo-01-17"
+  },
+  "красная ташка": {
+   "t": "qırmızı qabıq",
+   "iz": "iskusstvo-01-17"
+  },
+  "красный, белый, черный, золотой": {
+   "t": "Qırmızı, ağ, qara, qızıl",
+   "iz": "iskusstvo-01-17"
+  },
+  "мундир гусара": {
+   "t": "qusarın paltarı",
+   "iz": "iskusstvo-01-17"
+  },
+  "номер в Русском музее": {
+   "t": "Rusiya Muzeyinin nömrəsi",
+   "iz": "iskusstvo-01-17"
+  },
+  "общественное достояние (автор умер в 1836 году)": {
+   "t": "ictimai mülkiyyət (müəllif 1836-cı ildə vəfat edib)",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет как манифест героя 1812 года, карандашные портреты героев": {
+   "t": "1812-ci il qəhrəmanının manifesti kimi portret, qələm qəhrəmanlarının portretləri",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет как символ романтического героя": {
+   "t": "romantik qəhrəmanın simvolu kimi portret",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет отца и \"русский Вандик\", автопортрет для Уффици": {
+   "t": "Atasının portreti və \"rus Vandiqi\", Uffitsi üçün avtoportret",
+   "iz": "iskusstvo-01-17"
+  },
+  "размер холста, поступление в 1897 году": {
+   "t": "kətanın ölçüsü, 1897-ci ildə daxilolma",
+   "iz": "iskusstvo-01-17"
+  },
+  "см - размер холста": {
+   "t": "sm — kətanın ölçüsü",
+   "iz": "iskusstvo-01-17"
+  },
+  "цвета": {
+   "t": "rəngli",
+   "iz": "iskusstvo-01-17"
+  },
+  "четыре цвета, предгрозовое небо, освещение": {
+   "t": "dörd rəng, fırtına əvvəli səma, işıqlandırma",
+   "iz": "iskusstvo-01-17"
+  },
+  "шнуры с кистями": {
+   "t": "fırçaları olan iplər",
+   "iz": "iskusstvo-01-17"
+  },
+  "эфес сабли": {
+   "t": "efes sabli",
+   "iz": "iskusstvo-01-17"
+  }
+ }
+}

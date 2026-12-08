@@ -1,0 +1,953 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"А в годы самой войны Кипренский взялся за карандаш.": {
+   "t": "\"Y en los años de la guerra, Cipriano tomó el lápiz.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"А в годы самой войны Кипренский взялся за карандаш. По понятиям Академии рисунок был лишь подготовкой к картине маслом. Но Кипренский придал огромное значение карандашным портретам героев тысяча восемьсот двенадцатого года - итальянским карандашом и углем.\"": {
+   "t": "\"Y en los años de la guerra, Cipriano tomó el lápiz. Para la Academia, el dibujo era sólo una preparación para la pintura al óleo. Pero Kypriansky dio una gran importancia a los retratos en lápiz de los héroes del año mil ochocientos doce, con lápiz italiano y carbón\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вглядитесь в лицо.": {
+   "t": "\"Miren sus rostros.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вглядитесь в лицо. Историки искусства видят в глазах гусара тревогу: его ждут военные грозы. Портрет написан в тысяча восемьсот девятом году, но война с Наполеоном уже близко.\"": {
+   "t": "\"Miren sus rostros. Los historiadores del arte ven en los ojos del huso una alarma: le esperan las tormentas de la guerra. El retrato fue hecho en el año mil ochocientos nueve, pero la guerra con Napoleón ya está cerca\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вот и весь зал. Итог дня такой: четыре цвета, гроза за спиной и гусар, которого долго звали чужим именем. Теперь попробуйте сами. В глубоком зуме найдите эфес сабли и кивер, в ставке угадайте, сколько цветов в палитре, соберите пазл и расставьте по порядку жизнь художника.\"": {
+   "t": "\"Este es el salón entero. El resultado del día es este: cuatro colores, un trueno en la espalda y un gusano que por mucho tiempo fue llamado el nombre de otro. Ahora prueba tú mismo. En un zumbido profundo, encuentre el efes sabli y el kiver, en la apuesta adivine cuántos colores hay en la paleta, recopile el rompecabezas y ponga en orden la vida del artista\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Год литературы\" · \"Певцы во стане русских воинов\"": {
+   "t": "\"El año de la literatura\" · \"Cantantes en el campamento de los soldados rusos\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Дмитрий Донской на Куликовом поле\"": {
+   "t": "\"Dmitri Donskoy en el campo de Kulikov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Дмитрий Донской на Куликовом поле\", 1805.": {
+   "t": "\"Dmitri Donskoy en el campo de Kulik\", 1805.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"За спиной гусара - пейзаж с темным предгрозовым небом.": {
+   "t": "\"A la espalda del huso hay un paisaje con un cielo oscuro antes de una tormenta.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"За спиной гусара - пейзаж с темным предгрозовым небом. Слева светлеет облако, а сам гусар ярко освещен. Свет и буря работают как прожектор на сцене: фигура выходит вперед, фон отступает.\"": {
+   "t": "\"A la espalda del huso hay un paisaje con un cielo oscuro antes de una tormenta. A la izquierda brilla una nube, y el huso está muy iluminado. La luz y la tormenta funcionan como un proyector en el escenario: la figura avanza, el fondo retrocede\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Здравствуйте. Мы в зале русской живописи, перед портретом, который Орест Кипренский написал в Москве в тысяча восемьсот девятом году. Холст высотой сто шестьдесят два сантиметра, и гусар на нем почти в натуральную величину. Посмотрите, как он стоит: подбоченясь, свободно, будто только что остановился.\"": {
+   "t": "\"Hola. ¿Cómo estás? Estamos en la sala de pinturas rusas, frente a un retrato que Orestes Kiprensky hizo en Moscú en el año mil ochocientos nueve. El lienzo mide 162 centímetros de alto, y el huso en él es casi de tamaño natural. Miren cómo está de pie: encorvado, libre, como si se hubiera detenido\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Конечно, братец, плохо, да с одной стороны хорошо\".": {
+   "t": "\"Por supuesto, hermano, es malo, pero por un lado es bueno\".",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Кто же перед нами?": {
+   "t": "\"¿Quién está delante de nosotros?",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Кто же перед нами? Долгое время портрет считали изображением поэта-партизана Дениса Давыдова. Но настоящий Денис был маленького роста, с носом \"пуговкой\", а с холста смотрит статный усач. Художник запечатлел его двоюродного брата - Евграфа Владимировича Давыдова.\"": {
+   "t": "\"¿Quién está delante de nosotros? Durante mucho tiempo, el retrato fue considerado como la imagen del poeta-partisan Denis Davydov. Pero el verdadero Dennis era de baja estatura, con una nariz \"borrillada\" y un bigote erudito mirando desde la lona. El artista capturó a su primo — Evgraf Vladimirovich Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Молодой садовник\"": {
+   "t": "El jardinero joven",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Помог мундир.": {
+   "t": "\"Me ayudó el uniforme.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Помог мундир. На холсте форма лейб-гвардии Гусарского полка. Евдоким Давыдов служил кавалергардом, а его форма была совсем другой. Денис стал полковником только к концу тысяча восемьсот двенадцатого года и в другом полку. А Евграф в тысяча восемьсот девятом году уже был полковником лейб-гусаров.\"": {
+   "t": "\"Me ayudó el uniforme. En el lienzo está la uniforme de la leyba-guardia del regimiento Gusar. Evdokim Davidov sirvió como caballero de guardia, y su uniforme era muy diferente. Dennis no fue coronel hasta finales del año mil ochocientos doce y en el otro regimiento. Y Evgraf, en el año mil ochocientos nueve, ya era coronel de los Leib-Gusar\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет А. И. Кусова\"": {
+   "t": "\"El retrato de A. I. Kusov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет А. К. Швальбе (отца художника)\"": {
+   "t": "\"Retrato de A. K. Schwalbe (el padre del artista) \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет Б. Торвальдсена\"": {
+   "t": "\"El retrato de B. Torvaldsen\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет И. В. Кусова\"": {
+   "t": "\"El retrato de I. V. Kusov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет военного\"": {
+   "t": "\"Retrato de un soldado\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет военного\", 1813.": {
+   "t": "\"Retrato de un militar\", 1813.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет генерала Д. В. Вындомского\"": {
+   "t": "\"El retrato del general D. V. Vyndomski\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "\"El retrato del coronel de Leib-Gusar E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" - алый ментик перед грозой": {
+   "t": "\"Retrato del coronel de Leib-Gusar E. V. Davydov\" — el mentón rojo antes de la tormenta",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" · Орест Кипренский - Музей русского искусства": {
+   "t": "\"El retrato del coronel lejb-gusario E. V. Davydov\" · Orest de Chipre — Museo de arte ruso",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" Ореста Кипренского": {
+   "t": "\"El retrato del coronel lejb-gusario E. V. Davydov\" de Orestes de Chipre",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Почему же гусара так долго считали поэтом Денисом Давыдовым?": {
+   "t": "\"¿Por qué el huso fue considerado por tanto tiempo como el poeta Denis Davydov?",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Почему же гусара так долго считали поэтом Денисом Давыдовым? Кипренский создал кистью тот обобщенный образ лихого гусара, который Денис Давыдов создавал пером. Русский музей называет портрет манифестом героя тысяча восемьсот двенадцатого года - написанным за три года до Бородина.\"": {
+   "t": "\"¿Por qué el huso fue considerado por tanto tiempo como el poeta Denis Davydov? Kyprensky creó con el pincel la imagen generalizada de un licho huso que Denis Davydov creaba con una pluma. El Museo Ruso dice que el retrato es un manifiesto del héroe del año mil ochocientos doce, escrito tres años antes de Borodin\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Пустяки, заживет\"": {
+   "t": "\"El pequeño se curará\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"С одной стороны хорошо\"": {
+   "t": "\"Por un lado está bien\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Служу Отечеству\"": {
+   "t": "\"Estoy sirviendo a la patria\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Теперь посмотрите на цвет.": {
+   "t": "\"Ahora mira el color.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Теперь посмотрите на цвет. Вся картина построена на четырех красках: ярко-красный, белый, черный и золотой. Алый ментик с золотым шитьем, белые лосины, черные сапоги и кивер, золото сабли. Отсюда ее праздничный, мажорный настрой.\"": {
+   "t": "\"Ahora mira el color. Todo el cuadro está construido en cuatro colores: rojo brillante, blanco, negro y dorado. Una alfombra blanca con bordes dorados, unos cabellos blancos, unas botas negras y un kiver, unas espadas de oro. De ahí su actitud festiva y mayorista\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Через четыре года, в Битве народов под Лейпцигом, генерал-майору Евграфу Давыдову ядром оторвало кисть правой руки и левую ногу по колено.": {
+   "t": "\"Cuatro años más tarde, en la Batalla de los Pueblos, cerca de Leipzig, el general mayor Yevgraf Davydov fue herido por un núcleo que le arrancó el brazo derecho y la pierna izquierda hasta la rodilla.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Через четыре года, в Битве народов под Лейпцигом, генерал-майору Евграфу Давыдову ядром оторвало кисть правой руки и левую ногу по колено. На сочувствие он отвечал: \"Хорошо, братец... Конечно, братец, плохо, да с одной стороны хорошо\". Тот самый характер, что на холсте.\"": {
+   "t": "\"Cuatro años más tarde, en la Batalla de los Pueblos, cerca de Leipzig, el general mayor Yevgraf Davydov fue herido por un núcleo que le arrancó el brazo derecho y la pierna izquierda hasta la rodilla. A su compasión, él respondió: \"Bien, hermano... Claro, hermano, es malo, pero por un lado es bueno\". El mismo carácter que en el lienzo\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Читатели газет в Неаполе\"": {
+   "t": "\"Los lectores de los periódicos en Nápoles\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "17 января · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "17 de enero · \"El retrato del coronel lejb-gusario E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "17 января · 1809": {
+   "t": "17 de enero · 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "2022 · А. Замостьянов, \"Русский Вандик\"": {
+   "t": "2022 · A. Zamostianov, \"El Vandico Ruso\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "4 цвета": {
+   "t": "Cuatro colores",
+   "iz": "iskusstvo-01-17"
+  },
+  "А Евграф в тысяча восемьсот девятом году уже был полковником лейб-гусаров.\"": {
+   "t": "Y Evgraf, en el año mil ochocientos nueve, ya era coronel de los Leib-Gusar\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Акварелью": {
+   "t": "El acuarela",
+   "iz": "iskusstvo-01-17"
+  },
+  "Алый ментик с золотым шитьем, белые лосины, черные сапоги и кивер, золото сабли.": {
+   "t": "Una alfombra blanca con bordes dorados, unos cabellos blancos, unas botas negras y un kiver, unas espadas de oro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Алый ментик, золотое шитье, белые лосины, черные сапоги и кивер - глаз сразу собирает эту яркую фигуру.": {
+   "t": "El manto amarillo, la costura dorada, los cabellos blancos, las botas negras y el kiver — el ojo recoge de inmediato esta figura brillante.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Артефакт, Министерство культуры РФ · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Artefacto, Ministerio de Cultura de la Federación Rusa · \"Retrato del coronel lejb-gusario E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Блог Государственного исторического музея · Ю. Земкина, \"Другой Давыдов\"": {
+   "t": "El blog del Museo histórico del estado · Y. Zemkin, \"El otro de los Davidos\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Брюллова": {
+   "t": "Es de Bruullov",
+   "iz": "iskusstvo-01-17"
+  },
+  "Бумага, итальянский карандаш, 29,5 × 23,4 см.": {
+   "t": "El papel, el lápiz italiano, 29,5 × 23,4 cm.",
+   "iz": "iskusstvo-01-17"
+  },
+  "В Неаполе написаны \"Читатели газет\"": {
+   "t": "En Nápoles se escribe \"Los lectores de los periódicos\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "В глубоком зуме найдите эфес сабли и кивер, в ставке угадайте, сколько цветов в палитре, соберите пазл и расставьте по порядку жизнь художника.\"": {
+   "t": "En un zumbido profundo, encuentre el efes sabli y el kiver, en la apuesta adivine cuántos colores hay en la paleta, recopile el rompecabezas y ponga en orden la vida del artista\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "В них видят тревогу: гусара ждут военные грозы.": {
+   "t": "En ellos se ve la alarma: los gusanos esperan tormentas de guerra.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Венчание Кипренского в Риме": {
+   "t": "La boda de Cipriano en Roma",
+   "iz": "iskusstvo-01-17"
+  },
+  "Верный ответ - четыре: ярко-красный, белый, черный и золотой.": {
+   "t": "Las respuestas correctas son cuatro: rojo vivo, blanco, negro y dorado.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Верный ответ - четыре: ярко-красный, белый, черный и золотой. Из них построена вся картина.": {
+   "t": "Las respuestas correctas son cuatro: rojo vivo, blanco, negro y dorado. De ellos se construye todo el cuadro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · \"Орест Адамович Кипренский.": {
+   "t": "Es virtualMuseo ruso· \"Oreste Adánovich de Chipre.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · \"Орест Адамович Кипренский. К 235-летию со дня рождения\"": {
+   "t": "Es virtualMuseo ruso· \"Oreste Adánovich de Chipre. Por el 235 aniversario de su nacimiento\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · выставка \"1812 год\"": {
+   "t": "El Museo ruso virtual · la exposición \"el año 1812\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный филиал Русского музея · Михайловский дворец, \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "La filial virtual del Museo ruso · El palacio de Mikhailov, \"El retrato del coronel lejb-gusario E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Вся картина построена на четырех красках: ярко-красный, белый, черный и золотой.": {
+   "t": "Todo el cuadro está construido en cuatro colores: rojo brillante, blanco, negro y dorado.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Голос ведет по залу картины Ореста Кипренского \"Портрет лейб-гусарского полковника Е. В. Давыдова\".": {
+   "t": "La voz conduce por la sala de la pintura de Orest Kiprensky \"El retrato del coronel leib-gusario E. V. Davydov\".",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гроза": {
+   "t": "El trueno",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гроза за спиной": {
+   "t": "La tormenta en la espalda",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар Кипренского 1809 года: четыре цвета и гроза за спиной, тревога в глазах и имя, которое долго было чужим.": {
+   "t": "El gusano de Chipre de 1809: cuatro colores y una tormenta en la espalda, ansiedad en los ojos y un nombre que durante mucho tiempo fue extraño.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар в рост человека": {
+   "t": "Un gusano del tamaño de un hombre",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар как образ эпохи": {
+   "t": "El huso como imagen de la época",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар стоит подбоченясь - свободно и уверенно, будто только что остановился.": {
+   "t": "El huso está encorvado, libre y seguro como si acabara de detenerse.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар ярко освещен, а фон за ним темный.": {
+   "t": "El huso está brillantemente iluminado, y el fondo detrás de él es oscuro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусарская сумка висит у самых сапог.": {
+   "t": "El bolso de los gusanos cuelga en las botas.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Дата условная: известен только год картины, 1809; 17 января - день календаря музея.": {
+   "t": "La fecha es provisional: solo se conoce el año de la pintura, 1809; el 17 de enero es el día del calendario del museo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Дата условная: известен только год картины, 1809; 17 января - день календаря музея. Старый стиль не ставится: у дня картины нет.": {
+   "t": "La fecha es provisional: solo se conoce el año de la pintura, 1809; el 17 de enero es el día del calendario del museo. El viejo estilo no se pone: el día no tiene cuadro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Две точки - на небе: гроза собирается за спиной гусара.": {
+   "t": "Dos puntos en el cielo: la tormenta se acumula detrás de la husa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Денис стал полковником только к концу тысяча восемьсот двенадцатого года и в другом полку.": {
+   "t": "Dennis no fue coronel hasta finales del año mil ochocientos doce y en el otro regimiento.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Для викторины включите сценарии в браузере. Ответы: 1 - итальянским карандашом и углем; 2 - Рубенса; 3 - \"с одной стороны хорошо\"; 4 - польскими эмигрантами.": {
+   "t": "Para el cuestionario, encienda los guiones en su navegador. Las respuestas: 1 — la pluma italiana y el carbón; 2 — Rubens; 3 — \"de un lado bien\"; 4 — los emigrantes polacos.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Долгое время портрет считали изображением поэта-партизана Дениса Давыдова.": {
+   "t": "Durante mucho tiempo, el retrato fue considerado como la imagen del poeta-partisan Denis Davydov.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евграф Давыдов тяжело ранен под Лейпцигом": {
+   "t": "Evgraf Davidov fue gravemente herido en Leipzig",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евграф вместо Дениса, тревога в глазах, ранение под Лейпцигом, Пушкин, Уффици": {
+   "t": "Yevgraf en lugar de Denis, la ansiedad en los ojos, herido bajo Leipzig, Pushkin, Uffizi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евдоким Давыдов служил кавалергардом, а его форма была совсем другой.": {
+   "t": "Evdokim Davidov sirvió como caballero de guardia, y su uniforme era muy diferente.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Дмитрий Донской на Куликовом поле\", 1805.": {
+   "t": "Otro trabajo de Kiprensky: \"Dmitry Donskaya en el campo de Kulikov\", 1805.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Дмитрий Донской на Куликовом поле\", 1805. Государственный Русский музей": {
+   "t": "Otro trabajo de Kiprensky: \"Dmitry Donskaya en el campo de Kulikov\", 1805. El Museo ruso del Estado",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Портрет военного\", 1813.": {
+   "t": "Otro trabajo de Kiprensky: \"Retrato de un militar\", 1813.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Портрет военного\", 1813. Государственный Русский музей": {
+   "t": "Otro trabajo de Kiprensky: \"Retrato de un militar\", 1813. El Museo ruso del Estado",
+   "iz": "iskusstvo-01-17"
+  },
+  "Живопись": {
+   "t": "La pintura",
+   "iz": "iskusstvo-01-17"
+  },
+  "Жизнь Кипренского и его гусара": {
+   "t": "La vida de Cipriano y su huso",
+   "iz": "iskusstvo-01-17"
+  },
+  "Журнал \"Искусство\"": {
+   "t": "La revista de arte",
+   "iz": "iskusstvo-01-17"
+  },
+  "Журнал \"Историк\"": {
+   "t": "La revista \"El historiador\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "За ней - листва и темное небо.": {
+   "t": "Detrás de ella hay hojas y un cielo oscuro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "За чью работу знатоки принимали портрет отца Кипренского?": {
+   "t": "¿De quién es el trabajo que los expertos tomaron el retrato del padre de Kiprensky?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Золотое шитье": {
+   "t": "La costura de oro",
+   "iz": "iskusstvo-01-17"
+  },
+  "Золоченая сабля - еще одно золото на холсте.": {
+   "t": "La espada de oro es otro oro en el lienzo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Из них построена вся картина.": {
+   "t": "De ellos se construye todo el cuadro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Из этих четырех цветов построена вся картина.": {
+   "t": "De estos cuatro colores se construye todo el cuadro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Историки искусства видят в глазах гусара тревогу: его ждут военные грозы.": {
+   "t": "Los historiadores del arte ven en los ojos del huso una alarma: le esperan las tormentas de la guerra.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянским карандашом и углем": {
+   "t": "Con un lápiz italiano y carbón",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянским карандашом и углем - абрисом, штрихом, растушевкой.": {
+   "t": "Con un lápiz italiano y un ángulo, con un abrazo, un trazo, una cresta.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянскими карбонариями": {
+   "t": "Los carbonarios italianos",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итог дня такой: четыре цвета, гроза за спиной и гусар, которого долго звали чужим именем.": {
+   "t": "El resultado del día es este: cuatro colores, un trueno en la espalda y un gusano que por mucho tiempo fue llamado el nombre de otro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "К 235-летию со дня рождения\"": {
+   "t": "Por el 235 aniversario de su nacimiento\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Как устроен портрет гусара": {
+   "t": "El retrato de una husa",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашные портреты героев войны": {
+   "t": "Retratos a lápiz de los héroes de la guerra",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашный портрет генерала в мундире с эполетами; лицо проработано тонкой растушевкой, мундир намечен штрихом.": {
+   "t": "Retrato a lápiz del general en un uniforme con epaletas; el rostro está elaborado con una fina cresta, el uniforme está marcado por un trazo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашный портрет молодого военного в мундире с высоким воротником; лицо в три четверти.": {
+   "t": "Retrato a lápiz de un joven militar con uniforme y cuello alto; el rostro en tres cuartos.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Картина · 1809": {
+   "t": "El cuadro · 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кем современники считали героев картины \"Читатели газет в Неаполе\"?": {
+   "t": "¿A quiénes consideraban sus contemporáneos los héroes de \"Los lectores de periódicos en Nápoles\"?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский в Русском музее - листайте вправо": {
+   "t": "Chipriota en el Museo ruso — desplácese a la derecha",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский написал холст в Москве в 1809 году, когда ему было двадцать семь лет.": {
+   "t": "Kiprensky escribió el lienzo en Moscú en 1809, cuando tenía veintisiete años.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский написал холст в Москве в 1809 году, когда ему было двадцать семь лет. Посмотрите на позу: гусар стоит свободно, подбоченясь, а лицо у него серьезное.": {
+   "t": "Kiprensky escribió el lienzo en Moscú en 1809, cuando tenía veintisiete años. Miren la postura: el huso está de pie, encorvado y con una cara seria.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский писал русских путешественников, но современники видели в них польских эмигрантов.": {
+   "t": "Kiprenski escribió sobre viajeros rusos, pero sus contemporáneos los vieron como emigrantes polacos.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет Е. В. Давыдова": {
+   "t": "Kiprensky escribe el retrato de E. V. Davydov",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет Пушкина": {
+   "t": "El cipriota hace un retrato de Pushkin",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет отца, А. К. Швальбе": {
+   "t": "Kiprensky escribe el retrato de su padre, A. K. Schwalbe",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский создал кистью тот обобщенный образ лихого гусара, который Денис Давыдов создавал пером.": {
+   "t": "Kyprensky creó con el pincel la imagen generalizada de un licho huso que Denis Davydov creaba con una pluma.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кистью и пером": {
+   "t": "Con lápiz y pluma",
+   "iz": "iskusstvo-01-17"
+  },
+  "Конечно, братец, плохо, да с одной стороны хорошо\".": {
+   "t": "Claro, hermano, es malo, pero por un lado es bueno\".",
+   "iz": "iskusstvo-01-17"
+  },
+  "Левицкого": {
+   "t": "Es de Levitski",
+   "iz": "iskusstvo-01-17"
+  },
+  "Мариучча и венчание в Риме": {
+   "t": "Mariuccia y la boda en Roma",
+   "iz": "iskusstvo-01-17"
+  },
+  "Молодой темноволосый мужчина в белом шейном платке с бантом и с красным отворотом, рука лежит на перчатках.": {
+   "t": "Un hombre joven de cabello oscuro, con un pañuelo blanco y una corbata roja, con la mano puesta en guantes.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Мы в зале русской живописи, перед портретом, который Орест Кипренский написал в Москве в тысяча восемьсот девятом году.": {
+   "t": "Estamos en la sala de pinturas rusas, frente a un retrato que Orestes Kiprensky hizo en Moscú en el año mil ochocientos nueve.",
+   "iz": "iskusstvo-01-17"
+  },
+  "На алом ментике блестит золото - два из четырех цветов картины рядом.": {
+   "t": "En el álamo de la manta brilla oro, dos de los cuatro colores del cuadro al lado.",
+   "iz": "iskusstvo-01-17"
+  },
+  "На сочувствие он отвечал: \"Хорошо, братец...": {
+   "t": "A su compasión, él respondió: \"Bien, hermano...",
+   "iz": "iskusstvo-01-17"
+  },
+  "На холсте форма лейб-гвардии Гусарского полка.": {
+   "t": "En el lienzo está la uniforme de la leyba-guardia del regimiento Gusar.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Нажимайте их от раннего к позднему.": {
+   "t": "Apretadlos desde temprano hasta tarde.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета и позы, а потом узнайте, кто он на самом деле.": {
+   "t": "Empieza con los colores y las poses, y luego descubre quién es realmente.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета.": {
+   "t": "Empieza por el color.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета. Алый ментик, золотое шитье, белые лосины, черные сапоги и кивер - глаз сразу собирает эту яркую фигуру. За ней - листва и темное небо. Разглядывать детали удобнее по кадрам ниже.": {
+   "t": "Empieza por el color. El manto amarillo, la costura dorada, los cabellos blancos, las botas negras y el kiver — el ojo recoge de inmediato esta figura brillante. Detrás de ella hay hojas y un cielo oscuro. Los detalles son más fáciles de ver en las imágenes de abajo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Небо перед грозой": {
+   "t": "El cielo antes de la tormenta",
+   "iz": "iskusstvo-01-17"
+  },
+  "Но Кипренский придал огромное значение карандашным портретам героев тысяча восемьсот двенадцатого года - итальянским карандашом и углем.\"": {
+   "t": "Pero Kypriansky dio una gran importancia a los retratos en lápiz de los héroes del año mil ochocientos doce, con lápiz italiano y carbón\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Но настоящий Денис был маленького роста, с носом \"пуговкой\", а с холста смотрит статный усач.": {
+   "t": "Pero el verdadero Dennis era de baja estatura, con una nariz \"borrillada\" y un bigote erudito mirando desde la lona.",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский.": {
+   "t": "O. A. de Chipre, por ejemplo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский. \"Дмитрий Донской на Куликовом поле\", 1805. Холст, масло, 118 × 167 см. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "O. A. de Chipre, por ejemplo. \"Dmitri Donskoy en el campo de Kulik\", 1805. La tela, el aceite, 118 × 167 cm. Se encuentra en el Museo ruso del Estado. Derechos: dominio público (el autor murió en 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский. \"Портрет военного\", 1813. Бумага, итальянский карандаш, 29,5 × 23,4 см. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "O. A. de Chipre, por ejemplo. \"Retrato de un militar\", 1813. El papel, el lápiz italiano, 29,5 × 23,4 cm. Se encuentra en el Museo ruso del Estado. Derechos: dominio público (el autor murió en 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на глазах.": {
+   "t": "Un punto en los ojos.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на глазах. В них видят тревогу: гусара ждут военные грозы.": {
+   "t": "Un punto en los ojos. En ellos se ve la alarma: los gusanos esperan tormentas de guerra.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на лице.": {
+   "t": "Un punto en la cara.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на лице. Гусар ярко освещен, а фон за ним темный.": {
+   "t": "Un punto en la cara. El huso está brillantemente iluminado, y el fondo detrás de él es oscuro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Он писал портреты современников, последние годы прожил в Италии и умер в Риме.": {
+   "t": "Escribió retratos de contemporáneos, vivió sus últimos años en Italia y murió en Roma.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский (1782-1836) - портретист эпохи романтизма.": {
+   "t": "Orest Adamovich Kiprensky (1782-1836) fue un retratista de la época del romanticismo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский (1782-1836) - портретист эпохи романтизма. Он писал портреты современников, последние годы прожил в Италии и умер в Риме.": {
+   "t": "Orest Adamovich Kiprensky (1782-1836) fue un retratista de la época del romanticismo. Escribió retratos de contemporáneos, vivió sus últimos años en Italia y murió en Roma.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский · художник": {
+   "t": "Orest Adamovich Kiprensky · el pintor",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский": {
+   "t": "Orestes de Chipre fue",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский пишет \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Orestes de Chipre escribe \"El retrato del coronel guasero E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809": {
+   "t": "Orest Kiprensky, \"El retrato del coronel de los leib-guzares E. V. Davydov\", 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809.": {
+   "t": "Orest Kiprensky, \"El retrato del coronel de los leib-guzares E. V. Davydov\", 1809.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809. Холст, масло, 162 × 116 см. Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "Orest Kiprensky, \"El retrato del coronel de los leib-guzares E. V. Davydov\", 1809. La tela, el aceite, 162 × 116 cm. El Museo ruso del Estado. Derechos: dominio público (el autor murió en 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Ответы: 1 - итальянским карандашом и углем; 2 - Рубенса; 3 - \"с одной стороны хорошо\"; 4 - польскими эмигрантами.": {
+   "t": "Las respuestas: 1 — la pluma italiana y el carbón; 2 — Rubens; 3 — \"de un lado bien\"; 4 — los emigrantes polacos.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Отсюда ее праздничный, мажорный настрой.\"": {
+   "t": "De ahí su actitud festiva y mayorista\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Перед вами гусар в алом ментике, написанный Кипренским в 1809 году.": {
+   "t": "Este es un huso en aloméntica, pintado por Cipriani en 1809.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Перед вами гусар в алом ментике, написанный Кипренским в 1809 году. Начните с цвета и позы, а потом узнайте, кто он на самом деле.": {
+   "t": "Este es un huso en aloméntica, pintado por Cipriani en 1809. Empieza con los colores y las poses, y luego descubre quién es realmente.",
+   "iz": "iskusstvo-01-17"
+  },
+  "По понятиям Академии рисунок был лишь подготовкой к картине маслом.": {
+   "t": "Para la Academia, el dibujo era sólo una preparación para la pintura al óleo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Под Лейпцигом": {
+   "t": "En las cercanías de Leipzig",
+   "iz": "iskusstvo-01-17"
+  },
+  "Подсказал мундир": {
+   "t": "Me lo dijo el uniforme",
+   "iz": "iskusstvo-01-17"
+  },
+  "Польскими эмигрантами": {
+   "t": "Los emigrantes polacos",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портрет А. К. Швальбе приписывали Рубенсу и Ван-Дейку.": {
+   "t": "El retrato de A. K. Schwalbe fue atribuido a Rubens y Van Dyke.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портрет написан в тысяча восемьсот девятом году, но война с Наполеоном уже близко.\"": {
+   "t": "El retrato fue hecho en el año mil ochocientos nueve, pero la guerra con Napoleón ya está cerca\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портреты и картины из собрания Русского музея: от портрета отца 1804 года до портрета Торвальдсена 1833-го, от Куликова поля до римского садовника и рисунков военных лет.": {
+   "t": "Retratos y pinturas de la colección del Museo ruso: desde el retrato de su padre en 1804 hasta el retrato de Torvaldsen en 1833, desde Kulikov campo hasta un jardinero romano y dibujos de los años de guerra.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите на гусара целиком: алый ментик, белые лосины, черный кивер, золото шитья и сабли.": {
+   "t": "Miren a los gusanos en su totalidad: el manto rojo, las alcinas blancas, el kiver negro, la costura dorada y las espadas.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите на позу: гусар стоит свободно, подбоченясь, а лицо у него серьезное.": {
+   "t": "Miren la postura: el huso está de pie, encorvado y con una cara seria.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите, как он стоит: подбоченясь, свободно, будто только что остановился.\"": {
+   "t": "Miren cómo está de pie: encorvado, libre, como si se hubiera detenido\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "Derechos: dominio público (el autor murió en 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Путь художника": {
+   "t": "El camino del artista",
+   "iz": "iskusstvo-01-17"
+  },
+  "Разглядывать детали удобнее по кадрам ниже.": {
+   "t": "Los detalles son más fáciles de ver en las imágenes de abajo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Раненый князь в красном плаще у дерева, над ним склонились воины; справа полуобнаженный воин указывает рукой; небо грозовое.": {
+   "t": "Un príncipe herido con un manto rojo junto a un árbol, los soldados se inclinan sobre él; a la derecha, el guerrero semidesnudo señala con la mano; el cielo está nublado.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рассмотрите гусара от кивера до сапог": {
+   "t": "Considere a los gusanos desde su kiver hasta sus botas",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рисунки 1812 года": {
+   "t": "Dibujos de 1812",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рисунки 1812-1813 годов": {
+   "t": "Los dibujos de 1812-1813",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рубенса": {
+   "t": "Es Rubens",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рука на бедре": {
+   "t": "La mano en la cadera",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Дмитрий Донской на Куликовом поле\"": {
+   "t": "Museo ruso · \"Dmitri Donskoy en el campo de Kulik\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Портрет военного\"": {
+   "t": "Museo ruso · \"Retrato de un militar\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Museo ruso · \"Retrato del coronel lejb-gusario E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · О. А. Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809": {
+   "t": "Museo ruso · O. A. Kiprensky, \"El retrato del coronel leib-gusario E. V. Davydov\", 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей называет портрет манифестом героя тысяча восемьсот двенадцатого года - написанным за три года до Бородина.\"": {
+   "t": "El Museo Ruso dice que el retrato es un manifiesto del héroe del año mil ochocientos doce, escrito tres años antes de Borodin\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей называет этот холст манифестом: эталон героя войны 1812 года появился за три года до Бородина.": {
+   "t": "El Museo ruso llama a esta tela un manifiesto: el estándar del héroe de la guerra de 1812 apareció tres años antes que Borodin.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Свет и буря работают как прожектор на сцене: фигура выходит вперед, фон отступает.\"": {
+   "t": "La luz y la tormenta funcionan como un proyector en el escenario: la figura avanza, el fondo retrocede\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Светлое облако и темная туча за спиной: буря еще впереди.": {
+   "t": "Una nube clara y una oscura detrás: la tormenta aún está por venir.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой мужчина в темной шубе с меховым воротником и белом шейном платке держит трость; фон темный.": {
+   "t": "Un hombre de color gris con un abrigo oscuro, cuello de piel y pañuelo blanco tiene una caña; el fondo es oscuro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой мужчина с вьющимися волосами смотрит вверх; темный плащ, красный шейный платок, рука на подлокотнике.": {
+   "t": "Un hombre gris con el cabello rizado mira hacia arriba; un manto oscuro, un pañuelo de cuello rojo, una mano en el codillo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой полный мужчина в черном сюртуке с орденами сидит в золоченом кресле, рука на книге; позади карта.": {
+   "t": "Un hombre de pelo gris con un traje negro y medallas está sentado en una silla dorada, la mano sobre el libro; detrás hay un mapa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Семь событий перепутались.": {
+   "t": "Los siete acontecimientos se han confundido.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Семь событий перепутались. Расставьте их от раннего к позднему и нажмите \"Проверить\". Верный порядок - +10 баллов.": {
+   "t": "Los siete acontecimientos se han confundido. Arregla de temprano a tarde y haz clic en \"Verificar\". El orden correcto es +10.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сколько цветов в палитре картины Кипренского?": {
+   "t": "¿Cuántos colores hay en la paleta de un cuadro de Kiprensky?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сколько цветов в палитре картины?": {
+   "t": "¿Cuántos colores hay en la paleta del cuadro?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Слева светлеет облако, а сам гусар ярко освещен.": {
+   "t": "A la izquierda brilla una nube, y el huso está muy iluminado.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сначала откройте светящиеся точки, потом за минуту найдите четыре детали сами.": {
+   "t": "Primero abran los puntos brillantes, luego en un minuto encuentren ustedes mismos las cuatro piezas.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Соберите гусара из девяти частей": {
+   "t": "Recoge una husa de nueve piezas",
+   "iz": "iskusstvo-01-17"
+  },
+  "Стихи Дениса Давыдова и портрет Кипренского рисовали одного и того же лихого гусара - поэт пером, художник кистью.": {
+   "t": "Los poemas de Denis Davydov y el retrato de Kiprensky pintaban al mismo hosario -el poeta con la pluma, el artista con el pincel.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Темноволосый юноша в берете и белой рубахе склонил голову на руку, лежащую на камне; в другой руке садовый нож, рядом цветы и ручей.": {
+   "t": "Un joven de cabello oscuro con una boina y una camisa blanca inclinó la cabeza sobre un brazo tendido en una piedra; en el otro tenía un cuchillo de jardín, junto a él flores y un arroyo.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тот самый характер, что на холсте.\"": {
+   "t": "El mismo carácter que en el lienzo\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тревога в глазах": {
+   "t": "Ansiedad en los ojos",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Автопортрет\" Кипренского, 1828": {
+   "t": "Galería Tretiakov · El autorretrato de Cipriano, 1828",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Девочка в маковом венке (Мариучча)\"": {
+   "t": "Galería Tretiakov · \"La niña en la corona de la amapola (Mariúcha) \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Читатели газет в Неаполе\"": {
+   "t": "Galería Tretiakov · \"Los lectores de periódicos en Nápoles\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тушью и пером": {
+   "t": "Con tinta y pluma",
+   "iz": "iskusstvo-01-17"
+  },
+  "Усатый гусар с темными кудрями в алом ментике с золотым шитьем стоит почти в рост, рука на бедре, другая на эфесе сабли; слева внизу черный кивер с белым плюмажем, за спиной темное небо.": {
+   "t": "Un husar bigodudo con rizos oscuros en la parte superior de la mente con una costura dorada está casi a la altura, una mano en la cadera, la otra en el efeso de la espada; abajo a la izquierda un kiver negro con plumaje blanco, detrás del cielo oscuro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Французскими офицерами": {
+   "t": "Por los oficiales franceses",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст высотой сто шестьдесят два сантиметра, и гусар на нем почти в натуральную величину.": {
+   "t": "El lienzo mide 162 centímetros de alto, y el huso en él es casi de tamaño natural.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст почти в рост человека, и деталей на нем много.": {
+   "t": "La tela es casi del tamaño de un hombre, y tiene muchos detalles.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст почти в рост человека, и деталей на нем много. Сначала откройте светящиеся точки, потом за минуту найдите четыре детали сами.": {
+   "t": "La tela es casi del tamaño de un hombre, y tiene muchos detalles. Primero abran los puntos brillantes, luego en un minuto encuentren ustedes mismos las cuatro piezas.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст хранится в Государственном Русском музее в Петербурге, инвентарный номер": {
+   "t": "El lienzo se encuentra en el Museo ruso del Estado de San Petersburgo, Número de inventario",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 118 × 167 см.": {
+   "t": "La tela, el aceite, 118 × 167 cm.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 162 × 116 см": {
+   "t": "La tela, el aceite, 162 × 116 cm",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 162 × 116 см.": {
+   "t": "La tela, el aceite, 162 × 116 cm.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Художник запечатлел его двоюродного брата - Евграфа Владимировича Давыдова.\"": {
+   "t": "El artista capturó a su primo — Evgraf Vladimirovich Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Чем Кипренский рисовал портреты героев войны 1812 года?": {
+   "t": "¿Con qué pintaba Cipriano los héroes de la guerra de 1812?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Черный кивер с белым пером лежит слева внизу.": {
+   "t": "El kiver negro con pluma blanca está abajo a la izquierda.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре цвета": {
+   "t": "Cuatro colores",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре: ярко-красный, белый, черный и золотой.": {
+   "t": "Cuatro: rojo vivo, blanco, negro y dorado.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре: ярко-красный, белый, черный и золотой. Из них построена вся картина.": {
+   "t": "Cuatro: rojo vivo, blanco, negro y dorado. De ellos se construye todo el cuadro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Что ответил Евграф Давыдов, потеряв под Лейпцигом руку и ногу?": {
+   "t": "¿Qué respondió Evgraf Davidov al perder un brazo y una pierna en Leipzig?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Чужое имя": {
+   "t": "Es otro nombre",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть работ и событий из жизни Кипренского перепутались.": {
+   "t": "Se han confundido seis obras y acontecimientos de la vida de Kiprensky.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть работ и событий из жизни Кипренского перепутались. Нажимайте их от раннего к позднему.": {
+   "t": "Se han confundido seis obras y acontecimientos de la vida de Kiprensky. Apretadlos desde temprano hasta tarde.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть точек - на красном, золотом, белом и черном.": {
+   "t": "Seis puntos en rojo, oro, blanco y negro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть точек - на красном, золотом, белом и черном. Из этих четырех цветов построена вся картина.": {
+   "t": "Seis puntos en rojo, oro, blanco y negro. De estos cuatro colores se construye todo el cuadro.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шнуры с кистями свисают на белые лосины.": {
+   "t": "Las cuerdas con los pinceles se cuelgan de las cajas blancas.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Этого гусара долго принимали за поэта Дениса Давыдова, а на холсте его двоюродный брат Евграф.": {
+   "t": "Durante mucho tiempo, se pensó que este huso era el poeta Denis Davydov, y en la tela su primo Evgraf.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Я. Белошапкина": {
+   "t": "Yo soy el Sombrero Blanco",
+   "iz": "iskusstvo-01-17"
+  },
+  "атрибуция по мундиру, внешность Дениса Давыдова, ответ Евграфа Давыдова": {
+   "t": "atribución por el uniforme, la apariencia de Denis Davydov, respuesta de Evgraf Davydov",
+   "iz": "iskusstvo-01-17"
+  },
+  "в палитре картины": {
+   "t": "en la paleta del cuadro",
+   "iz": "iskusstvo-01-17"
+  },
+  "воспоминания Гальберга, автопортрет 1828 года": {
+   "t": "Recuerdos de Galberg, autorretrato de 1828",
+   "iz": "iskusstvo-01-17"
+  },
+  "гусар Кипренского и гусар из стихов Дениса Давыдова": {
+   "t": "El gusar de Chipre y el gusar de los versos de Denis Davydov",
+   "iz": "iskusstvo-01-17"
+  },
+  "кивер с плюмажем": {
+   "t": "el kiver con plumaje",
+   "iz": "iskusstvo-01-17"
+  },
+  "красная ташка": {
+   "t": "el tejido rojo",
+   "iz": "iskusstvo-01-17"
+  },
+  "красный, белый, черный, золотой": {
+   "t": "rojo, blanco, negro y dorado",
+   "iz": "iskusstvo-01-17"
+  },
+  "мундир гусара": {
+   "t": "El uniforme de los husares",
+   "iz": "iskusstvo-01-17"
+  },
+  "номер в Русском музее": {
+   "t": "Una habitación en el Museo Ruso",
+   "iz": "iskusstvo-01-17"
+  },
+  "общественное достояние (автор умер в 1836 году)": {
+   "t": "dominio público (el autor murió en 1836)",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет как манифест героя 1812 года, карандашные портреты героев": {
+   "t": "Retrato como manifiesto de un héroe de 1812, retratos a lápiz de héroes",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет как символ романтического героя": {
+   "t": "El retrato como símbolo de un héroe romántico",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет отца и \"русский Вандик\", автопортрет для Уффици": {
+   "t": "El retrato de su padre y el \"Vandico ruso\", autorretrato para Uffici",
+   "iz": "iskusstvo-01-17"
+  },
+  "размер холста, поступление в 1897 году": {
+   "t": "tamaño de la tela, ingreso en 1897",
+   "iz": "iskusstvo-01-17"
+  },
+  "см - размер холста": {
+   "t": "cm — el tamaño de la tela",
+   "iz": "iskusstvo-01-17"
+  },
+  "цвета": {
+   "t": "El color",
+   "iz": "iskusstvo-01-17"
+  },
+  "четыре цвета, предгрозовое небо, освещение": {
+   "t": "los cuatro colores, el cielo antes de la tormenta, las luces",
+   "iz": "iskusstvo-01-17"
+  },
+  "шнуры с кистями": {
+   "t": "cuerdas con pinceles",
+   "iz": "iskusstvo-01-17"
+  },
+  "эфес сабли": {
+   "t": "Efesios sables",
+   "iz": "iskusstvo-01-17"
+  }
+ }
+}
