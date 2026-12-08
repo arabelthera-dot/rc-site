@@ -107,6 +107,17 @@ jobs:
       # (schedule выше); пусто — выключено, все готовые дни на сайте сразу, как раньше.
       RC_PO_DATE: ${{ vars.RC_PO_DATE }}
     steps:
+      # Свой исполнитель (п.89): каталог работы общий с zerkalo/paket/ves, а те берут sparse-checkout. actions/checkout
+      # зовёт git sparse-checkout disable, но на git 2.39 core.sparseCheckout в .git/config остаётся — build видел
+      # только scripts/ («No lockfile found», прогон 48081473857). Снимаем остаток до checkout (git-scm.com/docs/git-sparse-checkout).
+      # В облаке каталог чистый, шаг пропускается. Откат — удалить шаг.
+      - name: снять sparse-checkout прошлых задач
+        if: runner.environment == 'self-hosted'
+        run: |
+          [ -d .git ] || exit 0
+          git config --local --unset-all core.sparseCheckout || true
+          git config --local --unset-all core.sparseCheckoutCone || true
+          rm -f .git/config.worktree .git/info/sparse-checkout
       # Вся история git: «Проверено» и журнал исправлений дня берутся из git log карточки (Е5, src/lib/redakciya.mjs);
       # мелкий клон в CI роняет сборку, а не показывает всем дням одну дату. История — без старых версий файлов
       # (частичный клон blob:none, Р819): git log по путям читает только коммиты и деревья, старые ролики не качаются.
@@ -234,6 +245,25 @@ jobs:
       - name: убрать за собой
         if: always() && runner.environment == 'self-hosted'
         run: rm -rf dist  # node_modules не трогать: после шагов кэш сохраняет node_modules/.cache
+  # Старые выкладки не держат машины (п.89, Р1129, 08.12.2026): сборка готова — прошлые прогоны deploy.yml, где ни одна
+  # задача не идёт (zerkalo, msk, ves, paket ждут облако), снимаются: этот прогон выложит main целиком. 48042071957 держал
+  # в очереди 4 задачи 36+ мин, сборка следующего слияния ждала машину 55 мин. Свой исполнитель — как у nado.
+  # Как в мире — https://github.com/styfle/cancel-workflow-action. Откат — убрать задачу.
+  starye:
+    needs: build
+    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: scripts/vykladka-starye.mjs
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/vykladka-starye.mjs || echo "::warning::старые выкладки не сняты — выкладка идёт дальше"
   # Зеркало для заграницы (Р815, 18.11.2026): Pages живёт в подпапке /rc-site/, сборка — под корень домена, поэтому
   # на копии артефакта пути переписываются scripts/zerkalo-podpapka.mjs и выкладывается артефакт github-pages-zerkalo.
   # Артефакт github-pages (его берут msk и paket для .ru) не меняется. Откат — убрать задачу zerkalo и artifact_name.
