@@ -56,6 +56,9 @@ export const MUZEI_S_PEREVODOM = ['iskusstvo', 'izobreteniya', 'ne-sdayutsya'];
 // половина пункта 4 (1209 страниц из 2418); с многоязычным шаблоном DenNeSdayutsya музей встал в MUZEI_S_PEREVODOM,
 // и список долга с ним совпал. Отдельным списком оставлен, чтобы переводы следующего музея копились до его шаблона.
 export const MUZEI_PEREVODA = [...MUZEI_S_PEREVODOM];
+// О2, пункт 4 учёта (08.12.2026): «январь на 40 языках» — изобретения и «не сдаются» (2418 страниц), без искусства (Р1077).
+// Долг перевода (scripts/perevod-dolg.mjs) берёт их дни раньше дней прочих музеев того же месяца.
+export const MUZEI_PUNKTA4 = ['izobreteniya', 'ne-sdayutsya'];
 
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {
