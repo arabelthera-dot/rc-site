@@ -178,8 +178,13 @@ for (const d of DNI) {
 // в nav.rc-sitebar, ведёт на главную и к музеям); «↑ Наверх» (#rc-naverh) есть и видна после прокрутки вниз длинной
 // страницы (выше двух экранов). Музей — отдельный тест: красное в тревоге видно по музею, тайм-аут на музей свой.
 // SMOKE_STRANICY — «/путь/,…» вместо выборки по карте (одним тестом).
+// Музеи POLNO (п.35, Р1024, Р1136) — не 3 дня, а все январские дни из карты, и у каждого дня ещё одна языковая версия
+// из его <link hreflang> (язык по кругу со сдвигом на день года — за неделю обходятся все языки); у перевода имя проекта
+// на языке страницы — проверяется видимость .rc-sb-home с текстом. SMOKE_POLNO — «музей,…» вместо списка.
 const KARTA = ['sitemap-volna-1.xml', 'sitemap-volna-2.xml'];
 const DNEY_NA_MUZEY = 3;
+const POLNO = (process.env.SMOKE_POLNO ?? 'izobreteniya').split(',').map((s) => s.trim()).filter(Boolean);
+const PEREVOD = /^\/[a-z]{2,3}(?:-[A-Za-z]+)?\/muzei\//;
 const MUZEEV_S_DNYAMI_MIN = 12;
 const DEN = /^\/muzei\/([^/]+)\/den\/[^/]+\/$/;
 function vid(p) {
@@ -205,7 +210,7 @@ async function vyborka(sayt) {
   for (const [muzei, spisok] of Object.entries(dni)) {
     const vse = [...new Set(spisok)].sort(), yanvar = vse.filter((p) => p.includes('/den/01-'));
     const s = yanvar.length >= DNEY_NA_MUZEY ? yanvar : vse;
-    dni[muzei] = [...new Set([s[0], s[Math.floor(s.length / 2)], s[s.length - 1]])].slice(0, DNEY_NA_MUZEY);
+    dni[muzei] = POLNO.includes(muzei) ? s : [...new Set([s[0], s[Math.floor(s.length / 2)], s[s.length - 1]])].slice(0, DNEY_NA_MUZEY);
   }
   return { prochie: [...po.values()], dni };
 }
@@ -216,7 +221,8 @@ async function shapka(page, p, baseURL) {
     document.querySelectorAll('nav.rc-sitebar, nav.p-menu, #rc-naverh, [data-rc-naverh]').forEach((n) => n.remove());
   });
   const glavnaya = p === '/';
-  const imya = (glavnaya ? page.locator('body') : page.locator('nav.rc-sitebar')).getByText('Русская цивилизация', { exact: true }).first();
+  const imya = PEREVOD.test(p) ? page.locator('nav.rc-sitebar .rc-sb-home').filter({ hasText: /\S/ }).first()
+    : (glavnaya ? page.locator('body') : page.locator('nav.rc-sitebar')).getByText('Русская цивилизация', { exact: true }).first();
   await expect.soft(imya, `${p} · не видно «Русская цивилизация»`).toBeVisible({ timeout: 5_000 });
   let ssylki;
   if (glavnaya) {
@@ -260,10 +266,17 @@ test.describe('шапка на всех видах страниц, 390 px', () =
     await page.close();
   });
   for (const [muzei, dni] of Object.entries(VYBORKA.dni)) {
-    test(`${muzei} · имя, меню и «Наверх» в днях ${dni.map((p) => p.split('/')[4]).join(', ')}`, async ({ browser, baseURL }) => {
-      test.setTimeout(240_000);
-      const page = await telefon(browser, baseURL);
-      for (const p of dni) await shapka(page, p, baseURL);
+    test(`${muzei} · имя, меню и «Наверх» в днях ${POLNO.includes(muzei) ? `января (${dni.length}) и их переводах` : dni.map((p) => p.split('/')[4]).join(', ')}`, async ({ browser, baseURL }) => {
+      const polno = POLNO.includes(muzei);
+      test.setTimeout(polno ? 60_000 + dni.length * 25_000 : 240_000);
+      const page = await telefon(browser, baseURL), sdvig = Math.floor(Date.now() / 864e5);
+      for (const [i, p] of dni.entries()) {
+        await shapka(page, p, baseURL);
+        if (!polno) continue;
+        const yazyki = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((l) => l
+          .filter((x) => !['ru', 'x-default'].includes(x.hreflang)).map((x) => new URL(x.href).pathname));
+        if (yazyki.length) await shapka(page, yazyki[(i + sdvig) % yazyki.length], baseURL);
+      }
       await page.close();
     });
   }
