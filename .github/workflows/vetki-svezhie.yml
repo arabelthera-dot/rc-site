@@ -77,6 +77,22 @@ jobs:
               BEHIND) if gh pr update-branch "$n"; then echo "#$n обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"
                       else echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty"; fi ;;
               DIRTY) echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty" ;;
+              # strict в правилах main выключен — отставшая заявка у GitHub не BEHIND, а BLOCKED; красная от старого
+              # main висит навсегда (#2112: 3 дня, отстала на 140). Машинной заявке (ветка avto/*) с автослиянием,
+              # отставшей от main, с красной или отменённой проверкой — update-branch, проверки идут поверх свежего main.
+              # Не чаще раза в сутки (голова старше 24 ч): по-настоящему красная не гоняется каждый час. Ветки людей
+              # и красная opasnye-puti (ждёт метку человека) — мимо: освежение не должно слить то, что ждёт слова Сергея (#2227).
+              BLOCKED)
+                case "$vetka" in avto/*) ;; *) continue ;; esac
+                pozadi=$(gh api "repos/$GH_REPO/compare/main...$vetka" -q .behind_by 2>/dev/null || echo 0)
+                svedeniya=$(gh pr view "$n" --json autoMergeRequest,statusCheckRollup,commits -q '[(.autoMergeRequest != null),
+                  ([.statusCheckRollup[] | select(.name != "opasnye-puti") | (.conclusion // .state)] | map(select(. == "FAILURE" or . == "CANCELLED" or . == "ERROR")) | length > 0)
+                    and ([.statusCheckRollup[] | select(.name == "opasnye-puti" and (.conclusion // .state) == "FAILURE")] | length == 0),
+                  ((now - (.commits[-1].committedDate | fromdateiso8601)) > 86400)] | map(tostring) | join(" ")')
+                if [ "$pozadi" -gt 0 ] && [ "$svedeniya" = "true true true" ]; then
+                  if gh pr update-branch "$n"; then echo "#$n: красная от старого main (позади $pozadi) — обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"
+                  else echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty"; fi
+                fi ;;
               *) [ "$metka" = true ] && [ "$st" != UNKNOWN ] && { gh pr edit "$n" --remove-label konflikt || true; } ;;
             esac
           done 3< "$RUNNER_TEMP/vse"
@@ -155,5 +171,5 @@ jobs:
           nomera=$(sort -u "$RUNNER_TEMP/nomera")
           [ -n "$nomera" ] || exit 0
           # Одобрить проверки, которые встали в «ждёт одобрения» после пуша, — общая часть (Р1035 п.7).
-          # Рабочая копия — на последней ветке слияния, скрипт берётся из main.
-          bash <(git show origin/main:scripts/odobrit-proverki.sh) $nomera
+          # Скрипт — из main через API: рабочей копии нет, если были только update-branch без конфликтов.
+          bash <(gh api "repos/$GH_REPO/contents/scripts/odobrit-proverki.sh?ref=main" -H 'Accept: application/vnd.github.raw') $nomera

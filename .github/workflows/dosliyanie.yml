@@ -1,0 +1,41 @@
+# Дослияние зелёных заявок (О2, 07.12.2026): автослияние GitHub пробует слить один раз — на событии последней проверки;
+# сдвинулся main соседним слиянием в ту же минуту — попытка теряется, повтора нет. 07.12 так висели #2349 (перевод
+# izobreteniya/01-18, 2 часа; догон perevod.yml дни из открытых заявок не берёт) и #2325. scripts/dosliyanie.sh сливает
+# заявки CLEAN с включённым автослиянием, у которых последняя проверка кончилась больше 10 минут назад, по проверенной голове.
+# Когда: после каждого слияния в main (как раз тогда соседняя заявка могла проиграть гонку) и раз в 30 минут — запас.
+# Ключ — SLIYANIE_TOKEN, как в avtosliyanie.yml: слияние ключом github.token не запускает deploy.yml.
+# Как в мире — повторная попытка слияния по событиям и расписанию: https://github.com/pascalgn/automerge-action
+# (on: push / schedule, «merge when ready»), очередь слияний GitHub — https://docs.github.com/en/repositories/
+# configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.
+# Пять вопросов: задевает — только заявки, где автослияние уже включено (стоп-знак «НЕ СЛИВАТЬ» / ne-slivat — мимо);
+# нужно — SLIYANIE_TOKEN и AVTOSLIYANIE = '1' (уже есть); без нужного — строка в журнале; проверка — SUHO=1 bash
+# scripts/dosliyanie.sh; откат — удалить этот файл и scripts/dosliyanie.sh. Выключатель — AVTOSLIYANIE ≠ '1'.
+name: dosliyanie
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dosliyanie
+  cancel-in-progress: false
+jobs:
+  dosliyanie:
+    if: vars.AVTOSLIYANIE == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.SLIYANIE_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: /scripts/dosliyanie.sh
+          sparse-checkout-cone-mode: false
+      - name: дослить зелёные заявки с несработавшим автослиянием
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "::notice::нет секрета SLIYANIE_TOKEN — дослияние не запускаю"; exit 0; }
+          bash scripts/dosliyanie.sh | tee -a "$GITHUB_STEP_SUMMARY"

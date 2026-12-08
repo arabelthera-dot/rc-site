@@ -46,6 +46,8 @@ export default function minify() {
           if (out.length < src.length) fs.writeFileSync(fp, out);
         }
         // Встроенный <style> в HTML (полные страницы дней и остальное) — тем же lightningcss.
+        // Память по тексту стиля (Р1129, п.89): на 5549 страницах 30 тыс. <style>, разных — 99; каждый разбирается один раз.
+        const pamyat = new Map();
         const walk = (d) => {
           for (const e of fs.readdirSync(d, { withFileTypes: true })) {
             const fp = path.join(d, e.name);
@@ -56,12 +58,15 @@ export default function minify() {
             let changed = false;
             const out = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, body, z) => {
               if (body.length < 200) return m;
-              try {
-                const min = css(body, e.name);
-                if (min.length >= body.length) return m;
-                stat.html[0] += body.length; stat.html[1] += min.length; changed = true;
-                return a + min + z;
-              } catch { return m; }
+              let min = pamyat.get(body);
+              if (min === undefined) {
+                try { min = css(body, e.name); } catch { min = null; }
+                if (min !== null && min.length >= body.length) min = null;
+                pamyat.set(body, min);
+              }
+              if (min === null) return m;
+              stat.html[0] += body.length; stat.html[1] += min.length; changed = true;
+              return a + min + z;
             });
             if (changed) fs.writeFileSync(fp, out);
           }

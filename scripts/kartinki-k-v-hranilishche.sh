@@ -13,8 +13,8 @@ echo "картинки /_k/: $(du -sm dist/_k 2>/dev/null | cut -f1) МБ, $(fin
 [ -n "${MEDIA_KLYUCH:-}" ] || { echo "::warning::нет секрета MEDIA_SSH_KEY — картинки /_k/ из dist"; exit 0; }
 export S="${RUNNER_TEMP:-/tmp}/ssh-media-k"; (umask 077; mkdir -p "$S"; printf '%s\n' "$MEDIA_KLYUCH" > "$S/media"; printf '%s\n' "$IZVESTNYE" > "$S/known_hosts")
 # путь упал — следующий (r833, scripts/prohod-v-rossiyu.sh --)
-kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --chmod=D755,F644 --stats --include="/_k/***" --exclude="*" \
-  -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 $SSH_MOST" \
+kod=0; scripts/prohod-v-rossiyu.sh -- bash -c 'rsync -rltz --checksum --delay-updates --timeout=300 --chmod=D755,F644 --stats --include="/_k/***" --exclude="*" \
+  -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 $SSH_MOST" \
   dist/ rcmedia@45.8.146.150: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
 rm -rf "$S"
 [ "$kod" = 0 ] || { echo "::warning::картинки /_k/ не доложены в хранилище (rsync $kod) — из dist"; exit 0; }
