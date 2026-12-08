@@ -262,8 +262,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b2">{s('portalSub')} · {s('slogan')}</div>
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
-  <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
-  {vspomni && <Fragment set:html={`<style>${seriyaCss}</style>${seriyaHtml(s('denSeriyaTitle'))}`} />}
+  {/* Серия — в одной обёртке со счётом: обёртка берёт место счёта (header.top .score), плашки внутри — в ряд */}
+  {vspomni ? <div class="score rc-schet"><Fragment set:html={`<style>${seriyaCss}</style>`} /><div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div><Fragment set:html={seriyaHtml(s('denSeriyaTitle'))} /></div>
+    : <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>}
   {/* Р1020 п.3: флаги — только языки, на которые этот день переведён и собран (_gotovo), плюс русский */}
   <Yazyki est={(code) => estPerevod(d.muzei, d.key, code)} svernut />
 </header>
