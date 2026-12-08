@@ -51,8 +51,10 @@ raznica() {
   mkdir -p "$T/r" && tar -xzf "$T/sayt-raznica.tar.gz" -C "$T/r" --no-same-owner --no-same-permissions || return 1
   rm -f "$T/sayt-raznica.tar.gz"
   (cd "$T/r" && find . -type f) > "$T/raznica-fajly.txt" || return 1
+  # --ignore-times: в разнице только изменённые файлы, а быстрая сверка rsync (размер+время) пропустила бы правку
+  # того же размера в ту же секунду — сверка со списком ниже тогда не сходится (проверка bez-sborki, 08.12).
   # shellcheck disable=SC2046
-  rsync -rlt --delay-updates --chmod=D755,F644 $(vladelec "$VLADELEC_SAYT") "$T/r/" "$SAYT/" || return 1
+  rsync -rlt --ignore-times --delay-updates --chmod=D755,F644 $(vladelec "$VLADELEC_SAYT") "$T/r/" "$SAYT/" || return 1
   cut -c67- "$T/sayt-spisok.txt" | sort > "$T/nuzhnye.txt" || return 1
   (cd "$SAYT" && find . -type f | sort) | comm -23 - "$T/nuzhnye.txt" > "$T/lishnie.txt" || return 1
   (cd "$SAYT" && tr '\n' '\0' < "$T/lishnie.txt" | xargs -0 -r rm -f && find . -mindepth 1 -type d -empty -delete) || return 1
