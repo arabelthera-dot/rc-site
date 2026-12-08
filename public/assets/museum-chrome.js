@@ -27,6 +27,9 @@
   var C = window.MUSEUM_CHROME || {};
   var M = C.museum || {};
   var T = C.t || {};                       /* подписи: RU по умолчанию, EN-версия шлёт свои */
+  /* «Поделиться страницей» на языке страницы — с полосы сайта (data-rc-podelitsya, src/lib/sitebar.mjs; r1143-p4) */
+  var polosa = document.querySelector('nav.rc-sitebar[data-rc-podelitsya]');
+  if(!T.share && polosa) T.share = polosa.getAttribute('data-rc-podelitsya').replace(/[&<>"]/g, function(c){return '&#'+c.charCodeAt(0)+';';});
   var doc = document, body = doc.body;
   if(!body) return;
 
