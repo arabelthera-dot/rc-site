@@ -85,7 +85,12 @@ jobs:
     # zapas=1 — mp3 не легли в хранилище и остались в dist (шаг «mp3 в хранилище», Р1027): читает trevoga.
     outputs:
       mp3_zapas: ${{ steps.mp3.outputs.zapas }}
-    runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
+    # Свой исполнитель для сборки (п.89, Р1129, 08.12.2026): переменная репо RC_RUNNER_SBORKA = '1' — build идёт на наш
+    # сервер (метки self-hosted, vykladka) и не ждёт свободную машину GitHub: 48048259108 — сборка ~6 мин работы, а
+    # начала через 55 мин после nado, пока 20 облачных машин заняты проверками заявок. Пик кучи сборки 2264 МБ при
+    # пределе контейнера 9,2 ГБ. Отдельный выключатель от RC_RUNNER_VYKLADKA: тяжёлую сборку можно вернуть в облако,
+    # не трогая лёгкие задачи. Откат — переменную очистить. Как в мире — docs.github.com «Choosing the runner for a job».
+    runs-on: ${{ vars.RC_RUNNER_SBORKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
     # Основной адрес https://russian-civilization.ru/ — сервер msk-new (nginx + Let's Encrypt, с 21.10.2026), задача msk ниже;
     # Pages этого репо — зеркало (свой домен с Pages снят). Индексируется основной адрес.
     env:
@@ -109,6 +114,18 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+      # rsync и ssh своего исполнителя (п.89): на сервере их нет и прав root нет — пакеты Debian bookworm (rsync,
+      # openssh-client, libnss-wrapper) распакованы в ~/opt/vykladka-instr, env.sh даёт PATH и nss_wrapper (ssh требует
+      # запись пользователя в passwd). В облаке шаг пропускается.
+      - name: rsync и ssh своего исполнителя
+        if: runner.environment == 'self-hosted'
+        run: |
+          f=$HOME/opt/vykladka-instr/env.sh
+          [ -f "$f" ] || { echo "::error::нет $f — без rsync и ssh картинки и mp3 не лягут в хранилище"; exit 1; }
+          . "$f"
+          dirname "$(command -v rsync)" >> "$GITHUB_PATH"
+          env | grep -E '^(LD_PRELOAD|NSS_WRAPPER_PASSWD|NSS_WRAPPER_GROUP)=' >> "$GITHUB_ENV"
+          rsync --version | head -1; ssh -V
       # Кэш сборки (Р737 п.7а) — тот же путь и ключ, что в proverka.yml: заявки берут кэш, сохранённый здесь на main.
       # Кадры пересылки rc-og-den, картинки rc-kartinki, плитки лупы rc-dz и кэш Astro ключуются хешем содержимого.
       # Восстанавливается до withastro/action: там npm install (не ci), папки на точку в node_modules он не трогает.
@@ -213,6 +230,10 @@ jobs:
             node scripts/ramka-zerkala.mjs dist &&
             printf '%s\n' "$GITHUB_SHA $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > dist/sborka.txt &&
             echo "сборка $(du -sm dist | cut -f1) МБ, mp4 в ней: $(find dist -type f -name '*.mp4' | wc -l), mp3: $(find dist -type f -name '*.mp3' | wc -l)"
+      # Свой исполнитель (п.89): диск сервера занят на 90 % — сборку за собой убрать, в облаке шаг пропускается.
+      - name: убрать за собой
+        if: always() && runner.environment == 'self-hosted'
+        run: rm -rf dist  # node_modules не трогать: после шагов кэш сохраняет node_modules/.cache
   # Зеркало для заграницы (Р815, 18.11.2026): Pages живёт в подпапке /rc-site/, сборка — под корень домена, поэтому
   # на копии артефакта пути переписываются scripts/zerkalo-podpapka.mjs и выкладывается артефакт github-pages-zerkalo.
   # Артефакт github-pages (его берут msk и paket для .ru) не меняется. Откат — убрать задачу zerkalo и artifact_name.
@@ -352,7 +373,8 @@ jobs:
     concurrency:
       group: vykladka
       cancel-in-progress: false
-    runs-on: ubuntu-24.04
+    # Свой исполнитель — как у nado и deploy (RC_RUNNER_VYKLADKA, п.89): в облаке ждала 1–24 мин после build.
+    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
     timeout-minutes: 50
     permissions:
       contents: write
@@ -460,6 +482,10 @@ jobs:
             [ -f paket/sayt-raznica.tar.gz ] && echo "Разница к прошлому выпуску: sayt-raznica.tar.gz $(du -m paket/sayt-raznica.tar.gz | cut -f1) МБ."
             echo "Прогноз роста: $prognoz."
           } >> "$GITHUB_STEP_SUMMARY"
+      # Свой исполнитель (п.89): диск сервера занят на 90 % — распакованную сборку убрать за собой, в облаке шаг пропускается.
+      - name: убрать за собой
+        if: always() && runner.environment == 'self-hosted'
+        run: rm -rf artefakt dist paket bylo
   # Что весит в сборке (Р1035 п.12, 05.12.2026): сборка доросла до 1647 МБ, и порог выкладки подняли переменной до 3000,
   # не найдя причины (ею были ролики mp4 в dist — 01.11 они занимали 781 из 1374 МБ; с Р825 их в сборке нет). Теперь на
   # каждый выпуск — отчёт по папкам и типам файлов в итоге прогона (scripts/ves-sborki.mjs) и сравнение с прошлым
@@ -471,7 +497,8 @@ jobs:
   ves:
     needs: build
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
+    # Свой исполнитель — как у nado и deploy (RC_RUNNER_VYKLADKA, п.89): в облаке ждала 1–24 мин после build.
+    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
     timeout-minutes: 10
     permissions:
       contents: write
@@ -519,6 +546,10 @@ jobs:
             echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
           fi
           exit 1
+      # Свой исполнитель (п.89): диск сервера занят на 90 % — распакованную сборку убрать за собой, в облаке шаг пропускается.
+      - name: убрать за собой
+        if: always() && runner.environment == 'self-hosted'
+        run: rm -rf artefakt dist
   # Тревога в Telegram (Р1027, 04.12.2026): прежде шаг стоял в msk (#2363), а msk после pereezd-sayta-2811 — гейт
   # est=true и не падает, поэтому тревога не уходила ни разу; брак живого сайта шёл только комментарием в карточку #849
   # (100 комментариев, её не читали), а отказ paket (бюджет 1000 МБ, прогон 47376996569) — вообще никуда, сервер
