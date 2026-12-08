@@ -3,12 +3,17 @@
 // Машина берёт каждый день с переводом (src/data/perevod/<код>/<музей>-<ММ-ДД>.json, _gotovo) и собирает то, что
 // шаблон рисует из словаря: пункты «Куда дальше» и стрелки (src/lib/sosedi-dnya.mjs navDnya) и календарь месяца
 // (src/lib/kalendar-mesyac.mjs). Кириллица в них — ::error и код выхода 1. Языки с кириллицей (uk, be, sr…) не проверяются.
+// r1148: и сам движок public/assets/museum-calendar-month.js с языковым файлом данных (kalendarDvizhkaJs, адрес
+// /<код>/muzei/<музей>/kalendar-dney.js) — прогон в node:vm, 12 листаний месяца вперёд, карточка дня с записью и без:
+// прежде движок при листании рисовал «Февраль», «занято 3 дня из 28» на любой языковой странице.
 // Запуск: node scripts/kirillica-yazyka.mjs (в npm run build).
 // Как в мире: проверка «непереведённых строк» в собранном интерфейсе — i18next-parser и eslint-plugin-i18next
 // (https://github.com/edvardchen/eslint-plugin-i18next), Astro — страница на язык (https://docs.astro.build/en/guides/internationalization/).
 import { kartochki } from '../src/lib/dni-shablon.mjs';
 import { navDnya, sosediNaYazyke } from '../src/lib/sosedi-dnya.mjs';
-import { kalendarMesyac } from '../src/lib/kalendar-mesyac.mjs';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { kalendarMesyac, kalendarDvizhkaJs } from '../src/lib/kalendar-mesyac.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
 
 const KIRILLICA = /[Ѐ-ӿ]/;
@@ -31,5 +36,43 @@ for (const k of kartochki().filter((c) => c.adres === 'den')) {
     }
   }
 }
-console.log(`kirillica-yazyka: языковых дней ${dney}, находок ${oshibok}`);
+
+// Движок календаря: заглушка DOM — только #calbox и кнопка «›» (calnav data-step=1), её обработчик листает месяц.
+const DVIZHOK = fs.readFileSync(new URL('../public/assets/museum-calendar-month.js', import.meta.url), 'utf8');
+function prognatDvizhok(dannye, initial) {
+  const kadry = [];
+  let vpered;
+  const box = {
+    set innerHTML(h) { kadry.push(h); }, get innerHTML() { return kadry.at(-1); },
+    querySelector: () => null,
+    querySelectorAll: (sel) => sel === '.calnav'
+      ? [{ dataset: { step: '1' }, addEventListener: (_, f) => { vpered = f; } }] : [],
+  };
+  const window = { MUSEUM_CALENDAR_INITIAL: initial, Intl };
+  const document = { readyState: 'complete', getElementById: () => box, head: { appendChild() {} },
+    createElement: () => ({}), addEventListener() {} };
+  vm.runInNewContext(dannye + DVIZHOK, Object.assign(window, { window, document, Intl, Date }));
+  for (let i = 0; i < 12; i++) vpered();
+  return kadry;
+}
+let pary = 0;
+const parySpisok = new Set();
+for (const k of kartochki().filter((c) => c.adres === 'den')) {
+  const f = chitat(PAPKA_DNYA, `${k.muzei}-${k.key}`);
+  for (const code of Object.keys(f?._gotovo ?? {}).filter((c) => f[c] && !SVOI.has(c))) parySpisok.add(`${code} ${k.muzei}`);
+}
+for (const p of parySpisok) {
+  const [code, muzei] = p.split(' ');
+  pary++;
+  const dannye = kalendarDvizhkaJs(muzei, code, '/');
+  const cal = vm.runInNewContext(`var window={};${dannye};window.MUSEUM_CALENDAR`);
+  const s = Object.keys(cal).find((x) => /^\d\d-\d\d$/.test(x));
+  const pustoy = ['02-29', '12-31', '06-15', '01-02'].find((x) => !cal[x]);
+  for (const initial of [s, pustoy].filter(Boolean))
+    for (const kadr of prognatDvizhok(dannye, initial)) {
+      const t = plohoe(kadr);
+      if (t) { oshibok++; console.log(`::error::${code}/muzei/${muzei}/kalendar-dney.js: кириллица в движке календаря — «${t.slice(0, 60)}»`); break; }
+    }
+}
+console.log(`kirillica-yazyka: языковых дней ${dney}, пар «язык × музей» для движка календаря ${pary}, находок ${oshibok}`);
 if (oshibok) process.exit(1);

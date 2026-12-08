@@ -79,9 +79,20 @@
     if (!box) return;
 
     var data = window.MUSEUM_CALENDAR || {};
+    /* Подписи на языке страницы (r1148, п.35): языковая страница дня кладёт window.MUSEUM_CALENDAR_STROKI из словаря
+       src/data/stroki/<код>.json (src/lib/kalendar-mesyac.mjs strokiKalendarya). Нет его — русские, как прежде. */
+    var T = window.MUSEUM_CALENDAR_STROKI;
+    var mon = T ? T.mon : MON, monR = T ? T.monR : MONR;
+    /* «3 дня», «5 дней» — формы слова по правилам языка (Intl.PluralRules), число — записью языка */
+    function skolko(n, shablon) {
+      if (!T) return shablon.replace('{n}', n).replace('{dney}', plural(n, 'день', 'дня', 'дней'));
+      var kat = window.Intl && Intl.PluralRules ? new Intl.PluralRules(T.lang).select(n) : 'other';
+      var ch = window.Intl ? new Intl.NumberFormat(T.lang, { useGrouping: false }).format(n) : n;
+      return shablon.replace('{n}', ch).replace(/\{[a-z]+\}/i, T.dney[kat] || T.dney.other);
+    }
     /* текст пустого дня — свой у каждого музея: задаётся в файле данных строкой
        window.MUSEUM_CALENDAR_EMPTY. Иначе в галерее искусства висело «основание острога». */
-    var emptyTxt = window.MUSEUM_CALENDAR_EMPTY ||
+    var emptyTxt = window.MUSEUM_CALENDAR_EMPTY || (T && T.pusto) ||
       'Календарь наполняется: к каждому дню года мы привязываем событие этого музея.';
     /* «сегодня» — по Москве (Р531): window.rcMsk из src/lib/msk.mjs (MskData.astro); старые вклеенные страницы
        без него — местная дата, как раньше */
@@ -119,20 +130,19 @@
     function cardHtml(k) {
       var it = data[k];
       var mm = parseInt(k.slice(0, 2), 10), dd = parseInt(k.slice(3), 10);
-      var head = dd + ' ' + MONR[mm - 1] + (k === tk ? ' · сегодня' : '');
+      var head = dd + ' ' + monR[mm - 1] + (k === tk ? ' · ' + (T ? T.segodnya : 'сегодня') : '');
       if (it) {
         return '<div class="calcard"><div class="cdate">' + head + '</div>' +
           '<h3>' + esc(it.t) + (it.y ? ' <span>' + it.y + '</span>' : '') + '</h3>' +
           '<p>' + esc(it.d) + '</p>' +
-          (it.href ? '<a href="' + esc(it.href) + '">' + esc(it.link || 'Открыть →') + '</a>' : '') +
+          (it.href ? '<a href="' + esc(it.href) + '">' + esc(it.link || (T ? T.otkryt : 'Открыть →')) + '</a>' : '') +
           '</div>';
       }
       var n = nearest();
       return '<div class="calcard empty"><div class="cdate">' + head + '</div>' +
-        '<h3>На этот день записи пока нет</h3>' +
+        '<h3>' + esc(T ? T.net : 'На этот день записи пока нет') + '</h3>' +
         '<p>' + esc(emptyTxt) + '</p>' +
-        (n ? '<button class="caljump" data-k="' + n.k + '">Ближайшая запись · через ' + n.days +
-             ' ' + plural(n.days, 'день', 'дня', 'дней') + ' →</button>' : '') +
+        (n ? '<button class="caljump" data-k="' + n.k + '">' + esc(skolko(n.days, T ? T.blizh : 'Ближайшая запись · через {n} {dney} →')) + '</button>' : '') +
         '</div>';
     }
 
@@ -158,15 +168,15 @@
         cells += '<' + tag + ' class="cday' + (it ? ' full' : '') + (k === tk ? ' today' : '') +
           (k === sel ? ' on' : '') + '"' + (tag === 'a' ? ' href="' + esc(it.href) + '"' : '') +
           ' data-k="' + k + '"' +
-          ' title="' + (it ? esc(it.t) : 'запись готовится') + '">' + d + '</' + tag + '>';
+          ' title="' + (it ? esc(it.t) : esc(T ? T.gotovitsya : 'запись готовится')) + '">' + d + '</' + tag + '>';
       }
       box.innerHTML =
         '<div class="calhead">' +
-          '<button class="calnav" data-step="-1" aria-label="Предыдущий месяц">‹</button>' +
-          '<div class="calmname">' + MON[view] +
-            '<i>' + (cnt ? 'занято ' + cnt + ' ' + plural(cnt, 'день', 'дня', 'дней') +
-                           ' из ' + DIM[view] : 'дней пока нет') + '</i></div>' +
-          '<button class="calnav" data-step="1" aria-label="Следующий месяц">›</button>' +
+          '<button class="calnav" data-step="-1" aria-label="' + esc(T ? T.pred : 'Предыдущий месяц') + '">‹</button>' +
+          '<div class="calmname">' + mon[view] +
+            '<i>' + (cnt ? esc(skolko(cnt, T ? T.zanyato : 'занято {n} {dney} из {m}').replace('{m}', DIM[view]))
+                         : esc(T ? T.dneyNet : 'дней пока нет')) + '</i></div>' +
+          '<button class="calnav" data-step="1" aria-label="' + esc(T ? T.sled : 'Следующий месяц') + '">›</button>' +
         '</div>' +
         '<div class="calgrid">' + cells + '</div>' +
         (sel ? cardHtml(sel) : '');
