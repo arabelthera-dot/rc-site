@@ -14,6 +14,8 @@ export const MIN_DOLG = 5;
 
 // prochie: [{ dolg, oblako }] — другие идущие прогоны перевода: догон ли и сколько у них незаконченных облачных заданий.
 // Задания сверх max-parallel в API тоже «queued», поэтому у прогона берётся не больше его мест (догон — mestaDolg, иначе 5).
+export const STATUSY = ['in_progress', 'queued'];
+
 export const mesta = (hochet, dolg, prochie, mestaDolg = 10) => {
   const zanyato = prochie.reduce((s, p) => s + Math.min(p.oblako, p.dolg ? mestaDolg : 5), 0);
   return Math.min(hochet, Math.max(dolg ? MIN_DOLG : 1, POTOLOK - zanyato));
@@ -24,8 +26,13 @@ const prochieIzGitHub = () => {
   const repo = process.env.GITHUB_REPOSITORY;
   const svoy = String(process.env.GITHUB_RUN_ID || '');
   const gh = (put) => JSON.parse(execFileSync('gh', ['api', put], { encoding: 'utf8' }));
+  // Прогон, у которого хоть одно задание ждёт машину, GitHub числит «queued», даже если 10 других уже идут: 08.12 11:10
+  // догон 48034154276 держал 10 машин в статусе queued, потолок его не видел, и выкладка 48036463763 ждала deploy 36 мин.
+  // Поэтому берутся оба статуса (https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow).
   const out = [];
-  for (const r of gh(`repos/${repo}/actions/workflows/perevod.yml/runs?status=in_progress&per_page=50`).workflow_runs) {
+  const runs = STATUSY.flatMap((st) =>
+    gh(`repos/${repo}/actions/workflows/perevod.yml/runs?status=${st}&per_page=50`).workflow_runs);
+  for (const r of runs) {
     if (String(r.id) === svoy) continue;
     const z = gh(`repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`).jobs;
     const oblako = z.filter((j) => j.status !== 'completed' && j.labels.includes('ubuntu-latest') && j.name.startsWith('perevesti')).length;
