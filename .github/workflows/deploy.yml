@@ -352,15 +352,22 @@ jobs:
           echo "paket: прогноз — $prognoz"
           [ "$razmer" -le "$predel" ] || { echo "::error::paket: $prognoz — больше предела файла релиза GitHub (2 ГиБ), сборку делить на части"; exit 1; }
           if [ "$ostalos" -ge 0 ] && [ "$ostalos" -lt 20 ]; then echo "::warning::paket: $prognoz — пора делить сборку на части"; fi
-          gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz paket/sayt-spisok.txt
-          # Разница — до sayt.sha256; нет её — прежнюю строку убрать (сервер и так сверяет «dlya» с новым хэшем).
+          # Р1150 (п.89): есть разница — она, список и sayt.sha256 идут первыми (секунды), полный архив (828 МБ, ~35 с
+          # заливки в прогоне 48140659062) — следом: сервер выкладывает разницу, не дожидаясь архива. Разница не подошла,
+          # а архив ещё старый — хэш на сервере не сходится, сайт прежний, следующий забор через 15 с берёт новый архив.
+          # Разницы нет (первый выпуск) — прежний порядок: архив, затем sayt.sha256 последним.
           if [ -f paket/sayt-raznica.txt ]; then
-            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.tar.gz paket/sayt-raznica.txt
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.tar.gz paket/sayt-spisok.txt
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.txt
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256
+            echo "paket: разница и хэш в релизе за $SECONDS с от начала шага"
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz
           else
             gh release delete-asset "$TEG" sayt-raznica.txt -R "$GITHUB_REPOSITORY" -y 2>/dev/null || true
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz paket/sayt-spisok.txt
+            # sayt.sha256 — последним: сервер видит новый хэш, только когда архив уже на месте.
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256
           fi
-          # sayt.sha256 — последним: сервер видит новый хэш, только когда архив уже на месте.
-          gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256
           {
             echo "### 📦 Пакет для забора сервером"
             echo "Релиз \`$TEG\`: sayt.tar.gz $(du -m paket/sayt.tar.gz | cut -f1) МБ, ролики — в хранилище media.russian-civilization.ru."
