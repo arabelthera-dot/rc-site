@@ -69,3 +69,22 @@ echo '* * * * * root /usr/local/bin/zabrat-sayt.sh' > /etc/cron.d/zabrat-sayt
 Все пути — переменные окружения, по умолчанию стоят боевые значения: `ZABOR_ADRES`, `ZABOR_SAYT`,
 `ZABOR_SOSTOYANIE`, `ZABOR_VREMENNAYA`, `ZABOR_ZHURNAL`, `ZABOR_ZAMOK`, `ZABOR_VLADELEC_SAYT`. Список с пояснениями — в начале
 `scripts/server/zabrat-sayt.sh`.
+
+## Разница вместо всего архива (Р1129, п.89, 08.12.2026)
+
+Замер 08.12 (прогон 48012769452): пакет в релизе 07:47:59, на живом сайте 07:52:12 — четыре минуты из одиннадцати сервер
+качает и раскладывает весь `sayt.tar.gz` (705 МБ), хотя за выпуск меняется малая доля файлов. Теперь задача `paket`
+кладёт в релиз ещё `sayt-spisok.txt` (sha256 каждого файла), `sayt-raznica.tar.gz` (только новые и изменённые файлы к
+прошлому выпуску) и `sayt-raznica.txt` (к какой паре выпусков эта разница). Сервер, у которого лежит ровно прошлый
+выпуск, качает только разницу, стирает файлы, которых нет в списке, и сверяет весь сайт со списком. Пропустил выпуск,
+разница чужая или сверка не сошлась — полный архив, как раньше. Как в мире — дельта-обновления:
+[zsync](http://zsync.moria.org.uk/), [Android A/B incremental OTA](https://source.android.com/docs/core/ota/tools).
+
+Михаилу — одна команда под root (обновить скрипт, cron прежний):
+
+```
+curl -fsSLo /usr/local/bin/zabrat-sayt.sh https://raw.githubusercontent.com/arabelthera-dot/rc-site/main/scripts/server/zabrat-sayt.sh && chmod 755 /usr/local/bin/zabrat-sayt.sh
+```
+
+После следующей выкладки в `/var/log/zabrat-sayt.log` — «сайт: выложено разницей — N файлов». Откат — прежняя версия
+скрипта из истории git той же командой; старый скрипт файлы разницы не замечает.

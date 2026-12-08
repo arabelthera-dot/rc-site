@@ -348,6 +348,11 @@ jobs:
       TEG: vykladka
       RU_SAYT_MAX_MB: ${{ vars.RU_SAYT_MAX_MB }}
     steps:
+      # Разница к прошлому выпуску (п.89, Р1129) — scripts/server/raznica-sayta.sh; больше из репозитория задаче не нужно.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: scripts/server/raznica-sayta.sh
+          sparse-checkout-cone-mode: false
       # Предел 5 мин и вторая попытка — как в zerkalo (Р1129): пакет ждёт забор сервера для .ru.
       - id: artefakt
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -405,6 +410,15 @@ jobs:
           if command -v pigz >/dev/null; then tar -I pigz -cf paket/sayt.tar.gz -C dist .; else tar -czf paket/sayt.tar.gz -C dist .; fi
           echo "paket: сжато за $SECONDS с ($(command -v pigz >/dev/null && echo pigz || echo gzip))"
           (cd paket && sha256sum sayt.tar.gz > sayt.sha256)
+          # Разница к прошлому выпуску (п.89, Р1129): сервер качал весь архив (705 МБ на 08.12) ради малой доли
+          # изменённых файлов. Прошлые список и хэш — из релиза; нет их — только полный архив, как раньше.
+          mkdir -p bylo
+          gh release download "$TEG" -R "$GITHUB_REPOSITORY" -D bylo -p sayt-spisok.txt -p sayt.sha256 2>/dev/null || true
+          bash scripts/server/raznica-sayta.sh dist paket \
+            "$([ -s bylo/sayt-spisok.txt ] && echo bylo/sayt-spisok.txt)" "$([ -s bylo/sayt.sha256 ] && echo bylo/sayt.sha256)"
+          if [ -f paket/sayt-raznica.tar.gz ]; then
+            echo "osnova $(cut -d' ' -f1 bylo/sayt.sha256) dlya $(cut -d' ' -f1 paket/sayt.sha256) raznica $(cd paket && sha256sum sayt-raznica.tar.gz | cut -d' ' -f1)" > paket/sayt-raznica.txt
+          fi
           echo "paket: sayt.tar.gz $(du -m paket/sayt.tar.gz | cut -f1) МБ, $(cat paket/sayt.sha256)"
           # Настоящий предел (Р1127): файл релиза GitHub — меньше 2 ГиБ. Прогноз до запуска: прирост архива к прошлому
           # выпуску и сколько таких выпусков осталось до предела; меньше 20 — предупреждение, за пределом — отказ.
@@ -418,12 +432,19 @@ jobs:
           echo "paket: прогноз — $prognoz"
           [ "$razmer" -le "$predel" ] || { echo "::error::paket: $prognoz — больше предела файла релиза GitHub (2 ГиБ), сборку делить на части"; exit 1; }
           if [ "$ostalos" -ge 0 ] && [ "$ostalos" -lt 20 ]; then echo "::warning::paket: $prognoz — пора делить сборку на части"; fi
-          gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz
+          gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz paket/sayt-spisok.txt
+          # Разница — до sayt.sha256; нет её — прежнюю строку убрать (сервер и так сверяет «dlya» с новым хэшем).
+          if [ -f paket/sayt-raznica.txt ]; then
+            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.tar.gz paket/sayt-raznica.txt
+          else
+            gh release delete-asset "$TEG" sayt-raznica.txt -R "$GITHUB_REPOSITORY" -y 2>/dev/null || true
+          fi
           # sayt.sha256 — последним: сервер видит новый хэш, только когда архив уже на месте.
           gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256
           {
             echo "### 📦 Пакет для забора сервером"
             echo "Релиз \`$TEG\`: sayt.tar.gz $(du -m paket/sayt.tar.gz | cut -f1) МБ, ролики — в хранилище media.russian-civilization.ru."
+            [ -f paket/sayt-raznica.tar.gz ] && echo "Разница к прошлому выпуску: sayt-raznica.tar.gz $(du -m paket/sayt-raznica.tar.gz | cut -f1) МБ."
             echo "Прогноз роста: $prognoz."
           } >> "$GITHUB_STEP_SUMMARY"
   # Что весит в сборке (Р1035 п.12, 05.12.2026): сборка доросла до 1647 МБ, и порог выкладки подняли переменной до 3000,
