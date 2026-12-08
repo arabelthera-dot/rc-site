@@ -29,7 +29,10 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login != 'dependabot[bot]' &&
       !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    # Р1129 п.89 (08.12): RC_RUNNER_LEGKIE='1' — на своём исполнителе vykladka, облачная очередь держала 5-секундную
+    # проверку минутами (#2506: QUEUED за прогонами perevod). Заявка с меткой st:gate-sergey — в облаке; заявку из чужой
+    # копии и правку .github/ исполнитель отвергает сам (~/actions-runner-hooks/tolko-vykladka.sh).
+    runs-on: ${{ vars.RC_RUNNER_LEGKIE == '1' && !contains(github.event.pull_request.labels.*.name, 'st:gate-sergey') && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-latest' }}
     permissions:
       contents: read
     timeout-minutes: 5
