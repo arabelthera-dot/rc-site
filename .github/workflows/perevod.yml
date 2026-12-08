@@ -170,11 +170,18 @@ jobs:
           [ -n "${FAYLY// }" ] || [ "$STROKI" = true ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
           # Языков в группе (О2 п.4, 08.12.2026): облачная группа догона — 4 языка подряд по 15–20 мин на язык (≈80 мин на
           # 2 карточки, 47991045100), а группа своего сервера (8 ядер, пачка 1024) кончала за 22–29 мин и ~55 мин стояла.
-          # У догона — RC_PEREVOD_GRUPPA_DOLG языков (2–4): по 3 — 13 групп, своему серверу RC_RUNNER_PEREVOD = 3 группы
-          # (под замком друг за другом ≈ облачная), облачных мест те же 10, прогон короче на четверть. Прогоны по слиянию — по 4.
+          # У догона — RC_PEREVOD_GRUPPA_DOLG языков (2–4): по 3 — 13 групп, облачных мест те же 10, прогон короче на четверть.
+          # Прогоны по слиянию — по 4.
+          # Своих групп — не больше одной (О2 п.4, 08.12.2026): модель NLLB одна на машину (замок /tmp/rc-nllb.lock,
+          # scripts/perevod-nllb.py), и rc-perevod-1 и rc-perevod-2 с одной машины ждали друг друга — «жду замок» до 1142 с
+          # на файл. В 48014399452 облако кончило к 09:03, а третья своя группа (ha,ps,km) встала в 08:46 и кончила в 09:27,
+          # sdat ждал её 25 мин. Лишние группы RC_RUNNER_PEREVOD уходят в облако; переменная теперь — включатель (0/1).
+          # Как в мире — одна задача на общий ресурс через concurrency: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+          # Откат — удалить строку SVOI_N=… ниже.
           # Как в мире — дробление пакетной работы по матрице: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
           # Откат — переменную очистить (снова 4).
-          export GRUPPA=4; [ "$DOLG" = true ] && GRUPPA=$(node -e "console.log(Math.min(4,Math.max(2,parseInt(process.env.GRUPPA_DOLG,10)||4)))")
+          SVOI_N=$(( ${SVOI_N:-0} > 0 ? 1 : 0 ))
+          export SVOI_N GRUPPA=4; [ "$DOLG" = true ] && GRUPPA=$(node -e "console.log(Math.min(4,Math.max(2,parseInt(process.env.GRUPPA_DOLG,10)||4)))")
           echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];const r=+process.env.GRUPPA;for(let i=0;i<k.length;i+=r)g.push(k.slice(i,i+r).join(','));const n=Math.min(g.length,Math.max(0,parseInt(process.env.SVOI_N,10)||0));console.log(JSON.stringify(n?g.slice(-n).concat(g.slice(0,-n)):g))")" >> "$GITHUB_OUTPUT"
           # свой сервер — только догону долга (О2, 07.12): прогоны по слиянию ждали его часами (см. perevesti)
           [ "$DOLG" = true ] || SVOI_N=0
