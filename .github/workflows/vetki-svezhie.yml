@@ -8,10 +8,33 @@
 # Пять вопросов: задевает — только ветки заявок с автослиянием; нужно — github.token, права ниже;
 # без нужного — спит, соседей не роняет; проверка — ручной пуск на живой заявке; откат — удалить файл
 # или переменную. Выключатель — переменная VETKI_SVEZHIE (≠ '1' — спит).
+# Конфликт в дописываемом списке (r735, 10.11.2026). Корень «руками разбирают конфликты»: две заявки дописали по строке
+# в конец одного списка — заявка встаёт DIRTY, update-branch её не берёт. Шаг soyuz: ветке заявки с автослиянием —
+# git merge origin/main, файлам-спискам из .gitattributes (merge=union, только построчные списки, .ts/.mjs/.json/.md/.yml —
+# никогда) git сам оставляет обе строки. Слилось чисто — пуш в ветку, проверки идут заново; нет — merge --abort,
+# комментарий со списком конфликтных файлов и метка konflikt (комментарий — один раз, пока метка стоит).
+# Как в мире: git «union» merge driver (https://git-scm.com/docs/gitattributes#_built_in_merge_drivers) — им же
+# разводят CHANGELOG и списки в больших проектах. Пять вопросов: задевает — только ветки своих заявок с автослиянием;
+# нужно — SLIYANIE_TOKEN (пуш, где в слиянии есть правки .github/workflows: github.token их не пушит), без него —
+# github.token; без нужного — пуш отказан, заявке комментарий; проверка — ручной пуск при живой DIRTY-заявке;
+# откат — переменная VETKI_SOYUZ ≠ '1' (выключатель шага) или убрать строку из .gitattributes.
+# Сторож заявок в конфликте (Р1027, 04.12.2026). Корень «#2161 висела в CONFLICTING»: шаг soyuz стоял за переменной
+# VETKI_SOYUZ, которой в репозитории не было, — конфликтные заявки молча пропускались; брались только заявки с
+# автослиянием (НЕ СЛИВАТЬ — мимо); статус UNKNOWN (GitHub считает слияемость лениво) не перепроверялся; запуск — только
+# по пушу, без часов; о неразведённом конфликте знала лишь метка. Теперь: пуш в main и раз в час; все открытые свои
+# заявки в BEHIND/DIRTY (НЕ СЛИВАТЬ тоже — освежаем, автослияние машина не включает и не сливает); UNKNOWN
+# перепрашивается; только merge (update-branch и git merge), без rebase и force push; не разведено — комментарий,
+# метка konflikt и тревога в Telegram (номер и файлы), один раз, пока метка стоит; конфликт ушёл — метка снимается.
+# Как в мире: autoupdate (https://github.com/chinthakagodawita/autoupdate) и «Update branch» GitHub
+# (https://docs.github.com/en/rest/pulls/pulls#update-a-pull-request-branch). Пять вопросов: задевает — только ветки
+# своих открытых заявок; нужно — SLIYANIE_TOKEN (пуш), TG_BOT_TOKEN/TG_STOROZH_CHAT (тревога; нет — спит строкой
+# ::notice, метка и комментарий остаются); проверка — учебная заявка с конфликтом; откат — VETKI_SVEZHIE ≠ '1'.
 name: vetki-svezhie
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 # Права — на уровне задания (Р63): верх — только чтение; запись — задаче obnovit и только на main.
 permissions:
@@ -27,31 +50,172 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: обновить отставшие заявки с автослиянием
+      - name: список отставших и конфликтных заявок
+        id: spisok
         run: |
-          nomera=$(gh pr list --state open --limit 50 --json number,autoMergeRequest,mergeStateStatus \
-            -q '.[] | select(.autoMergeRequest != null and .mergeStateStatus == "BEHIND") | .number')
-          [ -n "$nomera" ] || { echo "Отставших заявок с автослиянием нет."; exit 0; }
-          for n in $nomera; do
-            gh pr update-branch "$n" && echo "#$n обновлена" || echo "::warning::#$n не обновилась (конфликт?)"
-          done
-          # Одобрить проверки, которые встали в «ждёт одобрения» после пуша ключом конвейера.
-          for i in $(seq 1 12); do
-            ostalos=0
-            for n in $nomera; do
-              sha=$(gh pr view "$n" --json headRefOid -q .headRefOid)
-              zapros="repos/$GH_REPO/actions/runs?head_sha=$sha&event=pull_request"
-              vsego=$(gh api "$zapros" -q '.total_count')
-              zhdut=$(gh api "$zapros" -q '.workflow_runs[] | select(.conclusion=="action_required") | .id')
-              for id in $zhdut; do gh api -X POST "repos/$GH_REPO/actions/runs/$id/approve" || true; done
-              { [ "${vsego:-0}" -gt 0 ] && [ -z "$zhdut" ]; } || ostalos=1
-            done
-            [ $ostalos -eq 0 ] && { echo "Проверки всех обновлённых заявок идут."; exit 0; }
+          : > "$RUNNER_TEMP/nomera"; : > "$RUNNER_TEMP/dirty"; : > "$RUNNER_TEMP/trevoga"
+          zapros='.[] | select(.isCrossRepository == false)
+                  | "\(.number) \(.headRefName) \(.mergeStateStatus) \([.labels[].name] | index("konflikt") != null)"'
+          gh pr list --state open --limit 100 --json number,headRefName,mergeStateStatus,isCrossRepository,labels -q "$zapros" > "$RUNNER_TEMP/vse"
+          # UNKNOWN — GitHub ещё не посчитал слияемость: запрос заявки запускает счёт, перепрашиваем до трёх раз.
+          for raz in 1 2 3; do
+            grep -q ' UNKNOWN ' "$RUNNER_TEMP/vse" || break
             sleep 10
+            while read -r n vetka st metka <&3; do
+              [ "$st" = UNKNOWN ] && st=$(gh pr view "$n" --json mergeStateStatus -q .mergeStateStatus)
+              echo "$n $vetka $st $metka"
+            done 3< "$RUNNER_TEMP/vse" > "$RUNNER_TEMP/vse2"; mv "$RUNNER_TEMP/vse2" "$RUNNER_TEMP/vse"
           done
-          echo "::warning::не у всех обновлённых заявок запустилась проверка за 2 мин"
+          cat "$RUNNER_TEMP/vse"
+          while read -r n vetka st metka <&3; do
+            case "$st" in
+              BEHIND) if gh pr update-branch "$n"; then echo "#$n обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"
+                      else echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty"; fi ;;
+              DIRTY) echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty" ;;
+              # strict в правилах main выключен — отставшая заявка у GitHub не BEHIND, а BLOCKED; красная от старого
+              # main висит навсегда (#2112: 3 дня, отстала на 140). Машинной заявке (ветка avto/*) с автослиянием,
+              # отставшей от main, с красной или отменённой проверкой — update-branch, проверки идут поверх свежего main.
+              # Не чаще раза в сутки (голова старше 24 ч): по-настоящему красная не гоняется каждый час. Ветки людей
+              # и красная opasnye-puti (ждёт метку человека) — мимо: освежение не должно слить то, что ждёт слова Сергея (#2227).
+              # Сбой машины на любой ветке (п.89, Р1127, 08.12.2026). Корень «#2308–#2320 сутки красные»: сборка упала
+              # «heap out of memory» (код 134), предел памяти в main подняли (d98e74432), но ветки людей сюда не брались —
+              # десять заявок с автослиянием висели на сбое, который уже починен. Теперь ветка человека освежается, если
+              # каждая красная проверка — сбой раннера (в отметках задания код 134/137/143, «shutdown signal», «lost
+              # communication») или сводная «не все задания зелёные», и хоть один сбой есть; красная по содержанию — мимо,
+              # как раньше. Сбой не вердикт — ждём не сутки, а 3 ч. Как в мире: повтор только на сбое инфраструктуры, не на
+              # красном тесте — retry «runner_system_failure» в GitLab CI (https://docs.gitlab.com/ci/yaml/#retrywhen).
+              BLOCKED)
+                vozrast=86400
+                # Машина проверок новее заявки (О2 п.4, 08.12.2026). Корень «#2478–#2484 сутки красные»: автоперевод краснел
+                # на reestr-vyklyuchateley, починка #2471 влилась через 2–15 мин после их проверки, а освежение — раз в сутки.
+                # Если scripts/ или .github/ в main изменились позже головы заявки — вердикт выносила старая машина,
+                # освежаем сразу; после update-branch голова новее, повтор — только при следующей правке машины.
+                # Реестр выключателей data/vyklyuchateli.json — тоже машина: #2485 правил только его, а scripts/ и .github/ не трогал.
+                # Как в мире: GitLab «Pipeline must succeed» с повтором при смене целевой ветки (merge trains:
+                # https://docs.gitlab.com/ci/pipelines/merge_trains/) — красная заявка перепроверяется на новом main.
+                # Ветки людей — тоже (О2 п.4, 08.12.2026): #2475 #2477 #2488 с автослиянием висели на reestr-vyklyuchateley,
+                # починенной #2500 через 20 мин после их проверки; правило «машина новее» было только для avto/*.
+                golova=$(gh pr view "$n" --json commits -q '.commits[-1].committedDate')
+                mashina=$(for p in scripts .github data/vyklyuchateli.json; do gh api "repos/$GH_REPO/commits?sha=main&path=$p&per_page=1" -q '.[0].commit.committer.date' 2>/dev/null || true; done | sort | tail -1)
+                if [[ -n "$mashina" && "$mashina" > "$golova" ]]; then vozrast=0
+                else case "$vetka" in avto/*) ;; *)
+                  sboy=true; byl=false
+                  ids=$(gh pr view "$n" --json statusCheckRollup -q '.statusCheckRollup[] | select(.name != "opasnye-puti")
+                    | select((.conclusion // .state) == "FAILURE" or (.conclusion // .state) == "CANCELLED")
+                    | "\((.conclusion // .state)) \((.detailsUrl // "") | capture("/job/(?<id>[0-9]+)")?.id // "-")"')
+                  while read -r itog id; do
+                    [ -n "$itog" ] || continue
+                    [ "$itog" = CANCELLED ] && { byl=true; continue; }
+                    a=$(gh api "repos/$GH_REPO/check-runs/$id/annotations" -q '.[] | select(.annotation_level == "failure") | .message' 2>/dev/null || true)
+                    if printf '%s' "$a" | grep -qE 'exit code (134|137|143)|shutdown signal|lost communication'; then byl=true
+                    elif printf '%s' "$a" | grep -q 'не все задания зелёные'; then :
+                    else sboy=false; fi
+                  done <<< "$ids"
+                  { [ "$sboy" = true ] && [ "$byl" = true ]; } || continue
+                  vozrast=10800 ;;
+                esac; fi
+                pozadi=$(gh api "repos/$GH_REPO/compare/main...$vetka" -q .behind_by 2>/dev/null || echo 0)
+                svedeniya=$(gh pr view "$n" --json autoMergeRequest,statusCheckRollup,commits -q '[(.autoMergeRequest != null),
+                  ([.statusCheckRollup[] | select(.name != "opasnye-puti") | (.conclusion // .state)] | map(select(. == "FAILURE" or . == "CANCELLED" or . == "ERROR")) | length > 0)
+                    and ([.statusCheckRollup[] | select(.name == "opasnye-puti" and (.conclusion // .state) == "FAILURE")] | length == 0),
+                  ((now - (.commits[-1].committedDate | fromdateiso8601)) > '"$vozrast"')] | map(tostring) | join(" ")')
+                if [ "$pozadi" -gt 0 ] && [ "$svedeniya" = "true true true" ]; then
+                  if gh pr update-branch "$n"; then echo "#$n: красная от старого main (позади $pozadi, ветка $vetka) — обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"
+                  else echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty"; fi
+                fi ;;
+              *) [ "$metka" = true ] && [ "$st" != UNKNOWN ] && { gh pr edit "$n" --remove-label konflikt || true; } ;;
+            esac
+          done 3< "$RUNNER_TEMP/vse"
+          [ -s "$RUNNER_TEMP/dirty" ] && echo "est=1" >> "$GITHUB_OUTPUT" || echo "Заявок с конфликтом нет."
+      # Р1035 пп.7+15: ключ приложения rc-konveyer — пуш, заявка и слияние от него запускают проверки без одобрения.
+      # Нет переменной RC_APP_CLIENT_ID — шаг спит, ключи как были (SLIYANIE_TOKEN, github.token).
+      - id: prilozhenie
+        if: steps.spisok.outputs.est == '1' && vars.RC_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RC_APP_KEY }}
+          # Токен только на эту папку и на пуш: слияние main в ветку может нести правки .github/workflows (zizmor github-app).
+          permission-contents: write
+          permission-workflows: write
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.spisok.outputs.est == '1'
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/public/
+          sparse-checkout-cone-mode: false
+          token: ${{ steps.prilozhenie.outputs.token || secrets.SLIYANIE_TOKEN || github.token }}
+      - name: soyuz — слить main в ветку, списки дописываются union
+        if: steps.spisok.outputs.est == '1'
+        run: |
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          gh label create konflikt --color d93f0b --description 'конфликт с main, машина не развела' 2>/dev/null || true
+          git fetch -q origin main
+          # Драйвер union — из .gitattributes main: у старой ветки строки ещё нет.
+          git show origin/main:.gitattributes > .git/info/attributes 2>/dev/null || true
+          while read -r n vetka metka <&3; do
+            git fetch -q origin "$vetka" && git checkout -q -B soyuz FETCH_HEAD || { echo "::warning::#$n: ветка $vetka не взялась"; continue; }
+            if git merge --no-edit -q origin/main -m "Слияние main в $vetka (vetki-svezhie: списки — union)"; then
+              if git push -q origin "HEAD:refs/heads/$vetka"; then
+                echo "#$n: конфликт разведён, ветка запушена"; echo "$n" >> "$RUNNER_TEMP/nomera"
+                [ "$metka" = true ] && gh pr edit "$n" --remove-label konflikt || true
+                continue
+              fi
+              faily="(слилось чисто, но пуш отказан — нужен ключ SLIYANIE_TOKEN)"
+            # Сбой git, не конфликт (п.89, 08.12.2026): MERGE_HEAD нет — слияние не началось. Корень четырёх красных
+            # прогонов 07–08.12 (47738146970, 47749459028, 47844696567, 47989294923): в частичной копии (blob:none) git
+            # докачивал файл, GitHub ответил «not our ref», а «git merge --abort» без MERGE_HEAD под bash -e ронял шаг —
+            # остальные заявки списка не брались, освежённые не одобрялись. Теперь: копию — к ветке, заявку — мимо без
+            # метки и комментария (конфликта нет), следующий прогон через час берёт её снова.
+            elif ! git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+              git reset -q --hard HEAD || true
+              echo "::warning::#$n: слияние не началось (сбой git, не конфликт) — повтор в следующем прогоне"
+              continue
+            else
+              faily=$(git diff --name-only --diff-filter=U | sed 's/^/- /')
+              git merge --abort
+            fi
+            echo "::warning::#$n: конфликт не разведён"; echo "$faily"
+            if [ "$metka" != true ]; then
+              gh pr comment "$n" --body "$(printf 'Конфликт с main машина не развела (vetki-svezhie, union — только для списков из .gitattributes). Файлы:\n%s\n\nРазбери: git merge origin/main в ветке, пуш.' "$faily")"
+              gh pr edit "$n" --add-label konflikt || true
+              printf '#%s %s/pull/%s (%s)\n%s\n' "$n" "$GITHUB_SERVER_URL/$GH_REPO" "$n" "$vetka" "$faily" >> "$RUNNER_TEMP/trevoga"
+            fi
+          done 3< "$RUNNER_TEMP/dirty"
+      # Тревога — тот же бот и чат, что у сторожа и выкладки (storozh.yml, deploy.yml). Нет секретов — спит строкой.
+      # !cancelled(): упал шаг выше — тревога о уже найденных конфликтах и одобрение освежённых заявок всё равно идут.
+      - name: тревога в Telegram — конфликт не разведён
+        if: ${{ !cancelled() && steps.spisok.outputs.est == '1' }}
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
+        run: |
+          [ -s "$RUNNER_TEMP/trevoga" ] || { echo "Новых неразведённых конфликтов нет."; exit 0; }
+          tekst="$(printf 'rc-site: заявки в конфликте с main, машина не развела — разобрать агенту:\n%s' "$(cat "$RUNNER_TEMP/trevoga")")"
+          { echo "### ❌ Заявки в конфликте"; echo; echo '```'; cat "$RUNNER_TEMP/trevoga"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_STOROZH_CHAT:-}" ]; then
+            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
+            exit 0
+          fi
+          kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
+              "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
+              --data-urlencode "text=${tekst}" || true)
+          echo "Telegram: код $kod"
+      - name: одобрить проверки обновлённых заявок
+        if: ${{ !cancelled() }}
+        run: |
+          nomera=$(sort -u "$RUNNER_TEMP/nomera")
+          [ -n "$nomera" ] || exit 0
+          # Одобрить проверки, которые встали в «ждёт одобрения» после пуша, — общая часть (Р1035 п.7).
+          # Скрипт — из main через API: рабочей копии нет, если были только update-branch без конфликтов.
+          bash <(gh api "repos/$GH_REPO/contents/scripts/odobrit-proverki.sh?ref=main" -H 'Accept: application/vnd.github.raw') $nomera

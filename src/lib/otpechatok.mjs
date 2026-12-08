@@ -1,5 +1,6 @@
 // Отпечаток русского текста у перевода (п. 44, docs/perevod-standart.md): видно, какой перевод устарел.
-// Файл строк (src/data/stroki.json, src/data/igry/stroki/*.json): { "_", "ru": { ключ: текст }, "<код>": { ключ: перевод } }.
+// Файл строк в прежнем общем виде (склеивает perevod-papki.mjs chitat(); на диске — файл на язык: src/data/stroki/<код>.json,
+// src/data/perevod/<код>/*.json, src/data/igry/stroki/[<код>/]*.json): { "_", "ru": { ключ: текст }, "<код>": { ключ: перевод } }.
 // Рядом с переводом — раздел _otpechatki: { "<код>": { ключ: отпечаток русской строки, с которой переводили } }.
 // Раздел отдельный: stroka() и igraNaYazyke() читают fayl[code][ключ] как раньше, переводы не меняют вид.
 // Только для машины перевода (Node); в сборку и в браузер не идёт, проверкой сборки не служит (Р627).
@@ -26,6 +27,18 @@ export function ustarevshie(fayl) {
       const prichina = !(kluch in fayl.ru) ? 'net-ru' : !byl ? 'net-otpechatka' : byl !== otpechatok(fayl.ru[kluch]) ? 'ru-izmenilsya' : null;
       if (prichina) out.push({ code, kluch, prichina });
     }
+  }
+  return out;
+}
+
+/** Готовность перевода дня (п. 147): { "<код>": "ГГГГ-ММ-ДД" } — языки, где переведена каждая русская строка
+ *  и ни одна не устарела; дата — сегодня, если язык писался в этот проход, иначе прежняя. */
+export function gotovnost(fayl, kody, segodnya, pisalis = new Set()) {
+  const staroe = new Set(ustarevshie(fayl).map((u) => u.code));
+  const out = {};
+  for (const code of kody) {
+    if (staroe.has(code) || !Object.keys(fayl.ru).every((k) => k in (fayl[code] ?? {}))) continue;
+    out[code] = pisalis.has(code) || !fayl._gotovo?.[code] ? segodnya : fayl._gotovo[code];
   }
   return out;
 }

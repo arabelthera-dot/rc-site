@@ -1,0 +1,35 @@
+// node --test scripts/perevod-potolok.test.mjs — потолок облака на весь перевод (п.89, Р1129, 08.12.2026).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mesta, POTOLOK, STATUSY } from './perevod-potolok.mjs';
+
+test('08.12 08:45: догон 10 + слияние 5 — слиянию остаётся 2, вместе не больше потолка', () => {
+  assert.equal(mesta(5, false, [{ dolg: true, oblako: 10 }]), 2);
+  assert.ok(10 + mesta(5, false, [{ dolg: true, oblako: 10 }]) <= POTOLOK);
+});
+
+test('пусто — сколько просили; задания сверх max-parallel не раздувают счёт', () => {
+  assert.equal(mesta(10, true, []), 10);
+  assert.equal(mesta(5, false, [{ dolg: false, oblako: 11 }]), 5); // 11 групп слияния, идут 5 → занято 5, свободно 7
+});
+
+test('нижние пределы: слияние — 1, догон — 5', () => {
+  const polno = [{ dolg: false, oblako: 5 }, { dolg: false, oblako: 5 }, { dolg: true, oblako: 10 }];
+  assert.equal(mesta(5, false, polno), 1);
+  assert.equal(mesta(10, true, polno), 5);
+});
+
+test('perevod.yml зовёт потолок в plan и даёт ему права actions: read', () => {
+  const yml = readFileSync(new URL('../.github/workflows/perevod.yml', import.meta.url), 'utf8');
+  assert.match(yml, /node scripts\/perevod-potolok\.mjs "\$OBLAKO" "\$DOLG"/);
+  const plan = yml.slice(yml.indexOf('\n  plan:'), yml.indexOf('\n  perevesti:'));
+  assert.match(plan, /^\s+actions: read/m);
+});
+
+test('08.12 11:10: прогон с ждущими заданиями GitHub числит queued — потолок смотрит и его', () => {
+  assert.deepEqual([...STATUSY].sort(), ['in_progress', 'queued']);
+  const kod = readFileSync(new URL('./perevod-potolok.mjs', import.meta.url), 'utf8');
+  assert.match(kod, /STATUSY\.flatMap/);
+  assert.doesNotMatch(kod, /runs\?status=in_progress/);
+});

@@ -27,7 +27,7 @@ proverka(s.sovpadeniya.length === 0, `main с исключениями зелё�
 const proba = (isk, hook = 'Гарри Каспаров сыграл с машиной.') => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zakon-'));
   fs.mkdirSync(path.join(root, 'data/reestry'), { recursive: true });
-  for (const f of fs.readdirSync('data/reestry')) if (f !== 'isklyucheniya.json') fs.copyFileSync(path.join('data/reestry', f), path.join(root, 'data/reestry', f));
+  for (const f of fs.readdirSync('data/reestry')) if (f !== 'isklyucheniya.json') fs.cpSync(path.join('data/reestry', f), path.join(root, 'data/reestry', f), { recursive: true }); // osnovaniya/ — папка
   fs.writeFileSync(path.join(root, 'data/reestry/isklyucheniya.json'), JSON.stringify(isk));
   fs.mkdirSync(path.join(root, 'src/content/days/proba'), { recursive: true });
   fs.writeFileSync(path.join(root, 'src/content/days/proba/01-01.json'), JSON.stringify({ key: '01-01', title: 'Проба', hook }));

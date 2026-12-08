@@ -2,6 +2,7 @@
 // Русский — без приставки адреса, прочие — /<code>/… . Язык с ready:false нигде не виден: ни пометок hreflang,
 // ни флага в переключателе — чтобы не было ссылок на несуществующие страницы.
 import fs from 'node:fs';
+import { PAPKA_DNYA, chitat } from './perevod-papki.mjs';
 import data from '../data/yazyki.json' with { type: 'json' };
 
 export const yazyki = data.yazyki;
@@ -31,27 +32,46 @@ export function yazyk(code) {
 }
 
 // Перевод дня (пп. 149, 150 очереди 2): у страницы дня язык есть, когда он готов (ready:true) и в файле строк дня
-// src/data/perevod/<музей>-<ММ-ДД>.json (scripts/perevod-dnya.mjs) есть его раздел; прочие страницы — по ready:true.
+// src/data/perevod/<код>/<музей>-<ММ-ДД>.json (scripts/perevod-dnya.mjs, папка на язык — perevod-papki.mjs) есть его раздел; прочие страницы — по ready:true.
 // Пока ни один язык, кроме русского, не готов — пусто: пометок и связей перевода нет, русский вывод прежний.
 const DEN_RE = /^muzei\/([^/]+)\/den\/(\d\d-\d\d)\/$/;
+// В кэше — только _gotovo и коды языков со строками, не сами строки (Р1127): иначе к концу сборки в памяти лежали бы
+// все файлы переводов и память росла бы с каждой переводной страницей.
 const perevody = new Map();
 function perevodDnya(museum, key) {
   const id = `${museum}-${key}`;
   if (!perevody.has(id)) {
-    const f = `src/data/perevod/${id}.json`;
-    perevody.set(id, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {});
+    const fayl = chitat(PAPKA_DNYA, id) ?? {};
+    const est = Object.keys(fayl).filter((k) => !k.startsWith('_') && Object.keys(fayl[k] ?? {}).length);
+    perevody.set(id, { _gotovo: fayl._gotovo, est: new Set(est) });
   }
   return perevody.get(id);
 }
 
+// Р928: музеи, у которых переведённый день строится своей страницей /<код>/muzei/<музей>/den/ММ-ДД/
+// (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — язык дня там есть, когда он прошёл машинную проверку (_gotovo),
+// независимо от ready:true всего сайта.
+export const MUZEI_S_PEREVODOM = ['iskusstvo', 'izobreteniya', 'ne-sdayutsya'];
+// О2, пункт 4 учёта (07.12.2026): музеи, чьи дни переводятся ночным долгом (scripts/perevod-dolg.mjs). «Не сдаются» —
+// половина пункта 4 (1209 страниц из 2418); с многоязычным шаблоном DenNeSdayutsya музей встал в MUZEI_S_PEREVODOM,
+// и список долга с ним совпал. Отдельным списком оставлен, чтобы переводы следующего музея копились до его шаблона.
+export const MUZEI_PEREVODA = [...MUZEI_S_PEREVODOM];
+// О2, пункт 4 учёта (08.12.2026): «январь на 40 языках» — изобретения и «не сдаются» (2418 страниц), без искусства (Р1077).
+// Долг перевода (scripts/perevod-dolg.mjs) берёт их дни раньше дней прочих музеев того же месяца.
+export const MUZEI_PUNKTA4 = ['izobreteniya', 'ne-sdayutsya'];
+
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {
+  const den = DEN_RE.exec(rest);
+  if (den && MUZEI_S_PEREVODOM.includes(den[1])) {
+    const gotovo = perevodDnya(den[1], den[2])._gotovo ?? {};
+    return yazyki.filter((y) => y.code !== poUmolchaniyu && y.code in gotovo);
+  }
   const drugie = gotovye.filter((y) => y.code !== poUmolchaniyu);
   if (!drugie.length) return [];
-  const den = DEN_RE.exec(rest);
   if (!den) return drugie;
-  const fayl = perevodDnya(den[1], den[2]);
-  return drugie.filter((y) => Object.keys(fayl[y.code] ?? {}).length);
+  const { est } = perevodDnya(den[1], den[2]);
+  return drugie.filter((y) => est.has(y.code));
 }
 
 /** Пометки hreflang: русский, языки перевода страницы и x-default (русский). Код языка — BCP 47 (yazyki.json). */
@@ -77,10 +97,23 @@ export function svyazPerevoda(pathname, base, site, type) {
 /** og:locale языка: поле locale из yazyki.json, иначе code_COUNTRY (ru → ru_RU). */
 export const ogLocale = (y) => y.locale ?? `${y.code}_${y.country}`;
 
-// Строки общего шаблона по языку (src/data/stroki.json); нет строки — русская (язык по умолчанию).
-import stroki from '../data/stroki.json' with { type: 'json' };
+/** Метки страны Open Graph (Р975 п.14): og:locale — язык страницы, og:locale:alternate — прочие языки, на которых
+ *  страница есть (те же, что в пометках hreflang — вывод hreflangi(); x-default не в счёт). */
+export function ogLocali(code, ssylki) {
+  const drugie = ssylki.map((l) => l.hreflang).filter((c) => c !== 'x-default' && c !== code);
+  return { locale: ogLocale(yazyk(code)), alternate: drugie.map((c) => ogLocale(yazyk(c))) };
+}
+
+// Строки общего шаблона по языку — файл на язык src/data/stroki/<код>.json (папка на язык, Р649). Нет строки у языка —
+// английская (запасной язык переводных страниц: оболочка не на русском, Р975 п.3), нет и её — русская (язык по умолчанию).
+// Русская страница берёт только русские строки — её вывод не меняется. Файл языка: { "_", "<код>": { ключ: текст } }.
+const PAPKA_STROK = 'src/data/stroki';
+const stroki = Object.assign({}, ...fs.readdirSync(PAPKA_STROK).filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(`${PAPKA_STROK}/${f}`, 'utf8'))));
+delete stroki._;
+const ZAPASNOY = 'en';
 export function stroka(code, key) {
-  return stroki[code]?.[key] ?? stroki[poUmolchaniyu][key];
+  return stroki[code]?.[key] ?? (code === poUmolchaniyu ? undefined : stroki[ZAPASNOY]?.[key]) ?? stroki[poUmolchaniyu][key];
 }
 
 /** Стрелка «вперёд» по ходу строки: в письме справа налево смотрит влево. */
@@ -95,4 +128,28 @@ export function chislo(code, n, key) {
   const formy = stroka(code, key);
   const kat = new Intl.PluralRules(code).select(n);
   return formy[kat] ?? formy.other;
+}
+
+/** CSS-строки кавычек всех языков (п.163): :lang(fr){quotes:"« " " »" "“" "”"} … — одно правило из поля kavychki. */
+export const kavychkiCss = () =>
+  yazyki.filter((y) => y.kavychki).map((y) => `:lang(${y.code}){quotes:${y.kavychki.map((k) => JSON.stringify(k)).join(' ')}}`).join('');
+
+/** Добавка в <head> страницы не на русском (п.148, п.163): свой шрифт письма (поле shrift) и кавычки по языку.
+ *  Русской странице — пусто: её вид и разметка не меняются. */
+export function golovaYazyka(y, base = '/') {
+  if (y.code === poUmolchaniyu) return '';
+  const shrift = y.shrift ? `<link rel="stylesheet" href="${sBase(base)}assets/fonts/noto/${y.shrift}.css" data-rc-shrift>` : '';
+  return `${shrift}<style data-rc-kavychki>${kavychkiCss()}</style>`;
+}
+
+/** Число записью языка (Intl.NumberFormat, без разбивки на разряды): у русского — как String(n),
+ *  у арабского — свои цифры, если их даёт правило языка. */
+export const chisloZapisyu = (code, n) => new Intl.NumberFormat(code, { useGrouping: false }).format(n);
+
+/** Строка key словаря с числом n (п. 143): {n} — число записью языка, второе место в скобках ({dney}, {zapisey}…) —
+ *  форма слова formyKey при n (chislo). Порядок слов задаёт строка языка, а не склейка «n + ' ' + слово» в шаблоне.
+ *  formyKey не дан — только число («День {n}»). */
+export function sChislom(code, key, n, formyKey) {
+  const s = stroka(code, key).replace('{n}', chisloZapisyu(code, n));
+  return formyKey ? s.replace(/\{[a-z]+\}/i, chislo(code, n, formyKey)) : s;
 }

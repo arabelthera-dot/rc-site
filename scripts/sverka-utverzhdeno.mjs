@@ -71,24 +71,37 @@ const zhakkar = (a, b) => { let o = 0; for (const x of a) if (b.has(x)) o++; ret
 //  — общие слова пары, которые в этом дне есть не больше чем у трёх фактов (имя героя дня не в счёт);
 //  — те же слова ещё раз, если слово стоит в заголовке (повтор утверждения, а не фона);
 //  — общие сочетания двух слов подряд, которых нет больше ни в одном факте музея («крюйт-камера», «11 мая 1829»).
-export const POROG = +arg('--porog', 29); // подобран на 01-02 (2–7, 6–11, 3–10) и 10 днях, проверенных глазами
+export const POROG = +arg('--porog', 29); // подобран на 01-02 (2–7, 6–11, 3–10) и 10 днях, проверенных глазами;
+// держится тестом на неизменном наборе размеченных пар: tests/sverka/porog-povtorov.test.mjs (Р1035 п.14)
 const toks = (t) => chistka(t).split(' ').filter((w) => w.length >= 4 || /^\d{2,}$/.test(w)).filter((w) => !STOP.has(w)).map(osnova);
 const pary2 = (t) => { const a = toks(t); const s = new Set(); for (let i = 0; i + 1 < a.length; i++) s.add(`${a[i]} ${a[i + 1]}`); return s; };
 const KORPUS = new Map(); // музей → { df, df2, N }
 const klyuch = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 const nePovtory = (utv) => new Set((utv.ne_povtory || []).map((x) => klyuch(...x.para.split('-').map(Number))));
+// Веса закреплены снимком (Р1015): иначе каждый новый утверждённый день сдвигает редкость слов, и уже утверждённый
+// день без единой правки краснеет (01-02, 03.12.2026). Снимок обновляется только руками:
+// node scripts/sverka-utverzhdeno.mjs --zamorozit-korpus <музей>. Как в мире — зафиксированный словарь idf (sklearn fit/transform).
+const SNIMOK = (m) => path.join(KOREN, `scripts/sverka/korpus-${m}.json`);
 export function korpus(muzey) {
   if (KORPUS.has(muzey)) return KORPUS.get(muzey);
-  const dir = path.join(KOREN, UTV(muzey));
-  const df = new Map(); const df2 = new Map(); let N = 0;
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
-    for (const fk of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).fakty) {
-      N++;
-      for (const x of slova(`${fk.zagolovok} ${fk.podrobnee}`)) df.set(x, (df.get(x) || 0) + 1);
-      for (const x of pary2(`${fk.zagolovok} ${fk.podrobnee}`)) df2.set(x, (df2.get(x) || 0) + 1);
-    }
+  if (fs.existsSync(SNIMOK(muzey)) && !process.argv.includes('--zamorozit-korpus')) {
+    const s = JSON.parse(fs.readFileSync(SNIMOK(muzey), 'utf8'));
+    KORPUS.set(muzey, { df: new Map(Object.entries(s.df)), df2: new Map(Object.entries(s.df2)), N: s.N }); return KORPUS.get(muzey);
   }
-  KORPUS.set(muzey, { df, df2, N }); return KORPUS.get(muzey);
+  const dir = path.join(KOREN, UTV(muzey));
+  const karty = fs.readdirSync(dir).filter((x) => x.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  KORPUS.set(muzey, korpusIz(karty)); return KORPUS.get(muzey);
+}
+// Веса по набору карточек — и для живых карточек музея, и для неизменного набора теста порога
+// (tests/sverka/porog-povtorov.test.mjs, Р1035 п.14).
+export function korpusIz(karty) {
+  const df = new Map(); const df2 = new Map(); let N = 0;
+  for (const k of karty) for (const fk of k.fakty) {
+    N++;
+    for (const x of slova(`${fk.zagolovok} ${fk.podrobnee}`)) df.set(x, (df.get(x) || 0) + 1);
+    for (const x of pary2(`${fk.zagolovok} ${fk.podrobnee}`)) df2.set(x, (df2.get(x) || 0) + 1);
+  }
+  return { df, df2, N };
 }
 // Герой дня (Р514): слова заголовка дня и имена людей («Виктор Слюсаренко», «мичман Слюсаренко» — имя из списка
 // ИМЕНА_ЛЮДЕЙ, за ним фамилия с заглавной) признаком повтора не считаются: у изобретений все факты — про одного
@@ -119,8 +132,7 @@ export function geroiDnya(zagolovokDnya, fakty) {
   for (const x of familii) out.add(x);
   return out;
 }
-export function povtory(muzey, fakty, porog = POROG, ne = new Set(), geroj = new Set()) {
-  const K = korpus(muzey);
+export function povtory(muzey, fakty, porog = POROG, ne = new Set(), geroj = new Set(), K = korpus(muzey)) {
   const ves1 = (x) => Math.log(K.N / Math.max(1, K.df.get(x) || 1));
   const tekst = (f) => `${f.zagolovok} ${f.podrobnee}`;
   const sl = fakty.map((f) => slova(tekst(f)));
@@ -274,6 +286,11 @@ export function proveritMuzey(muzey, dni = null) {
 }
 
 function glavnoe() {
+if (est('--zamorozit-korpus')) {
+  const m = arg('--zamorozit-korpus'); const { df, df2, N } = korpus(m);
+  fs.writeFileSync(SNIMOK(m), JSON.stringify({ N, df: Object.fromEntries(df), df2: Object.fromEntries(df2) }) + '\n');
+  console.log(`снимок весов ${m}: карточек ${N}, слов ${df.size} → ${path.relative(KOREN, SNIMOK(m))}`); return;
+}
 // ——— проба ———
 if (est('--proba')) {
   // Образец — карточка 01-02 до слияния повторов Р510 (15 фактов, повторы 2–7, 6–11, 3–10 в ней есть);

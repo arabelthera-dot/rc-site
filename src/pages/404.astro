@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { yazyki404, stranica } from '../lib/stranica-404.mjs';
+import { yazyk } from '../lib/yazyki.mjs';
 // Рабочие страницы (доска-документы, опись, контроль, составы на утверждение) живут вне витрины —
 // на rc-rabochee (переключение 18.10, мировой стандарт: внутреннее не на публичном сайте, noindex).
 // Старые ссылки на них приходят сюда и уходят туда по тому же пути. Список — служебные пути старого main.
@@ -11,6 +13,15 @@ const PREFIXES = ['doska/docs/', 'control/', 'review/', 'lab/', 'pult/', 'glazam
   'arhitektura-v2', 'competitors.html', 'control.html', 'daily-report.html', 'film.html', 'game-3d-jump.html',
   'glavnaya-proto-0810.html', 'handkerchief.html', 'map.html'];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Р975 п.2: сервер отдаёт эту страницу на любой несуществующий адрес, и под /<код>/… она была русской. Если первый
+// сегмент пути — язык со своей 404 (src/pages/[yazyk]/404.astro), страница заменяется ею целиком; nginx по префиксу
+// языка отдаёт ту сразу (deploy/nginx/README.md).
+// Р1141 п.2: до загрузки той страницы (и если она не загрузилась) язык виден сразу — строки всех языков встроены сюда:
+// lang, dir, заголовок окна, h1, пояснение, ссылка на главную; русские поиск и список музеев скрыты. Без JS — русская.
+const YAZYKI = Object.fromEntries(yazyki404().map((code) => {
+  const s = stranica(code).stroki;
+  return [code, { d: yazyk(code).dir, t: s['str.title'], h: s['str.h1'], p: s['str.tekst'], g: s['str.glavnaya'] }];
+}));
 // Б8 (Р84, 21.10): 404 — не тупик: поиск и все музеи (названия дословно title_ru).
 const museums = (await getCollection('museums')).map((m) => m.data).sort((a, b) => a.number - b.number);
 ---
@@ -20,15 +31,32 @@ const museums = (await getCollection('museums')).map((m) => m.data).sort((a, b) 
     if (PREFIXES.some(function (p) { return rest === p.replace(/\/$/, '') || rest.indexOf(p) === 0; }))
       location.replace(RABOCHEE + rest + location.search + location.hash);
   </script>
-  <header slot="header"><h1>Такой страницы нет</h1><p>Возможно, адрес устарел или в нём опечатка.</p></header>
-  <form action={`${base}poisk/`} method="get" role="search">
+  <style is:inline slot="head">.rc-404-yazyk [data-rc-404-ru]{display:none}.rc-404-yazyk:not(.rc-404-gotovo) #nf-h1,.rc-404-yazyk:not(.rc-404-gotovo) #nf-p,.rc-404-yazyk:not(.rc-404-gotovo) #nf-glavnaya{visibility:hidden}</style>
+  <script is:inline slot="head" define:vars={{ YAZYKI, base }}>
+    var kod = location.pathname.slice(base.length).split('/')[0], s = YAZYKI[kod];
+    if (s && location.pathname !== base + kod + '/404/') {
+      var kor = document.documentElement;
+      kor.lang = kod; kor.dir = s.d; kor.classList.add('rc-404-yazyk'); document.title = s.t;
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('nf-h1').textContent = s.h;
+        document.getElementById('nf-p').textContent = s.p;
+        var g = document.getElementById('nf-glavnaya'); g.textContent = s.g + (s.d === 'rtl' ? ' ←' : ' →'); g.hreflang = 'ru';
+        kor.classList.add('rc-404-gotovo');
+      });
+      fetch(base + kod + '/404/').then(function (r) { if (!r.ok) throw r; return r.text(); })
+        .then(function (t) { document.open(); document.write(t); document.close(); })
+        .catch(function () {});
+    }
+  </script>
+  <header slot="header"><h1 id="nf-h1">Такой страницы нет</h1><p id="nf-p">Возможно, адрес устарел или в нём опечатка.</p></header>
+  <form action={`${base}poisk/`} method="get" role="search" data-rc-404-ru>
     <label for="nf-q">Найти на сайте</label>
     <input id="nf-q" name="q" type="search" placeholder="Имя, изобретение, событие" />
     <button type="submit">Найти</button>
   </form>
-  <h2>Музеи «Русской цивилизации»</h2>
-  <ul>
+  <h2 data-rc-404-ru>Музеи «Русской цивилизации»</h2>
+  <ul data-rc-404-ru>
     {museums.map((m) => <li><a href={`${base}muzei/${m.slug}/`}>{m.title_ru}</a></li>)}
   </ul>
-  <p><a href={base}>На главную «Русской цивилизации» →</a></p>
+  <p><a id="nf-glavnaya" href={base}>На главную «Русской цивилизации» →</a></p>
 </Base>

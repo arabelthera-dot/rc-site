@@ -61,6 +61,8 @@ const celiJs = `
     })(window,document);
 `;
 export const POLITIKA_URL = '/politika-konfidencialnosti/';
+// Согласие — отдельный документ (156-ФЗ, с 01.09.2025; Р745 п.495), ссылка на плашке рядом с «Принять»
+export const SOGLASIE_URL = '/soglasie/';
 export const metrikaJs = `(function(w,d){
   var KEY="rc-cookie",ID=${METRIKA_ID},started=0;
   function get(){try{return w.localStorage.getItem(KEY)}catch(e){return null}}
@@ -92,24 +94,30 @@ export const metrikaJs = `(function(w,d){
         webvisor:false
     });
 ${celiJs}  }
-  function plashka(){
+  function plashka(srazu){
     if(d.querySelector(".rc-cookie"))return;
     var b=d.createElement("div");b.className="rc-cookie";b.setAttribute("role","region");b.setAttribute("aria-label","Согласие на cookie");
     // Р383: текст короче — на телефоне плашка одной полосой (~60 px), не пятая часть экрана; смысл и ссылка те же
     b.innerHTML='<p>Cookie и Яндекс Метрика: «Принять» — согласие на обработку этих данных '
-      +'(<a href="${POLITIKA_URL}">политика</a>).</p>'
+      +'(<a href="${SOGLASIE_URL}">согласие</a>, <a href="${POLITIKA_URL}">политика</a>).</p>'
       +'<div class="rc-cookie-b"><button type="button" class="da">Принять</button><button type="button" class="net" aria-label="Отказаться от cookie и Метрики">Нет</button></div>';
     // пока плашка видна, под ней резервируется место (html.rc-cookie-on, --rc-cookie-h): низ страницы и подвал не закрыты
     var h=d.documentElement;
     function fit(){h.style.setProperty("--rc-cookie-h",b.offsetHeight+"px")}
-    function hide(){b.remove();h.classList.remove("rc-cookie-on");h.style.removeProperty("--rc-cookie-h");w.removeEventListener("resize",fit)}
+    // Р928 п.8: плашка не закрывает плеер — запущенный ролик или аудио, ушедший низом под плашку, поднимается над ней
+    function nad(ev){var m=ev.target;if(!m||!/^(VIDEO|AUDIO)$/.test(m.tagName))return;var r=m.getBoundingClientRect(),z=w.innerHeight-b.offsetHeight-8;if(r.bottom>z&&r.top>0)w.scrollBy(0,Math.min(r.bottom-z,r.top))}
+    function hide(){b.remove();h.classList.remove("rc-cookie-on");h.style.removeProperty("--rc-cookie-h");w.removeEventListener("resize",fit);d.removeEventListener("play",nad,true)}
     b.querySelector(".da").onclick=function(){set("da");hide();metrika(true)};
     b.querySelector(".net").onclick=function(){set("net");hide()};
     // вид — файлом (rc-cookie.css), плашка показывается, когда стиль готов: без мигания голого текста
     var css="/assets/rc-cookie.css",l=d.querySelector('link[href="'+css+'"]');
-    function show(){d.body.appendChild(b);fit();h.classList.add("rc-cookie-on");w.addEventListener("resize",fit,{passive:true})}
-    if(l){show();return}
-    l=d.createElement("link");l.rel="stylesheet";l.href=css;l.onload=show;l.onerror=show;d.head.appendChild(l);
+    function show(){if(d.querySelector(".rc-cookie"))return;d.body.appendChild(b);fit();h.classList.add("rc-cookie-on");w.addEventListener("resize",fit,{passive:true});d.addEventListener("play",nad,true)}
+    // Р1018: на телефоне первый экран — обложка, заголовок и вступление; плашка ждёт, пока читатель их прокрутит
+    // (40% экрана), и встаёт внизу уже под прочитанным. Короткая страница и отзыв согласия — сразу.
+    function pora(){var y=w.innerHeight*.4;return srazu||!w.matchMedia("(max-width:480px)").matches||w.scrollY>=y||h.scrollHeight-w.innerHeight<y}
+    function zhdat(){if(pora())return show();function sc(){if(pora()){w.removeEventListener("scroll",sc);show()}}w.addEventListener("scroll",sc,{passive:true})}
+    if(l){zhdat();return}
+    l=d.createElement("link");l.rel="stylesheet";l.href=css;l.onload=zhdat;l.onerror=zhdat;d.head.appendChild(l);
   }
   function ready(f){d.readyState==="loading"?d.addEventListener("DOMContentLoaded",f,{once:true}):f()}
   // Отзыв согласия (страница политики): стереть выбор и cookie Метрики, выключить счётчик, снова спросить.
@@ -119,10 +127,10 @@ ${celiJs}  }
       try{w.localStorage.removeItem(KEY)}catch(e){}
       d.cookie.split(";").forEach(function(c){var n=c.split("=")[0].trim();if(n.indexOf("_ym")===0){
         var h=location.hostname;d.cookie=n+"=;path=/;max-age=0";d.cookie=n+"=;path=/;max-age=0;domain=."+h.replace(/^www\\./,"")}});
-      w["disableYaCounter"+ID]=true;plashka()});
+      w["disableYaCounter"+ID]=true;plashka(true)});
   });
   var v=get();
-  if(v==="da")metrika(false);else if(v!=="net")ready(plashka);
+  if(v==="da")metrika(false);else if(v!=="net")ready(function(){plashka()});
 })(window,document);
 `;
 const metrikaTail = `<!-- /Yandex.Metrika counter -->`;

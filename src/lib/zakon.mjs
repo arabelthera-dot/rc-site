@@ -32,6 +32,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import { cardFrames, fullFrames } from './podpisi.mjs';
 import { faktyIzUtverzhdeno } from './fakty-iz-utverzhdeno.mjs';
+import { rasskazIzUtverzhdeno } from './rasskaz-iz-utverzhdeno.mjs';
 
 const REESTRY = 'data/reestry';
 const DAYS = 'src/content/days';
@@ -96,7 +97,7 @@ export function teksty(root = '.') {
         else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) obhod(x, p ? `${p}.${k}` : k);
       };
       // Текст фактов дня с 02-01 приходит из копии утверждённого (Р686) — проверяется вместе с карточкой.
-      obhod(faktyIzUtverzhdeno(YAML.parse(fs.readFileSync(path.join(root, SHABLON, museum, f), 'utf8')), museum, f.slice(0, -5), root).syroe, '');
+      obhod(rasskazIzUtverzhdeno(faktyIzUtverzhdeno(YAML.parse(fs.readFileSync(path.join(root, SHABLON, museum, f), 'utf8')), museum, f.slice(0, -5), root).syroe, museum, f.slice(0, -5), root).syroe, '');
     }
   }
   for (const museum of ls(path.join(root, FULL))) {
@@ -148,6 +149,48 @@ export function sverkaReestrov(root = '.', opts = {}) {
   return sverkaTekstov(teksty(root), root, opts);
 }
 
+/**
+ * Адреса экстремистских материалов (≈2,3 тыс.) — один проход Ахо — Корасик (как grep -F) по всем текстам вместо
+ * includes каждого адреса в каждом из ~95 тыс. текстов (Р1129, замер 07.12: 30 с из 38 сверки).
+ * Находки те же: адрес → номера текстов по возрастанию, где он стоит подстрокой в t.niz.
+ */
+function adresaVTekstah(adresa, tx) {
+  const go = [new Map()], fail = [0], out = [[]];
+  adresa.forEach((a, k) => {
+    let u = 0;
+    for (let i = 0; i < a.length; i++) {
+      const c = a.charCodeAt(i);
+      let n = go[u].get(c);
+      if (n === undefined) { n = go.length; go.push(new Map()); fail.push(0); out.push([]); go[u].set(c, n); }
+      u = n;
+    }
+    out[u].push(k);
+  });
+  const q = [...go[0].values()];
+  for (let h = 0; h < q.length; h++) {
+    const u = q[h];
+    for (const [c, n] of go[u]) {
+      let f = fail[u];
+      while (f && !go[f].has(c)) f = fail[f];
+      fail[n] = go[f].get(c) ?? 0;
+      if (out[fail[n]].length) out[n] = out[n].concat(out[fail[n]]);
+      q.push(n);
+    }
+  }
+  const est = adresa.map(() => []);
+  tx.forEach((t, i) => {
+    const s = t.niz;
+    let u = 0;
+    for (let j = 0; j < s.length; j++) {
+      const c = s.charCodeAt(j);
+      while (u && !go[u].has(c)) u = fail[u];
+      u = go[u].get(c) ?? 0;
+      for (const k of out[u]) if (est[k].at(-1) !== i) est[k].push(i);
+    }
+  });
+  return new Map(adresa.map((a, k) => [a, est[k]]));
+}
+
 /** Е1 по любым текстам (сборка — все карточки и страницы, пост в каналы — его хуки): тот же разбор и те же исключения. */
 export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut = false } = {}) {
   const { isk, zhdut: zh } = isklyucheniya(root);
@@ -178,7 +221,42 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
   const slovar = [...new Set(tx.flatMap((t) => t.slova))].sort();
   const estPrefiks = (p) => prefiks(slovar, p);
   const vTekste = (t, w, flex) => (flex ? osnovy(w).some((o) => prefiks(t.slova, o)) : prefiks(t.slova, w) && t.slova.includes(w));
-  for (const s of [...sn, korotkie(root)]) {
+  // Обратный индекс (Р1129): слово словаря → номера текстов с ним. Перебираются не все ~95 тыс. текстов на каждый вариант,
+  // а только тексты с самым редким словом варианта; дальше — та же проверка vTekste и тот же порядок текстов, находки те же.
+  const poSlovu = new Map();
+  tx.forEach((t, i) => { for (const w of t.slova) { const a = poSlovu.get(w); if (a) a.push(i); else poSlovu.set(w, [i]); } });
+  const nakopleno = [0];
+  for (const w of slovar) nakopleno.push(nakopleno.at(-1) + poSlovu.get(w).length);
+  const otrezok = (p) => {
+    let lo = 0, hi = slovar.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (slovar[m] < p) lo = m + 1; else hi = m; }
+    let a = lo; hi = slovar.length;
+    while (a < hi) { const m = (a + hi) >> 1; if (slovar[m].startsWith(p)) a = m + 1; else hi = m; }
+    return [lo, a];
+  };
+  // Отрезки словаря, где лежит слово: точное — одно слово, со словоформой — все слова на каждую основу.
+  const otrezki = (w, flex) => {
+    if (!flex) { const i = otrezok(w)[0]; return slovar[i] === w ? [[i, i + 1]] : []; }
+    return osnovy(w).map(otrezok);
+  };
+  const metka = new Int32Array(tx.length);
+  let nomerMetki = 0;
+  const kandidaty = (slova) => {
+    let luchshie = null, ves = Infinity;
+    for (const [w, flex] of slova) {
+      const o = otrezki(w, flex);
+      const v = o.reduce((a, [lo, hi]) => a + nakopleno[hi] - nakopleno[lo], 0);
+      if (v < ves) { ves = v; luchshie = o; }
+    }
+    if (!luchshie) return tx.map((_, i) => i);
+    nomerMetki++;
+    const nomera = [];
+    for (const [lo, hi] of luchshie) for (let j = lo; j < hi; j++) for (const i of poSlovu.get(slovar[j])) if (metka[i] !== nomerMetki) { metka[i] = nomerMetki; nomera.push(i); }
+    return nomera.sort((a, b) => a - b);
+  };
+  const vseSnimki = [...sn, korotkie(root)];
+  const poAdresu = adresaVTekstah([...new Set(vseSnimki.flatMap((s) => (s.zapisi || []).flatMap((z) => (z.varianty || []).filter((v) => v.adres).map((v) => v.tekst))))], tx);
+  for (const s of vseSnimki) {
     const dney = s.data_snimka ? Math.floor((segodnya - new Date(s.data_snimka)) / 864e5) : Infinity;
     if (s.data_snimka !== null && dney > 14) starye.push(`${s.fayl}: снимок ${s.data_snimka || 'без даты'} — старше 14 дней`);
     for (const z of s.zapisi || []) {
@@ -188,7 +266,7 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
         const flex = (w) => v.slovoforma && w.length > 1;
         if (!words.every((w) => (flex(w) ? osnovy(w).some(estPrefiks) : estPrefiks(w)))) continue;
         const { re, syroy } = matcher(v);
-        for (const t of tx) {
+        for (const t of v.adres ? poAdresu.get(v.tekst).map((i) => tx[i]) : kandidaty(words.map((w) => [w, flex(w)])).map((i) => tx[i])) {
           if (v.adres ? !t.niz.includes(v.tekst) : !words.every((w) => vTekste(t, w, flex(w)))) continue;
           // Отчество — не фамилия: «Александра Ивановича» не «Александр Иванов» (01-02 Казарский, 01-30 Катюшкин, r565);
           // слово варианта, само похожее на отчество («юрьевич»), так не снимается.
@@ -215,7 +293,7 @@ export function sverkaTekstov(tx, root = '.', { segodnya = new Date(), bezZhdut 
         const reF = slovo(fam);
         const reI = slovo(im);
         const v = { tekst: `${fam} + ${im}` };
-        for (const t of tx) {
+        for (const t of kandidaty([[fam, true], [im, true]]).map((i) => tx[i])) {
           if (!vTekste(t, fam, true) || !vTekste(t, im, true) || bylo.has(`${t.gde}|${z.imya}`)) continue;
           const sl = t.norm.split(' ');
           const i = sl.findIndex((w, j) => reF.test(w) && !OTCHESTVO.test(w)
@@ -267,7 +345,13 @@ const godIz = (s) => [...String(s ?? '').matchAll(/(?<!\d)(1[0-9]\d\d|20\d\d)(?!
 /** Кадр XX века: год дня ≥ 1900 (первый год в поле year) или год ≥ 1900 в подписи. */
 export const vekXX = (godDnya, podpis) => (godIz(godDnya)[0] ?? 0) >= 1900 || godIz(podpis).some((g) => g >= 1900);
 
-export const vedomostOsnovaniy = (root = '.') => readJson(path.join(root, REESTRY, 'osnovaniya.json'), {});
+// Р783 (15.11): кроме общей ведомости — файл на день data/reestry/osnovaniya/<музей>--<ММ-ДД>.json той же формы;
+// параллельные дни пишут каждый в свой файл и не сталкиваются при слиянии.
+export const vedomostOsnovaniy = (root = '.') => {
+  const dir = path.join(root, REESTRY, 'osnovaniya');
+  return Object.assign({}, readJson(path.join(root, REESTRY, 'osnovaniya.json'), {}),
+    ...ls(dir).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(dir, f), {})));
+};
 
 /**
  * Е2 для одного кадра (сборка — все кадры, пост в каналы — его картинка). fr — кадр карточки (cardFrames: caption,
@@ -295,16 +379,20 @@ export const putKadra = (museum, src) => {
   return p.startsWith('muzei/') ? p : `muzei/${museum}/${p}`;
 };
 
-export function kadryXX(root = '.') {
+// den — { museum, key }: только кадры этого дня (tools/proverka-dnya.mjs, Р776); без den — все (сборка).
+export function kadryXX(root = '.', den = null) {
   const vedomost = vedomostOsnovaniy(root);
+  const svoy = (fr) => !den || (fr.museum === den.museum && fr.key === den.key);
   const gody = {};
   for (const museum of ls(path.join(root, DAYS)))
     for (const f of ls(path.join(root, DAYS, museum)).filter((x) => x.endsWith('.json')))
       gody[`${museum}/${f.slice(0, -5)}`] = readJson(path.join(root, DAYS, museum, f), {}).year;
   const kadry = [];
   const add = (k) => { if (k) kadry.push(k); };
-  for (const fr of cardFrames(root)) add(kadrXX(fr, 'карточка', gody[`${fr.museum}/${fr.key}`], vedomost));
-  for (const fr of fullFrames(root)) add(kadrXX(fr, 'полная страница', gody[`${fr.museum}/${fr.key}`], vedomost));
+  for (const fr of cardFrames(root).filter(svoy)) add(kadrXX(fr, 'карточка', gody[`${fr.museum}/${fr.key}`], vedomost));
+  for (const fr of fullFrames(root).filter(svoy)) add(kadrXX(fr, 'полная страница', gody[`${fr.museum}/${fr.key}`], vedomost));
   const bez = kadry.filter((k) => !k.osnovanie);
   return { vsego: kadry.length, bez, kadry };
 }
+// Строка ошибки кадра без основания — одна для сборки (src/integrations/zakon.mjs) и tools/proverka-dnya.mjs.
+export const bezOsnovaniya = (k) => `${k.museum}/${k.key} ${k.gde}: ${k.put} — нет основания показа`;

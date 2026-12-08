@@ -17,3 +17,17 @@ repos:
         args: ["--schemafile", "schemas/museums.schema.json"]
       - id: check-metaschema
         files: ^schemas/.*\.schema\.json$
+  # Ключи и пароли в коммите (п.502 плана, Р745, 10.11.2026): gitleaks смотрит только подготовленное к коммиту.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+  # Самоодобрение прогонов — только в общей части scripts/odobrit-proverki.sh (Р1035, пп.7+15 описи 05.12.2026):
+  # было пять копий в пяти процессах. Новая копия «actions/runs/…/approve» в процессе — красный хук.
+  - repo: local
+    hooks:
+      - id: odno-odobrenie
+        name: самоодобрение прогонов — только через scripts/odobrit-proverki.sh
+        language: pygrep
+        entry: 'actions/runs/[^ ]*/approve'
+        files: ^\.github/(workflows|actions)/

@@ -18,19 +18,22 @@ import DenAnketa from '../../../../components/den/DenAnketa.astro';
 import DenSlovar from '../../../../components/den/DenSlovar.astro';
 import DenIzobreteniya from '../../../../layouts/DenIzobreteniya.astro';
 import DenNeSdayutsya from '../../../../layouts/DenNeSdayutsya.astro';
+import DenIskusstvo from '../../../../layouts/DenIskusstvo.astro';
 import { kartochki } from '../../../../lib/dni-shablon.mjs';
+import { chernovikDnya, tolkoSsylki } from '../../../../lib/bolshie-dni.mjs';
 import { YEAR_KEYS, isDated, isReady, nearestReady, srcHtml } from '../../../../lib/kalendar';
 import { yazyk, razobratPut, stroka, strelkaVpered, strelkaNazad } from '../../../../lib/yazyki.mjs';
 import { zhurnal, zhurnalHtml } from '../../../../lib/redakciya.mjs';
 import { podvalDnyaHtml } from '../../../../lib/podval-dnya.mjs';
-import { titleVkladki } from '../../../../lib/title-vkladki.mjs';
+import { titleVkladki, titleIstorii } from '../../../../lib/title-vkladki.mjs';
+import { kartinaDnya } from '../../../../lib/kartiny.mjs';
 export async function getStaticPaths() {
   const museums = await getCollection('museums');
   const days = (await getCollection('days')).sort((a, b) => a.data.key.localeCompare(b.data.key));
   // Карточка шаблона с `adres: den` (Р286, src/lib/dni-shablon.mjs) — день рисует общий layout музея, не Base/DenAnketa.
   const shablony = kartochki().filter((k) => k.adres === 'den');
   // Музеи с общим шаблоном дня (r602) — тот же список, что SHABLONY_DNYA ниже (getStaticPaths не видит переменных страницы).
-  for (const k of shablony) if (!['izobreteniya', 'ne-sdayutsya'].includes(k.muzei)) throw new Error(`den: у музея ${k.muzei} нет шаблона дня`);
+  for (const k of shablony) if (!['izobreteniya', 'ne-sdayutsya', 'iskusstvo'].includes(k.muzei)) throw new Error(`den: у музея ${k.muzei} нет шаблона дня`);
   const full = days.map((d) => {
     const own = days.filter((x) => x.data.museum === d.data.museum);
     const i = own.indexOf(d);
@@ -53,28 +56,51 @@ export async function getStaticPaths() {
 }
 const { d, m, prev, next, keys, own, empty = false, shablon } = Astro.props;
 // Общий шаблон дня по музею (r602): карточка с `adres: den` рисуется им.
-const SHABLONY_DNYA = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya };
+const SHABLONY_DNYA = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya, iskusstvo: DenIskusstvo };
 const ShablonDnya = shablon && SHABLONY_DNYA[shablon.muzei];
+// Р798 п.4: ссылки на соседние дни у шаблонного дня — машиной из карточек соседей (руками в карточке устаревали:
+// «запись готовится», старый хук соседа). Название — из крошки соседа, хук — из его подводки, адрес — свой.
+const sosed = (x) => { if (!x) return undefined;
+  const k = kartochki().find((c) => c.muzei === shablon.muzei && c.key === x.key && c.adres === 'den');
+  const imya = (k?.kroshka ?? '').split(' · ').slice(1).join(' · ') || k?.lead?.h1 || x.title;
+  return { key: x.key, imya, hook: k?.lead?.hook ?? x.hook ?? '' }; };
+const navDnya = (sh) => { if (!sh) return sh;
+  const nazad = sosed(prev), vpered = sosed(next), u = (k) => `${import.meta.env.BASE_URL}muzei/${sh.muzei}/den/${k}/`;
+  const whenS = (k) => `${parseInt(k.slice(3))} ${['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][parseInt(k.slice(0, 2)) - 1]}`;
+  const kuda = (sh.kuda ?? []).flatMap((e) => { const s = /^Следующ/.test(e.lbl) ? vpered : /^Предыдущ/.test(e.lbl) ? nazad : null;
+    if (s === null) return [e]; if (!s) return [];
+    return [{ ...e, href: u(s.key), title: `${whenS(s.key)} — ${s.imya}`, hook: s.hook }]; });
+  const ch = sh.chrome ? { ...sh.chrome,
+    prev: nazad ? { href: u(nazad.key), title: `${whenS(nazad.key)} · ${nazad.imya}` } : undefined,
+    next: vpered ? { href: u(vpered.key), title: `${whenS(vpered.key)} · ${vpered.imya}` } : undefined } : sh.chrome;
+  return { ...sh, kuda, chrome: ch }; };
+const shablonNav = navDnya(shablon);
 const base = import.meta.env.BASE_URL;
 // «Поддержать проект» — на всех страницах (Р88, 21.10.2026, заменяет Р31); выключение — PUBLIC_PODDERZHKA=0.
 const podderzhka = import.meta.env.PUBLIC_PODDERZHKA !== '0';
-// Строки подвала — по языку страницы (Г20, src/data/stroki.json); русский вывод не меняется.
+// Строки подвала — по языку страницы (Г20, src/data/stroki/<код>.json); русский вывод не меняется.
 const lang = yazyk(razobratPut(Astro.url.pathname, base).code);
 const s = (key) => stroka(lang.code, key);
 const fs = await import('node:fs');
 const dated = JSON.parse(fs.readFileSync(`src/data/calendar-meta-${m.slug}.json`, 'utf8')).dated;
 // Подпись дня: у датированного музея — дата, у недатированного — номер записи «День N · месяц»
 // (ключ там не дата: у первопроходцев есть 12-32, 12-33); одно правило для шапки дня и стрелок соседей.
-// Месяцы и «День N · месяц» — из словаря языка (Г20, src/data/stroki.json).
+// Месяцы и «День N · месяц» — из словаря языка (Г20, src/data/stroki/<код>.json).
 const whenOf = (key: string) => { const mm = parseInt(key.slice(0, 2)), dd = parseInt(key.slice(3));
   return dated ? `${dd} ${s('mesyacyR')[mm - 1]}` : s('denMesyac').replace('{d}', String(dd)).replace('{m}', s('mesyacy')[mm - 1]); };
 const when = whenOf(d.key);
 // «День готовится» (Сергей 17.10): даты без карточки и карточки с одним названием (без хука и текста) —
 // строка-заглушка и ближайший готовый день музея вперёд по году; такие страницы не для поисковиков (noindex).
 const soon = empty || !isReady(d);
+// Черновик (Р937): в музее из tolko_bolshie (src/data/karta-sayta.json) готов только день с большой страницей;
+// остальные — noindex и вне карты, «Источник» — только ссылками, без заметок редакции (src/lib/bolshie-dni.mjs).
+const chernovik = !soon && chernovikDnya(m.slug, d);
+const zakryt = soon || chernovik;
 // Ежедневная привычка (Р289 п.1): «Завтра в музеях» и серия — только у готового дня и при включённом флаге.
 const privychka = !soon && privychkaOn() ? blokZavtra(base, d.key) : '';
 const near = soon ? nearestReady(own, d.key) : undefined;
+// Карточка картины дня (Р968 п.2, src/data/kartiny) — id в разметке статьи; видимый текст пока из карточки дня.
+const kartinaId = kartinaDnya(m.slug, d.key)?.id;
 // «Проверено: дата» и журнал исправлений (Е5) — из истории git карточки, не из её полей (схема заморожена).
 const zh = soon ? undefined : zhurnal(m.slug, d.key);
 const title = empty ? 'День готовится' : d.title;
@@ -83,6 +109,10 @@ const stranicaUrl = new URL(Astro.url.pathname, Astro.site).href;
 const podvalDnya = podvalDnyaHtml({ base, title, url: stranicaUrl, code: lang.code });
 // Дата в <title> и карточке пересылки: «17 октября 1944: …» (п.2 очереди 1, 17.10).
 const dateTitle = d.year ? (dated ? `${when} ${d.year}` : `${when} · ${d.year}`) : when;
+// Р975 п.12: у дня старого формата искусства и изобретений с хуком — «4 января в истории России: <хук>», как у шаблона
+// (src/layouts/DenIskusstvo.astro); og:title прежний. Условной даты (data_uslovnaya) у карточки days нет — дата дня настоящая.
+const titleDnya = !soon && dated && d.hook && ['iskusstvo', 'izobreteniya'].includes(m.slug)
+  ? titleIstorii(s('denVIstorii').replace('{d}', when), d.hook) : titleVkladki(`${dateTitle}: ${title}`, m.title_ru);
 const museumUrl = `${base}muzei/${m.slug}/`;
 const cal = `${museumUrl}calendar/`;
 const dayUrl = (k: string) => `${museumUrl}den/${k}/`;
@@ -138,13 +168,13 @@ const ownCssFile = fs.existsSync(`public/muzei/${m.slug}`) ? fs.readdirSync(`pub
 const fontCss = faceCss([...new Set([...denFamilies(m.slug, ownCssFile ? fs.readFileSync(`public/muzei/${m.slug}/${ownCssFile}`, 'utf8') : ''), 'Playfair Display'])], base);
 const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, page: `странице «${title}»`})};`;
 ---
-{shablon ? <ShablonDnya d={shablon} museum={m} /> : d.body ? <DenAnketa d={d} /> : (
-<Base ownStyle title={titleVkladki(`${dateTitle}: ${title}`, m.title_ru)} ogTitle={`${dateTitle}: ${title}`}
+{shablon ? <ShablonDnya d={shablonNav} museum={m} /> : d.body ? <DenAnketa d={d} /> : (
+<Base ownStyle title={titleDnya} ogTitle={`${dateTitle}: ${title}`}
   description={d.hook ?? `${title} — ${m.title_ru}`} museum={m.slug}
   image={ogCover?.src ?? ogCard} imageAlt={ogCover?.caption ?? (ogCard && `${dateTitle}: ${title} — ${m.title_ru}`)} type="article"
-  museumTitle={m.title_ru} here={when} noindex={soon} schema={soon ? 'page' : undefined}
+  museumTitle={m.title_ru} here={when} noindex={zakryt} schema={zakryt ? 'page' : undefined}
   about={soon ? undefined : d.title} modified={zh?.modified} published={zh?.published} temporal={!soon && d.year != null && d.year !== '' ? String(d.year) : undefined}
-  den={soon ? undefined : { key: d.key, year: d.year, images: d.images, dated }}>
+  den={soon ? undefined : { key: d.key, year: d.year, images: d.images, dated, video: d.video }}>
   <Fragment slot="head">
     {privychka && <><InlineCss file="rc-privychka.css" /><script is:inline defer src={`${base}assets/rc-privychka.js`}></script></>}
     {fontCss && <style data-rc-fonts set:html={fontCss} />}
@@ -159,7 +189,7 @@ const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, pa
     {m.slogan_ru && <div class="museum-slog">{m.slogan_ru}</div>}
   </header>
 
-  <article class="dp">
+  <article class="dp" data-kartina={kartinaId}>
     {cover && (
       <figure class="hero-scene">
         <a href={cover.src} target="_blank" rel="noopener" aria-label="Открыть картинку целиком"><img src={cover.src} alt={alt(cover)} aria-describedby={opis(cover)} /></a>
@@ -232,7 +262,9 @@ const support = `window.MUSEUM_SUPPORT=${JSON.stringify({ museum: m.title_ru, pa
     {d.source && (
       <section class="block" id="istochnik">
         <h2>Источник</h2>
-        <p set:html={srcHtml(d.source)} />
+        {chernovik
+          ? <p>{tolkoSsylki(d.source).map((u, i) => <>{i > 0 && ', '}<a href={u} rel="noopener">{new URL(u).hostname.replace(/^www\./, '')}</a></>)}</p>
+          : <p set:html={srcHtml(d.source)} />}
       </section>
     )}
     <DenSlovar ids={d.slovar} />

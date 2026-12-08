@@ -1,10 +1,12 @@
 // IndexNow после выкладки (Е6, Р47; «да» Сергея 20.10.2026): сообщить Яндексу и Bing адреса открытых волн карты сайта.
 // Кабинет не нужен: ключ — src/data/karta-sayta.json (indexnow), файл ключа — public/<ключ>.txt на сайте.
-// Что отправляем: волну 1 целиком (push и ручной запуск) и все адреса открытых волн с lastmod за последние сутки;
-// ночная пересборка (--tolko-svezhie) — только изменившиеся за сутки, чтобы не слать одно и то же каждую ночь.
+// Что отправляем: все адреса открытых волн с lastmod за последние сутки (lastmod — дата правки карточки, не сборки);
+// ручной запуск без --tolko-svezhie — ещё и волну 1 целиком. Выкладка и ночь идут с --tolko-svezhie (Р975 п.11):
+// не слать 111 неизменных адресов на каждое слияние. В deploy.yml задача ждёт, пока сервер заберёт сборку (zhivoy).
 // Список берётся с живого сайта (sitemap-index.xml) — то, что поисковик увидит сам.
 // Сеть или ответ с ошибкой — предупреждение и код 0: выкладку не роняем. Коды ответов — в лог и в сводку задачи.
 // Запуск: node scripts/indexnow.mjs [--tolko-svezhie] [--sayt https://russian-civilization.ru/] [--suho]
+// --suho — печатает тело запроса (JSON) и ничего не шлёт.
 import fs from 'node:fs';
 
 const argv = process.argv.slice(2);
@@ -29,8 +31,9 @@ try {
       if ((volna1 && !argv.includes('--tolko-svezhie')) || (u.lastmod && new Date(u.lastmod).getTime() >= svezhee)) spisok.add(u.loc);
   }
   svodka(`IndexNow: адресов ${spisok.size}`);
-  if (!spisok.size || argv.includes('--suho')) process.exit(0);
+  if (!spisok.size) process.exit(0);
   const telo = JSON.stringify({ host: new URL(SAYT).host, key: KLYUCH, keyLocation: `${SAYT}${KLYUCH}.txt`, urlList: [...spisok].slice(0, 10000) });
+  if (argv.includes('--suho')) { console.log(telo); process.exit(0); }
   for (const adres of ADRESA) {
     try {
       const r = await fetch(adres, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: telo, signal: AbortSignal.timeout(30000) });

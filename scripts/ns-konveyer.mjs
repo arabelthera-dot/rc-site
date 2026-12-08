@@ -22,8 +22,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import YAML from 'yaml';
 import { rolikIzReestra } from './karkas/ne-sdayutsya.mjs';
 import { chitat, zapisatVypusk } from './reestr-rolikov.mjs';
-import { failPublic } from '../src/lib/den-obshchee.mjs';
+import { failPublic, zaVremya } from '../src/lib/den-obshchee.mjs';
 import { proveritDen } from './ns-zamki.mjs';
+import { rolikEst, MANIFEST } from './hranilishche-rolikov.mjs';
 
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const VYHOD = path.join(KOREN, 'src/content/dni-shablon/ne-sdayutsya');
@@ -66,8 +67,8 @@ const ffprobeSec = (f) => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entr
 const obsozhka = (mp4, jpg) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', '1', '-i', mp4, '-frames:v', '1', '-q:v', '3', jpg]);
 
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}`;
-const dlit = (t) => { const m = Math.floor(Math.round(t) / 60), c = Math.round(t) % 60;
-  return [m ? `${m} ${m % 10 === 1 && m % 100 !== 11 ? 'минута' : [2, 3, 4].includes(m % 10) && ![12, 13, 14].includes(m % 100) ? 'минуты' : 'минут'}` : '', c ? sekund(c).replace(/секунду$/, 'секунда') : ''].filter(Boolean).join(' '); };
+// Подпись «Весь зал за …» — общая со страницей (Р830): винительный падеж, src/lib/den-obshchee.mjs zaVremya.
+const dlit = zaVremya;
 
 // Шаг 0: аудиогид из облака в public/ и карточку. Возвращает причину отказа или null.
 function gidIzOblaka(key, fail) {
@@ -96,7 +97,7 @@ function gidIzOblaka(key, fail) {
       lead: ag.lead,
       stops: ag.stops.map((s, i) => ({ t: Math.round(zamer.abzacy[i].start), mark: mmss(zamer.abzacy[i].start), title: s.title ?? s })),
       transcript: ag.transcript,
-      note: 'Озвучено синтезом речи — временно, до записи голосом автора музея.',
+      note: 'Озвучено синтезом речи.',
     };
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   const items = doc.contents.items;
@@ -116,7 +117,7 @@ function gidIzOblaka(key, fail) {
 // Шаг 1: ролик из облака в public/ и реестр. Возвращает причину отказа или null.
 function rolikVReestr(key, karta, dd, mes) {
   const reestr = chitat(PUB);
-  const id = idRolika(dd, mes), hook = kartochkaDnya(key).hook ?? '';
+  const id = idRolika(dd, mes);
   const est = Object.keys(reestr.releases).find((k) => k.startsWith(`nesdayutsya/${dd}${MES_KL[mes]}-`));
   const run = artefakty(id);
   // Выпуск уже в реестре — перекачиваем, только если в облаке ролик новее (сценарий поправили и пересобрали, r533).
@@ -141,8 +142,7 @@ function rolikVReestr(key, karta, dd, mes) {
   const fail = (suf, w, h, x) => ({ file: `${vypusk}/day-${imya}${suf}.mp4`, local: `${VIDEO}/day-${imya}${suf}.mp4`, v, w, h, sec: x.sec, mb: x.mb });
   zapisatVypusk(PUB, vypusk, {
     title: `История в ${sekund(Math.round(fajly['16x9'].sec))}`,
-    intro: hook,
-    note: `Ролик собран в облаке rc-rolik (render.yml, прогон ${run}) из сценария days/${id}.json и кадров дня. Закадровый текст озвучен синтезом речи.`,
+    note: `Закадровый текст озвучен синтезом речи.`,
     horizontal: fail('', 1920, 1080, fajly['16x9']),
     vertical: fail('-9x16', 1080, 1920, fajly['9x16']),
     poster: { file: `${vypusk}/day-${imya}-poster.jpg`, local: `${VIDEO}/day-${imya}-poster.jpg`, v },
@@ -190,7 +190,7 @@ function sverka(key, fail, dd, mes) {
   else if (!fs.existsSync(path.join(KOREN, failPublic('ne-sdayutsya', ag)))) net.push(`аудиогид: нет файла ${ag}`);
   const v = k.video?.mp4?.split('?')[0];
   if (!v) net.push('ролик: нет блока video');
-  else for (const f of [v, v.replace(/\.mp4$/, '-9x16.mp4')]) if (!fs.existsSync(path.join(KOREN, failPublic('ne-sdayutsya', f)))) net.push(`ролик: нет файла ${f}`);
+  else for (const f of [v, v.replace(/\.mp4$/, '-9x16.mp4')]) if (!rolikEst(failPublic('ne-sdayutsya', f), { pub: path.join(KOREN, 'public'), manifest: path.join(KOREN, MANIFEST) })) net.push(`ролик: нет файла ${f}`);
   const id = idRolika(dd, mes);
   if (!(id in scenarii)) {
     try { scenarii[id] = JSON.parse(gh('api', `repos/${ROLIK}/contents/days/${id}.json`, '-H', 'Accept: application/vnd.github.raw')); }

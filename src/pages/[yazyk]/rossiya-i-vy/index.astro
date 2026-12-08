@@ -1,0 +1,46 @@
+---
+// Р975 п.16: «Россия и ваша страна» — /<код>/rossiya-i-vy/, январь. Дни, у которых в поле strany есть страна языка
+// (src/data/yazyk-strany.json); карточка — дата, музей, заголовок и хук дня, «почему ваша страна» — предложение факта дня,
+// ссылка на день. Всё собирает src/lib/rossiya-i-vy.mjs; строки — машинный перевод (scripts/rossiya-i-vy.mjs), нет перевода
+// на язык — английский с lang="en". Страница только у языка с днями; русской нет — оттого Base без hreflang и без
+// ссылки на русский оригинал (bezOriginala). Вид — карточки узла даты (public/assets/rc-etot-den.css), как у /tema/.
+// Как в мире: Culture.pl «Traces of Polish Culture in Brazil» (ссылка — в scripts/rossiya-i-vy.mjs; в странице внешний домен ловит storozh-ssylok).
+import Base from '../../../layouts/Base.astro';
+import InlineCss from '../../../components/InlineCss.astro';
+import { yazyki, poUmolchaniyu, putNaYazyke } from '../../../lib/yazyki.mjs';
+import { adresDnya } from '../../../lib/etot-den.mjs';
+import { dni, stranica } from '../../../lib/rossiya-i-vy.mjs';
+
+export function getStaticPaths() {
+  const vse = dni();
+  return yazyki.filter((y) => y.code !== poUmolchaniyu).flatMap((y) => {
+    const s = stranica(y.code, vse);
+    return s ? [{ params: { yazyk: y.code }, props: s }] : [];
+  });
+}
+const { stroki, kartochki } = Astro.props;
+const { yazyk } = Astro.params;
+const base = import.meta.env.BASE_URL;
+// lang — только у строки не на языке страницы (пришла запасной английской).
+const l = (s: { yazyk: string }) => (s.yazyk === yazyk ? undefined : s.yazyk);
+const ssylka = (k: any) => (k.yazykDnya === poUmolchaniyu ? adresDnya(base, k.muzei, k.key) : putNaYazyke(`muzei/${k.muzei}/den/${k.key}/`, yazyk, base));
+---
+<Base title={stroki['str.title'].t} description={stroki['str.lead'].t} schema="page" bezOriginala>
+  <Fragment slot="head"><InlineCss file="rc-etot-den.css" /></Fragment>
+  <header slot="header"><h1 lang={l(stroki['str.title'])}>{stroki['str.title'].t}</h1></header>
+  <div class="rc-uzel">
+    <p class="rc-uzel-lead" lang={l(stroki['str.lead'])}>{stroki['str.lead'].t}</p>
+    <ul class="rc-uzel-list">
+      {kartochki.map((k: any) => (
+        <li><a class="rc-uzel-card" href={ssylka(k)} hreflang={k.yazykDnya}>
+          <span class="rc-uzel-body">
+            <span class="rc-uzel-muzey"><span lang={l(k.muzej)}>{k.muzej.t}</span> · {k.data}</span>
+            <span class="rc-uzel-title" lang={l(k.h1z)}>{k.h1z.t}</span>
+            <span class="rc-uzel-hook" lang={l(k.hookz)}>{k.hookz.t}</span>
+            <span class="rc-uzel-hook"><strong lang={l(stroki['str.pochemu'])}>{stroki['str.pochemu'].t}:</strong> <span lang={l(k.pochemuz)}>{k.pochemuz.t}</span></span>
+            <span class="rc-uzel-hook" lang={l(stroki['str.chitat'])}>{stroki['str.chitat'].t} →</span>
+          </span>
+        </a></li>))}
+    </ul>
+  </div>
+</Base>
