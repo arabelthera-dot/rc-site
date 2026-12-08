@@ -92,7 +92,9 @@
     var box = document.createElement('div');
     box.className = 'rc-sub';
     box.innerHTML = '<a href="https://t.me/russian_civilization_ru" target="_blank" rel="noopener">'
-      + '<span aria-hidden="true">✈</span>Подписаться в Telegram</a>';
+      + '<span aria-hidden="true">✈</span></a>';
+    /* подпись — на языке страницы (data-rc-podpiska полосы, src/lib/sitebar.mjs); textContent — без разметки из строки */
+    box.firstChild.appendChild(document.createTextNode(bar.getAttribute('data-rc-podpiska') || 'Подписаться в Telegram'));
     var foot = document.querySelector('footer');
     if(after && after.parentNode) after.parentNode.insertBefore(box, after.nextSibling);
     else if(foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
