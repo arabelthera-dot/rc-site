@@ -94,11 +94,17 @@ const znacheniya = () => {
 // 10:11 переменная, 11:17 слияние), и всё это время краснели чужие заявки (автоперевод #2463, О2 п.4). Расхождение
 // «настройки ↔ реестр» красное только вне заявки и в заявке, что сама меняет реестр или процессы; прочим — предупреждение.
 // В заявке HEAD — слияние с main (actions/checkout, fetch-depth 0), HEAD^1 — main, разница — файлы заявки.
-export const zayavkaProVyklyuchateli = () => {
+// О2 п.4, 08.12.2026: «меняет процессы» — мало: RC_RUNNER_SBORKA заведена в 12:42 до слияния #2486, и красными стали все
+// заявки, что трогают любой процесс (перевод #2475, #2477, освежение #2488, #2499). С именем переменной красное только у заявки,
+// в чьих строках реестра или процессов это имя есть; без имени — как раньше, по файлам.
+export const zayavkaProVyklyuchateli = (imya) => {
   if (process.env.GITHUB_EVENT_NAME !== 'pull_request') return true;
   try {
     const f = execFileSync('git', ['diff', '--name-only', 'HEAD^1', 'HEAD'], { cwd: KOREN, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    return f.split('\n').some((x) => x === REESTR || x.startsWith('.github/workflows/'));
+    const svoi = f.split('\n').filter((x) => x === REESTR || x.startsWith('.github/workflows/'));
+    if (!imya || !svoi.length) return svoi.length > 0;
+    const d = execFileSync('git', ['diff', '-U0', 'HEAD^1', 'HEAD', '--', ...svoi], { cwd: KOREN, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return d.split('\n').some((s) => /^[+-](?![+-])/.test(s) && new RegExp(`\\b${imya}\\b`).test(s));
   } catch { return true; }
 };
 
@@ -138,10 +144,9 @@ export const sverka = (segodnya = new Date().toISOString().slice(0, 10)) => {
   }
   const z = znacheniya();
   if (z) {
-    const svoya = zayavkaProVyklyuchateli();
     for (const [v, val] of Object.entries(z)) {
       const p = pm.get(v);
-      if (!p && svoya) krasnye.push(`переменная ${v} задана в настройках репозитория, а в ${REESTR} её нет`);
+      if (!p && zayavkaProVyklyuchateli(v)) krasnye.push(`переменная ${v} задана в настройках репозитория, а в ${REESTR} её нет`);
       else if (!p) svodka.push(`переменная ${v} задана в настройках репозитория, а в ${REESTR} её нет — дело заявки, что её вводит; эту не держит`);
       else if (p.znachenie !== val) svodka.push(`${v}: в настройках ${JSON.stringify(val)}, в реестре ${JSON.stringify(p.znachenie)} — поправить реестр`);
     }
