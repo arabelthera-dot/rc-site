@@ -21,13 +21,20 @@ export const MIN_DOLG = 5;
 // прогон только что встал в очередь, и ему оставлены его места целиком. Откат — убрать idut (снова по max-parallel).
 export const STATUSY = ['in_progress', 'queued'];
 
-export const zanyatoUProgona = (p, mestaDolg = 10) => {
+// Догон января — первым на места (r1149-p4, 08.12.2026): догон 48122516844 (17:47) взял 5 облачных мест, 4 его группы ждут,
+// а прогон по слиянию видел у него занятыми только 5 идущих и брал свои места поверх — ждущие группы догона уступали
+// искусству. Теперь прогону по слиянию догон занят целиком (его места до mestaDolg), и слиянию при занятом догоне мест меньше
+// 5 — карточки уходят в долг, где январь первым (scripts/perevod-dolg.mjs). Догон считает чужое по-прежнему — что идёт.
+// Как в мире — классы приоритета: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/
+// Откат — убрать условие !dlyaDolga && p.dolg.
+export const zanyatoUProgona = (p, mestaDolg = 10, dlyaDolga = true) => {
   const mesto = Math.min(p.oblako, p.dolg ? mestaDolg : 5);
+  if (!dlyaDolga && p.dolg) return mesto;
   return p.idut > 0 ? Math.min(p.idut, mesto) : mesto;
 };
 
 export const mesta = (hochet, dolg, prochie, mestaDolg = 10) => {
-  const zanyato = prochie.reduce((s, p) => s + zanyatoUProgona(p, mestaDolg), 0);
+  const zanyato = prochie.reduce((s, p) => s + zanyatoUProgona(p, mestaDolg, dolg), 0);
   return Math.min(hochet, Math.max(dolg ? MIN_DOLG : 1, POTOLOK - zanyato));
 };
 

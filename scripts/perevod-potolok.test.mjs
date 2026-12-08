@@ -55,8 +55,21 @@ test('08.12 17:47: четыре прогона по 1 идущему задан�
     { dolg: true, oblako: 9, idut: 1 }, { dolg: false, oblako: 10, idut: 1 },
   ];
   assert.equal(mesta(10, true, polzut), 8);
-  assert.equal(mesta(5, false, polzut), 5);
+  assert.equal(mesta(5, false, polzut.filter((p) => !p.dolg)), 5);
   assert.equal(zanyatoUProgona({ dolg: true, oblako: 11, idut: 0 }), 10);
   assert.equal(zanyatoUProgona({ dolg: false, oblako: 11 }), 5);
   assert.equal(zanyatoUProgona({ dolg: true, oblako: 11, idut: 10 }), 10);
+});
+
+// Догон января — первым на места (r1149-p4, 08.12.2026): 19:2x догон 48122516844 — 5 облачных идут, 4 группы ждут.
+test('08.12 19:2x: слиянию догон занят целиком — мест меньше 5, в долг; догону слияния — только идущие', () => {
+  const sejchas = [
+    { dolg: true, oblako: 9, idut: 5 },
+    { dolg: false, oblako: 7, idut: 1 }, { dolg: false, oblako: 7, idut: 1 }, { dolg: false, oblako: 4, idut: 1 },
+  ];
+  assert.equal(zanyatoUProgona(sejchas[0], 10, false), 9);
+  assert.equal(zanyatoUProgona(sejchas[0], 10, true), 5);
+  assert.ok(mesta(5, false, sejchas) < 5);
+  assert.equal(mesta(10, true, sejchas.slice(1)), 9);
+  assert.equal(mesta(5, false, sejchas.slice(1)), 5); // догона нет — слияние переводит само, искусство не стоит
 });
