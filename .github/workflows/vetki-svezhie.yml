@@ -91,7 +91,16 @@ jobs:
               # красном тесте — retry «runner_system_failure» в GitLab CI (https://docs.gitlab.com/ci/yaml/#retrywhen).
               BLOCKED)
                 vozrast=86400
-                case "$vetka" in avto/*) ;; *)
+                # Машина проверок новее заявки (О2 п.4, 08.12.2026). Корень «#2478–#2484 сутки красные»: автоперевод краснел
+                # на reestr-vyklyuchateley, починка #2471 влилась через 2–15 мин после их проверки, а освежение — раз в сутки.
+                # Если scripts/ или .github/ в main изменились позже головы заявки — вердикт выносила старая машина,
+                # освежаем сразу; после update-branch голова новее, повтор — только при следующей правке машины.
+                # Как в мире: GitLab «Pipeline must succeed» с повтором при смене целевой ветки (merge trains:
+                # https://docs.gitlab.com/ci/pipelines/merge_trains/) — красная заявка перепроверяется на новом main.
+                case "$vetka" in avto/*)
+                  golova=$(gh pr view "$n" --json commits -q '.commits[-1].committedDate')
+                  mashina=$(for p in scripts .github; do gh api "repos/$GH_REPO/commits?sha=main&path=$p&per_page=1" -q '.[0].commit.committer.date' 2>/dev/null || true; done | sort | tail -1)
+                  [[ -n "$mashina" && "$mashina" > "$golova" ]] && vozrast=0 ;; *)
                   sboy=true; byl=false
                   ids=$(gh pr view "$n" --json statusCheckRollup -q '.statusCheckRollup[] | select(.name != "opasnye-puti")
                     | select((.conclusion // .state) == "FAILURE" or (.conclusion // .state) == "CANCELLED")
