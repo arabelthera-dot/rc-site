@@ -59,7 +59,8 @@ function sborka(dir, fajly) {
 }
 
 // Как задача paket в deploy.yml: разница к прошлому выпуску, полный архив, строка разницы, хэш — последним.
-function vypusk({ d, env }, fajly, { raznicaTxt = true } = {}) {
+// bezArhiva — полный архив ещё заливается (Р1150: разница и хэш идут в релиз первыми), в релизе прежний sayt.tar.gz.
+function vypusk({ d, env }, fajly, { raznicaTxt = true, bezArhiva = false } = {}) {
   const dist = join(d, 'dist'), paket = join(d, 'paket'), reliz = join(d, 'reliz');
   sborka(dist, fajly);
   rmSync(paket, { recursive: true, force: true });
@@ -72,7 +73,7 @@ function vypusk({ d, env }, fajly, { raznicaTxt = true } = {}) {
     const h = execSync('sha256sum sayt-raznica.tar.gz', { cwd: paket, encoding: 'utf8' }).split(' ')[0];
     writeFileSync(join(paket, 'sayt-raznica.txt'), `osnova ${osnova} dlya ${novyj} raznica ${h}\n`);
   }
-  for (const f of readdirSync(paket)) if (f !== 'sayt.sha256') execSync(`cp "${join(paket, f)}" "${reliz}/"`);
+  for (const f of readdirSync(paket)) if (f !== 'sayt.sha256' && !(bezArhiva && f === 'sayt.tar.gz')) execSync(`cp "${join(paket, f)}" "${reliz}/"`);
   execSync(`cp "${join(paket, 'sayt.sha256')}" "${reliz}/"`);
 }
 
@@ -119,4 +120,25 @@ test('сайт на сервере испорчен — сверка со спи
   assert.match(zhurnal(s), /не сошёлся со списком \(1 файлов\) — полный архив/);
   assert.equal(sajt(s), ozhid(s, V2));
   assert.doesNotMatch(zhurnal(s), /ОШИБКА/);
+});
+
+test('разница и хэш в релизе раньше архива — сервер выкладывает разницей, не дожидаясь архива', () => {
+  const s = stend();
+  vypusk(s, V1); zabrat(s);
+  vypusk(s, V2, { bezArhiva: true });
+  zabrat(s);
+  assert.equal(sajt(s), ozhid(s, V2));
+  assert.match(zhurnal(s), /выложено разницей/);
+});
+
+test('архив ещё старый, а разница не подошла — сайт прежний, следующий забор после архива выкладывает', () => {
+  const s = stend();
+  vypusk(s, V1); zabrat(s);
+  vypusk(s, V2, { bezArhiva: true, raznicaTxt: false }); // нет строки разницы, архив от V1
+  assert.throws(() => zabrat(s));
+  assert.match(zhurnal(s), /ОШИБКА .* сайт прежний/);
+  assert.equal(sajt(s), ozhid(s, V1));
+  execSync(`cp "${join(s.d, 'paket/sayt.tar.gz')}" "${join(s.d, 'reliz')}/"`); // архив долился
+  zabrat(s);
+  assert.equal(sajt(s), ozhid(s, V2));
 });

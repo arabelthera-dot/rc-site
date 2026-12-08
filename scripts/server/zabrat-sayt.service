@@ -1,0 +1,12 @@
+# Забор сайта сервером (Р815; Р1150, п.89): один запуск scripts/server/zabrat-sayt.sh. Будит его zabrat-sayt.timer
+# раз в 15 с (было cron раз в минуту). Установка и откат — docs/zabor-na-servere.md, раздел «Раз в 15 секунд».
+[Unit]
+Description=Забор сайта из релиза vykladka (rc-site)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/zabrat-sayt.sh
+TimeoutStartSec=45min
+Nice=5

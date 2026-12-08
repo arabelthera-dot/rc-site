@@ -88,3 +88,34 @@ curl -fsSLo /usr/local/bin/zabrat-sayt.sh https://raw.githubusercontent.com/arab
 
 После следующей выкладки в `/var/log/zabrat-sayt.log` — «сайт: выложено разницей — N файлов». Откат — прежняя версия
 скрипта из истории git той же командой; старый скрипт файлы разницы не замечает.
+
+## Раз в 15 секунд и разница первой (Р1150, п.89, 08.12.2026)
+
+Замер 08.12 (прогон 48140659062): слияние → живой сайт 13 мин 11 с при цели 10; из них пакет в релизе → живой сайт
+почти 3 минуты. Два изменения:
+
+- В релиз первыми идут `sayt-raznica.tar.gz`, `sayt-spisok.txt`, `sayt-raznica.txt` и `sayt.sha256` (секунды: разница —
+  около 1 МБ), полный `sayt.tar.gz` (828 МБ, ~35 с заливки) — после них. Сервер выкладывает разницей, не дожидаясь
+  архива. Если разница не подошла, а архив ещё прежний, хэш не сходится: «ОШИБКА — сайт прежний», и следующий забор
+  через 15 с берёт уже новый архив (проба — `tests/zabor/zabor.test.mjs`).
+- Запуск не cron раз в минуту (в среднем 30 с ожидания), а systemd-таймер через 15 с после конца прошлого запуска
+  (`scripts/server/zabrat-sayt.timer` + `zabrat-sayt.service`). Пустой запуск — один файл `sayt.sha256` в 78 байт.
+
+Михаилу — под root на msk-new (обновить скрипт, поставить таймер, снять cron):
+
+```
+B=https://raw.githubusercontent.com/arabelthera-dot/rc-site/main/scripts/server
+curl -fsSLo /usr/local/bin/zabrat-sayt.sh $B/zabrat-sayt.sh && chmod 755 /usr/local/bin/zabrat-sayt.sh
+curl -fsSLo /etc/systemd/system/zabrat-sayt.service $B/zabrat-sayt.service
+curl -fsSLo /etc/systemd/system/zabrat-sayt.timer $B/zabrat-sayt.timer
+rm -f /etc/cron.d/zabrat-sayt && systemctl daemon-reload && systemctl enable --now zabrat-sayt.timer
+systemctl list-timers zabrat-sayt.timer; tail -5 /var/log/zabrat-sayt.log
+```
+
+Откат — `systemctl disable --now zabrat-sayt.timer` и прежняя строка cron
+`echo '* * * * * root /usr/local/bin/zabrat-sayt.sh' > /etc/cron.d/zabrat-sayt`.
+
+Как в мире: периодический забор таймером systemd вместо cron —
+[systemd.timer (freedesktop.org)](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html),
+`OnUnitInactiveSec` не даёт запускам налезать друг на друга; дельта раньше полного образа —
+[Android A/B incremental OTA](https://source.android.com/docs/core/ota/tools).
