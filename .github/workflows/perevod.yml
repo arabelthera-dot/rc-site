@@ -240,6 +240,16 @@ jobs:
       - run: |
           npm ci --ignore-scripts --no-audit --no-fund
           pip install -q ctranslate2 tokenizers huggingface_hub
+      # Р1136 (08.12): облачные группы на одном образе идут по 6,5 и по 16–20 мин на язык (прогоны 47991045100, 48002791462),
+      # а медленной каждый раз оказывается другая группа: дело в машине, а не в языках. GitHub не обещает одинаковое железо
+      # (https://docs.github.com/en/actions/reference/runners/github-hosted-runners), скорость int8 в CTranslate2 зависит
+      # от набора команд процессора (https://opennmt.net/CTranslate2/hardware_support.html). Шаг пишет процессор, ядра
+      # и AVX512/VNNI в журнал и сводку группы, чтобы раскладывать группы по замеру. Откат — убрать шаг.
+      - name: процессор
+        run: |
+          m=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)
+          isa=$(grep -m1 '^flags' /proc/cpuinfo | grep -oE 'avx512_vnni|avx_vnni|avx512f|avx2' | sort -u | xargs)
+          echo "процессор ${PEREVOD_YAZYKI}: $m; ядер $(nproc); $isa; $(python -c 'import ctranslate2 as c; print("ct2", c.__version__, "int8:", "int8" in c.get_supported_compute_types("cpu"))')" | tee -a "$GITHUB_STEP_SUMMARY"
       # Р1078 (07.12): по одной карточке — perevod-dnya.mjs пишет файлы только в конце прохода, и отмена или таймаут
       # на второй карточке стирали готовую первую (47787081279: 10 групп отменены после 1,5 ч, сдано 0). Модель и так
       # грузится на каждый вызов (scripts/nllb.mjs), лишнего времени нет. Выгрузка — always(): при отмене и таймауте
