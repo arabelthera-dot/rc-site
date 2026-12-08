@@ -166,6 +166,11 @@ jobs:
       - name: okno-otvet — пробы ответа из окна и сторожа окна (scripts/storozh/okno.mjs)
         timeout-minutes: 1
         run: node --test scripts/okno-otvet.test.mjs scripts/storozh/okno.test.mjs
+      # Забор сайта разницей (п.89, Р1129): сервер с прошлым выпуском качает только изменённые файлы, устаревшая разница
+      # и испорченный сайт уходят в полный архив. Откат — удалить шаг.
+      - name: zabor — пробы забора сайта разницей (scripts/server/zabrat-sayt.sh, raznica-sayta.sh)
+        timeout-minutes: 2
+        run: node --test tests/zabor/zabor.test.mjs
       # Внешние часы расписаний (п.89, 08.12.2026): таблица scripts/chasy/chasy.mjs сходится с cron и выключателями
       # в .github/workflows — поменял cron, а часы пускают по старому периоду, — красное. Откат — удалить шаг.
       - name: chasy — таблица внешних часов сходится с cron (scripts/chasy/chasy.mjs)

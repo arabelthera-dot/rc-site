@@ -105,6 +105,7 @@ jobs:
       mesta: ${{ steps.plan.outputs.mesta }}
       svoi: ${{ steps.plan.outputs.svoi }}
       ostatok: ${{ steps.plan.outputs.ostatok }}
+      obyaz: ${{ steps.plan.outputs.obyaz }}
     env:
       FAYLY: ${{ inputs.fayly }}
       DOLG: ${{ github.event_name == 'schedule' || inputs.dolg == true }}
@@ -115,6 +116,7 @@ jobs:
       SVOI_N: ${{ vars.RC_RUNNER_PEREVOD || '0' }}
       OBLAKO_DOLG: ${{ vars.RC_PEREVOD_OBLAKO_DOLG || '5' }}
       GRUPPA_DOLG: ${{ vars.RC_PEREVOD_GRUPPA_DOLG || '4' }}
+      ZAPAS_DOLG: ${{ vars.RC_PEREVOD_ZAPAS_DOLG || '0' }}  # запасных тяжёлых сверх DOLG_N (см. perevesti, «запас»); 0 — выключено
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -142,6 +144,15 @@ jobs:
             FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
             # сколько карточек долга останется после этого прогона — sdat запускает следующий прогон (цепочка, О2)
             echo "ostatok=$(( $(node scripts/perevod-dolg.mjs --krome="$KROME" | wc -w) - $(echo $FAYLY | wc -w) ))" >> "$GITHUB_OUTPUT"
+            # запас (avto-o2-1208-1325): обязательные — первыми, за ними запасные тяжёлые; группа берёт запасную, пока не вышел срок
+            # (perevesti). Остаток считается по обязательным: недоделанный запас снова возьмёт долг, цепочка не встанет.
+            echo "obyaz=$(echo $FAYLY | wc -w)" >> "$GITHUB_OUTPUT"
+            ZAPAS=$(node -e "console.log(Math.min(8,Math.max(0,parseInt(process.env.ZAPAS_DOLG,10)||0)))")
+            if [ "$ZAPAS" -gt 0 ]; then
+              for f in $(node scripts/perevod-dolg.mjs --do="$(( DOLG_N + ZAPAS ))" --krome="$KROME"); do
+                case " $FAYLY " in *" $f "*) ;; *) FAYLY="$FAYLY $f" ;; esac
+              done
+            fi
             { echo "Долг перевода (в работу — первые $DOLG_N тяжёлых и до 20 лёгких; уже в заявках: ${KROME:-нет}):"; node scripts/perevod-dolg.mjs --krome="$KROME" --podrobno; } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           [ -n "$FAYLY" ] || [ "$DOLG" = true ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
@@ -259,10 +270,27 @@ jobs:
       # грузится на каждый вызов (scripts/nllb.mjs), лишнего времени нет. Выгрузка — always(): при отмене и таймауте
       # GitHub выполняет шаги с always() (https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#always),
       # sdat (тоже always()) сдаёт готовые карточки. Откат — вернуть один вызов на все $FAYLY и убрать if.
-      - run: |
+      # Запас догона (avto-o2-1208-1325, 08.12.2026): прогон ждёт самую медленную группу — 48002791462: группы шли 23–79 мин
+      # на 2 карточки, быстрые машины треть прогона простаивали. Теперь после needs.plan.outputs.obyaz обязательных карточек
+      # группа берёт запасную (RC_PEREVOD_ZAPAS_DOLG, 0 — выключено), только пока с начала шага не прошло SROK_ZAPASA минут:
+      # быстрая группа переводит больше, медленная не затягивает прогон. Язык, которого запас не дождался, долг возьмёт
+      # снова (scripts/perevod-dolg.mjs — «нет языков»), уже готовые языки модель не грузят. Как в мире — динамическая
+      # раздача работы узлам CI, чтобы все кончали разом: Knapsack Pro Queue Mode (https://docs.knapsackpro.com/overview/#queue-mode-dynamic-tests-split).
+      # Откат — переменную RC_PEREVOD_ZAPAS_DOLG удалить или 0.
+      - env:
+          OBYAZ: ${{ needs.plan.outputs.obyaz }}
+          SROK_ZAPASA: ${{ vars.RC_PEREVOD_SROK_ZAPASA || '45' }}
+        run: |
           mkdir -p src/data/perevod src/data/igry/stroki
           : > vyvod.txt
-          for f in $FAYLY; do node scripts/perevod-dnya.mjs "$f" | tee -a vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"; done
+          nachalo=$SECONDS; i=0
+          for f in $FAYLY; do
+            i=$((i + 1))
+            if [ -n "$OBYAZ" ] && [ "$i" -gt "$OBYAZ" ] && [ $(( (SECONDS - nachalo) / 60 )) -ge "$SROK_ZAPASA" ]; then
+              echo "запас: срок $SROK_ZAPASA мин вышел, не взяты: $(echo $FAYLY | cut -d' ' -f$i-)" | tee -a "$GITHUB_STEP_SUMMARY"; break
+            fi
+            node scripts/perevod-dnya.mjs "$f" | tee -a vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          done
       # О2 п.4 (08.12.2026): артефакт вёз всю папку — и нетронутые копии файлов чужих языков; sdat копирует артефакты
       # по очереди, и эти копии затирали правку той же карточки другой группой. Доходили только новые файлы и правки
       # последней в очереди группы: прогон 47962930670 исправил pt/izobreteniya-01-07 (кириллица), в #2423 — только kk.
