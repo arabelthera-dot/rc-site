@@ -99,6 +99,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read  # дни в открытых заявках перевода — не брать второй раз (О2)
+      actions: read  # облачные задания других прогонов перевода — потолок мест (scripts/perevod-potolok.mjs)
     outputs:
       fayly: ${{ steps.plan.outputs.fayly }}
       gruppy: ${{ steps.plan.outputs.gruppy }}
@@ -175,6 +176,10 @@ jobs:
           # и предел одновременных заданий (https://docs.github.com/en/actions/reference/limits#job-concurrency-limits-for-github-hosted-runners).
           # Откат — переменную очистить (снова 5).
           OBLAKO=5; [ "$DOLG" = true ] && OBLAKO=$(node -e "console.log(Math.min(15,Math.max(5,parseInt(process.env.OBLAKO_DOLG,10)||5)))")
+          # Потолок облака на весь перевод (п.89, Р1129, 08.12.2026): max-parallel считает только свой прогон, а машин GitHub
+          # 20 на все процессы — догон 10 + слияния по 5 держали 15, сборка выкладки ждала машину 15 мин. Места — до 12 вместе
+          # с другими идущими прогонами перевода, догону не меньше 5, слиянию не меньше 1. Откат — удалить строку ниже.
+          OBLAKO=$(node scripts/perevod-potolok.mjs "$OBLAKO" "$DOLG")
           echo "mesta=$(( OBLAKO + $(node -e "console.log(Math.min(10,Math.max(0,parseInt(process.env.SVOI_N,10)||0)))") ))" >> "$GITHUB_OUTPUT"
           # последние SVOI_N групп — на свой сервер, остальные — в облако (смешанно, см. perevesti)
           echo "svoi=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];const r=+process.env.GRUPPA;for(let i=0;i<k.length;i+=r)g.push(k.slice(i,i+r).join(','));const n=Math.max(0,parseInt(process.env.SVOI_N,10)||0);console.log(JSON.stringify(n?g.slice(-n):[]))")" >> "$GITHUB_OUTPUT"
