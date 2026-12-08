@@ -35,3 +35,14 @@
 по расписанию и вручную. Чужие заявки (pull request) его не запускают, ключи выдаются окружением `msk-new`.
 Не добавляйте `rf` в `runs-on` других файлов из `.github/workflows/`, которые запускаются на `pull_request`.
 Подробнее: https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners#self-hosted-runner-security
+
+## Свой исполнитель `vykladka` (п.89, Р1129, 08.12.2026)
+
+Отдельно от `rf`: на нашем сервере (там же, где исполнители перевода `rc-perevod-1/2`) стоит `rc-vykladka-1`,
+папка `/home/agent/actions-runner-3`, метки `self-hosted, vykladka`. На него уходят лёгкие задачи `nado` и `deploy`
+из `deploy.yml`, когда переменная репо `RC_RUNNER_VYKLADKA` = `1`. Зачем: при занятых 20 облачных машинах эти
+секундные задачи ждали свободную машину по 3–15 мин (прогоны 48020888966, 48026654591, 48031743879).
+Замок — хук `ACTIONS_RUNNER_HOOK_JOB_STARTED=/home/agent/actions-runner-hooks/tolko-vykladka.sh` в `.env` исполнителя:
+только `deploy.yml` с `main` (push, schedule, workflow_dispatch), прочее падает до первого шага. Поднимает упавшего
+тот же сторож `/home/agent/actions-runner-ensure.sh` (крон раз в минуту). `trevoga` осталась в облаке: на сервере нет curl.
+Откат — очистить `RC_RUNNER_VYKLADKA`; снять исполнителя — `./config.sh remove --token <ТОКЕН>` в его папке.
