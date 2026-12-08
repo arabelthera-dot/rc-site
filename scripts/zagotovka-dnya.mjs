@@ -78,7 +78,8 @@ function istochnikiFaktov(fakty) {
   const spisok = [];
   const ids = fakty.map((f) => {
     const chast = (f.istochnik || '').split(/\s*[·;]\s*/)[0];
-    const ssylka = chast.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?/i)?.[0];
+    // Ссылка в карточке стоит в скобках «Название (https://…)» — закрывающая скобка не часть адреса, если в нём нет открывающей.
+    const ssylka = chast.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?/i)?.[0]?.replace(/^([^(]*)\)+$/, '$1');
     const url = ssylka ? (/^https?:/.test(ssylka) ? ssylka : `https://${ssylka}`) : undefined;
     const imya = chast.split(/\s*[,(]/)[0].trim().replace(ssylka ?? '\u0000', '').trim();
     const b = bazy.find((x) => imya && (malye(x.name) === malye(imya) || malye(x.name).startsWith(`${malye(imya)} `)))
