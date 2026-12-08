@@ -40,7 +40,12 @@ export function perevodimyeStroki(d, skhema) {
     const t = def(s)?.type;
     if (!t || t === 'record' || t === 'unknown' || t === 'any' || v == null) return;
     if (t === 'union') {
-      const var_ = def(s).options.find((o) => o.safeParse(v).success) ?? def(s).options[0];
+      // Сырая карточка не всегда проходит схему целиком: src факта и кадра ставит загрузчик позже (poIstochniku, карточки
+      // картин). Тогда вариант — по виду значения (массив ↔ array), а не первый: fakty: [блок] шли по схеме одного блока,
+      // и все факты 10 январских дней искусства выпадали из перевода (О2 п.4, r1141-p4, 08.12.2026).
+      const opc = def(s).options;
+      const vid = (o) => (def(sut(o))?.type === 'array') === Array.isArray(v);
+      const var_ = opc.find((o) => o.safeParse(v).success) ?? opc.find(vid) ?? opc[0];
       return obhod(v, var_, p, kluch);
     }
     if (t === 'string') {
@@ -49,7 +54,7 @@ export function perevodimyeStroki(d, skhema) {
     }
     if (t === 'array' && Array.isArray(v)) return v.forEach((x, i) => obhod(x, def(s).element, `${p}.${i}`, kluch));
     if (t === 'tuple' && Array.isArray(v)) return v.forEach((x, i) => obhod(x, def(s).items[i] ?? def(s).rest, `${p}.${i}`, kluch));
-    if (t === 'object' && typeof v === 'object') {
+    if (t === 'object' && typeof v === 'object' && !Array.isArray(v)) {
       if (v.yazyk && v.yazyk !== 'ru') return;
       for (const [k, x] of Object.entries(v)) if (def(s).shape[k]) obhod(x, def(s).shape[k], p ? `${p}.${k}` : k, k);
     }
