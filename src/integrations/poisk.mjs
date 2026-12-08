@@ -42,6 +42,8 @@ export default function poisk() {
             e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
           const ownNoindex = process.env.PUBLIC_NOINDEX !== '1';
           let n = 0, skip = 0;
+          const vPuti = new Set();
+          let sboy = null;
           const papki = yazyki.map((y) => path.join(root, ...(y.code === 'ru' ? [] : [y.code]), 'muzei')).filter((d) => fs.existsSync(d));
           for (const fp of papki.flatMap(walk)) {
             const rel = path.relative(root, fp).split(path.sep).join('/');
@@ -49,6 +51,8 @@ export default function poisk() {
             let html = fs.readFileSync(fp, 'utf8');
             // Заглушка дня — noindex; в превью-сборке (PUBLIC_NOINDEX=1) noindex у всех, там отличаем по тексту.
             if ((ownNoindex && /<meta name="robots" content="noindex"/.test(html)) || /День готовится/.test(html)) { skip++; continue; }
+            // Р1129: <style> и <script> pagefind не индексирует, а это ⅗ байт страницы — в копию не идут (индекс побайтно тот же, 19,7 → 15,5 с).
+            html = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
             html = /<main\b/.test(html) ? html.replace(/<main\b/, '<main data-pagefind-body') : html.replace(/<body\b/, '<body data-pagefind-body');
             // п.497 (Р745): фильтры дня — век, музей, что в дне, место (src/lib/vremya.mjs); выключено без PUBLIC_VREMYA=1.
             const den = /^muzei\/([^/]+)\/den\/(\d\d-\d\d)\//.exec(razobratPut('/' + rel).rest);
@@ -56,9 +60,15 @@ export default function poisk() {
             // Б9 (Р84): заголовок дня (имя героя, событие) весит больше слов текста — «Гагарин», «Попов» первыми.
             html = html.replace(/<h1\b(?![^>]*data-pagefind-weight)/, '<h1 data-pagefind-weight="10"');
             html = langStranicy(html, rel);
-            const r = await index.addHTMLFile({ url: '/' + rel.replace(/index\.html$/, ''), content: html });
-            if (r.errors?.length) logger.warn(`${rel}: ${r.errors.join('; ')}`); else n++;
+            // Р1129: страницы уходят в pagefind, не дожидаясь ответа на предыдущую (до 64 в пути) — он разбирает их на всех ядрах.
+            const zhdet = index.addHTMLFile({ url: '/' + rel.replace(/index\.html$/, ''), content: html })
+              .then((r) => { if (r.errors?.length) logger.warn(`${rel}: ${r.errors.join('; ')}`); else n++; }, (e) => { sboy ??= e; })
+              .finally(() => vPuti.delete(zhdet));
+            vPuti.add(zhdet);
+            if (vPuti.size >= 64) await Promise.race(vPuti);
           }
+          await Promise.all(vPuti);
+          if (sboy) throw sboy;
           const w = await index.writeFiles({ outputPath: path.join(root, 'pagefind') });
           if (w.errors?.length) throw new Error(w.errors.join('; '));
           await pagefind.close();
