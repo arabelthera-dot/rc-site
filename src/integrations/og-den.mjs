@@ -80,44 +80,6 @@ async function pool(items, n, fn) {
 // og/<музей>_index.jpg, если она не меньше 600×315, иначе на общую картинку сайта og/index.jpg (1200×630).
 // og:image:width/height ставятся по настоящему размеру файла. Текст страницы не трогается.
 // Проверка — scripts/og-razmer.mjs (npm run og-razmer): мелких должно быть 0.
-async function fallbackSmall(root, base, site, logger) {
-  const dims = new Map();
-  const size = (file) => {
-    if (!dims.has(file)) dims.set(file, fs.existsSync(file) ? sharp(file).metadata().then((m) => [m.width, m.height], () => null) : Promise.resolve(null));
-    return dims.get(file);
-  };
-  const ok = (d) => d && d[0] >= OG_MIN_W && d[1] >= OG_MIN_H;
-  const host = new URL(site).host;
-  const metaRe = (n) => new RegExp(`<meta\\b[^>]*\\b(?:property|name)=["']${n}["'][^>]*>\\s*`, 'gi');
-  const fromUrl = (u) => path.join(root, decodeURIComponent(u.pathname.slice(new URL(base, site).pathname.length)));
-  const files = [];
-  (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    const p = path.join(d, e.name);
-    if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) files.push(p);
-  } })(root);
-  let n = 0; const by = {};
-  for (const f of files) {
-    const h = fs.readFileSync(f, 'utf8');
-    const og = /content=["']([^"']*)["']/i.exec(h.match(metaRe('og:image'))?.[0] ?? '')?.[1];
-    if (!og) continue;
-    let u; try { u = new URL(og); } catch { continue; }
-    if (u.host !== host) continue;
-    const d = await size(fromUrl(u));
-    if (!d || ok(d)) continue;
-    const museum = /(?:^|[\\/])muzei[\\/]([^\\/]+)/.exec(path.relative(root, f))?.[1];
-    let rel = museum && `og/${museum}_index.jpg`, fd = rel && await size(path.join(root, rel));
-    if (!ok(fd)) { rel = 'og/index.jpg'; fd = await size(path.join(root, rel)); }
-    if (!ok(fd)) continue; // запасной нет — оставляем, проверка покажет
-    const abs = new URL(`${base}${rel}`, site).href;
-    const out = ['og:image', 'twitter:image', 'og:image:width', 'og:image:height', 'og:image:type']
-      .reduce((x, k) => x.replace(metaRe(k), ''), h)
-      .replace(/<\/head>/i, `<meta property="og:image" content="${abs}" />\n<meta property="og:image:width" content="${fd[0]}" />\n`
-        + `<meta property="og:image:height" content="${fd[1]}" />\n<meta name="twitter:image" content="${abs}" />\n</head>`);
-    if (out !== h) { fs.writeFileSync(f, out); n++; by[rel] = (by[rel] || 0) + 1; }
-  }
-  logger.info(`og:image меньше ${OG_MIN_W}×${OG_MIN_H} заменена запасной у ${n} стр.${n ? `: ${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}` : ''}`);
-}
-
 // Своя картинка дня — ровно 1200×630 (Б15, опись Р84, 21.10): кадр дня шёл в пересылку как есть — 1400×458
 // у изобретений, 960×637 у спорта; ВК, Одноклассники и Telegram режут его в рамку 1,91:1 как придётся.
 // Теперь у каждой страницы дня, чья og:image — файл сайта не 1200×630 (свой кадр новой страницы, своя картинка
@@ -125,44 +87,69 @@ async function fallbackSmall(root, base, site, logger) {
 // og/den/<музей>/<ключ>.jpg — без текста поверх картинки, только кадр. Заодно у всех страниц сайта с og:image
 // своего сайта без og:image:width/height размеры ставятся по файлу (первое превью ВК/Telegram без них
 // приходит без картинки, взгляд 10, п.3). Кэш — по содержимому исходного файла. Проверка — scripts/og-razmer.mjs.
-async function cropDays(root, base, site, logger) {
+// Один проход по dist (08.12, п.89 Р1129): запасная картинка, кадр дня и сводка общих картинок раньше читали
+// все HTML трижды подряд; теперь каждый файл читается и пишется один раз, шаги идут в прежнем порядке.
+// Мета-тег ищется до первого совпадения (раньше — все совпадения по всему файлу, бралось первое).
+async function prohodHtml(root, base, site, logger) {
   const host = new URL(site).host;
-  const metaRe = (n) => new RegExp(`<meta\\b[^>]*\\b(?:property|name)=["']${n}["'][^>]*>\\s*`, 'gi');
+  const metaRe = (n, g = 'gi') => new RegExp(`<meta\\b[^>]*\\b(?:property|name)=["']${n}["'][^>]*>\\s*`, g);
+  const first = (h, n) => metaRe(n, 'i').exec(h)?.[0];
   const fromUrl = (u) => path.join(root, decodeURIComponent(u.pathname.slice(new URL(base, site).pathname.length)));
   const dims = new Map();
   const size = (file) => {
     if (!dims.has(file)) dims.set(file, fs.existsSync(file) ? sharp(file).metadata().then((m) => [m.width, m.height], () => null) : Promise.resolve(null));
     return dims.get(file);
   };
+  const ok = (d) => d && d[0] >= OG_MIN_W && d[1] >= OG_MIN_H;
+  const ogOf = (h) => /content=["']([^"']*)["']/i.exec(first(h, 'og:image') ?? '')?.[1];
+  const ownUrl = (og) => { try { const u = new URL(og); return u.host === host ? u : null; } catch { return null; } };
+  const put = (h, abs, w, hh) => ['og:image', 'twitter:image', 'og:image:width', 'og:image:height', 'og:image:type']
+    .reduce((x, k) => x.replace(metaRe(k), ''), h)
+    .replace(/<\/head>/i, `<meta property="og:image" content="${abs}" />\n<meta property="og:image:width" content="${w}" />\n`
+      + `<meta property="og:image:height" content="${hh}" />\n<meta name="twitter:image" content="${abs}" />\n</head>`);
   const files = [];
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
     if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) files.push(p);
   } })(root);
-  const jobs = [];
-  let sized = 0;
+  let n = 0, sized = 0; const by = {}, jobs = [], common = {};
   for (const f of files) {
-    const h = fs.readFileSync(f, 'utf8');
-    const og = /content=["']([^"']*)["']/i.exec(h.match(metaRe('og:image'))?.[0] ?? '')?.[1];
-    if (!og) continue;
-    let u; try { u = new URL(og); } catch { continue; }
-    if (u.host !== host) continue;
-    const file = fromUrl(u);
-    const d = await size(file);
-    if (!d) continue;
-    const day = /(?:^|[\\/])muzei[\\/]([^\\/]+)[\\/]den[\\/](\d\d-\d\d)[\\/]index\.html$/.exec(path.relative(root, f));
-    let abs = og, w = d[0], hh = d[1];
-    if (day && (w !== W || hh !== H)) {
-      const rel = `og/den/${day[1]}/${day[2]}.jpg`;
-      jobs.push({ src: file, out: path.join(root, rel) });
-      abs = new URL(`${base}${rel}`, site).href; w = W; hh = H;
-    } else if (h.match(metaRe('og:image:width')) && h.match(metaRe('og:image:height'))) continue;
-    const out = ['og:image', 'twitter:image', 'og:image:width', 'og:image:height', 'og:image:type']
-      .reduce((x, k) => x.replace(metaRe(k), ''), h)
-      .replace(/<\/head>/i, `<meta property="og:image" content="${abs}" />\n<meta property="og:image:width" content="${w}" />\n`
-        + `<meta property="og:image:height" content="${hh}" />\n<meta name="twitter:image" content="${abs}" />\n</head>`);
-    if (out !== h) { fs.writeFileSync(f, out); if (abs === og) sized++; }
+    const rf = path.relative(root, f);
+    const h0 = fs.readFileSync(f, 'utf8');
+    let h = h0;
+    // 1. Запасная картинка: og:image своего сайта меньше 600×315 → обложка музея или общая картинка.
+    let og = ogOf(h), u = og && ownUrl(og);
+    const d0 = u && await size(fromUrl(u));
+    if (d0 && !ok(d0)) {
+      const museum = /(?:^|[\\/])muzei[\\/]([^\\/]+)/.exec(rf)?.[1];
+      let rel = museum && `og/${museum}_index.jpg`, fd = rel && await size(path.join(root, rel));
+      if (!ok(fd)) { rel = 'og/index.jpg'; fd = await size(path.join(root, rel)); }
+      if (ok(fd)) {
+        const out = put(h, new URL(`${base}${rel}`, site).href, fd[0], fd[1]);
+        if (out !== h) { h = out; n++; by[rel] = (by[rel] || 0) + 1; }
+      }
+    }
+    // 2. Кадр дня ровно 1200×630 и размеры og:image у всех страниц со своей картинкой.
+    og = ogOf(h); u = og && ownUrl(og);
+    const file = u && fromUrl(u), d = u && await size(file);
+    if (d) {
+      const day = /(?:^|[\\/])muzei[\\/]([^\\/]+)[\\/]den[\\/](\d\d-\d\d)[\\/]index\.html$/.exec(rf);
+      let abs = og, w = d[0], hh = d[1], skip = false;
+      if (day && (w !== W || hh !== H)) {
+        const rel = `og/den/${day[1]}/${day[2]}.jpg`;
+        jobs.push({ src: file, out: path.join(root, rel) });
+        abs = new URL(`${base}${rel}`, site).href; w = W; hh = H;
+      } else if (first(h, 'og:image:width') && first(h, 'og:image:height')) skip = true;
+      if (!skip) { const out = put(h, abs, w, hh); if (out !== h) { h = out; if (abs === og) sized++; } }
+    }
+    if (h !== h0) fs.writeFileSync(f, h);
+    // 3. Сводка: страницы музеев с общей картинкой пересылки или SVG.
+    if (/^muzei[\\/]/.test(rf) && path.basename(f) === 'index.html' && !/http-equiv=["']refresh|name=["']robots["'][^>]*noindex/i.test(h)) {
+      const ogTag = /<meta\b[^>]*property=["']og:image["'][^>]*>/i.exec(h)?.[0] ?? '';
+      if (/\/og\/(?:og-default|index)\.jpg|\.svg["']/i.test(ogTag)) { const m = rf.split(path.sep)[1]; common[m] = (common[m] || 0) + 1; }
+    }
   }
+  logger.info(`og:image меньше ${OG_MIN_W}×${OG_MIN_H} заменена запасной у ${n} стр.${n ? `: ${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}` : ''}`);
   let drawn = 0;
   await pool(jobs, PAR, async ({ src, out }) => {
     const buf = fs.readFileSync(src);
@@ -177,6 +164,7 @@ async function cropDays(root, base, site, logger) {
     fs.copyFileSync(cached, out);
   });
   logger.info(`кадр дня в пересылке обрезан до ${W}×${H}: ${jobs.length} стр. (заново ${drawn}); размеры og:image добавлены у ${sized} стр.`);
+  return common;
 }
 
 export default function ogDen() {
@@ -223,25 +211,11 @@ export default function ogDen() {
           bytes += fs.statSync(out).size;
         });
         plate = undefined; // плашка не держится после хука
-        await fallbackSmall(root, base, site, logger);
-        await cropDays(root, base, site, logger);
+        const common = await prohodHtml(root, base, site, logger);
         sharp.cache(vips.cache.memory ? { memory: vips.cache.memory.max, files: vips.cache.files.max, items: vips.cache.items.max } : true);
         sharp.concurrency(vips.threads); // kartinki идёт следом со своими настройками
         // Предупреждение (не роняет сборку, 19.10): страницы музеев, у которых пересылка всё ещё общей
         // картинкой (og-default / og/index) или SVG — Telegram/ВК покажут одно и то же или ничего. По музеям.
-        const common = {};
-        const muz = path.join(root, 'muzei');
-        (function walk(d) {
-          for (const e of fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []) {
-            const p = path.join(d, e.name);
-            if (e.isDirectory()) { walk(p); continue; }
-            if (e.name !== 'index.html') continue;
-            const h = fs.readFileSync(p, 'utf8');
-            if (/http-equiv=["']refresh|name=["']robots["'][^>]*noindex/i.test(h)) continue;
-            const og = /<meta\b[^>]*property=["']og:image["'][^>]*>/i.exec(h)?.[0] ?? '';
-            if (/\/og\/(?:og-default|index)\.jpg|\.svg["']/i.test(og)) { const m = path.relative(muz, p).split(path.sep)[0]; common[m] = (common[m] || 0) + 1; }
-          }
-        })(muz);
         const nCommon = Object.values(common).reduce((a, b) => a + b, 0);
         if (nCommon) logger.warn(`og:image общая или SVG у ${nCommon} стр. музеев: ${Object.entries(common).map(([m, n]) => `${m} ${n}`).join(', ')}`);
         logger.info(`карточки пересылки дня: ${jobs.length} (нарисовано заново ${drawn}, из кэша ${jobs.length - drawn}), своя картинка у старой страницы — ${own}; ${(bytes / 1048576).toFixed(1)} МБ за ${((Date.now() - t0) / 1000).toFixed(1)} с`);
