@@ -1,0 +1,1533 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"1-й Медицинский институт имени академика И. П. Павлова.": {
+   "t": "\"I Institutul de Medicină al Academicianului I. P. Pavlov.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"1953 г., 1 ноября - наложил маммарно-коронарный анастомоз собаке Доге, предварительно перевязав у нее ПМЖВ (…); с этим анастомозом и перевязанной ПМЖВ собака жила 7 лет\".": {
+   "t": "\"1953, 1 noiembrie — i-a aplicat o anastomoză mamar-coronariană câinelui Dogea, prelegându-i în prealabil PMSV (...); cu această anastomoză și legată de PMSV, câinele a trăit 7 ani\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"22.03.1967 г. Первый механический МКА-ПМЖВ АСЦ-4\" (таблица операций клиники В. И. Колесова).": {
+   "t": "\"22 martie 1967 Primul mecanic MKA-PMJV ASC-4\" (tabelul de operații al clinicii V. I. Kolesov).",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"А 60 лет назад здесь стоял хирургический стол, за которым Василий Колесов провел первое маммарокоронарное шунтирование на работающем сердце\" - \"Делать анастомозы \"по Колесову\" врачи тренируются с первого года клинической ординатуры на шлангах\".": {
+   "t": "\"Şi acum 60 de ani, aici era o masă chirurgicală în spatele căreia Vasily Kolesov a efectuat prima şuntare mammar-coronariană pe o inimă funcţională\" — \"Doctorii se antrenează să facă anastomoze \"după Kolesov\" din primul an al stagiului clinic pe furtunuri\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Аорто-коронарное шунтирование, или операция президентов\", энциклопедия Медпортал": {
+   "t": "\"Sunta coronariană, sau operaţia preşedinţilor\", enciclopedia MedPortal",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"В детстве, освоив грамоту и чистописание, он подрабатывал в одной из церквей с.": {
+   "t": "\"În copilărie, după ce a învăţat să citească şi să scrie corect, a lucrat într-o biserică.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"В детстве, освоив грамоту и чистописание, он подрабатывал в одной из церквей с. Кубенское писарем и пел в церковном хоре\".": {
+   "t": "\"În copilărie, după ce a învăţat să citească şi să scrie corect, a lucrat într-o biserică. Cuban scriitor şi cânta în corul bisericii\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"В период с 25 февраля 1964 года по 9 мая 1967 года хирургическое отделение, возглавляемое Василием Ивановичем Колесовым, оставалось единственным местом в мире, где успешно выполнялись операции коронарного шунтирования\".": {
+   "t": "\"În perioada 25 februarie 1964 — 9 mai 1967, secţia de chirurgie condusă de Vasili Kolesov a fost singurul loc din lume unde s-au efectuat cu succes operaţii coronariene\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"В. П. Демихов (1954-1955)\"": {
+   "t": "\"V. P. Demikhov (1954-1955) \"",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Вестник хирургии им.": {
+   "t": "\"Jurnalul de chirurgie al lui.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Вестник хирургии им. И. И. Грекова\", 2015, т. 174": {
+   "t": "\"Jurnalul de chirurgie al lui. I. I. Greckova\", 2015, vol. 174",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Зимой 1942 г. ослабевшего хирурга В. И. Колесова с трудом спасли от смерти в госпитале…\" - \"В 1942 г. в блокадном Ленинграде на научной конференции, инициатором которой был В. И. Колесов, состоялась демонстрация успешного лечения двух раненых\".": {
+   "t": "\"În iarna anului 1942, chirurgul slăbit V. I. Kolesov a fost salvat cu greu de la moarte în spital\"... — \"În anul 1942 în Leningradul blocat, la o conferință științifică inițiată de V.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"И сегодня операция аортокоронарного шунтирования является самой популярной, самой часто выполняемой операцией в мире.": {
+   "t": "\"În prezent, aorta coronariană este cea mai populară operaţie din lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"И сегодня операция аортокоронарного шунтирования является самой популярной, самой часто выполняемой операцией в мире. И маммарокоронарный анастомоз более чем в 90% случаев кардиохирургами используется во время этих операций\".": {
+   "t": "\"În prezent, aorta coronariană este cea mai populară operaţie din lume. Iar anastomoza mammar-coronariană este utilizată în peste 90% din cazuri de către chirurgii cardiaci în timpul acestor operaţii\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Наложение анастомоза осуществлено под контролем лупы\" (\"Вестник хирургии\"). - \"Первым в мире В.И. Колесов провел ПРМ при остром инфаркте миокарда и нестабильной стенокардии, выполнил МКШ на работающем сердце\" (сессия НЦССХ им. Бакулева).": {
+   "t": "\"Impunerea de anastomoză a fost efectuată sub controlul unei lupi\" (\"Vestitorul chirurgiei\"). — \"Primul din lume, V.I. Kolesov a efectuat PRM în cazul unui infarct miocardic acut și al stenocardiei instabile, a efectuat MCS pe o inimă care funcționează\" (sesiunea NCCSSH a lui H. Băculev).",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Операция маммарно-коронарного шунтирования: история разработки и внедрения в клинику\"": {
+   "t": "\"Operaţia de şuntare mamar-coronariană: istoria dezvoltării şi introducerii în clinică\"",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Первым в мире В.И. Колесов провел ПРМ при остром инфаркте миокарда и нестабильной стенокардии, выполнил МКШ на работающем сердце и через миниторакотомию\".": {
+   "t": "\"Primul din lume, V.I. Kolesov a efectuat PRM pentru infarct miocardic acut şi stenocardie instabilă, a executat MCS pe inima care funcţiona şi prin minitoratocie\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Первым двум пациентам выполнен шовный анастомоз ВГА-ПМЖВ, третьему больному анастомоз ВГА-ПМЖВ выполнен с помощью сосудосшивающего аппарата \"АСЦ-4\". Все пациенты выжили\" (\"Вестник хирургии\"). - \"Первым в мире В.И. Колесов провел ПРМ при остром инфаркте миокарда\" (сессия НЦССХ им. Бакулева).": {
+   "t": "\"Pentru primii doi pacienţi a fost realizată o anastomoză VGA-PMJV cu sutură, pentru al treilea pacient a fost realizată o anastomoză VGA-PMJV cu ajutorul aparatului de vasodizare ASC-4. Toți pacienții au supraviețuit\" (\"Vestitorul chirurgiei\"). — \"Primul din lume, V.I. Kolesov a efectuat PRM în cazul unui infarct miocardic acut\" (sesiunea NCSSSH al I. Băculev).",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Произошло это в 1964-ом году, а уже в 1966-ом всесоюзный конгресс кардиологов принял решение запретить вредоносную операцию.": {
+   "t": "\"A fost în 1964, iar în 1966, Congresul Cardiologilor din Uniunea Sovietică a decis să interzică operaţia periculoasă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Произошло это в 1964-ом году, а уже в 1966-ом всесоюзный конгресс кардиологов принял решение запретить вредоносную операцию. Гонения на Колесова продолжались до тех пор, пока революционным методом лечения ИБС не заинтересовалась мировая медицинская наука\" (Медпортал).": {
+   "t": "\"A fost în 1964, iar în 1966, Congresul Cardiologilor din Uniunea Sovietică a decis să interzică operaţia periculoasă. Persecuţia lui Kolesov a continuat până când ştiinţa medicală mondială s-a interesat de această metodă revoluţionară de tratament pentru IBS\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Тогда хирург, не понимая причины осложнений, предложил В. И. Колесову выполнить такую же операцию у третьего пациента.": {
+   "t": "\"Atunci chirurgul, neînţelegând cauza complicaţiilor, l-a invitat pe V. I. Kolesov să efectueze aceeaşi operaţie la al treilea pacient.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Тогда хирург, не понимая причины осложнений, предложил В. И. Колесову выполнить такую же операцию у третьего пациента. Операция закончилась успешно\".": {
+   "t": "\"Atunci chirurgul, neînţelegând cauza complicaţiilor, l-a invitat pe V. I. Kolesov să efectueze aceeaşi operaţie la al treilea pacient. Operaţia s-a terminat cu succes\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Трансплантология\", 2015": {
+   "t": "\"Transplantologie\", 2015",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Трудно быть гением…": {
+   "t": "\"E greu să fii un geniu...",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Хирургическое лечение коронарной болезни сердца\" / под ред. проф.": {
+   "t": "\"Tratamentul chirurgical al bolii coronariene a inimii\" / sub redacția prof.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Хирургическое лечение коронарной болезни сердца\" / под ред. проф. В. И. Колесова. М.: Медицина, 1966. Хранится: Вологодский государственный историко-архитектурный и художественный музей-заповедник. Госкаталог музейного фонда РФ, рег.": {
+   "t": "\"Tratamentul chirurgical al bolii coronariene a inimii\" / sub redacția prof. V. I. Kolesov. M.: Medicină, 1966. Se păstrează: Muzeul- rezervație istorică, arhitecturală și artistică din Vologda. Statalogul fondului de muzee al Federației Ruse, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Хирургическое лечение коронарной болезни сердца\" под ред.": {
+   "t": "\"Tratamentul chirurgical al bolii coronariene a inimii\" sub red.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Хирургическое лечение коронарной болезни сердца\" под ред. В. И. Колесова, 1966": {
+   "t": "\"Tratamentul chirurgical al bolii coronariene a inimii\" sub red. V. I. Kolesova, 1966",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Хирургия.": {
+   "t": "\"Chirurgia.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Хирургия. Журнал им. Н. И. Пирогова\", 2016": {
+   "t": "\"Chirurgia. Înregistrează-i. N. I. Pirogova\", 2016",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"Через 9 лет после его смерти книгу издали бывшие сотрудники В. И. Колесова\" - \"В настоящее время едва ли найдется клиника в мире, где не используется операция В. И. Колесова\".": {
+   "t": "\"După 9 ani de la moartea sa, cartea a fost publicată de foștii colegi ai lui V. I. Kolesov\" — \"În prezent, este greu să găsești o clinică în lume unde nu se utilizează operația V.",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"популярная в 1950-е годы операция Фиески к 1966 г. была выполнена 310 больным\" - \"Однако медленно развивающийся эффект реваскуляризации после этой операции не удовлетворял хирургов\".": {
+   "t": "\"Populară în anii '50, operaţia Fiesky a fost efectuată de 310 pacienţi până în 1966\". — \"Cu toate acestea, efectul lent al revascularizării după această operaţie nu i-a mulţumit pe chirurgi\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "\"рукопись статьи В.И. Колесова в ноябре 1966 г. была направлена редактором американского журнала Б. Блэйдсом на рецензию Д. Эффлеру, и, возможно, тот показал ее ученику\".": {
+   "t": "\"Manuscrisul articolului lui V.I. Kolesov din noiembrie 1966 a fost trimis de editorul revistei americane B. Blades pentru a fi revizuit de D. Effler, care poate că l-a arătat unui elev\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "(к 100-летию В. П. Демихова)\"": {
+   "t": "(Pentru 100 de ani V. P. Demikhov) \"",
+   "iz": "izobreteniya-01-07"
+  },
+  "(к 100-летию В. П. Демихова)\" // Хирургия им.": {
+   "t": "(la 100 de ani de la V. P. Demikhov) \" // Chirurgie im.",
+   "iz": "izobreteniya-01-07"
+  },
+  ". С. 202-211": {
+   "t": "Nu. Părţi:",
+   "iz": "izobreteniya-01-07"
+  },
+  ". С. 90-95": {
+   "t": "Nu. Paginile 90-95",
+   "iz": "izobreteniya-01-07"
+  },
+  ". С. 94-99": {
+   "t": "Nu. Paginile 94-99",
+   "iz": "izobreteniya-01-07"
+  },
+  "1 ноября 1953 года московский биолог Владимир Демихов соединил собаке по кличке Дога внутреннюю грудную артерию с сердечной, а родную артерию сердца перевязал.": {
+   "t": "La 1 noiembrie 1953, un biolog din Moscova, Vladimir Demikhov, a conectat arterele toracice interioare cu cele cardiace ale câinelui numit Dog, iar artera maternă a inimii a fost legată.",
+   "iz": "izobreteniya-01-07"
+  },
+  "1 ноября 1953 года московский биолог Владимир Демихов соединил собаке по кличке Дога внутреннюю грудную артерию с сердечной, а родную артерию сердца перевязал. Шов он не накладывал: вставлял в сосуды тонкую стеклянную канюлю-тройник и затягивал нитками - так быстро, что сердце не успевало сбиться.": {
+   "t": "La 1 noiembrie 1953, un biolog din Moscova, Vladimir Demikhov, a conectat arterele toracice interioare cu cele cardiace ale câinelui numit Dog, iar artera maternă a inimii a fost legată. Nu punea cusături: introducea în vasele de sânge un canuleţ subţire din sticlă şi-l strânge cu fire — atât de repede încât inima nu avea timp să bată.",
+   "iz": "izobreteniya-01-07"
+  },
+  "1953 год, Москва": {
+   "t": "1953 an, Moscova",
+   "iz": "izobreteniya-01-07"
+  },
+  "1967 год, Кливленд": {
+   "t": "1967 în Cleveland",
+   "iz": "izobreteniya-01-07"
+  },
+  "1970-е": {
+   "t": "Anii '70",
+   "iz": "izobreteniya-01-07"
+  },
+  "20 лет": {
+   "t": "20 de ani",
+   "iz": "izobreteniya-01-07"
+  },
+  "22 марта 1967 года Колесов пришил артерию к сердцу не рукой, а сшивающим аппаратом.": {
+   "t": "Pe 22 martie 1967, Kolesov a înfipt o arteră la inimă nu cu mâna, ci cu un aparat de cusut.",
+   "iz": "izobreteniya-01-07"
+  },
+  "25 февраля 1964 · Ленинград": {
+   "t": "25 februarie 1964 · Leningrad",
+   "iz": "izobreteniya-01-07"
+  },
+  "25 февраля 1964 года в Ленинграде Колесов пришил собственную артерию больного прямо к артерии его сердца - так началась эпоха коронарного шунтирования.": {
+   "t": "Pe 25 februarie 1964, în Leningrad, Kolesov a prins propria arteră a pacientului direct la artera inimii — așa a început epoca șuntării coronare.",
+   "iz": "izobreteniya-01-07"
+  },
+  "25 февраля 1964 года, Ленинград": {
+   "t": "25 februarie 1964, Leningrad",
+   "iz": "izobreteniya-01-07"
+  },
+  "45 сек": {
+   "t": "45 de secunde",
+   "iz": "izobreteniya-01-07"
+  },
+  "7 января - день календаря музея; сама операция прошла 25 февраля 1964 года.": {
+   "t": "7 ianuarie este ziua din calendarul muzeului; operația a avut loc pe 25 februarie 1964.",
+   "iz": "izobreteniya-01-07"
+  },
+  "7 января · Коронарное шунтирование": {
+   "t": "7 ianuarie · Şuntare coronariană",
+   "iz": "izobreteniya-01-07"
+  },
+  "II-А-8370 н.": {
+   "t": "II-A-8370 n.",
+   "iz": "izobreteniya-01-07"
+  },
+  "II-А-8370 н; Госкаталог рег.": {
+   "t": "II-A-8370 n; Reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "II-А-8379 н.": {
+   "t": "II-A-8379 n.",
+   "iz": "izobreteniya-01-07"
+  },
+  "II-А-8379 н; Госкаталог рег.": {
+   "t": "II-A-8379 n; Reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "XIX сессия НЦССХ им.": {
+   "t": "XIX-a sesiune a CNSSH.",
+   "iz": "izobreteniya-01-07"
+  },
+  "XIX сессия НЦССХ им. А. Н. Бакулева": {
+   "t": "XIX-a sesiune a CNSSH. A. N. Bakuleva",
+   "iz": "izobreteniya-01-07"
+  },
+  "© ПСПбГМУ им.": {
+   "t": "© PSPbSMU Im.",
+   "iz": "izobreteniya-01-07"
+  },
+  "© ПСПбГМУ им. И. П. Павлова": {
+   "t": "© PSPbSMU Im. I. P. Pavlova",
+   "iz": "izobreteniya-01-07"
+  },
+  "А соединение \"по Колесову\" будущие кардиохирурги университета отрабатывают с первого года ординатуры - сначала на шлангах, потом на работающем сердце.": {
+   "t": "Iar legătura \"pe roată\" pe care viitorii chirurgi cardiaci ai Universităţii o practică din primul an de rezidenţiat, mai întâi cu tuburi şi apoi cu inima funcţională.",
+   "iz": "izobreteniya-01-07"
+  },
+  "А. В. Соловьев": {
+   "t": "A. V. Soloviev",
+   "iz": "izobreteniya-01-07"
+  },
+  "А. К. Кузнецова": {
+   "t": "A. K. Kuznetsova",
+   "iz": "izobreteniya-01-07"
+  },
+  "А. К. Кузнецова · Госкаталог, рег.": {
+   "t": "A. K. Kuznetsova · Statolog, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "А. Н. Бакулева": {
+   "t": "A. N. Bakuleva",
+   "iz": "izobreteniya-01-07"
+  },
+  "Авторы статьи к 110-летию Колесова пишут прямо: \"25 февраля 1964 г. В. И. Колесов выполнил первую в мире успешную операцию маммарно-коронарного анастомоза\" и \"С этой операции началась эпоха коронарного шунтирования\". Через двадцать лет шунтирование стало самой выполняемой операцией в мире.": {
+   "t": "Autorii articolului pentru a 110-a aniversare Kolesov scriu direct: \"25 februarie 1964 V. I. Kolesov a efectuat prima operație de succes la nivel mondial de anastomoză mamar-coronariană\" și \"Cu această operație a început epoca șuntării coronare\". Douăzeci de ani mai târziu, circumcizia a devenit cea mai practicată operaţie din lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Алшибая М. Д. \"К юбилею операции коронарного шунтирования: еще раз об этой истории…\" // Креативная кардиология. 2017.": {
+   "t": "Alshibaia M. D. \"Pentru aniversarea operației de șuntare coronariană: încă o dată despre această poveste\"... // Cardiologie creativă. 2017.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Алшибая М. Д. \"К юбилею операции коронарного шунтирования: еще раз об этой истории…\" // Креативная кардиология. 2017. Т. 11": {
+   "t": "Alshibaia M. D. \"Pentru aniversarea operației de șuntare coronariană: încă o dată despre această poveste\"... // Cardiologie creativă. 2017. T. 11",
+   "iz": "izobreteniya-01-07"
+  },
+  "Американец Фавалоро сделал шунтирование только в 1967 году - на три года позже и не артерией, а веной.": {
+   "t": "Americanul Favaloro a făcut un by-pass abia în 1967, trei ani mai târziu, şi nu prin arteră, ci prin venă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Американский журнал отдал статью Колесова на отзыв шефу его соперника - и все равно напечатал.": {
+   "t": "Revista americană i-a dat articolul lui Kolesov şefului rivalului său pentru a-l revizui — şi totuşi l-a publicat.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Анатомию он потом отрабатывал с патологоанатомом в маленькой часовне.": {
+   "t": "A studiat anatomia cu patologul într-o mică capelă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Аорто-коронарное шунтирование веной": {
+   "t": "Şuntarea aorto-coronariană cu venă",
+   "iz": "izobreteniya-01-07"
+  },
+  "Аппарат для сшивания сосудов": {
+   "t": "Aparatul de cusut vase",
+   "iz": "izobreteniya-01-07"
+  },
+  "Аппарат для циркулярного сшивания кровеносных сосудов, 1958": {
+   "t": "Aparatul pentru cusut circulator al vaselor de sânge, 1958",
+   "iz": "izobreteniya-01-07"
+  },
+  "Аппарат для циркулярного сшивания кровеносных сосудов, 1958 г. Хранится: Забайкальский краевой краеведческий музей им. А. К. Кузнецова. Госкаталог музейного фонда РФ, рег.": {
+   "t": "Aparatul pentru cusut circulator al vaselor de sânge, 1958 Se păstrează: Muzeul de pe teritoriul Transbaikalului. A. K. Kuznetsova. Statalogul fondului de muzee al Federației Ruse, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Аппаратом этого типа в 1967 году Колесов соединил артерию с сердечной: шов наложила машина, а не рука хирурга.": {
+   "t": "Cu un astfel de aparat, în 1967, Kolesov a conectat o arteră cu cea cardiacă: sutura a fost făcută de o mașină, nu de mâna chirurgului.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Артерия, пришитая к сердцу": {
+   "t": "O arteră cusută la inimă",
+   "iz": "izobreteniya-01-07"
+  },
+  "Ассистент Колесова": {
+   "t": "Asistentul lui Kolesov",
+   "iz": "izobreteniya-01-07"
+  },
+  "Боли ушли - по словам университета, больной был избавлен от них на три года.": {
+   "t": "Durerile au dispărut — conform universităţii, pacientul a fost eliberat de dureri timp de trei ani.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Больному было 44 года, инфаркт он перенес восемью годами раньше, и стенокардия не отпускала его.": {
+   "t": "Pacientul avea 44 de ani, a suferit un infarct cu opt ani în urmă, iar stenocardiul nu-l lăsa să plece.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Больному было 44 года, инфаркт он перенес восемью годами раньше, и стенокардия не отпускала его. Колесов взял левую внутреннюю грудную артерию - сосуд, который идет вдоль грудины, - и соединил ее \"конец в конец\" с ветвью огибающей артерии сердца, в обход суженного участка.": {
+   "t": "Pacientul avea 44 de ani, a suferit un infarct cu opt ani în urmă, iar stenocardiul nu-l lăsa să plece. Kolesov a luat artera toracică internă stângă, vasul care merge de-a lungul pieptului, şi l-a conectat \"sfârşit în sfîrşit\" cu o ramură a arterei circumvalente a inimii, ocoleşte zona îngustă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Бронзовая скульптурная голова Владимира Демихова с зачесанной назад шевелюрой на квадратной плите": {
+   "t": "Capul sculptural din bronz al lui Vladimir Demihov, cu un şevluor închis la spate pe o placă pătrată",
+   "iz": "izobreteniya-01-07"
+  },
+  "Брошюра В. И. Колесова \"Современные проблемы хирургического лечения коронарной болезни сердца\"": {
+   "t": "Broșura V. I. Kolesov \"Problemele moderne ale tratamentului chirurgical al bolii coronariene a inimii\"",
+   "iz": "izobreteniya-01-07"
+  },
+  "Брошюра Колесова о хирургическом лечении коронарной болезни сердца вышла в 1965 году - через год после того, как он сделал первое в мире коронарное шунтирование.": {
+   "t": "Broșura lui Kolesov despre tratamentul chirurgical al bolii cardiace coronariene a apărut în 1965 — la un an după ce el a făcut prima șuntare coronariană din lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Бюст хирурга Василия Колесова на высоком постаменте в сквере университета, у подножия цветы, рядом выступающие и почетный караул": {
+   "t": "Bustul chirurgului Vasily Kolesov pe un postament înalt din piața universității, la poalele florilor, alături de spectatori și o gardiană de onoare",
+   "iz": "izobreteniya-01-07"
+  },
+  "В 1931 году Колесова отправили в Чусовую, в Пермский край, заведовать инфекционным отделением в разгар сыпного тифа.": {
+   "t": "În 1931, Kolesov a fost trimis la Chusova, în regiunea Permului, pentru a conduce o secțiune de infecții infecțioase în timpul tipitei.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В 1931 году Колесова отправили в Чусовую, в Пермский край, заведовать инфекционным отделением в разгар сыпного тифа. Тиф, дифтерия и скарлатина лежали вместе, водопровод и канализация не работали.": {
+   "t": "În 1931, Kolesov a fost trimis la Chusova, în regiunea Permului, pentru a conduce o secțiune de infecții infecțioase în timpul tipitei. Tifusul, difteria şi scarlatina erau împreună, apa şi canalizarea nu funcţionau.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В 1953 году он первым соединил на собаке внутреннюю грудную артерию с артерией сердца - за одиннадцать лет до операции Колесова на человеке.": {
+   "t": "În 1953, el a fost primul care a conectat arterele toracice interne cu arterele inimii unui câine — cu unsprezece ani înainte de operația Kolesov la om.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В 1953-м в Москве Демихов делал опыт на собаке без шва, в 1967-м в Кливленде Фавалоро шунтировал веной.": {
+   "t": "În 1953, în Moscova, Demikhov a făcut un experiment pe câine fără cusătură, iar în 1967, în Cleveland, Favaloro a făcut o şuntare cu venă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В 1968 году у трех больных, которых готовили к плановой операции, начался инфаркт.": {
+   "t": "În 1968, trei pacienţi care erau pregătiţi pentru o operaţie planificată au avut un infarct.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В 1968 году у трех больных, которых готовили к плановой операции, начался инфаркт. Колесов шунтировал их экстренно, на работающем сердце: двоих - ручным швом, третьего - советским сосудосшивающим аппаратом АСЦ-4. Все трое выжили.": {
+   "t": "În 1968, trei pacienţi care erau pregătiţi pentru o operaţie planificată au avut un infarct. Roţile le-au fost şuntate de urgenţă, pe inima care lucra: două cu un cusut manual, iar al treilea cu un aparat sovietic ASC-4. Toţi trei au supravieţuit.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В 2024 году, к 60-летию операции, в Павловском университете сказали так: \"Весь мир знает, что пионером был Василий Иванович Колесов\".": {
+   "t": "În 2024, la 60 de ani de la operație, Universitatea din Pavlov a spus: \"Toată lumea știe că pionierul a fost Vasily Ivanovich Kolesov\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "В Ленинграде Василий Колесов сделал первое в мире коронарное шунтирование - пришил внутреннюю грудную артерию больного к артерии бьющегося сердца": {
+   "t": "În Leningrad, Vasily Kolesov a efectuat prima operaţie coronariană din lume — a ataşat arterele toracice interioare ale pacientului la arterele inimii care bătea",
+   "iz": "izobreteniya-01-07"
+  },
+  "В Чусовой он встретил и жену - акушера Эттель Исаевну Керштейн.": {
+   "t": "În Chusova, el și-a întâlnit soția — obstetricianul Etel Isayevna Kerstein.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В блокаду голод едва не остановил ему сердце - а он в 1942-м собрал в осажденном городе конференцию.": {
+   "t": "În timpul blocajului, foametea aproape că i-a oprit inima — iar în 1942 a organizat o conferinţă în oraşul asediat.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В ноябре 1966 года редактор американского \"The Journal of Thoracic and Cardiovascular Surgery\" отправил рукопись Колесова на рецензию Дональду Эффлеру - шефу Кливлендской клиники, где работал Рене Фавалоро.": {
+   "t": "În noiembrie 1966, editorul revistei americane \"The Journal of Thoracic and Cardiovascular Surgery\" a trimis manuscrisul lui Kolesov pentru a fi revizuit de Donald Effler — șeful clinicii din Cleveland, unde lucra René Favaloro.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В тысяча девятьсот шестьдесят восьмом году у трех больных, которых готовили к плановой операции, начался инфаркт.": {
+   "t": "În anul 1968 trei pacienţi care erau pregătiţi pentru o operaţie planificată au avut un infarct.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В тысяча девятьсот шестьдесят восьмом году у трех больных, которых готовили к плановой операции, начался инфаркт. Колесов шунтировал их экстренно, на работающем сердце: двоих ручным швом, третьего советским сосудосшивающим аппаратом. Этим аппаратом он пришил артерию к сердцу еще двадцать второго марта тысяча девятьсот шестьдесят седьмого года. Все трое выжили. Сегодня это закон лечения инфаркта: чем раньше восстановлен кровоток, тем больше сердца спасено.": {
+   "t": "În anul 1968 trei pacienţi care erau pregătiţi pentru o operaţie planificată au avut un infarct. Roţile le-au fost şuntate de urgenţă, cu inima în mişcare: două cu cusăturile manuale, a treia cu un aparat sovietic. Cu acest aparat, el a înfipt o arteră la inimă încă din data de 22 martie 1967. Toţi trei au supravieţuit. Astăzi, legea tratamentului infarctului cardiac este că, cu cât recâştigi mai repede fluxul sanguin, cu atât mai mult inima e salvată.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В университете, где Колесов сделал первую операцию, такие операции теперь идут планово, по несколько в день.": {
+   "t": "La universitatea în care Kolesov a făcut prima operaţie, aceste operaţii sunt organizate acum, câteva pe zi.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В этой клинике к 1966 году сделали сотни \"непрямых\" операций на сердце, прежде чем Колесов перешел к прямому шунту.": {
+   "t": "În această clinică, până în 1966, au fost efectuate sute de operaţii \"indirekte\" pe inimă înainte ca Kolesov să treacă la un şunt direct.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В. И. Колесов": {
+   "t": "V. I. Colesov",
+   "iz": "izobreteniya-01-07"
+  },
+  "В. И. Колесов оперирует": {
+   "t": "V. I. Kolesov operează",
+   "iz": "izobreteniya-01-07"
+  },
+  "В. И. Колесова": {
+   "t": "V. I. Colesova",
+   "iz": "izobreteniya-01-07"
+  },
+  "В. И. Колесова, 1966": {
+   "t": "V. I. Kolesova, 1966",
+   "iz": "izobreteniya-01-07"
+  },
+  "В. И. Колесова.": {
+   "t": "V. I. Kolesov.",
+   "iz": "izobreteniya-01-07"
+  },
+  "В. М. Седов, А. С. Немков. \"Василий Иванович Колесов и его роль в развитии коронарной хирургии\"": {
+   "t": "V. M. Sedov, A. \"Vasily Ivanovich Kolesov și rolul său în dezvoltarea chirurgiei coronare\"",
+   "iz": "izobreteniya-01-07"
+  },
+  "Василий Колесов · кафедра факультетской хирургии 1-го Ленинградского медицинского института им.": {
+   "t": "Vasily Kolesov · catedra de chirurgie facultate a 1-lea Institutul de medicină din Leningrad.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Василий Колесов · кафедра факультетской хирургии 1-го Ленинградского медицинского института им. И. П. Павлова": {
+   "t": "Vasily Kolesov · catedra de chirurgie facultate a 1-lea Institutul de medicină din Leningrad. I. P. Pavlova",
+   "iz": "izobreteniya-01-07"
+  },
+  "Василий Колесов наложил соединение вручную, \"под контролем лупы\", не останавливая сердце и без аппарата искусственного кровообращения: тяжелобольному, считал он, этот аппарат только вредит.": {
+   "t": "Vasily Kolesov a aplicat legătura manual, \"sub controlul unei lupi\", fără oprirea inimii și fără un aparat de circulație artificială a sângelui: bolnavului greu, credea el, acest aparat doar dăunează.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Василий Колесов родился 24 сентября 1904 года в вологодской деревне Мартьяновская, в крестьянской семье, где было шестеро детей.": {
+   "t": "Vasily Kolesov s-a născut la 24 septembrie 1904 în satul Marțianovskaya din Vologda, într-o familie de țărani care avea șase copii.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Веной с ноги больного": {
+   "t": "Vena de la piciorul bolnavului",
+   "iz": "izobreteniya-01-07"
+  },
+  "Владимир Демихов в скульптурном портрете 1969 года.": {
+   "t": "Vladimir Demikhov în portretul sculptural din 1969.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Владимир Демихов в скульптурном портрете 1969 года. В 1953 году он первым соединил на собаке внутреннюю грудную артерию с артерией сердца - за одиннадцать лет до операции Колесова на человеке.": {
+   "t": "Vladimir Demikhov în portretul sculptural din 1969. În 1953, el a fost primul care a conectat arterele toracice interne cu arterele inimii unui câine — cu unsprezece ani înainte de operația Kolesov la om.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Внутренней грудной артерией - сосудом, который идет вдоль грудины.": {
+   "t": "Artera toracică internă este un vas care merge de-a lungul pieptului.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Внутренней грудной артерией - сосудом, который идет вдоль грудины. Фавалоро через три года взял вену.": {
+   "t": "Artera toracică internă este un vas care merge de-a lungul pieptului. Favaloro a luat o venă după trei ani.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Вологда": {
+   "t": "Vologda",
+   "iz": "izobreteniya-01-07"
+  },
+  "Вологодский государственный историко-архитектурный и художественный музей-заповедник": {
+   "t": "Muzeul- rezervaţie istorico- arhitecturală şi artistică de stat din Vologda",
+   "iz": "izobreteniya-01-07"
+  },
+  "Все трое выжили.": {
+   "t": "Toţi trei au supravieţuit.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Всю блокаду Колесов оперировал в Ленинграде - в больнице имени Ленина на Васильевском острове, потом старшим хирургом эвакогоспиталя; операции шли круглые сутки.": {
+   "t": "Kolesov a operat întreaga blocadă în Leningrad — la spitalul numit Lenin de pe insula Vasilyev, apoi chirurg șef al evaco-spitalului; operațiile au durat 24 de ore.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Всю блокаду Колесов оперировал в Ленинграде, операции шли круглые сутки.": {
+   "t": "Kolesov a operat întreaga blocadă în Leningrad, operațiunile au durat 24 de ore din 24.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Всю блокаду Колесов оперировал в Ленинграде, операции шли круглые сутки. Зимой тысяча девятьсот сорок второго года у истощенного хирурга от голода в сердечной сумке скопилась вода, и его с трудом выходили к весне. От голода он потерял брата, племянницу и племянника. И в том же году собрал в блокадном городе научную конференцию: показал двух раненых, спасенных сосудистым швом, и доложил о лечении ран бактериофагом.": {
+   "t": "Kolesov a operat întreaga blocadă în Leningrad, operațiunile au durat 24 de ore din 24. În iarna anului 1942, un chirurg epuizat şi înfometat a adunat apă într-o pungă cardiacă, iar primăvara l-a făcut să plece cu greu. Din cauza foametei şi-a pierdut fratele, nepoata şi nepotul. În același an, a organizat o conferință științifică în orașul blocat: a arătat doi răniți salvați prin sutură vasculară și a raportat tratamentul rănilor cu bacteriofag.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Выдержало.": {
+   "t": "A rezistat.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Выучившись грамоте и чистописанию, он подрабатывал писарем при церкви в селе Кубенское и пел в церковном хоре.": {
+   "t": "După ce a învățat să scrie și să citească, a lucrat ca scriitor la biserica din satul Kubenskoye și a cântat în corul bisericii.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Глянцев С. П. \"В. П. Демихов (1954-1955)\" // Трансплантология. 2015.": {
+   "t": "\"V. P. Demikhov (1954-1955) \" // Transplantologie. 2015.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Глянцев С. П. \"Трудно быть гением…": {
+   "t": "\"E greu să fii un geniu...",
+   "iz": "izobreteniya-01-07"
+  },
+  "Глянцев С. П. \"Трудно быть гением… (к 100-летию В. П. Демихова)\" // Хирургия им. Н. И. Пирогова. 2016.": {
+   "t": "\"E greu să fii un geniu... (la 100 de ani de la V. P. Demikhov) \" // Chirurgie im. N. I. Pirogova, 2016.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Голос ведет по залу Василия Колесова: от шунта на бьющемся сердце через спасенных при инфаркте и запрет конгресса к блокадной конференции тысяча девятьсот сорок второго года.": {
+   "t": "Vocea conduce în sala lui Vasily Kolesov: de la un şunt la o inimă bătută, prin cei salvaţi de infarct şi interzicerea congresului până la conferinţa de blocare din anul 1942.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Гонения на Колесова продолжались до тех пор, пока революционным методом лечения ИБС не заинтересовалась мировая медицинская наука\" (Медпортал).": {
+   "t": "Persecuţia lui Kolesov a continuat până când ştiinţa medicală mondială s-a interesat de această metodă revoluţionară de tratament pentru IBS\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Гонения на хирурга продолжались, пока его методом не заинтересовалась мировая медицина.": {
+   "t": "Urmărirea chirurgului a continuat până când medicina internaţională s-a interesat de metoda sa.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Гонения на хирурга продолжались, пока его методом не заинтересовалась мировая медицина. Сегодня шунтирование - самая частая операция на сердце в мире.": {
+   "t": "Urmărirea chirurgului a continuat până când medicina internaţională s-a interesat de metoda sa. Astăzi, bypass-ul cardiac este cea mai frecventă operaţie la inimă din lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Гонения продолжались, пока методом не заинтересовалась мировая медицина.": {
+   "t": "Persecuţiile au continuat până când medicina mondială a devenit interesată de metodă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Государственный музей истории Санкт-Петербурга": {
+   "t": "Muzeul de Stat al Istoriei din Sankt Petersburg",
+   "iz": "izobreteniya-01-07"
+  },
+  "Граница первенства: первое в мире успешное шовное маммарно-коронарное шунтирование человеку - собственная внутренняя грудная артерия, пришитая к артерии сердца вручную, 25 февраля 1964 года.": {
+   "t": "Limita de primă clasă: primul șunt mamar-coronar cu succes realizat pe o persoană — propria arteră internă a pieptului, cusută manual la artera inimii, 25 februarie 1964.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Граница первенства: первое в мире успешное шовное маммарно-коронарное шунтирование человеку - собственная внутренняя грудная артерия, пришитая к артерии сердца вручную, 25 февраля 1964 года. С этой операции началась регулярная коронарная хирургия.": {
+   "t": "Limita de primă clasă: primul șunt mamar-coronar cu succes realizat pe o persoană — propria arteră internă a pieptului, cusută manual la artera inimii, 25 februarie 1964. Cu această operaţie a început chirurgia coronariană obişnuită.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Да, но только на час": {
+   "t": "Da, dar doar o oră",
+   "iz": "izobreteniya-01-07"
+  },
+  "Да, сердце остановили": {
+   "t": "Da, s-a oprit inima",
+   "iz": "izobreteniya-01-07"
+  },
+  "Дата условная: 7 января - день календаря музея; сама операция прошла 25 февраля 1964 года в Ленинграде.": {
+   "t": "Data condiționată: 7 ianuarie — ziua din calendarul muzeului; operația însăși a avut loc la 25 februarie 1964 în Leningrad.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Двенадцать: за три года после первой операции Колесов сделал уже 12 таких шунтов.": {
+   "t": "Douăsprezece: în cei trei ani de la prima operaţie, Kolesov a făcut deja 12 astfel de şunte.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Демихову": {
+   "t": "Demihovă",
+   "iz": "izobreteniya-01-07"
+  },
+  "Десять фактов о Колесове": {
+   "t": "Zece lucruri interesante despre roţi",
+   "iz": "izobreteniya-01-07"
+  },
+  "Для викторины нужен JavaScript. Ответы: 1 - 25 февраля 1964 года, Ленинград; 2 - собственная внутренняя грудная артерия; 3 - нет, сердце билось; 4 - Дональду Эффлеру из Кливленда; 5 - шунтировал при начинающемся инфаркте, и все трое выжили.": {
+   "t": "Trebuie să foloseşti JavaScript pentru a răspunde la un test. Răspunsurile: 1 — 25 februarie 1964, Leningrad; 2 — propria arteră toracică interioară; 3 — nu, inima bătea; 4 — Donald Effler din Cleveland; 5 — a fost şuntat la un infarct incipient şi toţi trei au supravieţuit.",
+   "iz": "izobreteniya-01-07"
+  },
+  "До операции на человеке Колесов ставил опыты на собаках: чтобы уложиться в жесткий лимит времени, он сам усовершенствовал сосудосшивающий аппарат.": {
+   "t": "Înainte de a fi operat pe om, Kolesov făcea experimente pe câini: pentru a se potrivi limitelor stricte ale timpului, el însuşi îmbunătăţise aparatul vasospirator.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Дога прожила с новым руслом крови семь лет, но в клинику этот опыт тогда не пустили.": {
+   "t": "Doga a supravieţuit cu un nou flux de sânge timp de şapte ani, dar clinica nu l-a acceptat atunci.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Дога прожила с новым руслом крови семь лет.": {
+   "t": "Doga a trăit şapte ani cu o nouă sursă de sânge.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Дога прожила с новым руслом крови семь лет. Уже в 1955 году президент АМН Бакулев назвал опыт с трибуны съезда хирургов, но в клинику его тогда не пустили. Колесов знал эту работу и ссылался на нее в своих книгах; в 1964 году он сделал то же самое человеку - но уже ручным швом.": {
+   "t": "Doga a trăit şapte ani cu o nouă sursă de sânge. Deja în 1955, președintele AMN Bakulov a menționat experiența de pe tribuna congresului chirurgilor, dar nu a fost admis la clinică atunci. Kolesov a cunoscut această operație și s-a referit la ea în cărțile sale; în 1964, el a făcut același lucru pentru o persoană — dar cu un cusut manual.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Дональду Эффлеру, шефу Кливлендской клиники": {
+   "t": "Donald Effler, directorul clinicii din Cleveland",
+   "iz": "izobreteniya-01-07"
+  },
+  "Его клиника с 1964 по 1967 год была единственным местом в мире, где успешно шунтировали сердце; сам этот корпус - более поздний.": {
+   "t": "Clinica sa, din 1964 până în 1967, a fost singurul loc din lume unde s-a făcut cu succes o operaţie de bypass cardiac; însăşi această clădire este mai recentă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Еще пять": {
+   "t": "Încă cinci",
+   "iz": "izobreteniya-01-07"
+  },
+  "Еще факты": {
+   "t": "Alte fapte",
+   "iz": "izobreteniya-01-07"
+  },
+  "Журнал им.": {
+   "t": "Înregistrează-i.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Забайкальский краевой краеведческий музей им.": {
+   "t": "Muzeul de topografie din regiunea Transbaikală, numit după.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Забайкальский краевой краеведческий музей им. А. К. Кузнецова": {
+   "t": "Muzeul de topografie din regiunea Transbaikală, numit după. A. K. Kuznetsova",
+   "iz": "izobreteniya-01-07"
+  },
+  "Запрет и признание": {
+   "t": "Interzicerea și recunoașterea",
+   "iz": "izobreteniya-01-07"
+  },
+  "Запрет, рекорд и шов на шлангах": {
+   "t": "Interdicţie, record şi sutură de furtun",
+   "iz": "izobreteniya-01-07"
+  },
+  "Здравствуйте. Мы в зале первого в мире коронарного шунтирования. Василий Колесов наложил соединение вручную, \"под контролем лупы\", не останавливая сердце и без аппарата искусственного кровообращения: тяжелобольному, считал он, этот аппарат только вредит. С двадцать пятого февраля тысяча девятьсот шестьдесят четвертого года по девятое мая тысяча девятьсот шестьдесят седьмого года его отделение в Ленинграде оставалось единственным в мире, где успешно делали коронарное шунтирование.": {
+   "t": "Bună ziua. Suntem în prima sală de operaţii coronariene din lume. Vasily Kolesov a aplicat legătura manual, \"sub controlul unei lupi\", fără oprirea inimii și fără un aparat de circulație artificială a sângelui: bolnavului greu, credea el, acest aparat doar dăunează. Din data de 25 februarie a anului 1964 până în data de 9 mai a anului 1967, secţia sa din Leningrad era singura din lume unde se făcea cu succes şuntarea coronariană.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Зимой 1942 года у истощенного хирурга от голода развился тяжелый гидроперикард - вода в сердечной сумке; его с трудом выходили к весне.": {
+   "t": "În iarna anului 1942, un chirurg epuizat de foame a dezvoltat un hidropericard greu — apă în punga cardiacă; abia ieșea la primăvară.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Зимой 1942 года у истощенного хирурга от голода развился тяжелый гидроперикард - вода в сердечной сумке; его с трудом выходили к весне. Он потерял от голода брата, племянницу и племянника; тело брата сам отвез к грузовику, шедшему на Пискаревское кладбище.": {
+   "t": "În iarna anului 1942, un chirurg epuizat de foame a dezvoltat un hidropericard greu — apă în punga cardiacă; abia ieșea la primăvară. El și-a pierdut din cauza foametei fratele, nepoata și nepotul; cadavrul fratelui său a fost dus de el însuși la un camion care se îndrepta spre cimitirul Piskarev.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Зимой тысяча девятьсот сорок второго года у истощенного хирурга от голода в сердечной сумке скопилась вода, и его с трудом выходили к весне.": {
+   "t": "În iarna anului 1942, un chirurg epuizat şi înfometat a adunat apă într-o pungă cardiacă, iar primăvara l-a făcut să plece cu greu.",
+   "iz": "izobreteniya-01-07"
+  },
+  "И более чем в 90% случаев хирурги используют внутреннюю грудную артерию - как Колесов: она почти не поражается атеросклерозом.": {
+   "t": "Şi în mai mult de 90% din cazuri, chirurgii folosesc artera toracică interioară ca pe o roată: aproape că nu e afectată de ateroscleroză.",
+   "iz": "izobreteniya-01-07"
+  },
+  "И в том же 1942-м собрал в блокадном городе научную конференцию: показал двух раненых, спасенных сосудистым швом, и доложил о лечении ран бактериофагом.": {
+   "t": "Și în același an, 1942, a organizat o conferință științifică într-un oraș blocat: a arătat doi răniți salvați prin sutură vasculară și a raportat despre tratamentul rănilor cu bacteriofag.",
+   "iz": "izobreteniya-01-07"
+  },
+  "И в том же году собрал в блокадном городе научную конференцию: показал двух раненых, спасенных сосудистым швом, и доложил о лечении ран бактериофагом.": {
+   "t": "În același an, a organizat o conferință științifică în orașul blocat: a arătat doi răniți salvați prin sutură vasculară și a raportat tratamentul rănilor cu bacteriofag.",
+   "iz": "izobreteniya-01-07"
+  },
+  "И маммарокоронарный анастомоз более чем в 90% случаев кардиохирургами используется во время этих операций\".": {
+   "t": "Iar anastomoza mammar-coronariană este utilizată în peste 90% din cazuri de către chirurgii cardiaci în timpul acestor operaţii\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. И. Грекова\", 2015, т. 174": {
+   "t": "I. I. Greckova\", 2015, vol. 174",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. П. Павлова": {
+   "t": "I. P. Pavlova",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. П. Павлова · \"МИР 24\", 29.02.2024": {
+   "t": "I. P. Pavlova · \"MIR 24\", 29.02.2024",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. П. Павлова · открытие бюста В. И. Колесову, 30.08.2021": {
+   "t": "Pavlova · deschiderea bustului lui V. I. Kolesov, 30.08.2021",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. П. Павлова, 2021.": {
+   "t": "I. P. Pavlova, 2021.",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. П. Павлова, 30 августа 2021 года.": {
+   "t": "I. P. Pavlova, 30 august 2021.",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. П. Павлова, новость от 30 августа 2021 года": {
+   "t": "I. P. Pavlova, 30 august 2021",
+   "iz": "izobreteniya-01-07"
+  },
+  "И. П. Павлова: \"МИР 24 - 60 лет назад было проведено первое маммарокоронарное шунтирование\", 29.02.2024": {
+   "t": "I. P. Pavlova: \"În urmă cu 24 — 60 de ani, a fost efectuată prima șuntare mammarokoronară\", 29.02.2024",
+   "iz": "izobreteniya-01-07"
+  },
+  "Изображение.": {
+   "t": "O imagine.",
+   "iz": "izobreteniya-01-07"
+  },
+  "История в 45 секунд": {
+   "t": "O poveste în 45 de secunde",
+   "iz": "izobreteniya-01-07"
+  },
+  "Их эффект наступал медленно - и именно это подтолкнуло Колесова к прямому шунту: пришить артерию к сердцу сразу.": {
+   "t": "Efectul lor a fost lent, ceea ce l-a determinat pe Kolesov să opteze pentru o ascuţire directă a arterei la inimă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "К 1966 году клиника сделала 310 операций Фиески, а с 1962-го - 21 операцию Вайнберга.": {
+   "t": "Până în 1966, clinica a făcut 310 de operaţii Fiesky, iar din 1962 — 21 de operaţii Weinberg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "К 1966 году клиника сделала 310 операций Фиески, а с 1962-го - 21 операцию Вайнберга. Это \"непрямые\" способы подвести к сердцу больше крови.": {
+   "t": "Până în 1966, clinica a făcut 310 de operaţii Fiesky, iar din 1962 — 21 de operaţii Weinberg. Acestea sunt modalităţi indirecte de a aduce mai mult sânge la inimă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Кадры ролика - подлинные: открытие бюста В. И. Колесова и цветы к бюсту, фото 2021 года.": {
+   "t": "Fotografiile filmului sunt originale: deschiderea bustului lui V. I. Kolesov și florile la bust, fotografie din 2021.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Кадры ролика - подлинные: открытие бюста В. И. Колесова и цветы к бюсту, фото 2021 года. Сгенерированных нейросетью кадров нет. Закадровый текст озвучен синтезом речи.": {
+   "t": "Fotografiile filmului sunt originale: deschiderea bustului lui V. I. Kolesov și florile la bust, fotografie din 2021. Nu există imagini generate de reţeaua neuronală. Textul din spatele cadrului este sintetizat prin vorbire.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Кливленд, Р. Фавалоро": {
+   "t": "Cleveland, R. Favaloro",
+   "iz": "izobreteniya-01-07"
+  },
+  "Книга \"Хирургическое лечение коронарной болезни сердца\" под редакцией профессора Колесова вышла в 1966 году - в тот самый год, когда всесоюзный конгресс кардиологов решил его операцию запретить.": {
+   "t": "Cartea \"Tratamentul chirurgical al bolii coronariene a inimii\", editată de profesorul Kolesov, a apărut în 1966 — în același an în care Congresul Uniunii Cardologice a decis să-i interzică operația.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Книга под редакцией В. И. Колесова": {
+   "t": "Cartea editată de V. I. Kolesov",
+   "iz": "izobreteniya-01-07"
+  },
+  "Когда и где прошла первая в мире шовная операция коронарного шунтирования?": {
+   "t": "Când şi unde a avut loc prima sutură coronariană din lume?",
+   "iz": "izobreteniya-01-07"
+  },
+  "Когда у двух детей с дифтерией после трахеотомии случились смертельные осложнения, хирург предложил третью операцию сделать Колесову.": {
+   "t": "Când doi copii cu difterie au suferit complicaţii mortale după traheotomie, chirurgul i-a propus lui Kolesov o a treia operaţie.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Когда у двух детей с дифтерией после трахеотомии случились смертельные осложнения, хирург предложил третью операцию сделать Колесову. Она прошла успешно. Анатомию он потом отрабатывал с патологоанатомом в маленькой часовне.": {
+   "t": "Când doi copii cu difterie au suferit complicaţii mortale după traheotomie, chirurgul i-a propus lui Kolesov o a treia operaţie. A trecut cu bine. A studiat anatomia cu patologul într-o mică capelă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов В. И. \"Современные проблемы хирургического лечения коронарной болезни сердца\".": {
+   "t": "Kolesov V. I. \"Problemele moderne ale tratamentului chirurgical al bolii coronare a inimii\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов В. И. \"Современные проблемы хирургического лечения коронарной болезни сердца\". М.: Медицина, 1965. Хранится: Вологодский государственный историко-архитектурный и художественный музей-заповедник. Госкаталог музейного фонда РФ, рег.": {
+   "t": "Kolesov V. I. \"Problemele moderne ale tratamentului chirurgical al bolii coronare a inimii\". M.: Medicină, 1965. Se păstrează: Muzeul- rezervație istorică, arhitecturală și artistică din Vologda. Statalogul fondului de muzee al Federației Ruse, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов взял левую внутреннюю грудную артерию - сосуд, который идет вдоль грудины, - и соединил ее \"конец в конец\" с ветвью огибающей артерии сердца, в обход суженного участка.": {
+   "t": "Kolesov a luat artera toracică internă stângă, vasul care merge de-a lungul pieptului, şi l-a conectat \"sfârşit în sfîrşit\" cu o ramură a arterei circumvalente a inimii, ocoleşte zona îngustă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов знал эту работу и в тысяча девятьсот шестьдесят четвертом году сделал то же самое человеку, уже ручным швом.": {
+   "t": "Kolesov ştia meseria asta şi în anul 1964 a făcut acelaşi lucru pentru o persoană, cu un costum manual.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов знал эту работу и ссылался на нее в своих книгах; в 1964 году он сделал то же самое человеку - но уже ручным швом.": {
+   "t": "Kolesov a cunoscut această operație și s-a referit la ea în cărțile sale; în 1964, el a făcut același lucru pentru o persoană — dar cu un cusut manual.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов наложил соединение вручную, \"под контролем лупы\", не останавливая сердце и без аппарата искусственного кровообращения: тяжелобольному, считал он, этот аппарат только вредит.": {
+   "t": "Kolesov a pus conexiunea manual, \"sub controlul unei lupi\", fără oprirea inimii și fără un aparat de circulație artificială: pacientului grav, credea el, acest aparat nu face decât rău.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов первым в мире сделал шунтирование через миниторакотомию - небольшой разрез сбоку грудной клетки.": {
+   "t": "Kolesov a fost primul din lume care a făcut un bypass prin mini-toracotomie, o mică incizie pe partea laterală a pieptului.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов шунтировал их экстренно, на работающем сердце: двоих - ручным швом, третьего - советским сосудосшивающим аппаратом АСЦ-4.": {
+   "t": "Roţile le-au fost şuntate de urgenţă, pe inima care lucra: două cu un cusut manual, iar al treilea cu un aparat sovietic ASC-4.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Колесов шунтировал их экстренно, на работающем сердце: двоих ручным швом, третьего советским сосудосшивающим аппаратом.": {
+   "t": "Roţile le-au fost şuntate de urgenţă, cu inima în mişcare: două cu cusăturile manuale, a treia cu un aparat sovietic.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Кому американский журнал отправил статью Колесова на рецензию?": {
+   "t": "Cui i-a trimis revista americană articolul lui Kolesov pentru recenzie?",
+   "iz": "izobreteniya-01-07"
+  },
+  "Корпус клиники, где работал В. И. Колесов": {
+   "t": "Corpul clinicii în care a lucrat V. I. Kolesov",
+   "iz": "izobreteniya-01-07"
+  },
+  "Красная обложка книги \"Хирургическое лечение коронарной болезни сердца\", издательство \"Медицина\", 1966": {
+   "t": "Coperta roșie a cărții \"Tratamentul chirurgical al bolii coronariene a inimii\", editura \"Medicina\", 1966",
+   "iz": "izobreteniya-01-07"
+  },
+  "Кубенское писарем и пел в церковном хоре\".": {
+   "t": "Cuban scriitor şi cânta în corul bisericii\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Л. Л. Берман": {
+   "t": "L.L. Berman",
+   "iz": "izobreteniya-01-07"
+  },
+  "Ленинград, 25 февраля 1964 года.": {
+   "t": "Leningrad, 25 februarie 1964.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Ленинград, 25 февраля 1964 года. В 1953-м в Москве Демихов делал опыт на собаке без шва, в 1967-м в Кливленде Фавалоро шунтировал веной.": {
+   "t": "Leningrad, 25 februarie 1964. În 1953, în Moscova, Demikhov a făcut un experiment pe câine fără cusătură, iar în 1967, în Cleveland, Favaloro a făcut o şuntare cu venă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Ленинград, В. И. Колесов": {
+   "t": "Leningrad, V. I. Colesov",
+   "iz": "izobreteniya-01-07"
+  },
+  "Ленинградский хирург Василий Колесов сделал первое в мире коронарное шунтирование - пришил собственную артерию человека к живому, бьющемуся сердцу.": {
+   "t": "Chirurgul din Leningrad, Vasily Kolesov, a realizat prima operaţie de şuntare coronariană la nivel mondial. A ataşat o arteră proprie unei persoane la inima vie care bătea.",
+   "iz": "izobreteniya-01-07"
+  },
+  "М. Е. Синельников, А. В. Чумаков.": {
+   "t": "M. E. Sinelnikov, A. V. Chumakov.",
+   "iz": "izobreteniya-01-07"
+  },
+  "М. Е. Синельников, А. В. Чумаков. \"Операция маммарно-коронарного шунтирования: история разработки и внедрения в клинику\"": {
+   "t": "M. E. Sinelnikov, A. V. Chumakov. \"Operaţia de şuntare mamar-coronariană: istoria dezvoltării şi introducerii în clinică\"",
+   "iz": "izobreteniya-01-07"
+  },
+  "М.: Медицина, 1965.": {
+   "t": "M.: Medicină, 1965.",
+   "iz": "izobreteniya-01-07"
+  },
+  "М.: Медицина, 1966.": {
+   "t": "M.: Medicină, 1966.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Мальчишкой будущий хирург сердца пел в церковном хоре и подрабатывал писарем.": {
+   "t": "În copilărie, viitorul chirurg cardiac cânta în corul bisericii şi lucra ca scriitor.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Мемуары \"Записки старого хирурга\" при жизни не вышли: Колесов умер в 1992 году, а книгу издали его ученики в 2001-м.": {
+   "t": "Memoarele \"Notele unui chirurg bătrân\" nu au fost publicate în timpul vieții sale: Kolesov a murit în 1992, iar cartea a fost publicată de elevii săi în 2001.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Мемуары Колесова вышли через 9 лет после его смерти, а его операцию делают почти везде в мире.": {
+   "t": "Memoarele lui Kolesov au apărut la nouă ani după moartea sa, iar operaţia sa este făcută aproape peste tot în lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Металлической трубкой": {
+   "t": "Cu o ţeavă metalică",
+   "iz": "izobreteniya-01-07"
+  },
+  "Молодые кардиохирурги учатся шить \"по Колесову\" на шлангах - с первого года ординатуры.": {
+   "t": "Tinerii chirurgi cardiologi învaţă să coase \"după Kolesov\" pe furtunuri din primul an de stagiu.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Москва, В. П. Демихов": {
+   "t": "Moscova, V. P. Demikhov",
+   "iz": "izobreteniya-01-07"
+  },
+  "Мы в зале первого в мире коронарного шунтирования.": {
+   "t": "Suntem în prima sală de operaţii coronariene din lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Н. И. Пирогова\", 2016": {
+   "t": "N. I. Pirogova\", 2016",
+   "iz": "izobreteniya-01-07"
+  },
+  "Н. И. Пирогова. 2016.": {
+   "t": "N. I. Pirogova, 2016.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Нет, шил на бьющемся сердце": {
+   "t": "Nu, seamănă cu inima în bătaie",
+   "iz": "izobreteniya-01-07"
+  },
+  "Новый корпус хирургической клиники профессора Колесова в 1-м Ленинградском медицинском институте имени Павлова, 1977 год.": {
+   "t": "Corpul nou al clinicii chirurgicale a profesorului Kolesov din Institutul de Medicină Pavlov din Leningrad, 1977.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Новый корпус хирургической клиники профессора Колесова в 1-м Ленинградском медицинском институте имени Павлова, 1977 год. Его клиника с 1964 по 1967 год была единственным местом в мире, где успешно шунтировали сердце; сам этот корпус - более поздний.": {
+   "t": "Corpul nou al clinicii chirurgicale a profesorului Kolesov din Institutul de Medicină Pavlov din Leningrad, 1977. Clinica sa, din 1964 până în 1967, a fost singurul loc din lume unde s-a făcut cu succes o operaţie de bypass cardiac; însăşi această clădire este mai recentă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Новый корпус хирургической клиники профессора Колесова\".": {
+   "t": "Corpul nou al clinicii chirurgicale a profesorului Kolesov\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Обычно для операции на сердце грудь вскрывают широко.": {
+   "t": "De obicei, pentru o operaţie la inimă, pieptul este deschis larg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Обычно для операции на сердце грудь вскрывают широко. Колесов первым в мире сделал шунтирование через миниторакотомию - небольшой разрез сбоку грудной клетки.": {
+   "t": "De obicei, pentru o operaţie la inimă, pieptul este deschis larg. Kolesov a fost primul din lume care a făcut un bypass prin mini-toracotomie, o mică incizie pe partea laterală a pieptului.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Он потерял от голода брата, племянницу и племянника; тело брата сам отвез к грузовику, шедшему на Пискаревское кладбище.": {
+   "t": "El și-a pierdut din cauza foametei fratele, nepoata și nepotul; cadavrul fratelui său a fost dus de el însuși la un camion care se îndrepta spre cimitirul Piskarev.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Она прошла успешно.": {
+   "t": "A trecut cu bine.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Операция": {
+   "t": "Operaţiunea",
+   "iz": "izobreteniya-01-07"
+  },
+  "Операция закончилась успешно\".": {
+   "t": "Operaţia s-a terminat cu succes\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Опыт В. П. Демихова по пересадке головы собаки": {
+   "t": "Experiența lui V. P. Demikhov în transplantul capului câinelui",
+   "iz": "izobreteniya-01-07"
+  },
+  "Останавливал ли Колесов сердце и подключал ли аппарат искусственного кровообращения?": {
+   "t": "A oprit inima lui Kolesov şi a pornit aparatul de circulaţie artificială?",
+   "iz": "izobreteniya-01-07"
+  },
+  "От голода он потерял брата, племянницу и племянника.": {
+   "t": "Din cauza foametei şi-a pierdut fratele, nepoata şi nepotul.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Ответы: 1 - 25 февраля 1964 года, Ленинград; 2 - собственная внутренняя грудная артерия; 3 - нет, сердце билось; 4 - Дональду Эффлеру из Кливленда; 5 - шунтировал при начинающемся инфаркте, и все трое выжили.": {
+   "t": "Răspunsurile: 1 — 25 februarie 1964, Leningrad; 2 — propria arteră toracică interioară; 3 — nu, inima bătea; 4 — Donald Effler din Cleveland; 5 — a fost şuntat la un infarct incipient şi toţi trei au supravieţuit.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Ответь на пять вопросов о Колесове и его шунте на бьющемся сердце.": {
+   "t": "Răspunde la cinci întrebări despre Roată şi şuntul ei asupra inimii care bate.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Открытие бюста В. И. Колесову в ПСПбГМУ им.": {
+   "t": "Deschiderea bustului lui V. I. Kolesov în PSPbDMU.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Открытие бюста В. И. Колесову в ПСПбГМУ им. И. П. Павлова": {
+   "t": "Deschiderea bustului lui V. I. Kolesov în PSPbDMU. I. P. Pavlova",
+   "iz": "izobreteniya-01-07"
+  },
+  "Открытие бюста В. И. Колесову в Первом Санкт-Петербургском медицинском университете им.": {
+   "t": "Deschiderea bustului lui V. I. Kolesov în Prima Universitate de Medicină din Sankt-Peterburg, numită după numele său.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Открытие бюста В. И. Колесову в Первом Санкт-Петербургском медицинском университете им. И. П. Павлова, 30 августа 2021 года.": {
+   "t": "Deschiderea bustului lui V. I. Kolesov în Prima Universitate de Medicină din Sankt-Peterburg, numită după numele său. I. P. Pavlova, 30 august 2021.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Открытый деревянный футляр с бархатным ложем: в нем металлический сосудосшивающий аппарат, сменные диски и пинцет": {
+   "t": "Cutier deschis din lemn cu pat de catifea: în el este un aparat metalic de uscare a vaselor, discuri și pințet schimbătoare",
+   "iz": "izobreteniya-01-07"
+  },
+  "ПСПбГМУ им.": {
+   "t": "- Da, domnule.",
+   "iz": "izobreteniya-01-07"
+  },
+  "ПСПбГМУ им. И. П. Павлова · \"МИР 24\", 29.02.2024": {
+   "t": "- Da, domnule. I. P. Pavlova · \"MIR 24\", 29.02.2024",
+   "iz": "izobreteniya-01-07"
+  },
+  "ПСПбГМУ им. И. П. Павлова · открытие бюста В. И. Колесову, 30.08.2021": {
+   "t": "- Da, domnule. Pavlova · deschiderea bustului lui V. I. Kolesov, 30.08.2021",
+   "iz": "izobreteniya-01-07"
+  },
+  "ПСПбГМУ им. И. П. Павлова: \"МИР 24 - 60 лет назад было проведено первое маммарокоронарное шунтирование\", 29.02.2024": {
+   "t": "- Da, domnule. I. P. Pavlova: \"În urmă cu 24 — 60 de ani, a fost efectuată prima șuntare mammarokoronară\", 29.02.2024",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первенство Колесова - шов и человек.": {
+   "t": "Primăria lui Kolesov — cusătura şi omul.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первого ноября тысяча девятьсот пятьдесят третьего года московский биолог Владимир Демихов соединил собаке по кличке Дога внутреннюю грудную артерию с сердечной.": {
+   "t": "În prima zi a lunii noiembrie a anului mil nouă sute cincizeci şi trei, un biolog din Moscova, Vladimir Demikhov, a conectat arterele toracice interioare cu cele cardiace ale unui câine pe nume Dog.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первое в мире коронарное шунтирование": {
+   "t": "Prima operaţie coronariană din lume",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первое в мире коронарное шунтирование, В. И. Колесов, 1964 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Prima șuntare coronariană din lume, V. I. Kolesov, 1964 — Muzeul \"Ce au inventat rușii primii în lume\"",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первое шунтирование Колесов сделал в 1964 году, а уже в 1966-м всесоюзный конгресс кардиологов решил запретить операцию как вредную.": {
+   "t": "Kolesov a făcut primul bypass în 1964, iar deja în 1966, Congresul Cardiologilor din Uniunea Sovietică a decis să interzică operația ca fiind dăunătoare.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первым в мире Колесов шил шунт на бьющемся сердце - без аппарата искусственного кровообращения.": {
+   "t": "Roata a fost prima din lume care a făcut un shunt la inimă, fără aparatul de circulaţie artificială.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первым в мире Колесов шунтировал сердце через маленький разрез сбоку груди.": {
+   "t": "A fost primul din lume în care Roata a ocolit inima printr-o mică incizie pe partea laterală a pieptului.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Первым в мире он шунтировал сердце во время начинающегося инфаркта - и все трое больных выжили.": {
+   "t": "A fost primul din lume care a făcut o intervenţie cardiacă în timpul unui infarct, şi toţi cei trei au supravieţuit.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Перед тем как вскрыть артерию сердца, хирург восемь минут держал ее пережатой и следил за кардиограммой: выдержит ли сердце.": {
+   "t": "Înainte de a deschide artera cardiacă, chirurgul o ținea strânsă timp de opt minute și urmărea dacă inima îi rezista.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Перед тем как вскрыть артерию сердца, хирург восемь минут держал ее пережатой и следил за кардиограммой: выдержит ли сердце. Выдержало. Шов наложен вручную, под лупой. Боли ушли - по словам университета, больной был избавлен от них на три года.": {
+   "t": "Înainte de a deschide artera cardiacă, chirurgul o ținea strânsă timp de opt minute și urmărea dacă inima îi rezista. A rezistat. Cuţitul a fost aplicat manual, sub lupuţă. Durerile au dispărut — conform universităţii, pacientul a fost eliberat de dureri timp de trei ani.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Пересадил сердце": {
+   "t": "Transplant de inimă",
+   "iz": "izobreteniya-01-07"
+  },
+  "Позже клиника Колесова шунтировала даже больного, которого только что вывели из клинической смерти.": {
+   "t": "Mai târziu, clinica Kolesov a şuntat chiar şi un pacient care tocmai ieşise din moarte clinică.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Построил сшивающий аппарат": {
+   "t": "A construit un aparat de cusut",
+   "iz": "izobreteniya-01-07"
+  },
+  "Признали Колесова не сразу.": {
+   "t": "Nu l-au recunoscut pe Kolesov imediat.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Признали Колесова не сразу. Уже в тысяча девятьсот шестьдесят шестом году всесоюзный конгресс кардиологов решил запретить его операцию как вредную. Гонения продолжались, пока методом не заинтересовалась мировая медицина. Сегодня шунтирование - самая частая операция на сердце в мире, и более чем в девяноста случаях из ста хирурги берут ту же внутреннюю грудную артерию, что и Колесов: она почти не поражается атеросклерозом.": {
+   "t": "Nu l-au recunoscut pe Kolesov imediat. În anul 1966, Congresul Cardiologilor a decis să-i interzică operaţia, considerând-o dăunătoare. Persecuţiile au continuat până când medicina mondială a devenit interesată de metodă. Astăzi, bypass-ul este cea mai frecventă operație cardiacă din lume, și în peste 90 din 100 de cazuri, chirurgii iau aceeași arteră toracică interioară ca a lui Kolesov: aceasta nu este afectată aproape deloc de ateroscleroza.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Профессор Колесов оперирует в клинике 1-го Ленинградского медицинского института, 1970-е годы.": {
+   "t": "Profesorul Kolesov operează în clinica Institutului de Medicină din Leningrad, anii 1970.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Профессор Колесов оперирует в клинике 1-го Ленинградского медицинского института, 1970-е годы. В этой клинике к 1966 году сделали сотни \"непрямых\" операций на сердце, прежде чем Колесов перешел к прямому шунту.": {
+   "t": "Profesorul Kolesov operează în clinica Institutului de Medicină din Leningrad, anii 1970. În această clinică, până în 1966, au fost efectuate sute de operaţii \"indirekte\" pe inimă înainte ca Kolesov să treacă la un şunt direct.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Профессор Колесов оперирует в клинике института\".": {
+   "t": "Profesorul Kolesov opereaza la clinica institutului\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Рене Фавалоро из Кливленда, которого на Западе называют отцом шунтирования, в 1967 году внедрил аорто-коронарное шунтирование собственной веной больного.": {
+   "t": "René Favaloro din Cleveland, cunoscut în Occident ca părintele şuntării, a implementat în 1967 o operaţie de aorta coronariană cu propria venă a pacientului.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Рене Фавалоро из Кливленда, которого на Западе называют отцом шунтирования, в 1967 году внедрил аорто-коронарное шунтирование собственной веной больного. У Колесова шунтом была артерия - и было это в 1964-м.": {
+   "t": "René Favaloro din Cleveland, cunoscut în Occident ca părintele şuntării, a implementat în 1967 o operaţie de aorta coronariană cu propria venă a pacientului. Colesov a avut un şunt la o arteră în 1964.",
+   "iz": "izobreteniya-01-07"
+  },
+  "С 25 февраля 1964 года по 9 мая 1967 года хирургическое отделение Колесова в Ленинграде оставалось единственным в мире, где успешно делали коронарное шунтирование.": {
+   "t": "Din 25 februarie 1964 până la 9 mai 1967, secția de chirurgie Kolesov din Leningrad a rămas singura în lume unde s-a făcut cu succes șuntarea coronariană.",
+   "iz": "izobreteniya-01-07"
+  },
+  "С двадцать пятого февраля тысяча девятьсот шестьдесят четвертого года по девятое мая тысяча девятьсот шестьдесят седьмого года его отделение в Ленинграде оставалось единственным в мире, где успешно делали коронарное шунтирование.": {
+   "t": "Din data de 25 februarie a anului 1964 până în data de 9 mai a anului 1967, secţia sa din Leningrad era singura din lume unde se făcea cu succes şuntarea coronariană.",
+   "iz": "izobreteniya-01-07"
+  },
+  "С этой операции началась регулярная коронарная хирургия.": {
+   "t": "Cu această operaţie a început chirurgia coronariană obişnuită.",
+   "iz": "izobreteniya-01-07"
+  },
+  "С. 202-211": {
+   "t": "Părţi:",
+   "iz": "izobreteniya-01-07"
+  },
+  "С. 90-95": {
+   "t": "Paginile 90-95",
+   "iz": "izobreteniya-01-07"
+  },
+  "С. 94-99": {
+   "t": "Paginile 94-99",
+   "iz": "izobreteniya-01-07"
+  },
+  "С. П. Глянцев.": {
+   "t": "S. P. Glanţev.",
+   "iz": "izobreteniya-01-07"
+  },
+  "С. П. Глянцев. \"В. П. Демихов (1954-1955)\"": {
+   "t": "S. P. Glanţev. \"V. P. Demikhov (1954-1955) \"",
+   "iz": "izobreteniya-01-07"
+  },
+  "С. П. Глянцев. \"Трудно быть гением… (к 100-летию В. П. Демихова)\"": {
+   "t": "S. P. Glanţev. \"E greu să fii un geniu... (Pentru 100 de ani V. P. Demikhov) \"",
+   "iz": "izobreteniya-01-07"
+  },
+  "Самому Фавалоро": {
+   "t": "Pe Favaloro însuşi",
+   "iz": "izobreteniya-01-07"
+  },
+  "Санкт-Петербург, ПСПбГМУ им.": {
+   "t": "Sankt-Petersburg, PSPbSMU.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Санкт-Петербург, ПСПбГМУ им. И. П. Павлова": {
+   "t": "Sankt-Petersburg, PSPbSMU. I. P. Pavlova",
+   "iz": "izobreteniya-01-07"
+  },
+  "Светлая обложка брошюры: \"В. И. Колесов.": {
+   "t": "Coperta albă a broșurii: \"V. I. Kolesov.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Светлая обложка брошюры: \"В. И. Колесов. Современные проблемы хирургического лечения коронарной болезни сердца\", издательство \"Медицина\", 1965": {
+   "t": "Coperta albă a broșurii: \"V. I. Kolesov. Problemele moderne ale tratamentului chirurgical al bolii coronariene a inimii\", editura \"Medicina\", 1965",
+   "iz": "izobreteniya-01-07"
+  },
+  "Свой путь в коронарную хирургию Колесов сам считал \"не оцененным по достоинству современниками\".": {
+   "t": "Calea sa în chirurgia coronariană a fost considerată de Kolesov \"neevaluat de contemporanii săi\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Свой путь в коронарную хирургию Колесов сам считал \"не оцененным по достоинству современниками\". Мемуары \"Записки старого хирурга\" при жизни не вышли: Колесов умер в 1992 году, а книгу издали его ученики в 2001-м.": {
+   "t": "Calea sa în chirurgia coronariană a fost considerată de Kolesov \"neevaluat de contemporanii săi\". Memoarele \"Notele unui chirurg bătrân\" nu au fost publicate în timpul vieții sale: Kolesov a murit în 1992, iar cartea a fost publicată de elevii săi în 2001.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Свою первую операцию молодой врач сделал вместо хирурга - и спас ребенка.": {
+   "t": "Un tânăr doctor a făcut prima operaţie în locul unui chirurg şi a salvat un copil.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сегодня в 9 из 10 шунтирований хирурги берут ту же грудную артерию, что Колесов в 1964-м.": {
+   "t": "Astăzi, în 9 din 10 operaţii chirurgicale, chirurgul scoate aceeaşi arteră toracică pe care a scos-o Kolesov în 1964.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сегодня хирургия сердца идет именно туда: разрез меньше, без аппарата искусственного кровообращения, на работающем сердце.": {
+   "t": "Astăzi, chirurgia cardiacă merge exact acolo: cu o incizie mai mică, fără un dispozitiv artificial de circulație a sângelui pe inima care funcționează.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сегодня шунтирование - самая частая операция на сердце в мире, и более чем в девяноста случаях из ста хирурги берут ту же внутреннюю грудную артерию, что и Колесов: она почти не поражается атеросклерозом.": {
+   "t": "Astăzi, bypass-ul este cea mai frecventă operație cardiacă din lume, și în peste 90 din 100 de cazuri, chirurgii iau aceeași arteră toracică interioară ca a lui Kolesov: aceasta nu este afectată aproape deloc de ateroscleroza.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сегодня шунтирование - самая частая операция на сердце в мире.": {
+   "t": "Astăzi, bypass-ul cardiac este cea mai frecventă operaţie la inimă din lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сегодня это закон лечения инфаркта: чем раньше восстановлен кровоток, тем больше сердца спасено.": {
+   "t": "Astăzi, legea tratamentului infarctului cardiac este că, cu cât recâştigi mai repede fluxul sanguin, cu atât mai mult inima e salvată.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сегодня это закон лечения инфаркта: чем раньше восстановлен кровоток, тем больше сердца спасено. Позже клиника Колесова шунтировала даже больного, которого только что вывели из клинической смерти.": {
+   "t": "Astăzi, legea tratamentului infarctului cardiac este că, cu cât recâştigi mai repede fluxul sanguin, cu atât mai mult inima e salvată. Mai târziu, clinica Kolesov a şuntat chiar şi un pacient care tocmai ieşise din moarte clinică.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сегодня, по словам авторов статьи к его 110-летию, \"едва ли найдется клиника в мире\", где не применяют его операцию.": {
+   "t": "Astăzi, potrivit autorilor articolului de la aniversarea a 110 de ani, \"este greu să găseşti o clinică din lume\" în care această operaţie nu este practicată.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Седов В. М., Немков А. С. \"Василий Иванович Колесов и его роль в развитии коронарной хирургии\" // Вестник хирургии им. И. И. Грекова. 2015. Т. 174": {
+   "t": "Sedov V. M., Nemkov A. S. \"Kolesov Vasily Ivanovich și rolul său în dezvoltarea chirurgiei coronare\" I. I. Grecova, 2015. T. 174",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сердце билось, аппарата не было: тяжелобольному, считал Колесов, он только вредит.": {
+   "t": "Inima bătea, aparatul nu era: bolnavului grav, credea Kolesov, doar dăunează.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сердце билось, аппарата не было: тяжелобольному, считал Колесов, он только вредит. Шов - вручную, под лупой.": {
+   "t": "Inima bătea, aparatul nu era: bolnavului grav, credea Kolesov, doar dăunează. Se coase manual, sub lupuţă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Серпухов": {
+   "t": "Serpuhovici",
+   "iz": "izobreteniya-01-07"
+  },
+  "Серпуховский историко-художественный музей": {
+   "t": "Muzeul Istoric-Artistic din Serpuhova",
+   "iz": "izobreteniya-01-07"
+  },
+  "Синельников М. Е., Чумаков А. В. \"Операция маммарно-коронарного шунтирования: история разработки и внедрения в клинику\", XIX сессия НЦССХ им. А. Н. Бакулева, 2015": {
+   "t": "Sinelnikov M. E., Chumakov A. V. \"Operațiunea de șuntare mamar-coronariană: istoria dezvoltării și introducerii în clinică\", XIX sesiune a NCSSH al lui I. A. N. Bakuleva, 2015",
+   "iz": "izobreteniya-01-07"
+  },
+  "Синельников М. Е., Чумаков А. В. \"Операция маммарно-коронарного шунтирования: история разработки и внедрения в клинику\", XIX сессия НЦССХ им. А. Н. Бакулева, 2015 (racvs.ru)": {
+   "t": "Sinelnikov M. E., Chumakov A. V. \"Operațiunea de șuntare mamar-coronariană: istoria dezvoltării și introducerii în clinică\", XIX sesiune a NCSSH al lui P. A. N. Bakuleva, 2015 (racvs.ru)",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сколько больных с пришитой к сердцу грудной артерией было у Колесова, когда в 1967 году его статья вышла в американском журнале?": {
+   "t": "Câţi pacienţi cu artera toracică cusută la inimă avea Kolesov când articolul său a apărut în 1967 într-o revistă americană?",
+   "iz": "izobreteniya-01-07"
+  },
+  "Скульптор Соловьев А. В. \"Портрет доктора биологических наук В. П. Демихова. Голова\", 1969. Хранится: Серпуховский историко-художественный музей, инв. ск.-304. Госкаталог музейного фонда РФ, рег.": {
+   "t": "Sculptorul Solovyev A. V. \"Portretul doctorului de ştiinţe biologice V. Capul\", 1969. Se păstrează: Muzeul Istoric-Artistic Serpuhov, intr. Statalogul fondului de muzee al Federației Ruse, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Скульптурный портрет В. П. Демихова, А. В. Соловьев, 1969": {
+   "t": "Portretul sculptural al lui V.P. Demikhov, A.V. Solovyov, 1969",
+   "iz": "izobreteniya-01-07"
+  },
+  "Собака по кличке Дога": {
+   "t": "Un câine pe nume Dog",
+   "iz": "izobreteniya-01-07"
+  },
+  "Собственной внутренней грудной артерией больного": {
+   "t": "Artera toracică internă proprie a pacientului",
+   "iz": "izobreteniya-01-07"
+  },
+  "Советский аппарат для циркулярного сшивания кровеносных сосудов, 1958 год.": {
+   "t": "Aparatul sovietic pentru cusut circulator al vaselor de sânge, 1958.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Советский аппарат для циркулярного сшивания кровеносных сосудов, 1958 год. Аппаратом этого типа в 1967 году Колесов соединил артерию с сердечной: шов наложила машина, а не рука хирурга.": {
+   "t": "Aparatul sovietic pentru cusut circulator al vaselor de sânge, 1958. Cu un astfel de aparat, în 1967, Kolesov a conectat o arteră cu cea cardiacă: sutura a fost făcută de o mașină, nu de mâna chirurgului.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Современные проблемы хирургического лечения коронарной болезни сердца\", издательство \"Медицина\", 1965": {
+   "t": "Problemele moderne ale tratamentului chirurgical al bolii coronariene a inimii\", editura \"Medicina\", 1965",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сотни медленных \"обходных\" операций подтолкнули Колесова пришить артерию прямо к сердцу.": {
+   "t": "Sute de intervenţii chirurgicale lente l-au determinat pe Kolesov să închidă o arteră direct la inimă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Спасенные при инфаркте": {
+   "t": "Salvate de infarct",
+   "iz": "izobreteniya-01-07"
+  },
+  "Статья все равно вышла в 1967 году, а Колесов ответил на комментарий там же.": {
+   "t": "Articolul a apărut oricum în 1967, iar Kolesov a răspuns la comentariu acolo.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Статья вышла в октябре 1967 года с оговоркой Эффлера, что он \"по некоторым позициям\" иного мнения; Колесов ответил ему там же. Историк Д. Джонс допускает, что Фавалоро знал о работе Колесова еще до публикации. А сам Фавалоро, сделавший сотни операций с той же грудной артерией, ни разу не пришил ее прямо к коронарной - начал лишь после 1968 года.": {
+   "t": "Articolul a apărut în octombrie 1967 cu o rezervă a lui Effler, că el \"pe anumite poziții\" este de altă părere; Kolesov i-a răspuns acolo. Istoricul D. Jones susține că Favaloro știa despre lucrarea lui Kolesov chiar înainte de publicare. Iar Favaloro, care a făcut sute de operaţii pe aceeaşi arteră toracică, n-a ataşat-o niciodată direct la artera coronariană. A început după 1968.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Студент Павловского": {
+   "t": "Student al lui Pavlovski",
+   "iz": "izobreteniya-01-07"
+  },
+  "Сшей шунт": {
+   "t": "O şuntare",
+   "iz": "izobreteniya-01-07"
+  },
+  "Т. 11": {
+   "t": "T. 11",
+   "iz": "izobreteniya-01-07"
+  },
+  "Там, где 60 лет назад стоял операционный стол Колесова, теперь ординаторская: врачи заполняют истории болезней.": {
+   "t": "Acolo unde acum 60 de ani era masa de operaţie a lui Kolesov, acum este o sală de consultaţii: medicii completează dosarele.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Тем же аппаратом через год Колесов шил шунт одному из трех больных, у которых начался инфаркт.": {
+   "t": "Un an mai târziu, cu acelaşi aparat, Kolesov a făcut un shunt pentru unul din cei trei pacienţi care au avut infarct.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Тиф, дифтерия и скарлатина лежали вместе, водопровод и канализация не работали.": {
+   "t": "Tifusul, difteria şi scarlatina erau împreună, apa şi canalizarea nu funcţionau.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Три года клиника Колесова была единственным местом в мире, где умели шунтировать сердце.": {
+   "t": "Timp de trei ani, clinica Kolesov a fost singurul loc din lume unde se putea face o operaţie cardiacă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "У Колесова шунтом была артерия - и было это в 1964-м.": {
+   "t": "Colesov a avut un şunt la o arteră în 1964.",
+   "iz": "izobreteniya-01-07"
+  },
+  "У трех больных начался инфаркт - Колесов шунтировал их экстренно, на работающем сердце. Все трое выжили.": {
+   "t": "Trei dintre pacienţi au avut infarct. Kolesov le-a făcut o intervenţie chirurgicală de urgenţă, cu inima încă activă. Toţi trei au supravieţuit.",
+   "iz": "izobreteniya-01-07"
+  },
+  "У этой операции был предшественник.": {
+   "t": "Această operaţiune a avut un predecesor.",
+   "iz": "izobreteniya-01-07"
+  },
+  "У этой операции был предшественник. Первого ноября тысяча девятьсот пятьдесят третьего года московский биолог Владимир Демихов соединил собаке по кличке Дога внутреннюю грудную артерию с сердечной. Шов он не накладывал, а вставлял в сосуды тонкую канюлю-тройник и затягивал нитками. Дога прожила с новым руслом крови семь лет, но в клинику этот опыт тогда не пустили. Колесов знал эту работу и в тысяча девятьсот шестьдесят четвертом году сделал то же самое человеку, уже ручным швом.": {
+   "t": "Această operaţiune a avut un predecesor. În prima zi a lunii noiembrie a anului mil nouă sute cincizeci şi trei, un biolog din Moscova, Vladimir Demikhov, a conectat arterele toracice interioare cu cele cardiace ale unui câine pe nume Dog. Nu punea cusăturile, ci introducea în vase un canuleţ subţire şi o strânge cu fire. Doga a supravieţuit cu un nou flux de sânge timp de şapte ani, dar clinica nu l-a acceptat atunci. Kolesov ştia meseria asta şi în anul 1964 a făcut acelaşi lucru pentru o persoană, cu un costum manual.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Уже в 1955 году президент АМН Бакулев назвал опыт с трибуны съезда хирургов, но в клинику его тогда не пустили.": {
+   "t": "Deja în 1955, președintele AMN Bakulov a menționat experiența de pe tribuna congresului chirurgilor, dar nu a fost admis la clinică atunci.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Уже в тысяча девятьсот шестьдесят шестом году всесоюзный конгресс кардиологов решил запретить его операцию как вредную.": {
+   "t": "În anul 1966, Congresul Cardiologilor a decis să-i interzică operaţia, considerând-o dăunătoare.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фавалоро через три года взял вену.": {
+   "t": "Favaloro a luat o venă după trei ani.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фонд сохранения наследия академика Ф. Г. Углова: \"25 февраля 1964 года в Ленинграде кардиохирург Василий Колесов провел первое в мире успешное коронарное шунтирование…\"": {
+   "t": "Fondul de conservare a moștenirii academicianului F. G. Uglov: \"La 25 februarie 1964, în Leningrad, chirurgul cardiac Vasily Kolesov a efectuat prima șuntare coronariană reușită din lume\"..",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фото · 2021": {
+   "t": "Fotografie · 2021",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фото: Берман Л. Л., 1970-е гг.": {
+   "t": "Foto: Berman L.L., anii '70.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фото: Берман Л. Л., 1970-е гг. \"1-й Медицинский институт имени академика И. П. Павлова. Профессор Колесов оперирует в клинике института\". Хранится: Государственный музей истории Санкт-Петербурга, инв. II-А-8370 н. Госкаталог музейного фонда РФ, рег.": {
+   "t": "Foto: Berman L.L., anii '70. \"I Institutul de Medicină al Academicianului I. P. Pavlov. Profesorul Kolesov opereaza la clinica institutului\". Se păstrează la Muzeul de Stat al Istoriei din Sankt-Petersburg, inv. II-A-8370 n. Statalogul fondului de muzee al Federației Ruse, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фото: Берман Л. Л., 1977.": {
+   "t": "Fotografie: Berman L.L., 1977.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фото: Берман Л. Л., 1977. \"1-й Медицинский институт имени академика И. П. Павлова. Новый корпус хирургической клиники профессора Колесова\". Хранится: Государственный музей истории Санкт-Петербурга, инв. II-А-8379 н. Госкаталог музейного фонда РФ, рег.": {
+   "t": "Fotografie: Berman L.L., 1977. \"I Institutul de Medicină al Academicianului I. P. Pavlov. Corpul nou al clinicii chirurgicale a profesorului Kolesov\". Se păstrează la Muzeul de Stat al Istoriei din Sankt-Petersburg, inv. II-A-8379 n. Statalogul fondului de muzee al Federației Ruse, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фото: пресс-служба ПСПбГМУ им. акад.": {
+   "t": "Foto: Serviciul de presă al PSPbDMU.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Фото: пресс-служба ПСПбГМУ им. акад. И. П. Павлова, 2021. Хранится: федеральное государственное бюджетное образовательное учреждение высшего образования \"Первый Санкт-Петербургский государственный медицинский университет имени академика И. П. Павлова\" Минздрава России, новость от 30 августа 2021 года на сайте университета.": {
+   "t": "Foto: Serviciul de presă al PSPbDMU. I. P. Pavlova, 2021. Se stochează: instituția federală de învățământ superior bugetară a Ministerului Sănătății al Rusiei, \"Prima Universitate Medicală Statală din Sankt-Petersburg în numele academicianului I. P. Pavlov\", știri din 30 august 2021 pe site-ul universității.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Хирург в блокаде": {
+   "t": "Chirurgul e blocat",
+   "iz": "izobreteniya-01-07"
+  },
+  "Хирург сердца": {
+   "t": "Chirurg al inimii",
+   "iz": "izobreteniya-01-07"
+  },
+  "Хирург, которого признали не сразу": {
+   "t": "Un chirurg care nu a fost recunoscut imediat",
+   "iz": "izobreteniya-01-07"
+  },
+  "Хранится: Вологодский государственный историко-архитектурный и художественный музей-заповедник.": {
+   "t": "Se păstrează: Muzeul- rezervație istorică, arhitecturală și artistică din Vologda.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Хранится: Государственный музей истории Санкт-Петербурга, инв.": {
+   "t": "Se păstrează la Muzeul de Stat al Istoriei din Sankt-Petersburg, inv.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Хранится: федеральное государственное бюджетное образовательное учреждение высшего образования \"Первый Санкт-Петербургский государственный медицинский университет имени академика И. П. Павлова\" Минздрава России, новость от 30 августа 2021 года на сайте университета.": {
+   "t": "Se stochează: instituția federală de învățământ superior bugetară a Ministerului Sănătății al Rusiei, \"Prima Universitate Medicală Statală din Sankt-Petersburg în numele academicianului I. P. Pavlov\", știri din 30 august 2021 pe site-ul universității.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ) · Вологодский государственный историко-архитектурный и художественный музей-заповедник · Госкаталог, рег.": {
+   "t": "Citarea în scopuri informative și didactice, cu indicarea autorului și a sursei (articolul 1274 din Codul civil al Federației Ruse) · Vologda muzeu- rezervație istoric- arhitecturală și artistică de stat",
+   "iz": "izobreteniya-01-07"
+  },
+  "Цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ) · Государственный музей истории Санкт-Петербурга · Госкаталог, рег.": {
+   "t": "Citarea în scopuri informaționale și de învățare, cu indicarea autorului și a sursei (articolul 1274 din Codul civil al RF) · Muzeul de stat al istoriei din Sankt-Petersburg · Statalog, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ) · Забайкальский краевой краеведческий музей им.": {
+   "t": "Citarea în scopuri informaționale și de învățare, cu indicarea autorului și a sursei (articolul 1274 din Codul civil al RF) · Muzeul localist din Transbaikal.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ) · Забайкальский краевой краеведческий музей им. А. К. Кузнецова · Госкаталог, рег.": {
+   "t": "Citarea în scopuri informaționale și de învățare, cu indicarea autorului și a sursei (articolul 1274 din Codul civil al RF) · Muzeul localist din Transbaikal. A. K. Kuznetsova · Statolog, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ) · Серпуховский историко-художественный музей · Госкаталог, рег.": {
+   "t": "Citarea în scopuri de informare și învățământ cu indicarea autorului și a sursei (articolul 1274 din Codul civil al RF) · Muzeul istoric-artistic Serpuhovskiy · Statalog, reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Чего здесь нет: идею обойти больную артерию сердца в опыте на животных первыми показали другие - Демихов в Москве и Мюррей в Канаде, независимо, в 1953 году, и без шва.": {
+   "t": "Ceea ce nu este aici: ideea de a ocoli o arteră a inimii bolnavă în experimentele pe animale a fost prezentată inițial de alții — Demikhov la Moscova și Murray în Canada, independent, în 1953, și fără coajă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Чего здесь нет: идею обойти больную артерию сердца в опыте на животных первыми показали другие - Демихов в Москве и Мюррей в Канаде, независимо, в 1953 году, и без шва. Первенство Колесова - шов и человек.": {
+   "t": "Ceea ce nu este aici: ideea de a ocoli o arteră a inimii bolnavă în experimentele pe animale a fost prezentată inițial de alții — Demikhov la Moscova și Murray în Canada, independent, în 1953, și fără coajă. Primăria lui Kolesov — cusătura şi omul.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Чем Колесов обошел суженную артерию сердца?": {
+   "t": "Cu ce a ocolit Kolesov arterele închise ale inimii?",
+   "iz": "izobreteniya-01-07"
+  },
+  "Через два года после первого шунта всесоюзный конгресс кардиологов решил эту операцию запретить.": {
+   "t": "La doi ani după primul ascensiune, Congresul Cardiologilor a decis să interzică această operaţie.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Через полвека доклад на сессии Бакулевского центра называет главным направлением современной коронарной хирургии именно \"отказ от ИК и выполнение операции на работающем сердце\".": {
+   "t": "O jumătate de secol mai târziu, un raport din cadrul unei sesiuni a Centrului Bakulevic menţiona că principala direcţie a chirurgiei coronariene moderne este \"refuzul IC şi efectuarea unei operaţii pe inima funcţională\".",
+   "iz": "izobreteniya-01-07"
+  },
+  "Через стекло видна операционная: хирурги в белых халатах и шапочках плотно обступили операционный стол": {
+   "t": "Prin sticlă se vede camera de operaţie: chirurgii în halete şi pălării albe stau strâns în jurul mesei de operaţie",
+   "iz": "izobreteniya-01-07"
+  },
+  "Четырехэтажный корпус клиники с лоджиями на первом этаже, перед ним площадка с высокими голыми деревьями": {
+   "t": "Corpul de patru etaje al clinicii cu loji la primul etaj, în fața acestuia un teren cu copaci goi înalți",
+   "iz": "izobreteniya-01-07"
+  },
+  "Чита": {
+   "t": "Citeşte",
+   "iz": "izobreteniya-01-07"
+  },
+  "Что Колесов сделал в 1968 году первым в мире?": {
+   "t": "Ce a făcut Kolesov în 1968, primul din lume?",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шов - вручную, под лупой.": {
+   "t": "Se coase manual, sub lupuţă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шов аппаратом АСЦ-4; первые в мире экстренные шунты при инфаркте": {
+   "t": "Seamă cu un aparat ASC-4; primele şunte de urgenţă la infarct din lume",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шов вместо рук хирурга наложил советский сосудосшивающий аппарат АСЦ-4.": {
+   "t": "Seamă în loc de mâinile chirurgului a fost aplicat un aparat de vasodizare sovietic ASC-4.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шов на бьющемся сердце": {
+   "t": "Seamă pe inima care bate",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шов наложен вручную, под лупой.": {
+   "t": "Cuţitul a fost aplicat manual, sub lupuţă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шов он не накладывал, а вставлял в сосуды тонкую канюлю-тройник и затягивал нитками.": {
+   "t": "Nu punea cusăturile, ci introducea în vase un canuleţ subţire şi o strânge cu fire.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шов он не накладывал: вставлял в сосуды тонкую стеклянную канюлю-тройник и затягивал нитками - так быстро, что сердце не успевало сбиться.": {
+   "t": "Nu punea cusături: introducea în vasele de sânge un canuleţ subţire din sticlă şi-l strânge cu fire — atât de repede încât inima nu avea timp să bată.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шовное шунтирование грудной артерией у человека, на работающем сердце": {
+   "t": "O operaţie de scurtcircuitare a arterei toracice la o persoană cu inima în funcţiune",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шунт грудной артерией у собаки, канюля без шва; Дога живет 7 лет": {
+   "t": "Un şunt pe o arteră toracică la un câine, canulele fără cusături; Câinele trăieşte 7 ani",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шунтировал сердце при начинающемся инфаркте": {
+   "t": "A şuntat un infarct incipient",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шунтирование стало самой частой операцией на сердце в мире.": {
+   "t": "Şuntarea a devenit cea mai frecventă operaţie cardiacă din lume.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Шунтирование стало самой частой операцией на сердце в мире. И более чем в 90% случаев хирурги используют внутреннюю грудную артерию - как Колесов: она почти не поражается атеросклерозом.": {
+   "t": "Şuntarea a devenit cea mai frecventă operaţie cardiacă din lume. Şi în mai mult de 90% din cazuri, chirurgii folosesc artera toracică interioară ca pe o roată: aproape că nu e afectată de ateroscleroză.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Этим аппаратом он пришил артерию к сердцу еще двадцать второго марта тысяча девятьсот шестьдесят седьмого года.": {
+   "t": "Cu acest aparat, el a înfipt o arteră la inimă încă din data de 22 martie 1967.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Это \"непрямые\" способы подвести к сердцу больше крови.": {
+   "t": "Acestea sunt modalităţi indirecte de a aduce mai mult sânge la inimă.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Эту операцию русские придумали дважды: Демихов в 1953-м - на собаке, Колесов в 1964-м - на человеке.": {
+   "t": "Ruşii au inventat această operaţiune de două ori: Demikhov în 1953 pe un câine, Kolesov în 1964 pe un om.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Эффлеру - шефу клиники, где работал Фавалоро.": {
+   "t": "Eiffler, şeful clinicii unde a lucrat Favaloro.",
+   "iz": "izobreteniya-01-07"
+  },
+  "Эффлеру - шефу клиники, где работал Фавалоро. Статья все равно вышла в 1967 году, а Колесов ответил на комментарий там же.": {
+   "t": "Eiffler, şeful clinicii unde a lucrat Favaloro. Articolul a apărut oricum în 1967, iar Kolesov a răspuns la comentariu acolo.",
+   "iz": "izobreteniya-01-07"
+  },
+  "без ИК": {
+   "t": "fără IC",
+   "iz": "izobreteniya-01-07"
+  },
+  "года": {
+   "t": "anului",
+   "iz": "izobreteniya-01-07"
+  },
+  "до самой частой операции мира": {
+   "t": "până la cea mai frecventă operaţie din lume",
+   "iz": "izobreteniya-01-07"
+  },
+  "инв. II-А-8370 н; Госкаталог рег.": {
+   "t": "Înv. II-A-8370 n; Reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "инв. II-А-8379 н; Госкаталог рег.": {
+   "t": "Înv. II-A-8379 n; Reg.",
+   "iz": "izobreteniya-01-07"
+  },
+  "инв. ск.-304; Госкаталог рег.": {
+   "t": "304; Catalogul de stat",
+   "iz": "izobreteniya-01-07"
+  },
+  "к 60-летию операции.": {
+   "t": "la 60 de ani de operaţie.",
+   "iz": "izobreteniya-01-07"
+  },
+  "на 3 года": {
+   "t": "pentru 3 ani",
+   "iz": "izobreteniya-01-07"
+  },
+  "на бьющемся сердце": {
+   "t": "Pe inima care bate",
+   "iz": "izobreteniya-01-07"
+  },
+  "операция 1964 года, блокада, 1967-1968, статья в американском журнале, мемуары.": {
+   "t": "Operaţiunea din 1964, blocada, 1967-1968, articolul dintr-o revistă americană, memoriile.",
+   "iz": "izobreteniya-01-07"
+  },
+  "первая операция": {
+   "t": "Prima operaţie",
+   "iz": "izobreteniya-01-07"
+  },
+  "под ред. проф.": {
+   "t": "Sub redacţia prof.",
+   "iz": "izobreteniya-01-07"
+  },
+  "под ред. проф. В. И. Колесова": {
+   "t": "Sub redacţia prof. V. I. Colesova",
+   "iz": "izobreteniya-01-07"
+  },
+  "пресс-служба ПСПбГМУ им. акад.": {
+   "t": "Serviciul de presă al PSPbDMU.",
+   "iz": "izobreteniya-01-07"
+  },
+  "пресс-служба ПСПбГМУ им. акад. И. П. Павлова": {
+   "t": "Serviciul de presă al PSPbDMU. I. P. Pavlova",
+   "iz": "izobreteniya-01-07"
+  },
+  "работающее сердце, шунт при инфаркте.": {
+   "t": "o inimă în funcţiune, un shunt pentru infarct.",
+   "iz": "izobreteniya-01-07"
+  },
+  "раньше Р. Фавалоро из Кливленда Колесов сделал шунтирование": {
+   "t": "Anterior, R. Favaloro de la Cleveland Wheels a făcut un by-pass",
+   "iz": "izobreteniya-01-07"
+  },
+  "раньше Фавалоро": {
+   "t": "Fost Favaloro",
+   "iz": "izobreteniya-01-07"
+  },
+  "рецензия Эффлера, Фавалоро, опыт Демихова.": {
+   "t": "Effler, Favaloro, experienţa lui Demikhov.",
+   "iz": "izobreteniya-01-07"
+  },
+  "сайт ПСПбГМУ им. акад.": {
+   "t": "site-ul PSPbDMU.",
+   "iz": "izobreteniya-01-07"
+  },
+  "сайт ПСПбГМУ им. акад. И. П. Павлова, новость от 30 августа 2021 года": {
+   "t": "site-ul PSPbDMU. I. P. Pavlova, 30 august 2021",
+   "iz": "izobreteniya-01-07"
+  },
+  "собака Дога, слова Бакулева.": {
+   "t": "Câinele Dog, cuvintele lui Bakulev.",
+   "iz": "izobreteniya-01-07"
+  },
+  "федеральное государственное бюджетное образовательное учреждение высшего образования \"Первый Санкт-Петербургский государственный медицинский университет имени академика И. П. Павлова\" Минздрава России, новость от 30 августа 2021 года на сайте университета": {
+   "t": "instituția federală de învățământ superior bugetară a Ministerului Sănătății al Rusiei \"Prima Universitate Medicală Statală din Sankt-Petersburg, numită după academicianul I. P. Pavlov\", știri din 30 august 2021 pe site-ul universității",
+   "iz": "izobreteniya-01-07"
+  }
+ }
+}

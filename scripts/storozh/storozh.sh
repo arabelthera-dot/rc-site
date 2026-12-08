@@ -176,5 +176,23 @@ if [ "$otkazy" -gt "$VPOROG" ]; then
     date -u +%FT%TZ > ".storozh/vykladka-$den-skazal"
   fi
 fi
+# Окно недели (Р975 п.27, 07.12.2026): «принято» из окна не на живом сайте дольше OKNO_MIN (120) мин — одно сообщение
+# на день музея (.storozh/okno-<музей>-<ММ-ДД>), дошло — отметка снимается. Сверка — scripts/storozh/okno.mjs.
+okno=$(node scripts/storozh/okno.mjs 2>&1 | grep -v '^okno:' || true)
+echo "окно недели: не дошло $(printf '%s' "$okno" | grep -c . || true)"
+[ -z "$okno" ] || { echo "### 🔴 Окно недели: «принято» не на сайте"; echo "$okno"; } >> "$SVODKA"
+for f in .storozh/okno-*; do
+  [ -e "$f" ] || continue
+  kl=$(basename "$f" | sed 's/^okno-//; s/-\([0-9][0-9]-[0-9][0-9]\)$/\/\1/')
+  printf '%s\n' "$okno" | grep -q "^$kl " || rm -f "$f"
+done
+printf '%s\n' "$okno" | while read -r kl url; do
+  [ -n "$kl" ] || continue
+  f=".storozh/okno-${kl/\//-}"
+  [ -f "$f" ] && continue
+  echo "::warning::окно: $kl «принято», но не на сайте"
+  shli "🔴 Окно недели: $kl «принято» больше ${OKNO_MIN:-120} мин назад, а на $ADRES/muzei/${kl%%/*}/okno-otvety.json его нет. Ответ: $url Запуск: $ZAPUSK"
+  date -u +%FT%TZ > "$f"
+done
 date -u +%FT%TZ > .storozh/posledniy   # каталог не пустой — кэш сохранится
 exit 0
