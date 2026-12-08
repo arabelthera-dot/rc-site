@@ -401,7 +401,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p paket
-          tar -czf paket/sayt.tar.gz -C dist .
+          # Р1129 (п.89): gzip в один поток — 23 с из 50 шага; pigz (есть в образе ubuntu-24.04) жмёт на всех ядрах тот же формат gzip.
+          if command -v pigz >/dev/null; then tar -I pigz -cf paket/sayt.tar.gz -C dist .; else tar -czf paket/sayt.tar.gz -C dist .; fi
+          echo "paket: сжато за $SECONDS с ($(command -v pigz >/dev/null && echo pigz || echo gzip))"
           (cd paket && sha256sum sayt.tar.gz > sayt.sha256)
           echo "paket: sayt.tar.gz $(du -m paket/sayt.tar.gz | cut -f1) МБ, $(cat paket/sayt.sha256)"
           # Настоящий предел (Р1127): файл релиза GitHub — меньше 2 ГиБ. Прогноз до запуска: прирост архива к прошлому
