@@ -120,7 +120,9 @@ for (const [u] of udary) {
   const url = u.href ?? snyat(u.src ?? '').match(/https?:\/\/\S+?(?=[\s;,]|\.?$)/)?.[0];
   if (url) istSsylki.push([url, (u.stranica != null ? snyat(String(u.stranica)) : null) ?? snyat(u.src ?? '').replace(/^Источник:\s*/, '').split(' — ')[0]]);
 }
-const istochniki = [], idPoUrl = new Map();
+// istochniki уже в дне (январь 01-07..09 искусства) — их id главнее: факт ссылается на них, недостающие адреса дописываются в конец.
+const istochniki = [...(d.istochniki ?? [])], idPoUrl = new Map(istochniki.map((x) => [raskryt(x.ssylka), x.id]));
+const bylo = istochniki.length;
 // Адрес с &amp; (сущность из html января) — в istochniki раскрытым, иначе пункт 40 (izob 01-11, cmvvs.ru).
 for (const [syroj, nazvanie] of istSsylki) {
   const url = raskryt(syroj);
@@ -132,6 +134,7 @@ for (const [syroj, nazvanie] of istSsylki) {
   istochniki.push({ id, baza: bazaPoHostu(url) ?? 'sajt-organizacii', nazvanie: nazvanie || host(url), ssylka: url });
 }
 if (!d.istochniki) vVerh('istochniki', istochniki);
+else if (istochniki.length > bylo) zamenit(doc.get('istochniki', true), zn(istochniki));
 udary.forEach(([u, put], i) => {
   const uzel = doc.getIn(put, true);
   const url = u.href ? raskryt(u.href) : [...idPoUrl.keys()].find((x) => raskryt(u.src ?? '').includes(x));
