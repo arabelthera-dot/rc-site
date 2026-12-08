@@ -19,10 +19,7 @@ permissions:
 # 20 минут при зелёном перезапуске). Прогон — 5 секунд и читает метку с заявки, параллельные прогоны безвредны.
 jobs:
   opasnye-puti:
-    # Р1129 п.89 (08.12): RC_RUNNER_LEGKIE='1' — на своём исполнителе vykladka, облачная очередь держала 5-секундную
-    # проверку минутами (#2506: QUEUED за прогонами perevod). Заявка с меткой st:gate-sergey — в облаке; заявку из чужой
-    # копии и правку .github/ исполнитель отвергает сам (~/actions-runner-hooks/tolko-vykladka.sh).
-    runs-on: ${{ vars.RC_RUNNER_LEGKIE == '1' && !contains(github.event.pull_request.labels.*.name, 'st:gate-sergey') && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: rukopisnye-dni — самодельную страницу дня не правят, только удаляют (Р383)

@@ -94,7 +94,13 @@ jobs:
   # какие карточки переводить и группы языков для матрицы
   plan:
     if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && (github.event_name == 'workflow_dispatch' || (vars.RC_PEREVOD || '1') != '0')
-    runs-on: ubuntu-latest
+    # Plan и sdat догона — на своём исполнителе (О2 п.4, r1141-p4, 08.12.2026): задания лёгкие (минуты), но в облаке ждали
+    # свободную из 20 машин, занятых переводом и проверками: в 48034154276 plan ждал 13 мин (09:54→10:07), в 48014399452
+    # sdat — 26 мин (09:27→09:53); цепочка догона последовательная, ожидание — до трети прогона на 2 карточки.
+    # Своя группа догона одна (SVOI_N ≤ 1), второй исполнитель perevod свободен. Включатель — тот же RC_RUNNER_PEREVOD (число групп, не 0);
+    # прогоны по слиянию — в облаке, как были. Как в мире — docs.github.com «Choosing the runner for a job» (как nado/deploy, #2460).
+    # Откат — вернуть runs-on: ubuntu-latest.
+    runs-on: ${{ (vars.RC_RUNNER_PEREVOD || '0') != '0' && (github.event_name == 'schedule' || inputs.dolg == true) && fromJSON('["self-hosted","perevod"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -111,6 +117,7 @@ jobs:
       FAYLY: ${{ inputs.fayly }}
       DOLG: ${{ github.event_name == 'schedule' || inputs.dolg == true }}
       IGRY: ${{ vars.RC_PEREVOD_IGRY == '1' }}
+      SRAZU: ${{ vars.RC_PEREVOD_SRAZU }}  # музеи через пробел, чьи карточки переводятся сразу при слиянии; пусто — все
       STROKI: ${{ inputs.stroki == true }}
       GH_TOKEN: ${{ github.token }}
       DOLG_N: 2  # тяжёлых карточек; лёгкие (кириллица в переводе) — попутно, до 20 (scripts/perevod-dolg.mjs)
@@ -163,6 +170,20 @@ jobs:
               b=$(basename "$s" .json); k="src/content/dni-shablon/${b%-*-*}/${b: -5}.yaml"
               [ -f "$k" ] && [[ " $FAYLY " != *" $k "* ]] && FAYLY="$FAYLY$k " && echo "игра $s → $k"
             done
+          fi
+          # Сразу при слиянии — только музеи из RC_PEREVOD_SRAZU (О2 п.4, 08.12.2026): с 08:32 по 12:11 девять слияний дней
+          # искусства подняли 9 прогонов по ~10 облачных групп, а догон долга пункта 4 (48036949033) простоял в очереди 2 ч.
+          # Карточки прочих музеев не теряются — их берёт догон (scripts/perevod-dolg.mjs) следом за днями пункта 4.
+          # Переменная не задана — как прежде, всё сразу. Откат — удалить переменную.
+          # Как в мире — Crowdin/Weblate переводят по расписанию пакетом, а не на каждое изменение исходника:
+          # https://docs.weblate.org/en/latest/admin/continuous.html#lazy-commits
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -n "${SRAZU// }" ]; then
+            ostav=""
+            for k in $FAYLY; do
+              m=$(basename "$(dirname "$k")")
+              if [[ " $SRAZU " == *" $m "* ]]; then ostav="$ostav$k "; else echo "в долг, не сразу: $k" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+            done
+            FAYLY="$ostav"
           fi
           echo "fayly=$FAYLY" >> "$GITHUB_OUTPUT"
           # правка ru.json слита — строки интерфейса переводятся и без карточек (О1 п.2)
@@ -360,7 +381,8 @@ jobs:
   sdat:
     needs: [plan, perevesti]
     if: always() && needs.plan.outputs.gruppy != '[]' && needs.plan.result == 'success'
-    runs-on: ubuntu-latest
+    # своё исполнение — как у plan (догон, RC_RUNNER_PEREVOD)
+    runs-on: ${{ (vars.RC_RUNNER_PEREVOD || '0') != '0' && (github.event_name == 'schedule' || inputs.dolg == true) && fromJSON('["self-hosted","perevod"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     permissions:
       contents: write
