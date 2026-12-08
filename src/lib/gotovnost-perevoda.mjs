@@ -3,15 +3,21 @@
 // переведён целиком и без устаревших строк, и дата перевода (docs/perevod-standart.md, п. 147).
 // Страница дня без перевода на другом языке не показывается: ни пометки hreflang, ни адреса в getStaticPaths
 // будущих языковых страниц дня — их отбирать через estPerevod(). Русский — всегда (язык оригинала).
+// Файл дня читается по требованию, в памяти остаётся только _gotovo (Р1127, 07.12.2026): прежний import.meta.glob
+// с eager встраивал в сборку все файлы переводов разом — память росла с каждой переводной страницей, выкладка 07.12
+// упала «heap out of memory». Как в мире — ссылки в заявке, раздел «Как это делают в мире».
 import { poUmolchaniyu } from './yazyki.mjs';
 import { brakYazyka } from './yazyk-perevoda.mjs';
+import { PAPKA_DNYA, chitat } from './perevod-papki.mjs';
 
-const fayly = import.meta.glob('../data/perevod/*/*.json', { eager: true, import: 'default' });
-const gotovo = {};
-for (const [put, f] of Object.entries(fayly)) Object.assign((gotovo[put.split('/').pop().replace(/\.json$/, '')] ??= {}), f?._gotovo ?? {});
+const gotovo = new Map();
 
 /** Языки дня с датой перевода: { en: '2026-11-10', … }; русского в списке нет — он оригинал. */
-export const yazykiDnya = (muzei, key) => gotovo[`${muzei}-${key}`] ?? {};
+export function yazykiDnya(muzei, key) {
+  const id = `${muzei}-${key}`;
+  if (!gotovo.has(id)) gotovo.set(id, chitat(PAPKA_DNYA, id)?._gotovo ?? {});
+  return gotovo.get(id);
+}
 
 /** Есть ли день на языке code: русский — всегда, прочие — только с готовым переводом, у которого title, h1 и description
  *  на этом языке (Р1032 мера 6, src/lib/yazyk-perevoda.mjs): не тот язык — ни флага, ни пометки hreflang. */

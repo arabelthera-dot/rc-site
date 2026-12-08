@@ -83,7 +83,7 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -161,6 +161,21 @@ jobs:
       - name: ves-sborki — пробы отчёта веса сборки
         timeout-minutes: 1
         run: node --test tests/ves-sborki/ves.test.mjs
+      # Ответ из окна недели (Р975 п.27): разбор комментария, «принято» в журнал и pokazan_sergeyu, ответ workflow
+      # и в заявку, и в наряд (живой день без заявки, Р1078). Откат — удалить шаг.
+      - name: okno-otvet — пробы ответа из окна и сторожа окна (scripts/storozh/okno.mjs)
+        timeout-minutes: 1
+        run: node --test scripts/okno-otvet.test.mjs scripts/storozh/okno.test.mjs
+      # Забор сайта разницей (п.89, Р1129): сервер с прошлым выпуском качает только изменённые файлы, устаревшая разница
+      # и испорченный сайт уходят в полный архив. Откат — удалить шаг.
+      - name: zabor — пробы забора сайта разницей (scripts/server/zabrat-sayt.sh, raznica-sayta.sh)
+        timeout-minutes: 2
+        run: node --test tests/zabor/zabor.test.mjs
+      # Внешние часы расписаний (п.89, 08.12.2026): таблица scripts/chasy/chasy.mjs сходится с cron и выключателями
+      # в .github/workflows — поменял cron, а часы пускают по старому периоду, — красное. Откат — удалить шаг.
+      - name: chasy — таблица внешних часов сходится с cron (scripts/chasy/chasy.mjs)
+        timeout-minutes: 1
+        run: node --test scripts/chasy/chasy.test.mjs
       # Замок кадров дня (Р408, Р90, Р536 п. 4; возвращён из архива Р627 по Р801, 17.11.2026): по карточкам
       # src/content/dni-shablon/<музей>/ — разных кадров ≥ 6, повтор по pHash (Хэмминг ≤ 8) и тот же файл дважды — брак,
       # адрес Википедии или Викисклада — брак, кадра нет в public/ — брак. Недобор лечит машина:
@@ -183,7 +198,7 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -193,13 +208,14 @@ jobs:
       # только экономит. Восстановление — после npm ci (он стирает node_modules). Заявка берёт кэш main (deploy.yml
       # кладёт тот же путь и ключ). Как в мире — docs.github.com «Caching dependencies». Откат — удалить шаг.
       - name: кэш сборки — og, картинки, лупа, Astro
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             node_modules/.astro
             node_modules/.cache/rc-og-den
             node_modules/.cache/rc-kartinki
             node_modules/.cache/rc-dz
+            node_modules/.cache/rc-tls
           key: rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'public/**') }}
           restore-keys: |
             rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
@@ -222,6 +238,9 @@ jobs:
           RC_POKAZ_SKRYTYE: '1'
       # Р531, аудит п.15: сборка не оставляет грязной копии — всё, что она пишет, либо в dist, либо в .gitignore.
       # Новый сгенерированный файл в git → красный здесь, а не тихий шум в чужих заявках.
+      # Вес сборки в лог (п.89, Р1127) — тем же счётом, что paket в deploy.yml; только для глаз, не проверка (Р627).
+      # Проверочная сборка шире живой (/ar/, /god/, скрытые дни), так что число здесь — верхняя оценка.
+      - run: echo "сборка без роликов и mp3 $(du -sm --apparent-size --exclude='*.mp3' dist | cut -f1) МБ (бюджет живого сайта 1000)"
       - name: сборка не оставила грязной копии
         run: |
           gryaz=$(git status --porcelain)
@@ -259,7 +278,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -300,7 +319,7 @@ jobs:
           filter: blob:none
       - name: obraz — начало подготовки
         run: echo "nachalo=$(date +%s)" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm

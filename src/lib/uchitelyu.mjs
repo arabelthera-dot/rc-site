@@ -56,7 +56,8 @@ export function uchitelyuDnya(d, code = 'ru') {
     v2 && { min: 5, etap: s('uchEtapMotiv'), t: s('uchTUgadat'), chto: s('uchChtoUgadat'), citata: v2.q },
     v1 && { min: 8, etap: novoe, t: s('uchTRassmotret'), chto: s(v1.naGlaz ? 'uchChtoRassmotretGlaz' : 'uchChtoRassmotretPary'), citata: v1.q },
     shagUznat,
-    v3 && { min: 7, etap: novoe, t: s('uchTPochuvstvovat'), chto: s('uchChtoPochuvstvovat').replace('{sudba}', d.sudba ? s('uchChtoSudba') : ''), citata: v3.q },
+    // О1 07.12: «Выслушайте…» — две целые фразы, без вставки {sudba}: склейку кусков NLLB переводил вразнобой («учеников {sudba}»).
+    v3 && { min: 7, etap: novoe, t: s('uchTPochuvstvovat'), chto: s(d.sudba ? 'uchChtoMneniyaSudba' : 'uchChtoMneniya'), citata: v3.q },
     { min: 7, etap: s('uchEtapZakr'), t: s('uchTProverit'), chto: d.quiz?.voprosy?.length ? sChislom(code, 'uchChtoViktorina', d.quiz.voprosy.length, 'uchVoprosovFormy') : s('uchChtoDetal') },
     { min: 4, etap: s('uchEtapRefl'), t: s('uchTItog'), chto: s('uchChtoItog') },
     { min: 2, etap: s('uchEtapDz'), t: s('uchTZadat'), chto: s('uchChtoDz') },

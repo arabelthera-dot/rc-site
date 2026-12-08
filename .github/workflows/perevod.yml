@@ -53,11 +53,18 @@
 # write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow) и предупреждение
 # GitHub о пропуске расписания под нагрузкой (https://docs.github.com/en/actions/reference/workflows-and-actions/
 # events-that-trigger-workflows#schedule). Откат — revert заявки avto-o2-1206-2250.
+# Строки интерфейса сами (О1 п.2, 07.12.2026): scripts/perevod-strok.mjs запускали помощники руками по языку — новые строки ru.json
+# (#2299 — 67 штук) неделями висели английскими: 07.12 у te, th, tr, uk, ur, vi нет 67–76 строк из 431. Теперь каждая группа
+# perevesti после дня переводит недостающие строки своих языков (перевод только того, чего нет, — готовые не трогаются), файлы
+# языков src/data/stroki/<код>.json идут отдельным артефактом (только изменённые — у групп разные файлы) в ту же заявку;
+# слияние правки ru.json само запускает прогон, ручной пуск — gh workflow run perevod.yml -f stroki=true. Как в мире —
+# Weblate: машинный перевод при обновлении исходника (https://docs.weblate.org/en/latest/admin/machine.html#automatic-translation).
+# Откат — revert заявки avto-o1-1207-1405-stroki-sami.
 name: perevod
 on:
   push:
     branches: [main]
-    paths: ['src/content/dni-shablon/**', 'src/data/igry/stroki/*.json']
+    paths: ['src/content/dni-shablon/**', 'src/data/igry/stroki/*.json', 'src/data/stroki/ru.json']
   workflow_dispatch:
     inputs:
       fayly:
@@ -68,6 +75,14 @@ on:
         description: "догон долга перевода (как по расписанию)"
         type: boolean
         default: false
+      stroki:
+        description: "перевести недостающие строки интерфейса (src/data/stroki) без карточек"
+        type: boolean
+        default: false
+      povtor:
+        description: "который подряд повтор догона после падения (ставит машина, задание trevoga)"
+        required: false
+        default: "0"
   schedule:
     - cron: '17 2,8,14,20 * * *'  # 05:17, 11:17, 17:17, 23:17 по Москве — догон долга (Р1027, О2)
 concurrency:
@@ -87,13 +102,19 @@ jobs:
     outputs:
       fayly: ${{ steps.plan.outputs.fayly }}
       gruppy: ${{ steps.plan.outputs.gruppy }}
+      mesta: ${{ steps.plan.outputs.mesta }}
+      svoi: ${{ steps.plan.outputs.svoi }}
       ostatok: ${{ steps.plan.outputs.ostatok }}
     env:
       FAYLY: ${{ inputs.fayly }}
       DOLG: ${{ github.event_name == 'schedule' || inputs.dolg == true }}
       IGRY: ${{ vars.RC_PEREVOD_IGRY == '1' }}
+      STROKI: ${{ inputs.stroki == true }}
       GH_TOKEN: ${{ github.token }}
-      DOLG_N: 2
+      DOLG_N: 2  # тяжёлых карточек; лёгкие (кириллица в переводе) — попутно, до 20 (scripts/perevod-dolg.mjs)
+      SVOI_N: ${{ vars.RC_RUNNER_PEREVOD || '0' }}
+      OBLAKO_DOLG: ${{ vars.RC_PEREVOD_OBLAKO_DOLG || '5' }}
+      GRUPPA_DOLG: ${{ vars.RC_PEREVOD_GRUPPA_DOLG || '4' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -110,14 +131,18 @@ jobs:
       - id: plan
         run: |
           if [ "$DOLG" = true ]; then
-            # дни, чей перевод уже в открытой заявке avto/perevod-…: файл ru/<музей>-<ММ-ДД>.json в её списке
-            KROME=$(gh pr list --state open --limit 100 --json headRefName,files \
-              -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .files[].path' \
-              | sed -n 's#^src/data/perevod/ru/\(.*\)\.json$#\1#p' | tr '\n' ' ')
+            # дни, чей перевод уже в открытой заявке avto/perevod-…: файл <код>/<музей>-<ММ-ДД>.json любого языка в её списке.
+            # О2 п.4, 08.12: брался только ru/…, а догон русский файл не меняет (в #2435 из 100 файлов ru — 0), и --json files
+            # отдаёт не больше 100 файлов — KROME был пуст, прогон цепочки 48002791462 80 мин переводил дни из #2435 заново (итог #2440 — 1 файл).
+            # Полный список файлов — REST с постраничной выдачей (https://docs.github.com/en/rest/pulls/pulls#list-pull-requests-files).
+            KROME=$(gh pr list --state open --limit 100 --json number,headRefName \
+              -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .number' \
+              | while read -r n; do gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$n/files" -q '.[].filename'; done \
+              | sed -n 's#^src/data/perevod/[^/]*/\([^/]*-[0-9][0-9]-[0-9][0-9]\)\.json$#\1#p' | sort -u | tr '\n' ' ')
             FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
             # сколько карточек долга останется после этого прогона — sdat запускает следующий прогон (цепочка, О2)
             echo "ostatok=$(( $(node scripts/perevod-dolg.mjs --krome="$KROME" | wc -w) - $(echo $FAYLY | wc -w) ))" >> "$GITHUB_OUTPUT"
-            { echo "Долг перевода (в работу — первые $DOLG_N; уже в заявках: ${KROME:-нет}):"; node scripts/perevod-dolg.mjs --krome="$KROME" --podrobno; } | tee -a "$GITHUB_STEP_SUMMARY"
+            { echo "Долг перевода (в работу — первые $DOLG_N тяжёлых и до 20 лёгких; уже в заявках: ${KROME:-нет}):"; node scripts/perevod-dolg.mjs --krome="$KROME" --podrobno; } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           [ -n "$FAYLY" ] || [ "$DOLG" = true ] || FAYLY=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'src/content/dni-shablon/*/*.yaml' | tr '\n' ' ')
           # строки игры <музей>-<ММ-ДД>.json → карточка дня, если её ещё нет в списке (Р975 п.29; выключатель RC_PEREVOD_IGRY)
@@ -128,12 +153,50 @@ jobs:
             done
           fi
           echo "fayly=$FAYLY" >> "$GITHUB_OUTPUT"
-          [ -n "${FAYLY// }" ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
-          echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];for(let i=0;i<k.length;i+=4)g.push(k.slice(i,i+4).join(','));console.log(JSON.stringify(g))")" >> "$GITHUB_OUTPUT"
+          # правка ru.json слита — строки интерфейса переводятся и без карточек (О1 п.2)
+          [ "$GITHUB_EVENT_NAME" = push ] && ! git diff --quiet HEAD~1 HEAD -- src/data/stroki/ru.json && STROKI=true
+          [ -n "${FAYLY// }" ] || [ "$STROKI" = true ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
+          # Языков в группе (О2 п.4, 08.12.2026): облачная группа догона — 4 языка подряд по 15–20 мин на язык (≈80 мин на
+          # 2 карточки, 47991045100), а группа своего сервера (8 ядер, пачка 1024) кончала за 22–29 мин и ~55 мин стояла.
+          # У догона — RC_PEREVOD_GRUPPA_DOLG языков (2–4): по 3 — 13 групп, своему серверу RC_RUNNER_PEREVOD = 3 группы
+          # (под замком друг за другом ≈ облачная), облачных мест те же 10, прогон короче на четверть. Прогоны по слиянию — по 4.
+          # Как в мире — дробление пакетной работы по матрице: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+          # Откат — переменную очистить (снова 4).
+          export GRUPPA=4; [ "$DOLG" = true ] && GRUPPA=$(node -e "console.log(Math.min(4,Math.max(2,parseInt(process.env.GRUPPA_DOLG,10)||4)))")
+          echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];const r=+process.env.GRUPPA;for(let i=0;i<k.length;i+=r)g.push(k.slice(i,i+r).join(','));const n=Math.min(g.length,Math.max(0,parseInt(process.env.SVOI_N,10)||0));console.log(JSON.stringify(n?g.slice(-n).concat(g.slice(0,-n)):g))")" >> "$GITHUB_OUTPUT"
+          # свой сервер — только догону долга (О2, 07.12): прогоны по слиянию ждали его часами (см. perevesti)
+          [ "$DOLG" = true ] || SVOI_N=0
+          # мест матрицы — 5 облачных + SVOI_N своих: группа своего сервера не ждёт облачные (см. perevesti)
+          # Догон — одной волной (О2 п.4, 07.12.2026): 9 облачных групп в 5 местах шли двумя волнами, группа на 2 карточки —
+          # 1,5–2,7 ч (по 17–42 мин на язык), прогон 47802677517 — 4,5+ ч на 2 карточки, долг января — 77 карточек. Прогоны
+          # догона идут по одному (группа perevod-dolg), поэтому у догона облачных мест RC_PEREVOD_OBLAKO_DOLG (до 15 из 20 машин
+          # GitHub у открытого репо); машино-часы те же, прогон короче вдвое. Как в мире — max-parallel матрицы
+          # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#defining-the-maximum-number-of-concurrent-jobs)
+          # и предел одновременных заданий (https://docs.github.com/en/actions/reference/limits#job-concurrency-limits-for-github-hosted-runners).
+          # Откат — переменную очистить (снова 5).
+          OBLAKO=5; [ "$DOLG" = true ] && OBLAKO=$(node -e "console.log(Math.min(15,Math.max(5,parseInt(process.env.OBLAKO_DOLG,10)||5)))")
+          echo "mesta=$(( OBLAKO + $(node -e "console.log(Math.min(10,Math.max(0,parseInt(process.env.SVOI_N,10)||0)))") ))" >> "$GITHUB_OUTPUT"
+          # последние SVOI_N групп — на свой сервер, остальные — в облако (смешанно, см. perevesti)
+          echo "svoi=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];const r=+process.env.GRUPPA;for(let i=0;i<k.length;i+=r)g.push(k.slice(i,i+r).join(','));const n=Math.max(0,parseInt(process.env.SVOI_N,10)||0);console.log(JSON.stringify(n?g.slice(-n):[]))")" >> "$GITHUB_OUTPUT"
   perevesti:
     needs: plan
     if: needs.plan.outputs.gruppy != '[]'
-    runs-on: ubuntu-latest
+    # Свой сервер (Р1125 п.3, 07.12.2026): переменная репо RC_RUNNER_PEREVOD = '1' — задачи перевода идут на наши исполнители
+    # с метками self-hosted, perevod (/home/agent/actions-runner-N; хук ACTIONS_RUNNER_HOOK_JOB_STARTED пускает на них только
+    # этот файл по push в main, расписанию и ручному пуску), 20 машин GitHub остаются проверкам заявок; пусто — облако GitHub.
+    # Как в мире — https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners и
+    # https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
+    # (fromJSON-список меток, как RC_RUNNER_RF в deploy.yml). Откат — переменную очистить.
+    # Смешанно (07.12, О2): свой сервер — одна машина, замок /tmp/rc-nllb.lock (scripts/perevod-nllb.py) пускает модель 3.3B
+    # по одной; все 11 групп на нём шли друг за другом (01-22: за 25 мин ни одного языка, 9 групп в очереди). Теперь
+    # RC_RUNNER_PEREVOD = N — последние N групп дня (needs.plan.outputs.svoi) на своём сервере, остальные — в облаке параллельно.
+    # Только догон долга (О2, 07.12.2026): замок пускает одну модель, а группу на сервер ставил каждый прогон — 47832881441
+    # и 47837573244 (слияния 13:39 и 14:04) доделали облачные группы и стояли на ha,ps,km за догоном 47802677517, заявки
+    # перевода не сдавались. Прогоны догона идут по одному (группа perevod-dolg), поэтому сервер теперь у них без очереди,
+    # прогоны по слиянию и ручные с fayly — целиком в облаке. Как в мире — отдельный пул исполнителей под пакетную работу:
+    # https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access (группы исполнителей).
+    # Откат — убрать строку «[ "$DOLG" = true ] || SVOI_N=0» в plan.
+    runs-on: ${{ contains(fromJSON(needs.plan.outputs.svoi || '[]'), matrix.yazyki) && fromJSON('["self-hosted","perevod"]') || 'ubuntu-latest' }}
     # 300: догон берёт по DOLG_N=2 карточки, карточка — до 80 мин на группу языков (06.12, 47638605254); предел GitHub — 360
     timeout-minutes: 300
     permissions:
@@ -141,13 +204,18 @@ jobs:
       actions: read  # счёт падений obratno по прошлым прогонам (Р1035 п.9)
     strategy:
       fail-fast: false
-      # 20 мест GitHub на аккаунт: два перевода по 10 задач стояли все проверки (05.12, Р1044)
-      max-parallel: 5
+      # 20 мест GitHub на аккаунт: два перевода по 10 задач стояли все проверки (05.12, Р1044) — облаку 5 мест.
+      # Группы своего сервера идут в матрице первыми и сверх этих 5 (needs.plan.outputs.mesta = 5 + SVOI_N): при пределе 5
+      # на всех группа ha,ps,km стояла последней и ждала облачные (07.12, 47802677517: свой сервер простаивал, 5 в очереди).
+      max-parallel: ${{ fromJSON(needs.plan.outputs.mesta || '5') }}
       matrix:
         yazyki: ${{ fromJSON(needs.plan.outputs.gruppy) }}
     env:
       FAYLY: ${{ needs.plan.outputs.fayly }}
       PEREVOD_YAZYKI: ${{ matrix.yazyki }}
+      # пачка NLLB (scripts/perevod-nllb.py): свой сервер — 1024 токена (замер Р1125 п.4), облачный раннер — 256: пачка 1024
+      # там идёт дольше сторожа 300 с, и живой перевод снимался (08.12, 47973414272). Откат — убрать строку.
+      NLLB_PACHKA: ${{ contains(fromJSON(needs.plan.outputs.svoi || '[]'), matrix.yazyki) && '1024' || '256' }}
     steps:
       # без public/: перевод читает карточку и пишет только src/data/perevod/ и src/data/igry/stroki/
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -158,31 +226,75 @@ jobs:
             /package.json
             /package-lock.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      # модель NLLB-200 3.3B int8 (~3,2 ГБ) — из кэша, нет — скачает perevod-nllb.py с Hugging Face
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      # модель NLLB-200 3.3B int8 (~3,2 ГБ) — из кэша, нет — скачает perevod-nllb.py с Hugging Face.
+      # На своём сервере модель уже лежит в ~/.cache/huggingface, общем для исполнителей: кэш GitHub не качаем и не распаковываем
+      # туда же параллельно. Python 3.11 там — заранее в кэше инструментов исполнителя (сервер на Debian, у setup-python
+      # сборки только под Ubuntu: https://github.com/actions/setup-python/blob/main/docs/advanced-usage.md#using-setup-python-with-a-self-hosted-runner).
+      - if: runner.environment == 'github-hosted'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/huggingface
           key: ${{ runner.os }}-nllb-200-3.3b
       - run: |
           npm ci --ignore-scripts --no-audit --no-fund
           pip install -q ctranslate2 tokenizers huggingface_hub
+      # Р1136 (08.12): облачные группы на одном образе идут по 6,5 и по 16–20 мин на язык (прогоны 47991045100, 48002791462),
+      # а медленной каждый раз оказывается другая группа: дело в машине, а не в языках. GitHub не обещает одинаковое железо
+      # (https://docs.github.com/en/actions/reference/runners/github-hosted-runners), скорость int8 в CTranslate2 зависит
+      # от набора команд процессора (https://opennmt.net/CTranslate2/hardware_support.html). Шаг пишет процессор, ядра
+      # и AVX512/VNNI в журнал и сводку группы, чтобы раскладывать группы по замеру. Откат — убрать шаг.
+      - name: процессор
+        run: |
+          m=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)
+          isa=$(grep -m1 '^flags' /proc/cpuinfo | grep -oE 'avx512_vnni|avx_vnni|avx512f|avx2' | sort -u | xargs)
+          echo "процессор ${PEREVOD_YAZYKI}: $m; ядер $(nproc); $isa; $(python -c 'import ctranslate2 as c; print("ct2", c.__version__, "int8:", "int8" in c.get_supported_compute_types("cpu"))')" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Р1078 (07.12): по одной карточке — perevod-dnya.mjs пишет файлы только в конце прохода, и отмена или таймаут
+      # на второй карточке стирали готовую первую (47787081279: 10 групп отменены после 1,5 ч, сдано 0). Модель и так
+      # грузится на каждый вызов (scripts/nllb.mjs), лишнего времени нет. Выгрузка — always(): при отмене и таймауте
+      # GitHub выполняет шаги с always() (https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#always),
+      # sdat (тоже always()) сдаёт готовые карточки. Откат — вернуть один вызов на все $FAYLY и убрать if.
       - run: |
-          node scripts/perevod-dnya.mjs $FAYLY | tee vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"
           mkdir -p src/data/perevod src/data/igry/stroki
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          : > vyvod.txt
+          for f in $FAYLY; do node scripts/perevod-dnya.mjs "$f" | tee -a vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"; done
+      # О2 п.4 (08.12.2026): артефакт вёз всю папку — и нетронутые копии файлов чужих языков; sdat копирует артефакты
+      # по очереди, и эти копии затирали правку той же карточки другой группой. Доходили только новые файлы и правки
+      # последней в очереди группы: прогон 47962930670 исправил pt/izobreteniya-01-07 (кириллица), в #2423 — только kk.
+      # Теперь — только изменённые и новые файлы, как novye-stroki/ ниже. Откат — вернуть в path три папки вместо novye/.
+      - if: always()
+        run: |
+          mkdir -p novye
+          for f in $(git diff --name-only -- src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/; git ls-files --others --exclude-standard -- src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/); do
+            mkdir -p "novye/$(dirname "$f")" && cp "$f" "novye/$f"
+          done
+          [ ! -f vyvod.txt ] || cp vyvod.txt novye/
+          echo "в артефакт: $(find novye/src -type f 2>/dev/null | wc -l) изменённых файлов"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: perevod-${{ strategy.job-index }}
-          path: |
-            src/data/perevod/
-            src/data/perevod-pamyat/
-            src/data/igry/stroki/
-            vyvod.txt
+          path: novye/
+          if-no-files-found: ignore
+          retention-days: 3
+      # строки интерфейса группы (О1 п.2): только недостающие; изменённые файлы — в novye-stroki/, иначе неизменённые
+      # копии других групп при сборке в sdat затёрли бы их переводы
+      - name: stroki
+        continue-on-error: true  # упали строки — переводы дня и obratno идут дальше
+        run: |
+          node scripts/perevod-strok.mjs "$PEREVOD_YAZYKI" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p novye-stroki/src/data/stroki
+          for f in $(git diff --name-only -- src/data/stroki/; git ls-files --others --exclude-standard -- src/data/stroki/); do cp "$f" novye-stroki/src/data/stroki/; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: perevod-stroki-${{ strategy.job-index }}
+          path: novye-stroki/
+          if-no-files-found: ignore
           retention-days: 3
       # Обратный перевод на русский (п.168): строки перевода X→ru сверяются с подлинником, подозрительные — в сводку прогона.
       # Только подсказка: ошибка шага не красит прогон и не мешает заявке перевода. Строк на язык — OBRATNO_N (по умолчанию 40).
@@ -244,7 +356,7 @@ jobs:
             /package-lock.json
           sparse-checkout-cone-mode: false
           token: ${{ steps.prilozhenie.outputs.token || github.token }}
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -260,20 +372,42 @@ jobs:
           # клон частичный: ушёл main — push без переговоров шлёт всё дерево, HTTP 500 (Р820, как в rolik-na-sait.yml)
           git config push.negotiate true
           VETKA="avto/perevod-${GITHUB_SHA::8}-$(printf %s "$FAYLY" | sha1sum | cut -c1-8)"
-          git switch -q -C "$VETKA"
-          # у каждого языка свой файл (src/lib/perevod-papki.mjs): группы не пересекаются, ru/ у всех одинаковый
+          # у каждого языка свой файл (src/lib/perevod-papki.mjs): группы не пересекаются, ru/ у всех одинаковый.
+          # Файлы групп сделаны от коммита прогона (GITHUB_SHA, его и выдал checkout) — кладём их сюда же, а не на свежий main
           vyvod=""
           for a in sobrano/*/; do
             [ -d "$a/src/data" ] && cp -r "$a/src/data/." src/data/
             [ -f "$a/vyvod.txt" ] && vyvod="$vyvod$(cat "$a/vyvod.txt")"$'\n'
           done
-          git add --sparse src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/
+          git add --sparse src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/ src/data/stroki/
           git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
+          # Перевод идёт часами, main за это время меняет .github/workflows/: ветка от старого коммита прогона «правит» их
+          # обратно, и GitHub отказывает ключу без права workflows (47802677517, 07.12: 10 групп за 5 ч пропали). Ветка — от свежего main.
+          # На него переносим не файлы, а изменения прогона — трёхсторонним слиянием (git apply --3way): файлы, сделанные от старого
+          # коммита, поверх main молча откатывали то, что main успел слить (08.12: #2430 вернул 305 из 307 файлов #2424 к виду до неё).
+          # Прогон и main правили одни строки файла — остаётся слитое в main (git checkout --ours), файл — в сводку; нужен ещё
+          # перевод — его снова возьмёт долг (scripts/perevod-dolg.mjs). Не применилось иначе — красный прогон, заявки нет.
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            git diff --cached --binary > "$RUNNER_TEMP/perevod.diff"
+            git reset -q --hard
+            git fetch -q --depth=1 origin main
+            git switch -q -C "$VETKA" FETCH_HEAD
+            if ! git apply --3way "$RUNNER_TEMP/perevod.diff"; then
+              stolk=$(git diff --name-only --diff-filter=U)
+              [ -n "$stolk" ] || { echo "::error::изменения прогона не легли на свежий main — заявку не открываю"; exit 1; }
+              for f in $stolk; do git checkout -q --ours -- "$f" && git add --sparse "$f"; done
+              { echo "- прогон и main правили одни файлы — оставлено слитое в main:"; printf '  - %s\n' $stolk; } | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
+          else
+            git switch -q -C "$VETKA"
+          fi
           # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
           # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
-          ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
+          ocenka=""
+          [ -z "$(git diff --cached --name-only -- src/data/perevod/)" ] || ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
           echo "$ocenka" | tee -a "$GITHUB_STEP_SUMMARY"
-          git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')"
+          git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')$(git diff --cached --quiet -- src/data/stroki/ || echo ' + строки интерфейса')"
           # ручной пуск на ветке дня (Р1042): перевод — коммитом в ту же ветку, заявки в main нет
           if [ "$GITHUB_REF_NAME" != main ]; then
             git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"
@@ -313,8 +447,29 @@ jobs:
     if: failure()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
-    permissions: {}
+    permissions:
+      actions: write
     steps:
+      # Догон после падения (О2, п.4 учёта, 07.12.2026): цепочку продолжал только сдавший заявку прогон, а расписание perevod
+      # не срабатывает (см. шапку) — 47802677517 упал на сдаче в 15:37, догон стоял до ручного пуска в 16:09. Теперь упавший
+      # прогон долга сам запускает следующий, но не больше POVTOROV раз подряд: падение от постоянной причины не крутится по кругу
+      # (успешная сдача обнуляет счёт — её пуск идёт без povtor). Сдача прошла — следующий уже запущен ею, здесь не трогаем.
+      # Как в мире — повтор с пределом попыток (max_attempts у https://github.com/nick-fields/retry) и пуск прогона из прогона
+      # (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+      # Откат — убрать этот шаг и вход povtor.
+      - name: догон после падения
+        if: (github.event_name == 'schedule' || inputs.dolg == true) && needs.sdat.result != 'success' && (vars.RC_PEREVOD || '1') != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POVTOR: ${{ inputs.povtor || '0' }}
+          POVTOROV: 2
+        run: |
+          if [ "$POVTOR" -ge "$POVTOROV" ]; then
+            echo "::warning::догон упал $((POVTOR + 1)) раз подряд — цепочка стоит до расписания или ручного пуска (gh workflow run perevod.yml -f dolg=true)"
+            exit 0
+          fi
+          gh workflow run perevod.yml -R "$GITHUB_REPOSITORY" --ref main -f dolg=true -f povtor=$((POVTOR + 1))
+          echo "- догон упал — запущен повтор $((POVTOR + 1)) из $POVTOROV" >> "$GITHUB_STEP_SUMMARY"
       - name: тревога в Telegram
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
