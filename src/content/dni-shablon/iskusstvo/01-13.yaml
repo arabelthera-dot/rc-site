@@ -171,14 +171,17 @@ zum:
   - x: 0.9
     y: 0.42
     t: Позолоченные колки
+    tema: гитара
     d: На конце грифа — позолоченные колки и закрученные концы струн. Третьяковская галерея пишет, что Тропинин выписал все части дорогого инструмента.
   - x: 0.47
     y: 0.4
     t: Распахнутый ворот
+    tema: одежда
     d: 'Белая рубаха с открытым воротом и домашний халат: человек дома и играет не на публику, а для себя.'
   - x: 0.38
     y: 0.77
     t: Дека из цельного дерева
+    tema: гитара
     d: Светлая дека с розеткой и тёмная обечайка — гитара становится вторым героем портрета.
   detali:
     sekund: 60
@@ -186,18 +189,22 @@ zum:
     - x: 0.25
       y: 0.75
       n: завиток на деке
+      tema: гитара
       d: Закрученные концы струн у подставки — художник не пропустил даже их.
     - x: 0.7
       y: 0.57
       n: рука на грифе
+      tema: руки
       d: 'Пальцы прижимают струны к грифу: музыкант играет прямо сейчас.'
     - x: 0.4
       y: 0.25
       n: взгляд музыканта
+      tema: лицо
       d: Он поднял глаза от гитары и смотрит на зрителя.
     - x: 0.18
       y: 0.62
       n: блеск халата
+      tema: одежда
       d: Серый шёлковый халат блестит на свету складками рукава.
 pazl:
   setka: 3
@@ -278,6 +285,33 @@ kompoziciya:
     - - 0.18
       - 0.62
     t: Белый ворот и серый халат — знак домашнего, частного мира.
+sravnenie:
+  h2: 'Два музыканта: «Гитарист» Тропинина и «Портрет музыканта» Андреа Аппиани'
+  lead: В 1823 году Василий Тропинин написал в Москве гитариста, а около 1800 года итальянец Андреа Аппиани — музыканта с нотами в руке. Два портрета людей музыки из одного времени. Сравните их и решите сами, в чём сила Тропинина.
+  zapad:
+    src: /muzei/iskusstvo/media/appiani-portret-muzykanta.jpg
+    width: 1325
+    height: 1800
+    alt: Мужчина изображён по пояс на тёмном фоне; на нём чёрный сюртук, белая рубашка с высоким воротником и белый шейный платок, в руке он держит раскрытый лист с нотами.
+    podpis: Андреа Аппиани, «Портрет музыканта», около 1800. Дерево, масло. 60,3 × 43,8 см. Кливлендский музей искусства.
+    muzei: Кливлендский музей искусства
+    data_source: https://clevelandart.org/art/2011.46
+    license: общественное достояние, CC0
+  vopros: Чем «Гитарист» Тропинина сильнее «Портрета музыканта» Аппиани?
+  varianty:
+  - Тропинин одел музыканта в строгий чёрный сюртук и белый шейный платок, как требовала мода
+  - Тропинин показал музыканта в минуту игры, дома, в халате и с распахнутым воротом, и выписал гитару так же тщательно, как лицо, — музыка звучит прямо на холсте
+  - Тропинин вложил в руки музыканта ноты, которые можно прочитать
+  verno: 1
+  razbor:
+  - 'Кливлендский музей пишет, что у Аппиани неизвестный музыкант держит ноты, а одет в чёрный сюртук, белую рубашку с высоким воротником и белый шейный платок — так одевались знатные и богатые мужчины Европы около 1800 года. Он позирует, а не играет.'
+  - 'Гитарист Тропинина, по словам Третьяковской галереи, показан дома в момент игры на семиструнной гитаре. Распахнутый ворот рубашки из-под халата делает его простым и естественным, а задумчивый взгляд обращён к зрителю.'
+  - 'Тропинин с особой тщательностью выписал все части дорогого инструмента: деку и обечайку из цельного дерева, гриф, позолоченные колки, закрученные концы струн. У Аппиани музыка лежит на листе бумаги, у Тропинина она звучит в руках человека.'
+  istochniki:
+  - t: Кливлендский музей искусства · Andrea Appiani, «Portrait of a Musician»
+    href: https://clevelandart.org/art/2011.46
+  - t: Третьяковская галерея · В. А. Тропинин, «Гитарист», 1823
+    href: https://my.tretyakov.ru/app/masterpiece/8695
 kroshka: 13 января · «Гитарист» Тропинина
 lead:
   data: 13 января · 1823
@@ -565,7 +599,7 @@ razdely:
 - posle: story
   html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Картины Тропинина — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Двенадцать картин из Третьяковской галереи. Сначала люди из народа: пряха, кружевница, золотошвейка, крестьянин за работой. Потом портреты: историк Карамзин, жена и сын художника, Брюллов и сам Тропинин.</p>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-pryakha.jpg\" width=\"1200\" height=\"1595\" loading=\"lazy\" decoding=\"async\" alt=\"Крестьянская девушка с красной повязкой на голове прядёт, держа веретено.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/22092\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Пряха»</b>, конец 1800-х — начало 1810-х<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-krestyanin-kostyl-1834.jpg\" width=\"1200\" height=\"1527\" loading=\"lazy\" decoding=\"async\" alt=\"Седой бородатый крестьянин ножом обстругивает деревянную палку.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/158336\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Крестьянин, обстругивающий костыль»</b>, 1834<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-zhenshchina-v-okne.jpg\" width=\"1200\" height=\"1513\" loading=\"lazy\" decoding=\"async\" alt=\"Молодая женщина в красной шали облокотилась на подоконник открытого окна.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/85760\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Женщина в окне»</b>, не ранее 1841<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-kruzhevnitsa-1823.jpg\" width=\"1200\" height=\"1534\" loading=\"lazy\" decoding=\"async\" alt=\"Молодая женщина за коклюшками плетёт кружево и с улыбкой поднимает глаза на зрителя.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8699\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Кружевница»</b>, 1823<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-zolotoshveyka-1826.jpg\" width=\"1200\" height=\"1529\" loading=\"lazy\" decoding=\"async\" alt=\"Девушка в красной шали за пяльцами с шитьём оборачивается к зрителю.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8700\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Золотошвейка»</b>, 1826<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-devushka-s-gitaroy.jpg\" width=\"1200\" height=\"1438\" loading=\"lazy\" decoding=\"async\" alt=\"Девушка стоит у каменного подоконника, рядом гитара, цветы и белая статуя.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20237\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Девушка с гитарой»</b>, конец 1830-х — начало 1840-х<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-portret-karamzina-1818.jpg\" width=\"1200\" height=\"1565\" loading=\"lazy\" decoding=\"async\" alt=\"Историк Карамзин в тёмном сюртуке и белом шейном платке.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8697\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Портрет Н. М. Карамзина»</b>, 1818<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-portret-anny-tropininoy.jpg\" width=\"1200\" height=\"1532\" loading=\"lazy\" decoding=\"async\" alt=\"Жена художника в белом кружевном чепце и тёмном платье.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20658\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Портрет Анны Ивановны Тропининой»</b>, около 1809<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-portret-a-v-tropinina.jpg\" width=\"1200\" height=\"1512\" loading=\"lazy\" decoding=\"async\" alt=\"Кудрявый мальчик, сын художника, в рубашке с открытым воротом смотрит в сторону.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10633\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Портрет А. В. Тропинина»</b>, около 1818<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-avtoportret.jpg\" width=\"1200\" height=\"1555\" loading=\"lazy\" decoding=\"async\" alt=\"Художник в тёмном сюртуке и белом шейном платке.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/20616\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Автопортрет»</b>, 1820-е — 1830-е<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-portret-bryullova-1836.jpg\" width=\"1200\" height=\"1531\" loading=\"lazy\" decoding=\"async\" alt=\"Художник Брюллов в чёрном сюртуке с кистью в руке, за ним дымится вулкан.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8701\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Портрет К. П. Брюллова»</b>, 1836<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-13-avtoportret-kreml-1846.jpg\" width=\"1200\" height=\"1507\" loading=\"lazy\" decoding=\"async\" alt=\"Художник в халате с палитрой и кистями стоит у окна, за которым видны башни Кремля.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8696\" data-license=\"общественное достояние (автор умер в 1857 году, срок охраны истёк)\"><figcaption><b>«Автопортрет на фоне окна, с видом на Кремль»</b>, 1846<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
 - posle: fakty
-  html: "<section class=\"block\" id=\"razbor\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Контекст</div>\n    <h2>Портрет, который повторяли</h2>\n    <p>«Гитарист» так понравился зрителям, что Тропинин много раз возвращался к нему. Сегодня варианты картины хранятся в Третьяковской галерее, Русском музее и Музее музыкальной культуры имени Глинки.</p>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"razbor\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Словарь</div>\n    <h2>Трудные слова дня</h2>\n    <ul>\n      <li><b>Крепостной</b> — человек, который принадлежал помещику и не мог сам решать, где жить и чем заниматься.</li>\n      <li><b>Вольная</b> — бумага, по которой крепостной становился свободным. Тропинин получил её в 1823 году.</li>\n      <li><b>Академик</b> — высокое звание, которое давала Академия художеств лучшим мастерам. Тропинина сделали академиком в 1824 году.</li>\n      <li><b>Семиструнная гитара</b> — гитара с семью струнами, её называли «русской». В те годы её любили люди разных сословий.</li>\n      <li><b>Гриф</b> — длинная узкая часть гитары, вдоль которой натянуты струны.</li>\n      <li><b>Колки</b> — винты на конце грифа: их поворачивают, чтобы натянуть струну.</li>\n      <li><b>Дека</b> — верхняя деревянная крышка корпуса гитары, она помогает струне звучать громче.</li>\n      <li><b>Обечайка</b> — боковая стенка корпуса гитары, которая соединяет верхнюю и нижнюю деку.</li>\n      <li><b>Халат</b> — длинная домашняя одежда с запахом и поясом.</li>\n      <li><b>Повторение</b> — ещё один вариант картины, который художник сам написал позже. Повторения «Гитариста» есть в Третьяковской галерее и Русском музее.</li>\n    </ul>\n  </div>\n</section>\n"
 - posle: fakty
   html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n#chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}\n#chat .chip{background:none;border:1px solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}\n#chat .chip:hover{border-color:var(--gold);color:var(--gold)}\n#chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}\n#chatlog .u{color:var(--gold);margin-top:10px}\n#chatlog .a{margin-top:4px}\n#chatrow{display:flex;gap:8px;margin-top:10px}\n#chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}\n#chatgo{background:var(--gold);border:none;color:#000;border-radius:22px;width:auto;height:42px;padding:0 16px;font-size:14px;cursor:pointer;flex:none}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Путь картины</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Расставьте по порядку путь «Гитариста» и его повторений — от первого варианта до реставрации. Нажимайте шаги от первого к последнему.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>"
 - posle: result
@@ -705,6 +739,96 @@ figures:
   podlinnik:
     gde: Государственная Третьяковская галерея
     otkuda: https://my.tretyakov.ru/app/masterpiece/21156
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-13-kruzhevnitsa-1823.jpg
+  alt: Молодая женщина за коклюшками плетёт кружево и с улыбкой поднимает глаза на зрителя.
+  data_source: https://my.tretyakov.ru/app/masterpiece/8699
+  license: общественное достояние (автор умер в 1857 году, срок охраны истёк)
+  podpis: 'Ещё одна работа Тропинина того же года: «Кружевница», 1823. Государственная Третьяковская галерея'
+  credit: 'В. А. Тропинин. «Кружевница», 1823. Холст, масло, 75,5 × 59,7 см. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1857 году, срок охраны истёк).'
+  width: 1200
+  height: 1534
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1823'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Кружевница»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1857
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/8699
+    avtor: Василий Тропинин
+    god_sozdaniya: '1823'
+    anonim: false
+    otkuda: Третьяковская галерея · «Кружевница»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/8699
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-13-portret-bryullova-1836.jpg
+  alt: Художник Брюллов в чёрном сюртуке с кистью в руке, за ним дымится вулкан.
+  data_source: https://my.tretyakov.ru/app/masterpiece/8701
+  license: общественное достояние (автор умер в 1857 году, срок охраны истёк)
+  podpis: 'Друг Тропинина в его портрете: «Портрет К. П. Брюллова», 1836. Государственная Третьяковская галерея'
+  credit: 'В. А. Тропинин. «Портрет К. П. Брюллова», 1836. Холст, масло, 102 × 81 см. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1857 году, срок охраны истёк).'
+  width: 1200
+  height: 1531
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1836'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Портрет К. П. Брюллова»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1857
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/8701
+    avtor: Василий Тропинин
+    god_sozdaniya: '1836'
+    anonim: false
+    otkuda: Третьяковская галерея · «Портрет К. П. Брюллова»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/8701
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-13-avtoportret-kreml-1846.jpg
+  alt: Художник в халате с палитрой и кистями стоит у окна, за которым видны башни Кремля.
+  data_source: https://my.tretyakov.ru/app/masterpiece/8696
+  license: общественное достояние (автор умер в 1857 году, срок охраны истёк)
+  podpis: 'Тропинин о себе: «Автопортрет на фоне окна, с видом на Кремль», 1846. Государственная Третьяковская галерея'
+  credit: 'В. А. Тропинин. «Автопортрет на фоне окна, с видом на Кремль», 1846. Холст, масло, 106,2 × 85 см. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1857 году, срок охраны истёк).'
+  width: 1200
+  height: 1507
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1846'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Автопортрет на фоне окна, с видом на Кремль»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1857
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/8696
+    avtor: Василий Тропинин
+    god_sozdaniya: '1846'
+    anonim: false
+    otkuda: Третьяковская галерея · «Автопортрет на фоне окна, с видом на Кремль»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/8696
   hranitel: Государственная Третьяковская галерея
 sources:
 - href: https://my.tretyakov.ru/app/masterpiece/8695
