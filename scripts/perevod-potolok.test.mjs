@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mesta, POTOLOK } from './perevod-potolok.mjs';
+import { mesta, POTOLOK, STATUSY } from './perevod-potolok.mjs';
 
 test('08.12 08:45: догон 10 + слияние 5 — слиянию остаётся 2, вместе не больше потолка', () => {
   assert.equal(mesta(5, false, [{ dolg: true, oblako: 10 }]), 2);
@@ -25,4 +25,11 @@ test('perevod.yml зовёт потолок в plan и даёт ему прав�
   assert.match(yml, /node scripts\/perevod-potolok\.mjs "\$OBLAKO" "\$DOLG"/);
   const plan = yml.slice(yml.indexOf('\n  plan:'), yml.indexOf('\n  perevesti:'));
   assert.match(plan, /^\s+actions: read/m);
+});
+
+test('08.12 11:10: прогон с ждущими заданиями GitHub числит queued — потолок смотрит и его', () => {
+  assert.deepEqual([...STATUSY].sort(), ['in_progress', 'queued']);
+  const kod = readFileSync(new URL('./perevod-potolok.mjs', import.meta.url), 'utf8');
+  assert.match(kod, /STATUSY\.flatMap/);
+  assert.doesNotMatch(kod, /runs\?status=in_progress/);
 });
