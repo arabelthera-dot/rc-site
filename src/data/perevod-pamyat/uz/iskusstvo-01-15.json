@@ -1,0 +1,861 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Аргунов писал и императрицу. В 1762 году Екатерину Вторую он писал по памяти, запоминая лицо на торжествах. Екатерина похвалила сходство и спросила, почему ее не позвали позировать.\"": {
+   "t": "\"Argunov imperatorga ham yozgan. 1762 yilda u Yekaterina Ikkinchisiga tantanalarda yuzini eslab, xotiradan yozgan. Katerina o'xshashlikni maqtadi va nima uchun uni modellashtirmasliklarini so'radi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"В 1800 году героиня портрета получила вольную и пять тысяч рублей на приданое.": {
+   "t": "\"1800-yilda portret qahramoni ozodlik va beshta ming rubl hadya oldi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"В 1800 году героиня портрета получила вольную и пять тысяч рублей на приданое. Она вышла замуж за домашнего врача графа. Крепостная актриса стала свободной дамой - такой ее Аргунов и написал за шестнадцать лет до этого.\"": {
+   "t": "\"1800-yilda portret qahramoni ozodlik va beshta ming rubl hadya oldi. U grafning shifokoriga uylandi. Quldor aktrisa ozod ayolga aylandi — bu Argunovning o'n olti yil oldin yozgan so'zlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Вот и вся картина. Портрет принадлежал коллекционеру Бахрушину, в 1888 году он подарил его Историческому музею, а в 1925 году портрет пришел в Третьяковскую галерею. Коллекционер особенно любил портреты в костюмах - так \"неизвестная\" и дошла до нас.\"": {
+   "t": "\"Bu butun rasm. Portret kollektsioner Bahrushinga tegishli bo'lib, 1888 yilda uni Tarixiy muzeyga sovg'a qilgan, 1925 yilda esa Tretyakov galereyasiga kelgan. Ayniqsa, kollektsiyachi kostyumli portretlarni yaxshi ko'rardi — shu tariqa \"noma'lum\" bizga yetib keldi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Граф Шереметев давал актерам своего театра звучные фамилии по названиям драгоценных камней.": {
+   "t": "\"Graf Sheremetev o'z teatridagi aktyorlarga qimmatbaho toshlar nomiga asoslangan tovushli familiyalar bergan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Граф Шереметев давал актерам своего театра звучные фамилии по названиям драгоценных камней. Так появилась Изумрудова. Рядом с ней на сцене пела Прасковья Ковалева-Жемчугова, будущая жена графа.\"": {
+   "t": "\"Graf Sheremetev o'z teatridagi aktyorlarga qimmatbaho toshlar nomiga asoslangan tovushli familiyalar bergan. Shunday qilib, Izumrudova paydo bo'ldi. Uning yonida sahnada Praskoviya Kovalyeva-Jemchugova, grafning bo'lajak xotini qo'shiq aytdi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Долго гадали, кто перед нами.": {
+   "t": "\"Uzoq vaqt davomida biz oldimizda kim borligini taxmin qildik.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Долго гадали, кто перед нами. Одни видели кормилицу, другие - знатную даму, переодетую в народный наряд. Сегодня Третьяковская галерея видит в ней крепостную певицу и актрису театра Шереметевых Анну Изумрудову-Буянову. Кокошник и сарафан - ее сценический костюм.\"": {
+   "t": "\"Uzoq vaqt davomida biz oldimizda kim borligini taxmin qildik. Ba'zilar emizikli ayolni, boshqalari esa xalq kiyimiga o'tirgan olijanob xotinni ko'rishdi. Bugungi kunda Tretyakov galereyasi unda Sheremetevlar teatrining qamalchi qo'shiqchisi va aktrisasi Anna Izmurudova-Buyanovani ko'radi. Cho'chqa va sarafan — uning sahna kostyumi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Женщину из народа Аргунов написал с тем достоинством, с каким тогда писали только знатных.": {
+   "t": "\"Arg'un xalqidan bo'lgan ayolga o'sha davrda faqat olijanoblar yozgan qadriyat bilan yozdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Женщину из народа Аргунов написал с тем достоинством, с каким тогда писали только знатных. В этом он во многом предвосхитил лучшие работы Венецианова, написанные через сорок лет.\"": {
+   "t": "\"Arg'un xalqidan bo'lgan ayolga o'sha davrda faqat olijanoblar yozgan qadriyat bilan yozdi. Bu borada u Venetsianovning qirq yildan keyin yozilgan eng yaxshi asarlaridan ancha oldinda turadi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Здравствуйте. Мы в зале русской живописи, перед \"Портретом неизвестной в русском костюме\". Его написал в 1784 году Иван Аргунов, крепостной художник графов Шереметевых.\"": {
+   "t": "\"Sizlarga salom. Biz rus rasmlari zalida, \"Rus kostyumidagi noma'lum ayol portretining\" oldida turibmiz. U 1784 yilda Ivan Argunov tomonidan graf Sheremetevlarning qamal rassomi bo'lgan\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет Б.В. Шереметева\"": {
+   "t": "\"B.V. Sheremetov portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет Екатерины II\"": {
+   "t": "\"Ekaterina II portreti\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет графа Н.П. Шереметева\"": {
+   "t": "\"Graf N.P. Sheremetev portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет княгини Е.А. Лобановой-Ростовской\"": {
+   "t": "\"E.A. Lobanova-Rostovskayaning portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет княгини Е.А. Лобановой-Ростовской\", 1754.": {
+   "t": "\"Knitsa E.A. Lobanova-Rostovskayaning portretlari\", 1754.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет княгини Е.А. Лобановой-Ростовской\", 1754. Государственный Русский музей.": {
+   "t": "\"Knitsa E.A. Lobanova-Rostovskayaning portretlari\", 1754. Rossiya davlat muzeyi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет князя И.И. Лобанова-Ростовского\"": {
+   "t": "\"Knyaz I.I.Lobanov-Rostovskiy portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет князя И.И. Лобанова-Ростовского\", 1750.": {
+   "t": "\"Knyaz I.I.Lobanov-Rostovskiy portretlari\", 1750.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет князя И.И. Лобанова-Ростовского\", 1750. Государственный Русский музей.": {
+   "t": "\"Knyaz I.I.Lobanov-Rostovskiy portretlari\", 1750. Rossiya davlat muzeyi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет контр-адмирала С.К. Грейга\"": {
+   "t": "\"Kontr-admiral S.K. Greygning portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет контр-адмирала С.К. Грейга\", 1772.": {
+   "t": "\"Kontr-admiral S. K. Greygning portretlari\", 1772.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет контр-адмирала С.К. Грейга\", 1772. Контр-адмирал - флотский генеральский чин. Государственный Русский музей.": {
+   "t": "\"Kontr-admiral S. K. Greygning portretlari\", 1772. Kontr-admiral — flotning generallik unvoni. Rossiya davlat muzeyi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в русском костюме\"": {
+   "t": "\"Rus kostyumidagi noma'lum ayol portret\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в русском костюме\" · Иван Аргунов - Музей русского искусства": {
+   "t": "\"Rus kostyumidagi noma'lum ayol portret\" · Ivan Argunov — Rus san'ati muzeyi",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в русском костюме\", 1784.": {
+   "t": "\"Rus kostyumidagi noma'lum ayol portreti\", 1784.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в темно-голубом платье\"": {
+   "t": "\"Qora ko'k libos kiygan notanish ayol portret\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Посмотрите на молодую женщину.": {
+   "t": "\"Bu yosh ayolga qarang.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Посмотрите на молодую женщину. Красный сарафан, белая рубаха, высокий кокошник, шитый золотом. В ушах серьги с красными камнями. Она спокойно смотрит прямо на нас.\"": {
+   "t": "\"Bu yosh ayolga qarang. Qizil sarafan, oq ko'ylak, oltin tikilgan baland to'n. Quloqlarida qizil toshlar bilan bezaklar bor. U bizga beparvo qarayapti\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Теперь проследите красный цвет.": {
+   "t": "\"Hozir qizil rangni kuzatib boring.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Теперь проследите красный цвет. Он окрашивает сарафан, блестит в камнях серег и в пуговке у ворота, переходит в розоватый румянец и губы. Вместе с золотом кокошника он делает портрет праздничным.\"": {
+   "t": "\"Hozir qizil rangni kuzatib boring. U sarafanni bo'yashadi, toshlar va darvozalardagi tugmalarda porlaydi, qizil rangga o'tadi va lablari. To'ng'ichning oltinlari bilan birga u portretni bayramga aylantiradi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Умирающая Клеопатра\"": {
+   "t": "\"Kleopatraning o'limi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Умирающая Клеопатра\", 1750.": {
+   "t": "\"Kleopatraning o'limi\", 1750 yil.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Умирающая Клеопатра\", 1750. Государственная Третьяковская галерея.": {
+   "t": "\"Kleopatraning o'limi\", 1750 yil. Davlat Tretyakov galereyasi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Через четыре года после этого портрета граф назначил Аргунова управителем московского дома.": {
+   "t": "\"Ushbu portretdan to'rt yil o'tgach, graf Argunovni Moskva uyining boshqaruvchisi etib tayinladi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Через четыре года после этого портрета граф назначил Аргунова управителем московского дома. Великий портретист почти оставил живопись.\"": {
+   "t": "\"Ushbu portretdan to'rt yil o'tgach, graf Argunovni Moskva uyining boshqaruvchisi etib tayinladi. Buyuk portretchi deyarli rasm chizishdan voz kechdi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января - день без календарного повода.": {
+   "t": "15-yanvar — bu kalendarga bog'liq bo'lmagan kun.",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января - день без календарного повода. В этот день - портрет, который Иван Аргунов написал в 1784 году.": {
+   "t": "15-yanvar — bu kalendarga bog'liq bo'lmagan kun. Ushbu kun — 1784 yilda Ivan Argunov tomonidan yaratilgan portret.",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января · \"Портрет неизвестной в русском костюме\" Аргунова": {
+   "t": "15 yanvar · \"Rus kostyumidagi noma'lum ayol portret\" Argunova",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января · 1784": {
+   "t": "15 yanvar · 1784 yil",
+   "iz": "iskusstvo-01-15"
+  },
+  "2 минуты 20 секунд": {
+   "t": "2 daqiqa 20 soniya",
+   "iz": "iskusstvo-01-15"
+  },
+  "68 × 53,6 см": {
+   "t": "68 × 53,6 santimetr",
+   "iz": "iskusstvo-01-15"
+  },
+  "muzei163.ru - \"\"Портрет неизвестной в русском костюме\" - художник Иван Петрович Аргунов\"": {
+   "t": "muzei163.ru — \"\"Rus kostyumidagi noma'lum ayol portret\" — rassom Ivan Petrovich Argunov\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "muzei163.ru · \"\"Портрет неизвестной в русском костюме\" - художник Иван Петрович Аргунов\"": {
+   "t": "muzei163.ru · \"\"Rus kostyumidagi noma'lum ayol portret\" — rassom Ivan Petrovich Argunov\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Аргунов пишет \"Умирающую Клеопатру\" - свою единственную историческую картину": {
+   "t": "Argunov \"O'layotgan Kleopatra\"ni — o'zining yagona tarixiy rasmini yozadi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Аргунов пишет по памяти парадный портрет Екатерины II": {
+   "t": "Argunov II Yekaterina xotirasida parad portretini yasadi",
+   "iz": "iskusstvo-01-15"
+  },
+  "В них еще есть скованность и жесткие детали парсуны, но уже видно стремление к идеалу нового искусства.": {
+   "t": "Ularda hali ham qat'iylik va qattiq detallar bor, ammo yangi san'at g'oyalariga intilish ko'rinib turibdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "В ушах - серьги с красными камнями, взгляд спокойный и прямой.": {
+   "t": "Quloqlarida qizil toshlar bilan bezaklar, ko'zlari tinch va to'g'ri.",
+   "iz": "iskusstvo-01-15"
+  },
+  "В ушах серьги с красными камнями.": {
+   "t": "Quloqlarida qizil toshlar bilan bezaklar bor.",
+   "iz": "iskusstvo-01-15"
+  },
+  "В этом он во многом предвосхитил лучшие работы Венецианова, написанные через сорок лет.\"": {
+   "t": "Bu borada u Venetsianovning qirq yildan keyin yozilgan eng yaxshi asarlaridan ancha oldinda turadi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "В этот день - портрет, который Иван Аргунов написал в 1784 году.": {
+   "t": "Ushbu kun — 1784 yilda Ivan Argunov tomonidan yaratilgan portret.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Великий портретист почти оставил живопись.\"": {
+   "t": "Buyuk portretchi deyarli rasm chizishdan voz kechdi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Верный ответ - крепостная певица и актриса театра Шереметевых Анна Изумрудова-Буянова.": {
+   "t": "To'g'ri javob — Sheremetovlar teatrining shoir va aktrisasi Anna Izumrudova-Buyanovadir.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Верный ответ - крепостная певица и актриса театра Шереметевых Анна Изумрудова-Буянова. Почему ее так долго называли \"неизвестной\", рассказано в факте 3.": {
+   "t": "To'g'ri javob — Sheremetovlar teatrining shoir va aktrisasi Anna Izumrudova-Buyanovadir. Uni nima uchun uzoq vaqt \"noma'lum\" deb atashganini 3-faktda ko'rish mumkin.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей - \"Портрет Екатерины II\"": {
+   "t": "Rossiya muzeyi virtual — \"Ekaterina II portret\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей - \"Портрет князя И.И. Лобанова-Ростовского\"": {
+   "t": "Virtual Rossiya muzeyi — \"Knyaz I.I.Lobanov-Rostovskiy portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей · \"Портрет княгини Е.А. Лобановой-Ростовской\"": {
+   "t": "Virtual Rossiya muzeyi · \"E.A. Lobanova-Rostovskayaning portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей · \"Портрет князя И.И. Лобанова-Ростовского\"": {
+   "t": "Virtual Rossiya muzeyi · \"Knyaz I.I.Lobanov-Rostovskiy portret\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей · \"Портрет контр-адмирала С.К. Грейга\"": {
+   "t": "Rossiya muzeyi · \"Kontr-admiral S.K. Greyg portret\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Вместе с золотом кокошника он делает портрет праздничным.\"": {
+   "t": "To'ng'ichning oltinlari bilan birga u portretni bayramga aylantiradi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Вольная": {
+   "t": "Boʻsh vaqt",
+   "iz": "iskusstvo-01-15"
+  },
+  "Встреча с портретом": {
+   "t": "Portret bilan uchrashuv",
+   "iz": "iskusstvo-01-15"
+  },
+  "Высокий золотой кокошник венчает фигуру, и голова держится как вершина пирамиды.": {
+   "t": "Uzoq oltin cho'qqi shaklini to'ldiradi va bosh piramidaning tepasi kabi ushlab turadi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Высокий кокошник шит золотом и венчает фигуру.": {
+   "t": "Uzoq ko'koshni oltindan tikib, rasmni to'ldiradi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Голос ведет по залу портрета Ивана Аргунова: от кокошника и красного сарафана через загадку \"неизвестной\" и фамилии-самоцветы - к вольной героини и концу пути художника.": {
+   "t": "Ovoz Ivan Argunovning portretini zal bo'ylab olib boradi: qo'zichoq va qizil sarafan, \"noma'lum\" sirlari va familiyasi orqali — erkin qahramon va rassom yo'lining oxirigacha.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Государыню \"беспокоить\" не стали, и он писал ее \"наизусть, с примечания в выходах\".": {
+   "t": "Xotin-qizni xavotirga solmadilar va u uni \"chiqarish yozuvlaridan\" yozdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Граф назначает Аргунова управителем московского дома": {
+   "t": "Graf Argunovni Moskva uyining boshqaruvchisi etib tayinlaydi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Граф назначил его управителем московского дома, и художник почти оставил живопись.": {
+   "t": "Graf uni Moskva uyining boshqaruvchisi etib tayinlaydi va rassom deyarli rasm chizishdan voz kechadi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Дата условная: известен только год картины, 1784; 15 января - день календаря музея.": {
+   "t": "Shartli sana: faqat rasmning 1784 yilligi ma'lum; 15 yanvar — muzey taqvimi kuni.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Дата условная: известен только год картины, 1784; 15 января - день календаря музея. Старый стиль не ставится: у дня картины нет.": {
+   "t": "Shartli sana: faqat rasmning 1784 yilligi ma'lum; 15 yanvar — muzey taqvimi kuni. Eski uslub qo'yilmaydi: kunida rasm yo'q.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Две точки - на лице и у основания шеи: высокая шея держит голову и кокошник, и фигура стоит устойчиво.": {
+   "t": "Ikki nuqta — yuz va bo'yning asosida: baland bo'yin boshni va qo'lqopni ushlab turadi, va shakli barqaror.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Две точки - по краям фона: слева он темный, справа светлеет, и фигура выступает из полумрака.": {
+   "t": "Ikki nuqta — fonning chekkasida: chap tomonda qorong'i, o'ng tomonda yorug'lik va rasm yarim qorong'ulikdan ko'rinadi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Девять картин из Третьяковской галереи, Русского музея и Эрмитажа по годам: от \"Умирающей Клеопатры\" 1750 года через портреты двора, флота и Шереметевых к \"неизвестной в русском костюме\" 1784 года и молодому графу Николаю Шереметеву.": {
+   "t": "Tretyakov galereyasi, Rossiya muzeyi va Ermitajning yillar bo'yicha to'qqizta rasmlari: 1750-yildagi \"O'layotgan Kleopatra\" dan saroy, flot va Sheremetevlarning portretlari orqali 1784-yilgi \"rus kostyumidagi noma'lum ayol\" va yosh graf Nikolay Sheremetev.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Для викторины нужен JavaScript. Ответы: 1 - старой русской парсуны; 2 - красный; 3 - по памяти, запоминая ее лицо на торжествах; 4 - управителем московского дома Шереметевых.": {
+   "t": "Bu savollar uchun JavaScript kerak. Javoblar: 1 — qadimgi rus parsuna; 2 — qizil; 3 — xotira bo'yicha, uning yuzini tantanalarda eslab qolish; 4 — Moskva Sheremetovlar uyining boshqaruvchisi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Египетская царица в светлых одеждах откинулась назад, у ее руки змея.": {
+   "t": "Misr ma'muriyati chiroyli kiyimda, qo'lida ilon bilan orqaga qarab turdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Его написал в 1784 году Иван Аргунов, крепостной художник графов Шереметевых.\"": {
+   "t": "U 1784 yilda Ivan Argunov tomonidan graf Sheremetevlarning qamal rassomi bo'lgan\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Жизнь Аргунова и путь портрета": {
+   "t": "Argunovning hayoti va portret yoʻli",
+   "iz": "iskusstvo-01-15"
+  },
+  "Знатная дама в маскарадном наряде": {
+   "t": "Maskarad kiyimidagi mashhur ayol",
+   "iz": "iskusstvo-01-15"
+  },
+  "Золотые пуговицы на красном сарафане.": {
+   "t": "Qizil sarfan ustidagi oltin tugmalar.",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов.": {
+   "t": "I. P. Argunov tomonidan yaratilgan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет княгини Е.А. Лобановой-Ростовской\", 1754. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov tomonidan yaratilgan. \"Knitsa E.A. Lobanova-Rostovskayaning portretlari\", 1754. Rossiya davlat muzeyi. Huquqlar: jamoat mulki (muallif 1802 yilda vafot etdi).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет князя И.И. Лобанова-Ростовского\", 1750. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov tomonidan yaratilgan. \"Knyaz I.I.Lobanov-Rostovskiy portretlari\", 1750. Rossiya davlat muzeyi. Huquqlar: jamoat mulki (muallif 1802 yilda vafot etdi).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет контр-адмирала С.К. Грейга\", 1772. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov tomonidan yaratilgan. \"Kontr-admiral S. K. Greygning portretlari\", 1772. Rossiya davlat muzeyi. Huquqlar: jamoat mulki (muallif 1802 yilda vafot etdi).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет неизвестной в русском костюме\", 1784. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov tomonidan yaratilgan. \"Rus kostyumidagi noma'lum ayol portreti\", 1784. Davlat Tretyakov galereyasida saqlanadi. Huquqlar: jamoat mulki (muallif 1802 yilda vafot etdi).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Умирающая Клеопатра\", 1750. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov tomonidan yaratilgan. \"Kleopatraning o'limi\", 1750 yil. Davlat Tretyakov galereyasida saqlanadi. Huquqlar: jamoat mulki (muallif 1802 yilda vafot etdi).",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Аргунов": {
+   "t": "Ivan Argunov",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Аргунов пишет \"Портрет неизвестной в русском костюме\"": {
+   "t": "Ivan Argunov \"Rus kostyumidagi noma'lum ayol portretini\" yozadi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Аргунов, \"Портрет неизвестной в русском костюме\", 1784": {
+   "t": "Ivan Argunov, \"Rus kostyumidagi noma'lum ayol portreti\", 1784 yil",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Петрович Аргунов (1729-1802) - крепостной живописец графов Шереметевых, один из лучших русских портретистов XVIII века.": {
+   "t": "Argunov Ivan Petrovich (1729-1802) — graf Sheremetevlarning qamal rassomi, XVIII asrning eng yaxshi rus portretchilaridan biri.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Петрович Аргунов (1729-1802) - крепостной живописец графов Шереметевых, один из лучших русских портретистов XVIII века. Он прошел путь от скованных портретов в духе парсуны до простой и теплой правды лица. Портрет неизвестной в кокошнике - самая известная его картина.": {
+   "t": "Argunov Ivan Petrovich (1729-1802) — graf Sheremetevlarning qamal rassomi, XVIII asrning eng yaxshi rus portretchilaridan biri. U o'ziga xos portretlardan tortib, oddiy va samimiy rostgo'ylikkacha yetib bordi. Qo'ziqorinlar bog'idagi noma'lum ayol portreti — uning eng mashhur rasmidir.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Петрович Аргунов · крепостной художник Шереметевых": {
+   "t": "Ivan Petrovich Argunov · Sheremetyevlarning qullikdagi rassomi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Изумрудова-Буянова и Ковалева-Жемчугова, первая икона Аргунова": {
+   "t": "Izumrudov-Buyanov va Kovalev-Jemchugov, Argunovning birinchi ikoni",
+   "iz": "iskusstvo-01-15"
+  },
+  "Императрица в полный рост в парадном платье и мантии рядом со столом, на котором лежит корона.": {
+   "t": "Qirolicha to'liq bo'yi, ko'rgazmali libosda va taxt ustidagi stol yonida.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Итальянской фрески": {
+   "t": "Italiya freskalari",
+   "iz": "iskusstvo-01-15"
+  },
+  "Как Аргунов писал парадный портрет Екатерины II?": {
+   "t": "Qanday qilib Argunov Yekaterina II ning portretini chizgan?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Как знатная дама": {
+   "t": "Hurmatli ayol singari",
+   "iz": "iskusstvo-01-15"
+  },
+  "Как построен портрет": {
+   "t": "Portretning tuzilishi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Какой цвет господствует в портрете?": {
+   "t": "Portretda qaysi rang ustunlik qiladi?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Картины Аргунова - листайте вправо": {
+   "t": "Argunovning rasmlari — o ' ng tomonga qarang",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кем стал Аргунов в 1788 году?": {
+   "t": "1788-yilda Argunlar kimga aylandi?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кем стал сам Аргунов через четыре года после этого портрета?": {
+   "t": "Ushbu portretdan to'rt yil o'tgach, Argunovning o'zi nimaga aylandi?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Княгиня в нарядном платье с кружевами, с цветком в руке, на темном фоне.": {
+   "t": "Qo'lida gul bilan qorong'i fonda bezakli libos kiygan malika.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Князь в парике и кафтане с орденской лентой на темном фоне.": {
+   "t": "Knyaz parik va kaftanda, qorong'i fonda orden tasmasi bilan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник": {
+   "t": "To ' qushxona",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник - вершина фигуры": {
+   "t": "Qo ' choq — shaklning eng yuqori qismi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник и сарафан": {
+   "t": "Qoʻzichoq va sarafan",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник и сарафан - ее сценический костюм.\"": {
+   "t": "Cho'chqa va sarafan — uning sahna kostyumi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник наверху, красный сарафан внизу - фигура стоит устойчиво, как статуя.": {
+   "t": "Yuqorida cho'chqa, pastda qizil sarafan — shakl xuddi haykal kabi mustahkam turibdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Коллекционер Бахрушин дарит портрет Историческому музею в Москве": {
+   "t": "Kolleksioner Bahrushin portretini Moskvadagi Tarixiy muzeyga sovgʻa qiladi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Коллекционер особенно любил портреты в костюмах - так \"неизвестная\" и дошла до нас.\"": {
+   "t": "Ayniqsa, kollektsiyachi kostyumli portretlarni yaxshi ko'rardi — shu tariqa \"noma'lum\" bizga yetib keldi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Конец пути": {
+   "t": "Yoʻlning oxiri",
+   "iz": "iskusstvo-01-15"
+  },
+  "Контр-адмирал - флотский генеральский чин.": {
+   "t": "Kontr-admiral — flotning generallik unvoni.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кормилица графской семьи": {
+   "t": "Graf oilasining boquvchisi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красная нить": {
+   "t": "Qizil ip",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красная пуговка у ворота рубахи.": {
+   "t": "Ko'ylak eshigidagi qizil tugma.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красное и золотое": {
+   "t": "Qizil va oltin",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красный окрашивает костюм, блестит в камнях серег и пуговке у ворота, переходит в румянец и губы.": {
+   "t": "Qizil rang kostyumni bo'yashga, toshlaridagi sirg'alarda va darvozalardagi tugmachalarda porlashga, qizil rangga va lablarga o'tishga imkon beradi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красный сарафан, белая рубаха, высокий кокошник, шитый золотом.": {
+   "t": "Qizil sarafan, oq ko'ylak, oltin tikilgan baland to'n.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красный цвет проходит через всю картину.": {
+   "t": "Qizil rang butun rasm orqali o'tadi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостная актриса стала свободной дамой - такой ее Аргунов и написал за шестнадцать лет до этого.\"": {
+   "t": "Quldor aktrisa ozod ayolga aylandi — bu Argunovning o'n olti yil oldin yozgan so'zlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостная певица и актриса театра Шереметевых": {
+   "t": "Sheremetevlar teatrining qo ' shiqchi va aktrisasi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник Шереметевых в 1784 году написал крепостную певицу в кокошнике так, как писали знатных дам.": {
+   "t": "1784-yilda Sheremetevlar qo'g'irchoq rassomi qo'g'irchoq qo'shiqchisini nozik ayollarga o'xshab yozgan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник Шереметевых в 1784 году написал крепостную певицу в кокошнике так, как писали знатных дам. Пятнадцать фактов о портрете и Иване Аргунове, пазл, игра и викторина.": {
+   "t": "1784-yilda Sheremetevlar qo'g'irchoq rassomi qo'g'irchoq qo'shiqchisini nozik ayollarga o'xshab yozgan. Portret va Ivan Argunov, jumboq, o'yin va viktorina haqida 15 ta fakt.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник графов Шереметевых Иван Аргунов написал \"Портрет неизвестной в русском костюме\" - молодую женщину в красном сарафане и кокошнике, с достоинством знатной дамы.": {
+   "t": "Graflar Sheremetevlarning qo'riqchi rassomi Ivan Argunov \"Rus kostyumidagi noma'lum ayol portretini\" — qizil sarafan va kokoshnik kiygan, olijanob xonim qadriyatiga ega bo'lgan yosh ayolni yozdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник графов Шереметевых написал женщину в кокошнике так, как тогда писали только знатных дам": {
+   "t": "Graf Sheremetevlarning cho'ponlik rassomi o'sha paytda faqat aziz ayollar yozganidek, tovuqxonadagi ayolni chizdi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крестьянка, написанная как барыня": {
+   "t": "Kambag'al sifatida yozilgan dehqon ayol",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кто, по мнению Третьяковской галереи, изображен на портрете?": {
+   "t": "Tretyakov galereyasiga ko'ra, portretda kim tasvirlangan?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Культура.РФ, \"Артефакт\" - \"Портрет Екатерины II\"": {
+   "t": "Madaniyat. RF, \"Artefakt\" — \"Ekaterina II portreti\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Культура.РФ, \"Артефакт\" · \"Портрет Екатерины II\" (Русский музей)": {
+   "t": "Madaniyat.RF, \"Artefakt\" · \"Ekaterina II portreti\" (Rossiya muzeyi)",
+   "iz": "iskusstvo-01-15"
+  },
+  "Маленькая красная пуговка у ворота белой рубахи - еще одна точка красного цвета.": {
+   "t": "Oq ko'ylakning darvozasi yonidagi kichik qizil tugma — bu yana bir qizil nuqta.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Может быть, поэтому Аргунов смотрит на нее без снисхождения, как на равную.": {
+   "t": "Balki shuning uchun Argunov unga tengdosh sifatida qaraydi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина в красном сарафане, белой рубахе и высоком кокошнике, шитом золотом.": {
+   "t": "Qizil sarafanli, oq ko'ylakli va oltindan tikilgan baland kulba kiygan yosh ayol.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина в красном сарафане, белой рубахе и высоком кокошнике, шитом золотом. В ушах - серьги с красными камнями, взгляд спокойный и прямой. Так в 1784 году ее написал Иван Аргунов, крепостной художник графов Шереметевых.": {
+   "t": "Qizil sarafanli, oq ko'ylakli va oltindan tikilgan baland kulba kiygan yosh ayol. Quloqlarida qizil toshlar bilan bezaklar, ko'zlari tinch va to'g'ri. Shunday qilib, 1784 yilda uni Sheremetev graflarining qamal rassomi Ivan Argunov yozgan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина в красном сарафане, белой рубахе и высоком шитом золотом кокошнике смотрит на зрителя.": {
+   "t": "Qizil sarfanli, oq ko'ylakli va yuqori tikilgan oltin qo'lqop kiygan yosh ayol tomoshabinlarga qaraydi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина с розой в напудренных волосах, в голубом платье с кружевом и розовой накидке, на шее черная бархотка.": {
+   "t": "Cho'chqa sochli, ko'k libos kiygan, bo'yniga qora qovoq taqib olgan qiz.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодой граф в напудренном парике, в вишневом кафтане с вышитым камзолом, через плечо голубая лента, на груди орден.": {
+   "t": "Yosh graf parikda, ko'krak bo'ylab ko'k tasma, ko'ksida orden.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Моряк в треуголке, белом мундире и зеленом камзоле с золотым шитьем указывает рукой вдаль, за ним дым морского боя.": {
+   "t": "Uchburchakli dengizchi, oq uniformda va oltin tikilgan yashil kamzolada qo'lini uzoqga ko'rsatadi, uning orqasida dengiz jangining tutunlari.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Мы в зале русской живописи, перед \"Портретом неизвестной в русском костюме\".": {
+   "t": "Biz rus rasmlari zalida, \"Rus kostyumidagi noma'lum ayol portretining\" oldida turibmiz.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Нажмите на картину, чтобы рассмотреть кокошник, серьги и красный сарафан.": {
+   "t": "Qo'zichoq, qulog'ichlar va qizil sarafanni ko'rish uchun rasmni bosing.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Написан \"Портрет неизвестной в русском костюме\"": {
+   "t": "\"Rus kostyumidagi noma'lum ayol portreti\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Наше наследие - Наталья Преснова, \"Все Аргуновы\"": {
+   "t": "Bizning merosimiz — Natalya Presnov, \"Barcha Argunovlar\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Но в них уже видно стремление к новому искусству, а яркие краски пришли от народного.": {
+   "t": "Lekin ularda yangi san'atga intilish ko'rinib turibdi, yorqin ranglar esa xalq san'atidan kelib chiqqan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Одна точка - на кокошнике.": {
+   "t": "Bir nuqta — tovuqxonada.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Одна точка - на кокошнике. Высокий золотой кокошник венчает фигуру, и голова держится как вершина пирамиды.": {
+   "t": "Bir nuqta — tovuqxonada. Uzoq oltin cho'qqi shaklini to'ldiradi va bosh piramidaning tepasi kabi ushlab turadi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Одни видели кормилицу, другие - знатную даму, переодетую в народный наряд.": {
+   "t": "Ba'zilar emizikli ayolni, boshqalari esa xalq kiyimiga o'tirgan olijanob xotinni ko'rishdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Он окрашивает сарафан, блестит в камнях серег и в пуговке у ворота, переходит в розоватый румянец и губы.": {
+   "t": "U sarafanni bo'yashadi, toshlar va darvozalardagi tugmalarda porlaydi, qizil rangga o'tadi va lablari.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Он прошел путь от скованных портретов в духе парсуны до простой и теплой правды лица.": {
+   "t": "U o'ziga xos portretlardan tortib, oddiy va samimiy rostgo'ylikkacha yetib bordi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Она вышла замуж за домашнего врача графа.": {
+   "t": "U grafning shifokoriga uylandi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Она спокойно смотрит прямо на нас.\"": {
+   "t": "U bizga beparvo qarayapti\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Ось шеи": {
+   "t": "Boʻyin oʻqi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Ответы: 1 - старой русской парсуны; 2 - красный; 3 - по памяти, запоминая ее лицо на торжествах; 4 - управителем московского дома Шереметевых.": {
+   "t": "Javoblar: 1 — qadimgi rus parsuna; 2 — qizil; 3 — xotira bo'yicha, uning yuzini tantanalarda eslab qolish; 4 — Moskva Sheremetovlar uyining boshqaruvchisi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Первые его портреты - князь и княгиня Лобановы-Ростовские - еще скованы, как старая парсуна, русский портрет XVII века, близкий к иконе.": {
+   "t": "Uning birinchi portretlari — Lobanov-Rostov shahri shahzodasi va shahzoda xonimlarining portreti, XVII asr rus portretining eski parsuna kabi ikoniga o'xshaydi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Первые его портреты - князь и княгиня Лобановы-Ростовские - еще скованы, как старая парсуна, русский портрет XVII века, близкий к иконе. Но в них уже видно стремление к новому искусству, а яркие краски пришли от народного.": {
+   "t": "Uning birinchi portretlari — Lobanov-Rostov shahri shahzodasi va shahzoda xonimlarining portreti, XVII asr rus portretining eski parsuna kabi ikoniga o'xshaydi. Lekin ularda yangi san'atga intilish ko'rinib turibdi, yorqin ranglar esa xalq san'atidan kelib chiqqan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "По памяти, запоминая ее лицо на торжествах": {
+   "t": "Xotira, tantanalarda uning yuzini eslab",
+   "iz": "iskusstvo-01-15"
+  },
+  "По чужой гравюре": {
+   "t": "Boshqa kishining o ' zgarishi bo ' yicha",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пожилой военачальник петровского времени в латах и парике, с лентой через плечо.": {
+   "t": "Petrov davridagi keksa harbiy boshliq, yelkasiga tasma o'rnatilgan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет императрицы": {
+   "t": "Imperatorning portretlari",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет неизвестной в кокошнике - самая известная его картина.": {
+   "t": "Qo'ziqorinlar bog'idagi noma'lum ayol portreti — uning eng mashhur rasmidir.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет принадлежал коллекционеру Бахрушину, в 1888 году он подарил его Историческому музею, а в 1925 году портрет пришел в Третьяковскую галерею.": {
+   "t": "Portret kollektsioner Bahrushinga tegishli bo'lib, 1888 yilda uni Tarixiy muzeyga sovg'a qilgan, 1925 yilda esa Tretyakov galereyasiga kelgan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет собран": {
+   "t": "Portret yigʻildi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Почему ее так долго называли \"неизвестной\", рассказано в факте 3.": {
+   "t": "Uni nima uchun uzoq vaqt \"noma'lum\" deb atashganini 3-faktda ko'rish mumkin.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "Huquqlar: jamoat mulki (muallif 1802 yilda vafot etdi).",
+   "iz": "iskusstvo-01-15"
+  },
+  "Приблизьте портрет: золотое шитье кокошника, камни серег, пуговка у ворота.": {
+   "t": "Portretni yaqinroq ko'ring: tovuqning oltin tikilishi, toshlarning shoxlari, darvozaning tugmasi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Приблизьте портрет: золотое шитье кокошника, камни серег, пуговка у ворота. Красный цвет проходит через всю картину.": {
+   "t": "Portretni yaqinroq ko'ring: tovuqning oltin tikilishi, toshlarning shoxlari, darvozaning tugmasi. Qizil rang butun rasm orqali o'tadi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Придворным живописцем": {
+   "t": "saroy rassomi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Профессором Академии художеств": {
+   "t": "Badiiy akademiya professori",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пуговицы сарафана": {
+   "t": "Sarafan tugmalari",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пуговка": {
+   "t": "Qoʻgʻirchoq",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пуговка у ворота": {
+   "t": "Darvoza yonidagi tugma",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пятнадцать фактов о портрете и Иване Аргунове, пазл, игра и викторина.": {
+   "t": "Portret va Ivan Argunov, jumboq, o'yin va viktorina haqida 15 ta fakt.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Рядом с ней на сцене пела Прасковья Ковалева-Жемчугова, будущая жена графа.\"": {
+   "t": "Uning yonida sahnada Praskoviya Kovalyeva-Jemchugova, grafning bo'lajak xotini qo'shiq aytdi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "С натуры, императрица позировала месяц": {
+   "t": "Haqiqatdan ham, imperator bir oy davomida",
+   "iz": "iskusstvo-01-15"
+  },
+  "Свет за спиной": {
+   "t": "Orqa yorugʻlik",
+   "iz": "iskusstvo-01-15"
+  },
+  "Сегодня Третьяковская галерея видит в ней крепостную певицу и актрису театра Шереметевых Анну Изумрудову-Буянову.": {
+   "t": "Bugungi kunda Tretyakov galereyasi unda Sheremetevlar teatrining qamalchi qo'shiqchisi va aktrisasi Anna Izmurudova-Buyanovani ko'radi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Семья Аргуновых переходит к графу Шереметеву в приданое за княжной Черкасской": {
+   "t": "Argunovlar oilasi Cherkasskaya shahzodasiga berilgan hadya sifatida graf Sheremetevga o ' tadi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серые глаза смотрят прямо на зрителя.": {
+   "t": "To'g'ri tomonga qaraydigan kulrang ko'zlar.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серьга": {
+   "t": "Qoʻlqop",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серьга с красными камнями.": {
+   "t": "Qizil toshli sirg'a.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серьги с красными камнями": {
+   "t": "Qizil toshli sirg ' alar",
+   "iz": "iskusstvo-01-15"
+  },
+  "Соберите портрет": {
+   "t": "Rasmni yigʻish",
+   "iz": "iskusstvo-01-15"
+  },
+  "Старой русской парсуны": {
+   "t": "Qadimgi rus parsunalari",
+   "iz": "iskusstvo-01-15"
+  },
+  "Так в 1784 году ее написал Иван Аргунов, крепостной художник графов Шереметевых.": {
+   "t": "Shunday qilib, 1784 yilda uni Sheremetev graflarining qamal rassomi Ivan Argunov yozgan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Так появилась Изумрудова.": {
+   "t": "Shunday qilib, Izumrudova paydo bo'ldi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея (журнал) - \"Аргуновы и русская культура\"": {
+   "t": "Tretyakov galereyasi (jurnal) — \"Argunovlar va rus madaniyati\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея - \"Портрет Б.В. Шереметева\"": {
+   "t": "Tretyakov galereyasi — \"B.V. Sheremetev portretlari\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея - \"Портрет неизвестной в русском костюме\"": {
+   "t": "Tretyakov galereyasi — \"Rus kostyumidagi noma'lum ayol portret\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея - \"Умирающая Клеопатра\"": {
+   "t": "Tretyakov galereyasi — \"O'layotgan Kleopatra\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея · \"Портрет неизвестной в русском костюме\"": {
+   "t": "Tretyakov galereyasi · \"Rus kostyumidagi noma'lum ayol portret\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея · \"Умирающая Клеопатра\"": {
+   "t": "Tretyakov galereyasi · \"O'layotgan Kleopatra\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея пишет, что красный \"поблескивает в камнях серег\".": {
+   "t": "Tretyakov galereyasiga ko'ra, qizil rang \"toshlar orasidagi arqonlarni porlatadi\".",
+   "iz": "iskusstvo-01-15"
+  },
+  "Управителем московского дома Шереметевых": {
+   "t": "Moskvadagi Sheremetevlar uyining boshqaruvchisi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Управителем московского дома Шереметевых - и почти оставил живопись.": {
+   "t": "Moskvadagi Sheremetevlar uyining boshqaruvchisi — va deyarli rassomlikni qoldirdi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Фамилии-самоцветы": {
+   "t": "Oʻz-oʻzidan paydo boʻladigan familiyalar",
+   "iz": "iskusstvo-01-15"
+  },
+  "Холст, масло, 68 × 53,6 см": {
+   "t": "To'qima, yog ', 68 × 53,6 sm",
+   "iz": "iskusstvo-01-15"
+  },
+  "Художник и модель принадлежали одному хозяину - оба были крепостными графов Шереметевых.": {
+   "t": "Rassom va model bitta xo'jayinga tegishli edilar — ikkalasi ham Sheremetev graflarining qullari edi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Художник и модель принадлежали одному хозяину - оба были крепостными графов Шереметевых. Может быть, поэтому Аргунов смотрит на нее без снисхождения, как на равную.": {
+   "t": "Rassom va model bitta xo'jayinga tegishli edilar — ikkalasi ham Sheremetev graflarining qullari edi. Balki shuning uchun Argunov unga tengdosh sifatida qaraydi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Черты какого искусства еще видны в первых портретах Аргунова - Лобановых-Ростовских?": {
+   "t": "Argunov-Lobanov-Rostovskiylarning birinchi portretlarida yana qanday san'at belgilari ko'rinadi?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Шесть точек - на красном: серьга, румянец, губы, бусы, пуговка и сарафан.": {
+   "t": "Oltita nuqta — qizil rangda: sirg'a, qovurg'a, lablar, marvaridlar, tugma va sarafan.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Японской гравюры": {
+   "t": "Yaponiya gravyurasi",
+   "iz": "iskusstvo-01-15"
+  },
+  "героиня получает вольную": {
+   "t": "qahramon ozodlikka chiqadi",
+   "iz": "iskusstvo-01-15"
+  },
+  "год портрета": {
+   "t": "Portretning yili",
+   "iz": "iskusstvo-01-15"
+  },
+  "единственная историческая картина Аргунова, подпись \"К.Г.\"": {
+   "t": "Argunovning yagona tarixiy rasmlari, imzosi \"K.G\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "карточка картины: модель, костюм, цвет, путь в галерею": {
+   "t": "rasm kartasi: model, kostyum, rang, galereyaga yo'l",
+   "iz": "iskusstvo-01-15"
+  },
+  "конец XVIII века": {
+   "t": "XVIII asr oxiri",
+   "iz": "iskusstvo-01-15"
+  },
+  "на приданое вместе с вольной получила героиня портрета в 1800 году": {
+   "t": "1800 yilda portret qahramonasi shahvoniy bilan birga hadyaga ega bo ' ldi",
+   "iz": "iskusstvo-01-15"
+  },
+  "общественное достояние (автор умер в 1802 году)": {
+   "t": "jamoat mulki (muallif 1802 yilda vafot etdi)",
+   "iz": "iskusstvo-01-15"
+  },
+  "портрет в Третьяковской галерее": {
+   "t": "Tretyakov galereyasidagi portret",
+   "iz": "iskusstvo-01-15"
+  },
+  "портрет и крестьянская тема в русском искусстве, Венецианов": {
+   "t": "rus san'atidagi portre va dehqon mavzusi, Venetsyanov",
+   "iz": "iskusstvo-01-15"
+  },
+  "портрет императрицы по памяти": {
+   "t": "imperatrixning xotira portretini",
+   "iz": "iskusstvo-01-15"
+  },
+  "ранний портрет 1750 года": {
+   "t": "1750 yildagi ilk portret",
+   "iz": "iskusstvo-01-15"
+  },
+  "рублей": {
+   "t": "so ' m miqdorida",
+   "iz": "iskusstvo-01-15"
+  },
+  "слова императрицы о портрете": {
+   "t": "Imperatrixning portret haqidagi soʻzlari",
+   "iz": "iskusstvo-01-15"
+  },
+  "статья о художнике: интимный портрет, калмычка Аннушка, мемориальные портреты": {
+   "t": "rassom haqida maqola: intim portret, kalmochka Annushka, memorial portretlar",
+   "iz": "iskusstvo-01-15"
+  },
+  "ученики Аргунова: Лосенко, Головачевский, Саблуков": {
+   "t": "Argunovning shogirdlari: Losenko, Golovachevskiy, Sablukov",
+   "iz": "iskusstvo-01-15"
+  }
+ }
+}
