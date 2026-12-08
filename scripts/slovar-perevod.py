@@ -24,6 +24,9 @@ OSNOVA = {'tr', 'pl', 'uk', 'uz', 'az', 'ro', 'kk'}  # языки с «вста�
 RAMKI = ['{} — «Русские не сдаются»', '{} — «Русская цивилизация»', '{} — история России']
 TIRE = re.compile(r'\s+[—–-]\s+|\s*:\s+')
 RAZDEL = re.compile(r'[\s・·‧]+')
+# Первая буква имени латиницей (транслитерации разных языков): модель иногда переводит имя как слово — Кричев → «Screams»
+NACHALO = dict(zip('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ', ['AÁ', 'B', 'VWB', 'GHJ', 'D', 'EYJIÉ', 'YJE', 'ZJGŽ', 'ZS', 'IYÍ', 'YJI', 'KCQ',
+  'L', 'M', 'N', 'OÓ', 'P', 'R', 'SC', 'T', 'UOÚ', 'FP', 'KHJ', 'TCZ', 'CTKŞÇ', 'SŞŠ', 'SŞŠ', 'E', 'YJI', 'YJI']))
 
 
 def okonchaniya(w):
@@ -60,7 +63,9 @@ def godno(code, ru, t):
   if code == 'uk': return not re.search(r'[ыэъёЫЭЪЁ]', t)
   if code in KIRILLICA: return True
   if re.search(r'[А-Яа-яЁё]', t): return False
-  return code in LATINICA or not re.search(r'[A-Za-z]', t)
+  if code in LATINICA:  # имя из одних слов с большой буквы — начало латиницей сходится с русским
+    return not all(w[0].isupper() for w in ru.split()) or t.lstrip('"«» ')[:1].upper() in NACHALO.get(ru[0], ru[0])
+  return not re.search(r'[A-Za-z]', t)
 
 
 def imya(t):
