@@ -609,7 +609,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
     <h2 style="margin-bottom:6px">{kal.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={kal.intro} /></p>
-    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL, naYazyke)}></div>
+    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL, naYazyke, lang.code)}></div>
   </div>
 </section><Fragment set:html={posle('calendar')} />
 
