@@ -291,24 +291,38 @@ jobs:
   zerkalo:
     needs: build
     runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
+    permissions:
+      contents: read
+      actions: read  # sborka-skachat.py: ссылка на артефакт прогона через REST
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: scripts/zerkalo-podpapka.mjs
+          sparse-checkout: |
+            scripts/zerkalo-podpapka.mjs
+            scripts/sborka-skachat.py
           sparse-checkout-cone-mode: false
       # Р1129 (07.12.2026): закачка сборки ~1 ГБ обычно 35–91 с, но 47815571297 висела 26,5 мин без единой строки
       # (download-artifact v4 предела не ставит) — Pages ждал зеркало, коммит дошёл до сайта через 42 мин.
       # Предел шагу 5 мин и вторая попытка (timeout-minutes шага, документация GitHub Actions). Откат — снять пару шагов.
+      # п.89 (08.12.2026): download-artifact качает одним потоком ~6 МБ/с — 870 МБ за 128–150 с в каждой задаче;
+      # scripts/sborka-skachat.py берёт ту же сборку частями в 8 потоков (замер 28 с). Не вышло — прежний путь ниже.
+      - id: bystro
+        run: python3 scripts/sborka-skachat.py artefakt
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: artefakt
+        if: steps.bystro.outcome != 'success'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         timeout-minutes: 5
         continue-on-error: true
         with:
           name: github-pages
           path: artefakt
-      - if: steps.artefakt.outcome != 'success'
+      - if: steps.artefakt.outcome == 'failure'
         run: echo "::warning::закачка сборки не уложилась в 5 мин (${{ github.job }}) — вторая попытка"
-      - if: steps.artefakt.outcome != 'success'
+      - if: steps.artefakt.outcome == 'failure'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         timeout-minutes: 10
         with:
@@ -424,6 +438,7 @@ jobs:
     timeout-minutes: 50
     permissions:
       contents: write
+      actions: read  # sborka-skachat.py
     env:
       GH_TOKEN: ${{ github.token }}
       TEG: vykladka
@@ -432,19 +447,30 @@ jobs:
       # Разница к прошлому выпуску (п.89, Р1129) — scripts/server/raznica-sayta.sh; больше из репозитория задаче не нужно.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: scripts/server/raznica-sayta.sh
+          sparse-checkout: |
+            scripts/server/raznica-sayta.sh
+            scripts/sborka-skachat.py
           sparse-checkout-cone-mode: false
       # Предел 5 мин и вторая попытка — как в zerkalo (Р1129): пакет ждёт забор сервера для .ru.
+      # п.89 (08.12.2026): download-artifact качает одним потоком ~6 МБ/с — 870 МБ за 128–150 с в каждой задаче;
+      # scripts/sborka-skachat.py берёт ту же сборку частями в 8 потоков (замер 28 с). Не вышло — прежний путь ниже.
+      - id: bystro
+        run: python3 scripts/sborka-skachat.py artefakt
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: artefakt
+        if: steps.bystro.outcome != 'success'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         timeout-minutes: 5
         continue-on-error: true
         with:
           name: github-pages
           path: artefakt
-      - if: steps.artefakt.outcome != 'success'
+      - if: steps.artefakt.outcome == 'failure'
         run: echo "::warning::закачка сборки не уложилась в 5 мин (${{ github.job }}) — вторая попытка"
-      - if: steps.artefakt.outcome != 'success'
+      - if: steps.artefakt.outcome == 'failure'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         timeout-minutes: 10
         with:
@@ -548,6 +574,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: read  # sborka-skachat.py
     env:
       GH_TOKEN: ${{ github.token }}
       TEG: vykladka
@@ -555,7 +582,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           sparse-checkout: scripts
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - id: bystro
+        run: python3 scripts/sborka-skachat.py artefakt
+        timeout-minutes: 3
+        continue-on-error: true
+      - if: steps.bystro.outcome != 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: github-pages
           path: artefakt
