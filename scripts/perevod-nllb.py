@@ -81,7 +81,17 @@ tok = tokenizers.Tokenizer.from_file(os.path.join(papka, 'tokenizer.json'))
 if __name__ == '__main__':  # сторож — только у запуска из Node; perevod-obratno.py импортирует без него
     pulsy['t'] = time.monotonic()
     threading.Thread(target=storozh, daemon=True).start()
-model = ctranslate2.Translator(papka, device='cpu', compute_type='int8', inter_threads=1, intra_threads=os.cpu_count() or 4)
+# Видеокарта — если есть (Р1125 п.3, 08.12.2026): свой сервер — 8 общих ядер, соседние задачи держат нагрузку 5–6;
+# замер 96 кусков ru→fr — 229 с при inter_threads=1/intra_threads=8, при 2/4 — дольше 350 с, то есть настройкой потоков
+# сервер не ускорить, весь перевод на нём — ~5 ч на 2 карточки против ~80 мин в облаке. Перенос перевода целиком к себе —
+# исполнитель perevod с видеокартой: тогда модель идёт на CUDA сама, без правки perevod.yml. NLLB_DEVICE=cpu|cuda —
+# принудительно. Как в мире — https://opennmt.net/CTranslate2/quantization.html (int8_float16 на GPU) и
+# get_cuda_device_count (https://opennmt.net/CTranslate2/python/ctranslate2.get_cuda_device_count.html).
+# Без видеокарты — всё как было. Откат — device='cpu', compute_type='int8'.
+DEVICE = os.environ.get('NLLB_DEVICE') or ('cuda' if ctranslate2.get_cuda_device_count() > 0 else 'cpu')
+print(f'perevod: NLLB на {DEVICE}', file=sys.stderr, flush=True)
+model = ctranslate2.Translator(papka, device=DEVICE, compute_type='int8_float16' if DEVICE == 'cuda' else 'int8',
+                               inter_threads=1, intra_threads=os.cpu_count() or 4)
 
 
 def perevesti(teksty, s, t):
