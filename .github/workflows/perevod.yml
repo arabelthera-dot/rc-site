@@ -94,7 +94,13 @@ jobs:
   # какие карточки переводить и группы языков для матрицы
   plan:
     if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && (github.event_name == 'workflow_dispatch' || (vars.RC_PEREVOD || '1') != '0')
-    runs-on: ubuntu-latest
+    # Plan и sdat догона — на своём исполнителе (О2 п.4, r1141-p4, 08.12.2026): задания лёгкие (минуты), но в облаке ждали
+    # свободную из 20 машин, занятых переводом и проверками: в 48034154276 plan ждал 13 мин (09:54→10:07), в 48014399452
+    # sdat — 26 мин (09:27→09:53); цепочка догона последовательная, ожидание — до трети прогона на 2 карточки.
+    # Своя группа догона одна (SVOI_N ≤ 1), второй исполнитель perevod свободен. Включатель — тот же RC_RUNNER_PEREVOD (число групп, не 0);
+    # прогоны по слиянию — в облаке, как были. Как в мире — docs.github.com «Choosing the runner for a job» (как nado/deploy, #2460).
+    # Откат — вернуть runs-on: ubuntu-latest.
+    runs-on: ${{ (vars.RC_RUNNER_PEREVOD || '0') != '0' && (github.event_name == 'schedule' || inputs.dolg == true) && fromJSON('["self-hosted","perevod"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -107,6 +113,7 @@ jobs:
       svoi: ${{ steps.plan.outputs.svoi }}
       ostatok: ${{ steps.plan.outputs.ostatok }}
       obyaz: ${{ steps.plan.outputs.obyaz }}
+      nachalo: ${{ steps.plan.outputs.nachalo }}
     env:
       FAYLY: ${{ inputs.fayly }}
       DOLG: ${{ github.event_name == 'schedule' || inputs.dolg == true }}
@@ -149,7 +156,8 @@ jobs:
             # запас (avto-o2-1208-1325): обязательные — первыми, за ними запасные тяжёлые; группа берёт запасную, пока не вышел срок
             # (perevesti). Остаток считается по обязательным: недоделанный запас снова возьмёт долг, цепочка не встанет.
             echo "obyaz=$(echo $FAYLY | wc -w)" >> "$GITHUB_OUTPUT"
-            ZAPAS=$(node -e "console.log(Math.min(8,Math.max(0,parseInt(process.env.ZAPAS_DOLG,10)||0)))")
+            echo "nachalo=$(date +%s)" >> "$GITHUB_OUTPUT"
+            ZAPAS=$(node -e "console.log(Math.min(16,Math.max(0,parseInt(process.env.ZAPAS_DOLG,10)||0)))")
             if [ "$ZAPAS" -gt 0 ]; then
               for f in $(node scripts/perevod-dolg.mjs --do="$(( DOLG_N + ZAPAS ))" --krome="$KROME"); do
                 case " $FAYLY " in *" $f "*) ;; *) FAYLY="$FAYLY $f" ;; esac
@@ -304,13 +312,23 @@ jobs:
       # снова (scripts/perevod-dolg.mjs — «нет языков»), уже готовые языки модель не грузят. Как в мире — динамическая
       # раздача работы узлам CI, чтобы все кончали разом: Knapsack Pro Queue Mode (https://docs.knapsackpro.com/overview/#queue-mode-dynamic-tests-split).
       # Откат — переменную RC_PEREVOD_ZAPAS_DOLG удалить или 0.
+      # Пачка догона на всю ночь (r1146-p4, 08.12.2026): срок запаса считался от начала шага группы, и группа второй волны
+      # (13 групп при 10 местах) снова брала запас на свой срок — прогон тянулся вдвое. Теперь срок — от плана прогона
+      # (needs.plan.outputs.nachalo): поздняя группа делает только обязательные, а запас до 16 карточек и срок
+      # RC_PEREVOD_SROK_ZAPASA до ~3 ч держат все машины занятыми до предела задания 300 мин. Память своего сервера
+      # не растёт: карточки идут по одной, модель грузится на каждый вызов (пачка NLLB — та же, повтор SIGKILL — #2498).
+      # RC_PEREVOD_GRUPPA_DOLG снова 4: 10 групп (9 облачных + своя) — одна волна в 10 местах. Ёмкость: группа догона
+      # по 3 языка — 25–40 мин на карточку (48060476407: 704 машино-мин на 2 карточки), 10 машин — ~20 карточек за 12 ч.
+      # Откат — убрать NACHALO (срок снова от начала шага).
       - env:
           OBYAZ: ${{ needs.plan.outputs.obyaz }}
+          NACHALO: ${{ needs.plan.outputs.nachalo }}
           SROK_ZAPASA: ${{ vars.RC_PEREVOD_SROK_ZAPASA || '45' }}
         run: |
           mkdir -p src/data/perevod src/data/igry/stroki
           : > vyvod.txt
           nachalo=$SECONDS; i=0
+          [ -z "$NACHALO" ] || nachalo=$(( SECONDS - ($(date +%s) - NACHALO) ))
           for f in $FAYLY; do
             i=$((i + 1))
             if [ -n "$OBYAZ" ] && [ "$i" -gt "$OBYAZ" ] && [ $(( (SECONDS - nachalo) / 60 )) -ge "$SROK_ZAPASA" ]; then
@@ -375,7 +393,8 @@ jobs:
   sdat:
     needs: [plan, perevesti]
     if: always() && needs.plan.outputs.gruppy != '[]' && needs.plan.result == 'success'
-    runs-on: ubuntu-latest
+    # своё исполнение — как у plan (догон, RC_RUNNER_PEREVOD)
+    runs-on: ${{ (vars.RC_RUNNER_PEREVOD || '0') != '0' && (github.event_name == 'schedule' || inputs.dolg == true) && fromJSON('["self-hosted","perevod"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     permissions:
       contents: write
