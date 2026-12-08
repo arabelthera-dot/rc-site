@@ -1,6 +1,7 @@
 muzei: iskusstvo
 key: 01-09
 adres: den
+istochniki: [{"id":"my-tretyakov-vihr","baza":"tretyakov","nazvanie":"Третьяковская галерея · Ф. А. Малявин, «Вихрь», 1906","ssylka":"https://my.tretyakov.ru/app/masterpiece/8445"},{"id":"my-tretyakov-vihr-eskiz","baza":"tretyakov","nazvanie":"Третьяковская галерея · Ф. А. Малявин, «Вихрь» (эскиз), 1905","ssylka":"https://my.tretyakov.ru/app/masterpiece/20715"},{"id":"mordashova-vihr","baza":"sajt-organizacii","nazvanie":"ГИИ, журнал «Искусствознание» · В. Мордашова, статья о картине Ф. А. Малявина «Вихрь»","ssylka":"https://artstudies.sias.ru/upload/isk/504-517_Mordasheva%20top.pdf","avtor":"В. Мордашова"},{"id":"lavrus-adepty-krasnogo","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея, «Лаврус» · Филипп Малявин: экскурсия по выставке «Адепты красного»","ssylka":"https://lavrus.tretyakov.ru/publications/filipp-malyavin-ekskursiya-po-vystavke-adepty-krasnogo-malyavin-arkhipov/"},{"id":"tretyakov-otvergnutye-vihr","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея · «Отвергнутые шедевры»: «Вихрь»","ssylka":"https://www.tretyakovgallery.ru/otvergnutye-shedevry/malyavin-vihr/"},{"id":"my-tretyakov-devushka-s-chulkom","baza":"tretyakov","nazvanie":"Третьяковская галерея · Ф. А. Малявин, «Крестьянская девушка с чулком»","ssylka":"https://my.tretyakov.ru/app/masterpiece/21525"},{"id":"my-tretyakov-portret-repina","baza":"tretyakov","nazvanie":"Третьяковская галерея · Ф. А. Малявин, «Портрет И. Е. Репина»","ssylka":"https://my.tretyakov.ru/app/masterpiece/51435"},{"id":"my-tretyakov-portret-otca","baza":"tretyakov","nazvanie":"Третьяковская галерея · Ф. А. Малявин, «Портрет А. И. Малявина»","ssylka":"https://my.tretyakov.ru/app/masterpiece/137731"},{"id":"my-tretyakov-devka","baza":"tretyakov","nazvanie":"Третьяковская галерея · Ф. А. Малявин, «Девка»","ssylka":"https://my.tretyakov.ru/app/masterpiece/137732"},{"id":"my-tretyakov-zelenaya-shal","baza":"tretyakov","nazvanie":"Третьяковская галерея · Ф. А. Малявин, «Бабы (Зелёная шаль)»","ssylka":"https://my.tretyakov.ru/app/masterpiece/137964"}]
 head:
   title: «Вихрь» · Филипп Малявин — Музей русского искусства
   description: '«Вихрь» Филиппа Малявина: пять крестьянок в красном, краска, которая не просыхала десятилетиями, и картина, которую Третьяковка велела «задержать». История, факты, игра и викторина.'
@@ -28,6 +29,7 @@ head:
       '@type': Organization
       name: Русская цивилизация
 oblozhka:
+  hranitel: Государственная Третьяковская галерея
   src: /muzei/iskusstvo/media/vikhr.jpg
   alt: Пять крестьянок в красных сарафанах и платках пляшут на зелёном лугу, ткани развеваются, как языки пламени.
   data_source: https://my.tretyakov.ru/app/masterpiece/8445
@@ -48,6 +50,7 @@ zum:
     y: 0.25
     t: Раскинутые руки
     d: Крайняя справа молодая крестьянка раскинула руки — она кружится. Мордашова считает, что от этого кружения картина и получила название.
+    tema: жест
   - x: 0.5
     y: 0.55
     t: Дробные мазки
@@ -63,10 +66,12 @@ zum:
       y: 0.17
       n: синие бусы
       d: Крестьянка в центре — с синими бусами на шее.
+      tema: украшение
     - x: 0.82
       y: 0.08
       n: лицо плясуньи справа
       d: Лица крестьянок покрыты загаром, тёмного оливкового цвета.
+      tema: лицо
     - x: 0.9
       y: 0.6
       n: синюю юбку в цветах
@@ -158,6 +163,37 @@ kompoziciya:
     - - 0.97
       - 0.05
     t: Зелёный луг по краям делает красный ещё ярче.
+sravnenie:
+  h2: 'Женщины на ветру: «Вихрь» Малявина и «Арлезианки» Поля Гогена'
+  lead: Поль Гоген в 1888 году написал женщин из южного французского города Арль, которые идут через сад в холодный день. Малявин в 1906 году написал рязанских крестьянок в пляске. У обоих — плоские яркие пятна цвета и женщины в народной одежде. Сравните их и решите сами, в чём сила Малявина.
+  zapad:
+    src: /muzei/iskusstvo/media/gogen-arlezianki-mistral.jpg
+    width: 1686
+    height: 1333
+    alt: Четыре женщины в тёмно-синих шалях медленно идут через сад; две ближние прячут лица от холода. Справа два жёлтых конуса и ярко-красный забор, слева зелёный куст.
+    podpis: Поль Гоген, «Арлезианки (Мистраль)», 1888. Масло, холст из джута. 73 × 92 см. Чикагский институт искусств.
+    muzei: Чикагский институт искусств
+    data_source: https://www.artic.edu/artworks/19339
+    license: общественное достояние, CC0
+  vopros: Чем «Вихрь» Малявина сильнее «Арлезианок» Гогена?
+  varianty:
+  - У Малявина женщины стоят тихо и задумчиво, а у Гогена они пляшут
+  - 'Красный у Малявина — не одна деталь, а сама пляска: огромный холст горит, дробные мазки стучат, как каблуки, и всё поле закручено в вихрь'
+  - Малявин написал картину маленькой, чтобы её можно было разглядывать вблизи
+  verno: 1
+  razbor:
+  - Чикагский институт искусств пишет, что женщины у Гогена хмуро идут через сад, кутаются в шали от холодного воздуха и прячутся в себя. Красный здесь — только забор, который вместе с кустом преграждает им путь.
+  - 'У Малявина пять крестьянок, и три из них пляшут: раскинутые руки правой бабы закручивают всю сцену. Позировали ему настоящие соседки из деревни Аксиньино, а дробные мазки на сарафанах куратор Третьяковки сравнивает со стуком каблуков.'
+  - Холст «Вихря» — больше четырёх метров в длину. В 1906 году газета писала, что он «буквально ослепляет» и рядом с ним «скрадываются» остальные картины выставки. У Гогена красный сдерживает людей, у Малявина красный сам становится движением.
+  istochniki:
+  - t: Чикагский институт искусств · Paul Gauguin, «Arlésiennes (Mistral)», 1888
+    href: https://www.artic.edu/artworks/19339
+  - t: Третьяковская галерея · Ф. А. Малявин, «Вихрь», 1906
+    href: https://my.tretyakov.ru/app/masterpiece/8445
+  - t: Третьяковская галерея, «Лаврус» · Н. Мусянкова, экскурсия по выставке «Адепты красного»
+    href: https://lavrus.tretyakov.ru/publications/filipp-malyavin-ekskursiya-po-vystavke-adepty-krasnogo-malyavin-arkhipov/
+  - t: В. Мордашова. Картина Ф. А. Малявина «Вихрь». Журнал «Искусствознание»
+    href: https://artstudies.sias.ru/upload/isk/504-517_Mordasheva%20top.pdf
 kroshka: 9 января · «Вихрь» Малявина
 lead:
   data: 9 января · 1906

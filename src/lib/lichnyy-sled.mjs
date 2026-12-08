@@ -24,7 +24,7 @@ const a = (href, t) => `<a href="${e(href)}" rel="noopener" target="_blank">${t}
 const chastiPodpisi = (p = '') => String(p).replace(/\.\s*$/, '').split(/\.\s+(?=[А-ЯЁA-Z«])/).map((s) => s.trim()).filter(Boolean);
 const chtoKartina = (o = {}) => o.podpis_chto || chastiPodpisi(o.podpis)[0] || o.alt || '';
 const hranitel = (o = {}) => {
-  const ch = chastiPodpisi(o.podpis);
+  const ch = chastiPodpisi(o.podpis).filter((c) => !/^Права:/.test(c)); // хвост «Права: …» — не музей (п.34)
   const last = ch.length > 1 ? ch[ch.length - 1] : '';
   return o.hranitel || o.podlinnik?.gde || o.podpis_gde || (/музей|галере|собрани|эрмитаж|кремл|лавр|заповедник/i.test(last) ? last : '');
 };
