@@ -262,8 +262,9 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b2">{s('portalSub')} · {s('slogan')}</div>
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
-  <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
-  {vspomni && <Fragment set:html={`<style>${seriyaCss}</style>${seriyaHtml(s('denSeriyaTitle'))}`} />}
+  {/* Серия — в одной обёртке со счётом: обёртка берёт место счёта (header.top .score), плашки внутри — в ряд */}
+  {vspomni ? <div class="score rc-schet"><Fragment set:html={`<style>${seriyaCss}</style>`} /><div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div><Fragment set:html={seriyaHtml(s('denSeriyaTitle'))} /></div>
+    : <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>}
   {/* Р1020 п.3: флаги — только языки, на которые этот день переведён и собран (_gotovo), плюс русский */}
   <Yazyki est={(code) => estPerevod(d.muzei, d.key, code)} svernut />
 </header>
@@ -583,7 +584,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </div></section>)}
 
 {sled && <Fragment set:html={vzhivuyuHtml(d, lang.code) + oboiHtml(d, lang.code)} />}
-<Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
+<Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d, undefined, false, s)} />
 <DenGlossariy d={d} />
 <section class="block" id="sources">
   <div class="wrap">
@@ -609,7 +610,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     {kal.kicker && <div class="kicker">{kal.kicker}</div>}
     <h2 style="margin-bottom:6px">{kal.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={kal.intro} /></p>
-    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL, naYazyke)}></div>
+    <Fragment set:html={`<style>${kalendarCss()}</style>`} /><div id="calbox" set:html={kalendarMesyac(d.muzei, d.key, import.meta.env.BASE_URL, naYazyke, lang.code)}></div>
   </div>
 </section><Fragment set:html={posle('calendar')} />
 

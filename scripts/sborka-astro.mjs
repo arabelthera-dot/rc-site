@@ -40,6 +40,11 @@ if (process.env.RC_PAMYAT_FAYL) {
   const kod = r.status ?? 1;
   if (kod !== 0) {
     if (kod === 134 || r.signal === 'SIGABRT') console.log(`::error::сборка упала по памяти: предел кучи ${predelMb} МБ из ${Math.round(mashina)} МБ машины (scripts/sborka-astro.mjs) — искать, что держит в памяти все страницы разом`);
+    // SIGKILL — OOM-киллер контейнера, не куча (48088441004: код 1 без слова, 08.12.2026); счётчик — memory.events.
+    if (r.signal === 'SIGKILL') {
+      const oom = (() => { try { return fs.readFileSync('/sys/fs/cgroup/memory.events', 'utf8').match(/oom_kill (\d+)/)?.[1]; } catch { return null; } })();
+      console.log(`::error::сборку убил SIGKILL — машине не хватило памяти (предел ${Math.round(mashina)} МБ, oom_kill ${oom ?? '?'}): на своём сервере память делят перевод и помощники — шаг «pamyat» в nado deploy.yml`);
+    }
     process.exit(kod);
   }
   let zam = null;

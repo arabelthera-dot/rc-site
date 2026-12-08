@@ -129,18 +129,22 @@ zum:
   - x: 0.42
     y: 0.27
     t: Жених
+    tema: одежда
     d: Голубоватый кафтан, взгляд обращён к невесте.
   - x: 0.54
     y: 0.27
     t: Невеста
+    tema: головной убор
     d: Спокойное бледное лицо под клетчатой фатой.
   - x: 0.29
     y: 0.55
     t: Стол
+    tema: посуда
     d: Белая скатерть и угощение — середина избы.
   - x: 0.88
     y: 0.15
     t: Правый верхний угол
+    tema: ткань
     d: Тёмная ткань у потолка замыкает сцену.
   detali:
     sekund: 60
@@ -148,18 +152,22 @@ zum:
     - x: 0.55
       y: 0.65
       n: белый сарафан
+      tema: одежда
       d: Из чего сшит наряд невесты — в факте 13.
     - x: 0.93
       y: 0.85
       n: мальчик
+      tema: ребёнок
       d: Что он делает посреди обряда — в факте 4.
     - x: 0.42
       y: 0.4
       n: жених
+      tema: лицо
       d: Как он смотрит на невесту — в факте 12.
     - x: 0.43
       y: 0.52
       n: руки молодых
+      tema: руки
       d: Чего стоило слово, данное на сговоре, — в факте 2.
 pazl:
   setka: 3
@@ -238,6 +246,42 @@ kompoziciya:
     - - 0.55
       - 0.65
     t: Скатерть с угощением и белый сарафан. Сравните эти два светлых пятна с тёмными краями избы.
+sravnenie:
+  h2: 'Два крестьянских сюжета: «Празднество свадебного договора» Шибанова и «Зимняя сцена» Франсиско Гойи'
+  lead: В 1777 году Михаил Шибанов написал сговор крестьян села Татарова Суздальской провинции, а около 1786 года испанец Франсиско Гойя — простых путников на заснеженной дороге. Две картины о простом народе,
+    написанные с разницей около девяти лет. Сравните их и решите сами, в чём сила Шибанова.
+  zapad:
+    src: /muzei/iskusstvo/media/goyya-zimnyaya-scena.jpg
+    width: 843
+    height: 819
+    alt: Две группы путников в плащах бредут по обледенелой дороге сквозь метель; в одной группе мул везёт заколотую свинью, вокруг серое небо и голые деревья.
+    podpis: Франсиско Гойя, «Зимняя сцена», около 1786. Холст, масло. 34,3 × 35,6 см. Институт искусств Чикаго.
+    muzei: Институт искусств Чикаго
+    data_source: https://www.artic.edu/artworks/93450
+    license: общественное достояние, CC0
+  vopros: Чем картина Шибанова сильнее «Зимней сцены» Гойи?
+  varianty:
+  - Шибанов написал зимнюю дорогу и метель, а Гойя — только интерьер избы
+  - 'Шибанов делает крестьян главным предметом большой картины: на холсте 200,6 × 247,7 см жители одного села написаны с натуры, с точными костюмами, в строгой композиции с ясным центром — жених и невеста
+    держатся за руки у стола'
+  - Шибанов писал по заказу короля для украшения дворцовой столовой
+  verno: 1
+  istochniki:
+  - t: Институт искусств Чикаго · «Зимняя сцена»
+    href: https://www.artic.edu/artworks/93450
+  - t: Третьяковская галерея · «Празднество свадебного договора»
+    href: https://my.tretyakov.ru/app/masterpiece/21926
+  - t: Журнал «Художник» на ruskartina.ru · «Первый живописец русского крестьянства»
+    href: https://ruskartina.ru/news_247.html
+  razbor:
+  - 'Размер и назначение. По карточке Института искусств Чикаго, «Зимняя сцена» — холст 34,3 × 35,6 сантиметра: это небольшой эскиз к серии шпалер «Времена года» для столовой королевского дворца Эль-Пардо,
+    который на Королевской шпалерной мануфактуре переводили в натуральную величину и ткали. Крестьяне Гойи здесь — часть дворцового убранства. «Празднество свадебного договора» в Третьяковской галерее —
+    200,6 × 247,7 сантиметра, самостоятельная станковая картина, где крестьянский обряд и есть весь смысл.'
+  - 'Натура и точность. На обороте холста Шибанов написал: «Писал в той же провинцы в селе Татарове в 1777 году». Третьяковская галерея отмечает, что он «пишет костюмы с этнографической точностью»: белый
+    парчовый сарафан невесты, золотистая душегрея, речной жемчуг, фата из «коноватки». Путники Гойи — обобщённые фигуры в плащах, лица скрыты от ветра; у Шибанова у каждого гостя своё лицо и свой характер.'
+  - Композиция и цвет. Третьяковская галерея пишет, что действие развёртывается «в неглубоком пространстве с ясно обозначенным центром и строгой соразмерностью всех частей», а цветовая гамма отличается
+    «сдержанностью и благородством» тёплых красных и коричневых оттенков. Центр картины — руки жениха и невесты, которые соединяет подружка. Гойя строит сцену на движении и метели; Шибанов — на покое и
+    достоинстве людей, которых до него в русской живописи писали «в виде пастушков и пастушек» (журнал «Художник», 1964).
 kroshka: 23 января · «Празднество свадебного договора»
 lead:
   data: 23 января · XVIII век
@@ -550,11 +594,63 @@ fakty:
     sravnenie: net
 razdely:
 - posle: story
-  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Михаил Шибанов — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Восемь работ. В первом ряду — две крестьянские картины Шибанова из Третьяковской галереи. Во втором — его портреты: три Спиридова и Екатерина II. В третьем — две работы других мастеров: Дмитрия Левицкого и Николая Аргунова.</p>\n    <h3>Две крестьянские картины, 1774 и 1777</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-krestyanskiy-obed-1774.jpg\" width=\"816\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Крестьянская семья в полутёмной избе у стола: седобородый старик, мужчина в рыжей рубахе спиной к зрителю, старуха в повязке и молодая женщина в высоком головном уборе с ребёнком на руках.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"общественное достояние (произведение 1774 года)\"><figcaption><b>«Крестьянский обед»</b>, 1774<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-prazdnestvo-svadebnogo-dogovora-1777.jpg\" width=\"1400\" height=\"1132\" loading=\"lazy\" decoding=\"async\" alt=\"В крестьянской избе у стола под белой скатертью жених в голубоватом кафтане берёт за руку невесту в белом парчовом сарафане и золотистой душегрее; вокруг — родня и гости.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21926\" data-license=\"общественное достояние (произведение 1777 года)\"><figcaption><b>«Празднество свадебного договора»</b>, 1777<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Портреты, 1772–1787</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-spiridov-a-g-1772.jpg\" width=\"540\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Молодой человек в напудренном парике и светлом кафтане держит раскрытую книгу; фон тёмный.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"общественное достояние (произведение 1772 года)\"><figcaption><b>«Портрет А.Г. Спиридова»</b>, 1772<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-spiridov-m-g-1776.jpg\" width=\"540\" height=\"660\" loading=\"lazy\" decoding=\"async\" alt=\"Мужчина в напудренном парике и серо-голубом бархатном кафтане с кружевным жабо; фон тёмный.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"общественное достояние (произведение 1776 года)\"><figcaption><b>«Портрет М.Г. Спиридова, сенатора и генеалога»</b>, 1776<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-spiridov-g-g-1776.jpg\" width=\"574\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Молодой человек в напудренном парике, в зелёном кафтане со шнурами поверх красного камзола; фон тёмный.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"общественное достояние (произведение 1776 года)\"><figcaption><b>«Портрет Г.Г. Спиридова»</b>, 1776<br><span>Ивановский областной художественный музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-ekaterina-ii-v-dorozhnom-kostyume-1787.jpg\" width=\"923\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Пожилая императрица в меховой шапке с кистью и розовом дорожном платье с орденской звездой на груди; из-под шапки видны седые волосы.\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-4963/index.php\" data-license=\"общественное достояние (произведение 1787 года)\"><figcaption><b>«Портрет Екатерины II в дорожном костюме»</b>, 1787<br><a class=\"kartochka\" href=\"https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-4963/index.php\" rel=\"noopener\" target=\"_blank\">Государственный Русский музей</a></figcaption></figure>\n    </div>\n    <h3>Вокруг картины</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-levitskiy-makerovskiy-1789.jpg\" width=\"1071\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Мальчик в широкополой шляпе с перьями и красном плаще поверх зелёного бархатного камзола с белым поясом стоит, отведя руку в сторону.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10625\" data-license=\"общественное достояние (произведение 1789 года)\"><figcaption><b>«Портрет Ф.П. Макеровского в маскарадном костюме»</b>, 1789<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-argunov-dmitriev-mamonov-1812.jpg\" width=\"1135\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Молодой напудренный вельможа в тёмном расшитом кафтане с красной лентой через плечо стоит, опершись рукой о стол; справа на постаменте бронзовый бюст императрицы, за ним тёмно-красный занавес.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8672\" data-license=\"общественное достояние (произведение 1812 года)\"><figcaption><b>«Портрет графа А.М. Дмитриева-Мамонова»</b>, 1812<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold)\
+    \ transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya\
+    \ .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya\
+    \ .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Михаил Шибанов — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\"\
+    >Восемь работ. В первом ряду — две крестьянские картины Шибанова из Третьяковской галереи. Во втором — его портреты: три Спиридова и Екатерина II. В третьем — две работы других мастеров: Дмитрия Левицкого\
+    \ и Николая Аргунова.</p>\n    <h3>Две крестьянские картины, 1774 и 1777</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-krestyanskiy-obed-1774.jpg\"\
+    \ width=\"816\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Крестьянская семья в полутёмной избе у стола: седобородый старик, мужчина в рыжей рубахе спиной к зрителю, старуха в повязке\
+    \ и молодая женщина в высоком головном уборе с ребёнком на руках.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"общественное достояние (произведение 1774 года)\"><figcaption><b>«Крестьянский\
+    \ обед»</b>, 1774<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-prazdnestvo-svadebnogo-dogovora-1777.jpg\"\
+    \ width=\"1400\" height=\"1132\" loading=\"lazy\" decoding=\"async\" alt=\"В крестьянской избе у стола под белой скатертью жених в голубоватом кафтане берёт за руку невесту в белом парчовом сарафане\
+    \ и золотистой душегрее; вокруг — родня и гости.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21926\" data-license=\"общественное достояние (произведение 1777 года)\"><figcaption><b>«Празднество\
+    \ свадебного договора»</b>, 1777<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Портреты, 1772–1787</h3>\n    <div class=\"gal-row\">\n      <figure\
+    \ class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-spiridov-a-g-1772.jpg\" width=\"540\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Молодой человек в напудренном парике и светлом кафтане\
+    \ держит раскрытую книгу; фон тёмный.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"общественное достояние (произведение 1772 года)\"><figcaption><b>«Портрет А.Г. Спиридова»</b>,\
+    \ 1772<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-spiridov-m-g-1776.jpg\" width=\"540\" height=\"\
+    660\" loading=\"lazy\" decoding=\"async\" alt=\"Мужчина в напудренном парике и серо-голубом бархатном кафтане с кружевным жабо; фон тёмный.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"\
+    общественное достояние (произведение 1776 года)\"><figcaption><b>«Портрет М.Г. Спиридова, сенатора и генеалога»</b>, 1776<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n\
+    \      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-spiridov-g-g-1776.jpg\" width=\"574\" height=\"700\" loading=\"lazy\" decoding=\"async\" alt=\"Молодой человек в напудренном парике,\
+    \ в зелёном кафтане со шнурами поверх красного камзола; фон тёмный.\" data-source=\"https://ruskartina.ru/news_247.html\" data-license=\"общественное достояние (произведение 1776 года)\"><figcaption><b>«Портрет\
+    \ Г.Г. Спиридова»</b>, 1776<br><span>Ивановский областной художественный музей</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-ekaterina-ii-v-dorozhnom-kostyume-1787.jpg\"\
+    \ width=\"923\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"Пожилая императрица в меховой шапке с кистью и розовом дорожном платье с орденской звездой на груди; из-под шапки видны седые\
+    \ волосы.\" data-source=\"https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-4963/index.php\" data-license=\"общественное достояние (произведение 1787 года)\"><figcaption><b>«Портрет Екатерины\
+    \ II в дорожном костюме»</b>, 1787<br><a class=\"kartochka\" href=\"https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-4963/index.php\" rel=\"noopener\" target=\"_blank\">Государственный Русский\
+    \ музей</a></figcaption></figure>\n    </div>\n    <h3>Вокруг картины</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-levitskiy-makerovskiy-1789.jpg\"\
+    \ width=\"1071\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Мальчик в широкополой шляпе с перьями и красном плаще поверх зелёного бархатного камзола с белым поясом стоит, отведя руку\
+    \ в сторону.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10625\" data-license=\"общественное достояние (произведение 1789 года)\"><figcaption><b>«Портрет Ф.П. Макеровского в маскарадном\
+    \ костюме»</b>, 1789<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-23-argunov-dmitriev-mamonov-1812.jpg\"\
+    \ width=\"1135\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Молодой напудренный вельможа в тёмном расшитом кафтане с красной лентой через плечо стоит, опершись рукой о стол; справа на\
+    \ постаменте бронзовый бюст императрицы, за ним тёмно-красный занавес.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8672\" data-license=\"общественное достояние (произведение 1812 года)\"\
+    ><figcaption><b>«Портрет графа А.М. Дмитриева-Мамонова»</b>, 1812<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
 - posle: fakty
-  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"kicker\">Игра дня</div>\n    <h2>Кто во что одет</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Третьяковская галерея описала наряды молодых до мелочей. Для каждой вещи решите, чья она: невесты или жениха. Ошибка — новая попытка; все семь верно — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы: у невесты — парчовый белый сарафан, золотистая душегрея с красным шитьём, речной жемчуг и клетчатая фата; у жениха — голубоватый кафтан, зеленоватое полукафтанье и розовая вышитая рубаха.</p></noscript>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"igra-dnya\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px\
+    \ solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n\
+    .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"\
+    kicker\">Игра дня</div>\n    <h2>Кто во что одет</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Третьяковская галерея описала наряды молодых до мелочей. Для каждой вещи решите, чья она: невесты\
+    \ или жениха. Ошибка — новая попытка; все семь верно — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort-igra\"></div>\n    <p id=\"gres-igra\" style=\"display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы:\
+    \ у невесты — парчовый белый сарафан, золотистая душегрея с красным шитьём, речной жемчуг и клетчатая фата; у жениха — голубоватый кафтан, зеленоватое полукафтанье и розовая вышитая рубаха.</p></noscript>\n\
+    \  </div>\n</section>"
 - posle: fakty
-  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Как читать подпись к картине</h2><p>Подпись в каталоге Третьяковской галереи начинается с техники и размера: холст, масло, 200,6 × 247,7 см. Есть и вторая подпись — авторская, на обороте холста: в ней Шибанов сам назвал, что изображено, где и когда написано. Её полный текст — в факте 15.</p></div></section>'
+  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Как читать подпись к картине</h2><p>Подпись в каталоге Третьяковской галереи начинается с техники и размера:
+    холст, масло, 200,6 × 247,7 см. Есть и вторая подпись — авторская, на обороте холста: в ней Шибанов сам назвал, что изображено, где и когда написано. Её полный текст — в факте 15.</p></div></section>'
+- posle: fakty
+  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px\
+    \ solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n\
+    .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n#chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}\n#chat .chip{background:none;border:1px\
+    \ solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}\n#chat .chip:hover{border-color:var(--gold);color:var(--gold)}\n\
+    #chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}\n#chatlog .u{color:var(--gold);margin-top:10px}\n\
+    #chatlog .a{margin-top:4px}\n#chatrow{display:flex;gap:8px;margin-top:10px}\n#chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}\n\
+    #chatgo{background:var(--gold);border:none;color:#000;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Путь\
+    \ картины</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Как большой холст из владимирского села попал в Третьяковскую галерею — по документам.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n\
+    \    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>\n"
+- posle: result
+  html: "<section class=\"block\" id=\"chat\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Вопросы художнику</div>\n    <h2>Спросите Шибанова</h2>\n    <div id=\"chatlog\"><div class=\"a\">— Я Михаил\
+    \ Шибанов, писал крестьян Суздальской провинции и портреты господ, а в 1787 году — саму государыню. Ответы собраны из карточки Третьяковской галереи, журнала «Художник» 1964 года, Русского музея и Владимиро-Суздальского\
+    \ музея-заповедника.</div></div>\n    <div class=\"chips\">\n      <button class=\"chip\">Что изображено на картине?</button>\n      <button class=\"chip\">Где вы её написали?</button>\n      <button\
+    \ class=\"chip\">Как вы писали императрицу?</button>\n      <button class=\"chip\">Почему костюмы такие точные?</button>\n      <button class=\"chip\">Что с вами стало после 1789 года?</button>\n  \
+    \  </div>\n    <div id=\"chatrow\"><input id=\"chatin\" placeholder=\"Ваш вопрос художнику…\"><button id=\"chatgo\" aria-label=\"Спросить\">→</button></div>\n  </div>\n</section>\n"
 quiz:
   kicker: Проверь себя
   h2: Четыре вопроса зала
@@ -631,6 +727,126 @@ figures:
   podlinnik:
     gde: Государственная Третьяковская галерея
     otkuda: https://ruskartina.ru/news_247.html
+- src: /muzei/iskusstvo/img/01-23-krestyanskiy-obed-1774.jpg
+  alt: 'Крестьянская семья в полутёмной избе у стола: седобородый старик, мужчина в рыжей рубахе спиной к зрителю, старуха в повязке и молодая женщина в высоком головном уборе с ребёнком на руках.'
+  data_source: https://ruskartina.ru/news_247.html
+  license: общественное достояние (произведение 1774 года)
+  podpis: Михаил Шибанов, «Крестьянский обед», 1774. Холст, масло. Государственная Третьяковская галерея.
+  credit: 'Михаил Шибанов. «Крестьянский обед», 1774. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (произведение 1774 года).'
+  width: 816
+  height: 700
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1774'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Крестьянский обед»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1789
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://ruskartina.ru/news_247.html
+    avtor: Михаил Шибанов
+    god_sozdaniya: '1774'
+    anonim: false
+    otkuda: Журнал «Художник» на ruskartina.ru · «Первый живописец русского крестьянства»
+    baza: sajt-organizacii
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://ruskartina.ru/news_247.html
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-23-spiridov-a-g-1772.jpg
+  alt: Молодой человек в напудренном парике и светлом кафтане держит раскрытую книгу; фон тёмный.
+  data_source: https://ruskartina.ru/news_247.html
+  license: общественное достояние (произведение 1772 года)
+  podpis: Михаил Шибанов, «Портрет А.Г. Спиридова», 1772. Холст, масло. Государственная Третьяковская галерея.
+  credit: 'Михаил Шибанов. «Портрет А.Г. Спиридова», 1772. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (произведение 1772 года).'
+  width: 540
+  height: 700
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1772'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Портрет А.Г. Спиридова»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1789
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://ruskartina.ru/news_247.html
+    avtor: Михаил Шибанов
+    god_sozdaniya: '1772'
+    anonim: false
+    otkuda: Журнал «Художник» на ruskartina.ru · «Первый живописец русского крестьянства»
+    baza: sajt-organizacii
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://ruskartina.ru/news_247.html
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-23-spiridov-g-g-1776.jpg
+  alt: Молодой человек в напудренном парике, в зелёном кафтане со шнурами поверх красного камзола; фон тёмный.
+  data_source: https://ruskartina.ru/news_247.html
+  license: общественное достояние (произведение 1776 года)
+  podpis: Михаил Шибанов, «Портрет Г.Г. Спиридова», 1776. Холст, масло. Ивановский областной художественный музей.
+  credit: 'Михаил Шибанов. «Портрет Г.Г. Спиридова», 1776. Хранится: Ивановский областной художественный музей. Права: общественное достояние (произведение 1776 года).'
+  width: 574
+  height: 700
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1776'
+  podpis_gde: Ивановский областной художественный музей
+  podpis_chto: «Портрет Г.Г. Спиридова»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1789
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://ruskartina.ru/news_247.html
+    avtor: Михаил Шибанов
+    god_sozdaniya: '1776'
+    anonim: false
+    otkuda: Журнал «Художник» на ruskartina.ru · «Первый живописец русского крестьянства»
+    baza: sajt-organizacii
+  podlinnik:
+    gde: Ивановский областной художественный музей
+    otkuda: https://ruskartina.ru/news_247.html
+  hranitel: Ивановский областной художественный музей
+- src: /muzei/iskusstvo/img/01-23-ekaterina-ii-v-dorozhnom-kostyume-1787.jpg
+  alt: Пожилая императрица в меховой шапке с кистью и розовом дорожном платье с орденской звездой на груди; из-под шапки видны седые волосы.
+  data_source: https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-4963/index.php
+  license: общественное достояние (произведение 1787 года)
+  podpis: Михаил Шибанов, «Портрет Екатерины II в дорожном костюме», 1787. Холст, масло, 70,5 × 56 см. Государственный Русский музей, инв. Ж-4963.
+  credit: 'Михаил Шибанов. «Портрет Екатерины II в дорожном костюме», 1787. Хранится: Государственный Русский музей. Права: общественное достояние (произведение 1787 года).'
+  width: 923
+  height: 1200
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1787'
+  podpis_gde: Государственный Русский музей
+  podpis_chto: «Портрет Екатерины II в дорожном костюме»
+  nomer_snimka: net
+  nomer_predmeta: Ж-4963
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1789
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-4963/index.php
+    avtor: Михаил Шибанов
+    god_sozdaniya: '1787'
+    anonim: false
+    otkuda: Виртуальный Русский музей · «Портрет Екатерины II в дорожном костюме»
+    baza: rusmuseum
+  podlinnik:
+    gde: Государственный Русский музей
+    otkuda: https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-4963/index.php
+  hranitel: Государственный Русский музей
 sources:
 - href: https://my.tretyakov.ru/app/masterpiece/21926
   title: Государственная Третьяковская галерея · «Празднество свадебного договора», инв. 4051
@@ -722,5 +938,53 @@ audioguide:
   - «В тысяча семьсот восемьдесят седьмом году в Киеве Шибанов написал Екатерину Вторую пожилой женщиной с седыми прядями. Императрица заказывала с портрета копии, а сам Шибанов казался ей недостойным даже простого упоминания. До встречи в следующем зале.»
   note: Озвучено синтезом речи — временно, до записи голосом автора музея.
 skripty:
-- js: "(function(){\n  var veshchi=[[\"Парчовый белый сарафан\",0],[\"Голубоватый кафтан\",1],[\"Речной жемчуг\",0],[\"Зеленоватое полукафтанье\",1],[\"Клетчатая фата\",0],[\"Розовая вышитая рубаха\",1],[\"Золотистая душегрея с красным шитьём\",0]];\n  var otkuda=[\"Невеста\",\"Жених\"];\n  var box=document.getElementById(\"sort\"),res=document.getElementById(\"gres-put\");\n  if(!box)return;\n  var i=0,oshibki=0;\n  function show(){\n    box.innerHTML=\"\";\n    if(i>=veshchi.length){\n      res.style.display=\"block\";\n      res.textContent=oshibki?\"Все семь вещей разобраны. Ошибок по дороге: \"+oshibki+\". Подробнее — в факте 13.\":\"Все семь вещей — с первой попытки. +10 баллов. Подробнее — в факте 13.\";\n      if(!oshibki&&window.rcBall)try{window.rcBall(10,\"game\")}catch(e){}\n      return;\n    }\n    var p=document.createElement(\"p\");p.className=\"karta\";p.innerHTML='<span class=\"n\">'+(i+1)+' из 7</span> '+veshchi[i][0];box.appendChild(p);\n    otkuda.forEach(function(g,j){\n      var b=document.createElement(\"button\");b.type=\"button\";b.className=\"step\";b.textContent=g;\n      b.addEventListener(\"click\",function(){\n        if(j===veshchi[i][1]){b.classList.add(\"done\");i++;setTimeout(show,400);}\n        else{oshibki++;b.classList.add(\"wrong\");setTimeout(function(){b.classList.remove(\"wrong\")},700);}\n      });\n      box.appendChild(b);\n    });\n  }\n  show();\n})();"
+- js: "(function(){\n  var veshchi=[[\"Парчовый белый сарафан\",0],[\"Голубоватый кафтан\",1],[\"Речной жемчуг\",0],[\"Зеленоватое полукафтанье\",1],[\"Клетчатая фата\",0],[\"Розовая вышитая рубаха\",1],[\"\
+    Золотистая душегрея с красным шитьём\",0]];\n  var otkuda=[\"Невеста\",\"Жених\"];\n  var box=document.getElementById(\"sort-igra\"),res=document.getElementById(\"gres-igra\");\n  if(!box)return;\n\
+    \  var i=0,oshibki=0;\n  function show(){\n    box.innerHTML=\"\";\n    if(i>=veshchi.length){\n      res.style.display=\"block\";\n      res.textContent=oshibki?\"Все семь вещей разобраны. Ошибок по\
+    \ дороге: \"+oshibki+\". Подробнее — в факте 13.\":\"Все семь вещей — с первой попытки. +10 баллов. Подробнее — в факте 13.\";\n      if(!oshibki&&window.rcBall)try{window.rcBall(10,\"game\")}catch(e){}\n\
+    \      return;\n    }\n    var p=document.createElement(\"p\");p.className=\"karta\";p.innerHTML='<span class=\"n\">'+(i+1)+' из 7</span> '+veshchi[i][0];box.appendChild(p);\n    otkuda.forEach(function(g,j){\n\
+    \      var b=document.createElement(\"button\");b.type=\"button\";b.className=\"step\";b.textContent=g;\n      b.addEventListener(\"click\",function(){\n        if(j===veshchi[i][1]){b.classList.add(\"\
+    done\");i++;setTimeout(show,400);}\n        else{oshibki++;b.classList.add(\"wrong\");setTimeout(function(){b.classList.remove(\"wrong\")},700);}\n      });\n      box.appendChild(b);\n    });\n  }\n\
+    \  show();\n})();"
+- js: "(function(){\nvar steps=[\"1777 · Михаил Шибанов пишет картину в селе Татарове Суздальской провинции, имении помещика П.М. Нестерова, и подписывает холст на обороте\", \"1813 · картина из собрания\
+    \ Ф.П. Макеровского, сына Нестерова, вместе с «Крестьянским обедом» вывезена в Москву\", \"1917 · Третьяковская галерея приобретает картину у Н.С. Гаврилова; инвентарный номер 4051\", \"1964 · журнал\
+    \ «Художник» (№ 11) называет Шибанова «первым живописцем русского крестьянства» и пишет, что покупка 1917 года «открыла новую страницу» в изучении художника\", \"2025 · 24 октября картина впервые с\
+    \ 1813 года покидает Москву: Владимиро-Суздальский музей-заповедник показывает её на выставке «Михаил Шибанов. Русский сюжет»\"];\nvar order=steps.map(function(_,i){return i;}),shuf=order.slice(),next=0,done=false;\n\
+    var gres=document.getElementById('gres-put');\nfunction buildSort(){\n  shuf=order.slice().sort(function(){return Math.random()-.5;});\n  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n\
+    \  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n\
+    }\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n\
+    \    next++;\n    if(next===steps.length){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> Село Татарово, собрание Макеровского, Москва с 1813\
+    \ года, Третьяковская галерея с 1917 года и выставка на владимирской земле в 2025 году.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не\
+    \ тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();\n"
+- js: '(function(){
+
+    var kb=[{"k": ["изображ", "картин", "сговор", "свадьб", "договор"], "a": "Сговор — торжественный момент свадебного обряда. Жених и невеста стоят, взявшись за руки, у стола под белой скатертью, вокруг
+    родня и гости. Сговор свят и нерушим: кто его нарушит, тот платит бесчестье."}, {"k": ["где", "написал", "сел", "татаров", "мстёр", "мстер"], "a": "В селе Татарове Суздальской провинции, у помещиков
+    Нестеровых. На обороте холста я так и написал: «Писал в той же провинцы в селе Татарове в 1777 году Михаил Шибанов». Сейчас это место — посёлок Мстёра."}, {"k": ["императриц", "екатерин", "государын",
+    "портрет", "киев"], "a": "В апреле 1787 года в Киеве я написал Екатерину II с натуры — пожилой, в дорожной меховой шапке, с прядями седых волос. Государыня сама заказывала с этого портрета копии, а
+    Джеймс Уокер гравировал его по её приказу."}, {"k": ["костюм", "одежд", "наряд", "точн", "сарафан"], "a": "Я писал одежду тех самых крестьян, что жили в Татарове: на невесте белый парчовый сарафан,
+    золотистая душегрея и речной жемчуг. Историк моды Галина Федорова сверила наряды с описаниями тех мест конца XVIII века — они совпали."}, {"k": ["стал", "судьб", "1789", "письм", "болезн", "после"],
+    "a": "1 января 1789 года я написал секретарю князя Потёмкина, что жалованья не получаю, кормлюсь своими трудами и одержим болезнью. Это единственное известное моё письмо. О моей дальнейшей судьбе ничего
+    не известно."}, {"k": ["обед", "крестьянск", "1774", "пугачёв", "пугачев"], "a": "«Крестьянский обед» я написал в 1774 году, в самый разгар Пугачёвского восстания, и пометил на обороте: «Сия картина
+    представляет суздальской провинции крестьян». Через три года написал «Празднество свадебного договора»."}, {"k": ["мальчик", "шапк", "ребён", "ребен"], "a": "Посмотрите на колени нарядной женщины в
+    кокошнике: там мальчик, пользуясь свободой, нахлобучивает на голову чью-то шапку. Даже на сговоре дети остаются детьми."}, {"k": ["третьяков", "купил", "музей", "москв", "1917", "1813"], "a": "В 1813
+    году картину вывезли в Москву из собрания Ф.П. Макеровского. В 1917 году её купила Третьяковская галерея у Н.С. Гаврилова, вместе с «Крестьянским обедом». С тех пор она там."}];
+
+    var log=document.getElementById(''chatlog'');
+
+    var chips=[].slice.call(document.querySelectorAll(''#chat .chips .chip''));
+
+    function ask(q){var d=document.createElement(''div'');d.className=''u'';d.textContent=''— ''+q;log.appendChild(d);var ql=q.toLowerCase().replace(/ё/g,''е''),best=-1,top=0;kb.forEach(function(e,i){var
+    s=0;e.k.forEach(function(k){if(ql.indexOf(k.replace(/ё/g,''е''))>=0)s+=k.length;});if(s>top){top=s;best=i;}});var a=document.createElement(''div'');a.className=''a'';if(best>=0){a.textContent=''— ''+kb[best].a;log.appendChild(a);}else{a.textContent=''—
+    На такой вопрос ответа в документах нет. Выберите один из этих:'';log.appendChild(a);var w=document.createElement(''div'');w.className=''chips'';chips.forEach(function(c){var b=document.createElement(''button'');b.className=''chip'';b.textContent=c.textContent;b.addEventListener(''click'',function(){ask(c.textContent);});w.appendChild(b);});log.appendChild(w);}log.scrollTop=log.scrollHeight;}
+
+    chips.forEach(function(c){c.addEventListener(''click'',function(){ask(c.textContent);});});
+
+    document.getElementById(''chatgo'').addEventListener(''click'',function(){var v=document.getElementById(''chatin'').value.trim();if(v){ask(v);document.getElementById(''chatin'').value='''';}});
+
+    document.getElementById(''chatin'').addEventListener(''keydown'',function(e){if(e.key===''Enter''){document.getElementById(''chatgo'').click();}});
+
+    })();
+
+    '
 proof: {}
