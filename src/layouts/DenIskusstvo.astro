@@ -110,8 +110,9 @@ const sobytie = d.head.sobytie?.replace(new RegExp(`(?:,\\s*| \\()${d.head.god}(
 const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
 // Р975 п.12: день с датой события — «1 января в истории России: <хук>» (src/lib/title-vkladki.mjs); og:title прежний.
-// Без даты (условная, Р831) или без хука — как было.
-const title = den && d.lead?.hook ? titleIstorii(s('denVIstorii').replace('{d}', den.trim()), d.lead.hook)
+// Дата условная (Р831) — во вкладке день календаря музея: «1 января в истории России» (r1123 п.12, как 01-02 и 01-03); og:title прежний.
+// Без хука — как было.
+const title = d.lead?.hook ? titleIstorii(s('denVIstorii').replace('{d}', (den || dm(d.key)).trim()), d.lead.hook)
   : kogda ? titleVkladki(kogda, muzeyName, lang.code === 'ru' ? undefined : s('portalImya')) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
 // Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
@@ -415,7 +416,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {d.audioguide && <section class="block" id="audioguide"></section>}<Fragment set:html={posle('audioguide')} />
 
-{ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{/* Блоки razdely с posle: kadry — один раз, в той ветке (с игрой ik или без), что выводит кадры; без условия шли дважды (r1136, 01-01). */}
+{ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}{ik && <Fragment set:html={posle('kadry')} />}
 {ik && (<section class="block" id="igrovaya"><div class="wrap">
   <div class="kicker">{s('ikKicker')}</div>
   <h2>{s('ikH2')}</h2>
@@ -536,7 +538,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <p id="pz-status" role="status" aria-live="polite"></p>
 </div></section>)}
 
-{!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={inv(podpisHtml(f))} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={inv(podpisHtml(f))} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}{!ik && <Fragment set:html={posle('kadry')} />}
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">
