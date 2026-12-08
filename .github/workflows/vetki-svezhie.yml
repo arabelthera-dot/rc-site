@@ -82,15 +82,38 @@ jobs:
               # отставшей от main, с красной или отменённой проверкой — update-branch, проверки идут поверх свежего main.
               # Не чаще раза в сутки (голова старше 24 ч): по-настоящему красная не гоняется каждый час. Ветки людей
               # и красная opasnye-puti (ждёт метку человека) — мимо: освежение не должно слить то, что ждёт слова Сергея (#2227).
+              # Сбой машины на любой ветке (п.89, Р1127, 08.12.2026). Корень «#2308–#2320 сутки красные»: сборка упала
+              # «heap out of memory» (код 134), предел памяти в main подняли (d98e74432), но ветки людей сюда не брались —
+              # десять заявок с автослиянием висели на сбое, который уже починен. Теперь ветка человека освежается, если
+              # каждая красная проверка — сбой раннера (в отметках задания код 134/137/143, «shutdown signal», «lost
+              # communication») или сводная «не все задания зелёные», и хоть один сбой есть; красная по содержанию — мимо,
+              # как раньше. Сбой не вердикт — ждём не сутки, а 3 ч. Как в мире: повтор только на сбое инфраструктуры, не на
+              # красном тесте — retry «runner_system_failure» в GitLab CI (https://docs.gitlab.com/ci/yaml/#retrywhen).
               BLOCKED)
-                case "$vetka" in avto/*) ;; *) continue ;; esac
+                vozrast=86400
+                case "$vetka" in avto/*) ;; *)
+                  sboy=true; byl=false
+                  ids=$(gh pr view "$n" --json statusCheckRollup -q '.statusCheckRollup[] | select(.name != "opasnye-puti")
+                    | select((.conclusion // .state) == "FAILURE" or (.conclusion // .state) == "CANCELLED")
+                    | "\((.conclusion // .state)) \((.detailsUrl // "") | capture("/job/(?<id>[0-9]+)")?.id // "-")"')
+                  while read -r itog id; do
+                    [ -n "$itog" ] || continue
+                    [ "$itog" = CANCELLED ] && { byl=true; continue; }
+                    a=$(gh api "repos/$GH_REPO/check-runs/$id/annotations" -q '.[] | select(.annotation_level == "failure") | .message' 2>/dev/null || true)
+                    if printf '%s' "$a" | grep -qE 'exit code (134|137|143)|shutdown signal|lost communication'; then byl=true
+                    elif printf '%s' "$a" | grep -q 'не все задания зелёные'; then :
+                    else sboy=false; fi
+                  done <<< "$ids"
+                  { [ "$sboy" = true ] && [ "$byl" = true ]; } || continue
+                  vozrast=10800 ;;
+                esac
                 pozadi=$(gh api "repos/$GH_REPO/compare/main...$vetka" -q .behind_by 2>/dev/null || echo 0)
                 svedeniya=$(gh pr view "$n" --json autoMergeRequest,statusCheckRollup,commits -q '[(.autoMergeRequest != null),
                   ([.statusCheckRollup[] | select(.name != "opasnye-puti") | (.conclusion // .state)] | map(select(. == "FAILURE" or . == "CANCELLED" or . == "ERROR")) | length > 0)
                     and ([.statusCheckRollup[] | select(.name == "opasnye-puti" and (.conclusion // .state) == "FAILURE")] | length == 0),
-                  ((now - (.commits[-1].committedDate | fromdateiso8601)) > 86400)] | map(tostring) | join(" ")')
+                  ((now - (.commits[-1].committedDate | fromdateiso8601)) > '"$vozrast"')] | map(tostring) | join(" ")')
                 if [ "$pozadi" -gt 0 ] && [ "$svedeniya" = "true true true" ]; then
-                  if gh pr update-branch "$n"; then echo "#$n: красная от старого main (позади $pozadi) — обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"
+                  if gh pr update-branch "$n"; then echo "#$n: красная от старого main (позади $pozadi, ветка $vetka) — обновлена"; echo "$n" >> "$RUNNER_TEMP/nomera"
                   else echo "$n $vetka $metka" >> "$RUNNER_TEMP/dirty"; fi
                 fi ;;
               *) [ "$metka" = true ] && [ "$st" != UNKNOWN ] && { gh pr edit "$n" --remove-label konflikt || true; } ;;
