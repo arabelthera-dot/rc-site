@@ -238,15 +238,24 @@ jobs:
           mkdir -p src/data/perevod src/data/igry/stroki
           : > vyvod.txt
           for f in $FAYLY; do node scripts/perevod-dnya.mjs "$f" | tee -a vyvod.txt | tee -a "$GITHUB_STEP_SUMMARY"; done
+      # О2 п.4 (08.12.2026): артефакт вёз всю папку — и нетронутые копии файлов чужих языков; sdat копирует артефакты
+      # по очереди, и эти копии затирали правку той же карточки другой группой. Доходили только новые файлы и правки
+      # последней в очереди группы: прогон 47962930670 исправил pt/izobreteniya-01-07 (кириллица), в #2423 — только kk.
+      # Теперь — только изменённые и новые файлы, как novye-stroki/ ниже. Откат — вернуть в path три папки вместо novye/.
+      - if: always()
+        run: |
+          mkdir -p novye
+          for f in $(git diff --name-only -- src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/; git ls-files --others --exclude-standard -- src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/); do
+            mkdir -p "novye/$(dirname "$f")" && cp "$f" "novye/$f"
+          done
+          [ ! -f vyvod.txt ] || cp vyvod.txt novye/
+          echo "в артефакт: $(find novye/src -type f 2>/dev/null | wc -l) изменённых файлов"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: perevod-${{ strategy.job-index }}
-          path: |
-            src/data/perevod/
-            src/data/perevod-pamyat/
-            src/data/igry/stroki/
-            vyvod.txt
+          path: novye/
+          if-no-files-found: ignore
           retention-days: 3
       # строки интерфейса группы (О1 п.2): только недостающие; изменённые файлы — в novye-stroki/, иначе неизменённые
       # копии других групп при сборке в sdat затёрли бы их переводы
