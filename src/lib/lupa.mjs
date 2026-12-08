@@ -49,6 +49,7 @@ export function kadry(html, base = '/') {
   const out = [];
   const stack = [];
   const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w:-]*)\b[^>]*>/g;
+  let lower = null; // нижний регистр страницы — один раз, не на каждый <script>/<style> (было квадратично)
   let m;
   while ((m = re.exec(html))) {
     if (!m[2]) continue;
@@ -59,7 +60,8 @@ export function kadry(html, base = '/') {
       continue;
     }
     if (RAW.has(name)) { // содержимое скрипта/стиля — не разметка
-      const end = html.toLowerCase().indexOf(`</${name}`, re.lastIndex);
+      lower ??= html.toLowerCase();
+      const end = lower.indexOf(`</${name}`, re.lastIndex);
       re.lastIndex = end < 0 ? html.length : end;
       continue;
     }
