@@ -17,6 +17,7 @@
   "peremennye": [
     { "imya": "ADRES_DNYA", "znachenie": null, "po_umolchaniyu": "'1' — adres-dnya.yml работает", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "AVTOSLIYANIE", "znachenie": "1", "po_umolchaniyu": "автослияние выключено", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
+    { "imya": "CHASY_VKL", "znachenie": "1", "po_umolchaniyu": "внешние часы расписаний спят; читается не процессом, а хостовым кроном — scripts/chasy/chasy.mjs из ~/tools/gh-runner/ensure.sh (п.89, 08.12)", "zhivaya": false, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "DOMENY_VKL", "znachenie": null, "po_umolchaniyu": "'1' — сторож доменов по расписанию работает", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "GLOBALPING", "znachenie": null, "po_umolchaniyu": "'1' — замер из других стран по расписанию работает", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "KANALY_NOVYY_DEN", "znachenie": null, "po_umolchaniyu": "пусто — каналы нового дня только пробой (--dry-run)", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
