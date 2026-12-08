@@ -218,6 +218,25 @@ jobs:
   # Артефакт github-pages (его берут msk и paket для .ru) не меняется. Откат — убрать задачу zerkalo и artifact_name.
   # Своя задача, а не шаги в deploy (Р1035 п.6, 05.12.2026): загруженный в той же задаче артефакт deploy-pages не
   # находил («No artifacts named github-pages-zerkalo», прогон 47372064547) — загрузка и выкладка разнесены по задачам.
+  # Старые выкладки не держат машины (п.89, Р1129, 08.12.2026): сборка готова — прошлые прогоны deploy.yml, где ни одна
+  # задача не идёт (zerkalo, msk, ves, paket ждут облако), снимаются: этот прогон выложит main целиком. 48042071957 держал
+  # в очереди 4 задачи 36+ мин, сборка следующего слияния ждала машину 55 мин. Свой исполнитель — как у nado.
+  # Как в мире — https://github.com/styfle/cancel-workflow-action. Откат — убрать задачу.
+  starye:
+    needs: build
+    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: scripts/vykladka-starye.mjs
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/vykladka-starye.mjs || echo "::warning::старые выкладки не сняты — выкладка идёт дальше"
   zerkalo:
     needs: build
     runs-on: ubuntu-24.04
