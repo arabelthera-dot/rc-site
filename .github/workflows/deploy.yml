@@ -45,7 +45,13 @@ jobs:
   # Ночные попытки разнесены на 30 мин, сборка ~6 мин и идёт по одной (группа sborka) — двух проверяющих одновременно не бывает.
   # Слияние в main и ручной запуск собирают всегда. Ошибка API — собираем (лишняя сборка лучше вчерашнего сайта).
   nado:
-    runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
+    # Свой исполнитель выкладки (Р1129, п.89, 08.12.2026): переменная репо RC_RUNNER_VYKLADKA = '1' — лёгкие задачи
+    # nado и deploy (секунды работы) идут на наш сервер с метками self-hosted, vykladka и не ждут свободную машину
+    # GitHub: прогоны 48020888966, 48026654591, 48031743879 — nado ждал 2,5–15 мин, deploy 3,5–12 мин при занятых
+    # переводом и проверками 20 облачных машинах. Исполнитель берёт только deploy.yml из main (хук
+    # ~/actions-runner-hooks/tolko-vykladka.sh). Как в мире — docs.github.com «Choosing the runner for a job».
+    # Откат — переменную очистить: снова облако.
+    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
     permissions:
       actions: read
     outputs:
@@ -257,7 +263,8 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
-    runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
+    # Свой исполнитель выкладки — как у nado (RC_RUNNER_VYKLADKA, Р1129).
+    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
     permissions:
       contents: read
       pages: write
