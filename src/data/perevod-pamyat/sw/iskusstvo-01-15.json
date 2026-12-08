@@ -1,0 +1,869 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Аргунов писал и императрицу.": {
+   "t": "\"Argunov pia alimwandikia Malkia.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Аргунов писал и императрицу. В 1762 году Екатерину Вторую он писал по памяти, запоминая лицо на торжествах. Екатерина похвалила сходство и спросила, почему ее не позвали позировать.\"": {
+   "t": "\"Argunov pia alimwandikia Malkia. Mnamo mwaka wa 1762 alimwandikia barua Catherine wa Pili kutoka akilini, huku akiukumbuka uso wake kwenye sherehe. Catherine alivutiwa na ulinganifu huo na kuuliza kwa nini hakualikwa kupiga picha\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"В 1800 году героиня портрета получила вольную и пять тысяч рублей на приданое.": {
+   "t": "\"Mnamo mwaka wa 1800, mhusika mkuu katika picha hiyo alipewa uhuru na ruzuku ya rubles elfu tano.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"В 1800 году героиня портрета получила вольную и пять тысяч рублей на приданое. Она вышла замуж за домашнего врача графа. Крепостная актриса стала свободной дамой - такой ее Аргунов и написал за шестнадцать лет до этого.\"": {
+   "t": "\"Mnamo mwaka wa 1800, mhusika mkuu katika picha hiyo alipewa uhuru na ruzuku ya rubles elfu tano. Aliolewa na daktari wa familia ya Count. Msichana mtumwa akawa mwanamke huru — hivyo ndivyo Argunov alivyoandika miaka kumi na sita kabla ya hapo\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Вот и вся картина.": {
+   "t": "\"Hii ndiyo picha.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Вот и вся картина. Портрет принадлежал коллекционеру Бахрушину, в 1888 году он подарил его Историческому музею, а в 1925 году портрет пришел в Третьяковскую галерею. Коллекционер особенно любил портреты в костюмах - так \"неизвестная\" и дошла до нас.\"": {
+   "t": "\"Hii ndiyo picha. Picha hiyo ilikuwa ya mkusanyaji Bahrushin, mwaka 1888 aliitoa kwa Makumbusho ya Kihistoria, na mwaka 1925 picha ilikuja katikaTretyakov GalleryJe, ni kweli ? Mkusanyaji huyo alipenda hasa picha za watu wakiwa wamevalia mavazi — hiyo ndiyo njia ambayo \"mtu asiyejulikana\" alikuja kutufikia\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Граф Шереметев давал актерам своего театра звучные фамилии по названиям драгоценных камней.": {
+   "t": "\"Graf Sheremetev aliwapa waigizaji wake majina yenye sauti ya vito vya thamani.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Граф Шереметев давал актерам своего театра звучные фамилии по названиям драгоценных камней. Так появилась Изумрудова. Рядом с ней на сцене пела Прасковья Ковалева-Жемчугова, будущая жена графа.\"": {
+   "t": "\"Graf Sheremetev aliwapa waigizaji wake majina yenye sauti ya vito vya thamani. Hivyo ndivyo Zumarudova alivyotokea. Praskovya Kovaleva-Zhemchugova, mke wa baadaye wa gavana, aliimba kando yake\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Долго гадали, кто перед нами.": {
+   "t": "\"Kwa muda mrefu tumekuwa tukijiuliza ni nani aliye mbele yetu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Долго гадали, кто перед нами. Одни видели кормилицу, другие - знатную даму, переодетую в народный наряд. Сегодня Третьяковская галерея видит в ней крепостную певицу и актрису театра Шереметевых Анну Изумрудову-Буянову. Кокошник и сарафан - ее сценический костюм.\"": {
+   "t": "\"Kwa muda mrefu tumekuwa tukijiuliza ni nani aliye mbele yetu. Baadhi yao walimwona mama wa kambo, wengine mwanamke mashuhuri aliyevalia mavazi ya kitamaduni. Leo, Tretyakov Gallery anamwona mwimbaji wa ngome na mwigizaji wa ukumbi wa michezo wa Sheremetev Anna Izumrudova-Buyanova. Nguo yake ya jukwaani ni kitambaa cha kuku na kilemba\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Женщину из народа Аргунов написал с тем достоинством, с каким тогда писали только знатных.": {
+   "t": "\"Mwanamke wa taifa la Argun aliandika kwa heshima ambayo wakati huo iliandikwa na watu mashuhuri tu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Женщину из народа Аргунов написал с тем достоинством, с каким тогда писали только знатных. В этом он во многом предвосхитил лучшие работы Венецианова, написанные через сорок лет.\"": {
+   "t": "\"Mwanamke wa taifa la Argun aliandika kwa heshima ambayo wakati huo iliandikwa na watu mashuhuri tu. Katika jambo hilo, kwa njia nyingi alikaribia kazi bora za Venetianov zilizoandikwa miaka arobaini baadaye\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Здравствуйте. Мы в зале русской живописи, перед \"Портретом неизвестной в русском костюме\". Его написал в 1784 году Иван Аргунов, крепостной художник графов Шереметевых.\"": {
+   "t": "\"Habari za asubuhi. Tuko katika ukumbi wa sanaa ya Kirusi, mbele ya \"Mchoro wa mtu asiyejulikana aliyevalia mavazi ya Kirusi\". Iliandikwa mwaka 1784 na Ivan Argunov, msanii wa ngome ya grafu Sheremetev. \"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет Б.В. Шереметева\"": {
+   "t": "\"Picha ya B.V. Sheremetev\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет Екатерины II\"": {
+   "t": "\"Picha ya Catherine II\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет графа Н.П. Шереметева\"": {
+   "t": "\"Picha ya Count N.P. Sheremetev\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет княгини Е.А. Лобановой-Ростовской\"": {
+   "t": "\"Picha ya Princess EA Lobanova-Rostovskaya\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет княгини Е.А. Лобановой-Ростовской\", 1754.": {
+   "t": "\"Picha ya Princess E.A. Lobanova-Rostovskaya\", 1754.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет княгини Е.А. Лобановой-Ростовской\", 1754. Государственный Русский музей.": {
+   "t": "\"Picha ya Princess E.A. Lobanova-Rostovskaya\", 1754. Jimbo la Jumba la Makumbusho la Urusi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет князя И.И. Лобанова-Ростовского\"": {
+   "t": "\"Picha ya Prince I.I. Lobanov-Rostovsky\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет князя И.И. Лобанова-Ростовского\", 1750.": {
+   "t": "\"Picha ya Prince I.I. Lobanov-Rostovsky\", 1750.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет князя И.И. Лобанова-Ростовского\", 1750. Государственный Русский музей.": {
+   "t": "\"Picha ya Prince I.I. Lobanov-Rostovsky\", 1750. Jimbo la Jumba la Makumbusho la Urusi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет контр-адмирала С.К. Грейга\"": {
+   "t": "\"Picha ya Rear-Admiral S.K. Greig\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет контр-адмирала С.К. Грейга\", 1772.": {
+   "t": "\"Picha ya konter-admiral S.K. Greig\", 1772.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет контр-адмирала С.К. Грейга\", 1772. Контр-адмирал - флотский генеральский чин. Государственный Русский музей.": {
+   "t": "\"Picha ya konter-admiral S.K. Greig\", 1772. Kaunta-admiral ni cheo cha jeshi la wanamaji. Jimbo la Jumba la Makumbusho la Urusi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в русском костюме\"": {
+   "t": "\"Mchoro wa mwanamke asiyejulikana katika mavazi ya Kirusi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в русском костюме\" · Иван Аргунов - Музей русского искусства": {
+   "t": "\"Picha ya haijulikani katika mavazi ya Kirusi\" · Ivan Argunov — Makumbusho ya sanaa ya Kirusi",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в русском костюме\", 1784.": {
+   "t": "\"Picha ya mtu asiyejulikana katika mavazi ya Kirusi\", 1784.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Портрет неизвестной в темно-голубом платье\"": {
+   "t": "\"Mchoro wa mwanamke asiyejulikana aliyevalia mavazi ya bluu nyeusi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Посмотрите на молодую женщину.": {
+   "t": "\"Mwangalie mwanamke huyu kijana.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Посмотрите на молодую женщину. Красный сарафан, белая рубаха, высокий кокошник, шитый золотом. В ушах серьги с красными камнями. Она спокойно смотрит прямо на нас.\"": {
+   "t": "\"Mwangalie mwanamke huyu kijana. Sarafani nyekundu, koti jeupe, kofia ndefu ya dhahabu. Masikio yake yana pete zenye mawe mekundu. Anatuangalia kwa utulivu\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Теперь проследите красный цвет.": {
+   "t": "\"Sasa fuatilia rangi nyekundu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Теперь проследите красный цвет. Он окрашивает сарафан, блестит в камнях серег и в пуговке у ворота, переходит в розоватый румянец и губы. Вместе с золотом кокошника он делает портрет праздничным.\"": {
+   "t": "\"Sasa fuatilia rangi nyekundu. Anapaka sarafani rangi, anapiga pembe kwenye mawe na kuzifunga kwenye mlango, anageuka kuwa nyekundu ya waridi na midomo. Likiwa limeunganishwa na dhahabu ya kiota cha kuku, linafanya picha hiyo iwe yenye kusisimua\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Умирающая Клеопатра\"": {
+   "t": "\"Kleopatra Anayekufa\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Умирающая Клеопатра\", 1750.": {
+   "t": "\"Kleopatra Anayekufa\", 1750.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Умирающая Клеопатра\", 1750. Государственная Третьяковская галерея.": {
+   "t": "\"Kleopatra Anayekufa\", 1750. Tretyakov Gallery ya Serikali.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Через четыре года после этого портрета граф назначил Аргунова управителем московского дома.": {
+   "t": "\"Miaka minne baada ya mchoro huo, Gavana alimteua Argunov kuwa msimamizi wa nyumba ya Moscow.",
+   "iz": "iskusstvo-01-15"
+  },
+  "\"Через четыре года после этого портрета граф назначил Аргунова управителем московского дома. Великий портретист почти оставил живопись.\"": {
+   "t": "\"Miaka minne baada ya mchoro huo, Gavana alimteua Argunov kuwa msimamizi wa nyumba ya Moscow. Mchoraji mkuu wa picha karibu aache kuchora\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января - день без календарного повода.": {
+   "t": "Januari 15 ni siku isiyo na sababu ya kalenda.",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января - день без календарного повода. В этот день - портрет, который Иван Аргунов написал в 1784 году.": {
+   "t": "Januari 15 ni siku isiyo na sababu ya kalenda. Katika siku hii — picha ambayo Ivan Argunov aliandika mwaka 1784.",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января · \"Портрет неизвестной в русском костюме\" Аргунова": {
+   "t": "Januari 15 · \"Picha ya haijulikani katika mavazi ya Kirusi\" Argunova",
+   "iz": "iskusstvo-01-15"
+  },
+  "15 января · 1784": {
+   "t": "Januari 15 · mwaka wa 1784",
+   "iz": "iskusstvo-01-15"
+  },
+  "2 минуты 20 секунд": {
+   "t": "Dakika 2 sekunde 20",
+   "iz": "iskusstvo-01-15"
+  },
+  "68 × 53,6 см": {
+   "t": "68 × 53,6 cm",
+   "iz": "iskusstvo-01-15"
+  },
+  "muzei163.ru - \"\"Портрет неизвестной в русском костюме\" - художник Иван Петрович Аргунов\"": {
+   "t": "muzei163.ru — \"\"Picha ya haijulikani katika mavazi ya Kirusi\" — msanii Ivan Petrovich Argunov\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "muzei163.ru · \"\"Портрет неизвестной в русском костюме\" - художник Иван Петрович Аргунов\"": {
+   "t": "muzei163.ru · \"\"Picha ya haijulikani katika mavazi ya Kirusi\" — msanii Ivan Petrovich Argunov\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Аргунов пишет \"Умирающую Клеопатру\" - свою единственную историческую картину": {
+   "t": "Argunov anaandika \"Kleopatra Anayekufa\" — picha yake pekee ya kihistoria",
+   "iz": "iskusstvo-01-15"
+  },
+  "Аргунов пишет по памяти парадный портрет Екатерины II": {
+   "t": "Argunov anaandika picha ya heshima ya Catherine II",
+   "iz": "iskusstvo-01-15"
+  },
+  "В 1762 году Екатерину Вторую он писал по памяти, запоминая лицо на торжествах.": {
+   "t": "Mnamo mwaka wa 1762 alimwandikia barua Catherine wa Pili kutoka akilini, huku akiukumbuka uso wake kwenye sherehe.",
+   "iz": "iskusstvo-01-15"
+  },
+  "В них еще есть скованность и жесткие детали парсуны, но уже видно стремление к идеалу нового искусства.": {
+   "t": "Bado wana udhaifu na ugumu wa umbo la mtu, lakini tayari wanaonyesha shauku kwa lengo jipya la sanaa.",
+   "iz": "iskusstvo-01-15"
+  },
+  "В ушах - серьги с красными камнями, взгляд спокойный и прямой.": {
+   "t": "Masikio yake yana vipuli vyenye mawe mekundu, macho yake ni matulivu na manyoofu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "В ушах серьги с красными камнями.": {
+   "t": "Masikio yake yana pete zenye mawe mekundu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "В этом он во многом предвосхитил лучшие работы Венецианова, написанные через сорок лет.\"": {
+   "t": "Katika jambo hilo, kwa njia nyingi alikaribia kazi bora za Venetianov zilizoandikwa miaka arobaini baadaye\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "В этот день - портрет, который Иван Аргунов написал в 1784 году.": {
+   "t": "Katika siku hii — picha ambayo Ivan Argunov aliandika mwaka 1784.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Великий портретист почти оставил живопись.\"": {
+   "t": "Mchoraji mkuu wa picha karibu aache kuchora\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Верный ответ - крепостная певица и актриса театра Шереметевых Анна Изумрудова-Буянова.": {
+   "t": "Jibu sahihi ni mwimbaji wa ngome na mwigizaji wa sinema ya Sheremetev Anna Izumrudova-Buyanova.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Верный ответ - крепостная певица и актриса театра Шереметевых Анна Изумрудова-Буянова. Почему ее так долго называли \"неизвестной\", рассказано в факте 3.": {
+   "t": "Jibu sahihi ni mwimbaji wa ngome na mwigizaji wa sinema ya Sheremetev Anna Izumrudova-Buyanova. Kwa nini aliitwa \"asiyejulikana\" kwa muda mrefu sana, inaelezwa katika ukweli wa 3.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей - \"Портрет Екатерины II\"": {
+   "t": "Simu ya MkonoJumba la Makumbusho la Urusi- \"Picha ya Catherine II\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей - \"Портрет князя И.И. Лобанова-Ростовского\"": {
+   "t": "Virtual Jumba la Makumbusho la Urusi — \"Picha ya Prince I.I. Lobanov-Rostovsky\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей · \"Портрет княгини Е.А. Лобановой-Ростовской\"": {
+   "t": "Virtual Jumba la Makumbusho la Urusi · \"Picha ya Princess EA Lobanova-Rostov\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей · \"Портрет князя И.И. Лобанова-Ростовского\"": {
+   "t": "Virtual Jumba la Makumbusho la Urusi · \"Picha ya Prince I.I. Lobanov-Rostovsky\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Виртуальный Русский музей · \"Портрет контр-адмирала С.К. Грейга\"": {
+   "t": "Simu ya MkonoJumba la Makumbusho la Urusi· \"Picha ya Rear-Admiral S.K. Greig\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Вместе с золотом кокошника он делает портрет праздничным.\"": {
+   "t": "Likiwa limeunganishwa na dhahabu ya kiota cha kuku, linafanya picha hiyo iwe yenye kusisimua\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Вольная": {
+   "t": "Uhuru",
+   "iz": "iskusstvo-01-15"
+  },
+  "Встреча с портретом": {
+   "t": "Kukutana na Picha",
+   "iz": "iskusstvo-01-15"
+  },
+  "Высокий золотой кокошник венчает фигуру, и голова держится как вершина пирамиды.": {
+   "t": "Ndege huyo amepewa taji la dhahabu, na kichwa chake kimewekwa kama kilele cha piramidi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Высокий кокошник шит золотом и венчает фигуру.": {
+   "t": "Kifuniko cha juu kinachotengenezwa kwa dhahabu hufunika sura hiyo.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Голос ведет по залу портрета Ивана Аргунова: от кокошника и красного сарафана через загадку \"неизвестной\" и фамилии-самоцветы - к вольной героини и концу пути художника.": {
+   "t": "Sauti inaongoza kwenye ukumbi wa picha ya Ivan Argunov: kutoka kiota cha kuku na sarafani nyekundu kupitia fumbo la \"haijulikani\" na jina la familia-maua — kwa mhusika mkuu huru na mwisho wa njia ya msanii.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Государыню \"беспокоить\" не стали, и он писал ее \"наизусть, с примечания в выходах\".": {
+   "t": "Malkia \"halisumbuliwi\" na yeye alimwandikia \"kwa kina kirefu, kwa maandishi ya kutoka nje\".",
+   "iz": "iskusstvo-01-15"
+  },
+  "Граф назначает Аргунова управителем московского дома": {
+   "t": "Gavana anamteua Argunov kuwa msimamizi wa nyumba ya Moscow",
+   "iz": "iskusstvo-01-15"
+  },
+  "Граф назначил его управителем московского дома, и художник почти оставил живопись.": {
+   "t": "Graf alimteua kuwa msimamizi wa nyumba ya Moscow, na msanii karibu aliacha uchoraji.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Дата условная: известен только год картины, 1784; 15 января - день календаря музея.": {
+   "t": "Tarehe ni ya masharti: mwaka tu wa mchoro unajulikana, 1784; Januari 15 — siku ya kalenda ya jumba la kumbukumbu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Дата условная: известен только год картины, 1784; 15 января - день календаря музея. Старый стиль не ставится: у дня картины нет.": {
+   "t": "Tarehe ni ya masharti: mwaka tu wa mchoro unajulikana, 1784; Januari 15 — siku ya kalenda ya jumba la kumbukumbu. Mtindo wa zamani hauwezi kutumika: siku haina picha.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Две точки - на лице и у основания шеи: высокая шея держит голову и кокошник, и фигура стоит устойчиво.": {
+   "t": "Pointi mbili — kwenye uso na msingi wa shingo: Shingo ya juu inashikilia kichwa na kiwiko, na sura inasimama imara.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Две точки - по краям фона: слева он темный, справа светлеет, и фигура выступает из полумрака.": {
+   "t": "Pointi mbili kwenye pembe za mandharinyuma: upande wa kushoto ni giza, upande wa kulia ni mwanga, na sura inaonekana nje ya giza.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Девять картин из Третьяковской галереи, Русского музея и Эрмитажа по годам: от \"Умирающей Клеопатры\" 1750 года через портреты двора, флота и Шереметевых к \"неизвестной в русском костюме\" 1784 года и молодому графу Николаю Шереметеву.": {
+   "t": "Picha tisa kutoka kwa Tretyakov Gallery, Jumba la Makumbusho la Urusi na Jumba la Makumbusho kulingana na miaka: kutoka \"Kleopatra anayekufa\" wa 1750 kupitia picha za korti, meli na Sheremetev hadi \"isiyojulikana katika mavazi ya Kirusi\" ya 1784 na Gavana mchanga Nikolai Sheremetev.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Для викторины нужен JavaScript. Ответы: 1 - старой русской парсуны; 2 - красный; 3 - по памяти, запоминая ее лицо на торжествах; 4 - управителем московского дома Шереметевых.": {
+   "t": "Jaribio hili linahitaji JavaScript. Majibu: 1 — ya zamani wa Kirusi parsuna; 2 — nyekundu; 3 — kwa kumbukumbu, kukumbuka uso wake katika sherehe; 4 — na msimamizi wa Moscow nyumba Sheremetev.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Египетская царица в светлых одеждах откинулась назад, у ее руки змея.": {
+   "t": "Malkia wa Misri akiwa amevalia mavazi meupe aligeuka nyuma na nyoka mkononi mwake.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Екатерина похвалила сходство и спросила, почему ее не позвали позировать.\"": {
+   "t": "Catherine alivutiwa na ulinganifu huo na kuuliza kwa nini hakualikwa kupiga picha\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Жизнь Аргунова и путь портрета": {
+   "t": "Maisha ya Argunov na njia ya picha",
+   "iz": "iskusstvo-01-15"
+  },
+  "Знатная дама в маскарадном наряде": {
+   "t": "Mwanamke mashuhuri aliyevalia mavazi ya kuigiza",
+   "iz": "iskusstvo-01-15"
+  },
+  "Золотые пуговицы на красном сарафане.": {
+   "t": "Vifungo vya dhahabu kwenye sarafu nyekundu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов.": {
+   "t": "I. P. Argunov.",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет княгини Е.А. Лобановой-Ростовской\", 1754. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov. \"Picha ya Princess E.A. Lobanova-Rostovskaya\", 1754. Imehifadhiwa: Jimbo la Jumba la Makumbusho la Urusi. Haki: uwanja wa umma (mwandishi alikufa mwaka 1802).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет князя И.И. Лобанова-Ростовского\", 1750. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov. \"Picha ya Prince I.I. Lobanov-Rostovsky\", 1750. Imehifadhiwa: Jimbo la Jumba la Makumbusho la Urusi. Haki: uwanja wa umma (mwandishi alikufa mwaka 1802).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет контр-адмирала С.К. Грейга\", 1772. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov. \"Picha ya konter-admiral S.K. Greig\", 1772. Imehifadhiwa: Jimbo la Jumba la Makumbusho la Urusi. Haki: uwanja wa umma (mwandishi alikufa mwaka 1802).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Портрет неизвестной в русском костюме\", 1784. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov. \"Picha ya mtu asiyejulikana katika mavazi ya Kirusi\", 1784. Imehifadhiwa na Tretyakov Gallery ya Serikali. Haki: uwanja wa umma (mwandishi alikufa mwaka 1802).",
+   "iz": "iskusstvo-01-15"
+  },
+  "И. П. Аргунов. \"Умирающая Клеопатра\", 1750. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "I. P. Argunov. \"Kleopatra Anayekufa\", 1750. Imehifadhiwa na Tretyakov Gallery ya Serikali. Haki: uwanja wa umma (mwandishi alikufa mwaka 1802).",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Аргунов": {
+   "t": "Ivan Argunov",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Аргунов пишет \"Портрет неизвестной в русском костюме\"": {
+   "t": "Ivan Argunov anaandika \"Picha ya mtu asiyejulikana katika mavazi ya Kirusi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Аргунов, \"Портрет неизвестной в русском костюме\", 1784": {
+   "t": "Ivan Argunov, \"Picha ya haijulikani katika mavazi ya Kirusi\", 1784",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Петрович Аргунов (1729-1802) - крепостной живописец графов Шереметевых, один из лучших русских портретистов XVIII века.": {
+   "t": "Argunov Ivan Petrovich (1729-1802) — ngome mchoraji wa grafu Sheremetev, moja ya bora Kirusi portraitists karne ya XVIII.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Петрович Аргунов (1729-1802) - крепостной живописец графов Шереметевых, один из лучших русских портретистов XVIII века. Он прошел путь от скованных портретов в духе парсуны до простой и теплой правды лица. Портрет неизвестной в кокошнике - самая известная его картина.": {
+   "t": "Argunov Ivan Petrovich (1729-1802) — ngome mchoraji wa grafu Sheremetev, moja ya bora Kirusi portraitists karne ya XVIII. Alitoka kwenye picha za watu wa hali ya chini hadi kuwa na sura ya kweli yenye urafiki. Picha yake maarufu zaidi ni ile ya mwanamke asiyejulikana katika kibanda cha kuku.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Иван Петрович Аргунов · крепостной художник Шереметевых": {
+   "t": "Argunov Ivan Petrovich · ngome msanii Sheremetev",
+   "iz": "iskusstvo-01-15"
+  },
+  "Изумрудова-Буянова и Ковалева-Жемчугова, первая икона Аргунова": {
+   "t": "Izumrudova-Buyanov na Kovalev-Jemchugov, ikoni ya kwanza ya Argunov",
+   "iz": "iskusstvo-01-15"
+  },
+  "Императрица в полный рост в парадном платье и мантии рядом со столом, на котором лежит корона.": {
+   "t": "Malkia mwenye kimo cha juu akiwa amevalia mavazi ya kifahari na kanzu, kando ya meza ambako kuna taji.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Итальянской фрески": {
+   "t": "Michoro ya Italia",
+   "iz": "iskusstvo-01-15"
+  },
+  "Как Аргунов писал парадный портрет Екатерины II?": {
+   "t": "Argunov alichoraje mchoro wa kifahari wa Catherine wa Pili?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Как знатная дама": {
+   "t": "Kama mwanamke mwenye heshima",
+   "iz": "iskusstvo-01-15"
+  },
+  "Как построен портрет": {
+   "t": "Jinsi Picha Ilivyoundwa",
+   "iz": "iskusstvo-01-15"
+  },
+  "Какой цвет господствует в портрете?": {
+   "t": "Picha hiyo ina rangi gani?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Картины Аргунова - листайте вправо": {
+   "t": "Picha za Argunov — Tembea Kulia",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кем стал Аргунов в 1788 году?": {
+   "t": "Waargouni walikuja kuwa nini mwaka wa 1788?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кем стал сам Аргунов через четыре года после этого портрета?": {
+   "t": "Argunov mwenyewe alikuwa nani miaka minne baada ya mchoro huo?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Княгиня в нарядном платье с кружевами, с цветком в руке, на темном фоне.": {
+   "t": "Mwanamfalme akiwa amevalia mavazi ya kifahari yenye lace, akiwa na ua mkononi mwake, kwenye mandhari nyeusi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Князь в парике и кафтане с орденской лентой на темном фоне.": {
+   "t": "Prince katika wig na kaftani na ukanda wa kifahari juu ya background nyeusi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник": {
+   "t": "Kiota cha Kuku",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник - вершина фигуры": {
+   "t": "Kitanda cha kuku — sehemu ya juu ya sanamu hiyo",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник и сарафан": {
+   "t": "Kitanda cha kuku na sarafani",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник и сарафан - ее сценический костюм.\"": {
+   "t": "Nguo yake ya jukwaani ni kitambaa cha kuku na kilemba\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кокошник наверху, красный сарафан внизу - фигура стоит устойчиво, как статуя.": {
+   "t": "Kitanda cha kuku juu, kitambaa nyekundu chini — umbo hilo limesimama imara kama sanamu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Коллекционер Бахрушин дарит портрет Историческому музею в Москве": {
+   "t": "Mkusanyaji Bahrushyn anatoa mchoro kwa Makumbusho ya Kihistoria huko Moscow",
+   "iz": "iskusstvo-01-15"
+  },
+  "Коллекционер особенно любил портреты в костюмах - так \"неизвестная\" и дошла до нас.\"": {
+   "t": "Mkusanyaji huyo alipenda hasa picha za watu wakiwa wamevalia mavazi — hiyo ndiyo njia ambayo \"mtu asiyejulikana\" alikuja kutufikia\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Конец пути": {
+   "t": "Mwisho wa Njia",
+   "iz": "iskusstvo-01-15"
+  },
+  "Контр-адмирал - флотский генеральский чин.": {
+   "t": "Kaunta-admiral ni cheo cha jeshi la wanamaji.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кормилица графской семьи": {
+   "t": "Mtunzaji wa familia ya gavana",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красная нить": {
+   "t": "Kamba nyekundu",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красная пуговка у ворота рубахи.": {
+   "t": "Kitufe chekundu kwenye mlango wa shati.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красное и золотое": {
+   "t": "Nyekundu na Dhahabu",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красный окрашивает костюм, блестит в камнях серег и пуговке у ворота, переходит в румянец и губы.": {
+   "t": "Rangi nyekundu hutia rangi mavazi, huangaza kwenye miamba ya pembe na vifungo vilivyo kando ya lango, kisha hudhihirishwa katika rangi nyekundu-nyangavu na midomo.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красный сарафан, белая рубаха, высокий кокошник, шитый золотом.": {
+   "t": "Sarafani nyekundu, koti jeupe, kofia ndefu ya dhahabu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Красный цвет проходит через всю картину.": {
+   "t": "Rangi nyekundu inapita kwenye picha nzima.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостная актриса стала свободной дамой - такой ее Аргунов и написал за шестнадцать лет до этого.\"": {
+   "t": "Msichana mtumwa akawa mwanamke huru — hivyo ndivyo Argunov alivyoandika miaka kumi na sita kabla ya hapo\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостная певица и актриса театра Шереметевых": {
+   "t": "Mwimbaji wa ngome na mwigizaji wa maonyesho ya Sheremetev",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник Шереметевых в 1784 году написал крепостную певицу в кокошнике так, как писали знатных дам.": {
+   "t": "Mchoraji wa ngome Sheremetev mnamo 1784 alichora mwimbaji wa ngome katika kibanda cha kuku kama walivyoandika wanawake mashuhuri.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник Шереметевых в 1784 году написал крепостную певицу в кокошнике так, как писали знатных дам. Пятнадцать фактов о портрете и Иване Аргунове, пазл, игра и викторина.": {
+   "t": "Mchoraji wa ngome Sheremetev mnamo 1784 alichora mwimbaji wa ngome katika kibanda cha kuku kama walivyoandika wanawake mashuhuri. Kumi na tano ukweli kuhusu picha na Ivan Argunov, puzzles, mchezo na jaribio.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник графов Шереметевых Иван Аргунов написал \"Портрет неизвестной в русском костюме\" - молодую женщину в красном сарафане и кокошнике, с достоинством знатной дамы.": {
+   "t": "Mchoraji wa ngome ya grafu Sheremetev Ivan Argunov aliandika \"Picha ya haijulikani katika mavazi ya Kirusi\" — mwanamke mchanga aliyevaa sarafani nyekundu na kofia ya kuku, mwenye hadhi ya mwanamke mashuhuri.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крепостной художник графов Шереметевых написал женщину в кокошнике так, как тогда писали только знатных дам": {
+   "t": "Mchoraji wa ngome ya grafu Sheremetev alichora mwanamke katika nyumba ya kuku kwa njia ambayo wanawake mashuhuri tu waliandika wakati huo",
+   "iz": "iskusstvo-01-15"
+  },
+  "Крестьянка, написанная как барыня": {
+   "t": "Mkulima aliyeandikwa kama msichana",
+   "iz": "iskusstvo-01-15"
+  },
+  "Кто, по мнению Третьяковской галереи, изображен на портрете?": {
+   "t": "Ambaye, kwa maoni yaTretyakov GalleryNi nani aliye kwenye picha hiyo?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Культура.РФ, \"Артефакт\" - \"Портрет Екатерины II\"": {
+   "t": "Utamaduni. RF, \"Artefact\" — \"Portrait ya Ekaterina II\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Культура.РФ, \"Артефакт\" · \"Портрет Екатерины II\" (Русский музей)": {
+   "t": "Utamaduni. RF, \"Artefact\" · \"Picha ya Ekaterina II\" (Jumba la Makumbusho la Urusi)",
+   "iz": "iskusstvo-01-15"
+  },
+  "Маленькая красная пуговка у ворота белой рубахи - еще одна точка красного цвета.": {
+   "t": "Kitufe kidogo chekundu kwenye lango la shati nyeupe ni alama nyingine ya rangi nyekundu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Может быть, поэтому Аргунов смотрит на нее без снисхождения, как на равную.": {
+   "t": "Labda ndiyo sababu Argunov humwona kuwa sawa.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина в красном сарафане, белой рубахе и высоком кокошнике, шитом золотом.": {
+   "t": "Mwanamke kijana aliyevalia sarafani nyekundu, koti jeupe na kofia ndefu ya kuku iliyotengenezwa kwa dhahabu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина в красном сарафане, белой рубахе и высоком кокошнике, шитом золотом. В ушах - серьги с красными камнями, взгляд спокойный и прямой. Так в 1784 году ее написал Иван Аргунов, крепостной художник графов Шереметевых.": {
+   "t": "Mwanamke kijana aliyevalia sarafani nyekundu, koti jeupe na kofia ndefu ya kuku iliyotengenezwa kwa dhahabu. Masikio yake yana vipuli vyenye mawe mekundu, macho yake ni matulivu na manyoofu. Kwa mfano, mnamo 1784 alichorwa na Ivan Argunov, mchoraji wa ngome ya grafu Sheremetev.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина в красном сарафане, белой рубахе и высоком шитом золотом кокошнике смотрит на зрителя.": {
+   "t": "Mwanamke mchanga aliyevalia sarafani nyekundu, shati jeupe, na kofia ya dhahabu yenye mistari mirefu anatazama watazamaji.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодая женщина с розой в напудренных волосах, в голубом платье с кружевом и розовой накидке, на шее черная бархотка.": {
+   "t": "Mwanamke mchanga mwenye nywele za rangi ya waridi, akiwa amevalia vazi la bluu lenye pete na kofia ya rangi ya waridi, shingo yake ikiwa imefunikwa kwa kitambaa cheusi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Молодой граф в напудренном парике, в вишневом кафтане с вышитым камзолом, через плечо голубая лента, на груди орден.": {
+   "t": "Grafu mchanga akiwa amevalia wig ya unga, kaftani ya cherry yenye kofia iliyotengenezwa kwa mapambo, mkanda wa bluu kwenye bega lake, na medali ya kifahari kifuani.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Моряк в треуголке, белом мундире и зеленом камзоле с золотым шитьем указывает рукой вдаль, за ним дым морского боя.": {
+   "t": "Baharia aliyevaa mavazi ya rangi nyeupe yenye pembe tatu na koti la kijani-kibichi lenye mistari ya dhahabu anaelekeza mkono wake mbali, huku akiona moshi wa vita vya baharini.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Нажмите на картину, чтобы рассмотреть кокошник, серьги и красный сарафан.": {
+   "t": "Bofya kwenye picha ili uone kiota cha kuku, pete za masikio na kofia nyekundu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Написан \"Портрет неизвестной в русском костюме\"": {
+   "t": "Imeandikwa \"Mchoro wa mwanamke asiyejulikana katika mavazi ya Kirusi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Наше наследие - Наталья Преснова, \"Все Аргуновы\"": {
+   "t": "Urithi wetu — Natalia Presnov, \"All Argonauts\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Но в них уже видно стремление к новому искусству, а яркие краски пришли от народного.": {
+   "t": "Hata hivyo, picha hizo zinaonyesha kwamba zinapenda sanaa ya kisasa, na rangi zake zenye kupendeza ni za kitamaduni.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Одна точка - на кокошнике.": {
+   "t": "Pointi moja kwenye kiota cha kuku.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Одна точка - на кокошнике. Высокий золотой кокошник венчает фигуру, и голова держится как вершина пирамиды.": {
+   "t": "Pointi moja kwenye kiota cha kuku. Ndege huyo amepewa taji la dhahabu, na kichwa chake kimewekwa kama kilele cha piramidi.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Одни видели кормилицу, другие - знатную даму, переодетую в народный наряд.": {
+   "t": "Baadhi yao walimwona mama wa kambo, wengine mwanamke mashuhuri aliyevalia mavazi ya kitamaduni.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Он окрашивает сарафан, блестит в камнях серег и в пуговке у ворота, переходит в розоватый румянец и губы.": {
+   "t": "Anapaka sarafani rangi, anapiga pembe kwenye mawe na kuzifunga kwenye mlango, anageuka kuwa nyekundu ya waridi na midomo.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Он прошел путь от скованных портретов в духе парсуны до простой и теплой правды лица.": {
+   "t": "Alitoka kwenye picha za watu wa hali ya chini hadi kuwa na sura ya kweli yenye urafiki.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Она вышла замуж за домашнего врача графа.": {
+   "t": "Aliolewa na daktari wa familia ya Count.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Она спокойно смотрит прямо на нас.\"": {
+   "t": "Anatuangalia kwa utulivu\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Ось шеи": {
+   "t": "Mhimili wa shingo",
+   "iz": "iskusstvo-01-15"
+  },
+  "Ответы: 1 - старой русской парсуны; 2 - красный; 3 - по памяти, запоминая ее лицо на торжествах; 4 - управителем московского дома Шереметевых.": {
+   "t": "Majibu: 1 — ya zamani wa Kirusi parsuna; 2 — nyekundu; 3 — kwa kumbukumbu, kukumbuka uso wake katika sherehe; 4 — na msimamizi wa Moscow nyumba Sheremetev.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Первые его портреты - князь и княгиня Лобановы-Ростовские - еще скованы, как старая парсуна, русский портрет XVII века, близкий к иконе.": {
+   "t": "Picha zake za kwanza — wafalme na malkia Lobanov-Rostovsky — bado zimefungwa, kama parsun ya zamani, picha ya Kirusi ya karne ya XVII, karibu na ikoni.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Первые его портреты - князь и княгиня Лобановы-Ростовские - еще скованы, как старая парсуна, русский портрет XVII века, близкий к иконе. Но в них уже видно стремление к новому искусству, а яркие краски пришли от народного.": {
+   "t": "Picha zake za kwanza — wafalme na malkia Lobanov-Rostovsky — bado zimefungwa, kama parsun ya zamani, picha ya Kirusi ya karne ya XVII, karibu na ikoni. Hata hivyo, picha hizo zinaonyesha kwamba zinapenda sanaa ya kisasa, na rangi zake zenye kupendeza ni za kitamaduni.",
+   "iz": "iskusstvo-01-15"
+  },
+  "По памяти, запоминая ее лицо на торжествах": {
+   "t": "Katika kumbukumbu, kukumbuka uso wake katika sherehe",
+   "iz": "iskusstvo-01-15"
+  },
+  "По чужой гравюре": {
+   "t": "Kutokana na mchoro wa mtu mwingine",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пожилой военачальник петровского времени в латах и парике, с лентой через плечо.": {
+   "t": "Kiongozi wa jeshi mzee katika enzi za Petro akiwa amevaa kitambaa na manyoya, akiwa amefunga bega lake kwa mkanda.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет императрицы": {
+   "t": "Picha ya malkia",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет неизвестной в кокошнике - самая известная его картина.": {
+   "t": "Picha yake maarufu zaidi ni ile ya mwanamke asiyejulikana katika kibanda cha kuku.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет принадлежал коллекционеру Бахрушину, в 1888 году он подарил его Историческому музею, а в 1925 году портрет пришел в Третьяковскую галерею.": {
+   "t": "Picha hiyo ilikuwa ya mkusanyaji Bahrushin, mwaka 1888 aliitoa kwa Makumbusho ya Kihistoria, na mwaka 1925 picha ilikuja katikaTretyakov GalleryJe, ni kweli ?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Портрет собран": {
+   "t": "Picha imechorwa",
+   "iz": "iskusstvo-01-15"
+  },
+  "Почему ее так долго называли \"неизвестной\", рассказано в факте 3.": {
+   "t": "Kwa nini aliitwa \"asiyejulikana\" kwa muda mrefu sana, inaelezwa katika ukweli wa 3.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Права: общественное достояние (автор умер в 1802 году).": {
+   "t": "Haki: uwanja wa umma (mwandishi alikufa mwaka 1802).",
+   "iz": "iskusstvo-01-15"
+  },
+  "Приблизьте портрет: золотое шитье кокошника, камни серег, пуговка у ворота.": {
+   "t": "Ongeza ukubwa wa picha: uzi wa dhahabu kwenye kiota cha kuku, mawe ya pembe, kifungo kwenye lango.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Приблизьте портрет: золотое шитье кокошника, камни серег, пуговка у ворота. Красный цвет проходит через всю картину.": {
+   "t": "Ongeza ukubwa wa picha: uzi wa dhahabu kwenye kiota cha kuku, mawe ya pembe, kifungo kwenye lango. Rangi nyekundu inapita kwenye picha nzima.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Придворным живописцем": {
+   "t": "Mchoraji wa Makao ya Mfalme",
+   "iz": "iskusstvo-01-15"
+  },
+  "Профессором Академии художеств": {
+   "t": "Profesa wa Chuo cha Sanaa",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пуговицы сарафана": {
+   "t": "Vifungo vya sarafani",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пуговка": {
+   "t": "Kitufe",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пуговка у ворота": {
+   "t": "Kitufe cha Mlango",
+   "iz": "iskusstvo-01-15"
+  },
+  "Пятнадцать фактов о портрете и Иване Аргунове, пазл, игра и викторина.": {
+   "t": "Kumi na tano ukweli kuhusu picha na Ivan Argunov, puzzles, mchezo na jaribio.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Рядом с ней на сцене пела Прасковья Ковалева-Жемчугова, будущая жена графа.\"": {
+   "t": "Praskovya Kovaleva-Zhemchugova, mke wa baadaye wa gavana, aliimba kando yake\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "С натуры, императрица позировала месяц": {
+   "t": "Uhalisi, Empress aliweka mwezi",
+   "iz": "iskusstvo-01-15"
+  },
+  "Свет за спиной": {
+   "t": "Mwangaza wa Nyuma",
+   "iz": "iskusstvo-01-15"
+  },
+  "Сегодня Третьяковская галерея видит в ней крепостную певицу и актрису театра Шереметевых Анну Изумрудову-Буянову.": {
+   "t": "Leo, Tretyakov Gallery anamwona mwimbaji wa ngome na mwigizaji wa ukumbi wa michezo wa Sheremetev Anna Izumrudova-Buyanova.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Семья Аргуновых переходит к графу Шереметеву в приданое за княжной Черкасской": {
+   "t": "Argunov familia huenda kwa Count Sheremetev katika posho ya princess Cherkasskaya",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серые глаза смотрят прямо на зрителя.": {
+   "t": "Macho ya kijivu hutazama mtazamaji moja kwa moja.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серьга": {
+   "t": "Mchoro",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серьга с красными камнями.": {
+   "t": "Kidole chenye mawe mekundu.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Серьги с красными камнями": {
+   "t": "Vipuli vyenye mawe mekundu",
+   "iz": "iskusstvo-01-15"
+  },
+  "Соберите портрет": {
+   "t": "Kukusanya Picha",
+   "iz": "iskusstvo-01-15"
+  },
+  "Старой русской парсуны": {
+   "t": "Mzee wa Kirusi Parsuna",
+   "iz": "iskusstvo-01-15"
+  },
+  "Так в 1784 году ее написал Иван Аргунов, крепостной художник графов Шереметевых.": {
+   "t": "Kwa mfano, mnamo 1784 alichorwa na Ivan Argunov, mchoraji wa ngome ya grafu Sheremetev.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Так появилась Изумрудова.": {
+   "t": "Hivyo ndivyo Zumarudova alivyotokea.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея (журнал) - \"Аргуновы и русская культура\"": {
+   "t": "Tretyakov Gallery (jarida) — \"Argunovs na utamaduni wa Kirusi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея - \"Портрет Б.В. Шереметева\"": {
+   "t": "Tretyakov Gallery — \"Picha ya B.V. Sheremetev\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея - \"Портрет неизвестной в русском костюме\"": {
+   "t": "Tretyakov Gallery — \"Picha ya mtu asiyejulikana katika mavazi ya Kirusi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея - \"Умирающая Клеопатра\"": {
+   "t": "Tretyakov Gallery — \"Kleopatra Anayekufa\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея · \"Портрет неизвестной в русском костюме\"": {
+   "t": "Tretyakov Gallery · \"Picha ya haijulikani katika mavazi ya Kirusi\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея · \"Умирающая Клеопатра\"": {
+   "t": "Tretyakov Gallery · \"Kleopatra anayekufa\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "Третьяковская галерея пишет, что красный \"поблескивает в камнях серег\".": {
+   "t": "Tretyakov GalleryAndiko hilo linasema kwamba rangi nyekundu \"hufanya pembe zitang'ae kwenye mawe\".",
+   "iz": "iskusstvo-01-15"
+  },
+  "Управителем московского дома Шереметевых": {
+   "t": "Msimamizi wa nyumba ya Sheremetev Moscow",
+   "iz": "iskusstvo-01-15"
+  },
+  "Управителем московского дома Шереметевых - и почти оставил живопись.": {
+   "t": "Msimamizi wa nyumba ya Moscow Sheremetev — na karibu kushoto uchoraji.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Фамилии-самоцветы": {
+   "t": "Majina ya maua yenyewe",
+   "iz": "iskusstvo-01-15"
+  },
+  "Холст, масло, 68 × 53,6 см": {
+   "t": "Kitambaa, mafuta, 68 × 53,6 cm",
+   "iz": "iskusstvo-01-15"
+  },
+  "Художник и модель принадлежали одному хозяину - оба были крепостными графов Шереметевых.": {
+   "t": "Mchoraji na mtengenezaji walikuwa mali ya bwana mmoja — wote wawili walikuwa watumwa wa grafu Sheremetev.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Художник и модель принадлежали одному хозяину - оба были крепостными графов Шереметевых. Может быть, поэтому Аргунов смотрит на нее без снисхождения, как на равную.": {
+   "t": "Mchoraji na mtengenezaji walikuwa mali ya bwana mmoja — wote wawili walikuwa watumwa wa grafu Sheremetev. Labda ndiyo sababu Argunov humwona kuwa sawa.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Черты какого искусства еще видны в первых портретах Аргунова - Лобановых-Ростовских?": {
+   "t": "Ni alama gani za sanaa ambazo bado zinaonekana katika picha za kwanza za Argunov — Lobanov-Rostovsky?",
+   "iz": "iskusstvo-01-15"
+  },
+  "Шесть точек - на красном: серьга, румянец, губы, бусы, пуговка и сарафан.": {
+   "t": "Pointi sita — kwenye rangi nyekundu: pete ya sikio, kijivu, midomo, shanga, kifungo na sarafani.",
+   "iz": "iskusstvo-01-15"
+  },
+  "Японской гравюры": {
+   "t": "Michoro ya Kijapani",
+   "iz": "iskusstvo-01-15"
+  },
+  "героиня получает вольную": {
+   "t": "Mhusika anapata uhuru",
+   "iz": "iskusstvo-01-15"
+  },
+  "год портрета": {
+   "t": "mwaka wa picha",
+   "iz": "iskusstvo-01-15"
+  },
+  "единственная историческая картина Аргунова, подпись \"К.Г.\"": {
+   "t": "picha pekee ya kihistoria Argunov, saini \"KG\"",
+   "iz": "iskusstvo-01-15"
+  },
+  "карточка картины: модель, костюм, цвет, путь в галерею": {
+   "t": "kadi ya mchoro: mfano, mavazi, rangi, njia ya nyumba ya sanaa",
+   "iz": "iskusstvo-01-15"
+  },
+  "конец XVIII века": {
+   "t": "mwishoni mwa karne ya XVIII",
+   "iz": "iskusstvo-01-15"
+  },
+  "на приданое вместе с вольной получила героиня портрета в 1800 году": {
+   "t": "mchango pamoja na bure alipokea heroine ya picha katika 1800",
+   "iz": "iskusstvo-01-15"
+  },
+  "общественное достояние (автор умер в 1802 году)": {
+   "t": "uwanja wa umma (mwandishi alikufa mwaka 1802)",
+   "iz": "iskusstvo-01-15"
+  },
+  "портрет в Третьяковской галерее": {
+   "t": "Picha katika Tretyakov Gallery",
+   "iz": "iskusstvo-01-15"
+  },
+  "портрет и крестьянская тема в русском искусстве, Венецианов": {
+   "t": "picha na mandhari ya wakulima katika sanaa ya Kirusi, Venetians",
+   "iz": "iskusstvo-01-15"
+  },
+  "портрет императрицы по памяти": {
+   "t": "Picha ya kumbukumbu ya malkia",
+   "iz": "iskusstvo-01-15"
+  },
+  "ранний портрет 1750 года": {
+   "t": "Picha ya mapema ya 1750",
+   "iz": "iskusstvo-01-15"
+  },
+  "рублей": {
+   "t": "rubles za Marekani",
+   "iz": "iskusstvo-01-15"
+  },
+  "слова императрицы о портрете": {
+   "t": "Maneno ya Malkia Kuhusu Picha",
+   "iz": "iskusstvo-01-15"
+  },
+  "статья о художнике: интимный портрет, калмычка Аннушка, мемориальные портреты": {
+   "t": "makala kuhusu msanii: picha ya siri, Kalmyck Annushka, kumbukumbu picha",
+   "iz": "iskusstvo-01-15"
+  },
+  "ученики Аргунова: Лосенко, Головачевский, Саблуков": {
+   "t": "wanafunzi Argunov: Losenko, Golovachevsky, Sablukov",
+   "iz": "iskusstvo-01-15"
+  }
+ }
+}
