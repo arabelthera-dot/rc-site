@@ -4,6 +4,8 @@
 # текст на чужом языке после ключа вида "sudba.geroi.0.kto" правило принимает за ключ доступа (ложная тревога:
 # fr/iskusstvo-01-01.json и uz/iskusstvo-01-02.json, заявки #2010 и #2030, 30.11.2026). Прочие правила (ключи AWS,
 # GitHub, приватные ключи и т. д.) эти папки по-прежнему проверяют.
+# 08.12.2026: та же тревога в памяти перевода src/data/perevod-pamyat/ (её пишет perevod-dnya.mjs с 01.12, #2046) —
+# uz/ne-sdayutsya-01-09.json, заявка #2507 стояла красной, а её дни догон перевода брать не мог (О2, пункт 4).
 # Как в мире: https://github.com/gitleaks/gitleaks#configuration ([[allowlists]] с targetRules и paths, v8.25+).
 # Откат — удалить этот файл.
 [extend]
@@ -15,4 +17,5 @@ targetRules = ["generic-api-key"]
 paths = [
   '''^src/data/perevod/''',
   '''^src/data/igry/stroki/''',
+  '''^src/data/perevod-pamyat/''',
 ]
