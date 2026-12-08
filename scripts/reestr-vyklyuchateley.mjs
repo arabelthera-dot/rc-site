@@ -90,6 +90,18 @@ const znacheniya = () => {
 };
 
 // Для тестов модулей: значение выключателя в коде = реестр.
+// Настройки репозитория общие, а реестр — в ветке: переменную заводят до слияния её заявки (#2460, 08.12.2026 —
+// 10:11 переменная, 11:17 слияние), и всё это время краснели чужие заявки (автоперевод #2463, О2 п.4). Расхождение
+// «настройки ↔ реестр» красное только вне заявки и в заявке, что сама меняет реестр или процессы; прочим — предупреждение.
+// В заявке HEAD — слияние с main (actions/checkout, fetch-depth 0), HEAD^1 — main, разница — файлы заявки.
+export const zayavkaProVyklyuchateli = () => {
+  if (process.env.GITHUB_EVENT_NAME !== 'pull_request') return true;
+  try {
+    const f = execFileSync('git', ['diff', '--name-only', 'HEAD^1', 'HEAD'], { cwd: KOREN, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return f.split('\n').some((x) => x === REESTR || x.startsWith('.github/workflows/'));
+  } catch { return true; }
+};
+
 export const sverkaFlaga = (fajl, imya) => {
   const v = flagiVKode().find((f) => f.fajl === fajl && f.imya === imya);
   const r = reestr().vyklyuchateli.find((f) => f.fajl === fajl && f.imya === imya);
@@ -126,9 +138,11 @@ export const sverka = (segodnya = new Date().toISOString().slice(0, 10)) => {
   }
   const z = znacheniya();
   if (z) {
+    const svoya = zayavkaProVyklyuchateli();
     for (const [v, val] of Object.entries(z)) {
       const p = pm.get(v);
-      if (!p) krasnye.push(`переменная ${v} задана в настройках репозитория, а в ${REESTR} её нет`);
+      if (!p && svoya) krasnye.push(`переменная ${v} задана в настройках репозитория, а в ${REESTR} её нет`);
+      else if (!p) svodka.push(`переменная ${v} задана в настройках репозитория, а в ${REESTR} её нет — дело заявки, что её вводит; эту не держит`);
       else if (p.znachenie !== val) svodka.push(`${v}: в настройках ${JSON.stringify(val)}, в реестре ${JSON.stringify(p.znachenie)} — поправить реестр`);
     }
     for (const p of R.peremennye) if (p.znachenie != null && !(p.imya in z)) svodka.push(`${p.imya}: в реестре ${JSON.stringify(p.znachenie)}, в настройках не задана — поправить реестр`);
