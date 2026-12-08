@@ -127,18 +127,22 @@ zum:
   - x: 0.43
     y: 0.72
     t: Медведица
+    tema: животные
     d: Самая крупная фигура на холсте — и самая тёмная.
   - x: 0.56
     y: 0.37
     t: Излом ствола
+    tema: дерево
     d: Сосну сломало, и свежая щепа светлеет на изломе.
   - x: 0.52
     y: 0.1
     t: Просвет
+    tema: свет
     d: Утреннее небо пробивается сквозь кроны.
   - x: 0.1
     y: 0.6
     t: Выворотень
+    tema: дерево
     d: Корни и мох в тени у левого края.
   detali:
     sekund: 60
@@ -146,18 +150,22 @@ zum:
     - x: 0.46
       y: 0.39
       n: медвежонок на изломе
+      tema: животные
       d: Как критик описал медвежат — в факте 12.
     - x: 0.66
       y: 0.68
       n: медвежонок на бревне справа
+      tema: животные
       d: Что Савицкий писал о картине с медведями — в факте 4.
     - x: 0.72
       y: 0.55
       n: туман в глубине
+      tema: лес
       d: Как картина называлась сначала — в факте 10.
     - x: 0.8
       y: 0.3
       n: сосны справа
+      tema: лес
       d: Что писатель сказал о лесе и о зверях — в факте 5.
 pazl:
   setka: 3
@@ -236,6 +244,37 @@ kompoziciya:
     - - 0.1
       - 0.6
     t: Тёмные края уравновешивают светлую середину.
+sravnenie:
+  h2: 'Два леса 1889 года: «Утро в сосновом лесу» Шишкина и «Мельничный пруд» Джорджа Иннесса'
+  lead: В 1889 году Иван Шишкин написал «Утро в сосновом лесу», а американский пейзажист Джордж Иннесс — «Мельничный пруд». Два лесных пейзажа одного года, и на обоих на земле лежит поваленное дерево. Сравните
+    их и решите сами, в чём сила Шишкина.
+  zapad:
+    src: /muzei/iskusstvo/media/inness-melnichnyy-prud.jpg
+    width: 1200
+    height: 1564
+    alt: 'Осенняя лесная поляна: слева высокое дерево с рыжей листвой, на траве лежит светлый поваленный ствол, за ним на пруду маленькая лодка с гребцом, вдали тёмные деревья и облачное небо.'
+    podpis: Джордж Иннесс, «Мельничный пруд», 1889. Холст, масло. 95,9 × 75,6 см. Чикагский институт искусств.
+    muzei: Чикагский институт искусств
+    data_source: https://www.artic.edu/artworks/151108
+    license: общественное достояние, CC0
+  vopros: Чем картина Шишкина сильнее «Мельничного пруда» Иннесса?
+  varianty:
+  - Шишкин написал холст крупнее и поставил в центр медведей, а не лодку
+  - 'Шишкин строит лес точным рисунком: каждая сосна, ветка и корень прописаны, а свет на вершинах и туман в низине собирают их в одно целое — лес видно и вблизи, и весь сразу'
+  - Шишкин продал картину Третьякову за 4 тысячи рублей
+  verno: 1
+  razbor:
+  - Обе картины написаны в 1889 году. По данным Чикагского института искусств, Иннессу (1825–1894) было тогда 64 года, Шишкину — 57. Холст Иннесса — 95,9 × 75,6 см, холст Шишкина — 139 × 213 см. Третьяков
+    купил «Утро в сосновом лесу» с 17-й выставки передвижников за 4 тысячи рублей.
+  - 'Чикагский институт искусств пишет, что Иннесс передаёт настроение «цветом и атмосферой, а не линией или деталью»: рыжее дерево, гребец на пруду, поваленный ствол даны пятнами. Третьяковская галерея
+    пишет, что в основе живописи Шишкина лежит рисунок — «внимательный, любовный, точный»: им он передаёт «восхищение мощью ветвистых сосен, красотой узора переплетенных сухих ветвей на фоне утреннего тумана».'
+  - 'У Иннесса лес — фон для пятна цвета. У Шишкина лес — главный герой: вершины сосен окрашены первыми лучами, в низине лежит холодный сиреневый туман, а кисти разной величины передают цветы, травы и мхи.
+    Третьяковская галерея называет это «сочетанием строго выверенной композиции с безупречным колористическим решением».'
+  istochniki:
+  - t: Чикагский институт искусств · George Inness, «The Mill Pond», 1889
+    href: https://www.artic.edu/artworks/151108
+  - t: Третьяковская галерея · И. И. Шишкин, «Утро в сосновом лесу», 1889
+    href: https://my.tretyakov.ru/app/masterpiece/8390
 kroshka: 25 января · «Утро в сосновом лесу»
 lead:
   data: 25 января · XIX век
@@ -609,11 +648,78 @@ fakty:
     sravnenie: net
 razdely:
 - posle: story
-  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Иван Шишкин — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">В первом ряду — картина и её маленький эскиз. Во втором — шесть картин Шишкина о лесе, поле и траве. В третьем — два рисунка к стихотворению Лермонтова. В четвёртом — что окружало «Утро в сосновом лесу»: ранние коровы Шишкина, конфеты, фантик и дом с рекламой. Все работы Шишкина хранятся в Третьяковской галерее.</p>\n    <h3>Картина и эскиз, 1889</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-utro-v-sosnovom-lesu-1889.jpg\" width=\"1400\" height=\"917\" loading=\"lazy\" decoding=\"async\" alt=\"Утренний сосновый лес в тумане: на сломанной сосне играют медвежата, внизу у ствола сидит медведица; сверху сквозь кроны пробивается свет.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8390\" data-license=\"общественное достояние (произведение 1889 года)\"><figcaption><b>«Утро в сосновом лесу»</b>, 1889<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-utro-v-sosnovom-lesu-eskiz-1889.jpg\" width=\"1400\" height=\"943\" loading=\"lazy\" decoding=\"async\" alt=\"Небольшой эскиз: сосновый лес в тумане, поваленное дерево и тёмные фигурки медведицы с медвежатами у ствола.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/79580\" data-license=\"общественное достояние (произведение 1889 года)\"><figcaption><b>«Утро в сосновом лесу. Эскиз»</b>, 1889<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Лес и поле Шишкина, 1878–1893</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-rozh-1878.jpg\" width=\"1400\" height=\"777\" loading=\"lazy\" decoding=\"async\" alt=\"Спелая рожь до горизонта, через поле вьётся дорога; среди колосьев стоят высокие одинокие сосны.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8401\" data-license=\"общественное достояние (произведение 1878 года)\"><figcaption><b>«Рожь»</b>, 1878<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-ugolok-zarosshego-sada-1884.jpg\" width=\"1083\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Густая сныть с белыми зонтиками цветов поднимается у бревенчатой стены сарая.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/34176\" data-license=\"общественное достояние (произведение 1884 года)\"><figcaption><b>«Уголок заросшего сада. Сныть-трава»</b>, 1884<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-sosny-osveshchennye-solncem-1886.jpg\" width=\"1036\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Две высокие сосны на солнечной опушке, от стволов на траву ложатся длинные тени.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8409\" data-license=\"общественное достояние (произведение 1886 года)\"><figcaption><b>«Сосны, освещенные солнцем»</b>, 1886<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-duby-vecher-1887.jpg\" width=\"1400\" height=\"952\" loading=\"lazy\" decoding=\"async\" alt=\"Старые дубы с толстыми светлыми стволами на поляне, между ними видно небо.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10866\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>«Дубы. Вечер»</b>, 1887<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-elovyy-les-1892.jpg\" width=\"1045\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Высокие ели, внизу — лесной ручей, поваленная изгородь и пни.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/79583\" data-license=\"общественное достояние (произведение 1892 года)\"><figcaption><b>«Еловый лес»</b>, 1892<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-cvety-na-opushke-lesa-1892.jpg\" width=\"1400\" height=\"870\" loading=\"lazy\" decoding=\"async\" alt=\"Опушка лиственного леса, впереди трава с белыми цветами.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10875\" data-license=\"общественное достояние (произведение 1892 года)\"><figcaption><b>«Цветы на опушке леса»</b>, 1892–1893<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Рисунки к стихам Лермонтова, 1890</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-na-severe-dikom-1890.jpg\" width=\"1062\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Одинокая сосна под снегом на вершине скалы, вокруг ночное небо в тучах.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/11378\" data-license=\"общественное достояние (произведение 1890 года)\"><figcaption><b>«На севере диком...»</b>, 1890<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-sosna-1890.jpg\" width=\"1016\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Набросок на серо-голубой бумаге: заснеженная сосна на камнях, обведённая рамкой.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/9022\" data-license=\"общественное достояние (произведение 1890 года)\"><figcaption><b>«Сосна»</b>, 1890<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Вокруг картины</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-stado-pod-derevyami-1864.jpg\" width=\"1024\" height=\"681\" loading=\"lazy\" decoding=\"async\" alt=\"Пёстрые коровы и овцы отдыхают на траве под раскидистым деревом; справа вдали равнина и светлое небо.\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\" data-license=\"общественное достояние (произведение 1864 года)\"><figcaption><b>«Стадо под деревьями»</b>, 1864<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-konfety-mishka-kosolapyy.jpg\" width=\"700\" height=\"393\" loading=\"lazy\" decoding=\"async\" alt=\"Голубые обёртки конфет с медведями на поваленной сосне; на ярлыке — двуглавый орёл и надпись «Тво Эйнемъ Москва».\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Мишка косолапый»</b>, конец 1890-х<br><span>Конфеты фабрики «Эйнемъ», фото: Лаврус</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-obertka-mishka-kosolapyy.jpg\" width=\"845\" height=\"789\" loading=\"lazy\" decoding=\"async\" alt=\"Развёрнутый фантик в зелёно-жёлтую клетку: в середине медведица с медвежатами на сосне, по сторонам надписи «Мишка косолапый» и «Моссельпром Москва».\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Мишка косолапый»</b>, 1920-е<br><span>Обёртка конфеты Моссельпрома, фото: Лаврус</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-dom-mosselproma-1925.jpg\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"Чёрно-белая фотография многоэтажного дома, по всей стене — крупные надписи «Моссельпром», «Конфекты», «Шоколад», «Печенье»; внизу прохожие.\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\" data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Дом Моссельпрома»</b>, 1925<br><span>Фотография, Калашный переулок, Москва</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold)\
+    \ transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya\
+    \ .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya\
+    \ .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Иван Шишкин — листайте вправо</h2>\n    <p style=\"color:var(--muted);max-width:62ch\"\
+    >В первом ряду — картина и её маленький эскиз. Во втором — шесть картин Шишкина о лесе, поле и траве. В третьем — два рисунка к стихотворению Лермонтова. В четвёртом — что окружало «Утро в сосновом\
+    \ лесу»: ранние коровы Шишкина, конфеты, фантик и дом с рекламой. Все работы Шишкина хранятся в Третьяковской галерее.</p>\n    <h3>Картина и эскиз, 1889</h3>\n    <div class=\"gal-row\">\n      <figure\
+    \ class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-utro-v-sosnovom-lesu-1889.jpg\" width=\"1400\" height=\"917\" loading=\"lazy\" decoding=\"async\" alt=\"Утренний сосновый лес в тумане: на сломанной\
+    \ сосне играют медвежата, внизу у ствола сидит медведица; сверху сквозь кроны пробивается свет.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8390\" data-license=\"общественное достояние (произведение\
+    \ 1889 года)\"><figcaption><b>«Утро в сосновом лесу»</b>, 1889<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-utro-v-sosnovom-lesu-eskiz-1889.jpg\"\
+    \ width=\"1400\" height=\"943\" loading=\"lazy\" decoding=\"async\" alt=\"Небольшой эскиз: сосновый лес в тумане, поваленное дерево и тёмные фигурки медведицы с медвежатами у ствола.\" data-source=\"\
+    https://my.tretyakov.ru/app/masterpiece/79580\" data-license=\"общественное достояние (произведение 1889 года)\"><figcaption><b>«Утро в сосновом лесу. Эскиз»</b>, 1889<br><span>Государственная Третьяковская\
+    \ галерея</span></figcaption></figure>\n    </div>\n    <h3>Лес и поле Шишкина, 1878–1893</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-rozh-1878.jpg\"\
+    \ width=\"1400\" height=\"777\" loading=\"lazy\" decoding=\"async\" alt=\"Спелая рожь до горизонта, через поле вьётся дорога; среди колосьев стоят высокие одинокие сосны.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8401\"\
+    \ data-license=\"общественное достояние (произведение 1878 года)\"><figcaption><b>«Рожь»</b>, 1878<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"\
+    gal\"><img src=\"/muzei/iskusstvo/img/01-25-ugolok-zarosshego-sada-1884.jpg\" width=\"1083\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Густая сныть с белыми зонтиками цветов поднимается\
+    \ у бревенчатой стены сарая.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/34176\" data-license=\"общественное достояние (произведение 1884 года)\"><figcaption><b>«Уголок заросшего сада. Сныть-трава»</b>,\
+    \ 1884<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-sosny-osveshchennye-solncem-1886.jpg\" width=\"\
+    1036\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Две высокие сосны на солнечной опушке, от стволов на траву ложатся длинные тени.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/8409\"\
+    \ data-license=\"общественное достояние (произведение 1886 года)\"><figcaption><b>«Сосны, освещенные солнцем»</b>, 1886<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n\
+    \      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-duby-vecher-1887.jpg\" width=\"1400\" height=\"952\" loading=\"lazy\" decoding=\"async\" alt=\"Старые дубы с толстыми светлыми стволами\
+    \ на поляне, между ними видно небо.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10866\" data-license=\"общественное достояние (произведение 1887 года)\"><figcaption><b>«Дубы. Вечер»</b>,\
+    \ 1887<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-elovyy-les-1892.jpg\" width=\"1045\" height=\"1400\"\
+    \ loading=\"lazy\" decoding=\"async\" alt=\"Высокие ели, внизу — лесной ручей, поваленная изгородь и пни.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/79583\" data-license=\"общественное\
+    \ достояние (произведение 1892 года)\"><figcaption><b>«Еловый лес»</b>, 1892<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-cvety-na-opushke-lesa-1892.jpg\"\
+    \ width=\"1400\" height=\"870\" loading=\"lazy\" decoding=\"async\" alt=\"Опушка лиственного леса, впереди трава с белыми цветами.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/10875\" data-license=\"\
+    общественное достояние (произведение 1892 года)\"><figcaption><b>«Цветы на опушке леса»</b>, 1892–1893<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Рисунки\
+    \ к стихам Лермонтова, 1890</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-na-severe-dikom-1890.jpg\" width=\"1062\" height=\"1400\" loading=\"\
+    lazy\" decoding=\"async\" alt=\"Одинокая сосна под снегом на вершине скалы, вокруг ночное небо в тучах.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/11378\" data-license=\"общественное достояние\
+    \ (произведение 1890 года)\"><figcaption><b>«На севере диком...»</b>, 1890<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-sosna-1890.jpg\"\
+    \ width=\"1016\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Набросок на серо-голубой бумаге: заснеженная сосна на камнях, обведённая рамкой.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/9022\"\
+    \ data-license=\"общественное достояние (произведение 1890 года)\"><figcaption><b>«Сосна»</b>, 1890<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Вокруг\
+    \ картины</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-stado-pod-derevyami-1864.jpg\" width=\"1024\" height=\"681\" loading=\"lazy\" decoding=\"\
+    async\" alt=\"Пёстрые коровы и овцы отдыхают на траве под раскидистым деревом; справа вдали равнина и светлое небо.\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\"\
+    \ data-license=\"общественное достояние (произведение 1864 года)\"><figcaption><b>«Стадо под деревьями»</b>, 1864<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure\
+    \ class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-konfety-mishka-kosolapyy.jpg\" width=\"700\" height=\"393\" loading=\"lazy\" decoding=\"async\" alt=\"Голубые обёртки конфет с медведями на поваленной\
+    \ сосне; на ярлыке — двуглавый орёл и надпись «Тво Эйнемъ Москва».\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\" data-license=\"цитирование\
+    \ в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Мишка косолапый»</b>, конец 1890-х<br><span>Конфеты фабрики «Эйнемъ», фото: Лаврус</span></figcaption></figure>\n\
+    \      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-obertka-mishka-kosolapyy.jpg\" width=\"845\" height=\"789\" loading=\"lazy\" decoding=\"async\" alt=\"Развёрнутый фантик в зелёно-жёлтую\
+    \ клетку: в середине медведица с медвежатами на сосне, по сторонам надписи «Мишка косолапый» и «Моссельпром Москва».\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\"\
+    \ data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Мишка косолапый»</b>, 1920-е<br><span>Обёртка конфеты Моссельпрома, фото:\
+    \ Лаврус</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-25-dom-mosselproma-1925.jpg\" width=\"600\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"\
+    Чёрно-белая фотография многоэтажного дома, по всей стене — крупные надписи «Моссельпром», «Конфекты», «Шоколад», «Печенье»; внизу прохожие.\" data-source=\"https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/\"\
+    \ data-license=\"цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)\"><figcaption><b>«Дом Моссельпрома»</b>, 1925<br><span>Фотография, Калашный переулок, Москва</span></figcaption></figure>\n\
+    \    </div>\n  </div>\n</section>"
 - posle: fakty
-  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n.sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"kicker\">Игра дня</div>\n    <h2>Кто это сделал</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">У картины три главных участника: пейзажист, художник медведей и покупатель. Для каждого дела решите, чьё оно: Шишкина, Савицкого или Третьякова. Ошибка — новая попытка; все восемь верно — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы: Шишкин — написал сосновый лес, нарисовал медведей на своём эскизе, учился писать коров в Цюрихе; Савицкий — затеял картину с медведями, получил четверть денег, стал крёстным младшего сына Шишкина; Третьяков — заплатил 4 тысячи рублей, купил картину, когда на ней стояла одна подпись.</p></noscript>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"igra-dnya\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px\
+    \ solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n\
+    .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"\
+    kicker\">Игра дня</div>\n    <h2>Кто это сделал</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">У картины три главных участника: пейзажист, художник медведей и покупатель. Для каждого дела\
+    \ решите, чьё оно: Шишкина, Савицкого или Третьякова. Ошибка — новая попытка; все восемь верно — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort-igra\"></div>\n    <p id=\"gres-igra\" style=\"display:none;margin-top:12px\"\
+    ></p>\n    <noscript><p>Ответы: Шишкин — написал сосновый лес, нарисовал медведей на своём эскизе, учился писать коров в Цюрихе; Савицкий — затеял картину с медведями, получил четверть денег, стал крёстным\
+    \ младшего сына Шишкина; Третьяков — заплатил 4 тысячи рублей, купил картину, когда на ней стояла одна подпись.</p></noscript>\n  </div>\n</section>"
 - posle: fakty
-  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Эскиз и картина: сравните размеры</h2><p>В каталоге Третьяковской галереи у картины стоит строка: холст, масло, 139 × 213 см, инв. 841. У эскиза — 28,3 × 40,1 см, инв. 10342. Каждая сторона картины примерно в пять раз длиннее, а площадь — примерно в двадцать шесть раз больше. Эскиз умещается на столе, картина — больше двух метров в ширину. Сравнить их можно в галерее художника выше.</p></div></section>'
+  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Эскиз и картина: сравните размеры</h2><p>В каталоге Третьяковской галереи у картины стоит строка: холст,
+    масло, 139 × 213 см, инв. 841. У эскиза — 28,3 × 40,1 см, инв. 10342. Каждая сторона картины примерно в пять раз длиннее, а площадь — примерно в двадцать шесть раз больше. Эскиз умещается на столе,
+    картина — больше двух метров в ширину. Сравнить их можно в галерее художника выше.</p></div></section>'
+- posle: fakty
+  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px\
+    \ solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n\
+    .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n#chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}\n#chat .chip{background:none;border:1px\
+    \ solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}\n#chat .chip:hover{border-color:var(--gold);color:var(--gold)}\n\
+    #chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}\n#chatlog .u{color:var(--gold);margin-top:10px}\n\
+    #chatlog .a{margin-top:4px}\n#chatrow{display:flex;gap:8px;margin-top:10px}\n#chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}\n\
+    #chatgo{background:var(--gold);border:none;color:#000;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Путь\
+    \ картины</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Расставьте по порядку путь картины — от острова на Селигере до зала Третьяковской галереи. Нажимайте шаги от первого к последнему.</p>\n\
+    \    <div class=\"sort\" id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>\n"
+- posle: result
+  html: "<section class=\"block\" id=\"chat\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Вопросы художнику</div>\n    <h2>Спросите Шишкина</h2>\n    <div id=\"chatlog\"><div class=\"a\">— Я Иван\
+    \ Шишкин, пейзажист, автор «Утра в сосновом лесу». Ответы собраны из материалов Третьяковской галереи, журнала «Лаврус», журнала «Фома» и Радио ВЕРА.</div></div>\n    <div class=\"chips\">\n      <button\
+    \ class=\"chip\">Где вы нашли этот лес?</button>\n      <button class=\"chip\">Кто написал медведей?</button>\n      <button class=\"chip\">Сколько заплатил Третьяков?</button>\n      <button class=\"\
+    chip\">Почему на картине две подписи?</button>\n      <button class=\"chip\">Вы умели рисовать зверей?</button>\n    </div>\n    <div id=\"chatrow\"><input id=\"chatin\" placeholder=\"Ваш вопрос художнику…\"\
+    ><button id=\"chatgo\" aria-label=\"Спросить\">→</button></div>\n  </div>\n</section>\n"
 quiz:
   kicker: Проверь себя
   h2: Четыре вопроса зала
@@ -660,8 +766,187 @@ kalendar:
   h2: Выбери любой день
   intro: К каждому дню года — событие русской живописи. Нажми на число — увидишь, чему посвящён день.
 figures:
-- *id001
-- *id002
+- src: /muzei/iskusstvo/img/01-25-utro-v-sosnovom-lesu-eskiz-1889.jpg
+  alt: 'Небольшой эскиз: сосновый лес в тумане, поваленное дерево и тёмные фигурки медведицы с медвежатами у ствола.'
+  data_source: https://my.tretyakov.ru/app/masterpiece/79580
+  license: общественное достояние (произведение 1889 года)
+  podpis: Иван Шишкин, «Утро в сосновом лесу. Эскиз одноименной картины», 1889. Холст, масло, 28,3 × 40,1 см. Государственная Третьяковская галерея, инв. 10342.
+  credit: 'Иван Шишкин. «Утро в сосновом лесу. Эскиз одноименной картины», 1889. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (произведение 1889 года).'
+  width: 1400
+  height: 943
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1889'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Утро в сосновом лесу. Эскиз одноименной картины»
+  nomer_snimka: net
+  nomer_predmeta: инв. 10342
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1898
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/79580
+    avtor: Иван Шишкин
+    god_sozdaniya: '1889'
+    anonim: false
+    otkuda: Третьяковская галерея · «Утро в сосновом лесу. Эскиз одноименной картины»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/79580
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-25-obertka-mishka-kosolapyy.jpg
+  alt: 'Развёрнутый фантик в зелёно-жёлтую клетку: в середине медведица с медвежатами на сосне, по сторонам надписи «Мишка косолапый» и «Моссельпром Москва».'
+  data_source: https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/
+  license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
+  podpis: Обёртка конфеты «Мишка косолапый» со строчкой Владимира Маяковского «Если хочешь кушать “Мишку”, заведи себе сберкнижку». 1920-е годы.
+  credit: 'Обёртка конфеты «Мишка косолапый», 1920-е годы. Хранится: изображение из публикации Лавруса, Третьяковская галерея. Права: цитирование (ст. 1274 ГК РФ).'
+  width: 845
+  height: 789
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: 1920-е годы
+  podpis_gde: net
+  podpis_chto: Обёртка конфеты «Мишка косолапый»
+  nomer_snimka: net
+  nomer_predmeta: net
+  vid: predmet
+  prava:
+    god_smerti_avtora: net
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/
+    avtor: автор не указан
+    god_sozdaniya: 1920-е
+    anonim: true
+    pervaya_publikaciya: 1920-е
+    otkuda: Лаврус, Третьяковская галерея · «История одной картины «Утро в сосновом лесу»»
+    baza: sajt-organizacii
+  podlinnik:
+    gde: net
+    otkuda: https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/
+  hranitel: net
+- src: /muzei/iskusstvo/img/01-25-rozh-1878.jpg
+  alt: Спелая рожь до горизонта, через поле вьётся дорога; среди колосьев стоят высокие одинокие сосны.
+  data_source: https://my.tretyakov.ru/app/masterpiece/8401
+  license: общественное достояние (автор умер в 1898 году)
+  podpis: 'Ещё одна работа Шишкина: «Рожь», 1878. Государственная Третьяковская галерея'
+  credit: 'Иван Шишкин. «Рожь», 1878. Холст, масло, 107,5 × 188 см. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1898 году).'
+  width: 1400
+  height: 777
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1878'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Рожь»
+  nomer_snimka: net
+  nomer_predmeta: инв. 837
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1898
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/8401
+    avtor: Иван Шишкин
+    god_sozdaniya: '1878'
+    anonim: false
+    otkuda: Третьяковская галерея · «Рожь»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/8401
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-25-sosny-osveshchennye-solncem-1886.jpg
+  alt: Две высокие сосны на солнечной опушке, от стволов на траву ложатся длинные тени.
+  data_source: https://my.tretyakov.ru/app/masterpiece/8409
+  license: общественное достояние (автор умер в 1898 году)
+  podpis: 'Ещё одна работа Шишкина: «Сосны, освещенные солнцем», 1886. Государственная Третьяковская галерея'
+  credit: 'Иван Шишкин. «Сосны, освещенные солнцем», 1886. Холст, масло, 98,3 × 71,2 см. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1898 году).'
+  width: 1036
+  height: 1400
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1886'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Сосны, освещенные солнцем»
+  nomer_snimka: net
+  nomer_predmeta: инв. 840
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1898
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/8409
+    avtor: Иван Шишкин
+    god_sozdaniya: '1886'
+    anonim: false
+    otkuda: Третьяковская галерея · «Сосны, освещенные солнцем»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/8409
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-25-duby-vecher-1887.jpg
+  alt: Старые дубы с толстыми светлыми стволами на поляне, между ними видно небо.
+  data_source: https://my.tretyakov.ru/app/masterpiece/10866
+  license: общественное достояние (автор умер в 1898 году)
+  podpis: 'Ещё одна работа Шишкина: «Дубы. Вечер», 1887. Государственная Третьяковская галерея'
+  credit: 'Иван Шишкин. «Дубы. Вечер», 1887. Холст на картоне, масло, 44,5 × 63,5 см. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1898 году).'
+  width: 1400
+  height: 952
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1887'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Дубы. Вечер»
+  nomer_snimka: net
+  nomer_predmeta: инв. 11213
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1898
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/10866
+    avtor: Иван Шишкин
+    god_sozdaniya: '1887'
+    anonim: false
+    otkuda: Третьяковская галерея · «Дубы. Вечер»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/10866
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-25-elovyy-les-1892.jpg
+  alt: Высокие ели, внизу — лесной ручей, поваленная изгородь и пни.
+  data_source: https://my.tretyakov.ru/app/masterpiece/79583
+  license: общественное достояние (автор умер в 1898 году)
+  podpis: 'Ещё одна работа Шишкина: «Еловый лес», 1892. Государственная Третьяковская галерея'
+  credit: 'Иван Шишкин. «Еловый лес», 1892. Холст, масло, 84,5 × 64 см. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1898 году).'
+  width: 1045
+  height: 1400
+  glavnoe_na_kartinke: net
+  svyashchennoe: false
+  podpis_kogda: '1892'
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_chto: «Еловый лес»
+  nomer_snimka: net
+  nomer_predmeta: Ж-670
+  vid: kartina
+  prava:
+    god_smerti_avtora: 1898
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/79583
+    avtor: Иван Шишкин
+    god_sozdaniya: '1892'
+    anonim: false
+    otkuda: Третьяковская галерея · «Еловый лес»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/79583
+  hranitel: Государственная Третьяковская галерея
 sources:
 - href: https://lavrus.tretyakov.ru/publications/istoriya-odnoy-kartiny-utro-v-sosnovom-lesu-/
   title: Лаврус, Третьяковская галерея · «История одной картины «Утро в сосновом лесу»»
@@ -777,5 +1062,53 @@ audioguide:
   - '«В народе конфету прозвали «Три медведя», и так же стали звать картину. Хотя медведей на холсте четыре: медведица и три медвежонка. До встречи в зале.»'
   note: Озвучено синтезом речи — временно, до записи голосом автора музея.
 skripty:
-- js: "(function(){\n  var dela=[[\"Написал сосновый лес\",0],[\"Затеял картину с медведями\",1],[\"Заплатил за картину 4 тысячи рублей\",2],[\"Нарисовал медведей на своём эскизе\",0],[\"Получил четверть денег за картину\",1],[\"Купил картину, когда на ней стояла одна подпись\",2],[\"Учился писать коров в Цюрихе\",0],[\"Стал крёстным младшего сына Шишкина\",1]];\n  var kto=[\"Шишкин\",\"Савицкий\",\"Третьяков\"];\n  var box=document.getElementById(\"sort\"),res=document.getElementById(\"gres-put\");\n  if(!box)return;\n  var i=0,oshibki=0;\n  function show(){\n    box.innerHTML=\"\";\n    if(i>=dela.length){\n      res.style.display=\"block\";\n      res.textContent=oshibki?\"Все восемь дел разобраны. Ошибок по дороге: \"+oshibki+\". Подробнее — в фактах 4, 8, 10, 11 и 15.\":\"Все восемь дел — с первой попытки. +10 баллов. Подробнее — в фактах 4, 8, 10, 11 и 15.\";\n      if(!oshibki&&window.rcBall)try{window.rcBall(10,\"game\")}catch(e){}\n      return;\n    }\n    var p=document.createElement(\"p\");p.className=\"karta\";p.innerHTML='<span class=\"n\">'+(i+1)+' из 8</span> '+dela[i][0];box.appendChild(p);\n    kto.forEach(function(g,j){\n      var b=document.createElement(\"button\");b.type=\"button\";b.className=\"step\";b.textContent=g;\n      b.addEventListener(\"click\",function(){\n        if(j===dela[i][1]){b.classList.add(\"done\");i++;setTimeout(show,400);}\n        else{oshibki++;b.classList.add(\"wrong\");setTimeout(function(){b.classList.remove(\"wrong\")},700);}\n      });\n      box.appendChild(b);\n    });\n  }\n  show();\n})();"
+- js: "(function(){\n  var dela=[[\"Написал сосновый лес\",0],[\"Затеял картину с медведями\",1],[\"Заплатил за картину 4 тысячи рублей\",2],[\"Нарисовал медведей на своём эскизе\",0],[\"Получил четверть\
+    \ денег за картину\",1],[\"Купил картину, когда на ней стояла одна подпись\",2],[\"Учился писать коров в Цюрихе\",0],[\"Стал крёстным младшего сына Шишкина\",1]];\n  var kto=[\"Шишкин\",\"Савицкий\"\
+    ,\"Третьяков\"];\n  var box=document.getElementById(\"sort-igra\"),res=document.getElementById(\"gres-igra\");\n  if(!box)return;\n  var i=0,oshibki=0;\n  function show(){\n    box.innerHTML=\"\";\n\
+    \    if(i>=dela.length){\n      res.style.display=\"block\";\n      res.textContent=oshibki?\"Все восемь дел разобраны. Ошибок по дороге: \"+oshibki+\". Подробнее — в фактах 4, 8, 10, 11 и 15.\":\"\
+    Все восемь дел — с первой попытки. +10 баллов. Подробнее — в фактах 4, 8, 10, 11 и 15.\";\n      if(!oshibki&&window.rcBall)try{window.rcBall(10,\"game\")}catch(e){}\n      return;\n    }\n    var p=document.createElement(\"\
+    p\");p.className=\"karta\";p.innerHTML='<span class=\"n\">'+(i+1)+' из 8</span> '+dela[i][0];box.appendChild(p);\n    kto.forEach(function(g,j){\n      var b=document.createElement(\"button\");b.type=\"\
+    button\";b.className=\"step\";b.textContent=g;\n      b.addEventListener(\"click\",function(){\n        if(j===dela[i][1]){b.classList.add(\"done\");i++;setTimeout(show,400);}\n        else{oshibki++;b.classList.add(\"\
+    wrong\");setTimeout(function(){b.classList.remove(\"wrong\")},700);}\n      });\n      box.appendChild(b);\n    });\n  }\n  show();\n})();"
+- js: "(function(){\nvar steps=[\"1889 · Шишкин пишет заповедный лес острова Городомля на озере Селигер\", \"1889 · Савицкий пишет на холсте медведицу с медвежатами\", \"1889 · картина выставлена на 17-й\
+    \ выставке передвижников под именем одного Шишкина\", \"1889 · Павел Третьяков покупает картину с выставки за 4 тысячи рублей, четверть получает Савицкий\", \"1889 · картину доставляют в галерею, Третьяков\
+    \ смывает скипидаром подпись Савицкого\", \"1892 · Третьяков передаёт своё собрание в дар Москве\", \"2026 · Третьяковская галерея выдаёт картину Русскому музею на выставку «Иван Шишкин. Русский лес»\"\
+    ];\nvar order=steps.map(function(_,i){return i;}),shuf=order.slice(),next=0,done=false;\nvar gres=document.getElementById('gres-put');\nfunction buildSort(){\n  shuf=order.slice().sort(function(){return\
+    \ Math.random()-.5;});\n  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n\
+    }\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n\
+    \    next++;\n    if(next===steps.length){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> Картина, купленная Третьяковым у автора в 1889 году,\
+    \ хранится в Третьяковской галерее под инвентарным номером 841.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не\
+    \ тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();\n"
+- js: '(function(){
+
+    var kb=[{"k": ["где", "лес", "наш", "селигер", "остров", "городомл", "место"], "a": "На острове Городомля на озере Селигер в Тверской губернии. Я побывал там в 1889 году, и меня поразила нетронутая
+    природа. На картине — заповедный лес этого острова."}, {"k": ["медвед", "мишк", "савицк", "зверей написал", "кто написал"], "a": "Медведицу с медвежатами написал мой товарищ Константин Савицкий, а лесной
+    пейзаж — я. 4 марта 1889 года он писал родным жены: «Затеял я как-то картину с медведями в лесу… И. И. Ш-н и взял на себя исполнение пейзажа»."}, {"k": ["сколько", "заплат", "цен", "руб", "деньг", "купил",
+    "третьяков"], "a": "Павел Третьяков купил картину с выставки за 4 тысячи рублей — крупную сумму для пейзажа. Четвёртую часть, тысячу рублей, получил Савицкий."}, {"k": ["подпис", "две", "скипидар",
+    "стер"], "a": "Внизу слева стоит моя подпись «И. Шишкинъ 1889», а под ней — «К. Савицкiй», перекрытая мазком. Николай Мудрогель вспоминал, что Третьяков удивился второй подписи и смыл её французским
+    скипидаром."}, {"k": ["зверей", "животн", "умели", "коров", "рисовать", "учил"], "a": "Умел. В 1864 году в Цюрихе я копировал коров в мастерской швейцарского живописца Коллера и писал родным: «Ну, брат,
+    я теперь только узнал кузькину-то знать, каково писать коров». В Третьяковской галерее есть моё «Стадо под деревьями» 1864 года и эскиз этой картины, где медведи уже нарисованы."}, {"k": ["эскиз", "набросок",
+    "карандаш"], "a": "Масляный эскиз «Утра в сосновом лесу» 1889 года хранится в Третьяковской галерее, инв. 10342. Медведица с медвежатами на нём уже есть. Сохранилось и много моих карандашных эскизов
+    к этой картине."}, {"k": ["конфет", "фантик", "эйнем", "обертк", "обёртк"], "a": "В конце 1890-х годов картину выбрали для обёртки конфет «Мишка косолапый» московской фабрики «Эйнемъ». Обёртку нарисовал
+    художник Мануил Андреев."}, {"k": ["назыв", "название", "три медвед", "медвежье семейство"], "a": "Когда Третьяков покупал картину в 1889 году, она называлась «Медвежье семейство в лесу». В народе её
+    зовут «Три медведя», хотя медведей на ней четыре: медведица и три медвежонка."}, {"k": ["родил", "елабуг", "детств", "откуда вы", "умер", "смерт"], "a": "Я родился 25 января 1832 года в Елабуге. Умер
+    в Петербурге 20 марта 1898 года, работая за мольбертом над новой картиной."}];
+
+    var log=document.getElementById(''chatlog'');
+
+    var chips=[].slice.call(document.querySelectorAll(''#chat .chips .chip''));
+
+    function ask(q){var d=document.createElement(''div'');d.className=''u'';d.textContent=''— ''+q;log.appendChild(d);var ql=q.toLowerCase().replace(/ё/g,''е''),best=-1,top=0;kb.forEach(function(e,i){var
+    s=0;e.k.forEach(function(k){if(ql.indexOf(k.replace(/ё/g,''е''))>=0)s+=k.length;});if(s>top){top=s;best=i;}});var a=document.createElement(''div'');a.className=''a'';if(best>=0){a.textContent=''— ''+kb[best].a;log.appendChild(a);}else{a.textContent=''—
+    На такой вопрос ответа в документах нет. Выберите один из этих:'';log.appendChild(a);var w=document.createElement(''div'');w.className=''chips'';chips.forEach(function(c){var b=document.createElement(''button'');b.className=''chip'';b.textContent=c.textContent;b.addEventListener(''click'',function(){ask(c.textContent);});w.appendChild(b);});log.appendChild(w);}log.scrollTop=log.scrollHeight;}
+
+    chips.forEach(function(c){c.addEventListener(''click'',function(){ask(c.textContent);});});
+
+    document.getElementById(''chatgo'').addEventListener(''click'',function(){var v=document.getElementById(''chatin'').value.trim();if(v){ask(v);document.getElementById(''chatin'').value='''';}});
+
+    document.getElementById(''chatin'').addEventListener(''keydown'',function(e){if(e.key===''Enter''){document.getElementById(''chatgo'').click();}});
+
+    })();
+
+    '
 proof: {}
