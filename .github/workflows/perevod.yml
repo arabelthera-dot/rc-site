@@ -350,15 +350,8 @@ jobs:
           # клон частичный: ушёл main — push без переговоров шлёт всё дерево, HTTP 500 (Р820, как в rolik-na-sait.yml)
           git config push.negotiate true
           VETKA="avto/perevod-${GITHUB_SHA::8}-$(printf %s "$FAYLY" | sha1sum | cut -c1-8)"
-          # Перевод идёт часами, main за это время меняет .github/workflows/: ветка от старого коммита прогона «правит» их
-          # обратно, и GitHub отказывает ключу без права workflows (47802677517, 07.12: 10 групп за 5 ч пропали). Ветка — от свежего main.
-          if [ "$GITHUB_REF_NAME" = main ]; then
-            git fetch -q --depth=1 origin main
-            git switch -q -C "$VETKA" FETCH_HEAD
-          else
-            git switch -q -C "$VETKA"
-          fi
-          # у каждого языка свой файл (src/lib/perevod-papki.mjs): группы не пересекаются, ru/ у всех одинаковый
+          # у каждого языка свой файл (src/lib/perevod-papki.mjs): группы не пересекаются, ru/ у всех одинаковый.
+          # Файлы групп сделаны от коммита прогона (GITHUB_SHA, его и выдал checkout) — кладём их сюда же, а не на свежий main
           vyvod=""
           for a in sobrano/*/; do
             [ -d "$a/src/data" ] && cp -r "$a/src/data/." src/data/
@@ -366,6 +359,27 @@ jobs:
           done
           git add --sparse src/data/perevod/ src/data/perevod-pamyat/ src/data/igry/stroki/ src/data/stroki/
           git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
+          # Перевод идёт часами, main за это время меняет .github/workflows/: ветка от старого коммита прогона «правит» их
+          # обратно, и GitHub отказывает ключу без права workflows (47802677517, 07.12: 10 групп за 5 ч пропали). Ветка — от свежего main.
+          # На него переносим не файлы, а изменения прогона — трёхсторонним слиянием (git apply --3way): файлы, сделанные от старого
+          # коммита, поверх main молча откатывали то, что main успел слить (08.12: #2430 вернул 305 из 307 файлов #2424 к виду до неё).
+          # Прогон и main правили одни строки файла — остаётся слитое в main (git checkout --ours), файл — в сводку; нужен ещё
+          # перевод — его снова возьмёт долг (scripts/perevod-dolg.mjs). Не применилось иначе — красный прогон, заявки нет.
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            git diff --cached --binary > "$RUNNER_TEMP/perevod.diff"
+            git reset -q --hard
+            git fetch -q --depth=1 origin main
+            git switch -q -C "$VETKA" FETCH_HEAD
+            if ! git apply --3way "$RUNNER_TEMP/perevod.diff"; then
+              stolk=$(git diff --name-only --diff-filter=U)
+              [ -n "$stolk" ] || { echo "::error::изменения прогона не легли на свежий main — заявку не открываю"; exit 1; }
+              for f in $stolk; do git checkout -q --ours -- "$f" && git add --sparse "$f"; done
+              { echo "- прогон и main правили одни файлы — оставлено слитое в main:"; printf '  - %s\n' $stolk; } | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
+          else
+            git switch -q -C "$VETKA"
+          fi
           # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
           # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
           ocenka=""
