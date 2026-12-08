@@ -99,7 +99,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read  # дни в открытых заявках перевода — не брать второй раз (О2)
-      actions: read  # облачные задания других прогонов перевода — потолок мест (scripts/perevod-potolok.mjs)
+      actions: write  # облачные задания других прогонов перевода — потолок мест (scripts/perevod-potolok.mjs); толчок догону
     outputs:
       fayly: ${{ steps.plan.outputs.fayly }}
       gruppy: ${{ steps.plan.outputs.gruppy }}
@@ -195,6 +195,18 @@ jobs:
           # Откат — удалить строку SVOI_N=… ниже.
           # Как в мире — дробление пакетной работы по матрице: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
           # Откат — переменную очистить (снова 4).
+          # Слиянию мест меньше 5 — в долг (О2 п.4, 08.12.2026): max-parallel задаётся здесь один раз и не растёт, прогоны с 1 местом
+          # шли 11 групп подряд по 2+ ч (48063254885 … 48085402688). Карточки берёт догон (перевод устарел / нет на языке), ему —
+          # толчок. Как в мире — допуск задания только при свободной квоте целиком (Kueue: https://kueue.sigs.k8s.io/docs/overview/).
+          # Откат — удалить этот if.
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$DOLG" != true ] && [ "$STROKI" != true ]; then
+            M=$(node scripts/perevod-potolok.mjs 5 false)
+            if [ "$M" -lt 5 ]; then
+              echo "Облачных мест $M из 5 — в долг (подберёт догон): $FAYLY" | tee -a "$GITHUB_STEP_SUMMARY"
+              gh workflow run perevod.yml -R "$GITHUB_REPOSITORY" --ref main -f dolg=true || echo "::warning::догон не запущен — подберёт расписание"
+              echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           SVOI_N=$(( ${SVOI_N:-0} > 0 ? 1 : 0 ))
           export SVOI_N GRUPPA=4; [ "$DOLG" = true ] && GRUPPA=$(node -e "console.log(Math.min(4,Math.max(2,parseInt(process.env.GRUPPA_DOLG,10)||4)))")
           echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];const r=+process.env.GRUPPA;for(let i=0;i<k.length;i+=r)g.push(k.slice(i,i+r).join(','));const n=Math.min(g.length,Math.max(0,parseInt(process.env.SVOI_N,10)||0));console.log(JSON.stringify(n?g.slice(-n).concat(g.slice(0,-n)):g))")" >> "$GITHUB_OUTPUT"
