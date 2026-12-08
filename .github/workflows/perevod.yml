@@ -131,10 +131,14 @@ jobs:
       - id: plan
         run: |
           if [ "$DOLG" = true ]; then
-            # дни, чей перевод уже в открытой заявке avto/perevod-…: файл ru/<музей>-<ММ-ДД>.json в её списке
-            KROME=$(gh pr list --state open --limit 100 --json headRefName,files \
-              -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .files[].path' \
-              | sed -n 's#^src/data/perevod/ru/\(.*\)\.json$#\1#p' | tr '\n' ' ')
+            # дни, чей перевод уже в открытой заявке avto/perevod-…: файл <код>/<музей>-<ММ-ДД>.json любого языка в её списке.
+            # О2 п.4, 08.12: брался только ru/…, а догон русский файл не меняет (в #2435 из 100 файлов ru — 0), и --json files
+            # отдаёт не больше 100 файлов — KROME был пуст, прогон цепочки 48002791462 80 мин переводил дни из #2435 заново (итог #2440 — 1 файл).
+            # Полный список файлов — REST с постраничной выдачей (https://docs.github.com/en/rest/pulls/pulls#list-pull-requests-files).
+            KROME=$(gh pr list --state open --limit 100 --json number,headRefName \
+              -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .number' \
+              | while read -r n; do gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$n/files" -q '.[].filename'; done \
+              | sed -n 's#^src/data/perevod/[^/]*/\([^/]*-[0-9][0-9]-[0-9][0-9]\)\.json$#\1#p' | sort -u | tr '\n' ' ')
             FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
             # сколько карточек долга останется после этого прогона — sdat запускает следующий прогон (цепочка, О2)
             echo "ostatok=$(( $(node scripts/perevod-dolg.mjs --krome="$KROME" | wc -w) - $(echo $FAYLY | wc -w) ))" >> "$GITHUB_OUTPUT"
