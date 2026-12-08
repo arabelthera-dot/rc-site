@@ -122,6 +122,18 @@ function polosaMuzeya(html, base, slug, rel) {
   return bad;
 }
 
+// Область <main> (WCAG 1.3.1, Lighthouse landmark-one-main; Б10, 20.10): всё от <body> до подвала страницы (последний
+// <footer> верхнего уровня). Одна для русских дней (конвейер) и переводов (polosaVezde): правило полосы
+// body:has(>nav.rc-sitebar)>header.top (rc-sitebar.css) прячет шапку — прямого ребёнка <body>; без <main> у переводов
+// шапка с названием музея, слоганом и переключателем языка пропадала на всех 40 языках (r1143-p4, 08.12.2026).
+function oblastMain(html) {
+  if (/<main\b|role=["']main["']/i.test(html)) return html;
+  const b = html.match(/<body\b[^>]*>/i), f = html.search(/\n<footer\b(?![\s\S]*\n<footer\b)/i);
+  if (!b || f <= b.index) return html;
+  const a = b.index + b[0].length;
+  return `${html.slice(0, a)}\n<main>${html.slice(a, f)}\n</main>${html.slice(f)}`;
+}
+
 // Переводы дней (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — [файл, адрес] из сборки.
 function perevodyDney(root) {
   const vse = [];
@@ -172,7 +184,7 @@ export function polosaVezde(root, base) {
     const per = perevody.get(f), estPolosa = /<nav class="rc-sitebar"/.test(html);
     if (!estPolosa && per) {
       const title = stroka(per.code, `muzeyImya-${per.slug}`) || MUSEUMS[per.slug] || per.slug;
-      html = html.replace(/<\/head>/i, `${sitebarAssets(base)}\n</head>`)
+      html = oblastMain(html).replace(/<\/head>/i, `${sitebarAssets(base)}\n</head>`)
         .replace(/<body([^>]*)>/i, (b) => `${b}\n${sitebarHtml({ base, slug: per.slug, title, here: whenOfKey(per.key, per.code), code: per.code })}`);
       fs.writeFileSync(f, html);
       nPer++;
@@ -186,6 +198,9 @@ export function polosaVezde(root, base) {
     const name = path.relative(root, f);
     const muzei = /^muzei\/([^/]+)\/((?:calendar\/|den\/[^/]+\/)?)index\.html$/.exec(name.split(path.sep).join('/'));
     if (muzei && MUSEUMS[muzei[1]]) badMuzei.push(...polosaMuzeya(html, base, muzei[1], muzei[2]));
+    // Шапка дня перевода — внутри <main>, иначе её прячет правило полосы (r1143-p4): машина ловит, а не снимок телефона.
+    if (per && /<header class="top"/.test(html) && !(html.search(/<main\b/) >= 0 && html.search(/<main\b/) < html.search(/<header class="top"/)))
+      bad.push(`${name} — шапка дня (header.top) вне <main>: правило полосы её прячет`);
     if (PEREADRESACIYA.test(html) || !/<body[^>]*>/i.test(html)) continue;
     const bar = /<nav class="rc-sitebar"[^>]*>[\s\S]*?<\/nav>/.exec(html)?.[0];
     if (!bar) bad.push(`${name} — нет верхней полосы`);
@@ -786,10 +801,7 @@ export default function fullPages() {
               .replace(/<\/head>/i, `<meta name="author" content="${REDAKCIYA}" />\n<link rel="license" href="${LICENZIYA}" />\n<style data-rc-podval>${PODVAL_CSS}\n${POLNYY_DEN_CSS}</style>\n</head>`);
             // Область <main> (WCAG 1.3.1, Lighthouse landmark-one-main; Б10, 20.10): у 61 полной страницы её нет —
             // всё от <body> до подвала страницы (последний <footer> верхнего уровня). Полоса и кнопка «глаз» встают позже — снаружи.
-            if (!/<main\b|role=["']main["']/i.test(html)) {
-              const b = html.match(/<body\b[^>]*>/i), f = html.search(/\n<footer\b(?![\s\S]*\n<footer\b)/i);
-              if (b && f > b.index) { const a = b.index + b[0].length; html = `${html.slice(0, a)}\n<main>${html.slice(a, f)}\n</main>${html.slice(f)}`; }
-            }
+            html = oblastMain(html);
             {
               // Общий подвал дня (А2+Б6, Р84) — из шаблона src/lib/podval-dnya.mjs, тот же, что у карточки дня.
               const zag = decode(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1]?.replace(/<[^>]+>/g, '').trim() || key);
