@@ -26,20 +26,49 @@ export function kalendarCss() {
   return (css = vm.runInNewContext(m[1]));
 }
 
-// key — день страницы (ММ-ДД): открыт его месяц, выбран он сам — как MUSEUM_CALENDAR_INITIAL у движка.
-// put(k, href) — адрес дня k (Р1021: на переводной странице — тот же язык, если день на него переведён).
-// code — язык страницы (r1146, п.35): подписи — из словаря языка (src/data/stroki/<код>.json), название и хук дня —
-// из его перевода; дня без перевода — только дата на языке страницы. Русский вывод — как прежде.
-export function kalendarMesyac(slug, key, base, put = (k, href) => href, code = poUmolchaniyu) {
-  const s = (k) => stroka(code, k), ru = code === poUmolchaniyu;
+// Записи календаря музея на языке code (r1146): у дня с переводом — его название и хук, без перевода — дата на языке.
+export function kalendarYazyka(slug, code, base) {
+  const s = (k) => stroka(code, k);
   const { cal: calRu } = kalendarMuzeya(slug, zapisiMuzeya(slug), base);
-  const cal = ru ? calRu : Object.fromEntries(Object.entries(calRu).map(([k, it]) => {
+  const cal = code === poUmolchaniyu ? calRu : Object.fromEntries(Object.entries(calRu).map(([k, it]) => {
     if (!/^\d\d-\d\d$/.test(k)) return [k, it];
     const p = perevodDnya(slug, k, code);
     // год словами («1770-е», «начало XV века») — русский, на другом языке не выводится; цифрами остаётся
     const y = /[а-яё]/i.test(String(it.y ?? '')) ? undefined : it.y;
     return [k, { ...it, t: p?.['lead.h1'] ?? whenOfKey(k, code), y, d: p?.['lead.hook'] ?? '', link: s('kalOtkrytStranicu') }]; }));
-  const mon = s('mesyacy').map((m) => m.charAt(0).toLocaleUpperCase() + m.slice(1));
+  return { cal };
+}
+
+// Подписи движка public/assets/museum-calendar-month.js на языке code (r1148, п.35): window.MUSEUM_CALENDAR_STROKI.
+// Без них движок при листании месяцев рисовал по-русски («Февраль», «занято 3 дня из 28») на любой языковой странице.
+const zaglavnaya = (m) => m.charAt(0).toLocaleUpperCase() + m.slice(1);
+export function strokiKalendarya(code) {
+  const s = (k) => stroka(code, k);
+  return { lang: code, mon: s('mesyacy').map(zaglavnaya), monR: s('mesyacyR'), segodnya: s('segodnyaMal'),
+    gotovitsya: s('zapisGotovitsya'), otkryt: `${s('otkryt')} →`, zanyato: s('kalZanyato'), dneyNet: s('kalDneyNet'),
+    dney: s('dneyFormy'), pred: s('kalPredMesyac'), sled: s('kalSledMesyac'), net: s('kalZapisiNet'),
+    pusto: s('kalNapolnyaetsya'), blizh: `${s('blizhayshayaZapis')} →` };
+}
+
+// Файл данных движку для языковой страницы дня: записи на языке, адрес дня — put(k, href) (тот же язык, если день
+// переведён), подписи — strokiKalendarya. Русской странице — прежний kalendar-dney.<хеш>.js (failKalendarya).
+export function kalendarDvizhkaJs(slug, code, base, put = (k, href) => href) {
+  const { cal } = kalendarYazyka(slug, code, base);
+  const dlyaDvizhka = Object.fromEntries(Object.entries(cal).map(([k, it]) =>
+    [k, /^\d\d-\d\d$/.test(k) && it.href ? { ...it, href: put(k, it.href) } : it]));
+  return `window.MUSEUM_CALENDAR=${JSON.stringify(dlyaDvizhka)};\n` +
+    `window.MUSEUM_CALENDAR_EMPTY=${JSON.stringify(stroka(code, 'kalNapolnyaetsya'))};\n` +
+    `window.MUSEUM_CALENDAR_STROKI=${JSON.stringify(strokiKalendarya(code))};\n`;
+}
+
+// key — день страницы (ММ-ДД): открыт его месяц, выбран он сам — как MUSEUM_CALENDAR_INITIAL у движка.
+// put(k, href) — адрес дня k (Р1021: на переводной странице — тот же язык, если день на него переведён).
+// code — язык страницы (r1146, п.35): подписи — из словаря языка (src/data/stroki/<код>.json), название и хук дня —
+// из его перевода; дня без перевода — только дата на языке страницы. Русский вывод — как прежде.
+export function kalendarMesyac(slug, key, base, put = (k, href) => href, code = poUmolchaniyu) {
+  const s = (k) => stroka(code, k);
+  const { cal } = kalendarYazyka(slug, code, base);
+  const mon = s('mesyacy').map(zaglavnaya);
   const [ty, tm, td] = mskIso().split('-').map(Number);
   const tk = pad(tm) + '-' + pad(td);
   const view = +key.slice(0, 2) - 1;

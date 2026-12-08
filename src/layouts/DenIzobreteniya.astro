@@ -16,7 +16,6 @@ import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye } from '..
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
 import { stroka, yazyk, razobratPut, poUmolchaniyu } from '../lib/yazyki.mjs';
-import { failKalendarya } from '../lib/kalendar-dannye.mjs';
 import { podlinnikChitatHtml, videlVkl, videlDannye } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
@@ -348,7 +347,7 @@ const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtml
 <script is:inline src="../../assets/museum-chrome.js"></script>
 <script is:inline set:html={`window.MUSEUM_SUPPORT={museum:${q(muzeyName)}};`}></script>
 <script is:inline src="../../assets/museum-support.js"></script>
-<script is:inline src={ru ? `calendar-${d.muzei}.js` : `${BASE}muzei/${d.muzei}/${failKalendarya(d.muzei, BASE).name}`}></script>
+<script is:inline src={ru ? `calendar-${d.muzei}.js` : `${BASE}${lang.code}/muzei/${d.muzei}/kalendar-dney.js`}></script>
 <script is:inline set:html={`window.MUSEUM_CALENDAR_INITIAL='${d.key}';`}></script>
 <script is:inline src="../../assets/museum-calendar-month.js"></script>
 <script is:inline set:html={`window.MUSEUM_RETURN=${json({ riddle: d.return })};`}></script>
