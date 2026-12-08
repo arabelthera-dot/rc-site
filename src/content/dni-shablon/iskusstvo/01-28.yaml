@@ -138,6 +138,64 @@ oblozhka:
     otkuda: https://my.tretyakov.ru/app/masterpiece/20970
   hranitel: Государственная Третьяковская галерея
   hint: Икона · 1712
+zum:
+  src: /muzei/iskusstvo/img/01-28-bogomater-bogolyubskaya-ulanov-1712.jpg
+  width: 1200
+  height: 1998
+  kicker: Глубокий зум
+  h2: Рассмотрите икону от деисуса до надписи
+  intro: Сначала откройте светящиеся точки, потом за минуту найдите четыре места сами. Каждое из них ещё встретится в фактах.
+  sparks:
+  - x: 0.34
+    y: 0.21
+    t: Лик Богоматери
+    tema: лик
+    d: Золотой нимб, на мафории над лбом — звезда.
+  - x: 0.54
+    y: 0.31
+    t: Протянутая рука
+    tema: жест
+    d: 'Ладонь раскрыта в молитве: Богоматерь просит за людей.'
+  - x: 0.5
+    y: 0.05
+    t: Верхнее поле
+    tema: деисус
+    d: Пятифигурный поясной деисусный чин — как на древнем образе.
+  - x: 0.33
+    y: 0.965
+    t: Позём
+    tema: земля
+    d: Тёмная полоса земли под ногами; на ней — вкладная надпись.
+  detali:
+    sekund: 60
+    celi:
+    - x: 0.73
+      y: 0.955
+      n: надпись внизу
+      tema: надпись
+      d: Почему у этой иконы есть имя автора — в факте 3.
+    - x: 0.54
+      y: 0.47
+      n: свиток
+      tema: свиток
+      d: Откуда свиток в руке Богоматери — в факте 4.
+    - x: 0.89
+      y: 0.17
+      n: Христос в облаке
+      tema: Спаситель
+      d: Когда Христос появился на древнем образе — в факте 5.
+    - x: 0.2
+      y: 0.5
+      n: тёмно-красный мафорий
+      tema: цвет
+      d: Какая заморская краска дала иконам Оружейной палаты новые красные тона — в факте 8.
+pazl:
+  setka: 3
+  kicker: Пазл картины
+  h2: Соберите икону из девяти частей
+  lead: Нажмите на две плитки — они поменяются местами. На компьютере плитки можно перетаскивать. Собранная картина — +15 баллов.
+  t: Икона собрана
+  d: Посмотрите на неё целиком — и сравните с тем, что нашли в зуме.
 stavka:
   vopros: Сколько икон с подписью Василия Уланова известно сегодня?
   varianty:
@@ -163,6 +221,92 @@ poryadok:
     t: Василий Уланов пишет «Богоматерь Боголюбскую»
   - kogda: '1771'
     t: Икону приносят во Владимир, и эпидемия прекращается
+kompoziciya:
+  kicker: Композиция
+  h2: Как устроена Боголюбская икона
+  lead: Включайте слои схемы по одному — кнопкой, касанием или стрелками ←/→ и Enter.
+  sloi:
+  - n: Фигура
+    vid: tochki
+    istochnik: Государственная Третьяковская галерея, карточка «Богоматерь Боголюбская», инв. 24517
+    tochki:
+    - - 0.34
+      - 0.21
+    - - 0.54
+      - 0.31
+    - - 0.33
+      - 0.965
+    t: 'Богоматерь в полный рост: от лика к протянутой руке и вниз, к ногам на позёме. Доска вытянута вверх ради этой фигуры.'
+  - n: Молитва
+    vid: tochki
+    istochnik: Государственная Третьяковская галерея, карточка «Богоматерь Боголюбская», инв. 24517
+    tochki:
+    - - 0.54
+      - 0.31
+    - - 0.89
+      - 0.17
+    t: Рука Богоматери и Спаситель в облаке справа вверху. Третьяковская галерея называет это молитвенным предстоянием перед Спасителем.
+  - n: Деисус
+    vid: tochki
+    istochnik: Государственная Третьяковская галерея, карточка «Богоматерь Боголюбская», инв. 24517
+    tochki:
+    - - 0.11
+      - 0.05
+    - - 0.31
+      - 0.05
+    - - 0.5
+      - 0.05
+    - - 0.69
+      - 0.05
+    - - 0.89
+      - 0.05
+    t: Пять поясных фигур на верхнем поле. Кто стоит в середине ряда и к кому обращены остальные?
+  - n: Слово
+    vid: tochki
+    istochnik: Государственная Третьяковская галерея, карточка «Богоматерь Боголюбская», инв. 24517
+    tochki:
+    - - 0.54
+      - 0.47
+    - - 0.73
+      - 0.955
+    t: Свиток с молитвой за человеческий род и вкладная надпись на позёме. Икона говорит и образом, и текстом.
+sravnenie:
+  h2: 'Две Богоматери: «Богоматерь Боголюбская» Василия Уланова и «Мадонна с семью основателями ордена сервитов» Агостино Мазукки'
+  lead: В 1712 году мастер Оружейной палаты Василий Уланов написал в Москве «Богоматерь Боголюбскую», а около 1728 года итальянец Агостино Мазукки — Мадонну, которая является монахам. Две работы о Богоматери,
+    между ними около шестнадцати лет. Сравните их и решите сами, в чём сила Уланова.
+  zapad:
+    src: /muzei/iskusstvo/media/mazukki-madonna-i-osnovateli-servitov.jpg
+    width: 843
+    height: 1252
+    alt: Мадонна в розовом платье и синем плаще сидит на облаках среди ангелов и протягивает чёрное облачение монаху; внизу на ступенях молятся на коленях монахи в чёрном, у края лежат раскрытые книги.
+    podpis: Агостино Мазукки, «Мадонна с семью основателями ордена сервитов», около 1728. Холст, масло. 174,8 × 115,7 см. Институт искусств Чикаго.
+    muzei: Институт искусств Чикаго
+    data_source: https://www.artic.edu/artworks/94125
+    license: общественное достояние, CC0
+  vopros: Чем икона Уланова сильнее картины Мазукки?
+  varianty:
+  - Уланов написал Богоматерь на облаках среди ангелов, а Мазукки — одну фигуру на светлом фоне
+  - 'Уланов точно повторяет образ, которому к 1712 году было больше пяти с половиной веков: Богоматерь со свитком молитвы за человеческий род, Спаситель в облаке, деисус на верхнем поле, а вкладная надпись
+    внизу называет заказчика и образец'
+  - Уланов писал маслом на холсте высотой почти два метра
+  verno: 1
+  istochniki:
+  - t: Институт искусств Чикаго · «Мадонна с семью основателями ордена сервитов»
+    href: https://www.artic.edu/artworks/94125
+  - t: Третьяковская галерея · «Богоматерь Боголюбская»
+    href: https://my.tretyakov.ru/app/masterpiece/20970
+  - t: Троице-Сергиева лавра · «Кризис традиционного иконописания в России в начале XVIII столетия»
+    href: https://lavra.ru/news/all/krizis-traditsionnogo-ikonopisaniya-v-rossii-v-nachale-xviii-stoletiya
+  razbor:
+  - 'Образец и замысел. Третьяковская галерея пишет, что икона Уланова «очень точно воспроизводит» иконографию древнего образа третьей четверти XII века «с изображением на верхнем поле пятифигурного поясного
+    деисусного чина», хотя по размеру почти вдвое меньше его. Мастер не сочинял сцену: он переносил в 1712 год образ, которому молились с 1155 года. Мазукки строит свою сцену заново — облака, ангелы, ступени,
+    монахи на коленях.'
+  - 'Слово на доске. Внизу иконы, на позёме, Уланов поместил вкладную надпись: икона написана по заказу подьячего Патриаршего казённого приказа Стефана Кирилова сына Турченинова и повторяет образ из кремлёвской
+    церкви Сретения, которая не сохранилась. Имя самого мастера на иконе — следствие указа 1707 года: Пётр I обязал иконописцев подписывать свои работы. Текст здесь — часть образа и одновременно документ
+    о нём.'
+  - Материал и молитва. «Богоматерь Боголюбская» — дерево, левкас, темпера, 88 × 53,5 сантиметра; картина Мазукки, по карточке Института искусств Чикаго, — холст, масло, 174,8 × 115,7 сантиметра. У Мазукки
+    Мадонна обращена вниз, к монахам, и сама подаёт им чёрное облачение. У Уланова Богоматерь стоит в молитвенном предстоянии перед Спасителем и держит свиток с текстом молитвы за человеческий род — так
+    её описывает Третьяковская галерея. Икона обращает зрителя к молитве, а не к рассказу о событии.
 kroshka: 28 января · «Богоматерь Боголюбская»
 lead:
   data: 28 января · XVIII век
@@ -476,9 +620,66 @@ fakty:
     sravnenie: net
 razdely:
 - posle: story
-  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Иконы Кирилла Уланова</h2>\n    <p>Старший брат Василия, Кирилл Уланов, — самый известный мастер Оружейной палаты. Его иконы хранит Третьяковская галерея.</p>\n    <h3>Праздники и минея</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-mineya-iyul-1698.jpg\" width=\"1200\" height=\"1288\" loading=\"lazy\" decoding=\"async\" alt=\"Икона-минея: ряды маленьких фигур святых на июльские дни.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21347\" data-license=\"общественное достояние (произведение 1698 года)\"><figcaption><b>«Минея. Июль»</b>, 1698<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-sretenie.jpg\" width=\"1200\" height=\"1493\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Сретение».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/29500\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Сретение»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-vhod-v-ierusalim.jpg\" width=\"1200\" height=\"1472\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Вход в Иерусалим».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/9284\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Вход в Иерусалим»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-voskresenie.jpg\" width=\"1200\" height=\"1487\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Воскресение».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/9283\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Воскресение»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Страстной чин иконостаса</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-molenie-o-chashe.jpg\" width=\"1200\" height=\"1329\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Моление о чаше».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21243\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Моление о чаше»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-bichevanie.jpg\" width=\"1200\" height=\"1326\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Бичевание».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21973\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Бичевание»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-vozlozhenie-ternovogo-venca.jpg\" width=\"1200\" height=\"1320\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Возложение тернового венца».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21599\" data-license=\"общественное достояние (произведение конца XVII — начала XVIII века)\"><figcaption><b>«Возложение тернового венца»</b>, конец XVII — начало XVIII века<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-nesenie-kresta.jpg\" width=\"1200\" height=\"1323\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Несение креста».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21603\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Несение креста»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-raspyatie.jpg\" width=\"1200\" height=\"1314\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Распятие».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/22133\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Распятие»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-snyatie-so-kresta.jpg\" width=\"1200\" height=\"1374\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Снятие со креста».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/22123\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Снятие со креста»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-polozhenie-vo-grob.jpg\" width=\"1200\" height=\"1295\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Положение во гроб».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/22019\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Положение во гроб»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n  </div>\n</section>"
+  html: "<section class=\"block\" id=\"galereya\">\n  <div class=\"wrap\">\n<style>\n#galereya .gal-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold)\
+    \ transparent}\n#galereya .gal{flex:0 0 auto;width:min(76vw,300px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:10px}\n#galereya\
+    \ .gal img{display:block;width:100%;height:200px;object-fit:contain;background:#0a0f1a;border-radius:8px}\n#galereya .gal figcaption{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45}\n#galereya\
+    \ .gal figcaption span{opacity:.6;font-size:11.5px}\n</style>\n    <div class=\"kicker\">Галерея художника</div>\n    <h2>Иконы Кирилла Уланова</h2>\n    <p>Старший брат Василия, Кирилл Уланов, — самый\
+    \ известный мастер Оружейной палаты. Его иконы хранит Третьяковская галерея.</p>\n    <h3>Праздники и минея</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-mineya-iyul-1698.jpg\"\
+    \ width=\"1200\" height=\"1288\" loading=\"lazy\" decoding=\"async\" alt=\"Икона-минея: ряды маленьких фигур святых на июльские дни.\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21347\" data-license=\"\
+    общественное достояние (произведение 1698 года)\"><figcaption><b>«Минея. Июль»</b>, 1698<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img\
+    \ src=\"/muzei/iskusstvo/img/01-28-k-ulanov-sretenie.jpg\" width=\"1200\" height=\"1493\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Сретение».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/29500\"\
+    \ data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Сретение»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n\
+    \      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-vhod-v-ierusalim.jpg\" width=\"1200\" height=\"1472\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Вход\
+    \ в Иерусалим».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/9284\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Вход в Иерусалим»</b>, рубеж\
+    \ XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-voskresenie.jpg\" width=\"\
+    1200\" height=\"1487\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Воскресение».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/9283\" data-license=\"общественное достояние\
+    \ (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Воскресение»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n    </div>\n    <h3>Страстной\
+    \ чин иконостаса</h3>\n    <div class=\"gal-row\">\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-molenie-o-chashe.jpg\" width=\"1200\" height=\"1329\" loading=\"lazy\"\
+    \ decoding=\"async\" alt=\"Икона Кирилла Уланова «Моление о чаше».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21243\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII\
+    \ веков)\"><figcaption><b>«Моление о чаше»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-bichevanie.jpg\"\
+    \ width=\"1200\" height=\"1326\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Бичевание».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21973\" data-license=\"общественное\
+    \ достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Бичевание»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure\
+    \ class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-vozlozhenie-ternovogo-venca.jpg\" width=\"1200\" height=\"1320\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Возложение\
+    \ тернового венца».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21599\" data-license=\"общественное достояние (произведение конца XVII — начала XVIII века)\"><figcaption><b>«Возложение тернового\
+    \ венца»</b>, конец XVII — начало XVIII века<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-nesenie-kresta.jpg\"\
+    \ width=\"1200\" height=\"1323\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Несение креста».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/21603\" data-license=\"общественное\
+    \ достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Несение креста»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure\
+    \ class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-raspyatie.jpg\" width=\"1200\" height=\"1314\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Распятие».\" data-source=\"\
+    https://my.tretyakov.ru/app/masterpiece/22133\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Распятие»</b>, рубеж XVII–XVIII веков<br><span>Государственная\
+    \ Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-snyatie-so-kresta.jpg\" width=\"1200\" height=\"1374\" loading=\"lazy\"\
+    \ decoding=\"async\" alt=\"Икона Кирилла Уланова «Снятие со креста».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/22123\" data-license=\"общественное достояние (произведение рубежа XVII–XVIII\
+    \ веков)\"><figcaption><b>«Снятие со креста»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n      <figure class=\"gal\"><img src=\"/muzei/iskusstvo/img/01-28-k-ulanov-polozhenie-vo-grob.jpg\"\
+    \ width=\"1200\" height=\"1295\" loading=\"lazy\" decoding=\"async\" alt=\"Икона Кирилла Уланова «Положение во гроб».\" data-source=\"https://my.tretyakov.ru/app/masterpiece/22019\" data-license=\"\
+    общественное достояние (произведение рубежа XVII–XVIII веков)\"><figcaption><b>«Положение во гроб»</b>, рубеж XVII–XVIII веков<br><span>Государственная Третьяковская галерея</span></figcaption></figure>\n\
+    \    </div>\n  </div>\n</section>"
 - posle: fakty
-  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Как читать подпись к иконе</h2><p>Подпись под обложкой читается по порядку: автор, название, год. «Дерево, левкас, темпера» — на чём и чем написано: на деревянную доску наносили левкас, меловой грунт, а писали темперой, красками на яичном желтке. 88 × 53,5 см — высота и ширина: доска вытянута вверх, поэтому Богоматерь стоит в полный рост. 24517 — инвентарный номер Третьяковской галереи, по которому икону находят в собрании.</p></div></section>'
+  html: "<section class=\"block\" id=\"igra-dnya\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px\
+    \ solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n\
+    .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n.sort .karta{font-size:17px;margin:0 0 12px}\n</style>\n    <div class=\"\
+    kicker\">Игра дня</div>\n    <h2>Кирилл или Василий</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Братья Улановы работали в одной мастерской Оружейной палаты. Для каждой приметы решите, о\
+    \ ком она: о старшем брате Кирилле или о младшем Василии. Ошибка — новая попытка; все восемь верно — +10 баллов.</p>\n    <div class=\"sort\" id=\"sort-igra\"></div>\n    <p id=\"gres-igra\" style=\"\
+    display:none;margin-top:12px\"></p>\n    <noscript><p>Ответы: Кирилл — около шестидесяти подписных икон, пришёл в мастерскую раньше брата, «Минея. Июль» 1698 года, продал мантию ради оклада; Василий\
+    \ — шесть подписных икон, «Троица Ветхозаветная» 1708 года в Сучаве, «Богоматерь Боголюбская» 1712 года, «Рождество Богородицы» 1715 года с подписью под олифой.</p></noscript>\n  </div>\n</section>\n"
+- posle: fakty
+  html: '<section class="block" id="razbor"><div class="wrap"><div class="kicker">Контекст</div><h2>Как читать подпись к иконе</h2><p>Подпись под обложкой читается по порядку: автор, название, год. «Дерево,
+    левкас, темпера» — на чём и чем написано: на деревянную доску наносили левкас, меловой грунт, а писали темперой, красками на яичном желтке. 88 × 53,5 см — высота и ширина: доска вытянута вверх, поэтому
+    Богоматерь стоит в полный рост. 24517 — инвентарный номер Третьяковской галереи, по которому икону находят в собрании.</p></div></section>'
+- posle: fakty
+  html: "<section class=\"block\" id=\"game\">\n  <div class=\"wrap\">\n<style>\n.sort .step{display:block;width:100%;text-align:left;background:rgba(233,227,211,.06);color:var(--cvet-ffffff);border:1px\
+    \ solid var(--card-b);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-family:inherit;font-size:14px;cursor:pointer}\n.sort .step.done{border-color:#69c07a;background:rgba(105,192,122,.13);opacity:.75;cursor:default}\n\
+    .sort .step.wrong{border-color:#c06a5f;background:rgba(192,106,95,.13)}\n.sort .step .n{color:var(--gold);margin-right:6px}\n#chat .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}\n#chat .chip{background:none;border:1px\
+    \ solid var(--card-b);color:var(--cvet-ffffff);border-radius:16px;padding:6px 12px;margin:0;font-family:inherit;font-size:12.5px;cursor:pointer}\n#chat .chip:hover{border-color:var(--gold);color:var(--gold)}\n\
+    #chatlog{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px;min-height:90px;max-height:300px;overflow-y:auto;font-size:14px}\n#chatlog .u{color:var(--gold);margin-top:10px}\n\
+    #chatlog .a{margin-top:4px}\n#chatrow{display:flex;gap:8px;margin-top:10px}\n#chatin{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:22px;padding:10px 15px;color:var(--cvet-ffffff);font-family:inherit;font-size:14px}\n\
+    #chatgo{background:var(--gold);border:none;color:#000;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}\n</style>\n    <div class=\"kicker\">Игра картины</div>\n    <h2>Путь\
+    \ иконы</h2>\n    <p style=\"color:var(--muted);max-width:62ch\">Как образ князя Андрея XII века дошёл до доски Василия Уланова и до Третьяковской галереи — по документам.</p>\n    <div class=\"sort\"\
+    \ id=\"sort\"></div>\n    <p id=\"gres-put\" style=\"display:none;margin-top:12px\"></p>\n  </div>\n</section>\n"
+- posle: result
+  html: "<section class=\"block\" id=\"chat\">\n  <div class=\"wrap\">\n    <div class=\"kicker\">Вопросы художнику</div>\n    <h2>Спросите Василия Уланова</h2>\n    <div id=\"chatlog\"><div class=\"a\"\
+    >— Я Василий Уланов, иконописец Оружейной палаты в Москве, младший брат Кирилла Уланова. Ответы собраны из карточки Третьяковской галереи, Православной энциклопедии, статей Троице-Сергиевой лавры, Ростовского\
+    \ кремля и Музея истории города Бронницы.</div></div>\n    <div class=\"chips\">\n      <button class=\"chip\">Что изображено на иконе?</button>\n      <button class=\"chip\">Кто её заказал?</button>\n\
+    \      <button class=\"chip\">Зачем вы подписали икону?</button>\n      <button class=\"chip\">Кто ваш брат Кирилл?</button>\n      <button class=\"chip\">Как жилось мастерам Оружейной палаты?</button>\n\
+    \    </div>\n    <div id=\"chatrow\"><input id=\"chatin\" placeholder=\"Ваш вопрос иконописцу…\"><button id=\"chatgo\" aria-label=\"Спросить\">→</button></div>\n  </div>\n</section>\n"
 quiz:
   kicker: Проверь себя
   h2: Четыре вопроса зала
@@ -584,6 +785,126 @@ figures:
   podlinnik:
     gde: Государственная Третьяковская галерея
     otkuda: https://my.tretyakov.ru/app/masterpiece/21603
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-28-k-ulanov-molenie-o-chashe.jpg
+  alt: Икона Кирилла Уланова «Моление о чаше».
+  data_source: https://my.tretyakov.ru/app/masterpiece/21243
+  license: общественное достояние (произведение рубежа XVII–XVIII веков)
+  podpis: Кирилл Уланов, «Моление о чаше», рубеж XVII–XVIII веков. Дерево, темпера. Государственная Третьяковская галерея.
+  credit: 'Кирилл Уланов. «Моление о чаше», рубеж XVII–XVIII веков. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (произведение рубежа XVII–XVIII веков).'
+  width: 1200
+  height: 1329
+  vid: kartina
+  nomer_predmeta: net
+  nomer_snimka: net
+  svyashchennoe: true
+  glavnoe_na_kartinke: net
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_kogda: рубеж XVII–XVIII веков
+  podpis_chto: «Моление о чаше»
+  prava:
+    god_smerti_avtora: net
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/21243
+    avtor: Кирилл Уланов
+    god_sozdaniya: рубеж XVII–XVIII веков
+    anonim: false
+    otkuda: Государственная Третьяковская галерея · «Моление о чаше»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/21243
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-28-k-ulanov-bichevanie.jpg
+  alt: Икона Кирилла Уланова «Бичевание».
+  data_source: https://my.tretyakov.ru/app/masterpiece/21973
+  license: общественное достояние (произведение рубежа XVII–XVIII веков)
+  podpis: Кирилл Уланов, «Бичевание», рубеж XVII–XVIII веков. Дерево, темпера. Государственная Третьяковская галерея.
+  credit: 'Кирилл Уланов. «Бичевание», рубеж XVII–XVIII веков. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (произведение рубежа XVII–XVIII веков).'
+  width: 1200
+  height: 1326
+  vid: kartina
+  nomer_predmeta: net
+  nomer_snimka: net
+  svyashchennoe: true
+  glavnoe_na_kartinke: net
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_kogda: рубеж XVII–XVIII веков
+  podpis_chto: «Бичевание»
+  prava:
+    god_smerti_avtora: net
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/21973
+    avtor: Кирилл Уланов
+    god_sozdaniya: рубеж XVII–XVIII веков
+    anonim: false
+    otkuda: Государственная Третьяковская галерея · «Бичевание»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/21973
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-28-k-ulanov-snyatie-so-kresta.jpg
+  alt: Икона Кирилла Уланова «Снятие со креста».
+  data_source: https://my.tretyakov.ru/app/masterpiece/22123
+  license: общественное достояние (произведение рубежа XVII–XVIII веков)
+  podpis: Кирилл Уланов, «Снятие со креста», рубеж XVII–XVIII веков. Дерево, темпера. Государственная Третьяковская галерея.
+  credit: 'Кирилл Уланов. «Снятие со креста», рубеж XVII–XVIII веков. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (произведение рубежа XVII–XVIII веков).'
+  width: 1200
+  height: 1374
+  vid: kartina
+  nomer_predmeta: net
+  nomer_snimka: net
+  svyashchennoe: true
+  glavnoe_na_kartinke: net
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_kogda: рубеж XVII–XVIII веков
+  podpis_chto: «Снятие со креста»
+  prava:
+    god_smerti_avtora: net
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/22123
+    avtor: Кирилл Уланов
+    god_sozdaniya: рубеж XVII–XVIII веков
+    anonim: false
+    otkuda: Государственная Третьяковская галерея · «Снятие со креста»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/22123
+  hranitel: Государственная Третьяковская галерея
+- src: /muzei/iskusstvo/img/01-28-k-ulanov-polozhenie-vo-grob.jpg
+  alt: Икона Кирилла Уланова «Положение во гроб».
+  data_source: https://my.tretyakov.ru/app/masterpiece/22019
+  license: общественное достояние (произведение рубежа XVII–XVIII веков)
+  podpis: Кирилл Уланов, «Положение во гроб», рубеж XVII–XVIII веков. Дерево, темпера. Государственная Третьяковская галерея.
+  credit: 'Кирилл Уланов. «Положение во гроб», рубеж XVII–XVIII веков. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (произведение рубежа XVII–XVIII веков).'
+  width: 1200
+  height: 1295
+  vid: kartina
+  nomer_predmeta: net
+  nomer_snimka: net
+  svyashchennoe: true
+  glavnoe_na_kartinke: net
+  podpis_gde: Государственная Третьяковская галерея
+  podpis_kogda: рубеж XVII–XVIII веков
+  podpis_chto: «Положение во гроб»
+  prava:
+    god_smerti_avtora: net
+    god_reabilitacii: net
+    sdelano_mashinoj: false
+    ssylka: https://my.tretyakov.ru/app/masterpiece/22019
+    avtor: Кирилл Уланов
+    god_sozdaniya: рубеж XVII–XVIII веков
+    anonim: false
+    otkuda: Государственная Третьяковская галерея · «Положение во гроб»
+    baza: tretyakov
+  podlinnik:
+    gde: Государственная Третьяковская галерея
+    otkuda: https://my.tretyakov.ru/app/masterpiece/22019
   hranitel: Государственная Третьяковская галерея
 sources:
 - href: https://my.tretyakov.ru/app/masterpiece/20970
@@ -693,4 +1014,55 @@ audioguide:
   - «Царским иконописцам велели с мест не съезжать и всегда быть готовыми к государевым делам. Взамен их освобождали от податей.»
   - «Древнюю Боголюбскую икону реставрировали с тысяча девятьсот восемнадцатого года, а в две тысячи двадцать четвёртом снова показали во Владимире. Спасибо, что были с нами.»
   note: Озвучено синтезом речи — временно, до записи голосом автора музея.
+skripty:
+- js: "(function(){\n  var veshchi=[[\"Около шестидесяти подписных икон\",0],[\"Шесть подписных икон\",1],[\"«Троица Ветхозаветная» 1708 года в церкви святого Ильи в Сучаве\",1],[\"Пришёл в мастерскую Оружейной\
+    \ палаты раньше брата\",0],[\"«Богоматерь Боголюбская» 1712 года\",1],[\"Приняв постриг, продал мантию, чтобы сделать оклад для иконы\",0],[\"«Рождество Богородицы» 1715 года: подпись открылась только\
+    \ при реставрации\",1],[\"«Минея. Июль» 1698 года из Третьяковской галереи\",0]];\n  var otkuda=[\"Кирилл Уланов\",\"Василий Уланов\"];\n  var box=document.getElementById(\"sort-igra\"),res=document.getElementById(\"\
+    gres-igra\");\n  if(!box)return;\n  var i=0,oshibki=0;\n  function show(){\n    box.innerHTML=\"\";\n    if(i>=veshchi.length){\n      res.style.display=\"block\";\n      res.textContent=oshibki?\"\
+    Все восемь примет разобраны. Ошибок по дороге: \"+oshibki+\". Подробнее — в фактах 6, 10 и 11.\":\"Все восемь примет — с одной попытки. +10 баллов. Подробнее — в фактах 6, 10 и 11.\";\n      if(!oshibki&&window.rcBall)try{window.rcBall(10,\"\
+    game\")}catch(e){}\n      return;\n    }\n    var p=document.createElement(\"p\");p.className=\"karta\";p.innerHTML='<span class=\"n\">'+(i+1)+' из 8</span> '+veshchi[i][0];box.appendChild(p);\n   \
+    \ otkuda.forEach(function(g,j){\n      var b=document.createElement(\"button\");b.type=\"button\";b.className=\"step\";b.textContent=g;\n      b.addEventListener(\"click\",function(){\n        if(j===veshchi[i][1]){b.classList.add(\"\
+    done\");i++;setTimeout(show,400);}\n        else{oshibki++;b.classList.add(\"wrong\");setTimeout(function(){b.classList.remove(\"wrong\")},700);}\n      });\n      box.appendChild(b);\n    });\n  }\n\
+    \  show();\n})();"
+- js: "(function(){\nvar steps=[\"1155 · князь Андрей везёт икону из Вышгорода; под Владимиром кони встают, и на этом месте вырастает Боголюбов\", \"рубеж XIII–XIV веков · на древнем образе появляются свиток\
+    \ в руке Богоматери и полуфигура Христа\", \"вторая половина XVI века · с древнего образа пишут точные списки «в меру и подобие»\", \"последняя треть XVII века · Боголюбскую икону начинают почитать\
+    \ по всей России\", \"1707 · Пётр I поручает надзор за иконописцами Ивану Зарудному и обязывает мастеров подписывать работы\", \"1712 · Василий Уланов по заказу подьячего Стефана Турченинова повторяет\
+    \ образ из кремлёвской церкви Сретения и подписывает икону\", \"сегодня · икона хранится в Государственной Третьяковской галерее, инвентарный номер 24517\"];\nvar order=steps.map(function(_,i){return\
+    \ i;}),shuf=order.slice(),next=0,done=false;\nvar gres=document.getElementById('gres-put');\nif(!gres)return;\nfunction buildSort(){\n  shuf=order.slice().sort(function(){return Math.random()-.5;});\n\
+    \  var c=document.getElementById('sort');c.innerHTML='';next=0;done=false;\n  gres.style.display='none';\n  shuf.forEach(function(real){var b=document.createElement('button');b.className='step';b.textContent=steps[real];b.dataset.real=real;b.addEventListener('click',function(){onStep(b);});c.appendChild(b);});\n\
+    }\nfunction onStep(b){\n  if(done)return;\n  var real=parseInt(b.dataset.real,10);\n  if(real===order[next]){\n    b.classList.add('done');b.innerHTML='<span class=\"n\">'+(next+1)+'</span>'+steps[real];\n\
+    \    next++;\n    if(next===steps.length){done=true;gres.style.display='block';gres.innerHTML='<b style=\"color:var(--gold)\">Путь собран верно.</b> Боголюбово 1155 года, поновление древнего образа,\
+    \ точные списки, указ 1707 года, доска Василия Уланова 1712 года и Третьяковская галерея.';}\n  }else{\n    b.classList.add('wrong');setTimeout(function(){b.classList.remove('wrong');},400);\n    gres.style.display='block';gres.textContent='Не\
+    \ тот шаг. Начинаем заново.';\n    setTimeout(buildSort,700);\n  }\n}\nbuildSort();\n})();"
+- js: '(function(){
+
+    var kb=[{"k": ["изображ", "икон", "видно", "богоматер", "свит"], "a": "Богоматерь стоит в полный рост в молитвенном предстоянии перед Спасителем — он в облаке справа вверху. В правой руке у неё свиток
+    с текстом молитвы за человеческий род. На верхнем поле — пятифигурный поясной деисусный чин, как на древнем образе."}, {"k": ["заказ", "кто", "надпис", "турченин", "сретен"], "a": "Икону заказал подьячий
+    Патриаршего казённого приказа Стефан Кирилов сын Турченинов. Об этом сказано во вкладной надписи внизу, на позёме. Я повторил образ из кремлёвской церкви Сретения — этой церкви сегодня нет."}, {"k":
+    ["подпис", "имя", "зачем", "указ", "пётр", "петр", "зарудн"], "a": "В 1707 году государь Пётр Алексеевич поручил надзор за иконописцами Ивану Зарудному. Мастеров разделили на три степени и обязали подписывать
+    свои работы. Древние иконописцы своих икон обычно не подписывали."}, {"k": ["брат", "кирилл", "мантию", "мантия", "оклад"], "a": "Кирилл — мой старший брат, самый известный мастер Оружейной палаты.
+    Он пришёл в мастерскую раньше меня, подписных икон у него около шестидесяти, у меня — шесть. Приняв постриг, он продал свою мантию, чтобы сделать оклад для образа Богоматери Иерусалимской."}, {"k":
+    ["оружейн", "палат", "жил", "налог", "подат", "съезж"], "a": "Мы обязывались «с мест не съезжать и всегда к государевым делам быть готовыми». Взамен нас освобождали от податей. А из-за моря нам привозили
+    баканы — красные лаковые краски, с ними в палитре появились лилово-красные тона."}, {"k": ["сучав", "румын", "молдав", "троиц", "1708"], "a": "В 1708 году мы с братом писали иконы по заказу для Молдавского
+    княжества. Моя «Троица Ветхозаветная» того года и иконы Кирилла стоят в иконостасе церкви святого Ильи в Сучаве."}, {"k": ["размер", "доск", "темпер", "левкас", "меньше", "древн"], "a": "Моя доска —
+    88 на 53,5 сантиметра, дерево, левкас, темпера. Она почти вдвое меньше древнего образа третьей четверти XII века, который сейчас хранится во Владимиро-Суздальском музее-заповеднике."}, {"k": ["1715",
+    "рождеств", "олиф", "реставрац"], "a": "На моём «Рождестве Богородицы» 1715 года подпись чёрной краской скрыла потемневшая олифа. Имя автора открылось только при реставрации."}];
+
+    var log=document.getElementById(''chatlog'');
+
+    var chips=[].slice.call(document.querySelectorAll(''#chat .chips .chip''));
+
+    function ask(q){var d=document.createElement(''div'');d.className=''u'';d.textContent=''— ''+q;log.appendChild(d);var ql=q.toLowerCase().replace(/ё/g,''е''),best=-1,top=0;kb.forEach(function(e,i){var
+    s=0;e.k.forEach(function(k){if(ql.indexOf(k.replace(/ё/g,''е''))>=0)s+=k.length;});if(s>top){top=s;best=i;}});var a=document.createElement(''div'');a.className=''a'';if(best>=0){a.textContent=''— ''+kb[best].a;log.appendChild(a);}else{a.textContent=''—
+    На такой вопрос ответа в документах нет. Выберите один из этих:'';log.appendChild(a);var w=document.createElement(''div'');w.className=''chips'';chips.forEach(function(c){var b=document.createElement(''button'');b.className=''chip'';b.textContent=c.textContent;b.addEventListener(''click'',function(){ask(c.textContent);});w.appendChild(b);});log.appendChild(w);}log.scrollTop=log.scrollHeight;}
+
+    chips.forEach(function(c){c.addEventListener(''click'',function(){ask(c.textContent);});});
+
+    document.getElementById(''chatgo'').addEventListener(''click'',function(){var v=document.getElementById(''chatin'').value.trim();if(v){ask(v);document.getElementById(''chatin'').value='''';}});
+
+    document.getElementById(''chatin'').addEventListener(''keydown'',function(e){if(e.key===''Enter''){document.getElementById(''chatgo'').click();}});
+
+    })();
+
+    '
 proof: {}
