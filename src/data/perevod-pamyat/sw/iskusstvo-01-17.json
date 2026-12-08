@@ -1,0 +1,945 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"А в годы самой войны Кипренский взялся за карандаш.": {
+   "t": "\"Na katika miaka ya vita mwenyewe, Kyprian alichukua kalamu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"А в годы самой войны Кипренский взялся за карандаш. По понятиям Академии рисунок был лишь подготовкой к картине маслом. Но Кипренский придал огромное значение карандашным портретам героев тысяча восемьсот двенадцатого года - итальянским карандашом и углем.\"": {
+   "t": "\"Na katika miaka ya vita mwenyewe, Kyprian alichukua kalamu. Kulingana na maoni ya Chuo hicho, michoro hiyo ilikuwa ni matayarisho tu kwa ajili ya uchoraji wa rangi za mafuta. Lakini Kiprenki aliweka umuhimu mkubwa kwa picha za kalamu za mashujaa wa mwaka elfu moja mia nane na kumi na mbili — kalamu ya Italia na makaa ya mawe\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вглядитесь в лицо.": {
+   "t": "\"Angalieni nyuso zenu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вглядитесь в лицо. Историки искусства видят в глазах гусара тревогу: его ждут военные грозы. Портрет написан в тысяча восемьсот девятом году, но война с Наполеоном уже близко.\"": {
+   "t": "\"Angalieni nyuso zenu. Wanahistoria wa sanaa wanaona wasiwasi katika macho ya askari-jeshi huyo: Anatazamia dhoruba za vita. Picha hiyo ilichorwa mwaka 1889, lakini vita dhidi ya Napoleon vilikuwa karibu\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Вот и весь зал. Итог дня такой: четыре цвета, гроза за спиной и гусар, которого долго звали чужим именем. Теперь попробуйте сами. В глубоком зуме найдите эфес сабли и кивер, в ставке угадайте, сколько цветов в палитре, соберите пазл и расставьте по порядку жизнь художника.\"": {
+   "t": "\"Hii ni ukumbi mzima. Mwisho wa siku ni huu: rangi nne, theluji nyuma yake na jembe ambalo kwa muda mrefu liliitwa jina la mtu mwingine. Sasa jaribu mwenyewe. Katika zoom ya kina tafuta Ephesus sables na kiver, katika bet nadhani ni rangi ngapi katika palette, kukusanya puzzle na kupanga maisha ya msanii. \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Год литературы\" · \"Певцы во стане русских воинов\"": {
+   "t": "\"Mwaka wa fasihi\" · \"waimbaji katika kambi ya askari Kirusi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Дмитрий Донской на Куликовом поле\"": {
+   "t": "\"Dmitry Donskoy kwenye uwanja wa Kulikov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Дмитрий Донской на Куликовом поле\", 1805.": {
+   "t": "\"Dmitry Donskoy katika uwanja wa Kulikovo\", 1805.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"За спиной гусара - пейзаж с темным предгрозовым небом.": {
+   "t": "\"Baada ya mgongo wa husa, kuna mandhari yenye anga jeusi kabla ya dhoruba.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"За спиной гусара - пейзаж с темным предгрозовым небом. Слева светлеет облако, а сам гусар ярко освещен. Свет и буря работают как прожектор на сцене: фигура выходит вперед, фон отступает.\"": {
+   "t": "\"Baada ya mgongo wa husa, kuna mandhari yenye anga jeusi kabla ya dhoruba. Kwa upande wa kushoto, kuna wingu linalong'aa. Nuru na dhoruba hufanya kazi kama taa za kuangazia jukwaani: sura inaenda mbele, mandharinyuma inarudi nyuma\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Здравствуйте. Мы в зале русской живописи, перед портретом, который Орест Кипренский написал в Москве в тысяча восемьсот девятом году. Холст высотой сто шестьдесят два сантиметра, и гусар на нем почти в натуральную величину. Посмотрите, как он стоит: подбоченясь, свободно, будто только что остановился.\"": {
+   "t": "\"Habari za asubuhi. Tuko katika ukumbi wa sanaa ya Kirusi, mbele ya mchoro uliochorwa na Orest Kiprensky huko Moscow mwaka 1889. Kitambaa hicho kina urefu wa sentimeta 162, na huzar aliye juu yake ana ukubwa unaokaribia ule wa mwanadamu. Angalia jinsi anavyosimama: amelala, huru, kana kwamba ametoka tu kusimama\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Конечно, братец, плохо, да с одной стороны хорошо\".": {
+   "t": "\"Bila shaka, ndugu yangu, ni mbaya lakini kwa upande mmoja ni nzuri\".",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Кто же перед нами? Долгое время портрет считали изображением поэта-партизана Дениса Давыдова. Но настоящий Денис был маленького роста, с носом \"пуговкой\", а с холста смотрит статный усач. Художник запечатлел его двоюродного брата - Евграфа Владимировича Давыдова.\"": {
+   "t": "\"Ni nani aliye mbele yetu? Kwa muda mrefu, picha hiyo ilionwa kuwa ya mshairi Denis Davydov. Hata hivyo, Dennis halisi alikuwa na urefu mdogo, alikuwa na pua lenye umbo la mviringo, na alikuwa na ndevu za kiume. Msanii alionyesha binamu yake — Yevgraf Vladimirovich Davydov. \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Молодой садовник\"": {
+   "t": "\"Mkulima Mchanga\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Помог мундир.": {
+   "t": "\"Msaada wa sare.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Помог мундир. На холсте форма лейб-гвардии Гусарского полка. Евдоким Давыдов служил кавалергардом, а его форма была совсем другой. Денис стал полковником только к концу тысяча восемьсот двенадцатого года и в другом полку. А Евграф в тысяча восемьсот девятом году уже был полковником лейб-гусаров.\"": {
+   "t": "\"Msaada wa sare. Kwenye kitambaa hicho, kuna sare ya jeshi la leib-gvardi la Gusar. Yevdokim Davydov alikuwa askari wa jeshi, na alivaa mavazi tofauti kabisa. Dennis alipata cheo cha Kanali mwishoni mwa mwaka wa 1812 na katika jeshi lingine. Na Yevgraf katika mwaka elfu moja mia nane na tisa alikuwa tayari mkuu wa jeshi la Leib-Gusar\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет А. И. Кусова\"": {
+   "t": "\"Picha ya A. I. Kusov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет А. К. Швальбе (отца художника)\"": {
+   "t": "\"Picha ya A. K. Schwalbe (baba wa msanii) \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет Б. Торвальдсена\"": {
+   "t": "\"Picha ya B. Torvaldsen\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет И. В. Кусова\"": {
+   "t": "\"Picha ya I. V. Kusov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет военного\"": {
+   "t": "\"Mchoro wa askari\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет военного\", 1813.": {
+   "t": "\"Picha ya kijeshi\", 1813.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет генерала Д. В. Вындомского\"": {
+   "t": "\"Picha ya Jenerali D.V. Vyndomsky\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "\"Picha ya Leyb-Gusari Kanali E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" - алый ментик перед грозой": {
+   "t": "\"Picha ya Leyb-Gusari Kanali E. V. Davydov\" — purple mantiki kabla ya dhoruba",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" · Орест Кипренский - Музей русского искусства": {
+   "t": "\"Portrait ya Leib-Gusarian Kanali E. V. Davydov\" · Orest Kiprensky — Makumbusho ya sanaa ya Kirusi",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Портрет лейб-гусарского полковника Е. В. Давыдова\" Ореста Кипренского": {
+   "t": "\"Picha ya Leyb-Gusarian Colonel E. V. Davydov\" na Orest Kiprensky",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Почему же гусара так долго считали поэтом Денисом Давыдовым?": {
+   "t": "\"Kwa nini husari alionwa kwa muda mrefu kuwa mshairi Denis Davydov?",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Почему же гусара так долго считали поэтом Денисом Давыдовым? Кипренский создал кистью тот обобщенный образ лихого гусара, который Денис Давыдов создавал пером. Русский музей называет портрет манифестом героя тысяча восемьсот двенадцатого года - написанным за три года до Бородина.\"": {
+   "t": "\"Kwa nini husari alionwa kwa muda mrefu kuwa mshairi Denis Davydov? Kiprensky aliunda kwa brashi hiyo picha ya jumla ya hussar wa kawaida, ambayo Denis Davydov aliunda kwa kalamu. Jumba la Makumbusho la Urusi linaita picha hiyo kuwa ilani ya shujaa wa mwaka elfu moja mia nane na kumi na mbili — iliyoandikwa miaka mitatu kabla ya Borodin\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Пустяки, заживет\"": {
+   "t": "\"Mdogo wangu, utapata nafuu\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"С одной стороны хорошо\"": {
+   "t": "\"Kwa Njia Fulani Ni Nzuri\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Служу Отечеству\"": {
+   "t": "\"Ni Utumishi wa Taifa\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Теперь посмотрите на цвет.": {
+   "t": "\"Sasa angalia rangi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Теперь посмотрите на цвет. Вся картина построена на четырех красках: ярко-красный, белый, черный и золотой. Алый ментик с золотым шитьем, белые лосины, черные сапоги и кивер, золото сабли. Отсюда ее праздничный, мажорный настрой.\"": {
+   "t": "\"Sasa angalia rangi. Picha nzima imeundwa kwa kutumia rangi nne: nyekundu, nyeupe, nyeusi na dhahabu. Nguo nyeupe za rangi ya kijivu zenye msumari wa dhahabu, vitambaa vyeupe vya magurudumu, viatu vyeusi na kofia nyeusi, panga za dhahabu. \"Hiyo ndiyo sababu ya hali yake ya kusherehekea\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Через четыре года, в Битве народов под Лейпцигом, генерал-майору Евграфу Давыдову ядром оторвало кисть правой руки и левую ногу по колено.": {
+   "t": "\"Miaka minne baadaye, katika vita vya mataifa karibu na Leipzig, Jenerali Meja Yevgraf Davydov alivunjwa mkono wa kulia na mguu wa kushoto kwenye goti.",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Через четыре года, в Битве народов под Лейпцигом, генерал-майору Евграфу Давыдову ядром оторвало кисть правой руки и левую ногу по колено. На сочувствие он отвечал: \"Хорошо, братец... Конечно, братец, плохо, да с одной стороны хорошо\". Тот самый характер, что на холсте.\"": {
+   "t": "\"Miaka minne baadaye, katika vita vya mataifa karibu na Leipzig, Jenerali Meja Yevgraf Davydov alivunjwa mkono wa kulia na mguu wa kushoto kwenye goti. Kwa huruma, alijibu: \"Sawa, ndugu. Bila shaka, ndugu yangu, ni mbaya lakini kwa upande mmoja ni nzuri. \" Tabia ileile iliyo kwenye kiwamba\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "\"Читатели газет в Неаполе\"": {
+   "t": "\"Wasomaji wa Naples\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "17 января · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Januari 17 · \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "17 января · 1809": {
+   "t": "Januari 17 · 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "2022 · А. Замостьянов, \"Русский Вандик\"": {
+   "t": "2022 · A. Zamostianov, \"Russian Vandik\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "4 цвета": {
+   "t": "Rangi 4",
+   "iz": "iskusstvo-01-17"
+  },
+  "5 минут": {
+   "t": "Dakika 5",
+   "iz": "iskusstvo-01-17"
+  },
+  "А Евграф в тысяча восемьсот девятом году уже был полковником лейб-гусаров.\"": {
+   "t": "Na Yevgraf katika mwaka elfu moja mia nane na tisa alikuwa tayari mkuu wa jeshi la Leib-Gusar\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Акварелью": {
+   "t": "Picha za maji",
+   "iz": "iskusstvo-01-17"
+  },
+  "Алый ментик с золотым шитьем, белые лосины, черные сапоги и кивер, золото сабли.": {
+   "t": "Nguo nyeupe za rangi ya kijivu zenye msumari wa dhahabu, vitambaa vyeupe vya magurudumu, viatu vyeusi na kofia nyeusi, panga za dhahabu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Алый ментик, золотое шитье, белые лосины, черные сапоги и кивер - глаз сразу собирает эту яркую фигуру.": {
+   "t": "Kofia ya manjano, uzi wa dhahabu, vitambaa vyeupe, viatu vyeusi na kofia nyeusi — mara moja jicho hukusanya sura hii yenye kupendeza.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Артефакт, Министерство культуры РФ · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Artefact, Wizara ya Utamaduni wa Urusi · \"Portrait ya Leib-Gusarian Colonel E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Блог Государственного исторического музея · Ю. Земкина, \"Другой Давыдов\"": {
+   "t": "Blogi ya Jumba la kumbukumbu la kitaifa · Y. Zemkin, \"Daudi Mwingine\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Брюллова": {
+   "t": "Bryullova",
+   "iz": "iskusstvo-01-17"
+  },
+  "Бумага, итальянский карандаш, 29,5 × 23,4 см.": {
+   "t": "Karatasi, kalamu ya Kiitaliano, 29,5 × 23,4 cm.",
+   "iz": "iskusstvo-01-17"
+  },
+  "В Неаполе написаны \"Читатели газет\"": {
+   "t": "Naples imeandika \"Wasomaji wa Magazeti\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "В них видят тревогу: гусара ждут военные грозы.": {
+   "t": "Wao huona kwamba kuna tisho la vita dhidi ya majeshi yao.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Венчание Кипренского в Риме": {
+   "t": "Harusi ya Kyprian huko Roma",
+   "iz": "iskusstvo-01-17"
+  },
+  "Верный ответ - четыре: ярко-красный, белый, черный и золотой.": {
+   "t": "Majibu sahihi ni manne: nyekundu, nyeupe, nyeusi na dhahabu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Верный ответ - четыре: ярко-красный, белый, черный и золотой. Из них построена вся картина.": {
+   "t": "Majibu sahihi ni manne: nyekundu, nyeupe, nyeusi na dhahabu. Vitu hivyo vinafanyiza picha nzima.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · \"Орест Адамович Кипренский.": {
+   "t": "Virtual Jumba la Makumbusho la Urusi · \"Orest Adamovich Kipre.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · \"Орест Адамович Кипренский. К 235-летию со дня рождения\"": {
+   "t": "Virtual Jumba la Makumbusho la Urusi · \"Orest Adamovich Kipre. Kwa miaka 235 tangu kuzaliwa kwake\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный Русский музей · выставка \"1812 год\"": {
+   "t": "Maonyesho ya Jumba la Makumbusho la Urusi · \"Mwaka wa 1812\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Виртуальный филиал Русского музея · Михайловский дворец, \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Tawi la Virtual Jumba la Makumbusho la Urusi · Ikulu ya Mikhailov, \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Вся картина построена на четырех красках: ярко-красный, белый, черный и золотой.": {
+   "t": "Picha nzima imeundwa kwa kutumia rangi nne: nyekundu, nyeupe, nyeusi na dhahabu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Голос ведет по залу картины Ореста Кипренского \"Портрет лейб-гусарского полковника Е. В. Давыдова\".": {
+   "t": "Sauti inaongoza kwenye ukumbi wa picha ya Orest Kiprensky \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\".",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гроза": {
+   "t": "Kimbunga",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гроза за спиной": {
+   "t": "Kimbunga Nyuma Yetu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар Кипренского 1809 года: четыре цвета и гроза за спиной, тревога в глазах и имя, которое долго было чужим.": {
+   "t": "Husari wa Kipre wa 1809: rangi nne na radi nyuma yake, wasiwasi machoni mwake na jina ambalo kwa muda mrefu lilikuwa la kigeni.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар в рост человека": {
+   "t": "Mdudu anayefanana na mwanadamu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар как образ эпохи": {
+   "t": "Hussar kama mfano wa enzi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар стоит подбоченясь - свободно и уверенно, будто только что остановился.": {
+   "t": "Mnyama huyo anasimama kwa miguu yake — akiwa huru na mwenye uhakika, kana kwamba ametoka tu kusimama.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусар ярко освещен, а фон за ним темный.": {
+   "t": "Hussar ana mwangaza mkali, lakini mandhari nyuma yake ni giza.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Гусарская сумка висит у самых сапог.": {
+   "t": "Hussar mfuko hutegemea juu ya viatu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Дата условная: известен только год картины, 1809; 17 января - день календаря музея.": {
+   "t": "Tarehe ni ya masharti: inajulikana tu mwaka wa mchoro, 1809; Januari 17 — siku ya kalenda ya makumbusho.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Дата условная: известен только год картины, 1809; 17 января - день календаря музея. Старый стиль не ставится: у дня картины нет.": {
+   "t": "Tarehe ni ya masharti: inajulikana tu mwaka wa mchoro, 1809; Januari 17 — siku ya kalenda ya makumbusho. Mtindo wa zamani hauwezi kutumika: siku haina picha.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Две точки - на небе: гроза собирается за спиной гусара.": {
+   "t": "Vipande viwili — katika anga: dhoruba inakusanyika nyuma ya husa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Денис стал полковником только к концу тысяча восемьсот двенадцатого года и в другом полку.": {
+   "t": "Dennis alipata cheo cha Kanali mwishoni mwa mwaka wa 1812 na katika jeshi lingine.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Для викторины включите сценарии в браузере.": {
+   "t": "Kwa ajili ya jaribio, fungua viwambo kwenye kivinjari.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Для викторины включите сценарии в браузере. Ответы: 1 - итальянским карандашом и углем; 2 - Рубенса; 3 - \"с одной стороны хорошо\"; 4 - польскими эмигрантами.": {
+   "t": "Kwa ajili ya jaribio, fungua viwambo kwenye kivinjari. Majibu: 1 — kalamu ya Italia na makaa ya mawe; 2 — Rubens; 3 — \"kwa upande mmoja ni vizuri\"; 4 — wahamiaji kutoka Poland.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евграф Давыдов тяжело ранен под Лейпцигом": {
+   "t": "Yevgraf Davydov alijeruhiwa vibaya karibu na Leipzig",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евграф вместо Дениса, тревога в глазах, ранение под Лейпцигом, Пушкин, Уффици": {
+   "t": "Yevgraf badala ya Denis, wasiwasi katika macho, kujeruhiwa chini ya Leipzig, Pushkin, Uffizi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Евдоким Давыдов служил кавалергардом, а его форма была совсем другой.": {
+   "t": "Yevdokim Davydov alikuwa askari wa jeshi, na alivaa mavazi tofauti kabisa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Дмитрий Донской на Куликовом поле\", 1805.": {
+   "t": "Kazi nyingine ya Kiprensky: \"Dmitry Donskoy kwenye uwanja wa Kulikov\", 1805.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Дмитрий Донской на Куликовом поле\", 1805. Государственный Русский музей": {
+   "t": "Kazi nyingine ya Kiprensky: \"Dmitry Donskoy kwenye uwanja wa Kulikov\", 1805. Jimbo la Jumba la Makumbusho la Urusi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Портрет военного\", 1813.": {
+   "t": "Kazi nyingine ya Kiprensky: \"Picha ya kijeshi\", 1813.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Еще одна работа Кипренского: \"Портрет военного\", 1813. Государственный Русский музей": {
+   "t": "Kazi nyingine ya Kiprensky: \"Picha ya kijeshi\", 1813. Jimbo la Jumba la Makumbusho la Urusi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Живопись": {
+   "t": "Uchoraji",
+   "iz": "iskusstvo-01-17"
+  },
+  "Жизнь Кипренского и его гусара": {
+   "t": "Maisha ya Kiprenko na Husari Wake",
+   "iz": "iskusstvo-01-17"
+  },
+  "Журнал \"Искусство\"": {
+   "t": "Gazeti la Sanaa",
+   "iz": "iskusstvo-01-17"
+  },
+  "Журнал \"Историк\"": {
+   "t": "Gazeti la \"Historia\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "За ней - листва и темное небо.": {
+   "t": "Nyuma yake kuna majani na anga jeusi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "За чью работу знатоки принимали портрет отца Кипренского?": {
+   "t": "Wataalamu walichukulia picha ya Baba Kypriansky kuwa kazi ya nani?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Золотое шитье": {
+   "t": "Mchoro wa Dhahabu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Золоченая сабля - еще одно золото на холсте.": {
+   "t": "Upanga wa dhahabu ni dhahabu nyingine kwenye kitambaa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Из них построена вся картина.": {
+   "t": "Vitu hivyo vinafanyiza picha nzima.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Из этих четырех цветов построена вся картина.": {
+   "t": "Rangi hizo nne hufanyiza picha nzima.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Историки искусства видят в глазах гусара тревогу: его ждут военные грозы.": {
+   "t": "Wanahistoria wa sanaa wanaona wasiwasi katika macho ya askari-jeshi huyo: Anatazamia dhoruba za vita.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянским карандашом и углем": {
+   "t": "Kwa kalamu na makaa ya mawe ya Kiitaliano",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянским карандашом и углем - абрисом, штрихом, растушевкой.": {
+   "t": "Kwa kalamu ya Kiitaliano na makaa-mawe.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Итальянскими карбонариями": {
+   "t": "Karbonari za Kiitaliano",
+   "iz": "iskusstvo-01-17"
+  },
+  "К 235-летию со дня рождения\"": {
+   "t": "Kwa miaka 235 tangu kuzaliwa kwake\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Как устроен портрет гусара": {
+   "t": "Mchoro wa mbuni",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашные портреты героев войны": {
+   "t": "Picha za kalamu za mashujaa wa vita",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашный портрет генерала в мундире с эполетами; лицо проработано тонкой растушевкой, мундир намечен штрихом.": {
+   "t": "Picha ya kalamu ya jenerali akiwa amevalia sare za kijeshi zilizo na vifuniko; uso wake umechongwa kwa rangi nyembamba, nazo nguo zake zimepigwa alama.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Карандашный портрет молодого военного в мундире с высоким воротником; лицо в три четверти.": {
+   "t": "Picha ya kalamu ya askari-jeshi kijana aliyevalia sare yenye kola ndefu; uso katika robo tatu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Картина · 1809": {
+   "t": "Picha · 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кем современники считали героев картины \"Читатели газет в Неаполе\"?": {
+   "t": "Watu walioishi wakati huo waliwaonaje mashujaa wa \"Wasomaji wa Magazeti Huko Naples\"?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский в Русском музее - листайте вправо": {
+   "t": "Cyprus katika Jumba la Makumbusho la Urusi — piga kulia",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский написал холст в Москве в 1809 году, когда ему было двадцать семь лет.": {
+   "t": "Kiprensky aliandika mchoro huo huko Moscow mwaka wa 1809, alipokuwa na umri wa miaka 27.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский написал холст в Москве в 1809 году, когда ему было двадцать семь лет. Посмотрите на позу: гусар стоит свободно, подбоченясь, а лицо у него серьезное.": {
+   "t": "Kiprensky aliandika mchoro huo huko Moscow mwaka wa 1809, alipokuwa na umri wa miaka 27. Hebu fikiria hali yake: Huzo huyo amesimama kwa uhuru, akiwa ameinama kifudifudi, na uso wake unaonekana kuwa mzito.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский писал русских путешественников, но современники видели в них польских эмигрантов.": {
+   "t": "Kiprenki aliandika kuhusu wasafiri Warusi, lakini watu wa wakati wake waliwaona kuwa wahamiaji kutoka Poland.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет Е. В. Давыдова": {
+   "t": "Kiprensky anaandika picha ya E. V. Davydov",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет Пушкина": {
+   "t": "Kiprensky anaandika picha ya Pushkin",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский пишет портрет отца, А. К. Швальбе": {
+   "t": "Kiprensky anaandika picha ya baba yake, A. K. Schwalbe",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кипренский создал кистью тот обобщенный образ лихого гусара, который Денис Давыдов создавал пером.": {
+   "t": "Kiprensky aliunda kwa brashi hiyo picha ya jumla ya hussar wa kawaida, ambayo Denis Davydov aliunda kwa kalamu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Кистью и пером": {
+   "t": "Kwa Kalamu na Mchoro",
+   "iz": "iskusstvo-01-17"
+  },
+  "Конечно, братец, плохо, да с одной стороны хорошо\".": {
+   "t": "Bila shaka, ndugu yangu, ni mbaya lakini kwa upande mmoja ni nzuri.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Левицкого": {
+   "t": "Levitskiy",
+   "iz": "iskusstvo-01-17"
+  },
+  "Мариучча и венчание в Риме": {
+   "t": "Mariucci na harusi yake huko Roma",
+   "iz": "iskusstvo-01-17"
+  },
+  "Молодой темноволосый мужчина в белом шейном платке с бантом и с красным отворотом, рука лежит на перчатках.": {
+   "t": "Mwanamume kijana mwenye nywele nyeusi aliyevalia kofia nyeupe yenye kitambaa na kifuniko chekundu, mkono wake umewekwa kwenye glavu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Мы в зале русской живописи, перед портретом, который Орест Кипренский написал в Москве в тысяча восемьсот девятом году.": {
+   "t": "Tuko katika ukumbi wa sanaa ya Kirusi, mbele ya mchoro uliochorwa na Orest Kiprensky huko Moscow mwaka 1889.",
+   "iz": "iskusstvo-01-17"
+  },
+  "На алом ментике блестит золото - два из четырех цветов картины рядом.": {
+   "t": "Rangi mbili kati ya rangi nne za picha hiyo ziko karibu-karibu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "На сочувствие он отвечал: \"Хорошо, братец...": {
+   "t": "Kwa huruma, alijibu: \"Sawa, ndugu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "На холсте форма лейб-гвардии Гусарского полка.": {
+   "t": "Kwenye kitambaa hicho, kuna sare ya jeshi la leib-gvardi la Gusar.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Нажимайте их от раннего к позднему.": {
+   "t": "Kuwakandamiza kutoka mapema hadi marehemu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета и позы, а потом узнайте, кто он на самом деле.": {
+   "t": "Anza na rangi na sura, halafu ujue yeye ni nani hasa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета.": {
+   "t": "Anza na rangi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Начните с цвета. Алый ментик, золотое шитье, белые лосины, черные сапоги и кивер - глаз сразу собирает эту яркую фигуру. За ней - листва и темное небо. Разглядывать детали удобнее по кадрам ниже.": {
+   "t": "Anza na rangi. Kofia ya manjano, uzi wa dhahabu, vitambaa vyeupe, viatu vyeusi na kofia nyeusi — mara moja jicho hukusanya sura hii yenye kupendeza. Nyuma yake kuna majani na anga jeusi. Picha zilizo hapa chini ni rahisi zaidi kutazama.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Небо перед грозой": {
+   "t": "Mbingu Kabla ya Dhoruba",
+   "iz": "iskusstvo-01-17"
+  },
+  "Но Кипренский придал огромное значение карандашным портретам героев тысяча восемьсот двенадцатого года - итальянским карандашом и углем.\"": {
+   "t": "Lakini Kiprenki aliweka umuhimu mkubwa kwa picha za kalamu za mashujaa wa mwaka elfu moja mia nane na kumi na mbili — kalamu ya Italia na makaa ya mawe\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский.": {
+   "t": "O. A. Kiprensky.",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский. \"Дмитрий Донской на Куликовом поле\", 1805. Холст, масло, 118 × 167 см. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "O. A. Kiprensky. \"Dmitry Donskoy katika uwanja wa Kulikovo\", 1805. Kitambaa, mafuta, 118 × 167 cm. Imehifadhiwa: Jimbo la Jumba la Makumbusho la Urusi. Haki: uwanja wa umma (mwandishi alikufa mwaka 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "О. А. Кипренский. \"Портрет военного\", 1813. Бумага, итальянский карандаш, 29,5 × 23,4 см. Хранится: Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "O. A. Kiprensky. \"Picha ya kijeshi\", 1813. Karatasi, kalamu ya Kiitaliano, 29,5 × 23,4 cm. Imehifadhiwa: Jimbo la Jumba la Makumbusho la Urusi. Haki: uwanja wa umma (mwandishi alikufa mwaka 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на глазах.": {
+   "t": "Sehemu moja ni ya macho.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на глазах. В них видят тревогу: гусара ждут военные грозы.": {
+   "t": "Sehemu moja ni ya macho. Wao huona kwamba kuna tisho la vita dhidi ya majeshi yao.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на лице.": {
+   "t": "Pointi moja kwenye uso.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Одна точка - на лице. Гусар ярко освещен, а фон за ним темный.": {
+   "t": "Pointi moja kwenye uso. Hussar ana mwangaza mkali, lakini mandhari nyuma yake ni giza.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Он писал портреты современников, последние годы прожил в Италии и умер в Риме.": {
+   "t": "Alichora picha za watu wa wakati wake, akaishi Italia miaka yake ya mwisho na kufa huko Roma.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский (1782-1836) - портретист эпохи романтизма.": {
+   "t": "Orest Adamovich Kiprensky (1782-1836) — mchoraji wa picha za enzi ya kimapenzi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский (1782-1836) - портретист эпохи романтизма. Он писал портреты современников, последние годы прожил в Италии и умер в Риме.": {
+   "t": "Orest Adamovich Kiprensky (1782-1836) — mchoraji wa picha za enzi ya kimapenzi. Alichora picha za watu wa wakati wake, akaishi Italia miaka yake ya mwisho na kufa huko Roma.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Адамович Кипренский · художник": {
+   "t": "Orest Adamovich Kiprensky · msanii",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский": {
+   "t": "Oresto wa Kipro",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский пишет \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Orest Kiprensky anaandika \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809": {
+   "t": "Orest Kiprensky, \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\", 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809.": {
+   "t": "Orest Kiprensky, \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\", 1809.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Орест Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809. Холст, масло, 162 × 116 см. Государственный Русский музей. Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "Orest Kiprensky, \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\", 1809. Kitambaa, mafuta, 162 × 116 cm. Jimbo la Jumba la Makumbusho la Urusi. Haki: uwanja wa umma (mwandishi alikufa mwaka 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Ответы: 1 - итальянским карандашом и углем; 2 - Рубенса; 3 - \"с одной стороны хорошо\"; 4 - польскими эмигрантами.": {
+   "t": "Majibu: 1 — kalamu ya Italia na makaa ya mawe; 2 — Rubens; 3 — \"kwa upande mmoja ni vizuri\"; 4 — wahamiaji kutoka Poland.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Отсюда ее праздничный, мажорный настрой.\"": {
+   "t": "\"Hiyo ndiyo sababu ya hali yake ya kusherehekea\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Перед вами гусар в алом ментике, написанный Кипренским в 1809 году.": {
+   "t": "Huyu ni mwimbaji mwenye mavazi ya kiume, aliyechorwa na Kiprensky mwaka wa 1809.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Перед вами гусар в алом ментике, написанный Кипренским в 1809 году. Начните с цвета и позы, а потом узнайте, кто он на самом деле.": {
+   "t": "Huyu ni mwimbaji mwenye mavazi ya kiume, aliyechorwa na Kiprensky mwaka wa 1809. Anza na rangi na sura, halafu ujue yeye ni nani hasa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "По понятиям Академии рисунок был лишь подготовкой к картине маслом.": {
+   "t": "Kulingana na maoni ya Chuo hicho, michoro hiyo ilikuwa ni matayarisho tu kwa ajili ya uchoraji wa rangi za mafuta.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Под Лейпцигом": {
+   "t": "Karibu na Leipzig",
+   "iz": "iskusstvo-01-17"
+  },
+  "Подсказал мундир": {
+   "t": "Alisema sare",
+   "iz": "iskusstvo-01-17"
+  },
+  "Польскими эмигрантами": {
+   "t": "Wahamiaji wa Poland",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портрет А. К. Швальбе приписывали Рубенсу и Ван-Дейку.": {
+   "t": "A. K. Schwalbe alichorwa na Rubens na Van Dyke.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портрет написан в тысяча восемьсот девятом году, но война с Наполеоном уже близко.\"": {
+   "t": "Picha hiyo ilichorwa mwaka 1889, lakini vita dhidi ya Napoleon vilikuwa karibu\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Портреты и картины из собрания Русского музея: от портрета отца 1804 года до портрета Торвальдсена 1833-го, от Куликова поля до римского садовника и рисунков военных лет.": {
+   "t": "Picha na picha kutoka kwa mkusanyiko wa Jumba la Makumbusho la Urusi: kutoka picha ya baba yake mnamo 1804 hadi picha ya Torvaldsen ya 1833, kutoka uwanja wa Kulikov hadi bustani ya Kirumi na michoro ya miaka ya vita.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите на гусара целиком: алый ментик, белые лосины, черный кивер, золото шитья и сабли.": {
+   "t": "Angalia hussars wote: scarlet mink, lotions nyeupe, kiver nyeusi, dhahabu kushona na sables.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите на позу: гусар стоит свободно, подбоченясь, а лицо у него серьезное.": {
+   "t": "Hebu fikiria hali yake: Huzo huyo amesimama kwa uhuru, akiwa ameinama kifudifudi, na uso wake unaonekana kuwa mzito.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Посмотрите, как он стоит: подбоченясь, свободно, будто только что остановился.\"": {
+   "t": "Angalia jinsi anavyosimama: amelala, huru, kana kwamba ametoka tu kusimama\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Права: общественное достояние (автор умер в 1836 году).": {
+   "t": "Haki: uwanja wa umma (mwandishi alikufa mwaka 1836).",
+   "iz": "iskusstvo-01-17"
+  },
+  "Путь художника": {
+   "t": "Njia ya Msanii",
+   "iz": "iskusstvo-01-17"
+  },
+  "Разглядывать детали удобнее по кадрам ниже.": {
+   "t": "Picha zilizo hapa chini ni rahisi zaidi kutazama.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Раненый князь в красном плаще у дерева, над ним склонились воины; справа полуобнаженный воин указывает рукой; небо грозовое.": {
+   "t": "Mwanamfalme aliyejeruhiwa akiwa amevaa vazi nyekundu kando ya mti, askari-jeshi wameinama juu yake; upande wa kulia, askari-jeshi nusu uchi anaonyesha mkono wake; anga lina dhoruba.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рассмотрите гусара от кивера до сапог": {
+   "t": "Fikiria Husari Kutoka Kiver Hadi Viatu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рисунки 1812 года": {
+   "t": "Picha za 1812",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рисунки 1812-1813 годов": {
+   "t": "Picha za 1812-1813",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рубенса": {
+   "t": "Rubens",
+   "iz": "iskusstvo-01-17"
+  },
+  "Рука на бедре": {
+   "t": "Mkono kwenye paja",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Дмитрий Донской на Куликовом поле\"": {
+   "t": "Jumba la Makumbusho la Urusi · \"Dmitry Donskoy kwenye Uwanja wa Kulik\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Портрет военного\"": {
+   "t": "Jumba la Makumbusho la Urusi · \"Picha ya kijeshi\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · \"Портрет лейб-гусарского полковника Е. В. Давыдова\"": {
+   "t": "Jumba la Makumbusho la Urusi · \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей · О. А. Кипренский, \"Портрет лейб-гусарского полковника Е. В. Давыдова\", 1809": {
+   "t": "Jumba la Makumbusho la Urusi · O. A. Kiprensky, \"Picha ya Leyb-Gusarian Colonel E. V. Davydov\", 1809",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей называет портрет манифестом героя тысяча восемьсот двенадцатого года - написанным за три года до Бородина.\"": {
+   "t": "Jumba la Makumbusho la Urusi linaita picha hiyo kuwa ilani ya shujaa wa mwaka elfu moja mia nane na kumi na mbili — iliyoandikwa miaka mitatu kabla ya Borodin\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Русский музей называет этот холст манифестом: эталон героя войны 1812 года появился за три года до Бородина.": {
+   "t": "Jumba la Makumbusho la Urusi analiita wino huo ilani: kiwango cha shujaa wa vita vya 1812 kilitokea miaka mitatu kabla ya Borodin.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Свет": {
+   "t": "Mwangaza",
+   "iz": "iskusstvo-01-17"
+  },
+  "Свет и буря работают как прожектор на сцене: фигура выходит вперед, фон отступает.\"": {
+   "t": "Nuru na dhoruba hufanya kazi kama taa za kuangazia jukwaani: sura inaenda mbele, mandharinyuma inarudi nyuma\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Светлое облако и темная туча за спиной: буря еще впереди.": {
+   "t": "Wingu jangavu na wingu jeusi nyuma yake: dhoruba bado iko mbele.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой мужчина в темной шубе с меховым воротником и белом шейном платке держит трость; фон темный.": {
+   "t": "Mwanamume mwenye rangi ya kijivu aliyevalia koti jeusi na kola ya manyoya akiwa na kanzu nyeupe anashikilia fimbo; mandharinyuma ni giza.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой мужчина с вьющимися волосами смотрит вверх; темный плащ, красный шейный платок, рука на подлокотнике.": {
+   "t": "Mwanamume kijivu mwenye nywele zilizopinda anatazama juu; kanzu nyeusi, koti la shingo la rangi nyekundu, mkono kwenye kiwiko cha mkono.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Седой полный мужчина в черном сюртуке с орденами сидит в золоченом кресле, рука на книге; позади карта.": {
+   "t": "Mwanamume mwenye rangi ya kijivu aliyevalia suti nyeusi yenye medali ameketi kwenye kiti cha dhahabu, mkono wake ukiwa juu ya kitabu; nyuma yake kuna ramani.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Семь событий перепутались.": {
+   "t": "Matukio saba yamechanganyikiwa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Семь событий перепутались. Расставьте их от раннего к позднему и нажмите \"Проверить\". Верный порядок - +10 баллов.": {
+   "t": "Matukio saba yamechanganyikiwa. Weka katika orodha ya mapema hadi ya baadaye na ubonyeze \"Tafakari\". Utaratibu sahihi ni +10.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сколько цветов в палитре картины Кипренского?": {
+   "t": "Mchoro wa Kiprensky una rangi ngapi?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сколько цветов в палитре картины?": {
+   "t": "Kuna rangi ngapi katika mchoro?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Слева светлеет облако, а сам гусар ярко освещен.": {
+   "t": "Kwa upande wa kushoto, kuna wingu linalong'aa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Сначала откройте светящиеся точки, потом за минуту найдите четыре детали сами.": {
+   "t": "Kwanza fungua sehemu zinazoangaza, kisha utafute vipande hivyo vinne kwa dakika moja.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Соберите гусара из девяти частей": {
+   "t": "Kukusanya husaar kutoka sehemu tisa",
+   "iz": "iskusstvo-01-17"
+  },
+  "Стихи Дениса Давыдова и портрет Кипренского рисовали одного и того же лихого гусара - поэт пером, художник кистью.": {
+   "t": "Mashairi ya Denis Davydov na picha ya Kiprensky zilionyesha husari mmoja — mshairi kwa kalamu, msanii kwa brashi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Темноволосый юноша в берете и белой рубахе склонил голову на руку, лежащую на камне; в другой руке садовый нож, рядом цветы и ручей.": {
+   "t": "Kijana mwenye nywele nyeusi aliyevaa beret na shati jeupe aliinamisha kichwa chake juu ya mkono uliokuwa umelala kwenye jiwe; katika mkono mwingine alikuwa na kisu cha bustani, maua na vijito karibu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тот самый характер, что на холсте.\"": {
+   "t": "\" Tabia ileile iliyo kwenye kiwamba\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тревога в глазах": {
+   "t": "Macho Yenye Wasiwasi",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Автопортрет\" Кипренского, 1828": {
+   "t": "Tretyakov Gallery · \"Self-mchoro\" ya Kiprensky, 1828",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Девочка в маковом венке (Мариучча)\"": {
+   "t": "Tretyakov Gallery · \"Msichana katika wreath poppy (Mariucha) \"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Третьяковская галерея · \"Читатели газет в Неаполе\"": {
+   "t": "Tretyakov Gallery · \"Wasomaji wa magazeti katika Naples\"",
+   "iz": "iskusstvo-01-17"
+  },
+  "Тушью и пером": {
+   "t": "Kwa wino na kalamu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Усатый гусар с темными кудрями в алом ментике с золотым шитьем стоит почти в рост, рука на бедре, другая на эфесе сабли; слева внизу черный кивер с белым плюмажем, за спиной темное небо.": {
+   "t": "Husari mwenye masharubu na manyoya meusi katika kofia ya juu yenye kushona dhahabu anasimama karibu kwa urefu, mkono kwenye paja, mwingine kwenye efesi ya upanga; kushoto chini ni kiver nyeusi yenye manyoya meupe, nyuma yake ni anga jeusi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Французскими офицерами": {
+   "t": "Maofisa Wafaransa",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст высотой сто шестьдесят два сантиметра, и гусар на нем почти в натуральную величину.": {
+   "t": "Kitambaa hicho kina urefu wa sentimeta 162, na huzar aliye juu yake ana ukubwa unaokaribia ule wa mwanadamu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст почти в рост человека, и деталей на нем много.": {
+   "t": "Kitambaa hicho kina ukubwa wa mtu, na kina vitu vingi sana.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст почти в рост человека, и деталей на нем много. Сначала откройте светящиеся точки, потом за минуту найдите четыре детали сами.": {
+   "t": "Kitambaa hicho kina ukubwa wa mtu, na kina vitu vingi sana. Kwanza fungua sehemu zinazoangaza, kisha utafute vipande hivyo vinne kwa dakika moja.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст хранится в Государственном Русском музее в Петербурге, инвентарный номер": {
+   "t": "Kitambaa hicho kinahifadhiwa katika Jimbo la Jumba la Makumbusho la Urusi huko St. Petersburg, nambari ya hesabu",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 118 × 167 см.": {
+   "t": "Kitambaa, mafuta, 118 × 167 cm.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 162 × 116 см": {
+   "t": "Kitambaa, mafuta, 162 × 116 cm",
+   "iz": "iskusstvo-01-17"
+  },
+  "Холст, масло, 162 × 116 см.": {
+   "t": "Kitambaa, mafuta, 162 × 116 cm.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Чем Кипренский рисовал портреты героев войны 1812 года?": {
+   "t": "Kipreski alichoraje picha za mashujaa wa vita vya 1812?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Черный кивер с белым пером лежит слева внизу.": {
+   "t": "Mnyama mweusi mwenye manyoya meupe yuko chini kushoto.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре": {
+   "t": "Nne",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре цвета": {
+   "t": "Rangi Nne",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре: ярко-красный, белый, черный и золотой.": {
+   "t": "Nne: nyekundu, nyeupe, nyeusi na dhahabu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Четыре: ярко-красный, белый, черный и золотой. Из них построена вся картина.": {
+   "t": "Nne: nyekundu, nyeupe, nyeusi na dhahabu. Vitu hivyo vinafanyiza picha nzima.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Что ответил Евграф Давыдов, потеряв под Лейпцигом руку и ногу?": {
+   "t": "Yevgraf Davydov aliitikiaje baada ya kupoteza mkono na mguu huko Leipzig?",
+   "iz": "iskusstvo-01-17"
+  },
+  "Чужое имя": {
+   "t": "Jina la mtu mwingine",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть работ и событий из жизни Кипренского перепутались.": {
+   "t": "Kazi sita na matukio katika maisha ya Kiprensky yamechanganyikiwa.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть работ и событий из жизни Кипренского перепутались. Нажимайте их от раннего к позднему.": {
+   "t": "Kazi sita na matukio katika maisha ya Kiprensky yamechanganyikiwa. Kuwakandamiza kutoka mapema hadi marehemu.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть точек - на красном, золотом, белом и черном.": {
+   "t": "Pointi sita kwenye rangi nyekundu, dhahabu, nyeupe na nyeusi.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шесть точек - на красном, золотом, белом и черном. Из этих четырех цветов построена вся картина.": {
+   "t": "Pointi sita kwenye rangi nyekundu, dhahabu, nyeupe na nyeusi. Rangi hizo nne hufanyiza picha nzima.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Шнуры с кистями свисают на белые лосины.": {
+   "t": "Kamba zenye brashi zinaling'inizwa kwenye nyuzi nyeupe.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Этого гусара долго принимали за поэта Дениса Давыдова, а на холсте его двоюродный брат Евграф.": {
+   "t": "Hussar huyo alifikiriwa kwa muda mrefu kuwa mshairi Denis Davydov, na juu ya canvas alikuwa binamu yake Yevgraf.",
+   "iz": "iskusstvo-01-17"
+  },
+  "Я. Белошапкина": {
+   "t": "Mimi ni Sungura Mzungu",
+   "iz": "iskusstvo-01-17"
+  },
+  "атрибуция по мундиру, внешность Дениса Давыдова, ответ Евграфа Давыдова": {
+   "t": "sifa kwa muundo, sura ya Denis Davydov, jibu la Evgraf Davydov",
+   "iz": "iskusstvo-01-17"
+  },
+  "в палитре картины": {
+   "t": "katika rangi ya picha",
+   "iz": "iskusstvo-01-17"
+  },
+  "воспоминания Гальберга, автопортрет 1828 года": {
+   "t": "kumbukumbu za Halberg, picha ya 1828",
+   "iz": "iskusstvo-01-17"
+  },
+  "гусар Кипренского и гусар из стихов Дениса Давыдова": {
+   "t": "Husari wa Kupro na husari kutoka kwa mashairi ya Denis Davydov",
+   "iz": "iskusstvo-01-17"
+  },
+  "кивер с плюмажем": {
+   "t": "kiver yenye manyoya",
+   "iz": "iskusstvo-01-17"
+  },
+  "красная ташка": {
+   "t": "chachu nyekundu",
+   "iz": "iskusstvo-01-17"
+  },
+  "красный, белый, черный, золотой": {
+   "t": "nyekundu, nyeupe, nyeusi, dhahabu",
+   "iz": "iskusstvo-01-17"
+  },
+  "мундир гусара": {
+   "t": "nguo ya gunia",
+   "iz": "iskusstvo-01-17"
+  },
+  "номер в Русском музее": {
+   "t": "namba katika Jumba la Makumbusho la Urusi",
+   "iz": "iskusstvo-01-17"
+  },
+  "общественное достояние (автор умер в 1836 году)": {
+   "t": "uwanja wa umma (mwandishi alikufa mwaka wa 1836)",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет как манифест героя 1812 года, карандашные портреты героев": {
+   "t": "Picha kama ilani ya shujaa wa 1812, picha za kalamu za mashujaa",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет как символ романтического героя": {
+   "t": "Mchoro kama ishara ya shujaa wa kimapenzi",
+   "iz": "iskusstvo-01-17"
+  },
+  "портрет отца и \"русский Вандик\", автопортрет для Уффици": {
+   "t": "Picha ya baba na \"Russian Vandik\", picha kwa ajili ya Uffici",
+   "iz": "iskusstvo-01-17"
+  },
+  "размер холста, поступление в 1897 году": {
+   "t": "ukubwa wa kitambaa, mapato ya mwaka 1897",
+   "iz": "iskusstvo-01-17"
+  },
+  "см - размер холста": {
+   "t": "cm — ukubwa wa canvas",
+   "iz": "iskusstvo-01-17"
+  },
+  "цвета": {
+   "t": "rangi",
+   "iz": "iskusstvo-01-17"
+  },
+  "четыре цвета, предгрозовое небо, освещение": {
+   "t": "rangi nne, anga la kabla ya dhoruba, taa",
+   "iz": "iskusstvo-01-17"
+  },
+  "шнуры с кистями": {
+   "t": "kamba zenye brashi",
+   "iz": "iskusstvo-01-17"
+  },
+  "эфес сабли": {
+   "t": "efes sabli",
+   "iz": "iskusstvo-01-17"
+  }
+ }
+}

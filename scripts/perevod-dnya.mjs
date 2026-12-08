@@ -28,13 +28,12 @@ import { pamyat, slovar, podskazki, vstavit } from '../src/lib/perevod-pamyat.mj
 import { PAPKA_DNYA, PAPKA_IGR, chitat, zapisat } from '../src/lib/perevod-papki.mjs';
 import { perevodimyeStroki, skhemaMuzeya, kuski, doslovnye } from '../src/lib/perevod-polya.mjs';
 import { chitatPamyat, zapisatPamyat, dobavit, izPamyati } from '../src/lib/pamyat-segmentov.mjs';
-import { latinizirovat } from '../src/lib/latinica.mjs';
+import { latinizirovat, ostatki, sovremenno, bezRusskih, RUSSKIE } from '../src/lib/latinica.mjs';
 
 const VSE = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
 const TOLKO = process.env.PEREVOD_YAZYKI?.split(',').map((c) => c.trim()).filter(Boolean);
 const KODY = TOLKO ? VSE.filter((c) => TOLKO.includes(c)) : VSE;
 const KIR = /[а-яё]/i;
-const RUSSKIE = { uk: /[ыэъё]/i, kk: null }; // у украинского и казахского кириллица своя — ищутся только русские буквы
 // Код языка сайта — BCP 47 с письмом (zh-Hans, п. 145); переводчик знает только основной подтег (zh). Файл строк — под кодом сайта.
 const kodPerevodchika = (code) => code.split('-')[0];
 // Р1021: --proverka — только машинная проверка и пересчёт _gotovo по уже лежащим переводам: ни переводчика, ни памяти
@@ -123,11 +122,15 @@ const kuskiStroki = (x, k) => { const t = x.fayl.ru[k]; if (!razbor.has(t)) razb
 const ekran = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Р928: куски с терминами словаря. Мягко — термин подставлен в текст куска, модель видит предложение целиком;
 // жёстко (второй проход, если модель термин всё же исказила) — термин отдельным дословным куском.
+// Кусок, где кроме терминов нет слов (заголовок «Николай Гастелло», Р1137), — дословно и в первом проходе: голое имя модель
+// достраивает в предложение («What are you doing here ?») или копирует русским. В ячейке «вставка~основа» термин — вставка.
 // Р968 п.5: сначала память предложений — найденное предложение идёт в перевод дословным куском (m: true), в модель — остальное.
 const kuskiTerminov = (x, k, code, zhestko) => kuskiStroki(x, k).flatMap((c) => (c.p ? izPamyati(c, SEGMENTY[code], x.slova, code) : [c])).flatMap((c) => {
   if (!c.p) return [c];
   const t = vstavit(x.slova, c.t, code);
-  const slova = zhestko ? [...new Set(x.slova.map((s) => s[code]))].filter((v) => v && t.includes(v)).sort((a, b) => b.length - a.length) : [];
+  const vse = [...new Set(x.slova.map((s) => s[code]?.split('~')[0]))].filter((v) => v && t.includes(v)).sort((a, b) => b.length - a.length);
+  const tolkoTerminy = vse.length > 0 && !/\p{L}/u.test(vse.reduce((s, v) => s.replaceAll(v, ' '), t));
+  const slova = zhestko || tolkoTerminy ? vse : [];
   if (!slova.length) return [{ ...c, t }];
   return t.split(new RegExp(`(${slova.map(ekran).join('|')})`, 'u')).filter(Boolean)
     .map((y) => (slova.includes(y) || !/\p{L}/u.test(y) ? { t: y, p: false } : { t: y, p: true, a: c.a }));
@@ -169,6 +172,27 @@ if (!PROVERKA || LATINICA) for (const x of dni) for (const code of KODY.filter((
     if (l !== t) { zapisatPerevod(x.fayl, code, k, l); x.sdelano.add(code); x.latinicey = (x.latinicey ?? 0) + 1; }
   }
 }
+// О2, пункт 4 учёта (07.12.2026): что осталось кириллицей и после латиницы (строчное слово, дореформенная подпись), — оборотом
+// в переводчик и на место; повтор кириллицей — латиницей (src/lib/latinica.mjs ostatki, bezRusskih). Иначе язык дня «не готов» навсегда.
+// переводчик пишет отдельное слово с заглавной: «открытка» → «Поштовка» посреди фразы
+const strochnaya = (o, t) => (/^\p{Ll}/u.test(o) ? t.charAt(0).toLocaleLowerCase() + t.slice(1) : t);
+if (!PROVERKA) {
+  const mesta = KODY.map((code) => ({ code, mesta: dni.flatMap((x) => Object.keys(x.fayl[code] ?? {})
+    .filter((k) => k in x.fayl.ru && !staroeX.get(x).has(`${code} ${k}`) && kirillicaVPerevode(x, k, code)).map((k) => ({ x, k }))) }))
+    .filter((z) => z.mesta.length);
+  const oboroty = (z) => [...new Set(z.mesta.flatMap(({ x, k }) => {
+    const out = [];
+    ostatki(x.fayl[z.code][k], doslovnye(x.fayl.ru[k], k, x.ne), z.code, (o) => { out.push(sovremenno(o)); return o; });
+    return out;
+  }))];
+  const zadachi = mesta.map((z) => ({ ...z, teksty: oboroty(z) })).filter((z) => z.teksty.length);
+  const gotovo = zadachi.length ? nllb(zadachi.map((z) => ({ code: kodPerevodchika(z.code), teksty: z.teksty }))) : {};
+  for (const z of zadachi) for (const { x, k } of z.mesta) {
+    const t = ostatki(x.fayl[z.code][k], doslovnye(x.fayl.ru[k], k, x.ne), z.code,
+      (o) => strochnaya(o, bezRusskih(gotovo[kodPerevodchika(z.code)][z.teksty.indexOf(sovremenno(o))] ?? o, z.code).replaceAll('"', ''))); // кавычка ломала бы alt
+    if (t !== x.fayl[z.code][k]) { zapisatPerevod(x.fayl, z.code, k, t); x.sdelano.add(z.code); x.poslovno = (x.poslovno ?? 0) + 1; }
+  }
+}
 function pomehi(x, code) {
   const out = { pustye: [], kirillica: [], terminy: [] };
   for (const [k, ru] of Object.entries(x.fayl.ru)) {
@@ -192,9 +216,15 @@ for (const x of dni) {
     const prochie = Object.fromEntries(Object.entries(TOLKO ? x.fayl._gotovo ?? {} : {}).filter(([c]) => !KODY.includes(c)));
     x.fayl._gotovo = { ...prochie, ...gotovy };
   }
-  zapisat(x.papka, x.kuda, x.fayl, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
+  // Р1125 п.4: группа матрицы perevod.yml (PEREVOD_YAZYKI) пишет только ru и свои языки. Раньше chitat() поднимал все 39 языков
+  // и zapisat() переписывал их файлы в каждой группе: шаг obratno (git status) сверял обратным переводом все 39 языков
+  // в каждой из 10 групп — 35–92 мин на задачу из 1–2,5 ч (прогон 47700031735), а артефакт группы вёз чужие старые файлы,
+  // которые sdat кладёт поверх свежих. Как в мире — каждый шард матрицы отдаёт только свою часть
+  // (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations).
+  const svoi = TOLKO ? Object.fromEntries(Object.entries(x.fayl).filter(([k]) => k.startsWith('_') || k === 'ru' || KODY.includes(k))) : x.fayl;
+  zapisat(x.papka, x.kuda, svoi, x.otstup, { ruVKorne: x.papka === PAPKA_IGR });
   const n = Object.keys(x.fayl.ru).length;
-  console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}, предложений из памяти ${x.predlozheniy ?? 0}, терминов словаря подставлено ${x.terminov ?? 0}, имён латиницей ${x.latinicey ?? 0}`);
+  console.log(`${x.id}: строк ${n}, переведено ${KODY.filter((c) => Object.keys(x.fayl[c] ?? {}).length === n).length} из ${KODY.length} языков (${KODY.join(', ')}), из памяти переводов ${x.izPamyati}, предложений из памяти ${x.predlozheniy ?? 0}, терминов словаря подставлено ${x.terminov ?? 0}, имён латиницей ${x.latinicey ?? 0}, остатков кириллицы переведено ${x.poslovno ?? 0}`);
   for (const u of dlinnye(x.fayl)) console.log(`длинно: ${u.code} ${u.kluch} ${u.dlina} > ${u.potolok}`);
 }
 // Р968 п.5: принятые переводы дня — в память предложений (src/data/perevod-pamyat/)

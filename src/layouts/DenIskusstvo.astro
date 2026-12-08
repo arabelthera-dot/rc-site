@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
-import { q, json, chromeJs, scoreJs, itogDnya, ballyDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka } from '../lib/den-razmetka.mjs';
+import { q, json, chromeJs, scoreJs, itogDnya, ballyDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka, skrytHronologiyu } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye, seriyaHtml, seriyaCss, seriyaJs } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
@@ -21,7 +21,7 @@ import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
 import { strokiMehanik } from '../lib/stroki-mehanik.mjs';
 import mehaniki from '../data/mehaniki-iskusstvo.json';
-import { yazyk, razobratPut, putNaYazyke, stroka, poUmolchaniyu, strelkaVpered } from '../lib/yazyki.mjs';
+import { yazyk, razobratPut, putNaYazyke, stroka, poUmolchaniyu } from '../lib/yazyki.mjs';
 import YazykiGolova from '../components/den/YazykiGolova.astro';
 import Yazyki from '../components/Yazyki.astro';
 import { estPerevod } from '../lib/gotovnost-perevoda.mjs';
@@ -46,6 +46,7 @@ import DenGlossariy from '../components/den/DenGlossariy.astro';
 import DenNaverh from '../components/den/DenNaverh.astro';
 import { failKalendarya } from '../lib/kalendar-dannye.mjs';
 import { kartinaLd } from '../lib/razmetka.mjs';
+import { invPoyasnit } from '../lib/inv-nomer.mjs';
 import { kartina as kartinaKartochka } from '../lib/kartiny.mjs';
 import { avtorLd, galereyaLd } from '../lib/kartina-ld.mjs';
 import { redakciyaLd, zhurnal } from '../lib/redakciya.mjs';
@@ -109,8 +110,9 @@ const sobytie = d.head.sobytie?.replace(new RegExp(`(?:,\\s*| \\()${d.head.god}(
 const kogda = sobytie && `${den}${d.head.god}: ${sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
 // Р975 п.12: день с датой события — «1 января в истории России: <хук>» (src/lib/title-vkladki.mjs); og:title прежний.
-// Без даты (условная, Р831) или без хука — как было.
-const title = den && d.lead?.hook ? titleIstorii(s('denVIstorii').replace('{d}', den.trim()), d.lead.hook)
+// Дата условная (Р831) — во вкладке день календаря музея: «1 января в истории России» (r1123 п.12, как 01-02 и 01-03); og:title прежний.
+// Без хука — как было.
+const title = d.lead?.hook ? titleIstorii(s('denVIstorii').replace('{d}', (den || dm(d.key)).trim()), d.lead.hook)
   : kogda ? titleVkladki(kogda, muzeyName, lang.code === 'ru' ? undefined : s('portalImya')) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
 // Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
@@ -132,17 +134,16 @@ const itogIgry = Object.entries(ballyDnya(d)).sort(([a], [b]) => (a === 'q' ? 1 
 const itogDnyaJs = `window.RC_ITOG_DNYA=${json({ igry: itogIgry, s: { zag: s('itdZag'), knopka: s('itdKnopka'), pomnit: s('itdPomnit'), skop: s('itdSkop'), vrc: s('itdVrc'), rc: s('itdRc') } })};`;
 const VERSIYA_SHABLONA = versiyaShablona('iskusstvo');
 const bez = bezOchkov(d.muzei, d.key);
-// Слой «за 2 минуты» + путь «5 минут» (Р909 п.15): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
+// Слой «за 2 минуты» + путь «5 минут» (Р909 п.15); номеров «→ факт N» в нём нет (Р1010, Р1018): из lead, fakty, stavka, zum, story — src/lib/dve-minuty.mjs; выключатель PUBLIC_DVE_MINUTY=0
 // Вход на телефоне (Р1103, свод 3.1): картина → заголовок → три факта → сама ставка → кнопки «читать/слушать» и путь 5 минут;
 // кнопки шапки дня при слое переезжают в его конец (#dve-minuty-dalshe), ставка стоит сразу за фактами, а не после зума.
 const dm2 = dveMinuty(d, { bez, code: lang.code });
 const faktyBloki = [d.fakty ?? []].flat();
 // Сквозной счёт фактов (Р1010): номера 1–15 идут по порядку блоков на странице (posle — место блока), не из поля n. Блок с чужим posle на страницу не выходит — в счёт не входит.
 const MESTA = ['daynav', 'story', undefined, 'fakty', 'video', 'audioguide', 'igra', 'quiz', 'result', 'sources', 'calendar', 'kuda-dalshe'];
-const sdvig = new Map(), nomerFakta = new Map();
+const sdvig = new Map();
 const vsegoFaktov = faktyBloki.filter((b) => MESTA.includes(b.posle)).sort((a, b) => MESTA.indexOf(a.posle) - MESTA.indexOf(b.posle)).reduce((n, b) => {
   sdvig.set(b, n);
-  (b.udary ?? []).forEach((u, i) => nomerFakta.set(u, n + i + 1));
   return n + (b.udary ?? []).length;
 }, 0);
 // Подписи шаблона — одна версия на все дни (Р1035): src/lib/shablon-dnya.mjs, карточка их не задаёт
@@ -151,7 +152,9 @@ const kal = { kicker: pd('kalendar.kicker'), h2: pd('kalendar.h2'), intro: pd('k
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
 // Р928 п.8: факт, который называет верный вариант ставки, размыт до ответа (класс posle-stavki, снимает POSLE_STAVKI_JS).
 const skrytOtvet = (b) => (d.stavka ? { ...b, udary: b.udary.map((u) => (nazyvaetOtvet(u.summary, d.stavka) ? { ...u, posleStavki: true } : u)) } : b);
-const faktyHtmlD = (b) => nePerevodit(faktyHtml(skrytOtvet(b), lang.code, sdvig.get(b), sdvig.get(b) === 0 ? vsegoFaktov : undefined), d.ne_perevodit);
+// Инв. номер с пояснением «инв. № … в собрании …» (Р1018) — подписи, документы фактов, источники, разделы; только русская
+const inv = (h) => (ru ? invPoyasnit(h) : h);
+const faktyHtmlD = (b) => nePerevodit(inv(faktyHtml(skrytOtvet(b), lang.code, sdvig.get(b), sdvig.get(b) === 0 ? vsegoFaktov : undefined)), d.ne_perevodit);
 // Пункт «Порядка» с ответом ставки: до ответа размыт хвост после тире (событие узнаётся, ответ — нет), без тире — весь пункт;
 // под пунктом — короткая плашка stavkaPlashka (Р1010), внутри кнопки ссылку ставить нельзя.
 const porT = (t) => {
@@ -161,7 +164,9 @@ const porT = (t) => {
 };
 // Снимает размытие после «Проверить ставку»; ответ помнится в localStorage — после перезагрузки не прячется снова.
 const POSLE_STAVKI_JS = `(function(){var k='rc-stavka:'+location.pathname,h=document.documentElement;function ok(){h.classList.add('stavka-sdelana')}try{if(localStorage.getItem(k))ok()}catch(e){}if(!document.getElementById('stavka-proverit'))ok();document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#stavka-proverit')){ok();try{localStorage.setItem(k,'1')}catch(e){}}},true)})();`;
-const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => r.html)].map((h) => `\n${h}`).join('');
+// Р1018: так же снимает размытие шагов «Хронологии» (skrytHronologiyu) — когда «Расставь по порядку» пройдена (список #por-spisok.gotov).
+const POSLE_PORYADKA_JS = `(function(){var k='rc-poryadok:'+location.pathname,h=document.documentElement;function ok(){h.classList.add('poryadok-proyden')}try{if(localStorage.getItem(k))ok()}catch(e){}if(!document.getElementById('por-proverit'))ok();document.addEventListener('click',function(e){var s=document.getElementById('por-spisok');if(e.target.closest&&e.target.closest('#por-proverit')&&s&&s.classList.contains('gotov')){ok();try{localStorage.setItem(k,'1')}catch(e){}}})})();`;
+const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => inv(skrytHronologiyu(r.html, d, lang.code)))].map((h) => `\n${h}`).join('');
 const o = d.oblozhka;
 // Р928 п.7: у героя srcset до 1600 px — из файла не уже 1600. Обложка дня бывает уменьшенной копией того же холста
 // (01-01: 600 px, зум — 2000 px): тогда в <img> героя идёт файл зума, если соотношение сторон то же (±2 %).
@@ -278,7 +283,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </div>
 <figcaption class="scene-caption">
   <div class="wrap">
-    <details class="scene-cap"><summary><span class="scene-cap-t"><Fragment set:html={podpisHtml(o)} /></span><span class="scene-cap-m" aria-hidden="true"><span class="o">{s('podpisEshche')}</span><span class="c">{s('podpisSvernut')}</span></span></summary></details>
+    <details class="scene-cap"><summary><span class="scene-cap-t"><Fragment set:html={inv(podpisHtml(o))} /></span><span class="scene-cap-m" aria-hidden="true"><span class="o">{s('podpisEshche')}</span><span class="c">{s('podpisSvernut')}</span></span></summary></details>
     <span class="scene-hint">{o.hint}</span>
   </div>
 </figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o, lang.code)} />}
@@ -313,7 +318,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {dm2 && (<section class="block" id="dve-minuty" aria-label={s('iskDm2')}><div class="wrap">
   <div class="kicker">{s('iskDm2Kicker')}</div>
-  <ul class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} />{nomerFakta.has(u) && <a class="dm-k" href={`#fakt-${nomerFakta.get(u)}`}>{strelkaVpered(lang.dir)} {s('iskDm2KFaktu')} {nomerFakta.get(u)}</a>}</li>)}</ul>
+  <ul class="dm-fakty">{dm2.fakty.map((u) => <li><Fragment set:html={nePerevodit(u.summary, d.ne_perevodit)} /></li>)}</ul>
   {dm2.stavka && !st && <p class="dm-stavka"><b>{s('iskDm2Stavka')}</b> <Fragment set:html={dm2.stavka.vopros} /> <a href="#stavka">{s('iskDm2StavkaSsylka')}</a></p>}
 </div></section>)}
 {st && (<section class="block" id="stavka"><div class="wrap">
@@ -412,7 +417,8 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 {d.audioguide && <section class="block" id="audioguide"></section>}<Fragment set:html={posle('audioguide')} />
 
-{ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{/* Блоки razdely с posle: kadry — один раз, в той ветке (с игрой ik или без), что выводит кадры; без условия шли дважды (r1136, 01-01). */}
+{ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}{ik && <Fragment set:html={posle('kadry')} />}
 {ik && (<section class="block" id="igrovaya"><div class="wrap">
   <div class="kicker">{s('ikKicker')}</div>
   <h2>{s('ikH2')}</h2>
@@ -533,7 +539,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <p id="pz-status" role="status" aria-live="polite"></p>
 </div></section>)}
 
-{!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{!ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={inv(podpisHtml(f))} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}{!ik && <Fragment set:html={posle('kadry')} />}
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">
@@ -578,14 +584,14 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </div></section>)}
 
 {sled && <Fragment set:html={vzhivuyuHtml(d, lang.code) + oboiHtml(d, lang.code)} />}
-<Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d)} />
+<Fragment set:html={podlinnikChitatHtml(sled ? { ...d, gde_uvidet: undefined } : d, undefined, false, s)} />
 <DenGlossariy d={d} />
 <section class="block" id="sources">
   <div class="wrap">
     <div class="kicker">{s('denIstochnikiKicker')}</div>
     <h2>{s('denIstochnikiH2')}</h2>
     <ul class="sources">
-      {d.sources.map((s) => 'html' in s ? <li><Fragment set:html={s.html} /></li> : <li><a href={s.href} rel="noopener" target="_blank"><Fragment set:html={s.title} /></a>{s.pometka ? ` ${s.pometka}` : ''}: <Fragment set:html={s.note} /></li>)}
+      {d.sources.map((s) => 'html' in s ? <li><Fragment set:html={inv(s.html)} /></li> : <li><a href={s.href} rel="noopener" target="_blank"><Fragment set:html={inv(s.title)} /></a>{s.pometka ? ` ${s.pometka}` : ''}: <Fragment set:html={s.note} /></li>)}
     </ul>
   </div>
 </section><Fragment set:html={posle('sources')} />
@@ -653,6 +659,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   {s('portalImya')} · {muzeyName}</div></footer>
 
 <script is:inline set:html={POSLE_STAVKI_JS}></script>
+<script is:inline set:html={POSLE_PORYADKA_JS}></script>
 {ik && <script is:inline set:html={DOROZHKI_JS}></script>}
 <script is:inline set:html={scoreJs(d, lang.code) + 'window.MUSEUM_SCORE.pomnit=1;'}></script>
 <script is:inline src={K + 'assets/museum-score.js'}></script>

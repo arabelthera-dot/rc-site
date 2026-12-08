@@ -27,6 +27,9 @@ main{max-width:720px;margin:0 auto;padding:10px 16px 40px}
 
 .calstat{font-size:var(--razmer-13px);opacity:.85;margin:6px 0 20px;padding:11px 14px;background:var(--panel);border:1px solid var(--cvet-c9a84c-a25);border-radius:var(--skruglenie-12px)}
 .calstat b{color:var(--gold-l)}
+/* таблица года листается внутри себя, страница не шире экрана 390 (Р1024, О7) */
+.tablica-prokrutka{max-width:100%;overflow-x:auto}
+.yadro-tablica td{overflow-wrap:anywhere}
 .cmon{margin:0 0 20px}
 .cmon h2{font-size:var(--razmer-13px);letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:normal;margin:0 0 9px;display:flex;justify-content:space-between;align-items:baseline}
 .cmon h2 .cnt{font-size:var(--razmer-11px);letter-spacing:.5px;text-transform:none;opacity:.5;color:var(--txt)}

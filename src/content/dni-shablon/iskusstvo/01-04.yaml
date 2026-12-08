@@ -1,6 +1,29 @@
 muzei: iskusstvo
 key: 01-04
 adres: den
+istochniki: [{"id":"tretyakov-spas-1661","baza":"tretyakov","nazvanie":"Третьяковская галерея · С. Ушаков, «Спас Нерукотворный», 1661 (инв. 28601)","ssylka":"https://my.tretyakov.ru/app/masterpiece/8823"},{"id":"tretyakov-spas-1673","baza":"tretyakov","nazvanie":"Третьяковская галерея · С. Ушаков, «Спас Нерукотворный» из ризницы Троице-Сергиевой лавры, 1673","ssylka":"https://my.tretyakov.ru/app/masterpiece/20231"},{"id":"tretyakov-drevo-gosudarstva","baza":"tretyakov","nazvanie":"Третьяковская галерея · С. Ушаков, «Похвала иконе „Богоматерь Владимирская“ (Древо государства Российского)»","ssylka":"https://my.tretyakov.ru/app/masterpiece/8824"},{"id":"rusmuseumvrm-troica","baza":"sajt-organizacii","nazvanie":"Виртуальный Русский музей · С. Ушаков, «Троица Ветхозаветная», 1671 (ДРЖ-2147)","ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh_2147/index.php"},{"id":"rusmuseumvrm-spas-1677","baza":"sajt-organizacii","nazvanie":"Виртуальный Русский музей · С. Ушаков, «Спас Нерукотворный» (ДРЖ-2152), 1677","ssylka":"https://rusmuseumvrm.ru/data/collections/ikonopis/drzh-2152/index.php"},{"id":"artinvestment-gtg-ushakov","baza":"sajt-organizacii","nazvanie":"ARTinvestment.RU · пресс-релиз ГТГ «Симон Ушаков — царский изограф»","ssylka":"https://artinvestment.ru/news/exhibitions/20150909_gtg_ushakov.html"},{"id":"kommersant-ushakov","baza":"sajt-organizacii","nazvanie":"Коммерсантъ · «Симон Ушаков: жизнь, творчество, значение»","ssylka":"https://www.kommersant.ru/doc/2865704"},{"id":"nkj-carev-izograf","baza":"sajt-organizacii","nazvanie":"Наука и жизнь · «Царев изограф»","ssylka":"https://www.nkj.ru/archive/articles/900/"},{"id":"istorik-obraz-gosudarstva","baza":"sajt-organizacii","nazvanie":"Журнал «Историк» · «Образ государства и династии»","ssylka":"https://xn--h1aagokeh.xn--p1ai/picture/2"},{"id":"feb-avvakum-ob-ikonnom-pisanii","baza":"feb","nazvanie":"ФЭБ · протопоп Аввакум, «Беседа четвертая. Об иконном писании»","ssylka":"http://feb-web.ru/feb/avvakum/texts/a34/a34-209-.htm?cmd=p","avtor":"протопоп Аввакум"}]
+god_pokaza: 2027
+citaty: []
+podskazki_igry: "net"
+togda_sejchas: "net"
+skvoznye_linii: "net"
+predmet_3d: "net"
+panorama_360: "net"
+staraya_karta: "net"
+marshrut: "net"
+data_sobytiya: "1661-01-04"
+data_uslovnaya: "Дата условная: известен только год иконы, 1661; 4 января — день календаря музея. Старый стиль не ставится: у дня картины нет."
+chto_sluchilos: "Симон Ушаков написал «Спас Нерукотворный» — с этой иконы в Москве начался «живоподобный» лик."
+god: 1661
+god_tochnost: "tochno"
+ves: "glavnoe"
+tyazhelaya_tema: "net"
+velichina_chislo: 55
+velichina_edinica: "см"
+velichina_chto: "высота иконы «Спас Нерукотворный» — 55 сантиметров при ширине 48"
+etiketka_oblozhki: ["Симон Ушаков, «Спас Нерукотворный», 1661","Дерево, левкас, яичная темпера, 55 × 48 см"]
+slovar: ["mesto:moskva"]
+mesto_sobytiya: "mesto:moskva"
 head:
   title: «Спас Нерукотворный» · Симон Ушаков — Музей русского искусства
   description: '«Спас Нерукотворный» Симона Ушакова, 1661: с этой иконы в Москве начался «живоподобный» лик. История иконы, факты, игра и викторина.'
@@ -28,6 +51,7 @@ head:
       '@type': Organization
       name: Русская цивилизация
 oblozhka:
+  hranitel: Государственная Третьяковская галерея
   src: /muzei/iskusstvo/media/01-04-spas-nerukotvornyy-1661.jpg
   alt: Лик Христа на белом плате с золотым узором, плат завязан вверху двумя узлами, внизу греческая надпись и надписи в нижнем поле.
   data_source: https://my.tretyakov.ru/app/masterpiece/8823
@@ -36,6 +60,16 @@ oblozhka:
   width: 1251
   height: 1600
   hint: Икона · 1661
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  podpis_kogda: "1661"
+  podpis_gde: "Государственная Третьяковская галерея"
+  podpis_chto: "«Спас Нерукотворный»"
+  nomer_snimka: "net"
+  nomer_predmeta: "инв. 28601"
+  vid: "kartina"
+  prava: {"god_smerti_avtora":1686,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://my.tretyakov.ru/app/masterpiece/8823","avtor":"Симон Ушаков","god_sozdaniya":"1661","anonim":false,"otkuda":"Третьяковская галерея · «Спас Нерукотворный» (инв. 28601)","baza":"tretyakov"}
+  podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://my.tretyakov.ru/app/masterpiece/8823"}
 zum:
   src: /muzei/iskusstvo/media/01-04-spas-nerukotvornyy-1661.jpg
   width: 1251
@@ -48,14 +82,17 @@ zum:
     y: 0.45
     t: Лик
     d: Лицо вылеплено слоями охры с широкими высветлениями. Отдельные мазки в верхних слоях едва различимы.
+    tema: лицо
   - x: 0.04
     y: 0.03
     t: Узлы плата
     d: Белый плат держится вверху на двух узлах. Такую схему знали со второй половины XIII века.
+    tema: головной убор
   - x: 0.55
     y: 0.79
     t: Греческая надпись
     d: В нижней части плата — греческая надпись.
+    tema: надпись
   detali:
     sekund: 60
     celi:
@@ -67,6 +104,7 @@ zum:
       y: 0.93
       n: надписи в нижнем поле
       d: Внизу на плате и на поле иконы — надписи.
+      tema: надпись
     - x: 0.15
       y: 0.65
       n: золотой орнамент каймы
@@ -144,10 +182,39 @@ kompoziciya:
     - - 0.55
       - 0.79
     t: Надпись в нижней части плата.
+sravnenie:
+  h2: 'Лик на ткани: «Спас Нерукотворный» Ушакова и «Плат святой Вероники» Клода Меллана'
+  lead: Почти в одни годы два мастера изобразили одно чудо — лик Христа, оставшийся на ткани. Француз Клод Меллан сделал гравюру в 1649 году, Симон Ушаков написал икону в 1661-м. Сравните их и решите сами, в чём сила Ушакова.
+  zapad:
+    src: /muzei/iskusstvo/media/mellan-plat-veroniki.jpg
+    width: 1517
+    height: 2048
+    alt: Лик Христа в терновом венце на светлой ткани; всё изображение нарисовано одной закрученной линией, которая спиралью расходится от кончика носа; внизу латинская надпись.
+    podpis: Клод Меллан, «Плат святой Вероники», 1649. Гравюра резцом, чёрная краска на желтоватой бумаге. 43,3 × 31,6 см (доска). Институт искусств Чикаго.
+    muzei: Институт искусств Чикаго
+    data_source: https://www.artic.edu/artworks/47146
+    license: общественное достояние, CC0
+  vopros: Чем «Спас Нерукотворный» Ушакова сильнее «Плата святой Вероники» Меллана?
+  varianty:
+  - 'Ушаков вписал живое, объёмное лицо в старую схему плата с двумя узлами: многослойная охра и сплавленные мазки делают лик мягким, а икона остаётся иконой древнего образца'
+  - Ушаков, как Меллан, нарисовал весь лик одной непрерывной линией
+  - Ушаков написал Христа в терновом венце и с каплями крови, чтобы показать страдание
+  verno: 0
+  razbor:
+  - 'Институт искусств Чикаго объясняет: плат — ткань, которой святая Вероника отёрла лицо Христа на пути к казни, и на ней остался отпечаток лица. Меллан вырезал портрет будто одной непрерывной линией: спираль идёт от кончика носа наружу и рисует ткань, а где резец давит сильнее, линия толстеет.'
+  - Третьяковская галерея пишет, что плат с двумя узлами вверху известен в иконах со второй половины XIII века. Внутри этой схемы Ушаков сначала сделал графью и тёмный рисунок, потом в несколько слоёв положил охру с высветлениями, и верхние мазки кажутся сплавленными друг с другом.
+  - У Меллана чудо — в ловкости одной линии. У Ушакова с этого Спаса в Москве начинается «живоподобие» — приёмы, которые передают объём, фактуру и цвет лица. И всё же, по мнению музея, икона, скорее всего, повторяет один из древних почитаемых московских образов.
+  istochniki:
+  - t: Институт искусств Чикаго · Claude Mellan, «The Sudarium of Saint Veronica»
+    href: https://www.artic.edu/artworks/47146
+  - t: Третьяковская галерея · С. Ушаков, «Спас Нерукотворный», 1661
+    href: https://my.tretyakov.ru/app/masterpiece/8823
+  - t: ARTinvestment.RU, пресс-релиз ГТГ «Симон Ушаков – царский изограф»
+    href: https://artinvestment.ru/news/exhibitions/20150909_gtg_ushakov.html
 kroshka: 4 января · «Спас Нерукотворный» Ушакова
 lead:
   data: 4 января · 1661
-  privyazka: 4 января в музее — «Спас Нерукотворный» Симона Ушакова (1661), самый ранний его Спас. О нём эта страница.
+  privyazka: 4 января в музее — «Спас Нерукотворный» Симона Ушакова (1661), самый ранний его Спас.
   kto: Симон Фёдорович Ушаков · иконописец, царский изограф
   h1: «Спас Нерукотворный»
   hook: С этой иконы в Москве начался «живоподобный» лик — а настоящую дату Ушакова, 1661, реставраторы нашли под поздней записью только к 2015 году.

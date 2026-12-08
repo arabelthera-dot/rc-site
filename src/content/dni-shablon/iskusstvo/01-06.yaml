@@ -1,6 +1,29 @@
 muzei: iskusstvo
 key: 01-06
 adres: den
+istochniki: [{"id":"rusmuseumvrm-zimnij-vecher","baza":"sajt-organizacii","nazvanie":"Виртуальный Русский музей · карточка картины И. Э. Грабаря «Зимний вечер», Ж-6113","ssylka":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php"},{"id":"artefakt-zimnij-vecher","baza":"ar_culture","nazvanie":"Культура.РФ, Артефакт · И. Э. Грабарь, «Зимний вечер» (ГРМ)","ssylka":"https://ar.culture.ru/ru/subject/zimniy-vecher-3"},{"id":"artefakt-inej","baza":"ar_culture","nazvanie":"Культура.РФ, Артефакт · И. Э. Грабарь, «Иней» (Ярославский художественный музей)","ssylka":"https://ar.culture.ru/ru/subject/iney"},{"id":"lavrus-sneg-i-inej","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея, «Лаврус» · «Снег и иней в пейзажах Игоря Грабаря»","ssylka":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/"},{"id":"lavrus-10-kartin","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея, «Лаврус» · «10 картин Игоря Грабаря, которые нужно знать»","ssylka":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/"},{"id":"tg-m-grabar-2022","baza":"sajt-organizacii","nazvanie":"Журнал «Третьяковская галерея», № 3, 2022 · «Мне нужно только искусство…» (выставка Игоря Грабаря)","ssylka":"https://www.tg-m.ru/articles/3-2022-76/mne-nuzhno-tolko-iskusstvo-iskusstvo-i-bolshe-nichego-vystavka-igorya-grabarya","god":2022},{"id":"my-tretyakov-ivanov-semya","baza":"tretyakov","nazvanie":"Третьяковская галерея · С. В. Иванов, «Семья»","ssylka":"https://my.tretyakov.ru/app/masterpiece/10896"},{"id":"tretyakov-impressionizm-grabar","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея · «Импрессионизм — знакомый и неизвестный. К выставке Игоря Грабаря»","ssylka":"https://www.tretyakovgallery.ru/edu/o/impressionizm-znakomyy-i-neizvestnyy-k-vystavke-igorya-grabarya/"},{"id":"tretyakov-fevralskaya-lazur","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея · «От февральской лазури к мартовскому солнцу»","ssylka":"https://www.tretyakovgallery.ru/edu/o/ot-fevralskoy-lazuri-k-martovskomu-solntsu-/"},{"id":"rusmuseum-grabar-150","baza":"rusmuseum","nazvanie":"Русский музей · выставка «Игорь Грабарь. К 150-летию со дня рождения» (среди шедевров — «Зимний вечер», 1903)","ssylka":"https://rusmuseum.ru/exhibitions/archive/igor-grabar-k-150-letiyu-so-dnya-rozhdeniya/"}]
+god_pokaza: 2027
+citaty: []
+podskazki_igry: "net"
+togda_sejchas: "net"
+skvoznye_linii: "net"
+predmet_3d: "net"
+panorama_360: "net"
+staraya_karta: "net"
+marshrut: "net"
+data_sobytiya: "1903-01-06"
+data_uslovnaya: "Дата условная: известен только год картины, 1903; 6 января — день календаря музея. Старый стиль не ставится: у дня картины нет."
+chto_sluchilos: "Игорь Грабарь написал «Зимний вечер» и в 1903 году впервые увидел то, чего раньше не замечал: снег не белый, а бирюзово-сиреневый."
+god: 1903
+god_tochnost: "tochno"
+ves: "glavnoe"
+tyazhelaya_tema: "net"
+velichina_chislo: 1
+velichina_edinica: "день"
+velichina_chto: "на столько Грабарь заехал к Сергею Иванову под Яхрому — и написал «Зимний вечер»"
+etiketka_oblozhki: ["Игорь Грабарь, «Зимний вечер», 1903","Холст, масло"]
+slovar: ["mesto:moskva"]
+mesto_sobytiya: {"nazvanie":"Под Яхромой, Подмосковье","shirota":56.29,"dolgota":37.48}
 head:
   title: «Зимний вечер» · Игорь Грабарь — Музей русского искусства
   description: "«Зимний вечер» Игоря Грабаря, 1903: в тот день у Иванова художник увидел, что снег не белый, а бирюзово-сиреневый. История картины, факты, игра и викторина."
@@ -28,6 +51,7 @@ head:
       "@type": Organization
       name: Русская цивилизация
 oblozhka:
+  hranitel: Государственный Русский музей
   src: /muzei/iskusstvo/img/01-06-zimniy-vecher.jpg
   alt: "Занесённый снегом уголок крестьянского двора: изгородь, бревенчатый сарай и тонкие деревца, низкое солнце и бирюзово-сиреневые тени на снегу."
   data_source: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php
@@ -36,6 +60,16 @@ oblozhka:
   width: 1200
   height: 879
   hint: Картина · 1903
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: false
+  podpis_kogda: "1903"
+  podpis_gde: "Государственный Русский музей"
+  podpis_chto: "«Зимний вечер»"
+  nomer_snimka: "net"
+  nomer_predmeta: "Ж-6113"
+  vid: "kartina"
+  prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php","avtor":"Игорь Грабарь","god_sozdaniya":"1903","anonim":false,"otkuda":"Русский музей · «Зимний вечер» (Ж-6113)","baza":"rusmuseum"}
+  podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php"}
 zum:
   src: /muzei/iskusstvo/img/01-06-zimniy-vecher.jpg
   width: 1200
@@ -48,6 +82,7 @@ zum:
       y: 0.65
       t: Синяя дорога тени
       d: Тени на снегу не серые, а бирюзово-сиреневые. Такие тени Грабарь открыл для себя именно в тот день.
+      tema: зима
     - x: 0.52
       y: 0.33
       t: Сарай как опал
@@ -67,6 +102,7 @@ zum:
         y: 0.3
         n: тонкие берёзы
         d: Голые деревца на фоне сарая.
+        tema: дерево
       - x: 0.79
         y: 0.37
         n: стога справа
@@ -75,6 +111,7 @@ zum:
         y: 0.95
         n: подпись художника
         d: В правом нижнем углу — подпись художника и год 1903.
+        tema: надпись
 pazl:
   setka: 3
   kicker: Пазл картины
@@ -142,6 +179,35 @@ kompoziciya:
         - - 0.95
           - 0.15
       t: Справа стога и тёмная ель уравновешивают сарай.
+sravnenie:
+  h2: 'Снег у деревенских домов: «Зимний вечер» Грабаря и «Сандвика, Норвегия» Клода Моне'
+  lead: Зимой 1895 года Клод Моне поехал в Норвегию и писал занесённую снегом деревню Сандвику. Через восемь лет, в 1903 году, Игорь Грабарь заехал к другу, художнику Сергею Иванову, и написал засыпанный снегом уголок крестьянского двора. Сравните их и решите сами, в чём сила Грабаря.
+  zapad:
+    src: /muzei/iskusstvo/media/mone-sandvika-norvegiya.jpg
+    width: 1686
+    height: 1319
+    alt: 'Норвежская деревня под снегом: серый мост дугой над речкой, за ним дома с белыми крышами и красными стенами, справа голые деревья в инее, вдали лесистая гора; всё в бледных розовых, голубых и сиреневых тонах.'
+    podpis: Клод Моне, «Сандвика, Норвегия», 1895. Холст, масло. 73,4 × 92,5 см. Чикагский институт искусств.
+    muzei: Чикагский институт искусств
+    data_source: https://www.artic.edu/artworks/86998
+    license: общественное достояние, CC0
+  vopros: Чем «Зимний вечер» Грабаря сильнее «Сандвики» Моне?
+  varianty:
+  - Грабарь написал знаменитый вид с мостом и горой, который узнаёт каждый
+  - 'Грабарь нашёл драгоценность в простом дворе: под низким солнцем его снег светится лилово-синим, охрой и голубым, а старые брёвна сарая отливают опалом и жемчугом'
+  - Грабарь долго смешивал краски на палитре, чтобы снег вышел ровным и белым
+  verno: 1
+  razbor:
+  - 'Чикагский институт искусств рассказывает, что поездка в Норвегию далась Моне тяжело: среди снегов он поначалу не мог найти хороших видов. За два месяца он всё же написал 29 норвежских картин, из них не меньше шести — виды Сандвики. Железный мост здесь мог напомнить ему японский мостик в его саду в Живерни.'
+  - Грабарь писал, что в тот день выглянуло солнце и он увидел «бирюзово-сиреневые переливы на снегу». Культура.РФ пишет о свечении лилово-синего, охры и пронзительно голубого на его снегу, а брёвна старого сарая на солнце у него отливают опалово-жемчужными оттенками.
+  - Русский музей пишет, что Грабарь не смешивал краски на палитре, а клал каждый чистый цвет коротким ударом кисти. Моне искал красивый вид, а Грабарь сделал праздник из угла обычного двора.
+  istochniki:
+  - t: Чикагский институт искусств · Claude Monet, «Sandvika, Norway»
+    href: https://www.artic.edu/artworks/86998
+  - t: Культура.РФ, Артефакт · И. Э. Грабарь, «Зимний вечер» (ГРМ)
+    href: https://ar.culture.ru/ru/subject/zimniy-vecher-3
+  - t: Виртуальный Русский музей · И. Э. Грабарь, «Зимний вечер», 1903
+    href: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php
 kroshka: 6 января · «Зимний вечер» Грабаря
 lead:
   data: 6 января · 1903

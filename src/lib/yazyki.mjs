@@ -35,11 +35,15 @@ export function yazyk(code) {
 // src/data/perevod/<код>/<музей>-<ММ-ДД>.json (scripts/perevod-dnya.mjs, папка на язык — perevod-papki.mjs) есть его раздел; прочие страницы — по ready:true.
 // Пока ни один язык, кроме русского, не готов — пусто: пометок и связей перевода нет, русский вывод прежний.
 const DEN_RE = /^muzei\/([^/]+)\/den\/(\d\d-\d\d)\/$/;
+// В кэше — только _gotovo и коды языков со строками, не сами строки (Р1127): иначе к концу сборки в памяти лежали бы
+// все файлы переводов и память росла бы с каждой переводной страницей.
 const perevody = new Map();
 function perevodDnya(museum, key) {
   const id = `${museum}-${key}`;
   if (!perevody.has(id)) {
-    perevody.set(id, chitat(PAPKA_DNYA, id) ?? {});
+    const fayl = chitat(PAPKA_DNYA, id) ?? {};
+    const est = Object.keys(fayl).filter((k) => !k.startsWith('_') && Object.keys(fayl[k] ?? {}).length);
+    perevody.set(id, { _gotovo: fayl._gotovo, est: new Set(est) });
   }
   return perevody.get(id);
 }
@@ -47,7 +51,14 @@ function perevodDnya(museum, key) {
 // Р928: музеи, у которых переведённый день строится своей страницей /<код>/muzei/<музей>/den/ММ-ДД/
 // (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — язык дня там есть, когда он прошёл машинную проверку (_gotovo),
 // независимо от ready:true всего сайта.
-export const MUZEI_S_PEREVODOM = ['iskusstvo', 'izobreteniya'];
+export const MUZEI_S_PEREVODOM = ['iskusstvo', 'izobreteniya', 'ne-sdayutsya'];
+// О2, пункт 4 учёта (07.12.2026): музеи, чьи дни переводятся ночным долгом (scripts/perevod-dolg.mjs). «Не сдаются» —
+// половина пункта 4 (1209 страниц из 2418); с многоязычным шаблоном DenNeSdayutsya музей встал в MUZEI_S_PEREVODOM,
+// и список долга с ним совпал. Отдельным списком оставлен, чтобы переводы следующего музея копились до его шаблона.
+export const MUZEI_PEREVODA = [...MUZEI_S_PEREVODOM];
+// О2, пункт 4 учёта (08.12.2026): «январь на 40 языках» — изобретения и «не сдаются» (2418 страниц), без искусства (Р1077).
+// Долг перевода (scripts/perevod-dolg.mjs) берёт их дни раньше дней прочих музеев того же месяца.
+export const MUZEI_PUNKTA4 = ['izobreteniya', 'ne-sdayutsya'];
 
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {
@@ -59,8 +70,8 @@ export function yazykiStranicy(rest) {
   const drugie = gotovye.filter((y) => y.code !== poUmolchaniyu);
   if (!drugie.length) return [];
   if (!den) return drugie;
-  const fayl = perevodDnya(den[1], den[2]);
-  return drugie.filter((y) => Object.keys(fayl[y.code] ?? {}).length);
+  const { est } = perevodDnya(den[1], den[2]);
+  return drugie.filter((y) => est.has(y.code));
 }
 
 /** Пометки hreflang: русский, языки перевода страницы и x-default (русский). Код языка — BCP 47 (yazyki.json). */

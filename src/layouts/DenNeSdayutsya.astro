@@ -16,37 +16,49 @@ import { bezOchkov } from '../lib/vozrast.mjs';
 import { podlinnikChitatHtml } from '../lib/podlinnik-chitat.mjs';
 import { rolikRyadom } from '../lib/rolik-ryadom.mjs';
 import { rolikShablonaLd } from '../lib/rolik-ld.mjs';
+import { stroka, yazyk, razobratPut, poUmolchaniyu } from '../lib/yazyki.mjs';
+import YazykiGolova from '../components/den/YazykiGolova.astro';
 const { d, museum } = Astro.props;
+// Переводная страница /<код>/muzei/ne-sdayutsya/den/ММ-ДД/ (О2, пункт 4 учёта, 07.12.2026) — приём DenIzobreteniya (Р1003):
+// строки — из src/data/stroki/<код>.json, данные дня — уже переведённая карточка ([yazyk]/…/[key].astro); конвейер
+// full-pages.mjs её не ведёт — относительные адреса держит <base> на папку музея, якоря «#раздел» — от адреса страницы.
+// Русская страница — прежняя (s(k) на ru даёт те же слова, A — тождество) плюс языковые метки <head> (YazykiGolova).
+const BASE = import.meta.env.BASE_URL;
+const lang = yazyk(razobratPut(Astro.url.pathname, BASE).code);
+const ru = lang.code === poUmolchaniyu;
+const s = (k: string) => stroka(lang.code, k);
+const self = Astro.url.pathname;
+const A = (h: string) => (ru || !h ? h : h.replace(/(\bhref\s*=\s*["'])#/g, `$1${self}#`));
 const vspomni = vspomniOn();
 const rolik = rolikRyadom(d.video);
-const muzeyName = museum.title_ru;
-const DEVIZ = 'И один в поле воин, если он по-русски скроен';
+const muzeyName = (!ru && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
+const DEVIZ = (!ru && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru;
 // Музей без дат (calendar-meta-ne-sdayutsya.json dated:false, «Календарь без дат» 27.08): ключ ММ-ДД — номер записи, не дата события;
 // во вкладке — год и событие, без числа и месяца из ключа.
 const kogda = d.head.sobytie && `${d.head.god}: ${d.head.sobytie}`;
 // заголовок вкладки ≤60 (Р560): режется служебный хвост, не название дня
-const title = kogda ? titleVkladki(kogda, muzeyName) : d.head.title;
+const title = kogda ? titleVkladki(kogda, muzeyName, ru ? undefined : s('portalImya')) : d.head.title;
 const ogTitle = kogda || d.head.og.title;
 // Ролик дня — VideoObject (Р975 п.9, src/lib/rolik-ld.mjs); ролика нет — узла нет.
 const rolikLdUzel = rolikShablonaLd({ d, ogTitle, h2: rolik.h2, site: Astro.site, base: import.meta.env.BASE_URL });
 const v = d.vizual;
 // «Итог дня»: игры в музее нет — текст без игры, не из карточки (Р831). Трагический день (Р40, src/lib/vozrast.mjs) —
 // без очков и без «Итога дня»: блока нет.
-const itog = itogDnya(d.result, ballyZaIgru(d));
+const itog = itogDnya(d.result, ballyZaIgru(d), false, lang.code);
 const bez = bezOchkov(d.muzei, d.key);
 const vizualHtml = v ? fs.readFileSync(`src/data/vizual/ne-sdayutsya/${v.imya}.html`, 'utf8').replace(/\n$/, '') : '';
 const faktyBloki = [d.fakty ?? []].flat();
-const kal = d.kalendar ?? { h2: 'Календарь стойкости', intro: 'Выбери любой день — узнаешь, кто в этот день не сдался. Листай месяцы стрелками.' };
+const kal = d.kalendar ?? { h2: s('nsKalH2'), intro: s('nsKalIntro') };
 // п.41: шифры и номера из поля ne_perevodit — в translate="no" (рассказ и факты; уникальные разделы razdely — 1:1, не трогаются).
-const faktyHtmlD = (b) => nePerevodit(faktyHtml(b), d.ne_perevodit);
+const faktyHtmlD = (b) => nePerevodit(faktyHtml(b, lang.code), d.ne_perevodit);
 const posle = (id) => [...faktyBloki.filter((b) => b.posle === id).map(faktyHtmlD), ...d.razdely.filter((r) => r.posle === id).map((r) => r.html)].map((h) => `\n${h}`).join('');
 const o = d.oblozhka;
 const chrome = chromeJs(d, muzeyName);
 ---
 <!DOCTYPE html>
-<html lang="ru" data-museum={d.muzei} data-shablon="den-ne-sdayutsya" data-lupa-vse>
+<html lang={lang.code} dir={ru ? undefined : lang.dir} data-museum={d.muzei} data-shablon="den-ne-sdayutsya" data-lupa-vse>
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8">{!ru && <base href={`${BASE}muzei/${d.muzei}/`} />}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <link rel="stylesheet" href="../../assets/rc-dizayn.css">
@@ -55,6 +67,7 @@ const chrome = chromeJs(d, muzeyName);
 
 <meta name="description" content={d.head.description}>
 <link rel="canonical" href={d.head.canonical}>
+<YazykiGolova d={d} />
 <meta property="og:type" content={d.head.og.type}>
 <meta property="og:site_name" content={d.head.og.site_name}>
 <meta property="og:title" content={ogTitle}>
@@ -67,15 +80,15 @@ const chrome = chromeJs(d, muzeyName);
 <body>
 
 <header class="top">
-  <div class="b1">Русская цивилизация</div>
-  <div class="b2">Первый цифровой музей достижений России · Цивилизация первенств — что Россия дала миру раньше всех</div>
+  <div class="b1">{s('portalImya')}</div>
+  <div class="b2">{s('portalSub')} · {s('slogan')}</div>
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
-  <div class="score" id="scoreBox" title="Баллы знаний за этот день">⭐ <span id="score">0</span> / 100</div>
+  <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>
 </header>
 
-<nav class="crumbs" aria-label="Хлебные крошки"><div class="wrap">
-  <a href="../../index.html">Русская цивилизация</a>
+<nav class="crumbs" aria-label={s('denKroshki')}><div class="wrap">
+  <a href="../../index.html">{s('portalImya')}</a>
   <span class="sep">›</span>
   <a href="index.html">{muzeyName}</a>
   <span class="sep">›</span>
@@ -88,10 +101,10 @@ const chrome = chromeJs(d, muzeyName);
 </div>
 <figcaption class="scene-caption">
   <div class="wrap">
-    <div class="scene-cap"><Fragment set:html={podpisHtml(o)} /></div>
+    <div class="scene-cap"><Fragment set:html={A(podpisHtml(o))} /></div>
     <span class="scene-hint">{o.hint}</span>
   </div>
-</figcaption>{o.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(o)} />}
+</figcaption>{o.opisanie_dlinnoe && <Fragment set:html={A(opisanieHtml(o, lang.code))} />}
 </figure>)}
 
 <header class="hero-lead">
@@ -103,8 +116,8 @@ const chrome = chromeJs(d, muzeyName);
     <h1><Fragment set:html={d.lead.h1} /></h1>
     <p class="hook"><Fragment set:html={d.lead.hook} /></p>
     <div class="hero-btns">
-      <button class="btn gold" id="readBtn" type="button">Читать историю ↓</button>
-      {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">🎧 Слушать аудиогид</button>}
+      <button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>
+      {d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}
     </div>
   </div>
 </header>
@@ -117,9 +130,9 @@ const chrome = chromeJs(d, muzeyName);
   </div>
 </div>
 
-<nav class="daynav" aria-label="Разделы дня">
+<nav class="daynav" aria-label={s('denRazdely')}>
   <div class="wrap">
-    {d.daynav.map((n) => <a href={`#${n.id}`}>{n.label}</a>)}
+    {d.daynav.map((n) => <a href={ru ? `#${n.id}` : `${self}#${n.id}`}>{n.label}</a>)}
   </div>
 </nav><Fragment set:html={posle('daynav')} />
 
@@ -128,7 +141,7 @@ const chrome = chromeJs(d, muzeyName);
     <div class="kicker">{d.story.kicker}</div>
     <h2>{d.story.h2}</h2>
     {d.story.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.story.intro} /></p>}
-    {d.story.udary && <Fragment set:html={nePerevodit(udaryHtml(d.story.udary), d.ne_perevodit)} />}
+    {d.story.udary && <Fragment set:html={A(nePerevodit(udaryHtml(d.story.udary, lang.code), d.ne_perevodit))} />}
     {d.story.abzacy && <Fragment set:html={d.story.abzacy.map((a) => (/^\s*</.test(a) ? a : `<p>${a}</p>`)).join('\n    ')} />}
   </div>
 </section><Fragment set:html={posle('story')} />
@@ -137,16 +150,16 @@ const chrome = chromeJs(d, muzeyName);
 
 {d.video && (<section class="block" id="video">
   <div class="wrap">
-    <div class="kicker">Видео дня</div>
+    <div class="kicker">{s('denVideoKicker')}</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">{rolik.h2}</h2><span style="background:var(--gold-g);color:var(--gold);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:3px 14px;font-size:12px;font-weight:600;font-family:'Inter',sans-serif" data-rc-video-field={d.video.pole} data-rc-video-suffix={d.video.suffix}>{rolik.badge}</span></div>
     <p style="color:var(--muted);margin-top:0"><Fragment set:html={d.lead.hook} /></p>
     <video controls playsinline preload="none" poster={rolik.poster} data-rc-video={d.video.klyuch} data-rc-format={d.video.format} style="width:100%;aspect-ratio:16/9;background:#050c18;border-radius:14px;display:block;box-shadow:0 8px 40px rgba(0,0,0,.5)">
       <source src={rolik.mp4} type="video/mp4">
-      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang="ru" label="Русский">}
-      Ваш браузер не поддерживает видео.
+      {rolik.subtitry && <track kind="subtitles" src={rolik.subtitry} srclang="ru" label={s('diSubtitryRusskie')}>}
+      {s('denVideoNet')}
     </video>
     <p style="font-size:13px;color:var(--muted);margin-top:10px"><Fragment set:html={d.video.note} /></p>
-    {rolik.tekst && (<details class="deepd" style="margin-top:14px"><summary>Текст ролика</summary>{rolik.tekst.map((x) => <p>{x}</p>)}</details>)}
+    {rolik.tekst && (<details class="deepd" style="margin-top:14px"><summary>{s('denVideoTekst')}</summary>{rolik.tekst.map((x) => <p>{x}</p>)}</details>)}
   </div>
 </section>)}<Fragment set:html={posle('video')} />
 
@@ -161,7 +174,7 @@ const chrome = chromeJs(d, muzeyName);
   </div>
 </section>)}<Fragment set:html={posle('vizual')} />
 
-{d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f)} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
+{d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={A(podpisHtml(f))} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={A(opisanieHtml(f, lang.code))} />}</figure>)}</div></section>)}<Fragment set:html={posle('kadry')} />
 
 {vspomni && <Fragment set:html={`<style>${vspomniCss}</style>${vspomniHtml}`} />}<section class="block" id="quiz">
   <div class="wrap">
@@ -179,18 +192,18 @@ const chrome = chromeJs(d, muzeyName);
     <h2 style="margin-bottom:6px">{d.result.h2}</h2>
     <p style="color:var(--muted);margin-top:0;max-width:62ch"><Fragment set:html={itog.intro} /></p>
     <div class="day-result">
-      <div class="dr-score" id="dayTxt">{schetNol(d)}</div>
+      <div class="dr-score" id="dayTxt">{schetNol(d, lang.code)}</div>
       <div class="dr-bar"><i id="dayBar" style="width:0%"></i></div>
       <div class="dr-note"><Fragment set:html={itog.note} /></div>
     </div>
   </div>
 </section>}<Fragment set:html={posle('result')} />
 
-<Fragment set:html={podlinnikChitatHtml(d)} />
+<Fragment set:html={podlinnikChitatHtml(d, undefined, false, s)} />
 <section class="block" id="sources">
   <div class="wrap">
-    <div class="kicker">Источники</div>
-    <h2>На чём стоит страница</h2>
+    <div class="kicker">{s('denIstochnikiKicker')}</div>
+    <h2>{s('denIstochnikiH2')}</h2>
     <ul class="sources">
       {d.sources.map((s) => 'html' in s ? <li><Fragment set:html={s.html} /></li> : <li><a href={s.href} rel="noopener" target="_blank"><Fragment set:html={s.title} /></a>{s.pometka ? ` ${s.pometka}` : ''}: <Fragment set:html={s.note} /></li>)}
     </ul>
@@ -208,21 +221,21 @@ const chrome = chromeJs(d, muzeyName);
 
 <section class="block kd" id="kuda-dalshe">
   <div class="wrap">
-    <div class="kd-kicker">Куда дальше</div>
-    <h2>Музей продолжается</h2>
-    <Fragment set:html={kudaHtml(d.kuda, muzeyName, 'Все подвиги — по дням года.')} />
+    <div class="kd-kicker">{s('kudaDalshe')}</div>
+    <h2>{s('muzeyProdolzhaetsya')}</h2>
+    <Fragment set:html={A(kudaHtml(d.kuda, muzeyName, s('nsKudaVse'), lang.code))} />
   </div>
 </section><Fragment set:html={posle('kuda-dalshe')} />
 
 {/* Перевод строки перед <footer> — явно: compressHTML его съедает, а конвейер ставит <main> до «\n<footer» (WCAG, Б10). */}
 <Fragment set:html={'\n'} /><footer><div class="wrap">
   <div class="slog">{DEVIZ}</div>
-  Русская цивилизация · {muzeyName}</div></footer>
+  {s('portalImya')} · {muzeyName}</div></footer>
 
-<script is:inline set:html={scoreJs(d)}></script>
+<script is:inline set:html={scoreJs(d, lang.code)}></script>
 <script is:inline src="../../assets/museum-score.js"></script>
 <script is:inline set:html={knopkiJs}></script>
-<script is:inline set:html={quizJs(d)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
+<script is:inline set:html={quizJs(d, lang.code)}></script>{vspomni && <script type="application/json" id="rc-vspomni-dannye" is:inline set:html={vspomniDannye(d)}></script>}{vspomni && <script is:inline set:html={vspomniJs}></script>}
 {d.skripty.map((s) => 'src' in s ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.js}></script>)}
 {v && <script is:inline src={`vizual/${v.imya}.js`}></script>}
 <script is:inline>window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 // Единая верхняя полоса навигации (Сергей 17.10): «Русская цивилизация» › полное название музея › где ты.
 // Одна разметка на всех внутренних страницах: шаблоны (src/components/SiteBar.astro) и полные страницы дней
 // (src/integrations/full-pages.mjs вставляет её при сборке). Вид — public/assets/rc-sitebar.css,
-// прячется/появляется — public/assets/rc-sitebar.js. Проверку в сборке делает full-pages.mjs (checkSitebars).
+// прячется/появляется — public/assets/rc-sitebar.js. Проверку в сборке делает full-pages.mjs (polosaVezde).
 import { stroka, poUmolchaniyu } from './yazyki.mjs';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -49,7 +49,10 @@ export function sitebarHtml({ base, slug, title, here, kroshki = [], vozrast = '
       return `<li class="${last ? 'rc-sb-m' : 'rc-sb-here'}">${v}</li>`;
     }).join('');
   }
-  return `<nav class="rc-sitebar" data-rc-menyu data-rc-naverh="${s('denNaverh')}" aria-label="${s('gdeVy')}"><ol>`
+  // Подписи кнопок, которые ставят скрипты полных страниц дня (r1143-p4): «Подписаться в Telegram» (rc-sitebar.js) и
+  // «Поделиться страницей» (museum-chrome.js) — на языке страницы, а не русские из скрипта.
+  return `<nav class="rc-sitebar" data-rc-menyu data-rc-naverh="${s('denNaverh')}" data-rc-podpiska="${s('podpisatsya')}"`
+    + ` data-rc-podelitsya="${s('podelitsyaStranicey')}" aria-label="${s('gdeVy')}"><ol>`
     + `<li><a class="rc-sb-link rc-sb-home" href="${base}">${s('portalImya')}</a></li>`
     + seredina
     + `${poiskLink(base, code)}${vozrast ? `<li class="rc-sb-vozrast">${vozrast}</li>` : ''}`
