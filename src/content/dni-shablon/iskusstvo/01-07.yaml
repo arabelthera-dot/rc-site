@@ -2,6 +2,28 @@ muzei: iskusstvo
 key: 01-07
 adres: den
 istochniki: [{"id":"kreml-rozhdestvo","baza":"kreml","nazvanie":"Музеи Московского Кремля · икона «Рождество Христово», МК Ж-1397","ssylka":"https://collectiononline.kreml.ru/entity/OBJECT/9464"},{"id":"kreml-ikonostas","baza":"kreml","nazvanie":"Музеи Московского Кремля · главный иконостас Благовещенского собора","ssylka":"https://kreml.ru/ru/museums/blagoveshhenskii-sobor/ikony/glavnyi-ikonostas"},{"id":"gosniir-ikonostas","baza":"sajt-organizacii","nazvanie":"ГосНИИР · Баранов, статья об иконостасе Благовещенского собора","ssylka":"https://www.gosniir.ru/library/articles/conservation/rublev/blagovecshensky-icinistras.aspx"},{"id":"shchennikova-ikonostas","baza":"sajt-organizacii","nazvanie":"О. С. Щенникова · статья об иконостасе Благовещенского собора","ssylka":"http://historic.ru/books/item/f00/s00/z0000023/st018.shtml","avtor":"О. С. Щенникова"},{"id":"sergeev-zhzl","baza":"sajt-organizacii","nazvanie":"Молодая гвардия · В. Н. Сергеев, «Андрей Рублёв» (ЖЗЛ)","ssylka":"https://gvardiya.ru/books/zhizn-zamechatelnyh-lyudey/andrey-rublev","avtor":"В. Н. Сергеев","god":1981},{"id":"psrl-18-simeonovskaya","baza":"prlib","nazvanie":"Президентская библиотека · ПСРЛ, т. 18, Симеоновская летопись (сохранила текст Троицкой летописи: записи 1405 и 1408 гг.)","ssylka":"https://www.prlib.ru/item/692547","god":1913},{"id":"rublev-zhizn-i-tvorchestvo","baza":"rublev","nazvanie":"Музей имени Андрея Рублёва · «Жизнь и творчество» (Троицкая летопись под 1405 г., росписи во Владимире 1408 г.)","ssylka":"https://www.rublev-museum.ru/about/andrei-rublev/life-and-work/"},{"id":"rublev-andronikov","baza":"rublev","nazvanie":"Музей имени Андрея Рублёва · «Андрей Рублёв и Андроников монастырь» (об «Отвещании любозазорным» Иосифа Волоцкого)","ssylka":"https://www.rublev-museum.ru/about/andrei-rublev/andrei-rublev-and-andronikov-monastery/"},{"id":"irli-epifanij-kirillu","baza":"pushkinskijdom","nazvanie":"ИРЛИ РАН, «Библиотека литературы Древней Руси», т. 6 · Письмо Епифания Премудрого к Кириллу Тверскому","ssylka":"http://lib.pushkinskijdom.ru/Default.aspx?tabid=4992"},{"id":"prlib-stoglav-1860","baza":"prlib","nazvanie":"Президентская библиотека · «Стоглав: Собор, бывший в Москве при… Иване Васильевиче» (Лондон, 1860)","ssylka":"https://www.prlib.ru/item/454049","god":1860}]
+god_pokaza: 2027
+citaty: []
+podskazki_igry: "net"
+togda_sejchas: "net"
+skvoznye_linii: "net"
+predmet_3d: "net"
+panorama_360: "net"
+staraya_karta: "net"
+marshrut: "net"
+data_sobytiya: "1405-01-07"
+data_uslovnaya: "Дата условная: икона датирована началом XV века, по летописи иконостас Благовещенского собора написан в 1405 году; 7 января — Рождество Христово. Старый стиль не ставится: у дня картины нет."
+chto_sluchilos: "Иконописцы написали «Рождество Христово» для праздничного ряда иконостаса Благовещенского собора Московского Кремля."
+god: 1405
+god_tochnost: "okolo"
+ves: "glavnoe"
+tyazhelaya_tema: "net"
+velichina_chislo: 3
+velichina_edinica: "года"
+velichina_chto: "столько, с 1918 по 1921 год, реставраторы снимали с «Рождества» поздние записи"
+etiketka_oblozhki: ["«Рождество Христово», начало XV века","Праздничный ряд Благовещенского собора, Музеи Московского Кремля"]
+slovar: ["lyudi:andrey-rublev","mesto:moskva"]
+mesto_sobytiya: "mesto:moskva"
 head:
   title: «Рождество Христово» · икона Благовещенского собора — Музей русского искусства
   description: '«Рождество Христово» из праздничного ряда Благовещенского собора Московского Кремля, начало XV века: краски, которые сравнивают с драгоценной эмалью. История иконы, факты, игра и викторина.'
@@ -38,6 +60,16 @@ oblozhka:
   width: 1087
   height: 1378
   hint: Икона · начало XV века
+  glavnoe_na_kartinke: "net"
+  svyashchennoe: true
+  podpis_kogda: "начало XV века"
+  podpis_gde: "Музеи Московского Кремля"
+  podpis_chto: "«Рождество Христово», из праздничного ряда Благовещенского собора"
+  nomer_snimka: "net"
+  nomer_predmeta: "Ж-1397"
+  vid: "kartina"
+  prava: {"god_smerti_avtora":"net","god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://collectiononline.kreml.ru/entity/OBJECT/9464","avtor":"net","god_sozdaniya":"начало XV века","anonim":true,"otkuda":"Музеи Московского Кремля · «Рождество Христово» (МК Ж-1397)","baza":"kreml"}
+  podlinnik: {"gde":"Музеи Московского Кремля","otkuda":"https://collectiononline.kreml.ru/entity/OBJECT/9464"}
 zum:
   src: /muzei/iskusstvo/img/01-07-rozhdestvo.jpg
   width: 1087
@@ -193,7 +225,7 @@ kroshka: 7 января · «Рождество Христово» из Благ
 lead:
   data: 7 января · начало XV века
   privyazka: 'Повод: Рождество Христово. Икона «Рождество Христово» из праздничного ряда Благовещенского собора Московского Кремля, начало XV века, Музеи Московского Кремля.'
-  kto: Иконописцы праздничного ряда Благовещенского собора · Андрей Рублёв? (авторство спорно)
+  kto: Иконописцы праздничного ряда Благовещенского собора
   h1: «Рождество Христово»
   hook: В XVII веке это «Рождество» стёрли пемзой и переписали поверх, а в 1918–1921 годах из-под записей вышли краски, которые сравнивают с драгоценной эмалью.
 stamp:
