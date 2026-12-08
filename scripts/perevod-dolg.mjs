@@ -20,7 +20,7 @@ import { ustarevshie } from '../src/lib/otpechatok.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
 import { latinizirovat, ostatki, RUSSKIE } from '../src/lib/latinica.mjs';
 import { doslovnye, perevodimyeStroki, skhemaMuzeya } from '../src/lib/perevod-polya.mjs';
-import { MUZEI_PEREVODA, MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
+import { MUZEI_PEREVODA, MUZEI_PUNKTA4, MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
 
 const DIR = 'src/content/dni-shablon';
 const KODY = JSON.parse(fs.readFileSync('src/data/yazyki.json', 'utf8')).yazyki.map((y) => y.code).filter((c) => c !== 'ru');
@@ -65,7 +65,12 @@ export async function dolg(muzei_ = MUZEI_PEREVODA) {
     : x.prichina === 'перевода нет' || /^(нет языков|имена кириллицей|кириллица в переводе)/.test(x.prichina) ? 0 : 2);
   // месяц — раньше ранга: работа идёт по январю (пункт 4 учёта — январь на 40 языках), февраль не обгоняет январский долг
   const mesyac = (x) => path.basename(x.kart).slice(0, 2);
-  return out.sort((a, b) => mesyac(a).localeCompare(mesyac(b)) || rang(a) - rang(b) || path.basename(a.kart).localeCompare(path.basename(b.kart)));
+  // музеи пункта 4 — раньше прочих (08.12.2026): цепочка берёт 2 тяжёлые карточки за прогон ~80 мин, а 10 из 52 январских дней
+  // без страницы на языке были искусства — его дни переделываются по образцу (Р1077), перевод устаревал, счёт пункта 4 ждал ~7 ч.
+  // Как в мире — очередь с приоритетом по классу задания: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/
+  const ochered = (x) => (MUZEI_PUNKTA4.includes(x.kart.split('/').at(-2)) ? 0 : 1);
+  return out.sort((a, b) => mesyac(a).localeCompare(mesyac(b)) || rang(a) - rang(b) || ochered(a) - ochered(b)
+    || path.basename(a.kart).localeCompare(path.basename(b.kart)));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
