@@ -174,6 +174,8 @@ jobs:
               -e "ssh -i $S/media -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$S/known_hosts -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 $SSH_MOST" \
               public/ rcmedia@${PROHOD_HOST:-45.8.146.150}: | tail -n 4; exit "${PIPESTATUS[0]}"' || kod=$?
             [ "$kod" = 0 ] && break
+            # 75 — сервер не ответил баннером SSH после 4 попыток прохода (~3 мин): внешний повтор ждал бы ещё 8 мин зря
+            [ "$kod" = 75 ] && { echo "::warning::mp3 в хранилище: сервер молчит после повторов прохода — без внешних повторов"; break; }
             [ "$popytka" = 3 ] || { echo "::warning::mp3 в хранилище: попытка $popytka из 3 не вышла (код $kod) — повтор через $((popytka * 30)) с"; sleep $((popytka * 30)); }
           done
           rm -rf "$S"
