@@ -201,6 +201,9 @@ jobs:
     env:
       FAYLY: ${{ needs.plan.outputs.fayly }}
       PEREVOD_YAZYKI: ${{ matrix.yazyki }}
+      # пачка NLLB (scripts/perevod-nllb.py): свой сервер — 1024 токена (замер Р1125 п.4), облачный раннер — 256: пачка 1024
+      # там идёт дольше сторожа 300 с, и живой перевод снимался (08.12, 47973414272). Откат — убрать строку.
+      NLLB_PACHKA: ${{ contains(fromJSON(needs.plan.outputs.svoi || '[]'), matrix.yazyki) && '1024' || '256' }}
     steps:
       # без public/: перевод читает карточку и пишет только src/data/perevod/ и src/data/igry/stroki/
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
