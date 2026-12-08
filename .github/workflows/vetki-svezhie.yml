@@ -159,6 +159,15 @@ jobs:
                 continue
               fi
               faily="(слилось чисто, но пуш отказан — нужен ключ SLIYANIE_TOKEN)"
+            # Сбой git, не конфликт (п.89, 08.12.2026): MERGE_HEAD нет — слияние не началось. Корень четырёх красных
+            # прогонов 07–08.12 (47738146970, 47749459028, 47844696567, 47989294923): в частичной копии (blob:none) git
+            # докачивал файл, GitHub ответил «not our ref», а «git merge --abort» без MERGE_HEAD под bash -e ронял шаг —
+            # остальные заявки списка не брались, освежённые не одобрялись. Теперь: копию — к ветке, заявку — мимо без
+            # метки и комментария (конфликта нет), следующий прогон через час берёт её снова.
+            elif ! git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+              git reset -q --hard HEAD || true
+              echo "::warning::#$n: слияние не началось (сбой git, не конфликт) — повтор в следующем прогоне"
+              continue
             else
               faily=$(git diff --name-only --diff-filter=U | sed 's/^/- /')
               git merge --abort
@@ -171,8 +180,9 @@ jobs:
             fi
           done 3< "$RUNNER_TEMP/dirty"
       # Тревога — тот же бот и чат, что у сторожа и выкладки (storozh.yml, deploy.yml). Нет секретов — спит строкой.
+      # !cancelled(): упал шаг выше — тревога о уже найденных конфликтах и одобрение освежённых заявок всё равно идут.
       - name: тревога в Telegram — конфликт не разведён
-        if: steps.spisok.outputs.est == '1'
+        if: ${{ !cancelled() && steps.spisok.outputs.est == '1' }}
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
@@ -190,6 +200,7 @@ jobs:
               --data-urlencode "text=${tekst}" || true)
           echo "Telegram: код $kod"
       - name: одобрить проверки обновлённых заявок
+        if: ${{ !cancelled() }}
         run: |
           nomera=$(sort -u "$RUNNER_TEMP/nomera")
           [ -n "$nomera" ] || exit 0
