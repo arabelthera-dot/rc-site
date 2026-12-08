@@ -46,7 +46,7 @@ jobs:
   # Слияние в main и ручной запуск собирают всегда. Ошибка API — собираем (лишняя сборка лучше вчерашнего сайта).
   nado:
     # Свой исполнитель выкладки (Р1129, п.89, 08.12.2026): переменная репо RC_RUNNER_VYKLADKA = '1' — лёгкие задачи
-    # nado и deploy (секунды работы) идут на наш сервер с метками self-hosted, vykladka и не ждут свободную машину
+    # nado, zerkalo и deploy (секунды работы) идут на наш сервер с метками self-hosted, vykladka и не ждут свободную машину
     # GitHub: прогоны 48020888966, 48026654591, 48031743879 — nado ждал 2,5–15 мин, deploy 3,5–12 мин при занятых
     # переводом и проверками 20 облачных машинах. Исполнитель берёт только deploy.yml из main (хук
     # ~/actions-runner-hooks/tolko-vykladka.sh). Как в мире — docs.github.com «Choosing the runner for a job».
@@ -218,9 +218,12 @@ jobs:
   # Артефакт github-pages (его берут msk и paket для .ru) не меняется. Откат — убрать задачу zerkalo и artifact_name.
   # Своя задача, а не шаги в deploy (Р1035 п.6, 05.12.2026): загруженный в той же задаче артефакт deploy-pages не
   # находил («No artifacts named github-pages-zerkalo», прогон 47372064547) — загрузка и выкладка разнесены по задачам.
+  # Свой исполнитель (Р1129, п.89, 08.12.2026) — как nado и deploy: работы ~1 мин, а облачную машину зеркало ждало
+  # 22,5 мин (48039079443: build 11:16:49 → zerkalo 11:39:25), и Pages ждал зеркало. Нужны node и ~3 ГБ диска на время
+  # задачи — в конце уборка. Откат — переменная RC_RUNNER_VYKLADKA пуста (облако) или вернуть ubuntu-24.04 строкой.
   zerkalo:
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -254,6 +257,9 @@ jobs:
           path: zerkalo
           name: github-pages-zerkalo
           retention-days: 1
+      # Свой исполнитель не одноразовый: распакованная сборка (~1 ГБ) не остаётся на диске до следующего прогона.
+      - if: always()
+        run: rm -rf artefakt zerkalo
   # Выкладка на Pages — одна попытка, без повтора (Р1035 п.6, 05.12.2026; был повтор через 60 с, Р568, Р1032 п.4).
   # Выкладки идут по одной (concurrency: pages у задачи), у deploy-pages свои внутренние повторы статуса.
   # Отказ — красный прогон; отказы за сутки считает сторож (scripts/storozh/storozh.sh), больше одного — Telegram.
