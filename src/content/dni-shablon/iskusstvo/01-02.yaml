@@ -1,6 +1,7 @@
 muzei: iskusstvo
 key: 01-02
 adres: den
+istochniki: [{"id":"tretyakov-troyka","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Тройка. Ученики-мастеровые везут воду» (инв. 364)","ssylka":"https://my.tretyakov.ru/app/masterpiece/8400"},{"id":"tretyakov-krestnyj-hod","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Сельский крестный ход на Пасхе» (инв. 359)","ssylka":"https://my.tretyakov.ru/app/masterpiece/21117"},{"id":"polit-gramota-troyka","baza":"sajt-organizacii","nazvanie":"«Политическая грамота» · «Тайны старых картин — „Тройка“ Василия Перова» (с цитатами рассказа «Тётушка Марья»)","ssylka":"https://polit-gramota.ru/istoriya/tainy-staryh-kartin-troika-vasiliia-perova"},{"id":"ria-perov","baza":"sajt-organizacii","nazvanie":"РИА Новости · «Биография Василия Перова», 02.01.2024","ssylka":"https://ria.ru/20240102/perov-1918424427.html"},{"id":"tretyakov-utoplennica","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Утопленница»","ssylka":"https://my.tretyakov.ru/app/masterpiece/20698"},{"id":"tretyakov-chaepitie","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Чаепитие в Мытищах, близ Москвы»","ssylka":"https://my.tretyakov.ru/app/masterpiece/10887"},{"id":"tretyakov-provody-pokojnika","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Проводы покойника»","ssylka":"https://my.tretyakov.ru/app/masterpiece/10888"},{"id":"tretyakov-poslednij-kabak","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Последний кабак у заставы»","ssylka":"https://my.tretyakov.ru/app/masterpiece/8461"},{"id":"tretyakov-portret-dostoevskogo","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Портрет Ф. М. Достоевского»","ssylka":"https://my.tretyakov.ru/app/masterpiece/8429"},{"id":"tretyakov-avtoportret","baza":"tretyakov","nazvanie":"Третьяковская галерея · Василий Перов, «Автопортрет»","ssylka":"https://my.tretyakov.ru/app/masterpiece/77805"}]
 slovar:
   - lyudi:vasiliy-perov
 head:
@@ -180,6 +181,35 @@ sudba:
           t: 'Встала перед холстом на колени прямо в зале.'
         - kogda: 'Через год'
           t: 'Получила от Перова то, что обещал ей художник.'
+sravnenie:
+  h2: 'Дети за работой: «Тройка» Перова и «Песня жаворонка» Жюля Бретона'
+  lead: 'Перов написал детей за тяжёлой работой в 1866 году. Француз Жюль Бретон в 1884-м написал юную крестьянку в поле на рассвете. Обе картины — о молодых людях, которые трудятся. Сравните их и решите сами, в чём сила Перова.'
+  zapad:
+    src: /muzei/iskusstvo/media/breton-pesnya-zhavoronka.jpg
+    width: 1580
+    height: 2048
+    alt: 'Жюль Бретон, «Песня жаворонка»: босая крестьянская девушка с серпом стоит в поле на рассвете и слушает жаворонка, за ней встаёт красное солнце'
+    podpis: 'Жюль Бретон, «Песня жаворонка», 1884. Холст, масло. 110,6 × 85,8 см. Художественный институт Чикаго.'
+    muzei: Художественный институт Чикаго
+    data_source: https://www.artic.edu/artworks/94841/the-song-of-the-lark
+    license: общественное достояние, CC0
+  vopros: 'Чем «Тройка» Перова сильнее «Песни жаворонка» Бретона?'
+  varianty:
+    - 'Перов пишет теплее: закат, простор поля, тихая минута отдыха'
+    - 'Перов показывает труд без прикрас: тяжесть, метель и лицо живого мальчика'
+    - 'Перов пишет аллегорию, а не реальных людей'
+  verno: 1
+  razbor:
+    - 'Бретон, как пишет Художественный институт Чикаго, писал крестьян в идеализированной манере: его девушка остановилась послушать жаворонка, а поле залито золотым светом зари.'
+    - 'Перов не даёт зрителю такого утешения: трое детей вместо лошадей втаскивают обледеневшую бочку в гору, а в центре — не условный типаж, а живой Вася, сын «тётушки Марьи».'
+    - 'Поэтому «Тройка» действует не как идиллия, а как правда. Так рассказывал сам Перов: мать Васи пришла к картине и встала перед ней на колени, как перед иконой.'
+  istochniki:
+    - t: 'Художественный институт Чикаго · Jules Breton, «The Song of the Lark»'
+      href: https://www.artic.edu/artworks/94841/the-song-of-the-lark
+    - t: 'Третьяковская галерея · Василий Перов, «Тройка»'
+      href: https://my.tretyakov.ru/app/masterpiece/8400
+    - t: 'Рассказ В. Г. Перова «Тётушка Марья» — «Политическая грамота»'
+      href: https://polit-gramota.ru/istoriya/tainy-staryh-kartin-troika-vasiliia-perova
 kroshka: '2 января · «Тройка» Перова'
 lead:
   data: '2 января · 1834'
