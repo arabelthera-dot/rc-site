@@ -152,6 +152,11 @@ jobs:
       - name: skryt_do_da — пробы флага дня
         timeout-minutes: 1
         run: node --test tests/vyhod/skryt.test.mjs
+      # Подписи «Где увидеть подлинник», «Что почитать дальше», «Я видел вживую» — из src/data/stroki по языку страницы
+      # (r1144-p35): кириллица в шаблоне — красное. Откат — удалить шаг.
+      - name: podlinnik-yazyk — подписи блоков подлинника на языке страницы
+        timeout-minutes: 1
+        run: node tests/podlinnik-yazyk.mjs
       # Пропуски разборщика таблиц (Р1035 п.22): адаптер 'todo', таблиц нет или музей без адаптера — счёт в сводку,
       # больше планки в tests/tablicy/propuski.test.mjs — красное. Откат — удалить этот шаг.
       - name: tablicy-propuski — счёт пропущенных музеев не растёт
