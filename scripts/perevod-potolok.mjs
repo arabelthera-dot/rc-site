@@ -12,12 +12,29 @@ import { pathToFileURL } from 'node:url';
 export const POTOLOK = 12;
 export const MIN_DOLG = 5;
 
-// prochie: [{ dolg, oblako }] — другие идущие прогоны перевода: догон ли и сколько у них незаконченных облачных заданий.
-// Задания сверх max-parallel в API тоже «queued», поэтому у прогона берётся не больше его мест (догон — mestaDolg, иначе 5).
+// prochie: [{ dolg, oblako, idut }] — другие идущие прогоны перевода: догон ли, сколько у них незаконченных облачных заданий
+// и сколько из них уже на машине. Задания сверх max-parallel в API тоже «queued», поэтому у прогона берётся не больше его мест
+// (догон — mestaDolg, иначе 5).
+// Занято — то, что идёт (r1148-p4, 08.12.2026): прогоны до #2515 шли с max-parallel 1 (48068859737 … 48085402688) — по одной
+// машине, а в счёт шли по 5 и 9 мест; 17:47 «занято» 24 из 12 — догон 48122516844 получил 5 мест вместо 8, слияния — по 1.
+// Если у прогона хоть одно задание на машине — занято столько, сколько идёт (max-parallel больше не пустит); ни одного —
+// прогон только что встал в очередь, и ему оставлены его места целиком. Откат — убрать idut (снова по max-parallel).
 export const STATUSY = ['in_progress', 'queued'];
 
+// Догон января — первым на места (r1149-p4, 08.12.2026): догон 48122516844 (17:47) взял 5 облачных мест, 4 его группы ждут,
+// а прогон по слиянию видел у него занятыми только 5 идущих и брал свои места поверх — ждущие группы догона уступали
+// искусству. Теперь прогону по слиянию догон занят целиком (его места до mestaDolg), и слиянию при занятом догоне мест меньше
+// 5 — карточки уходят в долг, где январь первым (scripts/perevod-dolg.mjs). Догон считает чужое по-прежнему — что идёт.
+// Как в мире — классы приоритета: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/
+// Откат — убрать условие !dlyaDolga && p.dolg.
+export const zanyatoUProgona = (p, mestaDolg = 10, dlyaDolga = true) => {
+  const mesto = Math.min(p.oblako, p.dolg ? mestaDolg : 5);
+  if (!dlyaDolga && p.dolg) return mesto;
+  return p.idut > 0 ? Math.min(p.idut, mesto) : mesto;
+};
+
 export const mesta = (hochet, dolg, prochie, mestaDolg = 10) => {
-  const zanyato = prochie.reduce((s, p) => s + Math.min(p.oblako, p.dolg ? mestaDolg : 5), 0);
+  const zanyato = prochie.reduce((s, p) => s + zanyatoUProgona(p, mestaDolg, dolg), 0);
   return Math.min(hochet, Math.max(dolg ? MIN_DOLG : 1, POTOLOK - zanyato));
 };
 
@@ -35,8 +52,9 @@ const prochieIzGitHub = () => {
   for (const r of runs) {
     if (String(r.id) === svoy) continue;
     const z = gh(`repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`).jobs;
-    const oblako = z.filter((j) => j.status !== 'completed' && j.labels.includes('ubuntu-latest') && j.name.startsWith('perevesti')).length;
-    if (oblako) out.push({ id: r.id, dolg: r.event !== 'push', oblako });
+    const ob = z.filter((j) => j.status !== 'completed' && j.labels.includes('ubuntu-latest') && j.name.startsWith('perevesti'));
+    const idut = ob.filter((j) => j.status === 'in_progress').length;
+    if (ob.length) out.push({ id: r.id, dolg: r.event !== 'push', oblako: ob.length, idut });
   }
   return out;
 };

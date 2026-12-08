@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mesta, POTOLOK, STATUSY } from './perevod-potolok.mjs';
+import { mesta, POTOLOK, STATUSY, zanyatoUProgona } from './perevod-potolok.mjs';
 
 test('08.12 08:45: догон 10 + слияние 5 — слиянию остаётся 2, вместе не больше потолка', () => {
   assert.equal(mesta(5, false, [{ dolg: true, oblako: 10 }]), 2);
@@ -46,4 +46,30 @@ test('perevod.yml: слияние с местами меньше 5 — в дол
   const y = readFileSync(new URL('../.github/workflows/perevod.yml', import.meta.url), 'utf8');
   assert.match(y, /M=\$\(node scripts\/perevod-potolok\.mjs 5 false\)\n\s*if \[ "\$M" -lt 5 \]; then[\s\S]{0,300}-f dolg=true[\s\S]{0,200}gruppy=\[\]/);
   assert.match(y, /actions: write {2}# облачные задания других прогонов перевода/);
+});
+
+// Занято — то, что идёт (r1148-p4, 08.12.2026): старые прогоны с max-parallel 1 держали по машине, а в счёт шли по 5 и 9.
+test('08.12 17:47: четыре прогона по 1 идущему заданию — догону 8 мест, не 5; свежий прогон без идущих — места целиком', () => {
+  const polzut = [
+    { dolg: false, oblako: 7, idut: 1 }, { dolg: false, oblako: 9, idut: 1 },
+    { dolg: true, oblako: 9, idut: 1 }, { dolg: false, oblako: 10, idut: 1 },
+  ];
+  assert.equal(mesta(10, true, polzut), 8);
+  assert.equal(mesta(5, false, polzut.filter((p) => !p.dolg)), 5);
+  assert.equal(zanyatoUProgona({ dolg: true, oblako: 11, idut: 0 }), 10);
+  assert.equal(zanyatoUProgona({ dolg: false, oblako: 11 }), 5);
+  assert.equal(zanyatoUProgona({ dolg: true, oblako: 11, idut: 10 }), 10);
+});
+
+// Догон января — первым на места (r1149-p4, 08.12.2026): 19:2x догон 48122516844 — 5 облачных идут, 4 группы ждут.
+test('08.12 19:2x: слиянию догон занят целиком — мест меньше 5, в долг; догону слияния — только идущие', () => {
+  const sejchas = [
+    { dolg: true, oblako: 9, idut: 5 },
+    { dolg: false, oblako: 7, idut: 1 }, { dolg: false, oblako: 7, idut: 1 }, { dolg: false, oblako: 4, idut: 1 },
+  ];
+  assert.equal(zanyatoUProgona(sejchas[0], 10, false), 9);
+  assert.equal(zanyatoUProgona(sejchas[0], 10, true), 5);
+  assert.ok(mesta(5, false, sejchas) < 5);
+  assert.equal(mesta(10, true, sejchas.slice(1)), 9);
+  assert.equal(mesta(5, false, sejchas.slice(1)), 5); // догона нет — слияние переводит само, искусство не стоит
 });
