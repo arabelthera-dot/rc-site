@@ -133,11 +133,25 @@ jobs:
           echo "изменено файлов с ${proshlyy:-—}: $(wc -l < izmeneniya.txt)"
       # Сервер забирает сборку cron раз в 5 минут (~700 МБ): ждём, пока живой /sborka.txt станет маркером этой сборки.
       # Маркер берётся из артефакта, а не из GITHUB_RUN_ATTEMPT: перезапуск одной zhivoy ждёт ту же сборку.
+      # Замер Р1129 (выкладка ≤ 10 мин): от слияния (время коммита в main) до маркера сборки на живом сайте — в итог
+      # прогона, больше 10 мин — предупреждение. Прежде мерили руками по журналам (прогон 48012769452: 11 мин). Маркер
+      # сразу с первой попытки — сайт был живым и раньше (zhivoy стоял в очереди), тогда в итоге «не больше N мин».
       - name: ждём забора сборки сервером
         id: zabor
         env:
           SAYT: https://russian-civilization.ru
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.nado.outputs.sha }}
         run: |
+          zamer() {
+            sliyanie=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA" --jq '.commit.committer.date' 2>/dev/null) || return 0
+            s=$(date -d "$sliyanie" +%s) || return 0
+            n=$(date +%s); min=$(( (n - s + 30) / 60 ))
+            ne=; [ "$1" = 1 ] && ne='не больше '
+            stroka="⏱ Слияние $(TZ=Europe/Moscow date -d "@$s" +%H:%M) → живой сайт $(TZ=Europe/Moscow date -d "@$n" +%H:%M) МСК: ${ne}$min мин (цель Р1129 — 10)"
+            echo "$stroka"; echo "### $stroka" >> "$GITHUB_STEP_SUMMARY"
+            [ "$min" -le 10 ] || [ -n "$ne" ] || echo "::warning::выкладка дольше 10 минут: $min мин от слияния до живого сайта (Р1129)"
+          }
           zhdem=$(tar -xOf artefakt/artifact.tar ./sborka.txt 2>/dev/null || tar -xOf artefakt/artifact.tar sborka.txt 2>/dev/null || true)
           zhdem=$(printf '%s' "$zhdem" | tr -d '\r\n')
           [ -n "$zhdem" ] || { echo "::error::в выложенной сборке нет маркера sborka.txt — ждать нечего"; exit 1; }
@@ -145,7 +159,7 @@ jobs:
           zhivoy=
           for i in $(seq 1 41); do
             zhivoy=$(curl -fsS -m 20 -H 'Cache-Control: no-cache' "$SAYT/sborka.txt?t=$(date +%s)" 2>/dev/null | tr -d '\r\n' || true)
-            if [ "$zhivoy" = "$zhdem" ]; then echo "сервер забрал сборку (попытка $i)"; exit 0; fi
+            if [ "$zhivoy" = "$zhdem" ]; then echo "сервер забрал сборку (попытка $i)"; zamer "$i"; exit 0; fi
             # Маркер «sha прогон-попытка»: прогон новее нашего — сервер уже забрал следующую выкладку (замок pages
             # отпущен после paket, следующая успела раньше нашей проверки). Эта сборка на сайте больше не стоит.
             nash=${zhdem#* }; nash=${nash%%-*}; tam=${zhivoy#* }; tam=${tam%%-*}
