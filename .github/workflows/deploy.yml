@@ -56,7 +56,22 @@ jobs:
       actions: read
     outputs:
       sobrat: ${{ steps.p.outputs.sobrat }}
+      svoy: ${{ steps.pamyat.outputs.svoy }}
     steps:
+      # Хватит ли своему серверу памяти на сборку (п.89, Р1127, 08.12.2026). Весь наш контейнер — один предел cgroup
+      # 9,2 ГБ на всех: исполнители, перевод NLLB (4,6 ГБ), помощники. Прогон 48088441004: build на rc-vykladka-3 молча
+      # убит OOM-киллером (anon 8,1 ГБ из 9,2, oom_kill 79) — сайт не обновился. nado идёт на том же сервере: свободно =
+      # memory.max − anon − shmem; меньше 5000 МБ (пик кучи сборки 2467 МБ + Playwright и pagefind) — build в облако.
+      # Как в мире — runs-on из выхода прошлой задачи: docs.github.com «Choosing the runner for a job», needs.<id>.outputs.
+      - id: pamyat
+        if: vars.RC_RUNNER_SBORKA == '1'
+        run: |
+          g=/sys/fs/cgroup
+          if [ "$RUNNER_ENVIRONMENT" != self-hosted ] || [ ! -r $g/memory.stat ]; then echo "svoy=false" >> "$GITHUB_OUTPUT"; echo "не свой сервер — build в облаке"; exit 0; fi
+          max=$(cat $g/memory.max); [ "$max" = max ] && max=$(awk '/MemTotal/{print $2*1024}' /proc/meminfo)
+          svob=$(( (max - $(awk '$1=="anon"{print $2}' $g/memory.stat) - $(awk '$1=="shmem"{print $2}' $g/memory.stat)) / 1048576 ))
+          if [ "$svob" -ge 5000 ]; then echo "svoy=true" >> "$GITHUB_OUTPUT"; echo "свободно $svob МБ из $((max / 1048576)) — build на своём сервере"
+          else echo "svoy=false" >> "$GITHUB_OUTPUT"; echo "::notice::свободно $svob МБ из $((max / 1048576)) < 5000 — build в облаке, свой сервер занят"; fi
       - id: p
         env:
           GH_TOKEN: ${{ github.token }}
@@ -90,7 +105,8 @@ jobs:
     # начала через 55 мин после nado, пока 20 облачных машин заняты проверками заявок. Пик кучи сборки 2264 МБ при
     # пределе контейнера 9,2 ГБ. Отдельный выключатель от RC_RUNNER_VYKLADKA: тяжёлую сборку можно вернуть в облако,
     # не трогая лёгкие задачи. Откат — переменную очистить. Как в мире — docs.github.com «Choosing the runner for a job».
-    runs-on: ${{ vars.RC_RUNNER_SBORKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
+    # Памяти мало (шаг «pamyat» в nado) — облако, даже при RC_RUNNER_SBORKA = '1'.
+    runs-on: ${{ vars.RC_RUNNER_SBORKA == '1' && needs.nado.outputs.svoy == 'true' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
     # Основной адрес https://russian-civilization.ru/ — сервер msk-new (nginx + Let's Encrypt, с 21.10.2026), задача msk ниже;
     # Pages этого репо — зеркало (свой домен с Pages снят). Индексируется основной адрес.
     env:

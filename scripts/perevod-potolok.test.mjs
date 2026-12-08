@@ -20,11 +20,11 @@ test('нижние пределы: слияние — 1, догон — 5', () =
   assert.equal(mesta(10, true, polno), 5);
 });
 
-test('perevod.yml зовёт потолок в plan и даёт ему права actions: read', () => {
+test('perevod.yml зовёт потолок в plan и даёт ему права actions: read (write — с толчком догону)', () => {
   const yml = readFileSync(new URL('../.github/workflows/perevod.yml', import.meta.url), 'utf8');
   assert.match(yml, /node scripts\/perevod-potolok\.mjs "\$OBLAKO" "\$DOLG"/);
   const plan = yml.slice(yml.indexOf('\n  plan:'), yml.indexOf('\n  perevesti:'));
-  assert.match(plan, /^\s+actions: read/m);
+  assert.match(plan, /^\s+actions: (read|write)/m);
 });
 
 test('08.12 11:10: прогон с ждущими заданиями GitHub числит queued — потолок смотрит и его', () => {
@@ -32,4 +32,18 @@ test('08.12 11:10: прогон с ждущими заданиями GitHub чи
   const kod = readFileSync(new URL('./perevod-potolok.mjs', import.meta.url), 'utf8');
   assert.match(kod, /STATUSY\.flatMap/);
   assert.doesNotMatch(kod, /runs\?status=in_progress/);
+});
+
+// Слиянию мест меньше 5 — plan отдаёт карточки в долг (perevod.yml, О2 п.4, 08.12.2026): max-parallel потом не растёт.
+test('08.12 14:46, 48085402688: слиянию 1 место из 5 — в долг; пусто — 5, переводит само; догону не меньше 5', () => {
+  const prochie = [{ dolg: true, oblako: 12 }, { dolg: true, oblako: 10 }, { dolg: false, oblako: 10 }];
+  assert.ok(mesta(5, false, prochie) < 5);
+  assert.equal(mesta(5, false, []), 5);
+  assert.ok(mesta(10, true, prochie) >= 5);
+});
+
+test('perevod.yml: слияние с местами меньше 5 — в долг и толчок догону, plan может пустить догон', () => {
+  const y = readFileSync(new URL('../.github/workflows/perevod.yml', import.meta.url), 'utf8');
+  assert.match(y, /M=\$\(node scripts\/perevod-potolok\.mjs 5 false\)\n\s*if \[ "\$M" -lt 5 \]; then[\s\S]{0,300}-f dolg=true[\s\S]{0,200}gruppy=\[\]/);
+  assert.match(y, /actions: write {2}# облачные задания других прогонов перевода/);
 });
