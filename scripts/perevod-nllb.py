@@ -41,6 +41,7 @@ def pochistit(ru, t):
 # CTranslate2 на время перевода отпускает GIL, и сторож просыпается и при зависшем переводе. Как в мире — пульс и сторож systemd
 # (WatchdogSec, https://www.freedesktop.org/software/systemd/man/latest/sd_notify.html#WATCHDOG=1).
 STOROZH = int(os.environ.get('NLLB_STOROZH', '300'))
+PACHKA = int(os.environ.get('NLLB_PACHKA', '1024'))  # токенов в пачке translate_iterable, см. ниже
 SBOY = 75
 pulsy = {'t': None, 'kuskov': 0, 'skazano': 0.0}
 
@@ -99,7 +100,10 @@ def perevesti(teksty, s, t):
     # 1024 вместо 256 (Р1125 п.4, 07.12.2026): замер на своём сервере, 64 куска ru→en — 113 с против 205–215 с, 62 из 64
     # дословно те же, пик памяти 5,3 ГБ. Как в мире — https://opennmt.net/CTranslate2/performance.html (пачка больше —
     # быстрее на CPU). Откат — вернуть 256.
-    out = model.translate_iterable(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=1024, batch_type='tokens',
+    # На облачном раннере GitHub (4 ядра) пачка 1024 идёт 4–5 мин, а пульс — раз в пачку: сторож (300 с) снимал живой
+    # перевод (08.12, прогон 47973414272: ru→mr и ru→fr «готово кусков 0» дважды, ru→pl после 470 кусков — карточки
+    # вечно в долге, 10–36 мин впустую). Поэтому размер пачки — NLLB_PACHKA, облачным группам perevod.yml ставит 256.
+    out = model.translate_iterable(src, target_prefix=[[KODY[t]]] * len(src), max_batch_size=PACHKA, batch_type='tokens',
                                    beam_size=4, max_decoding_length=256, repetition_penalty=1.1)
     perevody = {}
     for k, r in zip(edinye, out):
