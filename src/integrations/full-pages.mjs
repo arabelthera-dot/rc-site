@@ -26,6 +26,7 @@ import { MUSEUMS, decode, checkMuseumName } from '../lib/imya-muzeya.mjs';
 import { znak, znakHtml, roditelyu, roditelyuHtml, bezOchkov, typicalAgeRange } from '../lib/vozrast.mjs';
 import { fontFiles, pageFamilies, preloadTag, usedFamilies, faceCss } from '../lib/shrifty.mjs';
 import { podvalDnyaHtml } from '../lib/podval-dnya.mjs';
+import { estShapka, shapkaMuzeyaHtml, SHAPKA_CSS } from '../lib/shapka-muzeya.mjs';
 import { sobytieLd, proizvedeniyaLd } from '../lib/razmetka.mjs';
 import { SOSEDI_POLNYE, polnyeSosedi, perepisatSosedey, zagolovok } from '../lib/sosedi-polnye.mjs';
 import { blokDrugieMuzei } from '../lib/etot-den.mjs';
@@ -855,6 +856,12 @@ export default function fullPages() {
               .replace(/Для викторины и счёта нужен JavaScript; без него очки не начисляются\./g, 'Для викторины нужен JavaScript.');
             html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${base}assets/rc-dizayn.css" />\n<style data-rc-vozrast>${VOZRAST_CSS}</style>\n${sitebarAssets(base)}\n</head>`)
               .replace(/<body([^>]*)>/i, (b) => `${b}\n${sitebarHtml({ base, slug: museum, title: MUSEUMS[museum], here: whenOfKey(key), vozrast: znakHtml(vz) })}${roditelyuHtml(roditelyu(museum, key))}`);
+            // Р1078: название музея и слоган под полосой — на первом экране телефона (src/lib/shapka-muzeya.mjs)
+            // Только старый HTML (from ≠ out): страницу шаблона (анкета, `adres: den`, den-shablon) шапкой b3/b4 ведёт шаблон.
+            if (from !== out && !estShapka(html, museum) && !shapkaMuzeyaHtml(museum)) bad.push(`${museum}/${key} — нет слогана музея (slogan_ru/promise_ru в museums.json)`);
+            else if (from !== out && !estShapka(html, museum))
+              html = html.replace(/<\/head>/i, `<style data-rc-muzej-shapka>${SHAPKA_CSS}</style>\n</head>`)
+                .replace(/(<nav class="rc-sitebar"[\s\S]*?<\/nav>)/i, `$1\n${shapkaMuzeyaHtml(museum)}`);
             // Версия для слабовидящих (Д7): класс — первым скриптом <head> (до стилей, без мигания), кнопка — в начале <body>.
             html = html.replace(/<head(?:\s[^>]*)?>/i, (h) => `${h}\n<script>${slabovidHeadJs(base)}</script>`)
               .replace(/<\/head>/i, `<style data-rc-slabovid>${SLABOVID_KNOPKA_CSS}</style>\n${slabovidCssHtml(base)}\n</head>`)
