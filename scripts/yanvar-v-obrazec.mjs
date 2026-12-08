@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import YAML, { isMap, isSeq, isScalar } from 'yaml';
-import { faktyIzUtverzhdeno } from '../src/lib/fakty-iz-utverzhdeno.mjs';
+import { faktyIzUtverzhdeno, naObrazce } from '../src/lib/fakty-iz-utverzhdeno.mjs';
 import { standartDnya } from '../src/lib/standart-dnya.mjs';
 import { punktyFrazy } from './lib/punkty-frazy.mjs';
 
@@ -218,7 +218,8 @@ const probely = [...r.oshibki, ...standartDnya({ ...r.syroe, key, muzei }, r.syr
 console.log(`${muzei}/${key}: правок ${pravki.length}, новых полей вверху ${novoeVverhu.length}, источников ${istochniki.length}`);
 for (const z of zametki) console.log(`  ! ${z}`);
 console.log(probely.length ? `пробелы стандарта (${probely.length}):\n${probely.map((x) => `  ${x}`).join('\n')}` : 'пробелов стандарта нет');
-if (zapisat) { fs.writeFileSync(f, t); console.log(`записано: ${f}; дальше — node scripts/zapolnit-dnya.mjs ${muzei} ${key}`); snyatDolg(); }
+if (zapisat) { fs.writeFileSync(f, t); console.log(`записано: ${f}; дальше — node scripts/zapolnit-dnya.mjs ${muzei} ${key}`); if (naObrazce(key, YAML.parse(t))) snyatDolg(); }
+// День на образце (nomer_dnya, naObrazce сверщика) — снять его из долга; без nomer_dnya сверщик день пропускает, строка долга остаётся.
 // День на образце — снять его из долга пропусков сверщика фактов (п.20 разбора 05.12, Р1035): строка
 // «fakty-ne-na-obrazce» в src/data/dyry-dolg.json переписывается на месте, остальной файл не трогается.
 function snyatDolg() {
