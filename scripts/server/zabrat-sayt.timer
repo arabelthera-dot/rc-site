@@ -1,0 +1,13 @@
+# Таймер забора (Р1150, п.89): через 15 с после конца прошлого запуска — новый. Пока идёт долгая выкладка, таймер
+# не запускает второй экземпляр (oneshot ещё активен), а замок flock в скрипте страхует ручной запуск.
+[Unit]
+Description=Забор сайта раз в 15 секунд
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+Unit=zabrat-sayt.service
+
+[Install]
+WantedBy=timers.target
