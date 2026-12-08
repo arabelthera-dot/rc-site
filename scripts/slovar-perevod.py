@@ -9,7 +9,7 @@
 # Языки с падежами — «вставка~основа» (основа — последнее слово без последней буквы), как в _perevod.json.
 # Руками: python3 scripts/slovar-perevod.py lyudi--nikolay-gastello mesto--osovec … — карточки src/data/slovar без perevod;
 # SLOVAR_YAZYKI="en uk" — только эти языки, переводы копятся в SLOVAR_KESH (json) между запусками, карточки пишутся,
-# когда в кэше все языки (модель — ~15 с на язык, пачками). В CI не стоит (Р627). Как в мире — машинное заполнение глоссария Weblate
+# когда в кэше все языки (модель — ~15 с на язык, пачками); --zanovo — переписать perevod карточек из кэша. В CI не стоит (Р627). Как в мире — машинное заполнение глоссария Weblate
 # (https://docs.weblate.org/en/latest/user/glossary.html) и правила склонения терминов. Откат — revert заявки r1137-o2-zagolovki.
 import importlib.util, json, os, re, sys
 
@@ -88,9 +88,23 @@ def perevesti(imena, kesh):
         v = imya(t)
         if v and godno(code, x, v): out[x][code] = v; ostalos.remove(x)
     print(f'{code}: без перевода {len(ostalos)} — {", ".join(ostalos)}', file=sys.stderr, flush=True)
+    if code == 'uk': cherez_en(out)
     out['_yazyki'].append(code)
     if kesh: json.dump(out, open(kesh, 'w'), ensure_ascii=False, indent=1)
   return out
+
+
+def cherez_en(out):
+  """uk: прямой перевод, дословно совпавший с русским («Николай Гастелло»), — копия; вместо него перевод с английского,
+  если он годен и отличается от русского (Николай → Ніколай). Только имена из нескольких слов: место через английский
+  портится (Осовец → «Осовіти»), а Баку, Тарту, Севастополь по-украински и пишутся как по-русски. en — в кэше раньше uk."""
+  kopii = [x for x in out if x != '_yazyki' and ' ' in x and out[x].get('uk') in (None, x) and out[x].get('en')]
+  if not kopii: return
+  gotovo = pn.perevesti([f'{out[x]["en"]} — "Russians do not give up"' for x in kopii], 'en', 'uk')
+  for x, t in zip(kopii, gotovo):
+    v = imya(t)
+    if v and v != x and godno('uk', x, v): out[x]['uk'] = v
+    print(f'uk через en: {x} → {out[x].get("uk")}', file=sys.stderr, flush=True)
 
 
 def kletka(code, v):
@@ -105,12 +119,15 @@ def familiya(code, polnoe, ru):
   return chasti[-1] if len(chasti) == len(ru.split(' ')) and len(chasti) > 1 else None
 
 
+ZANOVO = '--zanovo' in sys.argv  # перезаписать perevod карточек, заполненных этим скриптом раньше (из кэша)
+
+
 def main():
   kartochki = {}
-  for i in sys.argv[1:]:
+  for i in [a for a in sys.argv[1:] if a != '--zanovo']:
     p = os.path.join(PAPKA, i.replace(':', '--').removesuffix('.json') + '.json')
     k = json.load(open(p))
-    if k.get('tip') in ('lyudi', 'mesto') and 'perevod' not in k: kartochki[p] = k
+    if k.get('tip') in ('lyudi', 'mesto') and ('perevod' not in k or ZANOVO): kartochki[p] = k
   gotovo = perevesti([k['nazvanie'] for k in kartochki.values()], os.environ.get('SLOVAR_KESH'))
   if set(KODY) - set(gotovo['_yazyki']): return print(f'в кэше {len(gotovo["_yazyki"])} языков из {len(KODY)}, карточки не пишутся')
   for p, k in kartochki.items():
