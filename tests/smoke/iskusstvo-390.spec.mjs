@@ -178,12 +178,12 @@ for (const d of DNI) {
 // в nav.rc-sitebar, ведёт на главную и к музеям); «↑ Наверх» (#rc-naverh) есть и видна после прокрутки вниз длинной
 // страницы (выше двух экранов). Музей — отдельный тест: красное в тревоге видно по музею, тайм-аут на музей свой.
 // SMOKE_STRANICY — «/путь/,…» вместо выборки по карте (одним тестом).
-// Музеи POLNO (п.35, Р1024, Р1136) — не 3 дня, а все январские дни из карты, и у каждого дня ещё одна языковая версия
+// Музеи POLNO (п.35, Р1024, Р1136; искусство — Р1137) — не 3 дня, а все январские дни из карты, и у каждого дня ещё одна языковая версия
 // из его <link hreflang> (язык по кругу со сдвигом на день года — за неделю обходятся все языки); у перевода имя проекта
 // на языке страницы — проверяется видимость .rc-sb-home с текстом. SMOKE_POLNO — «музей,…» вместо списка.
 const KARTA = ['sitemap-volna-1.xml', 'sitemap-volna-2.xml'];
 const DNEY_NA_MUZEY = 3;
-const POLNO = (process.env.SMOKE_POLNO ?? 'izobreteniya').split(',').map((s) => s.trim()).filter(Boolean);
+const POLNO = (process.env.SMOKE_POLNO ?? 'izobreteniya,iskusstvo').split(',').map((s) => s.trim()).filter(Boolean);
 const PEREVOD = /^\/[a-z]{2,3}(?:-[A-Za-z]+)?\/muzei\//;
 const MUZEEV_S_DNYAMI_MIN = 12;
 const DEN = /^\/muzei\/([^/]+)\/den\/[^/]+\/$/;
