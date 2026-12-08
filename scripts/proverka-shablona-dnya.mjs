@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PODPISI_SHABLONA, versiyaShablona, zamorozka } from '../src/lib/shablon-dnya.mjs';
+import { vyshel } from '../src/lib/vyhod.mjs';
 
 const MUZEI = 'iskusstvo';
 const args = process.argv.slice(2);
@@ -49,7 +50,10 @@ export function nahodkiDnya(html, versiya, stroki) {
 }
 
 const KARTOCHKI = 'src/content/dni-shablon/' + MUZEI;
-const dniShablona = () => fs.readdirSync(KARTOCHKI).filter((f) => /^\d\d-\d\d\.yaml$/.test(f) && /^adres:\s*den\s*$/m.test(fs.readFileSync(path.join(KARTOCHKI, f), 'utf8'))).map((f) => f.slice(0, 5));
+const dniShablona = () => fs.readdirSync(KARTOCHKI).filter((f) => /^\d\d-\d\d\.yaml$/.test(f) && /^adres:\s*den\s*$/m.test(fs.readFileSync(path.join(KARTOCHKI, f), 'utf8'))).map((f) => f.slice(0, 5))
+  // День, который сборка не выпускает (skryt_do_da до «да» Сергея, будущая дата при RC_PO_DATE), рисуется «День готовится» —
+  // судим только выпущенные, по той же vyshel(), что и сайт (src/lib/vyhod.mjs).
+  .filter((key) => vyshel({ muzei: MUZEI, key }));
 
 if (args.includes('--proba')) {
   const v = 'abc123', st = { iskPoryadokKicker: 'Расставьте по порядку', iskQuizKicker: 'Проверьте себя' };

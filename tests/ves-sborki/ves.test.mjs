@@ -49,6 +49,26 @@ test('запуск: выход 2 и строка тревоги в GITHUB_OUTPUT
   const r = spawnSync('node', [skript, sborka({ 'a/x': 2 * MB, 'b/y': 2 * MB }), '--proshlyy', prosh, '--vyhod', vyh],
     { env: { ...process.env, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '' } });
   assert.equal(r.status, 2);
-  assert.match(fs.readFileSync(out, 'utf8'), /^trevoga=сборка выросла на 100\.0 %.*b\/ \+2\.0 МБ/);
+  assert.match(fs.readFileSync(out, 'utf8'), /^trevoga=сборка без mp3 выросла на 100\.0 %.*b\/ \+2\.0 МБ/);
   assert.equal(JSON.parse(fs.readFileSync(vyh, 'utf8')).papki['b/'], 2 * MB);
+});
+
+test('mp3 запасным путём (прогон 47991889063) — без тревоги; рост сайта рядом с mp3 — тревога', () => {
+  const bylo = vzvesit(sborka({ 'muzei/a/x.jpg': 10 * MB, 'muzei/a/igry/zvuk.mp3': 10 }));
+  const sMp3 = vzvesit(sborka({ 'muzei/a/x.jpg': 10 * MB, 'muzei/a/igry/zvuk.mp3': 10, 'muzei/a/gid/1.mp3': 5 * MB }));
+  const s = sravnit(sMp3, bylo, 10);
+  assert.equal(s.trevoga, false);
+  assert.equal(s.vyrosli.length, 0);
+  assert.equal(sMp3.tipy['.mp3'], 5 * MB + 10); // вес mp3 в отчёте остаётся
+  const rost = vzvesit(sborka({ 'muzei/a/x.jpg': 10 * MB, 'muzei/b/y.jpg': 2 * MB, 'muzei/a/gid/1.mp3': 5 * MB }));
+  const r = sravnit(rost, bylo, 10);
+  assert.ok(r.trevoga);
+  assert.ok(r.vyrosli.some((x) => x.papka === 'muzei/b/' && x.stalo === 2 * MB));
+});
+
+test('старый отчёт без mp3Papki с mp3 внутри (выпуск 1195.9 МБ) — mp3 вычитаются из таблицы типов', () => {
+  const stary = { itogo: 15 * MB, papki: { 'muzei/': 15 * MB }, tipy: { '.jpg': 10 * MB, '.mp3': 5 * MB } };
+  const s = sravnit(vzvesit(sborka({ 'muzei/a/x.jpg': 10 * MB })), stary, 10);
+  assert.equal(s.rost, 0);
+  assert.equal(s.trevoga, false);
 });

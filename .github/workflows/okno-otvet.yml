@@ -1,0 +1,100 @@
+name: okno-otvet
+# Р975 п.27: ответ Сергея из окна недели — сам на сайт в тот же день, без агента.
+# Цепочка: кнопка «Принять / Правка» окна (tools/okno-nedeli.mjs) → Телеграм Джарвису → ~/workspace/tools/okno-otvet.py
+# кладёт комментарий с меткой <!-- okno-otvet:<музей>/<ММ-ДД> --> в заявку дня → этот workflow:
+#   «принято» — scripts/okno-otvet.mjs пишет src/data/okno-otvety/<музей>/<ММ-ДД>.json (и pokazan_sergeyu, если его ещё нет),
+#               заявка [avto] с автослиянием → deploy.yml; видно по https://russian-civilization.ru/muzei/<музей>/okno-otvety.json;
+#   «правка»  — текст страницы машина не правит: наряд-карточка (issue) исполнителю со ссылкой на комментарий.
+# Ответ может прийти и в наряд (issue), не только в заявку: день уже на живом сайте и заявки у него нет (Р1078 —
+# показ только с живого). Поэтому отвечаем `gh issue comment` — он пишет и в заявку, и в наряд; `gh pr comment`
+# на номере наряда падает «Could not resolve to a PullRequest», и «принято» молча не доходило бы до ответа.
+# Пишет только комментарий владельца репозитория (его ключом пишет okno-otvet.py); чужие комментарии — мимо.
+# Как в мире: ChatOps — команда в комментарии заявки запускает workflow (https://github.com/peter-evans/slash-command-dispatch;
+# GitHub Docs «Events that trigger workflows» → issue_comment). Откат: переменная OKNO_OTVET=0.
+on:
+  issue_comment:
+    types: [created]
+# Группа своя на каждый комментарий: в общей группе GitHub держит один ожидающий прогон, следующий его отменяет
+# (GitHub Docs «Control the concurrency of workflows and jobs») — 07.12 из трёх «Принять» подряд дошли два, 01-11 пропал.
+# Заявки друг другу не мешают: каждая пишет только свой файл дня (scripts/okno-otvet.mjs).
+concurrency:
+  group: okno-otvet-${{ github.event.comment.id }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  primenit:
+    if: >-
+      contains(github.event.comment.body, '<!-- okno-otvet:') &&
+      github.event.comment.user.login == github.repository_owner &&
+      (vars.OKNO_OTVET || '1') != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OKNO_TELO: ${{ github.event.comment.body }}
+      OKNO_SSYLKA: ${{ github.event.comment.html_url }}
+      OKNO_PR: ${{ github.event.issue.number }}
+    steps:
+      - id: prilozhenie
+        if: vars.RC_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RC_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            /scripts/
+            /src/data/museums.json
+            /src/data/okno-otvety/
+            /src/content/dni-shablon/
+          sparse-checkout-cone-mode: false
+          token: ${{ steps.prilozhenie.outputs.token || github.token }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - env:
+          SLIYANIE_TOKEN: ${{ steps.prilozhenie.outputs.token || secrets.SLIYANIE_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/okno-otvet.mjs --pr "$OKNO_PR" > "$RUNNER_TEMP/okno.txt"
+          cat "$RUNNER_TEMP/okno.txt"
+          deystvie=$(sed -n 's/^deystvie=//p' "$RUNNER_TEMP/okno.txt"); muzey=$(sed -n 's/^muzey=//p' "$RUNNER_TEMP/okno.txt")
+          den=$(sed -n 's/^den=//p' "$RUNNER_TEMP/okno.txt"); stroka=$(sed -n 's/^stroka=//p' "$RUNNER_TEMP/okno.txt")
+          case "$deystvie" in
+          prinyato)
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add --sparse src/data/okno-otvety/ src/content/dni-shablon/
+            if git diff --cached --quiet; then
+              gh issue comment "$OKNO_PR" --body "окно: $muzey $den «принято» — на сайте уже то же самое."; exit 0
+            fi
+            vetka="avto/okno-$muzey-$den-$(date +%s)"
+            git switch -q -c "$vetka"
+            git commit -q -m "[avto] окно: $muzey $den принято ($stroka)"
+            git push -q origin "$vetka"
+            nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$vetka" --base main \
+              --title "[avto] окно: $muzey $den принято" \
+              --body "Ответ из окна недели: $OKNO_SSYLKA (заявка №$OKNO_PR). Внесено: $stroka. Заявку открыла машина .github/workflows/okno-otvet.yml (Р975 п.27); текст страниц не меняется." | grep -o '[0-9]*$')
+            GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
+            gh issue comment "$OKNO_PR" --body "окно: $muzey $den «принято» → заявка №$nomer с автослиянием; после выкладки — https://russian-civilization.ru/muzei/$muzey/okno-otvety.json"
+            echo "- $muzey $den принято → https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
+            bash scripts/odobrit-proverki.sh "$nomer@$(git rev-parse HEAD)" ;;
+          pravka)
+            # Проба машины проходит тот же путь, но наряд с пометкой «[проба]» и сразу закрыт — исполнителю не висит.
+            proba=$(sed -n 's/^proba=//p' "$RUNNER_TEMP/okno.txt"); pref=''; [ "$proba" = 1 ] && pref='[проба] '
+            karta=$(gh issue create --title "${pref}Правка из окна: $muzey $den" \
+              --body "Сергей из окна недели: «$stroka». Комментарий: $OKNO_SSYLKA (заявка №$OKNO_PR). Текст страницы машина не правит — исполнителю." | tail -1)
+            [ "$proba" = 1 ] && gh issue close "$karta" --reason "not planned" --comment "Проба машины (Р975 п.27), не ответ Сергея — путь «правка» пройден."
+            gh issue comment "$OKNO_PR" --body "окно: $muzey $den правка → наряд $karta"
+            echo "- $muzey $den правка → $karta" >> "$GITHUB_STEP_SUMMARY" ;;
+          *) echo "не ответ окна — пропуск" ;;
+          esac
