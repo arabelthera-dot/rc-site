@@ -7,16 +7,50 @@
   "avtor": "Иван Аргунов",
   "nazvanie": "Портрет неизвестной в русском костюме",
   "gody": "1784",
+  "tehnika": "Холст, масло",
+  "razmer": "68 × 53,6 см",
   "hranitel": "Государственная Третьяковская галерея",
   "nomer": "ГТГ инв. 15174",
   "nomer_istochnik": "https://my.tretyakov.ru/app/masterpiece/8671",
   "istochnik": "https://my.tretyakov.ru/app/masterpiece/8671",
+  "prava": {
+    "license": "общественное достояние (автор умер в 1802 году)",
+    "edm_rights": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "forma": {
+      "avtor": "Иван Аргунов",
+      "god_sozdaniya": 1784,
+      "god_smerti_avtora": 1802,
+      "god_reabilitacii": "net",
+      "anonim": false,
+      "sdelano_mashinoj": false,
+      "otkuda": "Третьяковская галерея · «Портрет неизвестной в русском костюме»",
+      "baza": "tretyakov",
+      "ssylka": "https://my.tretyakov.ru/app/masterpiece/8671"
+    }
+  },
+  "snimki": {
+    "oblozhka": {
+      "src": "/muzei/iskusstvo/img/01-15-portret-neizvestnoy-v-russkom-kostyume.jpg",
+      "width": 1613,
+      "height": 2048,
+      "data_source": "https://my.tretyakov.ru/app/masterpiece/8671"
+    },
+    "zum": {
+      "src": "/muzei/iskusstvo/img/01-15-portret-neizvestnoy-v-russkom-kostyume.jpg",
+      "width": 1613,
+      "height": 2048
+    }
+  },
   "otkuda": {
     "avtor": "src/data/kalendar/iskusstvo-v2.json · days[01-15].attribution",
     "nazvanie": "src/data/kalendar/iskusstvo-v2.json · days[01-15].title",
     "gody": "src/data/kalendar/iskusstvo-v2.json · days[01-15].attribution",
     "hranitel": "src/data/kalendar/iskusstvo-v2.json · days[01-15].attribution",
     "nomer": "src/data/kalendar/iskusstvo-v2.json · days[01-15].nomer",
-    "istochnik": "src/data/kalendar/iskusstvo-v2.json · days[01-15].istochnik_url"
+    "istochnik": "src/data/kalendar/iskusstvo-v2.json · days[01-15].istochnik_url",
+    "tehnika": "https://my.tretyakov.ru/app/masterpiece/8671 · «Материал — холст, Техника — масло»",
+    "razmer": "https://my.tretyakov.ru/app/masterpiece/8671 · «Размер — 68 x 53,6»",
+    "prava": "автор умер в 1802 году (Третьяковская галерея, https://my.tretyakov.ru/app/masterpiece/8671)",
+    "snimki": "cdn.tretyakov.ru — снимок страницы https://my.tretyakov.ru/app/masterpiece/8671 (полный размер, уменьшен до 2048)"
   }
 }
