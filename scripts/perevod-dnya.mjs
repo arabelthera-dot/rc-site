@@ -122,11 +122,15 @@ const kuskiStroki = (x, k) => { const t = x.fayl.ru[k]; if (!razbor.has(t)) razb
 const ekran = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Р928: куски с терминами словаря. Мягко — термин подставлен в текст куска, модель видит предложение целиком;
 // жёстко (второй проход, если модель термин всё же исказила) — термин отдельным дословным куском.
+// Кусок, где кроме терминов нет слов (заголовок «Николай Гастелло», Р1137), — дословно и в первом проходе: голое имя модель
+// достраивает в предложение («What are you doing here ?») или копирует русским. В ячейке «вставка~основа» термин — вставка.
 // Р968 п.5: сначала память предложений — найденное предложение идёт в перевод дословным куском (m: true), в модель — остальное.
 const kuskiTerminov = (x, k, code, zhestko) => kuskiStroki(x, k).flatMap((c) => (c.p ? izPamyati(c, SEGMENTY[code], x.slova, code) : [c])).flatMap((c) => {
   if (!c.p) return [c];
   const t = vstavit(x.slova, c.t, code);
-  const slova = zhestko ? [...new Set(x.slova.map((s) => s[code]))].filter((v) => v && t.includes(v)).sort((a, b) => b.length - a.length) : [];
+  const vse = [...new Set(x.slova.map((s) => s[code]?.split('~')[0]))].filter((v) => v && t.includes(v)).sort((a, b) => b.length - a.length);
+  const tolkoTerminy = vse.length > 0 && !/\p{L}/u.test(vse.reduce((s, v) => s.replaceAll(v, ' '), t));
+  const slova = zhestko || tolkoTerminy ? vse : [];
   if (!slova.length) return [{ ...c, t }];
   return t.split(new RegExp(`(${slova.map(ekran).join('|')})`, 'u')).filter(Boolean)
     .map((y) => (slova.includes(y) || !/\p{L}/u.test(y) ? { t: y, p: false } : { t: y, p: true, a: c.a }));

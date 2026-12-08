@@ -176,6 +176,11 @@ jobs:
       - name: chasy — таблица внешних часов сходится с cron (scripts/chasy/chasy.mjs)
         timeout-minutes: 1
         run: node --test scripts/chasy/chasy.test.mjs
+      # Потолок облака на весь перевод (п.89, Р1129, 08.12.2026): прогоны перевода вместе не больше 12 машин GitHub из 20 —
+      # выкладке и проверкам остаются места. Откат — удалить шаг.
+      - name: perevod-potolok — перевод не занимает машины выкладки (scripts/perevod-potolok.mjs)
+        timeout-minutes: 1
+        run: node --test scripts/perevod-potolok.test.mjs
       # Замок кадров дня (Р408, Р90, Р536 п. 4; возвращён из архива Р627 по Р801, 17.11.2026): по карточкам
       # src/content/dni-shablon/<музей>/ — разных кадров ≥ 6, повтор по pHash (Хэмминг ≤ 8) и тот же файл дважды — брак,
       # адрес Википедии или Викисклада — брак, кадра нет в public/ — брак. Недобор лечит машина:
