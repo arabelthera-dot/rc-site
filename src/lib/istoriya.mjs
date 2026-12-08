@@ -8,7 +8,7 @@
 const VKL_ISTORIYA = false;
 const VKL_VSPOMNI = false;
 // Образцы (Р1102, Р1107, п.84): «Вспомни» и серия дней в шапке включены только на этих днях — обкатка до всех дней.
-const VSPOMNI_DNI = { iskusstvo: ['01-10', '01-11', '01-12'] };
+const VSPOMNI_DNI = { iskusstvo: ['01-10', '01-11', '01-12', '01-17', '01-30', '01-31'] };
 export const istoriyaOn = () => VKL_ISTORIYA || process.env.PUBLIC_ISTORIYA === '1';
 export const vspomniOn = (muzei, key) => VKL_VSPOMNI || process.env.PUBLIC_VSPOMNI === '1'
   || Boolean(muzei && VSPOMNI_DNI[muzei]?.includes(key));

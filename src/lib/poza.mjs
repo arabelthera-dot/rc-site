@@ -7,7 +7,7 @@
 // Флаг PUBLIC_POZA=0 выключает блок на всех днях (откат без правки кода).
 // Игра — public/assets/iskusstvo-poza.js, вид — public/assets/iskusstvo-poza.css.
 
-const DNI = { iskusstvo: ['01-10', '01-11', '01-12'] };
+const DNI = { iskusstvo: ['01-10', '01-11', '01-12', '01-17', '01-30', '01-31'] };
 
 export const pozaOn = (env = process.env) => env.PUBLIC_POZA !== '0';
 
