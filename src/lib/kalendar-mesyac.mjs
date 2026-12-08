@@ -8,18 +8,13 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { kalendarMuzeya, zapisiMuzeya } from './kalendar-dannye.mjs';
 import { mskIso } from './msk.mjs';
+import { poUmolchaniyu, stroka, sChislom } from './yazyki.mjs';
+import { whenOfKey } from './sitebar.mjs';
+import { perevodDnya } from './sosedi-dnya.mjs';
 
 const DVIZHOK = 'public/assets/museum-calendar-month.js';
-const MON = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
-const MONR = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const pad = (n) => (n < 10 ? '0' : '') + n;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const plural = (n, one, few, many) => {
-  const a = n % 10, b = n % 100;
-  if (a === 1 && b !== 11) return one;
-  if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return few;
-  return many;
-};
 const leap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 
 // Вид сетки — строка CSS самого движка (var CSS = …;), чтобы не держать вторую копию стилей.
@@ -33,8 +28,16 @@ export function kalendarCss() {
 
 // key — день страницы (ММ-ДД): открыт его месяц, выбран он сам — как MUSEUM_CALENDAR_INITIAL у движка.
 // put(k, href) — адрес дня k (Р1021: на переводной странице — тот же язык, если день на него переведён).
-export function kalendarMesyac(slug, key, base, put = (k, href) => href) {
-  const { cal } = kalendarMuzeya(slug, zapisiMuzeya(slug), base);
+// code — язык страницы (r1146, п.35): подписи — из словаря языка (src/data/stroki/<код>.json), название и хук дня —
+// из его перевода; дня без перевода — только дата на языке страницы. Русский вывод — как прежде.
+export function kalendarMesyac(slug, key, base, put = (k, href) => href, code = poUmolchaniyu) {
+  const s = (k) => stroka(code, k), ru = code === poUmolchaniyu;
+  const { cal: calRu } = kalendarMuzeya(slug, zapisiMuzeya(slug), base);
+  const cal = ru ? calRu : Object.fromEntries(Object.entries(calRu).map(([k, it]) => {
+    if (!/^\d\d-\d\d$/.test(k)) return [k, it];
+    const p = perevodDnya(slug, k, code);
+    return [k, { ...it, t: p?.['lead.h1'] ?? whenOfKey(k, code), d: p?.['lead.hook'] ?? '', link: s('kalOtkrytStranicu') }]; }));
+  const mon = s('mesyacy').map((m) => m.charAt(0).toLocaleUpperCase() + m.slice(1));
   const [ty, tm, td] = mskIso().split('-').map(Number);
   const tk = pad(tm) + '-' + pad(td);
   const view = +key.slice(0, 2) - 1;
@@ -46,14 +49,14 @@ export function kalendarMesyac(slug, key, base, put = (k, href) => href) {
     if (it) cnt++;
     const tag = it && it.href ? 'a' : 'button';
     cells += `<${tag} class="cday${it ? ' full' : ''}${k === tk ? ' today' : ''}${k === key ? ' on' : ''}"` +
-      (tag === 'a' ? ` href="${esc(put(k, it.href))}"` : '') + ` data-k="${k}" title="${it ? esc(it.t) : 'запись готовится'}">${d}</${tag}>`;
+      (tag === 'a' ? ` href="${esc(put(k, it.href))}"` : '') + ` data-k="${k}" title="${it ? esc(it.t) : s('zapisGotovitsya')}">${d}</${tag}>`;
   }
   const it = cal[key];
-  const card = it ? `<div class="calcard"><div class="cdate">${+key.slice(3)} ${MONR[view]}${key === tk ? ' · сегодня' : ''}</div>` +
+  const card = it ? `<div class="calcard"><div class="cdate">${+key.slice(3)} ${s('mesyacyR')[view]}${key === tk ? ` · ${s('segodnyaMal')}` : ''}</div>` +
     `<h3>${esc(it.t)}${it.y ? ` <span>${it.y}</span>` : ''}</h3><p>${esc(it.d)}</p>` +
-    (it.href ? `<a href="${esc(put(key, it.href))}">${esc(it.link || 'Открыть →')}</a>` : '') + '</div>' : '';
-  return '<div class="calhead"><button class="calnav" data-step="-1" aria-label="Предыдущий месяц">‹</button>' +
-    `<div class="calmname">${MON[view]}<i>${cnt ? `занято ${cnt} ${plural(cnt, 'день', 'дня', 'дней')} из ${dim}` : 'дней пока нет'}</i></div>` +
-    '<button class="calnav" data-step="1" aria-label="Следующий месяц">›</button></div>' +
+    (it.href ? `<a href="${esc(put(key, it.href))}">${esc(it.link || `${s('otkryt')} →`)}</a>` : '') + '</div>' : '';
+  return `<div class="calhead"><button class="calnav" data-step="-1" aria-label="${s('kalPredMesyac')}">‹</button>` +
+    `<div class="calmname">${mon[view]}<i>${cnt ? sChislom(code, 'kalZanyato', cnt, 'dneyFormy').replace('{m}', dim) : s('kalDneyNet')}</i></div>` +
+    `<button class="calnav" data-step="1" aria-label="${s('kalSledMesyac')}">›</button></div>` +
     `<div class="calgrid">${cells}</div>${card}`;
 }
