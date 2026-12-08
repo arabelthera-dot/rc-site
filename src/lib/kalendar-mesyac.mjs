@@ -36,7 +36,9 @@ export function kalendarMesyac(slug, key, base, put = (k, href) => href, code = 
   const cal = ru ? calRu : Object.fromEntries(Object.entries(calRu).map(([k, it]) => {
     if (!/^\d\d-\d\d$/.test(k)) return [k, it];
     const p = perevodDnya(slug, k, code);
-    return [k, { ...it, t: p?.['lead.h1'] ?? whenOfKey(k, code), d: p?.['lead.hook'] ?? '', link: s('kalOtkrytStranicu') }]; }));
+    // год словами («1770-е», «начало XV века») — русский, на другом языке не выводится; цифрами остаётся
+    const y = /[а-яё]/i.test(String(it.y ?? '')) ? undefined : it.y;
+    return [k, { ...it, t: p?.['lead.h1'] ?? whenOfKey(k, code), y, d: p?.['lead.hook'] ?? '', link: s('kalOtkrytStranicu') }]; }));
   const mon = s('mesyacy').map((m) => m.charAt(0).toLocaleUpperCase() + m.slice(1));
   const [ty, tm, td] = mskIso().split('-').map(Number);
   const tk = pad(tm) + '-' + pad(td);

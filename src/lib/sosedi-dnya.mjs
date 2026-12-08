@@ -3,6 +3,8 @@
 // r1146 (п.35): то же для дня на другом языке — подпись «Следующий/Предыдущий день» и дата из словаря языка
 // (src/data/stroki/<код>.json), сосед — ближайший день музея с переводом на этот язык, его название и хук — из перевода.
 // Прежде у языковой страницы соседей не было: пункт «Следующий день» выводился русским и с href="undefined".
+import fs from 'node:fs';
+import path from 'node:path';
 import { kartochki } from './dni-shablon.mjs';
 import { poUmolchaniyu, putNaYazyke, stroka } from './yazyki.mjs';
 import { whenOfKey } from './sitebar.mjs';
@@ -11,8 +13,11 @@ import { PAPKA_DNYA, chitat } from './perevod-papki.mjs';
 const kartochka = (muzei, key) => kartochki().find((c) => c.muzei === muzei && c.key === key && c.adres === 'den');
 
 /** Строки перевода дня на язык code (по путям «lead.h1» …) или null, если страницы на этом языке нет. */
+// Читается один файл языка (src/data/perevod/<код>/<музей>-<ММ-ДД>.json), не склейка всех языков: календарь спрашивает
+// 31 день на каждой странице каждого языка.
 export const perevodDnya = (muzei, key, code) => {
-  const f = chitat(PAPKA_DNYA, `${muzei}-${key}`);
+  const fayl = path.join(PAPKA_DNYA, code, `${muzei}-${key}.json`);
+  const f = fs.existsSync(fayl) ? JSON.parse(fs.readFileSync(fayl, 'utf8')) : null;
   return f && f._gotovo && code in f._gotovo && f[code] ? f[code] : null;
 };
 
