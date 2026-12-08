@@ -181,6 +181,12 @@ jobs:
       - name: perevod-potolok — перевод не занимает машины выкладки (scripts/perevod-potolok.mjs)
         timeout-minutes: 1
         run: node --test scripts/perevod-potolok.test.mjs
+      # Строки перевода по схеме (О2 п.4, r1141-p4, 08.12.2026): fakty: [блок] без src не терять — у 10 январских дней искусства
+      # «15 фактов» на /de/, /ar/ … стояли по-русски. Тест приходит заявкой #2480; до неё шаг спит. Откат — удалить шаг.
+      - name: perevod-polya — факты дня идут в перевод (src/lib/perevod-polya.mjs)
+        if: hashFiles('scripts/perevod-polya.test.mjs') != ''
+        timeout-minutes: 1
+        run: node --test scripts/perevod-polya.test.mjs
       # Старые выкладки не держат машины (п.89, Р1129, 08.12.2026). Откат — удалить шаг.
       - name: vykladka-starye — прошлые прогоны выкладки снимаются, идущие нет (scripts/vykladka-starye.mjs)
         timeout-minutes: 1
