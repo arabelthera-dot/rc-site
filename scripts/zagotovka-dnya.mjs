@@ -18,6 +18,10 @@ import { istochnikiMuzeya, zapisDnya } from './utverzhdeno-kopiya.mjs';
 const arg = process.argv.slice(2);
 const ik = arg.indexOf('--kuda');
 const KUDA = ik >= 0 ? arg.splice(ik, 2)[1] : null;
+// --obrazec <музей> — у нового музея (Р1179) своих двух готовых дней нет: форма берётся с двух последних дней другого
+// музея той же схемы (новый музей рисует общий шаблон, схема — как у iskusstvo), пишется — в свой музей.
+const io = arg.indexOf('--obrazec');
+const OBRAZEC = io >= 0 ? arg.splice(io, 2)[1] : null;
 const [muzei, den] = arg;
 if (!muzei || !/^\d\d-\d\d$/.test(den || '')) {
   console.error('node scripts/zagotovka-dnya.mjs <музей> <ММ-ДД> [--kuda <папка>]');
@@ -25,11 +29,12 @@ if (!muzei || !/^\d\d-\d\d$/.test(den || '')) {
 }
 const SH = `src/content/dni-shablon/${muzei}`;
 const UT = `src/data/utverzhdeno/${muzei}`;
-const gotovye = (fs.existsSync(SH) ? fs.readdirSync(SH) : [])
-  .filter((f) => /^\d\d-\d\d\.yaml$/.test(f) && fs.existsSync(`${UT}/${f.replace('.yaml', '.json')}`))
+const SHO = `src/content/dni-shablon/${OBRAZEC ?? muzei}`, UTO = `src/data/utverzhdeno/${OBRAZEC ?? muzei}`;
+const gotovye = (fs.existsSync(SHO) ? fs.readdirSync(SHO) : [])
+  .filter((f) => /^\d\d-\d\d\.yaml$/.test(f) && fs.existsSync(`${UTO}/${f.replace('.yaml', '.json')}`))
   .map((f) => f.slice(0, 5)).filter((k) => KUDA || k !== den).sort();
 if (gotovye.length < 2) {
-  console.error(`${muzei}: нужно два готовых дня (yaml + утверждённое), есть ${gotovye.length}`);
+  console.error(`${OBRAZEC ?? muzei}: нужно два готовых дня (yaml + утверждённое), есть ${gotovye.length}` + (OBRAZEC ? '' : ' — у нового музея: --obrazec <музей>'));
   process.exit(1);
 }
 const [a, b] = gotovye.slice(-2); // b — последний, a — предпоследний
@@ -118,17 +123,17 @@ function faktyIzKartochki(y, z) {
   console.log(`факты из ${z.zapis.iz.kartochka}: в fakty ${fakty.udary.length}, в fakty-dnya ${ostatok.length}, источников ${spisok.length}`);
 }
 
-const yA = YAML.parse(fs.readFileSync(`${SH}/${a}.yaml`, 'utf8'));
-const yB = YAML.parse(fs.readFileSync(`${SH}/${b}.yaml`, 'utf8'));
+const yA = YAML.parse(fs.readFileSync(`${SHO}/${a}.yaml`, 'utf8'));
+const yB = YAML.parse(fs.readFileSync(`${SHO}/${b}.yaml`, 'utf8'));
 const y = osobye(zagotovka(yB, yA, a, b, ''));
 delete y.nomer_dnya; // последним, см. шапку
 if (utv) faktyIzKartochki(y, utv);
 const nYaml = pustyh.length;
 const fYaml = KUDA ? path.join(KUDA, `${den}.yaml`) : `${SH}/${den}.yaml`;
-zapisat(fYaml, `# Заготовка дня ${den} (Р783): форма с ${b} и ${a}; пустое — заполнить; nomer_dnya — последним.\n\n` + YAML.stringify(y, { lineWidth: 0 }));
+zapisat(fYaml, `# Заготовка дня ${den} (Р783): форма с ${OBRAZEC ? OBRAZEC + ' ' : ''}${b} и ${a}; пустое — заполнить; nomer_dnya — последним.\n\n` + YAML.stringify(y, { lineWidth: 0 }));
 
-const uA = JSON.parse(fs.readFileSync(`${UT}/${a}.json`, 'utf8'));
-const uB = JSON.parse(fs.readFileSync(`${UT}/${b}.json`, 'utf8'));
+const uA = JSON.parse(fs.readFileSync(`${UTO}/${a}.json`, 'utf8'));
+const uB = JSON.parse(fs.readFileSync(`${UTO}/${b}.json`, 'utf8'));
 const u = utv ? utv.zapis : zagotovka(uB, uA, a, b, 'utverzhdeno');
 u.key = den;
 zapisat(KUDA ? path.join(KUDA, `${den}.json`) : `${UT}/${den}.json`, utv ? `${JSON.stringify(u, null, 1)}\n` : JSON.stringify(u, null, 2) + '\n');
