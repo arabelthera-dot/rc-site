@@ -134,7 +134,16 @@ for (const [syroj, nazvanie] of istSsylki) {
   istochniki.push({ id, baza: bazaPoHostu(url) ?? 'sajt-organizacii', nazvanie: nazvanie || host(url), ssylka: url });
 }
 if (!d.istochniki) vVerh('istochniki', istochniki);
-else if (istochniki.length > bylo) zamenit(doc.get('istochniki', true), zn(istochniki));
+else if (istochniki.length > bylo) {
+  // Блочный список (январь 01-01 искусства) — новые пункты строками в конец с отступом первого: строка JSON на месте
+  // блочного списка под ключом на столбце 0 — YAMLParseError (r1158-p34).
+  const spisok = doc.get('istochniki', true);
+  if (spisok.flow) zamenit(spisok, zn(istochniki));
+  else {
+    const otstup = ' '.repeat(stolbec(spisok.range[0]));
+    pravki.push([konecStroki(spisok.range[1]), konecStroki(spisok.range[1]), istochniki.slice(bylo).map((x) => `\n${otstup}- ${zn(x)}`).join('')]);
+  }
+}
 udary.forEach(([u, put], i) => {
   const uzel = doc.getIn(put, true);
   const url = u.href ? raskryt(u.href) : [...idPoUrl.keys()].find((x) => raskryt(u.src ?? '').includes(x));
