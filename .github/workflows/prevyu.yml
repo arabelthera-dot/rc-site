@@ -183,18 +183,18 @@ jobs:
             # день из dni-shablon/iskusstvo рисует DenIskusstvo — у него обязана быть «↑ Наверх» (О17)
             case "$s" in muzei/iskusstvo/den-shablon/*) echo "--naverh $(tail -1 stranicy.txt)" ;; *) tail -1 stranicy.txt ;; esac >> s390.txt
           done < den.txt
-          [ -s stranicy.txt ] || { echo "::warning::страниц дня в сборке нет — превью нет"; exit 0; }
+          # заявка меняет день, а страницы в сборке нет — сборка дня сломана, не молчим (п.93 z3a, строка 41)
+          [ -s stranicy.txt ] || { echo "::error::страниц дня в сборке нет — превью нет"; exit 1; }
           node glavnaya/scripts/prevyu-vyrez.mjs --dist site/dist --out "vyrez/prevyu/pr-$PR" \
             --prefix "/${PREVYU_REPO#*/}/prevyu/pr-$PR" $(cat stranicy.txt) | tee -a "$GITHUB_STEP_SUMMARY"
-          # окно недели (Р975 п.26): одна страница — дни заявки подряд, ссылки и отличия от живого; только показ
+          # окно недели (Р975 п.26): одна страница — дни заявки подряд, ссылки и отличия от живого; не собралось — шаг красный (п.93 z3a, строка 41)
           if [ -n "$OKNO_RUCHNOE" ]; then OKNO="--okno $OKNO_RUCHNOE"
           else OKNO=$(sed -E 's#^muzei/([a-z-]+)/den(-shablon)?/([0-9-]+)$#\1 \3#' den.txt | sort | awk '
             {if(!($1 in a))a[$1]=$2; b[$1]=$2} END{for(m in a) printf "--okno %s:%s..%s ", m, a[m], b[m]}'); fi
           if [ -f glavnaya/tools/okno-nedeli.mjs ]; then
             node glavnaya/tools/okno-nedeli.mjs --dist site/dist --out "vyrez/prevyu/pr-$PR/okno" \
               --prefix "/${PREVYU_REPO#*/}/prevyu/pr-$PR" --adres "https://${PREVYU_REPO%%/*}.github.io" \
-              --pr "$PR" --sha "$SHA" --stranicy stranicy.txt $OKNO | tee -a "$GITHUB_STEP_SUMMARY" \
-              || echo "::warning::окно недели не собрано — превью дней выложено без него"
+              --pr "$PR" --sha "$SHA" --stranicy stranicy.txt $OKNO | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           echo ok=1 >> "$GITHUB_OUTPUT"
           # телефон 390 px (О17): вырез под своим адресом на 127.0.0.1, сервер — свой pid; Playwright — версии сайта
