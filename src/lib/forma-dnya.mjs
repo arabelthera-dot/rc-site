@@ -205,7 +205,7 @@ export const polyaDnya = (slovar) => ({
   // урока. Необязательные (заморозка Р783): нет поля — нет блока; вёрстка блоков — отдельной заявкой.
   dve_minuty: str.optional(),
   svyaz_segodnya: str.optional(),
-  dokument: z.object({ tekst: str, kto: str, kogda: str, istochnik_url: z.string().url() }).strict().optional(),
+  dokument_epohi: z.object({ tekst: str, kto: str, kogda: str, istochnik_url: z.string().url() }).strict().optional(),
   metki_uroka: z.array(str).min(1).optional(),
   ...polyaR733,
   slovar: z.array(z.string().regex(/^(lyudi|mesto|narod|tema):[a-z0-9-]+$/, 'slovar — «tip:id», tip: lyudi|mesto|narod|tema')
