@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { PAPKA_DNYA, chitat } from './perevod-papki.mjs';
 import data from '../data/yazyki.json' with { type: 'json' };
+import katalog from '../data/museums.json' with { type: 'json' };
 
 export const yazyki = data.yazyki;
 export const poUmolchaniyu = data.poUmolchaniyu;
@@ -51,14 +52,17 @@ function perevodDnya(museum, key) {
 // Р928: музеи, у которых переведённый день строится своей страницей /<код>/muzei/<музей>/den/ММ-ДД/
 // (src/pages/[yazyk]/muzei/[slug]/den/[key].astro) — язык дня там есть, когда он прошёл машинную проверку (_gotovo),
 // независимо от ready:true всего сайта.
-export const MUZEI_S_PEREVODOM = ['iskusstvo', 'izobreteniya', 'ne-sdayutsya'];
+// Р1179: список — из каталога src/data/museums.json (поле konveyer); новый музей включается строкой там, не здесь.
+const muzeiS = (pole) => katalog.museums.filter((m) => m[pole]).map((m) => m.slug).sort();
+export const MUZEI_S_PEREVODOM = muzeiS('konveyer');
 // О2, пункт 4 учёта (07.12.2026): музеи, чьи дни переводятся ночным долгом (scripts/perevod-dolg.mjs). «Не сдаются» —
 // половина пункта 4 (1209 страниц из 2418); с многоязычным шаблоном DenNeSdayutsya музей встал в MUZEI_S_PEREVODOM,
 // и список долга с ним совпал. Отдельным списком оставлен, чтобы переводы следующего музея копились до его шаблона.
 export const MUZEI_PEREVODA = [...MUZEI_S_PEREVODOM];
 // О2, пункт 4 учёта (08.12.2026): «январь на 40 языках» — изобретения и «не сдаются» (2418 страниц), без искусства (Р1077).
 // Долг перевода (scripts/perevod-dolg.mjs) берёт их дни раньше дней прочих музеев того же месяца.
-export const MUZEI_PUNKTA4 = ['izobreteniya', 'ne-sdayutsya'];
+// Р1179: поле perevod_pervym в src/data/museums.json.
+export const MUZEI_PUNKTA4 = muzeiS('perevod_pervym');
 
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {

@@ -5,12 +5,13 @@
 //   source, source_url, holder) и право (license, osnovanie, basis), как в scripts/prava.mjs;
 //   список sources дня пуст — находка.
 // Только сообщает: отчёт по-русски «что и где», код выхода всегда 0, в сборку и CI не подключается, ничего не правит.
-// Запуск: node scripts/istochnik-dnya.mjs <ММ-ДД|01> [музей]   («01» — весь январь; музей не указан — оба).
+// Запуск: node scripts/istochnik-dnya.mjs <ММ-ДД|01> [музей]   («01» — весь январь; музей не указан — все с konveyer в src/data/museums.json, Р1179).
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 
-const MUZEI = ['izobreteniya', 'ne-sdayutsya'];
+const MUZEI = JSON.parse(fs.readFileSync(new URL('../src/data/museums.json', import.meta.url), 'utf8')).museums
+  .filter((m) => m.konveyer).map((m) => m.slug);
 const SOURCE_KEYS = ['data_source', 'source', 'source_url', 'holder'];
 const LICENSE_KEYS = ['license', 'osnovanie', 'basis'];
 const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
