@@ -13,7 +13,15 @@ import { vyshel } from './lib/vyhod.mjs';
 // Музеи — каталог platform/catalog/museums.json как есть; title_ru — единственное имя музея.
 const museums = defineCollection({
   loader: file('src/data/museums.json', {
-    parser: (text) => JSON.parse(text).museums.map((m: { slug: string }) => ({ id: m.slug, ...m })),
+    parser: (text) => {
+      const vse = JSON.parse(text).museums as { slug: string; number: number; merged_into?: string }[];
+      // Р1182: видимые музеи (без merged_into) — номера 1..N подряд, первые четыре — утверждённое начало.
+      const vid = vse.filter((m) => !m.merged_into);
+      if (vid.some((m, i) => m.number !== i + 1) || vid.slice(0, 4).map((m) => m.slug).join() !== 'izobreteniya,ne-sdayutsya,iskusstvo,kalendar-pobed'
+        || vse.some((m) => m.merged_into && !vid.some((v) => v.slug === m.merged_into && v.number === m.number)))
+        throw new Error('museums.json: видимые номера не 1..N подряд, начало не izobreteniya, ne-sdayutsya, iskusstvo, kalendar-pobed или merged_into не на основной музей с его номером (Р1182)');
+      return vse.map((m) => ({ id: m.slug, ...m }));
+    },
   }),
   schema: z.object({
     slug: z.string(),
@@ -23,6 +31,8 @@ const museums = defineCollection({
     slogan_ru: z.string().optional(),
     status: z.string(),
     category_id: z.string().optional(),
+    // Р1182: музей объединён с основным — отдельной карточкой в витрине и перечнях не показывается
+    merged_into: z.string().optional(),
   }),
 });
 
