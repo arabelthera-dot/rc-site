@@ -285,8 +285,11 @@ jobs:
       # нужно — github.token с contents: write в env шагов пакета; без нужного — красная сборка, сайт и Pages прежние;
       # проверка — прогон на main, ассеты в релизе, zhivoy; откат — revert заявки (вернуть задачи paket и zerkalo).
       # Как в мире — docs.github.com «About releases» (ассет меньше 2 GiB) и pull-выкладка (сервер забирает сам).
+      # Расписание тоже кладёт пакет (п.89, 09.12.2026): запоздавший на 8,5 ч ночной запуск 48244714330 занял место
+      # ожидающей сборки слияния #2563 (push 48244610100 снят), собрал 2971bc85d, но шаги пакета пропустил — на .ru
+      # слияние не дошло до следующего, а ночная пересборка (RSS, «Детям» по дате) не доходит до .ru никогда.
+      # Теперь пакет кладёт любая сборка main; «новее ли» сверяет и расписание. Откат — revert заявки.
       - name: проверка сборки
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           RU_SAYT_MAX_MB: ${{ vars.RU_SAYT_MAX_MB }}
         run: |
@@ -321,7 +324,6 @@ jobs:
       # Как в мире — сравнение-и-запись (optimistic concurrency), docs.github.com REST «Compare two commits».
       - name: новее ли
         id: novee
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           TEG: vykladka
@@ -329,7 +331,7 @@ jobs:
         run: |
           set -uo pipefail
           novee=true
-          if [ "$VMESTE" = 1 ] && [ "$GITHUB_EVENT_NAME" = push ]; then
+          if [ "$VMESTE" = 1 ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
             rel=$(bash scripts/gh-povtor.sh release download "$TEG" -R "$GITHUB_REPOSITORY" -p sayt-kommit.txt -O - 2>/dev/null | tr -dc '0-9a-f')
             if [ -n "$rel" ] && [ "$rel" != "$GITHUB_SHA" ]; then
               sostoyanie=$(bash scripts/gh-povtor.sh api "repos/$GITHUB_REPOSITORY/compare/$rel...$GITHUB_SHA" --jq .status 2>/dev/null || echo net)
@@ -340,7 +342,7 @@ jobs:
           [ "$novee" = true ] || echo "::notice::в релизе уже сборка новее $GITHUB_SHA — пакет и зеркало не кладём"
           echo "novee=$novee" >> "$GITHUB_OUTPUT"
       - name: релиз vykladka
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.novee.outputs.novee == 'true'
+        if: steps.novee.outputs.novee == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TEG: vykladka
@@ -353,7 +355,7 @@ jobs:
             --target "$GITHUB_SHA" --latest=false --title "Выкладка для сервера" \
             --notes "Постоянный релиз для забора сервером (Р815): sayt.tar.gz + sayt.sha256 (ролики — в хранилище media.russian-civilization.ru, Р825). Перезаливают шаги пакета задачи build в deploy.yml."
       - name: сайт в релиз
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.novee.outputs.novee == 'true'
+        if: steps.novee.outputs.novee == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TEG: vykladka
