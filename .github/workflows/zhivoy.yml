@@ -204,6 +204,44 @@ jobs:
           name: zhivoy-otchet
           path: tests/smoke/otchet
           retention-days: 7
+  # Полный обход ошибок JS (Р1175, п.96, разбор Р1162 раздел 1 п.2): на заявке oshibki-js открывает только изменённые дни
+  # и музеи (общая деталь — все), а все полные страницы дней всех музеев — здесь, на выложенной сборке (артефакт
+  # github-pages), после каждой выкладки и ночной пересборки. Путь «день → сайт» не ждёт: идёт рядом с zhivoy.
+  # Брак — красный прогон zhivoy с адресами страниц в сводке. Откат — убрать задачу и строку «Без базы» в oshibki-js.mjs.
+  oshibki-js:
+    needs: nado
+    if: needs.nado.outputs.pages == 'success'
+    runs-on: ubuntu-24.04  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.nado.outputs.sha }}
+          # корень (package.json, package-lock.json) — всегда; public/ не нужна, сайт — из артефакта
+          sparse-checkout: |
+            scripts
+            src/data/full-pages
+            src/content/days
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Playwright
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: github-pages
+          path: artefakt
+          run-id: ${{ needs.nado.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: mkdir -p dist && tar -xf artefakt/artifact.tar -C dist --exclude='*.mp3' --exclude='*.mp4' && rm -rf artefakt
+      - name: oshibki-js — все полные страницы дней выложенной сборки
+        run: node scripts/oshibki-js.mjs --vse --dist dist
   # IndexNow (Е6, Р47; «да» Сергея 20.10.2026; Р975 п.11, 01.12.2026): Яндексу и Bing — адреса, изменившиеся за сутки
   # (lastmod карты сайта — правда, дата правки карточки), ручной запуск zhivoy.yml с volna — ещё и волну 1 целиком. Шлём только после того,
   # как zhivoy увидел на живом сайте маркер этой сборки (/sborka.txt): раньше задача ждала Pages, и поисковик приходил
