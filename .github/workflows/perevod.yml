@@ -221,7 +221,10 @@ jobs:
           fi
           SVOI_N=$(( ${SVOI_N:-0} > 0 ? 1 : 0 ))
           export SVOI_N GRUPPA=4; [ "$DOLG" = true ] && GRUPPA=$(node -e "console.log(Math.min(4,Math.max(2,parseInt(process.env.GRUPPA_DOLG,10)||4)))")
-          echo "gruppy=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];const r=+process.env.GRUPPA;for(let i=0;i<k.length;i+=r)g.push(k.slice(i,i+r).join(','));const n=Math.min(g.length,Math.max(0,parseInt(process.env.SVOI_N,10)||0));console.log(JSON.stringify(n?g.slice(-n).concat(g.slice(0,-n)):g))")" >> "$GITHUB_OUTPUT"
+          # Группы догона — по весу долга (О2 п.4, 09.12.2026): языки резались подряд, долг января копился в хвосте, группа
+          # kk,my,am,ro переводила 4 карточки за 180 мин, остальные стояли. Теперь языки раздаются змейкой от тяжёлых, у групп
+          # поровну долга (scripts/perevod-gruppy.mjs; не догон — прежний порядок). Откат — вернуть прежние node -e в gruppy= и svoi=.
+          FAYLY="$FAYLY" node scripts/perevod-gruppy.mjs | grep '^gruppy=' >> "$GITHUB_OUTPUT"
           # свой сервер — только догону долга (О2, 07.12): прогоны по слиянию ждали его часами (см. perevesti)
           [ "$DOLG" = true ] || SVOI_N=0
           # мест матрицы — 5 облачных + SVOI_N своих: группа своего сервера не ждёт облачные (см. perevesti)
@@ -239,7 +242,7 @@ jobs:
           OBLAKO=$(node scripts/perevod-potolok.mjs "$OBLAKO" "$DOLG")
           echo "mesta=$(( OBLAKO + $(node -e "console.log(Math.min(10,Math.max(0,parseInt(process.env.SVOI_N,10)||0)))") ))" >> "$GITHUB_OUTPUT"
           # последние SVOI_N групп — на свой сервер, остальные — в облако (смешанно, см. perevesti)
-          echo "svoi=$(node -e "const k=require('./src/data/yazyki.json').yazyki.map(y=>y.code).filter(c=>c!=='ru');const g=[];const r=+process.env.GRUPPA;for(let i=0;i<k.length;i+=r)g.push(k.slice(i,i+r).join(','));const n=Math.max(0,parseInt(process.env.SVOI_N,10)||0);console.log(JSON.stringify(n?g.slice(-n):[]))")" >> "$GITHUB_OUTPUT"
+          FAYLY="$FAYLY" node scripts/perevod-gruppy.mjs | grep '^svoi=' >> "$GITHUB_OUTPUT"
   perevesti:
     needs: plan
     if: needs.plan.outputs.gruppy != '[]'
