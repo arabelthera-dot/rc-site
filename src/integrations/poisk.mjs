@@ -9,6 +9,9 @@
 // pagefind строит по индексу на язык и делит слова правилом языка: китайский и японский — сегментатором словаря
 // (сборка pagefind_extended), хинди и прочие — по пробелам и знакам. Поле поиска на странице берёт индекс её lang.
 // Пока готов один русский — индекс один и тот же, что был с forceLanguage 'ru'. Проба на 3 фразах — docs/perevod-standart.md, п. 161.
+// п.89 (09.12): индекс — только языкам, у которых в сборке есть своя страница поиска (<код>/poisk/index.html, русский — poisk/index.html).
+// Поле поиска грузит индекс языка своей страницы, а страница поиска пока одна, русская: индексы 39 языков переводов (2503 стр.)
+// не открывал никто, а выкладке стоили ~50 с из 66,6 (прогон 48231663808). Появится /<код>/poisk/ — язык войдёт в индекс сам.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +27,11 @@ export function langStranicy(html, rel) {
   const code = razobratPut('/' + rel).code;
   const bez = html.replace(/(<html\b[^>]*?)\s+lang=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '$1');
   return bez.replace(/<html\b/i, `<html lang="${code}"`);
+}
+
+/** Коды языков, у которых в dist есть страница поиска — только их страницы идут в индекс. */
+export function yazykiSPoiskom(root) {
+  return yazyki.map((y) => y.code).filter((code) => fs.existsSync(path.join(root, ...(code === 'ru' ? [] : [code]), 'poisk', 'index.html')));
 }
 
 export default function poisk() {
@@ -44,7 +52,8 @@ export default function poisk() {
           let n = 0, skip = 0;
           const vPuti = new Set();
           let sboy = null;
-          const papki = yazyki.map((y) => path.join(root, ...(y.code === 'ru' ? [] : [y.code]), 'muzei')).filter((d) => fs.existsSync(d));
+          const sPoiskom = yazykiSPoiskom(root);
+          const papki = sPoiskom.map((code) => path.join(root, ...(code === 'ru' ? [] : [code]), 'muzei')).filter((d) => fs.existsSync(d));
           for (const fp of papki.flatMap(walk)) {
             const rel = path.relative(root, fp).split(path.sep).join('/');
             if (!WANT.test(razobratPut('/' + rel).rest)) continue;
@@ -72,7 +81,7 @@ export default function poisk() {
           const w = await index.writeFiles({ outputPath: path.join(root, 'pagefind') });
           if (w.errors?.length) throw new Error(w.errors.join('; '));
           await pagefind.close();
-          logger.info(`индекс: ${n} страниц (пропущено заглушек ${skip}), ${((Date.now() - t0) / 1000).toFixed(1)} с`);
+          logger.info(`индекс: ${n} страниц (пропущено заглушек ${skip}), языки ${sPoiskom.join(', ')}, ${((Date.now() - t0) / 1000).toFixed(1)} с`);
         } catch (e) { logger.warn(`pagefind не отработал (${e.message}) — поиска в сборке нет`); }
       },
     },
