@@ -27,7 +27,6 @@ const cards = museums.filter((m) => !m.data.merged_into)
     cover: null as string | null,
     href: built.has(kuda) ? `${base}muzei/${kuda}/` : null }))
   // Р1182: витрина — ровно утверждённый порядок museums.json (по номеру), без подъёма музеев с календарём;
-  // сверяет сборка: scripts/poryadok-vitriny.mjs --dist dist
   .sort((a, b) => a.number - b.number);
 let eager = 2; // первые обложки — без ленивой загрузки
 ---
