@@ -123,6 +123,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       DOLG_N: 2  # тяжёлых карточек; лёгкие (кириллица в переводе) — попутно, до 20 (scripts/perevod-dolg.mjs)
       SVOI_N: ${{ vars.RC_RUNNER_PEREVOD || '0' }}
+      SVOI_SILA: ${{ vars.RC_PEREVOD_SVOI_SILA || '3' }}  # во сколько раз своя группа догона быстрее облачной (scripts/perevod-gruppy.mjs)
       OBLAKO_DOLG: ${{ vars.RC_PEREVOD_OBLAKO_DOLG || '5' }}
       GRUPPA_DOLG: ${{ vars.RC_PEREVOD_GRUPPA_DOLG || '4' }}
       ZAPAS_DOLG: ${{ vars.RC_PEREVOD_ZAPAS_DOLG || '0' }}  # запасных тяжёлых сверх DOLG_N (см. perevesti, «запас»); 0 — выключено
@@ -220,7 +221,7 @@ jobs:
             fi
           fi
           SVOI_N=$(( ${SVOI_N:-0} > 0 ? 1 : 0 ))
-          export SVOI_N GRUPPA=4; [ "$DOLG" = true ] && GRUPPA=$(node -e "console.log(Math.min(4,Math.max(2,parseInt(process.env.GRUPPA_DOLG,10)||4)))")
+          export SVOI_N SVOI_SILA GRUPPA=4; [ "$DOLG" = true ] && GRUPPA=$(node -e "console.log(Math.min(4,Math.max(2,parseInt(process.env.GRUPPA_DOLG,10)||4)))")
           # Группы догона — по весу долга (О2 п.4, 09.12.2026): языки резались подряд, долг января копился в хвосте, группа
           # kk,my,am,ro переводила 4 карточки за 180 мин, остальные стояли. Теперь языки раздаются змейкой от тяжёлых, у групп
           # поровну долга (scripts/perevod-gruppy.mjs; не догон — прежний порядок). Откат — вернуть прежние node -e в gruppy= и svoi=.

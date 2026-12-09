@@ -36,3 +36,17 @@ test('svoi — последние группы, в gruppy первыми', () =>
   assert.equal(r.gruppy.length, 4);
   assert.deepEqual(r.svoi, [r.gruppy[0]]);
 });
+
+test('сила своей группы: свой сервер берёт долга в SILA раз больше, облако — меньше (48211877888: ha,ps,km 43 мин из 3,5 ч)', () => {
+  const k = Array.from({ length: 39 }, (_, i) => `l${i}`);
+  const r = gruppy({ kody: k, razmer: 4, svoiN: 1, dolg: true, fayly: ['a/b/01-01.yaml'], chitatFayl: () => null, svoiSila: 3 });
+  const dl = r.gruppy.map((x) => x.split(',').length);
+  assert.equal(r.svoi[0], r.gruppy[0]);
+  assert.ok(dl[0] >= 9 && dl[0] <= 11, String(dl)); // 39 языков по 1: сила 9 облачных + 3 своей = 12, своей 39·3/12 ≈ 10
+  for (const d of dl.slice(1)) assert.ok(d === 3 || d === 4);
+  assert.deepEqual(r.gruppy.join(',').split(',').sort(), [...k].sort());
+  // сила 1 — прежняя змейка
+  const p = gruppy({ kody: k, razmer: 4, svoiN: 1, dolg: true, fayly: ['a/b/01-01.yaml'], chitatFayl: () => null });
+  assert.deepEqual(p, gruppy({ kody: k, razmer: 4, svoiN: 1, dolg: true, fayly: ['a/b/01-01.yaml'], chitatFayl: () => null, svoiSila: 1 }));
+  assert.equal(p.gruppy[0].split(',').length, 4);
+});
