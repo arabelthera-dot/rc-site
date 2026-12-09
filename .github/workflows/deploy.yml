@@ -104,9 +104,7 @@ jobs:
     # contents: write — релиз vykladka из шагов пакета (п.89, прежде у задачи paket); токен — только в env тех шагов.
     permissions:
       contents: write
-    # zapas=1 — mp3 не легли в хранилище и остались в dist (шаг «mp3 в хранилище», Р1027): читает trevoga.
     outputs:
-      mp3_zapas: ${{ steps.mp3.outputs.zapas }}
       novee: ${{ steps.novee.outputs.novee }}
     # Свой исполнитель для сборки (п.89, Р1129, 08.12.2026): переменная репо RC_RUNNER_SBORKA = '1' — build идёт на наш
     # сервер (метки self-hosted, vykladka) и не ждёт свободную машину GitHub: 48048259108 — сборка ~6 мин работы, а
@@ -115,7 +113,7 @@ jobs:
     # не трогая лёгкие задачи. Откат — переменную очистить. Как в мире — docs.github.com «Choosing the runner for a job».
     # Памяти мало (шаг «pamyat» в nado) — облако, даже при RC_RUNNER_SBORKA = '1'.
     runs-on: ${{ vars.RC_RUNNER_SBORKA == '1' && needs.nado.outputs.svoy == 'true' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}  # Р761: на ubuntu-latest (26.04) Playwright не ставит chromium
-    # Основной адрес https://russian-civilization.ru/ — сервер msk-new (nginx + Let's Encrypt, с 21.10.2026), задача msk ниже;
+    # Основной адрес https://russian-civilization.ru/ — сервер msk-new (nginx + Let's Encrypt, с 21.10.2026), сборку забирает сам;
     # Pages этого репо — зеркало (свой домен с Pages снят). Индексируется основной адрес.
     env:
       # Поиск по сайту (pagefind) — переменная репозитория RC_POISK ('1' — включён; src/integrations/poisk.mjs).
@@ -215,7 +213,7 @@ jobs:
       # Откат — опустошить vars.MEDIA_AUDIO.
       # Р1027 (05.12.2026, прогон 47376996569): одна неудача хранилища уводила mp3 в dist. Теперь rsync — 3 попытки
       # с паузой 30 и 60 с (повтор с нарастающей паузой, docs.aws.amazon.com «Retry with backoff pattern»); не вышло —
-      # mp3 в dist, выход zapas=1: paket их в бюджет не считает, trevoga шлёт сообщение в Telegram.
+      # mp3 в dist: paket их в бюджет не считает (тревога trevoga снята по Р1150, п.93 z3a, 09.12.2026).
       - name: mp3 в хранилище
         id: mp3
         if: vars.MEDIA_AUDIO != ''
@@ -246,7 +244,7 @@ jobs:
           echo "MEDIA_AUDIO=1" >> "$GITHUB_ENV"
       # Ролики — только в хранилище media.russian-civilization.ru (Р825 задача A, 18.11.2026): mp4 в public/ нет, их
       # кладёт туда rolik-na-sait.yml, список — src/data/hranilishche-rolikov.sha256 и папка рядом (Р997). Сборка выходит без роликов, и
-      # прежний перенос mp4 в артефакт video-sajta (Р263, r284) убран вместе с ним из msk и paket.
+      # прежний перенос mp4 в артефакт video-sajta (Р263, r284) убран вместе с ним из msk и paket (обе задачи сняты).
       # MEDIA_BASE=https://media.russian-civilization.ru обязателен: scripts/media-base.mjs ставит ссылки mp4 на хранилище.
       # Пустой MEDIA_BASE больше не откат — роликов на сайте нет; откат — revert заявки Р825 шаг 5.
       # Рамка зеркала (п.501, Р745): scripts/ramka-zerkala.mjs — копия на *.github.io не показывается внутри чужой
@@ -254,7 +252,7 @@ jobs:
       # Маркер сборки dist/sborka.txt (коммит и прогон): по нему zhivoy ждёт, пока сервер заберёт именно эту сборку.
       # Сборка — шагами withastro/action, а не им самим (п.89, Р1129, 09.12.2026): действие внутри себя архивирует dist и
       # выгружает артефакт github-pages — в 48251500308 32 с ДО «сайт в релиз», а сервер .ru ждёт именно релиз. Те же
-      # setup-node (node 22, кэш npm), npm install и build-cmd; артефакт github-pages (берут ves и zhivoy) выгружается
+      # setup-node (node 22, кэш npm), npm install и build-cmd; артефакт github-pages (берёт zhivoy) выгружается
       # тем же upload-pages-artifact после релиза. Как в мире — docs.astro.build «Deploy to GitHub Pages» и
       # https://github.com/withastro/action/blob/main/action.yml (шаги Setup Node, Install, Build, Upload). Откат — revert заявки.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -285,7 +283,7 @@ jobs:
       # rsync-ом по ssh приходится через туннели (RU_MOST/RU_MOST2) — заплатка. По мировой практике сервер сам забирает
       # готовую сборку (pull): эта задача кладёт её ассетами в релиз с постоянным тегом vykladka, а scripts/server/zabrat-sayt.sh
       # на сервере раз в 5 минут сверяет sayt.sha256 и при новом хэше скачивает, сверяет, раскладывает (docs/zabor-na-servere.md).
-      # Входящие соединения серверу больше не нужны. Задача msk не тронута: пока Михаил не включил забор, выкладка прежняя.
+      # Входящие соединения серверу больше не нужны. Задача msk снята (п.93 z3a, 09.12.2026): была пустым гейтом est=true.
       # Ассеты: sayt.tar.gz (сайт без роликов) + sayt.sha256 (последним — по нему сервер видит новую сборку). Ролики в релиз
       # больше не идут (Р825): их кладёт в хранилище media.russian-civilization.ru rolik-na-sait.yml.
       # Пять вопросов (п.89): задевает — задачу build (дольше на сжатие и закачку пакета, ~1–2 мин в облаке) и релиз vykladka;
@@ -297,8 +295,6 @@ jobs:
       # слияние не дошло до следующего, а ночная пересборка (RSS, «Детям» по дате) не доходит до .ru никогда.
       # Теперь пакет кладёт любая сборка main; «новее ли» сверяет и расписание. Откат — revert заявки.
       - name: проверка сборки
-        env:
-          RU_SAYT_MAX_MB: ${{ vars.RU_SAYT_MAX_MB }}
         run: |
           set -euo pipefail
           v_dist=$(find dist -type f -name '*.mp4' | wc -l)
@@ -315,14 +311,13 @@ jobs:
           # Бюджет — сайт без медиа (Р1027, 05.12.2026): mp3 гидов, как ролики, живут в хранилище; не легли туда — остаются
           # в dist запасным путём, и считать их в бюджет значит из-за сбоя хранилища не выложить сайт вовсе (прогон
           # 47376996569: 1088 МБ, релиз не обновлён, сервер отдавал старую сборку). Бюджет по типу ресурса — как
-          # web.dev «Performance budgets 101»; рост медиа видит ves, запасной путь — тревога trevoga.
+          # web.dev «Performance budgets 101».
           # Р1127 (07.12.2026): сайт растёт страницами и переводами, и неподвижный бюджет 1000 МБ уронил выкладку на
-          # 1052 МБ (прогон 47799553489), хотя Pages и сервер такой сайт принимают. Бюджет теперь предупреждает, а не
-          # валит: вес — настоящий (--apparent-size, как ves-sborki.mjs; блоки диска давали +80 МБ на 23 тыс. файлов),
-          # внезапный рост ловит ves (>10 %), ролики — проверка mp4 выше. Валит только настоящий предел — шаг «сайт в релиз».
+          # 1052 МБ (прогон 47799553489), хотя Pages и сервер такой сайт принимают. п.93 z3a (09.12.2026): предупреждение
+          # о бюджете снято — дубль задачи ves (снята), его не читали; вес — строкой в журнале (--apparent-size: блоки
+          # диска давали +80 МБ на 23 тыс. файлов). Ролики — проверка mp4 выше. Валит только настоящий предел — шаг «сайт в релиз».
           sayt=$(du -sm --apparent-size --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --apparent-size --files0-from=- | tail -n 1 | cut -f1)
           echo "paket: сайт без роликов и mp3 $sayt МБ, mp3 в сборке $mp3 МБ"
-          [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || echo "::warning::paket: сайт без роликов и mp3 $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ — выкладка идёт, прогноз до предела — в шаге «сайт в релиз»"
       # Новее ли (п.89, Р1129, 09.12.2026): при RC_SBORKA_VMESTE = '1' сборки идут вместе, и старая может кончить позже
       # новой. Коммит выпуска лежит в релизе (sayt-kommit.txt); сравнение — GET compare: «behind» — наш коммит старше
       # выложенного, пакет и зеркало не кладём (сайт уже новее). Ручной запуск (откат на старый коммит) и выключатель
@@ -438,7 +433,7 @@ jobs:
       # делает отдельная задача deploy (артефакт из той же задачи deploy-pages не находит, Р1035 п.6).
       # Зеркало для заграницы (Р815, 18.11.2026): Pages живёт в подпапке /rc-site/, сборка — под корень домена, поэтому
       # на копии артефакта пути переписываются scripts/zerkalo-podpapka.mjs и выкладывается артефакт github-pages-zerkalo.
-      # Артефакт github-pages (его берут msk и ves) не меняется: зеркало — копия dist. На своём исполнителе — ещё ~1 ГБ
+      # Артефакт github-pages (его берёт zhivoy) не меняется: зеркало — копия dist. На своём исполнителе — ещё ~1 ГБ
       # диска на время сборки, в конце уборка.
       - name: zerkalo — пути под подпапку /rc-site/
         if: steps.novee.outputs.novee != 'false'
@@ -457,7 +452,7 @@ jobs:
         if: always() && runner.environment == 'self-hosted'
         run: rm -rf dist paket bylo zerkalo  # node_modules не трогать: после шагов кэш сохраняет node_modules/.cache
   # Старые выкладки не держат машины (п.89, Р1129, 08.12.2026): сборка готова — прошлые прогоны deploy.yml, где ни одна
-  # задача не идёт (msk, ves ждут облако; прежде и zerkalo, paket), снимаются: этот прогон выложит main целиком. 48042071957 держал
+  # задача не идёт (прежде msk, ves, zerkalo, paket ждали облако), снимаются: этот прогон выложит main целиком. 48042071957 держал
   # в очереди 4 задачи 36+ мин, сборка следующего слияния ждала машину 55 мин. Свой исполнитель — как у nado.
   # Как в мире — https://github.com/styfle/cancel-workflow-action. Откат — убрать задачу.
   starye:
@@ -472,9 +467,12 @@ jobs:
         with:
           sparse-checkout: scripts/vykladka-starye.mjs
           sparse-checkout-cone-mode: false
-      - env:
+      # Не снялись — шаг красный, выкладка идёт дальше: штатный continue-on-error вместо «|| echo ::warning» (п.93 z3a,
+      # docs.github.com «jobs.<job_id>.steps[*].continue-on-error»).
+      - continue-on-error: true
+        env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/vykladka-starye.mjs || echo "::warning::старые выкладки не сняты — выкладка идёт дальше"
+        run: node scripts/vykladka-starye.mjs
   # Выкладка на Pages — одна попытка, без повтора (Р1035 п.6, 05.12.2026; был повтор через 60 с, Р568, Р1032 п.4).
   # Выкладки идут по одной (concurrency: pages у задачи), у deploy-pages свои внутренние повторы статуса.
   # Отказ — красный прогон; отказы за сутки считает сторож (scripts/storozh/storozh.sh), больше одного — Telegram.
@@ -500,168 +498,3 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: github-pages-zerkalo
-  # Российская площадка: ssh-push ВЫКЛЮЧЕН (pereezd-sayta-2811, FirstVDS 45.8.146.150) — сайт забирает сервер сам
-  # (забор + релиз vykladka из paket). Исторически msk-new (Р6; решение Михаила 20.10.2026: сайт на своём сервере nginx + Let's Encrypt, Облако
-  # не делаем — задача yandex снята): та же сборка, что ушла на Pages (артефакт github-pages; роликов
-  # в ней нет — они в хранилище media.russian-civilization.ru, Р825) уходит rsync по ssh на
-  # rcdeploy@45.8.146.150. На сервере ключ ограничен rrsync -wo с корнем /srv/rc-site/www — путь в команде не пишется.
-  # Ключ хоста — строкой ниже (не секрет, данные Михаила 20.10), StrictHostKeyChecking=yes: подменённый сервер сайт не
-  # получит. --delay-updates + --delete-after: новые файлы подменяются разом в конце, старые удаляются после — посетитель
-  # не застаёт полусайт. nginx (Михаил): try_files $uri $uri/ $uri.html, error_page 404 /404.html.
-  # Нужно: секрет RU_DEPLOY_KEY (кладёт Михаил); нет — задача спит строкой в журнале. Отказ выкладки — красный прогон
-  # и строка в итоге прогона (Р531, 04.11.2026: с continue-on-error прогон был зелёным, а сайт в России — старым,
-  # 41847877029: сборка 1647 МБ > порога). Pages от msk не зависит (needs: build); IndexNow ждёт zhivoy (Р975 п.11) — оба в zhivoy.yml.
-  # Откат — убрать эту задачу.
-  msk:
-    needs: build
-    # Исполнитель внутри России (r790, 16.11.2026; выключено): переменная репо RC_RUNNER_RF = '1' — задачи msk и zhivoy (zhivoy.yml)
-    # идут на свой исполнитель с метками self-hosted, rf (сервер в России, ставит Михаил — docs/vykladka-rf-runner.md);
-    # пусто — облако GitHub, как прежде. Нужен, когда msk-new закрыт из-за границы (с 13.11.2026 22/443 — timeout).
-    # Как в мире — docs.github.com «Choosing the runner for a job» (fromJSON-список меток). Откат — переменную очистить.
-    runs-on: ${{ vars.RC_RUNNER_RF == '1' && fromJSON('["self-hosted","rf"]') || 'ubuntu-24.04' }}
-    # Окружение msk-new (Р64): секрет RU_DEPLOY_KEY переносится сюда из секретов репо (Михаил) с правилом «только main».
-    # Пока окружение без правил — поведение прежнее.
-    environment: msk-new
-    # 40, а не 20 (r790): первая выкладка после закрытия везёт всё слитое с 13.11 разом; обычная с --checksum — минуты.
-    timeout-minutes: 50
-    permissions:
-      contents: read
-    outputs:
-      est: ${{ steps.est.outputs.est }}
-    env:
-      KLYUCH: ${{ secrets.RU_DEPLOY_KEY }}
-      KUDA: rcdeploy@45.8.146.150
-      IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
-      ADRES: ${{ vars.RU_DEPLOY_URL }}
-      RU_SAYT_MAX_MB: ${{ vars.RU_SAYT_MAX_MB }}
-      # Проход в Россию (Р813) убран pereezd-sayta-2811: новый сервер 45.8.146.150 доступен из-за границы напрямую —
-      # выкладка идёт прямым путём, туннели RU_MOST/RU_MOST2 очищены.
-    steps:
-      - id: est
-        run: |
-          # pereezd-sayta-2811 (переезд на FirstVDS 45.8.146.150): ssh-push на msk-new выключен — сайт забирает сервер сам
-          # (забор scripts/server/zabrat-sayt.sh + релиз vykladka из шагов пакета задачи build). Задача осталась тонким гейтом est=true,
-          # чтобы zhivoy (живая проверка russian-civilization.ru) продолжала работать после переключения DNS.
-          echo "est=true" >> "$GITHUB_OUTPUT"
-      # Отказ — понятной строкой наверху прогона (как failure-сводки в GitHub Actions job summary).
-      - name: итог выкладки в Россию
-        if: failure()
-        run: |
-          echo "::error::Выкладка в Россию (msk-new) НЕ прошла — сайт в России старый, GitHub Pages обновлён. Причина — строкой ::error выше в шаге «выкладка на msk-new»."
-          {
-            echo "### ❌ Выкладка в Россию (msk-new) не прошла"
-            echo "Сайт в России остался старым; GitHub Pages обновлён. Причина — в журнале шага «выкладка на msk-new» (строка ::error)."
-          } >> "$GITHUB_STEP_SUMMARY"
-  # Что весит в сборке (Р1035 п.12, 05.12.2026): сборка доросла до 1647 МБ, и порог выкладки подняли переменной до 3000,
-  # не найдя причины (ею были ролики mp4 в dist — 01.11 они занимали 781 из 1374 МБ; с Р825 их в сборке нет). Теперь на
-  # каждый выпуск — отчёт по папкам и типам файлов в итоге прогона (scripts/ves-sborki.mjs) и сравнение с прошлым
-  # выпуском: прошлый отчёт лежит в релизе vykladka файлом ves-sborki.json (сервер забирает оттуда только sayt.*).
-  # Рост больше 10 % за выпуск — красная задача и тревога в Telegram с перечнем выросших папок. Выкладку не держит:
-  # от ves никто не зависит. Пять вопросов: задевает — только релиз vykladka (свой файл); нужно — github.token,
-  # TG_BOT_TOKEN/TG_STOROZH_CHAT; без нужного — отчёт есть, тревога строкой в журнале; проверка —
-  # tests/ves-sborki/ves.test.mjs в proverka.yml; откат — убрать эту задачу.
-  ves:
-    needs: build
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    # Свой исполнитель — как у nado и deploy (RC_RUNNER_VYKLADKA, п.89): в облаке ждала 1–24 мин после build.
-    runs-on: ${{ vars.RC_RUNNER_VYKLADKA == '1' && fromJSON('["self-hosted","vykladka"]') || 'ubuntu-24.04' }}
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      TEG: vykladka
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          sparse-checkout: scripts
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: github-pages
-          path: artefakt
-      - name: что весит в сборке
-        id: ves
-        run: |
-          set -uo pipefail
-          mkdir -p dist && tar -xf artefakt/artifact.tar -C dist && rm -rf artefakt
-          gh release download "$TEG" -R "$GITHUB_REPOSITORY" -p ves-sborki.json -O ves-proshlyy.json --clobber 2>/dev/null \
-            || echo "прошлого отчёта в релизе $TEG нет — сравнение со следующего выпуска"
-          kod=0; node scripts/ves-sborki.mjs dist --proshlyy ves-proshlyy.json --vyhod ves-sborki.json --porog 10 || kod=$?
-          if gh release view "$TEG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber ves-sborki.json
-          else
-            echo "::warning::релиза $TEG ещё нет — отчёт не сохранён, сравнение со следующего выпуска"
-          fi
-          [ "$kod" = 0 ] || [ "$kod" = 2 ] || exit "$kod"
-          echo "kod=$kod" >> "$GITHUB_OUTPUT"
-      - name: тревога в Telegram — рост больше 10 %
-        if: steps.ves.outputs.kod == '2'
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
-          ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TREVOGA: ${{ steps.ves.outputs.trevoga }}
-        run: |
-          tekst="russian-civilization.ru: $TREVOGA. Отчёт: $ZAPUSK"
-          if [ -n "${TG_BOT_TOKEN:-}" ] && [ -n "${TG_STOROZH_CHAT:-}" ]; then
-            kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" --data-urlencode "text=${tekst}" || true)
-            echo "Telegram: код $kod"
-            [ "$kod" = 200 ] || echo "::warning::Telegram ответил $kod — тревога не доставлена"
-          else
-            echo "::notice::спит: нет секрета (TG_BOT_TOKEN / TG_STOROZH_CHAT) — не отправлено: $tekst"
-          fi
-          exit 1
-      # Свой исполнитель (п.89): диск сервера занят на 90 % — распакованную сборку убрать за собой, в облаке шаг пропускается.
-      - name: убрать за собой
-        if: always() && runner.environment == 'self-hosted'
-        run: rm -rf artefakt dist
-  # Тревога в Telegram (Р1027, 04.12.2026): прежде шаг стоял в msk (#2363), а msk после pereezd-sayta-2811 — гейт
-  # est=true и не падает, поэтому тревога не уходила ни разу; брак живого сайта шёл только комментарием в карточку #849
-  # (100 комментариев, её не читали), а отказ paket (бюджет 1000 МБ, прогон 47376996569) — вообще никуда, сервер
-  # молча отдавал старую сборку. Теперь одна задача в конце: упала сборка, пакет или живая проверка — одно сообщение
-  # в чат сторожа (TG_STOROZH_CHAT, бот TG_BOT_TOKEN — те же, что storozh.yml; чат агентов, не Сергея). Нет секретов —
-  # спит строкой. Как в мире — job-level if: failure() по needs (docs.github.com, «Using conditions to control job
-  # execution»). Откат — убрать задачу.
-  # Р1027 (05.12.2026): ещё deploy (Pages) и запасной путь mp3 (build.outputs.mp3_zapas) — сайт выложен, но гиды не в
-  # хранилище, это тоже сообщение, не строка в журнале.
-  # Р1078 (06.12.2026): «спит» — корень: секретов TG_BOT_TOKEN и TG_STOROZH_CHAT в репозитории нет, бот лежит только в
-  # окружении kanaly (kanaly.yml). Задача берёт секреты оттуда (environment — docs.github.com, «Using environments for
-  # deployment»: секреты окружения видны только задаче, которая на него ссылается; правил защиты у kanaly нет, прогон
-  # не ждёт одобрения). Красная zhivoy и красное 390 — тревогой в zhivoy.yml (Р1129: живая проверка вынесена туда).
-  trevoga:
-    needs: [build, deploy]
-    if: failure() || needs.build.outputs.mp3_zapas == '1'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    environment: kanaly
-    permissions: {}
-    steps:
-      - name: тревога в Telegram
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_STOROZH_CHAT: ${{ secrets.TG_STOROZH_CHAT }}
-          ZAPUSK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          ITOG: "сборка ${{ needs.build.result }}, Pages ${{ needs.deploy.result }}, пакет — в сборке"
-          MP3_ZAPAS: ${{ needs.build.outputs.mp3_zapas }}
-        run: |
-          tekst="Выкладка russian-civilization.ru не прошла ($ITOG), сайт в России может быть старым или с браком: $ZAPUSK"
-          if [ "$MP3_ZAPAS" = 1 ]; then
-            tekst="$tekst. mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём"
-            echo "$ITOG" | grep -q -E 'failure|cancelled' || tekst="Выкладка russian-civilization.ru прошла ($ITOG), но mp3 гидов не легли в хранилище за 3 попытки — в сборке запасным путём: $ZAPUSK"
-          fi
-          # Недоставленная тревога — красная задача, не строка notice (Р1027, 05.12.2026): секретов TG_BOT_TOKEN и
-          # TG_STOROZH_CHAT в репозитории нет (бот — только в окружении kanaly), и 47481273076 «спал» при красном zhivoy.
-          # Красный прогон хотя бы уходит письмом GitHub о сбое и виден в списке прогонов.
-          # С Р1078 секреты берутся из окружения kanaly (бот там есть); каких нет — пишется по имени.
-          net=""; [ -n "${TG_BOT_TOKEN:-}" ] || net="$net TG_BOT_TOKEN"; [ -n "${TG_STOROZH_CHAT:-}" ] || net="$net TG_STOROZH_CHAT"
-          if [ -n "$net" ]; then
-            echo "::error::тревога не доставлена: в окружении kanaly и в репозитории нет секрета:$net — $tekst"
-            exit 1
-          fi
-          kod=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
-              "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${TG_STOROZH_CHAT}" \
-              --data-urlencode "text=${tekst}" || true)
-          echo "Telegram: код $kod"
-          [ "$kod" = 200 ] || { echo "::error::Telegram ответил $kod — тревога не доставлена: $tekst"; exit 1; }

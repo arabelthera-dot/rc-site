@@ -157,10 +157,6 @@ jobs:
       - name: tablicy-propuski — счёт пропущенных музеев не растёт
         timeout-minutes: 1
         run: node --test tests/tablicy/propuski.test.mjs
-      # Отчёт «что весит в сборке» (Р1035 п.12): вес папок, рост больше 10 % — тревога с перечнем папок (задача ves в deploy.yml).
-      - name: ves-sborki — пробы отчёта веса сборки
-        timeout-minutes: 1
-        run: node --test tests/ves-sborki/ves.test.mjs
       # Ответ из окна недели (Р975 п.27): разбор комментария, «принято» в журнал и pokazan_sergeyu, ответ workflow
       # и в заявку, и в наряд (живой день без заявки, Р1078). Откат — удалить шаг.
       - name: okno-otvet — пробы ответа из окна и сторожа окна (scripts/storozh/okno.mjs)
