@@ -63,6 +63,8 @@ export const MUZEI_PEREVODA = [...MUZEI_S_PEREVODOM];
 // Долг перевода (scripts/perevod-dolg.mjs) берёт их дни раньше дней прочих музеев того же месяца.
 // Р1179: поле perevod_pervym в src/data/museums.json.
 export const MUZEI_PUNKTA4 = muzeiS('perevod_pervym');
+// Р975 п.18–19 (Р783): «паспорт» календаря и итог дня до полуночи — поле pasport в src/data/museums.json (Р1179).
+export const MUZEI_PASPORT = muzeiS('pasport');
 
 /** Языки перевода страницы (кроме русского) по её «русскому» пути rest (muzei/x/den/01-02/). */
 export function yazykiStranicy(rest) {

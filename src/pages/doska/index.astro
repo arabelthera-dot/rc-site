@@ -24,6 +24,8 @@ const rows = museums.map(({ data: m }) => {
     src: own.filter((d) => d.source).length };
 })
   // порядок как в витрине главной: музеи с календарём выше, внутри — по номеру
+  // Р1182: объединённый музей без своих дней — не строка доски; с днями (karikatura) — строка остаётся, дни в работе
+  .filter((r) => !r.m.merged_into || r.cal > 0)
   .sort((a, b) => (b.cal > 0 ? 1 : 0) - (a.cal > 0 ? 1 : 0) || a.m.number - b.m.number);
 const museumUrl = (slug: string) => `${base}muzei/${slug}/`;
 const label = (k: string, dated: boolean) => dated ? `${k.slice(3)}.${k.slice(0, 2)}` : `№${+k.slice(3)} · ${k.slice(0, 2)}`;

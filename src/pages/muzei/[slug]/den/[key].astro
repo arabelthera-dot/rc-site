@@ -95,8 +95,8 @@ const podvalDnya = podvalDnyaHtml({ base, title, url: stranicaUrl, code: lang.co
 // Дата в <title> и карточке пересылки: «17 октября 1944: …» (п.2 очереди 1, 17.10).
 const dateTitle = d.year ? (dated ? `${when} ${d.year}` : `${when} · ${d.year}`) : when;
 // Р975 п.12: у дня старого формата искусства и изобретений с хуком — «4 января в истории России: <хук>», как у шаблона
-// (src/layouts/DenObshchiy.astro); og:title прежний. Условной даты (data_uslovnaya) у карточки days нет — дата дня настоящая.
-const titleDnya = !soon && dated && d.hook && ['iskusstvo', 'izobreteniya'].includes(m.slug)
+// (src/layouts/DenObshchiy.astro); музеи — поле title_istorii в src/data/museums.json (Р1179); og:title прежний. Условной даты (data_uslovnaya) у карточки days нет — дата дня настоящая.
+const titleDnya = !soon && dated && d.hook && m.title_istorii
   ? titleIstorii(s('denVIstorii').replace('{d}', when), d.hook) : titleVkladki(`${dateTitle}: ${title}`, m.title_ru);
 const museumUrl = `${base}muzei/${m.slug}/`;
 const cal = `${museumUrl}calendar/`;
