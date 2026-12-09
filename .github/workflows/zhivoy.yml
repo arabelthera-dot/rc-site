@@ -155,6 +155,7 @@ jobs:
           SAYT: https://russian-civilization.ru
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.nado.outputs.sha }}
+          RUN: ${{ needs.nado.outputs.run }}
         run: |
           zamer() {
             sliyanie=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA" --jq '.commit.committer.date' 2>/dev/null) || return 0
@@ -162,6 +163,14 @@ jobs:
             n=$(date +%s); min=$(( (n - s + 30) / 60 ))
             ne=; [ "$1" = 1 ] && ne='не больше '
             stroka="⏱ Слияние $(TZ=Europe/Moscow date -d "@$s" +%H:%M) → живой сайт $(TZ=Europe/Moscow date -d "@$n" +%H:%M) МСК: ${ne}$min мин (цель Р1129 — 10)"
+            # Разбивка (п.89, 09.12.2026): общий срок не говорит, чья часть длинная. Конец шага «сайт в релиз» прогона
+            # deploy делит его на сборку (наша машина) и забор сервером (таймер Михаила). Замер №2573: релиз 08:01:10,
+            # .ru 08:04:34 — 3,4 мин забора при таймере 15 с (docs/zabor-na-servere.md) значат, что таймер не включён.
+            rel=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" --jq '[.jobs[] | select(.name == "build") | .steps[]? | select(.name == "сайт в релиз") | .completed_at][0] // empty' 2>/dev/null || true)
+            if [ -n "$rel" ] && r=$(date -d "$rel" +%s 2>/dev/null); then
+              stroka="$stroka; из них сборка до релиза $(( (r - s + 30) / 60 )) мин, забор сервером ${ne}$(( (n - r + 30) / 60 )) мин"
+              [ -n "$ne" ] || [ $((n - r)) -le 120 ] || echo "::warning::сервер забрал сборку через $(( (n - r + 30) / 60 )) мин после релиза — таймер zabrat-sayt.timer (раз в 15 с) не работает, включение — docs/zabor-na-servere.md, «Раз в 15 секунд»"
+            fi
             echo "$stroka"; echo "### $stroka" >> "$GITHUB_STEP_SUMMARY"
             [ "$min" -le 10 ] || [ -n "$ne" ] || echo "::warning::выкладка дольше 10 минут: $min мин от слияния до живого сайта (Р1129)"
           }
