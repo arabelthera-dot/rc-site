@@ -40,6 +40,7 @@ const museums = defineCollection({
     pasport: z.boolean().optional(),
     title_istorii: z.boolean().optional(),
     sosedi_polnye: z.boolean().optional(),
+    novyy_etalon: z.boolean().optional(),
   }),
 });
 
