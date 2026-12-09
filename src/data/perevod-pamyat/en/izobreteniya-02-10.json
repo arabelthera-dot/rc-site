@@ -1,0 +1,985 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Аэросани \"Амфибия\" проходимы по снегу, воде, тонкому льду\"": {
+   "t": "\"The Amphibia's airships can travel on snow, water and thin ice\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани \"Амфибия\" проходимы по снегу, воде, тонкому льду\" (Чукотка), 1966.": {
+   "t": "\"The Aerosani Amphibia is passable on snow, water and thin ice\" (Chukotka), 1966.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани \"Амфибия\" проходимы по снегу, воде, тонкому льду\" (Чукотка), 1966. Хранит Музейный центр \"Наследие Чукотки\", Анадырь.": {
+   "t": "\"The Aerosani Amphibia is passable on snow, water and thin ice\" (Chukotka), 1966. It is kept by the Museum Center \"Heritage of Chukotka\", Anadyr.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани в России\"": {
+   "t": "\"Aerosani is in Russia\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани в боях за Родину\"": {
+   "t": "\"Aerocrafts in the Battle for the Fatherland\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани в боях за Родину\", \"Моделист-конструктор\"": {
+   "t": "\"Aerosans in the fight for their homeland\", \"Model-constructor\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани конструкции Неждановского.": {
+   "t": "\"Aerosols designed by Nezhdanovsky.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани конструкции Неждановского. Изучение работы пропеллеров\"": {
+   "t": "\"Aerosols designed by Nezhdanovsky. Studying the work of propellers\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани конструкции Неждановского. Изучение работы пропеллеров\". Хранит Историко-краеведческий музей г. Балашихи, Балашиха.": {
+   "t": "\"Aerosols designed by Nezhdanovsky. Studying the work of propellers\". It is kept by the Historical Museum of Moscow. You're not going to get away with this.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани проходят через город Гжатск\"": {
+   "t": "\"Aerosans are passing through the city of Gjatsk\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани проходят через город Гжатск\", март 1943.": {
+   "t": "\"Aerosans pass through the city of Gjatsk\", March 1943.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани проходят через город Гжатск\", март 1943. Хранит Музей современной истории России, Москва.": {
+   "t": "\"Aerosans pass through the city of Gjatsk\", March 1943. It is kept in the Museum of Modern Russian History, Moscow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани уходят в дозор\"": {
+   "t": "\"Aerosans are going on patrol\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани уходят в дозор\" (Ленинград), 1941-1944. Хранит Государственный мемориальный музей обороны и блокады Ленинграда, Санкт-Петербург.": {
+   "t": "\"Aerosans are going to the patrol\" (Leningrad), 1941-1944. It is kept in the State Memorial Museum of Defense and Blockade of Leningrad, St. Petersburg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани уходят в дозор\", Ленинград, 1941-1944": {
+   "t": "\"Airmen are going on patrol\", Leningrad, 1941-1944",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани\", \"Коммерсантъ\"": {
+   "t": "\"Aerosani\", \"Kommersant\" and the rest of them",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Винт от аэросаней\"": {
+   "t": "\"Wind from the Aerosauna\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Винт от аэросаней\" (Нижний Новгород), 1930-е.": {
+   "t": "\"Wind from the air sauna\" (Nizhny Novgorod), 1930s.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Винт от аэросаней\" (Нижний Новгород), 1930-е. Хранит Краеведческий музей г. Ломоносова, Ломоносов.": {
+   "t": "\"Wind from the air sauna\" (Nizhny Novgorod), 1930s. It is kept by the Museum of Local History. I don't know.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Винт от аэросаней\", 1930-е": {
+   "t": "\"Wind from the Aerosauna\", 1930s",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Волховский фронт.": {
+   "t": "The Volkhov front.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Волховский фронт. Аэросани для транспортировки раненых бойцов\"": {
+   "t": "The Volkhov front. Aerosoles for the transport of wounded soldiers\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Волховский фронт. Аэросани для транспортировки раненых бойцов\", зима 1942. Хранит Государственный музей истории Санкт-Петербурга, Санкт-Петербург.": {
+   "t": "The Volkhov front. Aerosoles for the transport of wounded soldiers\", winter 1942. It is kept by the State Museum of History of Saint Petersburg, Saint Petersburg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Капитан Прохотилов ставит боевую задачу экипажам аэросаней\"": {
+   "t": "\"Captain Prokhotilov sets a combat task for the crews of air sleds\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Капитан Прохотилов ставит боевую задачу экипажам аэросаней\", январь 1944.": {
+   "t": "\"Captain Prokhotilov sets a combat task for the crews of airships\", January 1944.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Капитан Прохотилов ставит боевую задачу экипажам аэросаней\", январь 1944. Хранит Музей современной истории России, Москва.": {
+   "t": "\"Captain Prokhotilov sets a combat task for the crews of airships\", January 1944. It is kept in the Museum of Modern Russian History, Moscow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Коммерсантъ\"": {
+   "t": "The \"Kommersant\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Музеи города Юрьевца\"": {
+   "t": "\"Museums of the city of Yurievts\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"На Ладоге\"": {
+   "t": "On the Ladoga",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Снежные танки на лыжах - к победе\"": {
+   "t": "\"Snow tanks on skis to victory\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Снежные танки на лыжах - к победе\", History.ru": {
+   "t": "\"Snow tanks on skis — to the victory\", History.ru",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Солдатский долг\"": {
+   "t": "It's called \"Soldier Duty\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Солдатский долг\", глава 9": {
+   "t": "\"Soldier duty\", the 9th chapter",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Туполев\"": {
+   "t": "The Tupolev",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Участники Всесоюзного аэросанного пробега при осмотре аэросаней на р.": {
+   "t": "\"Participants of the All-Union Aerosan Run during the inspection of the aerosana at p.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Участники Всесоюзного аэросанного пробега при осмотре аэросаней на р. Волге\"": {
+   "t": "\"Participants of the All-Union Aerosan Run during the inspection of the aerosana at p. The Volga",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Участники Всесоюзного аэросанного пробега при осмотре аэросаней на р. Волге\" (г. Юрьевец, река Волга), 1929. Хранит \"Музеи города Юрьевца\", Юрьевец.": {
+   "t": "\"Participants of the All-Union Aerosan Run during the inspection of the aerosana at p. The Volga\" (p. Yuryovets, the river Volga), 1929. It is stored in the \"Museums of the city of Yuryevets\", Yuryevets.",
+   "iz": "izobreteniya-02-10"
+  },
+  "1 минута 30 секунд": {
+   "t": "1 minute and 30 seconds",
+   "iz": "izobreteniya-02-10"
+  },
+  "10 февраля - день музея; точный день, когда Неждановский построил аэросани в 1904 году, в источниках не назван.": {
+   "t": "February 10 is Museum Day; the exact day when Nejdanovsky built the aerosan in 1904 is not mentioned in the sources.",
+   "iz": "izobreteniya-02-10"
+  },
+  "10 февраля · Аэросани": {
+   "t": "February 10th · Aerosani",
+   "iz": "izobreteniya-02-10"
+  },
+  "1904 · Россия, инженер С. С. Неждановский": {
+   "t": "1904 · Russia, engineer by S",
+   "iz": "izobreteniya-02-10"
+  },
+  "2,1 тысячи": {
+   "t": "2,1 thousand",
+   "iz": "izobreteniya-02-10"
+  },
+  "20 км/ч": {
+   "t": "20 miles an hour",
+   "iz": "izobreteniya-02-10"
+  },
+  "200 км/ч": {
+   "t": "200 miles an hour",
+   "iz": "izobreteniya-02-10"
+  },
+  "39 сек": {
+   "t": "39 seconds",
+   "iz": "izobreteniya-02-10"
+  },
+  "74,7 км/ч": {
+   "t": "74.7 miles an hour",
+   "iz": "izobreteniya-02-10"
+  },
+  "II-А-1220 н": {
+   "t": "I-II-A-1220 and",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани \"Амфибия\" с закрытой кабиной на снегу": {
+   "t": "Aerosani \"Amphibia\" with a closed cabin on the snow",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани АНТ-III стали первыми цельнометаллическими санями.": {
+   "t": "The ANT-III aerostats were the first all-metal sleds.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани АНТ-IV экспонировались на международной выставке в Берлине в 1928 году.": {
+   "t": "The ANT-IV aircraft were exhibited at the Berlin International Exhibition in 1928.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани Неждановского": {
+   "t": "Aerospace of the Nezhdanovsky",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани для транспортировки раненых бойцов\"": {
+   "t": "Aerosoles for the transport of wounded soldiers\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани для транспортировки раненых бойцов\", зима 1942.": {
+   "t": "Aerosoles for the transport of wounded soldiers\", winter 1942.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани, первые в мире · начало XX века": {
+   "t": "Aerosols, the world's first · early 20th century",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани, первые в мире · начало XX века - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Aerosols, the first in the world · early XX century — Museum \"What Russians invented first in the world\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросанная рота из четырнадцати пулеметов с ходу разметала двести немецких лыжников, а батальон за одну ночь прошел по льду Ладоги в тыл врага и вывез разведчиков с пленными.": {
+   "t": "An airborne company of fourteen machine guns quickly dispersed two hundred German skiers, and the battalion in one night passed through the ice of Ladoga into the enemy's rear and took out scouts with prisoners.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Балашихи": {
+   "t": "Balashihs",
+   "iz": "izobreteniya-02-10"
+  },
+  "Балашихи, БИКМ КП-576 - Госкаталог музейного фонда РФ": {
+   "t": "Balashihi, BICM KP-576 — State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-10"
+  },
+  "Балашихи, Балашиха.": {
+   "t": "You're not going to get away with this.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Боевая машина при необходимости могла тащить на буксире до двух десятков лыжников.": {
+   "t": "If necessary, the combat vehicle could tow up to two dozen skiers.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Боевые аэросани с пропеллером сзади уходят по снегу в дозор": {
+   "t": "Aerial combat aircraft with a propeller at the rear go on patrol in the snow",
+   "iz": "izobreteniya-02-10"
+  },
+  "Боевые сани НКЛ-двадцать шесть придумал Наркомлес, а сердце им дал мотор учебного самолета У-два.": {
+   "t": "The NKL-twenty-six combat sled was invented by Narkomles, and the heart gave them the motor of the U-2 training aircraft.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В 1904 г. инженером С.С. Неждановским был сконструирован аппарат, ставший вскоре незаменимым транспортным средством для передвижения по снежным покровам.": {
+   "t": "In 1904, engineer S.S. Nezhdanovsky designed the apparatus, which soon became an indispensable means of transport for moving through snow cover.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В 1926 году он принял участие в пробеге Москва - Ленинград - Москва за штурвалом аэросаней АНТ-V.": {
+   "t": "In 1926, he took part in the Moscow-Leningrad-Moscow run behind the steering wheel of the ANT-V airship.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В голодном девятнадцатом году под аэросани за четыре дня создали целую комиссию КОМПАС и дали девять миллионов рублей, а заказ ЦАГИ подкрепили пайком - едой платили за машины.": {
+   "t": "In the hungry nineteenth year, under Aerosani, in four days they created an entire COMPAS commission and gave nine million rubles, and the order of TsAGI was supported by rations — food paid for cars.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В каком году Неждановский построил первые в мире аэросани?": {
+   "t": "In what year did Nezhdanovsky build the world's first aerosan?",
+   "iz": "izobreteniya-02-10"
+  },
+  "В тысяча девятьсот десятом году студент Сикорский разогнал сани до семидесяти четырех и семи десятых километра в час на моторе в тридцать сил.": {
+   "t": "In 1910 student Sikorski accelerated the sled to seventy-four and seven tenths kilometers per hour on a thirty-horsepower motor.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В тысяча девятьсот десятом году студент Сикорский разогнал сани до семидесяти четырех и семи десятых километра в час на моторе в тридцать сил. В голодном девятнадцатом году под аэросани за четыре дня создали целую комиссию КОМПАС и дали девять миллионов рублей, а заказ ЦАГИ подкрепили пайком - едой платили за машины. Туполев сделал цельнометаллические сани АНТ-третий раньше, чем свои металлические самолеты, и сам сел за руль в пробеге Москва - Ленинград - Москва тысяча девятьсот двадцать шестого года.": {
+   "t": "In 1910 student Sikorski accelerated the sled to seventy-four and seven tenths kilometers per hour on a thirty-horsepower motor. In the hungry nineteenth year, under Aerosani, in four days they created an entire COMPAS commission and gave nine million rubles, and the order of TsAGI was supported by rations — food paid for cars. Tupolev made the all-metal ANT-third sled earlier than his metal planes, and he himself took the wheel in the run of Moscow — Leningrad — Moscow in nineteen twenty-six.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Взятые в этой стычке пленные в один голос говорили, что эта атака их ошеломила: они приняли аэросани за танки и были поражены, почему же машины как будто летят по глубокому снегу.": {
+   "t": "The prisoners captured in this skirmish unanimously said that they were stunned by the attack: they mistook the aerosans for tanks and wondered why the cars seemed to fly over deep snow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Винт толкает воздух назад, и сани скользят вперед по насту": {
+   "t": "The wind pushes the air back, and the sleigh slides forward on the ledge",
+   "iz": "izobreteniya-02-10"
+  },
+  "Водитель аэросанного батальона": {
+   "t": "The driver of the aerosolized battalion",
+   "iz": "izobreteniya-02-10"
+  },
+  "Волге\"": {
+   "t": "The Volga",
+   "iz": "izobreteniya-02-10"
+  },
+  "Волге\" (г.": {
+   "t": "The Volga\" (p.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Волховский фронт": {
+   "t": "The Volkhov front",
+   "iz": "izobreteniya-02-10"
+  },
+  "Всего в 1941-1944 гг. было сформировано 70 аэросанных боевых и транспортных батальонов - это 2,1 тыс. машин.": {
+   "t": "In total in 1941-1944, 70 airborne combat and transport battalions were formed — this is 2.1 thousand cars.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Вы должны провести в эту точку аэросанный батальон, посадить на сани разведчиков и пленных и возвратиться тем же маршрутом…": {
+   "t": "You must take an aerospace battalion to this point, put scouts and prisoners on sledges and return by the same route...",
+   "iz": "izobreteniya-02-10"
+  },
+  "Где граница: первым в мире стал аппарат Неждановского 1904 года; схема с толкающим винтом сзади стала главной в аэросаностроении позже.": {
+   "t": "Where is the boundary: The first in the world was the device of Nejdanovsky in 1904; the scheme with a pushing screw behind became the main one in aeronautics later.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Гжатск": {
+   "t": "This is Gjatsk",
+   "iz": "izobreteniya-02-10"
+  },
+  "Голос ведет по залу аэросаней: от первых в мире саней Неждановского через рекорд студента Сикорского и лед Кронштадта - к семидесяти батальонам войны.": {
+   "t": "The voice leads through the hall of air sleds: from the world's first Nejdanavsky sled, through the record of a student Sikorski and the ice of Kronstadt — to seventy battalions of war.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Голос ведет по залу аэросаней: от первых в мире саней Неждановского через рекорд студента Сикорского и лед Кронштадта - к семидесяти батальонам войны. Четыре остановки.": {
+   "t": "The voice leads through the hall of air sleds: from the world's first Nejdanavsky sled, through the record of a student Sikorski and the ice of Kronstadt — to seventy battalions of war. It's four stops.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Госкаталог музейного фонда РФ: фото и предметы об аэросанях": {
+   "t": "State catalog of the museum fund of the Russian Federation: photos and objects about aero-sanas",
+   "iz": "izobreteniya-02-10"
+  },
+  "ДФ1 5": {
+   "t": "DF1 to 5",
+   "iz": "izobreteniya-02-10"
+  },
+  "Двое саней погибли, попав в проруби.": {
+   "t": "Two sleighs died when they hit a ditch.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Для викторины нужен JavaScript. Ответы: в 1904 году; 74,7 км/ч; за танки; 70; сами сани.": {
+   "t": "This quiz requires JavaScript. Answers: in 1904; 74.7 km/h; for the tanks; 70; the sleds themselves.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Для проведения работы выделяется 9 миллионов рублей, из них один миллион - немедленно.": {
+   "t": "9 million rubles are allocated for the work, of which one million is immediately.",
+   "iz": "izobreteniya-02-10"
+  },
+  "До какой скорости Сикорский разогнал сани в 1910 году?": {
+   "t": "How fast did Sikorsky run the sleigh in 1910?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Еще 28 августа 1919 года Совет обороны предложил ЦАГИ построить серию аэросаней, подтвердив заказ не только революционной необходимостью, но и существенным пайком, так необходимым в голодной тогда стране.": {
+   "t": "As early as August 28, 1919, the Defense Council proposed to TsAGI to build a series of air saunas, confirming the order not only as a revolutionary necessity, but also as an essential ration, so necessary in the hungry country at that time.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Еще 5 - про сани Туполева и войну": {
+   "t": "Five more about Tupolev's sleigh and the war",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали 70 аэросанных батальонов - 2,1 тысячи машин от Москвы до Сталинграда": {
+   "t": "During the war, 70 airborne battalions were assembled — 2,100 vehicles from Moscow to Stalingrad",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали 70 аэросанных батальонов - 2,1 тысячи машин от Москвы до Сталинграда.": {
+   "t": "During the war, 70 aerosan battalions were assembled — 2,1 thousand cars from Moscow to Stalingrad.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали семьдесят аэросанных батальонов - две тысячи сто машин от Москвы до Сталинграда.": {
+   "t": "During the war, seventy airborne battalions were assembled — two thousand one hundred cars from Moscow to Stalingrad.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали семьдесят аэросанных батальонов - две тысячи сто машин от Москвы до Сталинграда. Боевые сани НКЛ-двадцать шесть придумал Наркомлес, а сердце им дал мотор учебного самолета У-два. Одни такие сани тащили за собой на буксире до двух десятков лыжников. Игра - наверху страницы, ниже - викторина и источники. Спасибо, что были с нами.": {
+   "t": "During the war, seventy airborne battalions were assembled — two thousand one hundred cars from Moscow to Stalingrad. The NKL-twenty-six combat sled was invented by Narkomles, and the heart gave them the motor of the U-2 training aircraft. Some of these sleighs hauled up to two dozen skiers. The game is at the top of the page, the quiz and sources are at the bottom. Thank you for joining us.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За танки, летящие по глубокому снегу.": {
+   "t": "To tanks flying through deep snow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За что пленные немцы приняли аэросани?": {
+   "t": "Why did the captured Germans take aerosols?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Здравствуйте. Мы в зале аэросаней. Там, где есть только снег, Россия сделала машину без колес и гусениц: пропеллер гонит сани по насту быстрее автомобиля. Первые в мире аэросани построил русский инженер Неждановский в тысяча девятьсот четвертом году.": {
+   "t": "Hi. How are you? We're in the air sauna. Where there is only snow, Russia has made a car without wheels and tracks: the propeller chases the sleigh on the slope faster than the car. The world's first aeroplane was built by Russian engineer Nejdanovsky in the year 1900.",
+   "iz": "izobreteniya-02-10"
+  },
+  "И.И. Сикорский и Ф.И. Былинкин построили аэросани с авиационным двигателем воздушного охлаждения \"Анзани\" мощностью в 30 л. с., что позволило развить скорость до 74,7 км/ч.": {
+   "t": "I.I. Sikorski and F.I. Bylinkin built aerosan with an air cooling engine \"Anzani\" with a capacity of 30 hp, which allowed to develop speed up to 74.7 km / h.",
+   "iz": "izobreteniya-02-10"
+  },
+  "ИТ ЛКМ-37": {
+   "t": "This is LKM-37",
+   "iz": "izobreteniya-02-10"
+  },
+  "Изучение работы пропеллеров\"": {
+   "t": "Studying the work of propellers\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Изучение работы пропеллеров\".": {
+   "t": "Studying the work of propellers\".",
+   "iz": "izobreteniya-02-10"
+  },
+  "Инженер Неждановский в 1904 году построил первые в мире аэросани: пропеллер гонит сани по снегу без колес и гусениц.": {
+   "t": "In 1904, engineer Nezhdanovsky built the world's first aerial sleigh: a propeller drives a sleigh through snow without wheels and tracks.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Инженер С. С. Неждановский построил первые в мире аэросани - сани с воздушным винтом для передвижения по снегу.": {
+   "t": "The engineer S.S. Nejdanovsky built the world's first aerosani — a sleigh with an air screw for moving through snow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Историко-краеведческий музей г.": {
+   "t": "The historical and local museum of the city.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Историко-краеведческий музей г. Балашихи": {
+   "t": "The historical and local museum of the city. Balashihs",
+   "iz": "izobreteniya-02-10"
+  },
+  "История в 39 секунд": {
+   "t": "The story in 39 seconds",
+   "iz": "izobreteniya-02-10"
+  },
+  "К. К. Рокоссовский": {
+   "t": "K. K. Rokossovsky is the author of",
+   "iz": "izobreteniya-02-10"
+  },
+  "К. К. Рокоссовский, \"Солдатский долг\"": {
+   "t": "K. K. Rokossovsky, \"Soldier's duty\" was written by",
+   "iz": "izobreteniya-02-10"
+  },
+  "Как появились аэросани": {
+   "t": "The Origin of the Aerosani",
+   "iz": "izobreteniya-02-10"
+  },
+  "Киев": {
+   "t": "This is Kiev",
+   "iz": "izobreteniya-02-10"
+  },
+  "Колонна аэросаней идет по заснеженной улице города": {
+   "t": "A column of hot air balloons travels through the snow-covered city streets",
+   "iz": "izobreteniya-02-10"
+  },
+  "Командир стоит перед строем экипажей у аэросаней на снегу": {
+   "t": "The commander is standing in front of the crew line at the snow slide",
+   "iz": "izobreteniya-02-10"
+  },
+  "Краеведческий музей г. Ломоносова": {
+   "t": "The museum of local history. This is Lomonosova",
+   "iz": "izobreteniya-02-10"
+  },
+  "Кто начал первым - тот и первый в мире": {
+   "t": "Whoever started first is the first in the world",
+   "iz": "izobreteniya-02-10"
+  },
+  "Кто получил орден Красного Знамени под Кронштадтом?": {
+   "t": "Who received the Order of the Red Banner at Kronstadt?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Лед Кронштадта и Ладоги": {
+   "t": "Kronstadt and Ladoga ice",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ломоносов": {
+   "t": "The Lomonosov",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ломоносова": {
+   "t": "This is Lomonosova",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ломоносова (ЛКМ": {
+   "t": "I'm not going to lie to you",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ломоносова, Ломоносов.": {
+   "t": "I don't know.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Люди в зимней одежде осматривают аэросани на льду Волги": {
+   "t": "Men in winter clothes inspecting aerosols on the ice of the Volga",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке": {
+   "t": "M. B. Saucer",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке, \"Аэросани в России\"": {
+   "t": "\"Aerosani in Russia\" by M. B. Saucke",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке.": {
+   "t": "I'm going to see M. B. Saucer.",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке. \"Аэросани в России\"": {
+   "t": "I'm going to see M. B. Saucer. \"Aerosani is in Russia\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Мастер аэросаней": {
+   "t": "The master of the air sauna",
+   "iz": "izobreteniya-02-10"
+  },
+  "Машина без колес": {
+   "t": "A car without wheels",
+   "iz": "izobreteniya-02-10"
+  },
+  "Металл Туполев сначала проверял на санях": {
+   "t": "Tupolev first tested the metal on a sleigh",
+   "iz": "izobreteniya-02-10"
+  },
+  "Механик пропеллера": {
+   "t": "Mechanic of the propeller",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин": {
+   "t": "N. G. Bodrichin and",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин, \"Туполев\"": {
+   "t": "\"Tupolev\" by N. G. Bodrichin",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин.": {
+   "t": "N. G. Bodrichin is the author.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин. \"Туполев\"": {
+   "t": "N. G. Bodrichin is the author. The Tupolev",
+   "iz": "izobreteniya-02-10"
+  },
+  "Наркомлес - это лесной наркомат военных лет": {
+   "t": "Narkomles is the wartime forest narcotics office",
+   "iz": "izobreteniya-02-10"
+  },
+  "Одни такие сани тащили за собой на буксире до двух десятков лыжников.": {
+   "t": "Some of these sleighs hauled up to two dozen skiers.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Орденом Красного Знамени наградили сами аэросани, прорвавшиеся по льду в Кронштадт.": {
+   "t": "The Order of the Red Banner was awarded to those who broke through the ice in Kronstadt.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ответы: в 1904 году; 74,7 км/ч; за танки; 70; сами сани.": {
+   "t": "Answers: in 1904; 74.7 km/h; for the tanks; 70; the sleds themselves.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Первые в мире аэросани Неждановский построил в 1904 году.": {
+   "t": "The world's first aeroplane was built by Nejdanovsky in 1904.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Первые в мире аэросани построил русский инженер Неждановский в 1904 году": {
+   "t": "The world's first aeroplane was built by Russian engineer Nejdanovsky in 1904",
+   "iz": "izobreteniya-02-10"
+  },
+  "Первые в мире аэросани построил русский инженер Неждановский в 1904 году.": {
+   "t": "The world's first aeroplane was built by Russian engineer Nejdanovsky in 1904.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Пленные немцы приняли аэросани за танки, летящие по глубокому снегу.": {
+   "t": "The captured Germans mistook the aerosols for tanks flying through deep snow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Под Кронштадтом двое саней ушли под лед, третьи прорвались с боеприпасами.": {
+   "t": "Under Kronstadt, two sleighs went under the ice, the third broke through with ammunition.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Под Кронштадтом двое саней ушли под лед, третьи прорвались с боеприпасами. Орденом Красного Знамени наградили сами аэросани, прорвавшиеся по льду в Кронштадт. Пленные немцы приняли аэросани за танки, летящие по глубокому снегу. Аэросанная рота из четырнадцати пулеметов с ходу разметала двести немецких лыжников, а батальон за одну ночь прошел по льду Ладоги в тыл врага и вывез разведчиков с пленными.": {
+   "t": "Under Kronstadt, two sleighs went under the ice, the third broke through with ammunition. The Order of the Red Banner was awarded to those who broke through the ice in Kronstadt. The captured Germans mistook the aerosols for tanks flying through deep snow. An airborne company of fourteen machine guns quickly dispersed two hundred German skiers, and the battalion in one night passed through the ice of Ladoga into the enemy's rear and took out scouts with prisoners.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Позади у него располагался авиамотор М-11 от учебного самолета У-2.": {
+   "t": "Behind him was an M-11 engine from a U-2 training aircraft.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ранние аэросани Неждановского с пропеллером на раме": {
+   "t": "Early Nezhdanovsky airships with a propeller on the frame",
+   "iz": "izobreteniya-02-10"
+  },
+  "Рекорд Сикорского и сани Туполева": {
+   "t": "The record of Sikorski and Tupolev's sled",
+   "iz": "izobreteniya-02-10"
+  },
+  "Рота моментально выдвинулась в район, занятый немецкими лыжниками, развернулась и с ходу атаковала, ведя огонь из четырнадцати своих пулеметов.": {
+   "t": "The company immediately advanced into the area occupied by German skiers, turned around and attacked from afar, firing fourteen of its machine guns.",
+   "iz": "izobreteniya-02-10"
+  },
+  "С. Я. Бунаков": {
+   "t": "S. Y. Bunakov and",
+   "iz": "izobreteniya-02-10"
+  },
+  "С. Я. Бунаков, \"На Ладоге\"": {
+   "t": "\"On the Ladoga\" by S.Y. Bunakov",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сани идут в бой": {
+   "t": "The Sanyas are going into battle",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сани с пропеллером": {
+   "t": "A sleigh with a propeller",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сани стоят на лыжах - им не нужны ни колеса, ни гусеницы": {
+   "t": "They stand on skis — they don't need wheels or tracks",
+   "iz": "izobreteniya-02-10"
+  },
+  "Санитарные аэросани на снегу, привязанные тросом к грузовику": {
+   "t": "Sanitary snowblowers attached to a truck by rope",
+   "iz": "izobreteniya-02-10"
+  },
+  "Семьдесят батальонов": {
+   "t": "The Seventy Battalions",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сергей Сергеевич Неждановский, инженер": {
+   "t": "Sergey Sergeyevich Nejdanovsky, an engineer",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сзади на раме стоит мотор с воздушным винтом": {
+   "t": "Behind the frame is a motor with an air screw",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сколько аэросанных батальонов собрали за войну?": {
+   "t": "How many aerosol battalions did you raise in the war?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Студент Сикорский в 1910 разогнал сани до 74,7 км/ч на моторе в 30 сил": {
+   "t": "The student Sikorski in 1910 scattered the sled to 74,7 km / h on a motor of 30 forces",
+   "iz": "izobreteniya-02-10"
+  },
+  "Студент Сикорский в 1910 разогнал сани до 74,7 км/ч на моторе в 30 сил.": {
+   "t": "Student Sikorski in 1910 accelerated the sled to 74.7 km / h on a 30 horsepower engine.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Студенческий рекорд": {
+   "t": "Student record",
+   "iz": "izobreteniya-02-10"
+  },
+  "Так вот, НКЛ это Наркомлес, Народный комиссариат лесной промышленности…": {
+   "t": "Now, the NKL is Narkomles, the People's Commissariat of Forestry...",
+   "iz": "izobreteniya-02-10"
+  },
+  "Так вот, НКЛ это Наркомлес, Народный комиссариат лесной промышленности… Позади у него располагался авиамотор М-11 от учебного самолета У-2.": {
+   "t": "Now, the NKL is Narkomles, the People's Commissariat of Forestry... Behind him was an M-11 engine from a U-2 training aircraft.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Там, где есть только снег, Россия сделала машину без колес и гусениц: пропеллер гонит сани по насту быстрее автомобиля": {
+   "t": "Where there is only snow, Russia has made a car without wheels and tracks: the propeller chases the sleigh on the slope faster than the car",
+   "iz": "izobreteniya-02-10"
+  },
+  "Третьи сани, которые вошли в Кронштадт, были награждены орденом Красного Знамени.": {
+   "t": "The third sleigh that entered Kronstadt was awarded the Order of the Red Banner.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Туполев сделал цельнометаллические сани АНТ-третий раньше, чем свои металлические самолеты, и сам сел за руль в пробеге Москва - Ленинград - Москва тысяча девятьсот двадцать шестого года.": {
+   "t": "Tupolev made the all-metal ANT-third sled earlier than his metal planes, and he himself took the wheel in the run of Moscow — Leningrad — Moscow in nineteen twenty-six.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ты прошел зал аэросаней.": {
+   "t": "You passed the air sauna.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ф-1768": {
+   "t": "The F-1768",
+   "iz": "izobreteniya-02-10"
+  },
+  "ФАВ-159": {
+   "t": "The FAV-159",
+   "iz": "izobreteniya-02-10"
+  },
+  "ФФ 1681": {
+   "t": "It's a 1681",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото \"Аэросани конструкции Неждановского\", Историко-краеведческий музей г.": {
+   "t": "Photo \"Aerospace of the construction of Nezhdanovsky\", Historical and local history museum of the city.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото \"Аэросани конструкции Неждановского\", Историко-краеведческий музей г. Балашихи, БИКМ КП-576 - Госкаталог музейного фонда РФ": {
+   "t": "Photo \"Aerospace of the construction of Nezhdanovsky\", Historical and local history museum of the city. Balashihi, BICM KP-576 — State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото \"Аэросани конструкции Неждановского.": {
+   "t": "Photo of the \"Aerosani design by Nezhdanovsky.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото \"Аэросани конструкции Неждановского. Изучение работы пропеллеров\"": {
+   "t": "Photo of the \"Aerosani design by Nezhdanovsky. Studying the work of propellers\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото · аэросани под Ленинградом": {
+   "t": "Photos from the airspace near Leningrad",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото предмета: автор не указан.": {
+   "t": "Photo of the subject: author not indicated.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото предмета: автор не указан. Хранится: Краеведческий музей г. Ломоносова (ЛКМ": {
+   "t": "Photo of the subject: author not indicated. It is stored in the Museum of Local History. I'm not going to lie to you",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: Г. И. Чертов. Хранится: Государственный музей истории Санкт-Петербурга (ГМИ СПб 222148, инв. № II-А-1220 н). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Photo provided by G. I. Chertov. It is stored in the State Museum of History of St. Petersburg (GMI SPb 222148, inv. No II-A-1220 n). State catalog of the museum fund of the Russian Federation, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: \"Музеи города Юрьевца\" (ЮКМ 134/3, инв. № ДФ1 5). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Photo by unknown author. It is stored in: \"Museums of the city of Yuryevets\" (YKM 134/3, inv. No DF1 5). State catalog of the museum fund of the Russian Federation, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Государственный мемориальный музей обороны и блокады Ленинграда (ГММОБЛ": {
+   "t": "Photo by unknown author. It is stored in the State Memorial Museum of Defense and Blockade of Leningrad (GMMOBL)",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Историко-краеведческий музей г. Балашихи (БИКМ КП-576, инв. № ФАВ-159). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Photo by unknown author. It is stored in the Historical and Local History Museum. Balashihi (BICM KP-576, inv. No FAV-159) was born in the village of Balashihi, which is located on the outskirts of the city. State catalog of the museum fund of the Russian Federation, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Музей современной истории России (18787/61). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Photo by unknown author. It is stored in the Museum of Modern History of Russia (18787/61). State catalog of the museum fund of the Russian Federation, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Музей современной истории России (ГЦМСИР": {
+   "t": "Photo by unknown author. It is stored at the Museum of Modern History of Russia",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Музейный центр \"Наследие Чукотки\" (ЧОКМ-2755/741, инв. № Ф-1768). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Photo by unknown author. It is stored in the museum center \"Heritage of Chukotka\" (ChOKM-2755/741, inv. No F-1768). State catalog of the museum fund of the Russian Federation, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит \"Музеи города Юрьевца\", Юрьевец.": {
+   "t": "It is stored in the \"Museums of the city of Yuryevets\", Yuryevets.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Государственный музей истории Санкт-Петербурга, Санкт-Петербург.": {
+   "t": "It is kept by the State Museum of History of Saint Petersburg, Saint Petersburg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Историко-краеведческий музей г.": {
+   "t": "It is kept by the Historical Museum of Moscow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Краеведческий музей г.": {
+   "t": "It is kept by the Museum of Local History.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Музей современной истории России, Москва.": {
+   "t": "It is kept in the Museum of Modern Russian History, Moscow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Музейный центр \"Наследие Чукотки\", Анадырь.": {
+   "t": "It is kept by the Museum Center \"Heritage of Chukotka\", Anadyr.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранится: Государственный мемориальный музей обороны и блокады Ленинграда (ГММОБЛ": {
+   "t": "It is stored in the State Memorial Museum of Defense and Blockade of Leningrad (GMMOBL)",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранится: Краеведческий музей г.": {
+   "t": "It is stored in the Museum of Local History.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранится: Музей современной истории России (18787/61).": {
+   "t": "It is stored in the Museum of Modern History of Russia (18787/61).",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранится: Музей современной истории России (ГЦМСИР": {
+   "t": "It is stored at the Museum of Modern History of Russia",
+   "iz": "izobreteniya-02-10"
+  },
+  "Чем легче сани и сильнее мотор, тем быстрее они идут по снегу": {
+   "t": "The lighter the sleigh and the stronger the engine, the faster they go through the snow",
+   "iz": "izobreteniya-02-10"
+  },
+  "Черный двухлопастный деревянный винт от аэросаней": {
+   "t": "A black two-bladed wooden screw from an aeroscope",
+   "iz": "izobreteniya-02-10"
+  },
+  "Чертов Г. И.": {
+   "t": "Damn the G.I.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Что сделано: Первые в мире аэросани построил русский инженер Неждановский в 1904 году.": {
+   "t": "What has been done: The world's first aerosani was built by Russian engineer Nejdanovsky in 1904.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Что сделать сейчас: выбери сани и нажми на то, чем они прославились.": {
+   "t": "What you do now is pick a sled and tap on what they're famous for.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Чукотка": {
+   "t": "It's a chuckle",
+   "iz": "izobreteniya-02-10"
+  },
+  "Юрьевец, река Волга": {
+   "t": "Yuryevets, located on the Volga River",
+   "iz": "izobreteniya-02-10"
+  },
+  "Юрьевец, река Волга), 1929.": {
+   "t": "Yuryovets, the river Volga), 1929.",
+   "iz": "izobreteniya-02-10"
+  },
+  "аэросани инженера С. С. Неждановского": {
+   "t": "Aerosan by engineer S.S. Nejdanovsky",
+   "iz": "izobreteniya-02-10"
+  },
+  "аэросанных батальонов за войну": {
+   "t": "Airborne Battalions for the war",
+   "iz": "izobreteniya-02-10"
+  },
+  "батальонов": {
+   "t": "of battalions",
+   "iz": "izobreteniya-02-10"
+  },
+  "боевых и транспортных машин": {
+   "t": "Military and transport vehicles",
+   "iz": "izobreteniya-02-10"
+  },
+  "в 1904 году": {
+   "t": "in the year 1904",
+   "iz": "izobreteniya-02-10"
+  },
+  "в 1924 году": {
+   "t": "In the year 1924",
+   "iz": "izobreteniya-02-10"
+  },
+  "в 1941 году": {
+   "t": "in the year 1941",
+   "iz": "izobreteniya-02-10"
+  },
+  "воспоминания, глава 2": {
+   "t": "In memory, chapter two",
+   "iz": "izobreteniya-02-10"
+  },
+  "г.": {
+   "t": "I know.",
+   "iz": "izobreteniya-02-10"
+  },
+  "г. Юрьевец, река Волга": {
+   "t": "I know. Yuryevets, located on the Volga River",
+   "iz": "izobreteniya-02-10"
+  },
+  "журнал \"Моделист-конструктор\"": {
+   "t": "It's called \"Model Designer\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "за грузовики": {
+   "t": "For the trucks",
+   "iz": "izobreteniya-02-10"
+  },
+  "за самолеты": {
+   "t": "for airplanes",
+   "iz": "izobreteniya-02-10"
+  },
+  "за танки": {
+   "t": "For the tanks",
+   "iz": "izobreteniya-02-10"
+  },
+  "завод": {
+   "t": "The factory",
+   "iz": "izobreteniya-02-10"
+  },
+  "зима 1942": {
+   "t": "winter of 1942",
+   "iz": "izobreteniya-02-10"
+  },
+  "инв. № ИТ ЛКМ-37).": {
+   "t": "It's called LKM-37).",
+   "iz": "izobreteniya-02-10"
+  },
+  "инв. № ИТ ЛКМ-37). Госкаталог музейного фонда РФ, рег.": {
+   "t": "It's called LKM-37). State catalog of the museum fund of the Russian Federation, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "инв. № ФФ 1681).": {
+   "t": "No FF 1681).",
+   "iz": "izobreteniya-02-10"
+  },
+  "инв. № ФФ 1681). Госкаталог музейного фонда РФ, рег.": {
+   "t": "No FF 1681). State catalog of the museum fund of the Russian Federation, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы автомобиль для снега придумали раньше, чем дороги для автомобиля": {
+   "t": "It's as if the snowmobile was invented before roads were for cars",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы горстка машин за минуты разогнала целый батальон": {
+   "t": "It's as if a handful of machines could disband an entire battalion in minutes",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы танку поставили сердце от учебной \"кукурузницы\"": {
+   "t": "It's like putting a corn dog heart in the tank",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы целый автопарк большого города встал на лыжи": {
+   "t": "It's like a whole big-city fleet of cars on skis",
+   "iz": "izobreteniya-02-10"
+  },
+  "конструктор": {
+   "t": "The designer",
+   "iz": "izobreteniya-02-10"
+  },
+  "март 1943": {
+   "t": "March of 1943",
+   "iz": "izobreteniya-02-10"
+  },
+  "не указан": {
+   "t": "Not specified",
+   "iz": "izobreteniya-02-10"
+  },
+  "не указано": {
+   "t": "Not specified",
+   "iz": "izobreteniya-02-10"
+  },
+  "они приняли аэросани за танки и были поражены, почему же машины как будто летят по глубокому снегу": {
+   "t": "They mistook aerosols for tanks and wondered why the cars seemed to fly through deep snow",
+   "iz": "izobreteniya-02-10"
+  },
+  "первые в мире аэросани": {
+   "t": "The world's first aerosani",
+   "iz": "izobreteniya-02-10"
+  },
+  "сами сани": {
+   "t": "The sleighs themselves",
+   "iz": "izobreteniya-02-10"
+  },
+  "сани Сикорского и Былинкина - 74,7 км/ч": {
+   "t": "Sikorsky and Bylinka — 74,7 km / h",
+   "iz": "izobreteniya-02-10"
+  },
+  "сани Сикорского, 1910": {
+   "t": "The Sikorsky sled, built in 1910",
+   "iz": "izobreteniya-02-10"
+  },
+  "серия \"Жизнь замечательных людей\"": {
+   "t": "It's called \"Lifes of Wonderful People\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "столько аэросанных батальонов собрали за войну": {
+   "t": "That's how many airborne battalions we've had in the war",
+   "iz": "izobreteniya-02-10"
+  },
+  "фронт": {
+   "t": "The front",
+   "iz": "izobreteniya-02-10"
+  },
+  "цельнометаллические сани АНТ-III Туполева": {
+   "t": "Tupolev's ANT-III all-metal sleigh, also known as",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · Г. И. Чертов · Государственный музей истории Санкт-Петербурга · Госкаталог": {
+   "t": "citation for informational purposes with indication of author and source (Article 1274 of the Civil Code of the Russian Federation) · G. I. Chertov · State Museum of History of St. Petersburg · State Catalogue",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · \"Музеи города Юрьевца\" · Госкаталог": {
+   "t": "citation for informational purposes with indication of the author and source (Article 1274 of the Civil Code of the Russian Federation) · the author is not specified · \"Museums of the city of Yuryevets\" · State catalog",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Государственный мемориальный музей обороны и блокады Ленинграда · Госкаталог": {
+   "t": "citation for informational purposes with indication of author and source (Article 1274 of the Civil Code of the Russian Federation) · author is not specified · State memorial museum of defense and blockade of Leningrad · State catalog",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Историко-краеведческий музей г. Балашихи · Госкаталог": {
+   "t": "citation for informational purposes with indication of the author and source (Article 1274 of the Civil Code of the Russian Federation) · the author is not specified · Historical and local history museum Balashihs · State Register",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Краеведческий музей г. Ломоносова · Госкаталог": {
+   "t": "citation for informational purposes with indication of the author and source (Article 1274 of the Civil Code of the Russian Federation) · the author is not specified · The Museum of local history in Moscow It's all right",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Музей современной истории России · Госкаталог": {
+   "t": "citation for information purposes with indication of author and source (Article 1274 of the Civil Code of the Russian Federation) · author is not specified · Museum of Modern History of Russia · State Catalogue",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Музейный центр \"Наследие Чукотки\" · Госкаталог": {
+   "t": "citation for information purposes with indication of the author and source (Article 1274 of the Civil Code of the Russian Federation) · the author is not specified · Museum center \"Heritage of Chukotka\" · State catalog",
+   "iz": "izobreteniya-02-10"
+  },
+  "январь 1944": {
+   "t": "January 1944",
+   "iz": "izobreteniya-02-10"
+  },
+  "🎮 Трое саней - у каждых своя слава": {
+   "t": "The three sleighs each have their own glory",
+   "iz": "izobreteniya-02-10"
+  }
+ }
+}

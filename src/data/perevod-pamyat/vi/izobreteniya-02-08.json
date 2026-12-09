@@ -1,0 +1,961 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Великий закон\", 1976": {
+   "t": "\"Luật vĩ đại\", 1976",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий\"": {
+   "t": "\"Gallium\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий\", \"Химия и жизнь\", 1970": {
+   "t": "\"Gallium\", \"Hóa học và cuộc sống\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий: история открытия\" - химфак МГУ": {
+   "t": "\"Gallus: lịch sử của sự khám phá\" — trường đại học Moscow",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Германий\" - история открытия": {
+   "t": "\"Germany\" — câu chuyện về sự khám phá",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Германий: история открытия\" - химфак МГУ": {
+   "t": "\"Germanium: lịch sử khám phá\" — trường đại học Moscow",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Коммерсантъ\", статья о технеции": {
+   "t": "\"Kommersant\", một bài báo về kỹ thuật",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева": {
+   "t": "\"Máy cân nhỏ\" cấu trúc của D. I. Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева, мастер Саллерон, 1874.": {
+   "t": "\"Máy cân nhỏ\" cấu trúc của D. I. Mendeleev, bậc thầy Salleron, 1874.",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева, мастер Саллерон, 1874. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "\"Máy cân nhỏ\" cấu trúc của D. I. Mendeleev, bậc thầy Salleron, 1874. Bảo tàng lưu trữ của D. I. Mendeleev SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Менделевий: история открытия\" - химфак МГУ": {
+   "t": "\"Mendelevius: lịch sử khám phá\" — trường đại học Moscow",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Наука и жизнь\", статья о Менделееве и открытии закона": {
+   "t": "\"Khoa học và cuộc sống\", bài viết về Mendeleev và khám phá luật",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Популярная библиотека химических элементов\" - n-t.ru": {
+   "t": "\"Thư viện phổ biến các nguyên tố hóa học\" — n-t.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Популярная библиотека химических элементов\", n-t.ru": {
+   "t": "\"Thư viện phổ biến các nguyên tố hóa học\", n-t.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Скандий\" - история открытия": {
+   "t": "\"Scandium\" — lịch sử của sự khám phá",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Скандий: история открытия\" - химфак МГУ": {
+   "t": "\"Skandia: lịch sử của sự khám phá\" — trường đại học Moscow",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Химия и жизнь\", 1970": {
+   "t": "\"Hóa học và cuộc sống\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "10 февраля 1871 г.": {
+   "t": "Ngày 10 tháng 2 năm 1871",
+   "iz": "izobreteniya-02-08"
+  },
+  "101-й": {
+   "t": "Lần thứ 101",
+   "iz": "izobreteniya-02-08"
+  },
+  "1869 · Санкт-Петербург, университет": {
+   "t": "1869 · St. Petersburg, trường đại học",
+   "iz": "izobreteniya-02-08"
+  },
+  "1955-й, холодная война - а американцы назвали 101-й элемент в честь русского Менделеева": {
+   "t": "1955, Chiến tranh Lạnh — và người Mỹ đặt tên nguyên tố 101 để vinh danh Mendeleev của Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "1969 г.": {
+   "t": "Năm 1969.",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 лет": {
+   "t": "8 năm",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 февраля - день музея; таблицу Менделеев составил 17 февраля (1 марта) 1869 года.": {
+   "t": "Ngày 8 tháng 2 là ngày của bảo tàng; Mendeleev đã lập bảng vào ngày 17 tháng 2 (1 tháng 3) năm 1869.",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 февраля · Таблица Менделеева": {
+   "t": "8 tháng 2 · Bảng Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "XIX - нач.": {
+   "t": "XIX — đầu.",
+   "iz": "izobreteniya-02-08"
+  },
+  "XX в.": {
+   "t": "Thế kỷ XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "alhimik.ru, статья о галлии и предсказаниях Менделеева": {
+   "t": "alhimik.ru, bài viết về Gallia và dự đoán của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "khimiya.narod.ru, статья \"Бериллий\"": {
+   "t": "khimiya.narod.ru, bài viết \"Berillium\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", 1953": {
+   "t": "Cuốn sách \"Bảng Mendeleev\", 1953",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета": {
+   "t": "Cuốn sách \"Table of Mendeleev\", nhà xuất bản của Đại học Leningrad",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета, 1953.": {
+   "t": "Cuốn sách \"Table of Mendeleev\", nhà xuất bản của Đại học Leningrad, 1953.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета, 1953. Хранит Музей-заповедник Д. И. Менделеева и А. А. Блока.": {
+   "t": "Cuốn sách \"Table of Mendeleev\", nhà xuất bản của Đại học Leningrad, 1953. Bảo tàng bảo tồn của D. I. Mendeleev và A.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал": {
+   "t": "Bunsen, người sáng tạo ra kính quang phổ, đã so sánh bảng với \"thẻ giao dịch\" — thiết bị của ông đã chứng minh điều đó",
+   "iz": "izobreteniya-02-08"
+  },
+  "Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал.": {
+   "t": "Bunsen, người sáng tạo ra kính quang phổ, đã so sánh bảng với \"thẻ giao dịch\" — thiết bị của ông đã chứng minh điều đó.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5.": {
+   "t": "Tất cả các nhà hóa học đều viết trọng lượng của beryllium là 13,5.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5. Менделеев зачеркнул и поставил 9 - и мир исправился": {
+   "t": "Tất cả các nhà hóa học đều viết trọng lượng của beryllium là 13,5. Mendeleev đã đánh dấu và đặt 9 — và thế giới đã được sửa chữa",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5. Менделеев зачеркнул и поставил 9 - и мир исправился.": {
+   "t": "Tất cả các nhà hóa học đều viết trọng lượng của beryllium là 13,5. Mendeleev đã gạch chéo và đặt 9 — thế giới sẽ trở nên tốt đẹp hơn.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия тринадцать с половиной.": {
+   "t": "Tất cả các nhà hóa học đều viết trọng lượng của Beryllium là 13,5.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий": {
+   "t": "Gallia",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий и скандий": {
+   "t": "Gallium và Scandium",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий нашли по спектру - он под алюминием": {
+   "t": "Chúng tôi tìm thấy Gallium dưới lớp nhôm",
+   "iz": "izobreteniya-02-08"
+  },
+  "Где граница: повторяемость свойств элементов замечали и другие - англичанин Ньюлендс в 1864 году, немец Мейер в 1870-м.": {
+   "t": "Ở đâu là ranh giới: tính lặp lại của các nguyên tố đã được những người khác nhận thấy — Newlands người Anh năm 1864, Meyer người Đức năm 1870.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Где граница: повторяемость свойств элементов замечали и другие - англичанин Ньюлендс в 1864 году, немец Мейер в 1870-м. Первое в мире у Менделеева - не сама таблица, а предсказание по закону элементов, которых еще никто не видел.": {
+   "t": "Ở đâu là ranh giới: tính lặp lại của các nguyên tố đã được những người khác nhận thấy — Newlands người Anh năm 1864, Meyer người Đức năm 1870. Điều đầu tiên trong lịch sử của Mendeleev không phải là bảng, mà là dự đoán về các nguyên tố chưa từng có.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гейдельберг": {
+   "t": "Heidelberg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий": {
+   "t": "Đức",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий - экасилиций": {
+   "t": "Germanium — sự biến động",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий весит 72,32 - он под кремнием": {
+   "t": "Germanium nặng 72,32 — nó dưới silicon",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге": {
+   "t": "Người Đức muốn đặt tên \"Neptunium\": như hành tinh Neptune, lần đầu tiên được tìm thấy trên giấy",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге.": {
+   "t": "Người Đức muốn đặt tên \"Neptunium\", như hành tinh Neptune, lần đầu tiên được tìm thấy trên giấy.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германия": {
+   "t": "Đức",
+   "iz": "izobreteniya-02-08"
+  },
+  "Голос ведет по залу таблицы Менделеева: от пустых клеток тысяча восемьсот шестьдесят девятого года через галлий, скандий и германий к сто первому элементу.": {
+   "t": "Giọng nói dẫn dắt trong phòng bảng Mendeleev: từ các tế bào trống của năm 1869, qua gallium, scandium và germanium đến nguyên tố số 100.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Госкаталог музейного фонда РФ: таблица Менделеева 1969 года, Музей политической истории России": {
+   "t": "Thư mục nhà nước của Quỹ bảo tàng Nga: Bảng Mendeleev năm 1969, Bảo tàng lịch sử chính trị Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гравированный портрет Менделеева в овальной рамке: седые длинные волосы, борода, галстук-бабочка": {
+   "t": "Bức chân dung khắc của Mendeleev trong khung hình bầu dục: tóc dài màu xám, râu, cà vạt bướm",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гравюра · портрет Менделеева": {
+   "t": "Bản khắc · chân dung của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Д. И. Менделеев (автор идеи), мастер Гейслер": {
+   "t": "D. I. Mendeleev (tác giả ý tưởng), thợ mộc Geisler",
+   "iz": "izobreteniya-02-08"
+  },
+  "Д. И. Менделеев (конструкция), мастер Саллерон": {
+   "t": "D. I. Mendeleev (cấu trúc), thợ mộc Salleron",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для викторины нужен JavaScript. Ответы: 72; 9; нептуний; 17 атомов; спектроскопом.": {
+   "t": "Câu đố này cần JavaScript. Câu trả lời: 72; 9; Neptunium; 17 nguyên tử; quang phổ.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через 8 лет": {
+   "t": "Đối với Scandium, Mendeleev đã vẽ trước trọng lượng, công thức của oxit và clorua, muối — 8 năm sau",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через 8 лет.": {
+   "t": "Đối với Scandium, Mendeleev đã vẽ trước trọng lượng, công thức của oxit và clorua, muối — được thực hiện sau 8 năm.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через восемь лет.": {
+   "t": "Đối với Scandium, Mendeleev đã vẽ trước trọng lượng, công thức của oxit và clorua, muối — được thực hiện sau tám năm.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Дмитрий Иванович Менделеев, химик, профессор Петербургского университета": {
+   "t": "Dmitry Ivanovich Mendeleev, nhà hóa học, giáo sư của Đại học Peterburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Дмитрий Менделеев составил таблицу элементов с пустыми клетками и предсказал вещества, которых никто не видел; галлий, скандий и германий нашли ровно такими.": {
+   "t": "Dmitri Mendeleev đã tạo ra một bảng các nguyên tố với các tế bào trống và dự đoán những chất mà không ai nhìn thấy; gallium, scandium và germanium được tìm thấy chính xác như vậy.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Доклад на заседании Русского химического общества шестого (восемнадцатого) марта прочитал за него профессор Николай Меншуткин.": {
+   "t": "Báo cáo tại cuộc họp của Hiệp hội Hóa học Nga vào ngày sáu (mười tám) tháng ba đã được đọc bởi giáo sư Nikolay Menshutkin.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Еще 5 - про элементы Менделеева": {
+   "t": "5 cái nữa là về các nguyên tố của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Здравствуйте. Мы в зале периодической системы элементов. Тысяча восемьсот шестьдесят девятый год: семнадцатого февраля Менделеев закончил таблицу элементов. Менделеев оставил в таблице пустые клетки и описал вещества, которых никто не видел, - их нашли ровно такими. О законе века объявил не автор: Менделеев в марте уехал проверять сыроварни. Доклад на заседании Русского химического общества шестого (восемнадцатого) марта прочитал за него профессор Николай Меншуткин.": {
+   "t": "Xin chào. Chúng ta đang ở trong phòng của hệ thống tuần hoàn. Một ngàn tám trăm sáu mươi chín năm: mười bảy tháng hai Mendeleev đã hoàn thành bảng nguyên tố. Mendeleev đã để lại những ô trống trong bảng và mô tả các chất mà không ai nhìn thấy — chúng được tìm thấy chính xác như vậy. Luật của thế kỷ không phải do tác giả tuyên bố: Mendeleev đã đi kiểm tra nhà máy phô mai vào tháng 3. Báo cáo tại cuộc họp của Hiệp hội Hóa học Nga vào ngày sáu (mười tám) tháng ba đã được đọc bởi giáo sư Nikolay Menshutkin.",
+   "iz": "izobreteniya-02-08"
+  },
+  "И. В. Петрянов, Д. Н. Трифонов": {
+   "t": "I. V. Petryanov, DN Trifonov",
+   "iz": "izobreteniya-02-08"
+  },
+  "И. В. Петрянов, Д. Н. Трифонов, \"Великий закон\", 1976": {
+   "t": "I. V. Petryanov, D. N. Trifonov, \"Luật vĩ đại\", 1976",
+   "iz": "izobreteniya-02-08"
+  },
+  "К. Хоффман, \"Можно ли сделать золото\"": {
+   "t": "Hoffman, \"Bạn có thể tạo ra vàng không?\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Как пустые клетки оказались правдой": {
+   "t": "Làm thế nào những tế bào trống rỗng trở thành sự thật",
+   "iz": "izobreteniya-02-08"
+  },
+  "Как хотели назвать германий?": {
+   "t": "Chúng ta sẽ gọi người Đức là gì?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Каким прибором, по Менделееву, найдут экаалюминий?": {
+   "t": "Theo Mendeleev, thiết bị nào sẽ tìm thấy nhôm?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес бериллия поставил Менделеев вместо 13,5?": {
+   "t": "Trọng lượng của Beryllium là bao nhiêu, thay vì 13,5?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес германия предсказал Менделеев?": {
+   "t": "Mendeleev đã dự đoán trọng lượng của nước Đức là bao nhiêu?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес экасилиция предсказал Менделеев?": {
+   "t": "Mendeleev đã dự đoán sẽ có sự gia tăng như thế nào?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре": {
+   "t": "Kính quang phổ Browning trong túi",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре, конец XIX - начало XX века.": {
+   "t": "Kính quang phổ túi của Browning trong vỏ, cuối thế kỷ XIX — đầu thế kỷ XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре, конец XIX - начало XX века. Хранит Государственный Эрмитаж.": {
+   "t": "Kính quang phổ túi của Browning trong vỏ, cuối thế kỷ XIX — đầu thế kỷ XX. Bảo tàng Quốc gia Hermitage.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне": {
+   "t": "Tự nhiên không thể lấp đầy tế bào Ekumargance — nguyên tố này phải được tạo ra trong Cyclotron",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне.": {
+   "t": "Tự nhiên không thể lấp đầy tế bào Ekumargance — nguyên tố này phải được tạo ra trong Cyclotron.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне. Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой. Тысяча девятьсот пятьдесят пятый, холодная война - а американцы назвали сто первый элемент в честь русского Менделеева. Менделевий нашли всего по семнадцати атомам - и назвали в честь того, кто таблицу придумал. Получила его в Беркли группа Гленна Сиборга.": {
+   "t": "Tự nhiên không thể lấp đầy tế bào Ekumargance — nguyên tố này phải được tạo ra trong Cyclotron. Ekamarganet được \"khám phá\" ở Nhật Bản và Đức, được đặt tên — và tất cả đều là một sai lầm. Năm 1955, Chiến tranh Lạnh — và người Mỹ đặt tên cho nguyên tố 101 là Mendeleev của Nga. Mendeleev đã tìm thấy 17 nguyên tử và đặt tên cho chúng theo tên của người tạo ra bảng. Nhóm Glenn Seaborg ở Berkeley đã nhận được nó.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание": {
+   "t": "Cuốn sách của D. I. Mendeleev \"Các nền tảng của hóa học\", ấn bản thứ 3",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание, Санкт-Петербург, 1877.": {
+   "t": "Cuốn sách của D. I. Mendeleev \"Các nền tảng của hóa học\", ấn bản thứ 3, Saint-Petersburg, 1877.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание, Санкт-Петербург, 1877. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Cuốn sách của D. I. Mendeleev \"Các nền tảng của hóa học\", ấn bản thứ 3, Saint-Petersburg, 1877. Bảo tàng lưu trữ của D. I. Mendeleev SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко": {
+   "t": "L. M. Sulimenko",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко, \"Галлий\", \"Химия и жизнь\", 1970": {
+   "t": "Sulimenko, \"Gallus\", \"Hóa học và cuộc sống\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко.": {
+   "t": "L. M. Sulimenko.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко. \"Галлий\"": {
+   "t": "L. M. Sulimenko. \"Gallium\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Латунная трубка карманного спектроскопа рядом с черным кожаным футляром и крышкой": {
+   "t": "Ống thép của kính quang phổ túi bên cạnh vỏ da đen và nắp",
+   "iz": "izobreteniya-02-08"
+  },
+  "Латунные весы с двумя чашками под стеклянным колпаком в деревянном футляре на ножках": {
+   "t": "Thang đo bằng đồng với hai cốc dưới nắp kính trong vỏ gỗ trên chân",
+   "iz": "izobreteniya-02-08"
+  },
+  "Маленький металлический цилиндр транзистора с тремя тонкими проволочными выводами": {
+   "t": "Một xi lanh kim loại nhỏ của một transistor với ba đầu ra bằng dây thép mỏng",
+   "iz": "izobreteniya-02-08"
+  },
+  "Мастер таблицы Менделеева": {
+   "t": "Thạc sĩ bảng của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по 17 атомам - и назвали в честь того, кто таблицу придумал": {
+   "t": "Mendeleev chỉ tìm thấy 17 nguyên tử — và đặt tên cho người đã nghĩ ra bảng",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по 17 атомам - и назвали в честь того, кто таблицу придумал.": {
+   "t": "Mendeleev chỉ tìm thấy 17 nguyên tử và đặt tên cho nó theo người đã tạo ra bảng.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по семнадцати атомам - и назвали в честь того, кто таблицу придумал.": {
+   "t": "Mendeleev đã tìm thấy 17 nguyên tử và đặt tên cho chúng theo tên của người tạo ra bảng.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев Дмитрий Иванович": {
+   "t": "Mendeleev Dmitry Ivanovich",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев зачеркнул и поставил 9 - и мир исправился": {
+   "t": "Mendeleev đã đánh dấu và đặt 9 — và thế giới đã được sửa chữa",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев зачеркнул и поставил 9 - и мир исправился.": {
+   "t": "Mendeleev đã gạch chéo và đặt 9 — thế giới sẽ trở nên tốt đẹp hơn.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев оставил в таблице пустые клетки и описал вещества, которых никто не видел, - их нашли ровно такими.": {
+   "t": "Mendeleev đã để lại những ô trống trong bảng và mô tả các chất mà không ai nhìn thấy — chúng được tìm thấy chính xác như vậy.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев оставил в таблице пустые клетки и описал элементы, которых никто не видел, - галлий, скандий и германий нашли ровно такими.": {
+   "t": "Mendeleev đã để lại các ô trống trong bảng và mô tả các nguyên tố mà không ai nhìn thấy — gallium, scandium và germanium được tìm thấy chính xác như vậy.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев первым в мире описал вещества, которых никто не видел, - их нашли ровно такими": {
+   "t": "Mendeleev là người đầu tiên trong thế giới mô tả những vật chất mà không ai nhìn thấy — chúng được tìm thấy chính xác như vậy",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72.": {
+   "t": "Mendeleev đã dự đoán trọng lượng của lực đẩy: 72.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72. Через 15 лет германий взвесили - 72,32": {
+   "t": "Mendeleev đã dự đoán trọng lượng của lực đẩy: 72. Sau 15 năm, người Đức cân 72,32",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72. Через 15 лет германий взвесили - 72,32.": {
+   "t": "Mendeleev đã dự đoán trọng lượng của lực đẩy: 72. Sau 15 năm, người Đức cân nặng 72,32.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: семьдесят два.": {
+   "t": "Mendeleev đã dự đoán trọng lượng của lực xúc tác là 72.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: семьдесят два. Через пятнадцать лет германий взвесили - семьдесят две целых тридцать две сотых. Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций. Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге. Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал.": {
+   "t": "Mendeleev đã dự đoán trọng lượng của lực xúc tác là 72. Mười lăm năm sau, người Đức được cân nhắc — bảy mươi hai là ba mươi hai phần trăm. Người Đức Winkler nghĩ rằng anh ta đã tìm thấy quê hương của súr, — cuộc tranh cãi kết thúc với một sự thừa nhận: đó là excalibur. Người Đức muốn đặt tên \"Neptunium\", như hành tinh Neptune, lần đầu tiên được tìm thấy trên giấy. Bunsen, người sáng tạo ra kính quang phổ, đã so sánh bảng với \"thẻ giao dịch\" — thiết bị của ông đã chứng minh điều đó.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом.": {
+   "t": "Mendeleev thậm chí đã dự đoán một thiết bị: Ecaaluminium sẽ được tìm thấy bằng kính quang phổ.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли": {
+   "t": "Mendeleev thậm chí đã dự đoán một thiết bị: Ecaaluminium sẽ được tìm thấy bằng kính quang phổ. Đó là cách họ tìm thấy hắn",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли.": {
+   "t": "Mendeleev thậm chí đã dự đoán một thiết bị: Ecaaluminium sẽ được tìm thấy bằng kính quang phổ. Đó là cách họ tìm thấy hắn.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев составил таблицу с пустыми клетками": {
+   "t": "Mendeleev đã tạo ra một bảng với các ô trống",
+   "iz": "izobreteniya-02-08"
+  },
+  "Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета": {
+   "t": "Bảo tàng lưu trữ D. I. Mendeleev của Đại học bang Saint Petersburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Музей-заповедник Д. И. Менделеева и А. А. Блока": {
+   "t": "Bảo tàng bảo tồn của D. I. Mendeleev và A",
+   "iz": "izobreteniya-02-08"
+  },
+  "Мы в зале периодической системы элементов.": {
+   "t": "Chúng ta đang ở trong phòng của hệ thống tuần hoàn.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав": {
+   "t": "Không có một mẩu gallium nào trong tay, Mendeleev đã sửa chữa máy phát hiện của ông — và ông đã đúng",
+   "iz": "izobreteniya-02-08"
+  },
+  "Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав.": {
+   "t": "Không có một hạt gallium nào trong tay, Mendeleev đã sửa chữa máy phát hiện của ông — và anh ta đã đúng.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций": {
+   "t": "Người Đức Winkler nghĩ rằng anh ta đã tìm thấy quê hương của súr, cuộc tranh cãi kết thúc bằng việc thừa nhận: đó là sự gia tăng",
+   "iz": "izobreteniya-02-08"
+  },
+  "Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций.": {
+   "t": "Người Đức Winkler nghĩ rằng anh ta đã tìm thấy quê hương của súr, — cuộc tranh cãi kết thúc với một sự thừa nhận: đó là excalibur.",
+   "iz": "izobreteniya-02-08"
+  },
+  "О законе века объявил не автор: Менделеев в марте уехал проверять сыроварни.": {
+   "t": "Luật của thế kỷ không phải do tác giả tuyên bố: Mendeleev đã đi kiểm tra nhà máy phô mai vào tháng 3.",
+   "iz": "izobreteniya-02-08"
+  },
+  "О законе века объявил не автор: Менделеев в тот день уехал проверять сыроварни": {
+   "t": "Luật thế kỷ không phải do tác giả công bố: Mendeleev đã đi kiểm tra nhà máy phô mai",
+   "iz": "izobreteniya-02-08"
+  },
+  "О периодическом законе Менделеева": {
+   "t": "Về luật định kỳ của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Обложка брошюры: Менделеев за столом пишет пером среди книжных полок": {
+   "t": "Bìa cuốn sách: Mendeleev ngồi bàn viết bằng bút giữa các kệ sách",
+   "iz": "izobreteniya-02-08"
+  },
+  "Он зачеркнул и поставил девять - и мир исправился.": {
+   "t": "Anh ta gạch chéo và thêm chín, thế giới trở nên tốt đẹp hơn.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Ответы: 72; 9; нептуний; 17 атомов; спектроскопом.": {
+   "t": "Câu trả lời: 72; 9; Neptunium; 17 nguyên tử; quang phổ.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первое в мире у Менделеева - не сама таблица, а предсказание по закону элементов, которых еще никто не видел.": {
+   "t": "Điều đầu tiên trong lịch sử của Mendeleev không phải là bảng, mà là dự đoán về các nguyên tố chưa từng có.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым в мире предсказал элементы по закону · Д. И. Менделеев, 1869": {
+   "t": "Đầu tiên trên thế giới dự đoán các nguyên tố theo luật · D. I. Mendeleev, 1869",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым нашли галлий, в тысяча восемьсот семьдесят пятом году.": {
+   "t": "Người Gaul đầu tiên được tìm thấy là vào năm 1875.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым нашли галлий, в тысяча восемьсот семьдесят пятом году. Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли. Француз, открывший галлий, узнал о законе из письма самого Менделеева. Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав. Все химики писали вес бериллия тринадцать с половиной. Он зачеркнул и поставил девять - и мир исправился. Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор, скандий. Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через восемь лет.": {
+   "t": "Người Gaul đầu tiên được tìm thấy là vào năm 1875. Mendeleev thậm chí đã dự đoán một thiết bị: Ecaaluminium sẽ được tìm thấy bằng kính quang phổ. Đó là cách họ tìm thấy hắn. Người Pháp phát hiện ra Gaul đã biết về luật này từ thư của chính Mendeleev. Không có một hạt gallium nào trong tay, Mendeleev đã sửa chữa máy phát hiện của ông — và anh ta đã đúng. Tất cả các nhà hóa học đều viết trọng lượng của Beryllium là 13,5. Anh ta gạch chéo và thêm chín, thế giới trở nên tốt đẹp hơn. Người Thụy Điển Nilsson đã tranh luận với Mendeleev về beryllium — và chính ông đã tìm thấy loại ecobar, scandium mà ông dự đoán. Đối với Scandium, Mendeleev đã vẽ trước trọng lượng, công thức của oxit và clorua, muối — được thực hiện sau tám năm.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Периодическая система Менделеева": {
+   "t": "Hệ thống định kỳ của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Периодическая система элементов, 1869 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Hệ thống định kỳ của các nguyên tố, 1869 — Bảo tàng \"Những gì người Nga phát minh ra đầu tiên trên thế giới\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Печатная таблица элементов в рамке с пустыми клетками и пометками чернилами": {
+   "t": "Bảng in các phần tử trong khung với các ô trống và đánh dấu bằng mực",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр - прибор для измерения плотности - конструкции Д. И. Менделеева, 1859.": {
+   "t": "Picnometer — thiết bị đo mật độ — cấu trúc của D. I. Mendeleev, 1859.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр - прибор для измерения плотности - конструкции Д. И. Менделеева, 1859. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Picnometer — thiết bị đo mật độ — cấu trúc của D. I. Mendeleev, 1859. Bảo tàng lưu trữ của D. I. Mendeleev SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр конструкции Д. И. Менделеева": {
+   "t": "Thiết kế của D. I. Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "По скольким атомам нашли менделевий?": {
+   "t": "Mendeleev đã tìm thấy bao nhiêu nguyên tử?",
+   "iz": "izobreteniya-02-08"
+  },
+  "По соседям клетки он рассчитывал вес и свойства ненайденного элемента": {
+   "t": "Ông đã tính toán trọng lượng và đặc tính của nguyên tố chưa được tìm thấy từ các thành phần lân cận",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пожелтевший титульный лист книги \"Основы химии\" Менделеева со штампами": {
+   "t": "Bìa tiêu đề vàng của cuốn sách \"Cơ sở hóa học\" của Mendeleev với các con dấu",
+   "iz": "izobreteniya-02-08"
+  },
+  "Получила его в Беркли группа Гленна Сиборга.": {
+   "t": "Nhóm Glenn Seaborg ở Berkeley đã nhận được nó.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев.": {
+   "t": "Bức chân dung \"Dmitry Ivanovich Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев. Профессор\", гравюра": {
+   "t": "Bức chân dung \"Dmitry Ivanovich Mendeleev. Giáo sư\", bản khắc",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев. Профессор\", гравюра, конец XIX - начало XX века. Хранит Государственный исторический музей.": {
+   "t": "Bức chân dung \"Dmitry Ivanovich Mendeleev. Giáo sư\", bản khắc, cuối thế kỷ XIX — đầu thế kỷ XX. Bảo tàng lịch sử nhà nước.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет Д. И. Менделеева, гравюра, конец XIX - начало XX века": {
+   "t": "Bức chân dung của D. I. Mendeleev, in ấn, cuối thế kỷ XIX — đầu thế kỷ XX",
+   "iz": "izobreteniya-02-08"
+  },
+  "Похожие по свойствам элементы оказываются в одном столбце": {
+   "t": "Các phần tử có tính chất tương tự sẽ xuất hiện trong cùng một cột",
+   "iz": "izobreteniya-02-08"
+  },
+  "Профессор\", гравюра": {
+   "t": "Giáo sư\", bản khắc",
+   "iz": "izobreteniya-02-08"
+  },
+  "Профессор\", гравюра, конец XIX - начало XX века.": {
+   "t": "Giáo sư\", bản khắc, cuối thế kỷ XIX — đầu thế kỷ XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Скандий": {
+   "t": "Scandium",
+   "iz": "izobreteniya-02-08"
+  },
+  "Скандий нашел швед Нильсон - он под бором": {
+   "t": "Nilsson, người Thụy Điển đã tìm thấy Scandium",
+   "iz": "izobreteniya-02-08"
+  },
+  "Солнечногорск, Боблово": {
+   "t": "Solnechnoyrsk, Boblowo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья \"Бериллий\" - khimiya.narod.ru": {
+   "t": "Bài viết \"Berillius\" — khimiya.narod.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о Менделееве и открытии закона - \"Наука и жизнь\"": {
+   "t": "Bài viết về Mendeleev và sự khám phá ra luật pháp — \"Khoa học và cuộc sống\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о галлии и предсказаниях Менделеева - alhimik.ru": {
+   "t": "Bài viết về Galia và dự đoán của Mendeleev — alhimik.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о технеции - \"Коммерсантъ\"": {
+   "t": "Bài viết về kỹ thuật — \"Kommersant\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Стеклянный пикнометр со шкалой и тремя трубками в бархатном ложе футляра": {
+   "t": "Máy đo điểm bằng thủy tinh với thang đo và ba ống trong nệm nhung của vỏ",
+   "iz": "izobreteniya-02-08"
+  },
+  "Сто первый элемент": {
+   "t": "Phần trăm một",
+   "iz": "izobreteniya-02-08"
+  },
+  "Студент Петербургского университета": {
+   "t": "Sinh viên đại học St. Petersburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\"": {
+   "t": "Bảng \"Hệ thống nguyên tố tự nhiên của D. Mendeleev\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\" со свободными местами, 10 февраля 1871.": {
+   "t": "Bảng \"Hệ thống nguyên tố tự nhiên của D. Mendeleev\" với các vị trí trống, ngày 10 tháng 2 năm 1871.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\" со свободными местами, 10 февраля 1871. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Bảng \"Hệ thống nguyên tố tự nhiên của D. Mendeleev\" với các vị trí trống, ngày 10 tháng 2 năm 1871. Bảo tàng lưu trữ của D. I. Mendeleev SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", 1969": {
+   "t": "Bảng \"Hệ thống định kỳ của các nguyên tố D. I. Mendeleev\", 1969",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", 1969, Музей политической истории России - Госкаталог музейного фонда РФ": {
+   "t": "Bảng \"Hệ thống định kỳ của các yếu tố D. I. Mendeleev\", 1969, Bảo tàng lịch sử chính trị Nga — Thư mục quốc gia của Quỹ bảo tàng Liên bang Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду": {
+   "t": "Bảng \"Hệ thống định kỳ của các nguyên tố D. I. Mendeleev\", được xuất bản cho Đại hội Mendeleev X",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду, 1969.": {
+   "t": "Bảng \"Hệ thống định kỳ của các nguyên tố D. I. Mendeleev\", được xuất bản cho Đại hội Mendeleev X, 1969.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду, 1969. Хранит Государственный музей политической истории России.": {
+   "t": "Bảng \"Hệ thống định kỳ của các nguyên tố D. I. Mendeleev\", được xuất bản cho Đại hội Mendeleev X, 1969. Bảo tàng quốc gia lịch sử chính trị của Nga.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица с пустыми клетками": {
+   "t": "Bảng có ô trống",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблицу Менделеев составил 17 февраля 1869 года.": {
+   "t": "Bảng Mendeleev đã thực hiện vào ngày 17 tháng 2 năm 1869.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Так его и нашли": {
+   "t": "Đó là cách họ tìm thấy hắn",
+   "iz": "izobreteniya-02-08"
+  },
+  "Так его и нашли.": {
+   "t": "Đó là cách họ tìm thấy hắn.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Там, где ряд ломается, Менделеев оставлял пустую клетку": {
+   "t": "Ở những nơi mà chuỗi bị phá vỡ, Mendeleev để lại một ô trống",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, лаборатория полупроводников ФИАН": {
+   "t": "Transistor từ Đức, Phòng thí nghiệm bán dẫn của FIAN",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, сделанный в лаборатории полупроводников Физического института АН СССР, 1954.": {
+   "t": "Transistor từ germanium, được thực hiện tại phòng thí nghiệm bán dẫn của Viện Vật lý Khoa học Liên Xô, 1954.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, сделанный в лаборатории полупроводников Физического института АН СССР, 1954. Хранит Государственный центральный музей современной истории России.": {
+   "t": "Transistor từ germanium, được thực hiện tại phòng thí nghiệm bán dẫn của Viện Vật lý Khoa học Liên Xô, 1954. Bảo tàng quốc gia trung tâm lịch sử hiện đại của Nga.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Ты прошел зал таблицы Менделеева.": {
+   "t": "Anh đã đi qua phòng bảng của Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Тысяча восемьсот шестьдесят девятый год: семнадцатого февраля Менделеев закончил таблицу элементов.": {
+   "t": "Một ngàn tám trăm sáu mươi chín năm: mười bảy tháng hai Mendeleev đã hoàn thành bảng nguyên tố.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Тысяча девятьсот пятьдесят пятый, холодная война - а американцы назвали сто первый элемент в честь русского Менделеева.": {
+   "t": "Năm 1955, Chiến tranh Lạnh — và người Mỹ đặt tên cho nguyên tố 101 là Mendeleev của Nga.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Франция": {
+   "t": "Pháp",
+   "iz": "izobreteniya-02-08"
+  },
+  "Француз, открывший галлий, узнал о законе Менделеева из письма самого Менделеева": {
+   "t": "Người Pháp phát hiện ra Gaul đã biết về luật Mendeleev từ thư của chính Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Француз, открывший галлий, узнал о законе из письма самого Менделеева.": {
+   "t": "Người Pháp phát hiện ra Gaul đã biết về luật này từ thư của chính Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Химик Русского химического общества": {
+   "t": "Nhà hóa học của Hiệp hội Hóa học Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный Эрмитаж.": {
+   "t": "Bảo tàng Quốc gia Hermitage.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный исторический музей.": {
+   "t": "Bảo tàng lịch sử nhà nước.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный музей политической истории России.": {
+   "t": "Bảo tàng quốc gia lịch sử chính trị của Nga.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный центральный музей современной истории России.": {
+   "t": "Bảo tàng quốc gia trung tâm lịch sử hiện đại của Nga.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Bảo tàng lưu trữ của D. I. Mendeleev SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Музей-заповедник Д. И. Менделеева и А. А. Блока.": {
+   "t": "Bảo tàng bảo tồn của D. I. Mendeleev và A.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный Эрмитаж.": {
+   "t": "Bảo tàng Quốc gia Hermitage.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный Эрмитаж. Госкаталог музейного фонда РФ": {
+   "t": "Bảo tàng Quốc gia Hermitage. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный исторический музей. Госкаталог музейного фонда РФ": {
+   "t": "Được lưu trữ bởi Bảo tàng lịch sử nhà nước. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный музей политической истории России.": {
+   "t": "Bảo quản: Bảo tàng lịch sử chính trị nhà nước Nga.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный музей политической истории России. Госкаталог музейного фонда РФ": {
+   "t": "Bảo quản: Bảo tàng lịch sử chính trị nhà nước Nga. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный центральный музей современной истории России. Госкаталог музейного фонда РФ": {
+   "t": "Được lưu trữ: Bảo tàng trung tâm quốc gia lịch sử hiện đại của Nga. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета. Госкаталог музейного фонда РФ": {
+   "t": "Bảo quản: Bảo tàng lưu trữ D. I. Mendeleev của Đại học bang St. Petersburg. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-заповедник Д. И. Менделеева и А. А. Блока. Госкаталог музейного фонда РФ": {
+   "t": "Bảo tồn: Bảo tàng bảo tồn của D. I. Mendeleev và A. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-08"
+  },
+  "Цветная таблица элементов: клетки с символами и весами, справа портрет Менделеева": {
+   "t": "Bảng màu các nguyên tố: các ô có biểu tượng và cân nặng, bên phải là chân dung của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через 15 лет германий взвесили - 72,32": {
+   "t": "Sau 15 năm, người Đức cân 72,32",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через 15 лет германий взвесили - 72,32.": {
+   "t": "Sau 15 năm, người Đức cân nặng 72,32.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через пятнадцать лет германий взвесили - семьдесят две целых тридцать две сотых.": {
+   "t": "Mười lăm năm sau, người Đức được cân nhắc — bảy mươi hai là ba mươi hai phần trăm.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что открыли": {
+   "t": "Những gì họ khám phá ra",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что сделано: Менделеев первым в мире по закону предсказал элементы, которых никто не видел, - и их нашли ровно такими.": {
+   "t": "Những gì đã được thực hiện: Mendeleev là người đầu tiên trên thế giới dự đoán các nguyên tố mà không ai nhìn thấy, và chúng được tìm thấy chính xác như vậy.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что сделать сейчас: выбери найденный элемент и нажми на клетку, которую Менделеев для него оставил.": {
+   "t": "Điều bạn cần làm bây giờ là chọn một phần tử và nhấp vào ô mà Mendeleev đã để lại cho nó.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор": {
+   "t": "Người Thụy Điển Nilsson đã tranh luận với Mendeleev về beryllium — và tự mình tìm thấy ecabor mà ông dự đoán",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор, скандий.": {
+   "t": "Người Thụy Điển Nilsson đã tranh luận với Mendeleev về beryllium — và chính ông đã tìm thấy loại ecobar, scandium mà ông dự đoán.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швеция": {
+   "t": "Thụy Điển",
+   "iz": "izobreteniya-02-08"
+  },
+  "Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой": {
+   "t": "Ekamarganets đã được phát hiện ở Nhật Bản và Đức, đặt tên cho nó — và tất cả đều là một sai lầm",
+   "iz": "izobreteniya-02-08"
+  },
+  "Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой.": {
+   "t": "Ekamarganet được \"khám phá\" ở Nhật Bản và Đức, được đặt tên — và tất cả đều là một sai lầm.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Элементы стоят по росту атомного веса": {
+   "t": "Các nguyên tố được xếp theo trọng lượng nguyên tử",
+   "iz": "izobreteniya-02-08"
+  },
+  "автор не указан; лаборатория полупроводников ФИАН": {
+   "t": "Không có tác giả; Phòng thí nghiệm bán dẫn của FIAN",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес германия по опыту": {
+   "t": "Trọng lượng của Đức theo kinh nghiệm",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес экасилиция по Менделееву": {
+   "t": "trọng lượng của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес экасилиция по Менделееву; германий взвесили - 72,32": {
+   "t": "trọng lượng của Mendeleev; người Đức đã cân — 72,32",
+   "iz": "izobreteniya-02-08"
+  },
+  "весами": {
+   "t": "với cân nặng",
+   "iz": "izobreteniya-02-08"
+  },
+  "единицы атомного веса": {
+   "t": "đơn vị trọng lượng nguyên tử",
+   "iz": "izobreteniya-02-08"
+  },
+  "кон.": {
+   "t": "Ngựa.",
+   "iz": "izobreteniya-02-08"
+  },
+  "кон. XIX - нач. XX в.": {
+   "t": "Ngựa. XIX — đầu. Thế kỷ XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "конец XIX - начало XX вв.": {
+   "t": "cuối thế kỷ XIX — đầu thế kỷ XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "марсий": {
+   "t": "Marsius",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден галлий - экаалюминий Менделеева": {
+   "t": "tìm thấy gallium — Mendeleev ecaaluminium",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден германий - экасилиций Менделеева": {
+   "t": "tìm thấy germanium — Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден скандий - экабор Менделеева": {
+   "t": "Khám phá được đá Scandium — kho lưu trữ của Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "не установлена; в Госкаталоге предмет датирован концом XIX - началом XX века": {
+   "t": "không được xác định; trong Thư mục Nhà nước, vật thể có niên đại cuối thế kỷ XIX — đầu thế kỷ XX",
+   "iz": "izobreteniya-02-08"
+  },
+  "нептуний": {
+   "t": "Neptunium",
+   "iz": "izobreteniya-02-08"
+  },
+  "по 17": {
+   "t": "17 người",
+   "iz": "izobreteniya-02-08"
+  },
+  "по миллиону": {
+   "t": "Mỗi triệu",
+   "iz": "izobreteniya-02-08"
+  },
+  "по тысяче": {
+   "t": "Hàng ngàn",
+   "iz": "izobreteniya-02-08"
+  },
+  "спектроскопом": {
+   "t": "với kính quang phổ",
+   "iz": "izobreteniya-02-08"
+  },
+  "таблица составлена": {
+   "t": "Bảng đã được lập",
+   "iz": "izobreteniya-02-08"
+  },
+  "телескопом": {
+   "t": "Kính viễn vọng",
+   "iz": "izobreteniya-02-08"
+  },
+  "уралий": {
+   "t": "Ural",
+   "iz": "izobreteniya-02-08"
+  },
+  "химический факультет МГУ": {
+   "t": "Khoa Hóa học của Đại học Moscow",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Галлий: история открытия\"": {
+   "t": "trường đại học Moscow, \"Gallium: lịch sử khám phá\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Германий: история открытия\"": {
+   "t": "trường đại học Moscow, \"Germany: lịch sử khám phá\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Менделевий: история открытия\"": {
+   "t": "trường đại học Moscow, \"Mendelevius: lịch sử khám phá\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Скандий: история открытия\"": {
+   "t": "trường đại học Moscow, \"Scandium: lịch sử khám phá\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный Эрмитаж · Госкаталог": {
+   "t": "trích dẫn trong mục đích nghiên cứu và học tập (Điều 1274 của Bộ luật pháp Nga) · Bảo tàng Quốc gia Hermitage · Thư viện quốc gia",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный исторический музей · Госкаталог": {
+   "t": "trích dẫn trong mục đích khoa học và học tập (Điều 1274 của Bộ luật pháp Nga) · Bảo tàng lịch sử nhà nước · Thư viện quốc gia",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный музей политической истории России · Госкаталог": {
+   "t": "trích dẫn trong các mục đích khoa học và học tập (Điều 1274 của Bộ luật pháp RF) · Bảo tàng lịch sử chính trị nhà nước Nga · Thư viện quốc gia",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный центральный музей современной истории России · Госкаталог": {
+   "t": "trích dẫn trong mục đích khoa học và học tập (Điều 1274 của Bộ luật Hình sự Liên bang Nga) · Bảo tàng trung ương quốc gia về lịch sử hiện đại của Nga · Thư viện nhà nước",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета · Госкаталог": {
+   "t": "trích dẫn trong mục đích khoa học và học tập (Điều 1274 của Bộ luật pháp Nga) · Bảo tàng lưu trữ D. I. Mendeleev của Đại học bang Saint-Petersburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей-заповедник Д. И. Менделеева и А. А. Блока · Госкаталог": {
+   "t": "trích dẫn trong mục đích khoa học và học tập (Điều 1274 của Bộ luật Hình sự Liên bang Nga) · Bảo tàng bảo tồn D. I. Mendeleev và A",
+   "iz": "izobreteniya-02-08"
+  },
+  "элементов в таблице сегодня": {
+   "t": "các phần tử trong bảng ngày hôm nay",
+   "iz": "izobreteniya-02-08"
+  },
+  "🎮 Пустые клетки - найденные элементы": {
+   "t": "Các ô trống là các nguyên tố được tìm thấy",
+   "iz": "izobreteniya-02-08"
+  }
+ }
+}

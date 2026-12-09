@@ -1,0 +1,897 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Гипотеза Чижевского получила новые аргументы\"": {
+   "t": "\"La hipótesis de Chizhevsky ha recibido nuevos argumentos\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Гипотеза Чижевского получила новые аргументы\", \"Российская газета\", 17.04.2018": {
+   "t": "\"La hipótesis de Chizhevsky ha recibido nuevos argumentos\", \"El periódico ruso\", 17.04.2018",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Земное эхо солнечных бурь\", изд. 2-е, М.: Мысль, 1976": {
+   "t": "\"El eco terrestre de las tormentas solares\", 2a edición, M.: Pensamiento, 1976",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Леонардо да Винчи ХХ века\", \"Московский комсомолец\", 18.04.2012": {
+   "t": "\"Leonardo da Vinci del siglo XX\", \"El comsomoleco de Moscú\", 18.04.2012",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Микроб и космос: Сергей Тимофеевич Вельховер\"": {
+   "t": "\"El microbio y el espacio: Sergei Timofeyevich Velhover\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Микроб и космос: Сергей Тимофеевич Вельховер\", 2014 - КиберЛенинка": {
+   "t": "\"El microbio y el espacio: Sergei Timofeyevich Velhover\", 2014 — CyberLeninka",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Наука и жизнь\", 2001": {
+   "t": "\"La ciencia y la vida\", 2001",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Правда\" назвала его \"врагом под маской ученого\", а мир - Леонардо да Винчи": {
+   "t": "La Pravda lo llamó \"el enemigo bajo la máscara de un científico\", y el mundo, Leonardo da Vinci",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Российская газета\", \"Гипотеза Чижевского получила новые аргументы\", 2018": {
+   "t": "\"El periódico ruso\", \"La hipótesis de Chizhevsky ha recibido nuevos argumentos\", 2018",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Российская газета\", 2018": {
+   "t": "\"El periódico ruso\", 2018",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Русский Леонардо да Винчи XX века\"": {
+   "t": "\"El ruso Leonardo da Vinci del siglo XX\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Русский Леонардо да Винчи XX века\" - Владимирская областная научная библиотека": {
+   "t": "\"El ruso Leonardo da Vinci del siglo XX\" — Biblioteca científica de la región de Vladimir",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Чижевский был прав\"": {
+   "t": "\"Cizhevsky tenía razón\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "\"Чижевский был прав\", \"Наука и жизнь\"": {
+   "t": "\"Chizhevsky tenía razón\", \"La ciencia y la vida\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "1 минута 38 секунд": {
+   "t": "1 minuto y 38 segundos",
+   "iz": "izobreteniya-02-09"
+  },
+  "12 из 15": {
+   "t": "12 de las 15",
+   "iz": "izobreteniya-02-09"
+  },
+  "12 из 15 вспышек холеры легли на годы бурь на Солнце": {
+   "t": "12 de los 15 brotes de cólera se basaron en años de tormentas en el Sol",
+   "iz": "izobreteniya-02-09"
+  },
+  "1897-1964 · Калуга, Москва": {
+   "t": "1897-1964 · La ciudad de Kaluga, Moscú",
+   "iz": "izobreteniya-02-09"
+  },
+  "1924 г.": {
+   "t": "Fue en 1924.",
+   "iz": "izobreteniya-02-09"
+  },
+  "1925-26 и 1930-31": {
+   "t": "1925-26 y 1930-31",
+   "iz": "izobreteniya-02-09"
+  },
+  "1930 г.": {
+   "t": "Fue en 1930.",
+   "iz": "izobreteniya-02-09"
+  },
+  "1939-40 и 1946-47": {
+   "t": "1939-40 y 1946-47",
+   "iz": "izobreteniya-02-09"
+  },
+  "1941-42 и 1950-51": {
+   "t": "1941-42 y 1950-51",
+   "iz": "izobreteniya-02-09"
+  },
+  "1976 г.": {
+   "t": "Fue en 1976.",
+   "iz": "izobreteniya-02-09"
+  },
+  "1987 г.": {
+   "t": "En el año 1987.",
+   "iz": "izobreteniya-02-09"
+  },
+  "1997 г.": {
+   "t": "Es el año 1997.",
+   "iz": "izobreteniya-02-09"
+  },
+  "200 стран": {
+   "t": "200 países alrededor del mundo",
+   "iz": "izobreteniya-02-09"
+  },
+  "2000 г.": {
+   "t": "El año 2000",
+   "iz": "izobreteniya-02-09"
+  },
+  "9 февраля - день музея; Чижевский родился 26 января (7 февраля) 1897 года.": {
+   "t": "El 9 de febrero es el día del museo; Chizhevsky nació el 26 de enero (7 de febrero) de 1897.",
+   "iz": "izobreteniya-02-09"
+  },
+  "9 февраля · Солнце и эпидемии": {
+   "t": "9 de febrero · El sol y las epidemias",
+   "iz": "izobreteniya-02-09"
+  },
+  "А \"Правда\" назвала его \"врагом под маской ученого\".": {
+   "t": "Y Pravda lo llamó \"el enemigo disfrazado de científico\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "А грипп тысяча девятьсот восемнадцатого года вспыхнул в Австралии, которую обнесли карантинным кордоном.": {
+   "t": "Y la gripe del año mil novecientos dieciocho estalló en Australia, que fue sometida a una cuarentena.",
+   "iz": "izobreteniya-02-09"
+  },
+  "А через сто лет проверка по двумстам странам подтвердила: Чижевский был прав.": {
+   "t": "Y cien años después, una investigación en 200 países confirmó que Chizhevsky tenía razón.",
+   "iz": "izobreteniya-02-09"
+  },
+  "А. Л. Чижевский": {
+   "t": "A. L. Chizhevsky fue",
+   "iz": "izobreteniya-02-09"
+  },
+  "А. Л. Чижевский, \"Земное эхо солнечных бурь\", М.: Мысль, 1976": {
+   "t": "A. L. Chizhevsky, \"El eco terrestre de las tormentas solares\", M.: El pensamiento, 1976",
+   "iz": "izobreteniya-02-09"
+  },
+  "А. Л. Чижевский, \"Земное эхо солнечных бурь\", изд. 2-е, М.: Мысль, 1976": {
+   "t": "A. L. Chizhevsky, \"El eco terrestre de las tormentas solares\", 2a edición, M.: El pensamiento, 1976",
+   "iz": "izobreteniya-02-09"
+  },
+  "А. Петрукович, Л. Зеленый": {
+   "t": "A. Petrukovich, L. El verde",
+   "iz": "izobreteniya-02-09"
+  },
+  "А. Петрукович, Л. Зеленый, Статья о солнечной активности, \"Наука и жизнь\", 2001": {
+   "t": "A. Petrukovich, L. Verde, Artículo sobre la actividad solar, \"La ciencia y la vida\", 2001",
+   "iz": "izobreteniya-02-09"
+  },
+  "А. Петрукович, Л. Зеленый.": {
+   "t": "A. Petrukovich, L. Es el verde.",
+   "iz": "izobreteniya-02-09"
+  },
+  "А. Петрукович, Л. Зеленый. О солнечной активности": {
+   "t": "A. Petrukovich, L. Es el verde. Sobre la actividad solar",
+   "iz": "izobreteniya-02-09"
+  },
+  "Александр Леонидович Чижевский, ученый": {
+   "t": "Alexander Leonidovich Chizhevsky, fue un científico",
+   "iz": "izobreteniya-02-09"
+  },
+  "Александр Чижевский сверил циклы Солнца с летописями чумы и холеры и первым в мире связал солнечную активность с волнами эпидемий.": {
+   "t": "Alexander Chizhevsky comparó los ciclos del Sol con los anales de la peste y el cólera y fue el primero en el mundo en relacionar la actividad solar con las olas de epidemias.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Б. Владимирский, Л. Кисловский": {
+   "t": "B. Vladímirsky, L. Kislovskiy y otros",
+   "iz": "izobreteniya-02-09"
+  },
+  "Б. Владимирский, Л. Кисловский, \"Чижевский был прав\", \"Наука и жизнь\"": {
+   "t": "B. Vladimirsky, L. Kislovsky, \"Chizhevsky estaba en lo cierto\", \"La ciencia y la vida\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Б. Владимирский, Л. Кисловский.": {
+   "t": "B. Vladimirsky, L. Kieslovskiy y otros.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Б. Владимирский, Л. Кисловский. \"Чижевский был прав\"": {
+   "t": "B. Vladimirsky, L. Kieslovskiy y otros. \"Cizhevsky tenía razón\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Бело-голубая обложка книги с графическим портретом Чижевского с бородой": {
+   "t": "La portada de blanco y azul del libro con un retrato gráfico de Chizhevsky con barba",
+   "iz": "izobreteniya-02-09"
+  },
+  "В 1938 году Чижевский заранее назвал годы волн гриппа: 1939-40 и 1946-47": {
+   "t": "En 1938, Chizhevsky nombró de antemano los años de las olas de gripe: 1939-40 y 1946-47",
+   "iz": "izobreteniya-02-09"
+  },
+  "В 1938 году Чижевский заранее назвал годы волн гриппа: 1939-40 и 1946-47.": {
+   "t": "En 1938, Chizhevsky nombró de antemano los años de las olas de gripe: 1939-40 y 1946-47.",
+   "iz": "izobreteniya-02-09"
+  },
+  "В тысяча девятьсот тридцать восьмом году Чижевский заранее назвал годы волн гриппа: тридцать девятый - сороковой и сорок шестой - сорок седьмой.": {
+   "t": "En el año mil novecientos treinta y ocho, Chizhevsky predijo los años de las olas de gripe: treinta y nueve — cuarenta y seis — cuarenta y siete.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Владимирская областная научная библиотека": {
+   "t": "Biblioteca científica de la región de Vladimir",
+   "iz": "izobreteniya-02-09"
+  },
+  "Владимирская областная научная библиотека, \"Русский Леонардо да Винчи XX века\"": {
+   "t": "Biblioteca científica de la región de Vladimir, \"El ruso Leonardo da Vinci del siglo XX\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Вспышка - красный цвет": {
+   "t": "El flash es de color rojo",
+   "iz": "izobreteniya-02-09"
+  },
+  "ГБУК ГДМ": {
+   "t": "- ¿ Qué es eso ?",
+   "iz": "izobreteniya-02-09"
+  },
+  "Галилеем XX века": {
+   "t": "El Galileo del siglo XX",
+   "iz": "izobreteniya-02-09"
+  },
+  "Где граница: ионизатор воздуха (\"люстра Чижевского\") - не лекарство.": {
+   "t": "Donde la frontera: el ionizador de aire (\"el espejo de Chizhevsky\") — no es una medicina.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Герман Оберт написал ему из Берлина: \"Вы зажгли огонь, и мы не дадим ему погаснуть\"": {
+   "t": "Hermann Oberth le escribió desde Berlín: \"Ustedes encendieron el fuego y no lo dejaremos apagar\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Голос ведет по залу Чижевского: от летописей за две тысячи четыреста лет через холеру и бури на Солнце и микроб, который знает о вспышке заранее, - к лагерю и Нью-Йорку.": {
+   "t": "La voz conduce por la sala de Chizhevsky: desde los anales de dos mil cuatrocientos años, pasando por el cólera y las tormentas en el sol y un microbio que sabe del brote con antelación, hasta el campamento y Nueva York.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Голос ведет по залу Чижевского: от летописей за две тысячи четыреста лет через холеру и бури на Солнце и микроб, который знает о вспышке заранее, - к лагерю и Нью-Йорку. Четыре остановки.": {
+   "t": "La voz conduce por la sala de Chizhevsky: desde los anales de dos mil cuatrocientos años, pasando por el cólera y las tormentas en el sol y un microbio que sabe del brote con antelación, hasta el campamento y Nueva York. Hay cuatro paradas.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Грипп 1918 года вспыхнул в Австралии, которую обнесли карантинным кордоном": {
+   "t": "La gripe de 1918 estalló en Australia, que fue cubierta por un cordón de cuarentena",
+   "iz": "izobreteniya-02-09"
+  },
+  "Две мемориальные доски на стене: А. Л. Чижевскому и Н. В. Тимофееву-Ресовскому": {
+   "t": "Dos placas conmemorativas en la pared: A. L. Chizhevsky y N. V. Timofeev-Resovsky",
+   "iz": "izobreteniya-02-09"
+  },
+  "Две тысячи лет летописей": {
+   "t": "Dos mil años de registros",
+   "iz": "izobreteniya-02-09"
+  },
+  "Для викторины нужен JavaScript. Ответы: 12; 1939-40 и 1946-47; Леонардо да Винчи XX века; 2414; красной.": {
+   "t": "El cuestionario requiere JavaScript. Las respuestas: 12; 1939-40 y 1946-47; Leonardo da Vinci del siglo XX; 2414; el rojo.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Дом, где жил Чижевский": {
+   "t": "La casa donde vivió Chizhevsky",
+   "iz": "izobreteniya-02-09"
+  },
+  "Дом-музей А. Л. Чижевского": {
+   "t": "La casa-museo de A. L. Chizhevsky",
+   "iz": "izobreteniya-02-09"
+  },
+  "Дом-музей А. Л. Чижевского - отдел Государственного музея истории космонавтики": {
+   "t": "La casa-museo de A. L. Chizhevsky — una sección del Museo Estatal de Historia de la Cosmonautica",
+   "iz": "izobreteniya-02-09"
+  },
+  "Дом-музей Марины Цветаевой": {
+   "t": "La casa-museo de Marina Tsvetayeva",
+   "iz": "izobreteniya-02-09"
+  },
+  "Еще 5 - про Чижевского и Солнце": {
+   "t": "Cinco más sobre Chizhevsky y el Sol",
+   "iz": "izobreteniya-02-09"
+  },
+  "Журнал ЦК КПСС из-за Чижевского напечатал первое в своей истории опровержение": {
+   "t": "La revista del Comité Central del PCUS publicó la primera refutación en su historia por culpa de Chizhevsky",
+   "iz": "izobreteniya-02-09"
+  },
+  "Журнал ЦК КПСС из-за него напечатал первое в своей истории опровержение.": {
+   "t": "El periódico del Comité Central del PCUS publicó la primera refutación en su historia.",
+   "iz": "izobreteniya-02-09"
+  },
+  "За сколько лет истории Чижевский перебрал события?": {
+   "t": "¿Cuántos años de historia tiene Chizhevsky para recopilar los acontecimientos?",
+   "iz": "izobreteniya-02-09"
+  },
+  "За сто лет в России 12 из 15 вспышек холеры легли точно на годы бурь на Солнце": {
+   "t": "En 100 años, 12 de los 15 brotes de cólera en Rusia coincidieron con las tormentas solares",
+   "iz": "izobreteniya-02-09"
+  },
+  "За сто лет в России 12 из 15 вспышек холеры легли точно на годы бурь на Солнце.": {
+   "t": "En 100 años, 12 de los 15 brotes de cólera en Rusia han coincidido con las tormentas solares.",
+   "iz": "izobreteniya-02-09"
+  },
+  "За сто лет в России двенадцать из пятнадцати вспышек холеры легли точно на годы бурь на Солнце.": {
+   "t": "En 100 años en Rusia, 12 de los 15 brotes de cólera han sido exactamente como las tormentas solares.",
+   "iz": "izobreteniya-02-09"
+  },
+  "За сто лет в России двенадцать из пятнадцати вспышек холеры легли точно на годы бурь на Солнце. Эпидемия вдруг вспыхивает на корабле, который давно идет в открытом море. А грипп тысяча девятьсот восемнадцатого года вспыхнул в Австралии, которую обнесли карантинным кордоном.": {
+   "t": "En 100 años en Rusia, 12 de los 15 brotes de cólera han sido exactamente como las tormentas solares. La plaga se propaga en un barco que lleva mucho tiempo en alta mar. Y la gripe del año mil novecientos dieciocho estalló en Australia, que fue sometida a una cuarentena.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Заключенный Чижевский остановил в лагере эпидемию тифа": {
+   "t": "El prisionero Chizhevsky detuvo la epidemia de tifus en el campamento",
+   "iz": "izobreteniya-02-09"
+  },
+  "Заключенный Чижевский остановил в лагере эпидемию тифа.": {
+   "t": "El prisionero Chizhevsky detuvo una epidemia de tifus en el campo.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Здравствуйте. Мы в зале Александра Чижевского. Он родился двадцать шестого января по старому стилю - седьмого февраля тысяча восемьсот девяносто седьмого года. Чтобы поймать связь Солнца и болезней, Чижевский перебрал события истории за две тысячи четыреста четырнадцать лет на пяти континентах. Он сверил циклы Солнца с летописями чумы и холеры и первым в мире связал солнечную активность с волнами эпидемий.": {
+   "t": "¿Cómo está? Estamos en el salón de Alexander Chizhevsky. Nació el veintiséis de enero del año mil ochocientos noventa y siete. Para captar la conexión entre el Sol y las enfermedades, Chizhevsky recorrió dos mil cuatrocientos catorce años de historia en los cinco continentes. Comparó los ciclos solares con los registros de la peste y el cólera, y fue el primero en relacionar la actividad solar con las olas de epidemias.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Знаток солнечных бурь": {
+   "t": "Conocedor de las tormentas solares",
+   "iz": "izobreteniya-02-09"
+  },
+  "И меняет окраску раньше, чем на Солнце грянет вспышка: бактерия знает о буре заранее.": {
+   "t": "Y cambia de color antes de que se produzca un destello en el sol: las bacterias saben de la tormenta con antelación.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Игра - наверху страницы, ниже - викторина и источники.": {
+   "t": "El juego está en la parte superior de la página, el cuestionario y las fuentes están abajo.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ионизатор \"Люстра Чижевского\"": {
+   "t": "El ionizador del \"Lustro de Chizhevsky\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ионизатор \"Люстра Чижевского\", 1997": {
+   "t": "El ionizador del \"Lustro de Chizhov\", 1997",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ионизатор \"Люстра Чижевского\", 1997, Музей Зеленограда - Госкаталог музейного фонда РФ": {
+   "t": "Ionizador \"Lustre de Chizhevsky\", 1997, Museo de Zelenograd — El catálogo estatal del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ионизатор \"Люстра Чижевского\", 1997.": {
+   "t": "El ionizador del \"Lustro de Chizhevsky\", 1997.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ионизатор \"Люстра Чижевского\", 1997. Хранит Музей Зеленограда.": {
+   "t": "El ionizador del \"Lustro de Chizhevsky\", 1997. Se encuentra en el Museo de Zelenograd.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Как Солнце сверили с эпидемиями": {
+   "t": "Como el Sol fue comparado con las epidemias",
+   "iz": "izobreteniya-02-09"
+  },
+  "Как назвал Чижевского мировой конгресс в Нью-Йорке?": {
+   "t": "¿Cómo llamó a la Asamblea Mundial de Chihuahua en Nueva York?",
+   "iz": "izobreteniya-02-09"
+  },
+  "Какие годы волн гриппа Чижевский назвал заранее в 1938 году?": {
+   "t": "¿Cuántos años de las olas de gripe Chizhevsky anunció por adelantado en 1938?",
+   "iz": "izobreteniya-02-09"
+  },
+  "Какой становится окраска микроба при вспышке на Солнце?": {
+   "t": "¿Cuál es el color de los microbios al brillar en el sol?",
+   "iz": "izobreteniya-02-09"
+  },
+  "КиберЛенинка, 2014": {
+   "t": "CyberLeninka, en el año 2014",
+   "iz": "izobreteniya-02-09"
+  },
+  "Книга · портрет Чижевского": {
+   "t": "El libro · el retrato de Chizhevsky",
+   "iz": "izobreteniya-02-09"
+  },
+  "Книга А. Л. Чижевского \"Земное эхо солнечных бурь\", 1976": {
+   "t": "El libro de A. L. Chizhevsky \"El eco terrestre de las tormentas solares\", 1976",
+   "iz": "izobreteniya-02-09"
+  },
+  "Конгресс выдвинул его на Нобелевскую - Чижевский отказался \"по этическим соображениям\"": {
+   "t": "El Congreso lo propuso para el Nobel — Chizhevsky rechazó \"por razones éticas\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. Колодный": {
+   "t": "L. Kolodny fue",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. Колодный, \"Леонардо да Винчи ХХ века\", \"Московский комсомолец\", 18.04.2012": {
+   "t": "L. Kolodny, \"Leonardo da Vinci del siglo XX\", \"El comsomoleco de Moscú\", 18.04.2012",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. Колодный, \"Леонардо да Винчи ХХ века\", \"Московский комсомолец\", 2012": {
+   "t": "L. Kolodny, \"Leonardo da Vinci del siglo XX\", \"El comsomoleco de Moscú\", 2012",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. П. Чурилов": {
+   "t": "L. P. Churilov y otros",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. П. Чурилов, \"Микроб и космос: Сергей Тимофеевич Вельховер\", 2014": {
+   "t": "L. P. Churilov, \"El microbio y el espacio: Sergei Timofeyevich Velhover\", 2014",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. П. Чурилов, \"Микроб и космос: Сергей Тимофеевич Вельховер\", 2014 - КиберЛенинка": {
+   "t": "L. P. Churilov, \"El microbio y el espacio: Sergei Timofeyevich Velhover\", 2014 — KyberLeninka",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. П. Чурилов.": {
+   "t": "L. P. Churilov, por ejemplo.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Л. П. Чурилов. \"Микроб и космос: Сергей Тимофеевич Вельховер\"": {
+   "t": "L. P. Churilov, por ejemplo. \"El microbio y el espacio: Sergei Timofeyevich Velhover\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Леонардо да Винчи XX века": {
+   "t": "Leonardo da Vinci en el siglo XX",
+   "iz": "izobreteniya-02-09"
+  },
+  "Леонардо под маской врага": {
+   "t": "Leonardo bajo la máscara del enemigo",
+   "iz": "izobreteniya-02-09"
+  },
+  "МАУ \"Снежинский городской музей\"": {
+   "t": "MAU \"Museo de la ciudad de Snezh\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Мемориальные доски А. Л. Чижевскому и Н. В. Тимофееву-Ресовскому, негатив, фото А. В. Попова": {
+   "t": "Las placas conmemorativas de A. L. Chizhevsky y N.Timofeev- Resovsky, el negativo, la foto de A. V.Popov",
+   "iz": "izobreteniya-02-09"
+  },
+  "Мемориальные доски А. Л. Чижевскому и Н. В. Тимофееву-Ресовскому, негатив, фото А. В. Попова, 2000.": {
+   "t": "Las placas conmemorativas de A. L. Chizhevsky y N.Timofeev- Resovsky, el negativo, la foto de A. V.Popov¿Cuál es el problema?",
+   "iz": "izobreteniya-02-09"
+  },
+  "Мемориальные доски А. Л. Чижевскому и Н. В. Тимофееву-Ресовскому, негатив, фото А. В. Попова, 2000. Хранит МАУ \"Снежинский городской музей\".": {
+   "t": "Las placas conmemorativas de A. L. Chizhevsky y N.Timofeev- Resovsky, el negativo, la foto de A. V.Popov¿Cuál es el problema? Almacenado por el MAU \"Museo de la ciudad de Nieves\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Микроб": {
+   "t": "El microbio",
+   "iz": "izobreteniya-02-09"
+  },
+  "Микроб знает заранее": {
+   "t": "El microbio sabe de antemano",
+   "iz": "izobreteniya-02-09"
+  },
+  "Микроб меняет окраску раньше, чем на Солнце грянет вспышка, - бактерия знает о буре заранее": {
+   "t": "Los microbios cambian de color antes de que se produzca un estallido en el sol, lo cual significa que las bacterias conocen la tormenta con antelación",
+   "iz": "izobreteniya-02-09"
+  },
+  "Мировой конгресс в Нью-Йорке в тысяча девятьсот тридцать девятом году назвал Чижевского \"Леонардо да Винчи двадцатого века\" и выдвинул на Нобелевскую премию - он отказался \"по этическим соображениям\".": {
+   "t": "El Congreso Mundial de Nueva York en el año mil novecientos treinta y nueve llamó a Chizhevsky \"Leonardo da Vinci del siglo veinte\" y lo propuso para el Premio Nobel — él rechazó \"por consideraciones éticas\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Мировой конгресс в Нью-Йорке в тысяча девятьсот тридцать девятом году назвал Чижевского \"Леонардо да Винчи двадцатого века\" и выдвинул на Нобелевскую премию - он отказался \"по этическим соображениям\". А \"Правда\" назвала его \"врагом под маской ученого\". Заключенный Чижевский остановил в лагере эпидемию тифа. Журнал ЦК КПСС из-за него напечатал первое в своей истории опровержение. А через сто лет проверка по двумстам странам подтвердила: Чижевский был прав. Игра - наверху страницы, ниже - викторина и источники. Спасибо, что были с нами.": {
+   "t": "El Congreso Mundial de Nueva York en el año mil novecientos treinta y nueve llamó a Chizhevsky \"Leonardo da Vinci del siglo veinte\" y lo propuso para el Premio Nobel — él rechazó \"por consideraciones éticas\". Y Pravda lo llamó \"el enemigo disfrazado de científico\". El prisionero Chizhevsky detuvo una epidemia de tifus en el campo. El periódico del Comité Central del PCUS publicó la primera refutación en su historia. Y cien años después, una investigación en 200 países confirmó que Chizhevsky tenía razón. El juego está en la parte superior de la página, el cuestionario y las fuentes están abajo. Gracias por estar con nosotros.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Мраморный серо-черный переплет книги, на корешке оборванная наклейка": {
+   "t": "Cuaderno de marmo gris y negro, pegatina rota en la base",
+   "iz": "izobreteniya-02-09"
+  },
+  "Музей-заповедник \"Родина В. И. Ленина\"": {
+   "t": "El museo-reserva \"La patria de V. I. Lenin\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Мы в зале Александра Чижевского.": {
+   "t": "Estamos en el salón de Alexander Chizhevsky.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Наблюдатель Солнца": {
+   "t": "El observador del Sol",
+   "iz": "izobreteniya-02-09"
+  },
+  "Но врачи могут переспорить светило: сыворотка тысяча восемьсот девяносто четвертого года разорвала связь дифтерии с Солнцем.": {
+   "t": "Pero los médicos pueden cuestionar la luz: el suero del año mil ochocientos noventa y cuatro rompió el vínculo de la difteria con el sol.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Нью-Йорк": {
+   "t": "La ciudad de Nueva York",
+   "iz": "izobreteniya-02-09"
+  },
+  "Нью-Йорк, 1939: мировой конгресс назвал Чижевского \"Леонардо да Винчи XX века\"": {
+   "t": "Nueva York, 1939: el congreso mundial llamó a Chizhevsky \"Leonardo da Vinci del siglo XX\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Нью-Йорк, 1939: мировой конгресс назвал Чижевского \"Леонардо да Винчи XX века\".": {
+   "t": "Nueva York, 1939: el congreso mundial llamó a Chizhevsky \"Leonardo da Vinci del siglo XX\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ньютоном XX века": {
+   "t": "Newton del siglo XX",
+   "iz": "izobreteniya-02-09"
+  },
+  "О солнечной активности": {
+   "t": "Sobre la actividad solar",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги А. Л. Чижевского \"Земное эхо солнечных бурь\"": {
+   "t": "La portada del libro de A. L. Chizhevsky \"El eco terrestre de las tormentas solares\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги А. Л. Чижевского \"Земное эхо солнечных бурь\", 1976.": {
+   "t": "La portada del libro de A. L. Chizhevsky \"El eco terrestre de las tormentas solares\", 1976.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги А. Л. Чижевского \"Земное эхо солнечных бурь\", 1976. Хранит Музей-заповедник \"Родина В. И. Ленина\".": {
+   "t": "La portada del libro de A. L. Chizhevsky \"El eco terrestre de las tormentas solares\", 1976. Conserva el Museo-reserva \"La patria de V. I. Lenin\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги А. Л. Чижевского \"Эпидемические катастрофы и периодическая деятельность Солнца\"": {
+   "t": "La portada del libro de A. L. Chizhevsky \"Las catástrofes epidémicas y la actividad periódica del Sol\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги А. Л. Чижевского \"Эпидемические катастрофы и периодическая деятельность Солнца\", Москва, 1930.": {
+   "t": "La portada del libro de A. L. Chizhevsky \"Las catástrofes epidémicas y la actividad periódica del Sol\", Moscú, 1930.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги А. Л. Чижевского \"Эпидемические катастрофы и периодическая деятельность Солнца\", Москва, 1930. Хранит Государственный музей истории космонавтики имени К. Э. Циолковского.": {
+   "t": "La portada del libro de A. L. Chizhevsky \"Las catástrofes epidémicas y la actividad periódica del Sol\", Moscú, 1930. Es conservado por el Museo Estatal de Historia de la Cosmonaútica en honor a K. E. Tsiolkovski.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги В. Н. Ягодинского \"Александр Леонидович Чижевский. 1897-1964\", 1987": {
+   "t": "La portada del libro de V. N. Yagodinskogo \"Alexander Leonidovich Chizhevsky. 1897-1964\", 1987",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги В. Н. Ягодинского \"Александр Леонидович Чижевский. 1897-1964\", издательство \"Наука\"": {
+   "t": "La portada del libro de V. N. Yagadinski \"Alexander Leonidovich Chizhevsky. 1897-1964\", la editorial \"Ciencia\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги В. Н. Ягодинского \"Александр Леонидович Чижевский. 1897-1964\", издательство \"Наука\", 1987.": {
+   "t": "La portada del libro de V. N. Yagodinskogo \"Alexander Leonidovich Chizhevsky. 1897-1964\", la editorial \"Ciencia\", en el año 1987.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка книги В. Н. Ягодинского \"Александр Леонидович Чижевский. 1897-1964\", издательство \"Наука\", 1987. Хранит Государственный музей истории космонавтики имени К. Э. Циолковского.": {
+   "t": "La portada del libro de V. N. Yagodinskogo \"Alexander Leonidovich Chizhevsky. 1897-1964\", la editorial \"Ciencia\", en el año 1987. Es conservado por el Museo Estatal de Historia de la Cosmonaútica en honor a K. E. Tsiolkovski.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Обложка сборника: солнце с лучами вокруг мозга, надпись Московского общества испытателей природы": {
+   "t": "La cubierta de la colección: el sol con rayos alrededor del cerebro, la inscripción de la sociedad moscovita de los experimentadores de la naturaleza",
+   "iz": "izobreteniya-02-09"
+  },
+  "Он родился двадцать шестого января по старому стилю - седьмого февраля тысяча восемьсот девяносто седьмого года.": {
+   "t": "Nació el veintiséis de enero del año mil ochocientos noventa y siete.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Он сверил циклы Солнца с летописями чумы и холеры и первым в мире связал солнечную активность с волнами эпидемий.": {
+   "t": "Comparó los ciclos solares con los registros de la peste y el cólera, y fue el primero en relacionar la actividad solar con las olas de epidemias.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ответы: 12; 1939-40 и 1946-47; Леонардо да Винчи XX века; 2414; красной.": {
+   "t": "Las respuestas: 12; 1939-40 y 1946-47; Leonardo da Vinci del siglo XX; 2414; el rojo.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Перебрал события истории за 2414 лет на пяти континентах": {
+   "t": "Recorrió 2414 años de historia en los cinco continentes",
+   "iz": "izobreteniya-02-09"
+  },
+  "Переплет экземпляра книги А. Л. Чижевского \"Физические факторы исторического процесса\"": {
+   "t": "Reverso de un ejemplar del libro de AL Chizhevsky \"Factores físicos del proceso histórico\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Переплет экземпляра книги А. Л. Чижевского \"Физические факторы исторического процесса\", 1924.": {
+   "t": "Reverso de un ejemplar del libro de AL Chizhevsky \"Factores físicos del proceso histórico\", 1924.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Переплет экземпляра книги А. Л. Чижевского \"Физические факторы исторического процесса\", 1924. Хранит ГБУК ГДМ.": {
+   "t": "Reverso de un ejemplar del libro de AL Chizhevsky \"Factores físicos del proceso histórico\", 1924. Está guardado por el GBUK de la GDM.",
+   "iz": "izobreteniya-02-09"
+  },
+  "По скольким странам проверили Чижевского через сто лет?": {
+   "t": "¿Cuántos países han examinado a Chizhevsky en cien años?",
+   "iz": "izobreteniya-02-09"
+  },
+  "Пожелтевшая бумажная обложка, крупно напечатано \"Эпидемические катастрофы и периодическая деятельность Солнца\", вверху английский заголовок": {
+   "t": "La cubierta de papel amarillento, en gran letra \"catástrofes epidémicas y la actividad periódica del Sol\", en la parte superior el título en inglés",
+   "iz": "izobreteniya-02-09"
+  },
+  "Попов Алексей Викторович": {
+   "t": "Popov Alejo Víctorovich",
+   "iz": "izobreteniya-02-09"
+  },
+  "При спокойном Солнце микроб синеет, при вспышке - краснеет": {
+   "t": "Cuando el sol está tranquilo, los microbios se vuelven azules",
+   "iz": "izobreteniya-02-09"
+  },
+  "При спокойном Солнце микроб синеет, при вспышке - краснеет.": {
+   "t": "Cuando el sol está tranquilo, los microbios se vuelven azules.",
+   "iz": "izobreteniya-02-09"
+  },
+  "При спокойном Солнце микроб синеет, при вспышке - краснеет. И меняет окраску раньше, чем на Солнце грянет вспышка: бактерия знает о буре заранее. В тысяча девятьсот тридцать восьмом году Чижевский заранее назвал годы волн гриппа: тридцать девятый - сороковой и сорок шестой - сорок седьмой. Но врачи могут переспорить светило: сыворотка тысяча восемьсот девяносто четвертого года разорвала связь дифтерии с Солнцем.": {
+   "t": "Cuando el sol está tranquilo, los microbios se vuelven azules. Y cambia de color antes de que se produzca un destello en el sol: las bacterias saben de la tormenta con antelación. En el año mil novecientos treinta y ocho, Chizhevsky predijo los años de las olas de gripe: treinta y nueve — cuarenta y seis — cuarenta y siete. Pero los médicos pueden cuestionar la luz: el suero del año mil ochocientos noventa y cuatro rompió el vínculo de la difteria con el sol.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Прогноз": {
+   "t": "Las previsiones",
+   "iz": "izobreteniya-02-09"
+  },
+  "Россия": {
+   "t": "Rusia también",
+   "iz": "izobreteniya-02-09"
+  },
+  "Рядом ставил летописи чумы, холеры и гриппа": {
+   "t": "Junto a los registros de la peste, el cólera y la gripe",
+   "iz": "izobreteniya-02-09"
+  },
+  "Сборник \"Солнце, электричество, жизнь\" - материалы чтений памяти профессора А. Л. Чижевского, Москва": {
+   "t": "La colección \"El sol, la electricidad, la vida\" — los materiales de las lecturas en memoria del profesor A. L. Chizhevsky, Moscú",
+   "iz": "izobreteniya-02-09"
+  },
+  "Сборник \"Солнце, электричество, жизнь\" - материалы чтений памяти профессора А. Л. Чижевского, Москва, 1969.": {
+   "t": "La colección \"El sol, la electricidad, la vida\" — materiales de lecturas en memoria del profesor A. L. Chizhevsky, Moscú, 1969.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Сборник \"Солнце, электричество, жизнь\" - материалы чтений памяти профессора А. Л. Чижевского, Москва, 1969. Хранит Дом-музей Марины Цветаевой.": {
+   "t": "La colección \"El sol, la electricidad, la vida\" — materiales de lecturas en memoria del profesor A. L. Chizhevsky, Moscú, 1969. Se encuentra en la Casa-Museo de Marina Tsvetaeva.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Серый блок питания с проводами и излучатель-\"метелка\" из металлических стержней": {
+   "t": "Unidad de alimentación gris con cables y un radiador \"escobilla\" de barras metálicas",
+   "iz": "izobreteniya-02-09"
+  },
+  "Сколько из 15 вспышек холеры легли на годы бурь на Солнце?": {
+   "t": "¿Cuántos de los 15 brotes de cólera estuvieron en años de tormentas en el Sol?",
+   "iz": "izobreteniya-02-09"
+  },
+  "Снежинск": {
+   "t": "- ¿ Qué ?",
+   "iz": "izobreteniya-02-09"
+  },
+  "Совпадения сводил в счет: 12 из 15 вспышек холеры легли на годы бурь": {
+   "t": "Las coincidencias se contabilizaron: 12 de los 15 brotes de cólera fueron en años de tormentas",
+   "iz": "izobreteniya-02-09"
+  },
+  "Солнечная активность и волны эпидемий": {
+   "t": "La actividad solar y las olas de epidemias",
+   "iz": "izobreteniya-02-09"
+  },
+  "Солнце и эпидемии, 1897 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "El sol y las epidemias, 1897 — Museo \"Lo que los rusos inventaron primero en el mundo\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Спокойное Солнце - синий цвет": {
+   "t": "El sol tranquilo es el color azul",
+   "iz": "izobreteniya-02-09"
+  },
+  "Статья о Чижевском - музей \"Обираловка\"": {
+   "t": "El artículo sobre el museo \"Obiralovka\" de Chizhevsk",
+   "iz": "izobreteniya-02-09"
+  },
+  "Статья о солнечной активности, \"Наука и жизнь\", 2001": {
+   "t": "Un artículo sobre la actividad solar, \"Ciencia y vida\", 2001",
+   "iz": "izobreteniya-02-09"
+  },
+  "Сыворотка 1894 года разорвала связь дифтерии с Солнцем: врачи переспорили светило": {
+   "t": "La sorótica de 1894 rompió la conexión de la difteria con el Sol: los médicos disputaron el luminoso",
+   "iz": "izobreteniya-02-09"
+  },
+  "Сывороткой против дифтерии начали лечить в 1894 году": {
+   "t": "La difteria fue tratada con suero en 1894",
+   "iz": "izobreteniya-02-09"
+  },
+  "Темно-синяя обложка книги с красным солнечным диском и названием \"Земное эхо солнечных бурь\"": {
+   "t": "Cubierta azul oscuro de un libro con un disco solar rojo y el título \"Echo terrestre de las tormentas solares\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ты прошел зал Солнца и эпидемий.": {
+   "t": "Has pasado por el Salón del Sol y las Epidemias.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Ульяновск": {
+   "t": "Ulyanovsk también",
+   "iz": "izobreteniya-02-09"
+  },
+  "Холера": {
+   "t": "El cólera",
+   "iz": "izobreteniya-02-09"
+  },
+  "Холера и бури на Солнце": {
+   "t": "El cólera y las tormentas en el sol",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранит ГБУК ГДМ.": {
+   "t": "Está guardado por el GBUK de la GDM.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранит Государственный музей истории космонавтики имени К. Э. Циолковского.": {
+   "t": "Es conservado por el Museo Estatal de Historia de la Cosmonaútica en honor a K. E. Tsiolkovski.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранит Дом-музей Марины Цветаевой.": {
+   "t": "Se encuentra en la Casa-Museo de Marina Tsvetaeva.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранит МАУ \"Снежинский городской музей\".": {
+   "t": "Almacenado por el MAU \"Museo de la ciudad de Nieves\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранит Музей Зеленограда.": {
+   "t": "Se encuentra en el Museo de Zelenograd.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранит Музей-заповедник \"Родина В. И. Ленина\".": {
+   "t": "Conserva el Museo-reserva \"La patria de V. I. Lenin\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: ГБУК ГДМ.": {
+   "t": "Se almacena en el GBUK GDM.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: ГБУК ГДМ. Госкаталог музейного фонда РФ": {
+   "t": "Se almacena en el GBUK GDM. El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: Государственный музей истории космонавтики имени К. Э. Циолковского. Госкаталог музейного фонда РФ": {
+   "t": "Se conserva en el Museo Estatal de Historia de la Cosmonautica. El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: Дом-музей Марины Цветаевой.": {
+   "t": "Se encuentra en la Casa-Museo de Marina Tsvetaeva.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: Дом-музей Марины Цветаевой. Госкаталог музейного фонда РФ": {
+   "t": "Se encuentra en la Casa-Museo de Marina Tsvetaeva. El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: МАУ \"Снежинский городской музей\".": {
+   "t": "Se conserva en el MAU \"Museo de la ciudad de Snezh\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: МАУ \"Снежинский городской музей\". Госкаталог музейного фонда РФ": {
+   "t": "Se conserva en el MAU \"Museo de la ciudad de Snezh\". El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: Музей Зеленограда.": {
+   "t": "Se conserva en el Museo de Zelenograd.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: Музей Зеленограда. Госкаталог музейного фонда РФ": {
+   "t": "Se conserva en el Museo de Zelenograd. El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: Музей-заповедник \"Родина В. И. Ленина\".": {
+   "t": "Se conserva en el Museo-reserva \"La patria de V. I. Lenin\".",
+   "iz": "izobreteniya-02-09"
+  },
+  "Хранится: Музей-заповедник \"Родина В. И. Ленина\". Госкаталог музейного фонда РФ": {
+   "t": "Se conserva en el Museo-reserva \"La patria de V. I. Lenin\". El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-09"
+  },
+  "Через сто лет проверка по 200 странам подтвердила: Чижевский был прав": {
+   "t": "Cien años más tarde, una inspección en 200 países confirmó que Chizhevsky tenía razón",
+   "iz": "izobreteniya-02-09"
+  },
+  "Через сто лет проверка по 200 странам подтвердила: Чижевский был прав.": {
+   "t": "Cien años después, una investigación en 200 países confirmó que Chizhevsky tenía razón.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Четыре остановки.": {
+   "t": "Hay cuatro paradas.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чижевский выписывал годы бурь на Солнце": {
+   "t": "Chizhevsky escribió los años de tormenta en el sol",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чижевский заранее назвал годы волн гриппа: 1939-40 и 1946-47": {
+   "t": "Chizhevsky nombró por adelantado los años de las olas de gripe: 1939-40 y 1946-47",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чижевский первым в мире связал солнечную активность с волнами эпидемий, сверив циклы Солнца с летописями чумы и холеры": {
+   "t": "Chizhevsky fue el primero en relacionar la actividad solar con las olas de epidemias, comparando los ciclos solares con los registros de plaga y cólera",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чижевский первым в мире связал солнечную активность с волнами эпидемий, сверив циклы Солнца с летописями чумы и холеры.": {
+   "t": "Chizhevsky fue el primero en el mundo en relacionar la actividad solar con las olas de epidemias, comparando los ciclos del Sol con los anales de la peste y el cólera.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чижевский родился 26 января (7 февраля) 1897 года.": {
+   "t": "Chizhevsky nació el 26 de enero (7 de febrero) de 1897.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Читатель \"Земного эха\"": {
+   "t": "El lector del \"Echo de la Tierra\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "Что сделано: Чижевский первым в мире связал солнечную активность с волнами эпидемий, сверив циклы Солнца с летописями чумы и холеры.": {
+   "t": "Lo que hizo: Chizhevsky fue el primero en relacionar la actividad solar con las olas de epidemias, comparando los ciclos solares con los registros de plaga y cólera.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Что сделать сейчас: выбери подпись и нажми на то, к чему она относится.": {
+   "t": "Lo que tienes que hacer ahora es elegir una firma y pulsar lo que corresponda.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чтобы поймать связь Солнца и болезней, Чижевский перебрал события истории за две тысячи четыреста четырнадцать лет на пяти континентах.": {
+   "t": "Para captar la conexión entre el Sol y las enfermedades, Chizhevsky recorrió dos mil cuatrocientos catorce años de historia en los cinco continentes.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чтобы поймать связь, он перебрал события истории за 2414 лет на пяти континентах": {
+   "t": "Para captar la conexión, recorrió 2414 años de historia en los cinco continentes",
+   "iz": "izobreteniya-02-09"
+  },
+  "Чтобы поймать связь, он перебрал события истории за 2414 лет на пяти континентах.": {
+   "t": "Para captar la conexión, recorrió 2414 años de historia en los cinco continentes.",
+   "iz": "izobreteniya-02-09"
+  },
+  "Эпидемия вдруг вспыхивает на корабле, который давно идет в открытом море": {
+   "t": "La epidemia surge de repente en un barco que lleva mucho tiempo en el mar abierto",
+   "iz": "izobreteniya-02-09"
+  },
+  "Эпидемия вдруг вспыхивает на корабле, который давно идет в открытом море.": {
+   "t": "La plaga se propaga en un barco que lleva mucho tiempo en alta mar.",
+   "iz": "izobreteniya-02-09"
+  },
+  "вспышек холеры на годы бурь": {
+   "t": "los brotes de cólera en años de tormentas",
+   "iz": "izobreteniya-02-09"
+  },
+  "за сто лет": {
+   "t": "por cien años",
+   "iz": "izobreteniya-02-09"
+  },
+  "зеленой": {
+   "t": "Es verde",
+   "iz": "izobreteniya-02-09"
+  },
+  "истории на пяти континентах перебрал Чижевский": {
+   "t": "las historias de los cinco continentes",
+   "iz": "izobreteniya-02-09"
+  },
+  "конгресс в Нью-Йорке": {
+   "t": "el congreso en Nueva York",
+   "iz": "izobreteniya-02-09"
+  },
+  "краснеет": {
+   "t": "se pone rojo",
+   "iz": "izobreteniya-02-09"
+  },
+  "красной": {
+   "t": "de color rojo",
+   "iz": "izobreteniya-02-09"
+  },
+  "лет истории перебрал": {
+   "t": "los años de la historia",
+   "iz": "izobreteniya-02-09"
+  },
+  "мировой конгресс назвал Чижевского \"Леонардо да Винчи XX века\"": {
+   "t": "El congreso mundial llamó a Chizhevsky el \"Leonardo da Vinci del siglo XX\"",
+   "iz": "izobreteniya-02-09"
+  },
+  "музей \"Обираловка\", статья о Чижевском": {
+   "t": "el museo \"Obiralovka\", un artículo sobre Chizhevsky",
+   "iz": "izobreteniya-02-09"
+  },
+  "проверка подтвердила: Чижевский был прав": {
+   "t": "La inspección confirmó que Chizhevsky tenía razón",
+   "iz": "izobreteniya-02-09"
+  },
+  "синей": {
+   "t": "de color azul",
+   "iz": "izobreteniya-02-09"
+  },
+  "стран в проверке": {
+   "t": "los países en la inspección",
+   "iz": "izobreteniya-02-09"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · ГБУК ГДМ · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (artículo 1274 del Código Civil de la Federación Rusa)",
+   "iz": "izobreteniya-02-09"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный музей истории космонавтики имени К. Э. Циолковского · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (art. 1274 del Código Civil de la Federación Rusa) · Museo Estatal de Historia de la Cosmonaútica en honor a K. E. Tsiolkovsky ·",
+   "iz": "izobreteniya-02-09"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Дом-музей Марины Цветаевой · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (art. 1274 del Código Civil de la Federación Rusa) · Casa-museo de Marina Tsvetaeva · Catálogo estatal",
+   "iz": "izobreteniya-02-09"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · МАУ \"Снежинский городской музей\" · Госкаталог": {
+   "t": "citación con fines científicos y educativos (art. 1274 del Código Civil de la Federación Rusa) · IAU \"Museo de la ciudad de Snezh\" ·",
+   "iz": "izobreteniya-02-09"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей Зеленограда · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (art. 1274 del Código Civil de la Federación Rusa) · Museo de Zelenograd · El catálogo estatal",
+   "iz": "izobreteniya-02-09"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей-заповедник \"Родина В. И. Ленина\" · Госкаталог": {
+   "t": "citación con fines científicos y educativos (art. 1274 del Código Civil de la Federación Rusa) · Museo-reserva \"La patria de V. I. Lenin\" ·",
+   "iz": "izobreteniya-02-09"
+  },
+  "через сто лет": {
+   "t": "en cien años",
+   "iz": "izobreteniya-02-09"
+  },
+  "🎮 Микроб и Солнце": {
+   "t": "El microbio y el sol",
+   "iz": "izobreteniya-02-09"
+  }
+ }
+}

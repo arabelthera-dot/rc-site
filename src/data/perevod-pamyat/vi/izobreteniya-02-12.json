@@ -1,0 +1,909 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Вклад русских ученых и моряков в изучение морей и океанов\", Морская библиотека": {
+   "t": "\"Sự đóng góp của các nhà khoa học và thủy thủ Nga trong việc nghiên cứu biển và đại dương\", Thư viện hàng hải",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Каспийский вестник\"": {
+   "t": "\"Caspian Herald\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Коммерсантъ\", 03.11.2023, обзор печати РАН": {
+   "t": "\"Kommersant\", 03.11.2023, tổng quan báo chí RAS",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Ленц Эмилий Христианович\"": {
+   "t": "\"Lenz Emili Hristianovich\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Ленц на Эльбрусе\"": {
+   "t": "\"Lens trên Elbrus\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Ленц на Эльбрусе\", Mountain.RU, 2015": {
+   "t": "\"Lens trên Elbrus\", Mountain.RU, 2015",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Люди русской науки\", 1948": {
+   "t": "\"Người của khoa học Nga\", 1948",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Открытая физика\"": {
+   "t": "\"Vật lý mở\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Открытая физика\", § 1.20 \"Электромагнитная индукция\"": {
+   "t": "\"Vật lý mở\", § 1.20 \"Sự cảm ứng điện từ\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\"": {
+   "t": "\"Bức chân dung của nhà vật lý E.H. Lenz\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\", Нижегородский государственный художественный музей - Госкаталог музейного фонда РФ": {
+   "t": "\"Bức chân dung của nhà vật lý E. H. Lenz\", Bảo tàng nghệ thuật nhà nước Nizhny Novgorod — Thư mục quốc gia của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\", офорт И. К. Эйзенгардта, 1866": {
+   "t": "\"Bức chân dung của nhà vật lý E. H. Lenz\", khắc bởi I. K. Eisengardt, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\", офорт, 1866.": {
+   "t": "\"Bức chân dung của nhà vật lý E. H. Lenz\", khắc, 1866.",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Физик в океане\"": {
+   "t": "\"Khoa học đại dương\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Физик в океане\", \"Коммерсантъ\", 03.11.2023, обзор печати РАН": {
+   "t": "\"Vật lý học trong đại dương\", \"Kommersant\", 03.11.2023, tổng quan báo chí của RAS",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Фотокопия плана лагеря экспедиции на Эльбрус, 1829 г.\", Ставропольский музей-заповедник - Госкаталог музейного фонда РФ": {
+   "t": "\"Hình ảnh bản sao của kế hoạch trại thám hiểm trên Elbrus, năm 1829\", Bảo tàng bảo tồn Stavropol — Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Шлюп \"Предприятие\" О. Е. Коцебу. 1823 г.\", Музей Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "Bảo tàng Đại dương thế giới — Thư mục quốc gia của Quỹ bảo tàng Liên bang Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Электродвигатель Якоби, 1834 г.\", Центральный музей связи имени А. С. Попова - Госкаталог музейного фонда РФ": {
+   "t": "\"Động cơ điện của Jacobi, năm 1834\", Bảo tàng liên lạc trung ương tên là A. S. Popov — Thư mục quốc gia của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Эмилий Христианович Ленц\", RusCable.Ru": {
+   "t": "\"Emily Lenz\", RusCable.Ru",
+   "iz": "izobreteniya-02-12"
+  },
+  "12 февраля - день рождения Эмилия Христиановича Ленца (1804); правило Ленца он доложил в Академии наук 29 ноября 1833 года.": {
+   "t": "Ngày 12 tháng 2 là ngày sinh của Emilia Kristianovich Lenz (1804); quy tắc của Lenz ông đã trình bày tại Viện Hàn lâm Khoa học vào ngày 29 tháng 11 năm 1833.",
+   "iz": "izobreteniya-02-12"
+  },
+  "12 февраля 1804 года родился Ленц; правило он доложил 29 ноября 1833 года.": {
+   "t": "Lenz sinh ngày 12 tháng 2 năm 1804; ông đã đưa ra quy tắc vào ngày 29 tháng 11 năm 1833.",
+   "iz": "izobreteniya-02-12"
+  },
+  "12 февраля · Закон Ленца": {
+   "t": "12 tháng 2 · Luật Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "1829 г.": {
+   "t": "1829",
+   "iz": "izobreteniya-02-12"
+  },
+  "1833 · Санкт-Петербург, Академия наук": {
+   "t": "1833 · St. Petersburg, Viện Hàn lâm Khoa học",
+   "iz": "izobreteniya-02-12"
+  },
+  "1950-1960-е": {
+   "t": "Những năm 1950-1960",
+   "iz": "izobreteniya-02-12"
+  },
+  "1950-1960-е гг.": {
+   "t": "Những năm 1950-1960.",
+   "iz": "izobreteniya-02-12"
+  },
+  "1980-е гг.": {
+   "t": "Những năm 1980",
+   "iz": "izobreteniya-02-12"
+  },
+  "30,5 м": {
+   "t": "30,5 mét",
+   "iz": "izobreteniya-02-12"
+  },
+  "30,5 метра": {
+   "t": "30,5 mét",
+   "iz": "izobreteniya-02-12"
+  },
+  "А потом показал: если крутить вал двигателя Якоби, двигатель сам дает ток.": {
+   "t": "Và sau đó tôi cho họ thấy nếu bạn xoay trục động cơ Jacobi, động cơ sẽ tự tạo ra dòng điện.",
+   "iz": "izobreteniya-02-12"
+  },
+  "А. Меньшиков.": {
+   "t": "A. Menshikov.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Адмирал Макаров потом написал: наблюдения Ленца в океане первые и по времени, и по качеству.": {
+   "t": "Đô đốc Makarov sau đó đã viết: quan sát của Lenz trên đại dương là đầu tiên về cả thời gian và chất lượng.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Адмирал Макаров: наблюдения Ленца в океане первые и по времени, и по качеству": {
+   "t": "Đô đốc Makarov: quan sát của Lenz trên đại dương đầu tiên cả về thời gian và chất lượng",
+   "iz": "izobreteniya-02-12"
+  },
+  "Адмирал С. О. Макаров": {
+   "t": "Đô đốc S.O. Makarov",
+   "iz": "izobreteniya-02-12"
+  },
+  "Академия наук": {
+   "t": "Học viện Khoa học",
+   "iz": "izobreteniya-02-12"
+  },
+  "Акварель: Б. М. Стародубцев, Е. В. Войшвилло. Хранится: Музей Мирового океана (ММО 1": {
+   "t": "B. M. Starodubtsev, E. Được lưu trữ tại: Bảo tàng Đại dương thế giới (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Б. М. Стародубцев, Е. В. Войшвилло. \"Шлюп \"Предприятие\" О. Е. Коцебу. 1823 г.\"": {
+   "t": "B. M. Starodubtsev, E. \"Tổ chức\" của O. E. Kocebu, 1823\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Б. М. Стародубцев, Е. В. Войшвилло. \"Шлюп \"Предприятие\" О. Е. Коцебу. 1823 г.\", акварель, 1986. Хранит Музей Мирового океана, Калининград.": {
+   "t": "B. M. Starodubtsev, E. \"Shlyup\" Doanh nghiệp \"O. E. Kocebu. 1823 năm\", màu sơn, 1986. Bảo tàng Đại dương Thế giới, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Барометром Ленц выяснил: Каспий на 30,5 метра ниже Черного моря": {
+   "t": "Với máy đo nhiệt độ, Lenz đã tìm ra rằng Caspian thấp hơn 30,5 mét so với Biển Đen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Барометром Ленц выяснил: Каспий на 30,5 метра ниже Черного моря.": {
+   "t": "Với máy đo khí áp, Lenz đã tìm ra: Caspian thấp hơn 30,5 mét so với Biển Đen.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр гидрологический": {
+   "t": "Máy đo nước thủy văn",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр гидрологический, ГДР, 1980-е.": {
+   "t": "Máy đo nước thủy lực, Đức, những năm 1980.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр гидрологический, ГДР, 1980-е. Хранит Музей Мирового океана, Калининград.": {
+   "t": "Máy đo nước thủy lực, Đức, những năm 1980. Bảo tàng Đại dương Thế giới, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр морской БМ-48": {
+   "t": "Máy đo nước biển BM-48",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр морской БМ-48, 1950-1960-е.": {
+   "t": "Máy đo nước biển BM-48, 1950-1960.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр морской БМ-48, 1950-1960-е. Хранит Музей Мирового океана, Калининград.": {
+   "t": "Máy đo nước biển BM-48, 1950-1960. Bảo tàng Đại dương Thế giới, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометры и океанографические приборы": {
+   "t": "Máy đo nước và thiết bị đại dương học",
+   "iz": "izobreteniya-02-12"
+  },
+  "Белый металлический цилиндр с затворами на обоих концах и рычагами": {
+   "t": "Một xi lanh kim loại màu trắng với hai đầu đóng cửa và đòn bẩy",
+   "iz": "izobreteniya-02-12"
+  },
+  "В 1838 году Ленц заморозил воду электрическим током": {
+   "t": "Năm 1838, Lenz đã đóng băng nước bằng điện",
+   "iz": "izobreteniya-02-12"
+  },
+  "В 1838 году Ленц заморозил воду электрическим током.": {
+   "t": "Năm 1838, Lenz đã đóng băng nước bằng điện.",
+   "iz": "izobreteniya-02-12"
+  },
+  "В тропиках на глубине километра Ленц намерил +2,2° - рекордный холод того времени": {
+   "t": "Ở vùng nhiệt đới ở độ sâu một cây số, Lenz đã tìm thấy +2,2 ° — mức lạnh kỷ lục của thời điểm đó",
+   "iz": "izobreteniya-02-12"
+  },
+  "В тропиках на глубине километра Ленц намерил +2,2° - рекордный холод того времени.": {
+   "t": "Ở vùng nhiệt đới ở độ sâu một cây số, Lenz đã tìm thấy +2,2 ° — mức lạnh kỷ lục của thời điểm đó.",
+   "iz": "izobreteniya-02-12"
+  },
+  "В тропиках на глубине километра он намерил плюс два и две десятых градуса - рекордный холод того времени.": {
+   "t": "Ở vùng nhiệt đới, ở độ sâu một kilômét, ông đã tìm thấy âm 2 và hai phần mười độ C — mức lạnh kỷ lục của thời điểm đó.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Вместе с Якоби Ленц первым в мире научился рассчитывать электромагниты для машин.": {
+   "t": "Cùng với Jacobi Lenz, ông là người đầu tiên trên thế giới học cách tính toán nam châm điện cho máy móc.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Все считали индукционный ток особым - Ленц один опытом доказал, что он обычный": {
+   "t": "Mọi người đều cho rằng dòng điện cảm ứng là đặc biệt — Lenz đã chứng minh bằng một thí nghiệm rằng nó là bình thường",
+   "iz": "izobreteniya-02-12"
+  },
+  "Высоту и глубину суши мерят давлением воздуха": {
+   "t": "Độ cao và độ sâu của đất liền được đo bằng áp suất không khí",
+   "iz": "izobreteniya-02-12"
+  },
+  "ГДР": {
+   "t": "GDR",
+   "iz": "izobreteniya-02-12"
+  },
+  "ГКП-167064": {
+   "t": "GCP-167064",
+   "iz": "izobreteniya-02-12"
+  },
+  "Где граница: закон нагрева током носит два имени - Ленц нашел его сам, без Джоуля.": {
+   "t": "Ở đâu là ranh giới: định luật sưởi ấm điện có hai tên — Lenz đã tự mình tìm ra nó, không cần Joel.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Голос ведет по залу Эмилия Ленца: от правила 1833 года через двигатель Якоби к первому в мире взгляду в глубину океана.": {
+   "t": "Giới thiệu về Emile Lenz: từ quy tắc năm 1833 đến động cơ Jacobie và cái nhìn đầu tiên của thế giới vào đại dương sâu.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Госкаталог музейного фонда РФ: портрет Ленца и предметы к фактам дня": {
+   "t": "Thư mục nhà nước của quỹ bảo tàng Nga: chân dung của Lenz và các vật phẩm cho sự kiện ngày hôm nay",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гр-94": {
+   "t": "Đ-94",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравированный погрудный портрет немолодого мужчины в очках, сюртуке и шейном платке, под портретом - подпись-автограф": {
+   "t": "Bức chân dung khắc trên ngực của một người đàn ông già đeo kính, áo choàng và khăn quấn cổ, bên dưới bức chân dung — chữ ký tự động",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравюра · портрет Ленца, 1866": {
+   "t": "Bản khắc · chân dung của Lenz, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравюра машины: на деревянной раме вал с катушками-электромагнитами и диском, внизу - батарея пластин": {
+   "t": "Hình khắc của máy: trên khung gỗ có trục với cuộn dây điện và đĩa, bên dưới là pin tấm",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравюра: И. К. Эйзенгардт. Хранится: Нижегородский государственный художественный музей (НГХМ КП-6790, инв. № НГХМ-Гр-347). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Viết bởi I. K. Eisengaardt. Bảo tàng nghệ thuật nhà nước Nizhny Novgorod (NGHM KP-6790, inv. No NGHM-Gr-347). Thư ký nhà nước của Quỹ bảo tàng Nga, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Двигатель дает ток": {
+   "t": "Động cơ tạo ra dòng điện",
+   "iz": "izobreteniya-02-12"
+  },
+  "Для викторины нужен JavaScript. Ответы: на 14 лет; на 30,5 метра; заморозил воду; редактор главного физического журнала; +2,2°.": {
+   "t": "Câu đố này cần JavaScript. Câu trả lời: 14 năm; 30,5 mét; đóng băng nước; biên tập viên của tạp chí vật lý chính; +2,2°.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Его лебедку и батометр мир потом знал под чужими именами - Томсона и Нансена": {
+   "t": "Cánh quạt và đồng hồ đo nước của ông đã được thế giới biết đến với những cái tên khác — Thomson và Nansen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Еще 5 - про ток и океан": {
+   "t": "5 điểm nữa là về dòng chảy và đại dương",
+   "iz": "izobreteniya-02-12"
+  },
+  "Желтый пробоотборник: прозрачная труба с металлическими крышками и рычагами": {
+   "t": "Máy lấy mẫu màu vàng: ống trong suốt với nắp kim loại và đòn bẩy",
+   "iz": "izobreteniya-02-12"
+  },
+  "Закон Ленца": {
+   "t": "Định luật Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "Закон Ленца, 1833 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Luật Lenz, 1833 — Bảo tàng \"Những gì người Nga phát minh ra đầu tiên trên thế giới\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Закон нагрева током Ленц нашел сам, без Джоуля, - и измерил точнее него": {
+   "t": "Lenz đã tự phát hiện ra nguyên lý nhiệt điện mà không có Joel, và đo chính xác hơn ông",
+   "iz": "izobreteniya-02-12"
+  },
+  "Здравствуйте. Мы в зале Эмилия Ленца. Двенадцатого февраля тысяча восемьсот четвертого года родился физик, который первым в мире записал формулой, что природа сопротивляется вмешательству. Двадцать девятого ноября тысяча восемьсот тридцать третьего года он доложил в Петербургской академии наук: индукционный ток всегда направлен так, чтобы мешать своей причине. Это случилось за четырнадцать лет до закона сохранения энергии.": {
+   "t": "Xin chào. Chúng ta đang ở phòng Emilia Lenz. Vào ngày 12 tháng 2 năm 1884, một nhà vật lý sinh ra, người đầu tiên trên thế giới ghi lại công thức rằng thiên nhiên chống lại sự can thiệp. Vào ngày 29 tháng 11 năm 1833, ông đã trình bày tại Viện Hàn lâm Khoa học St. Petersburg: dòng điện cảm ứng luôn được định hướng để cản trở nguyên nhân của nó. Chuyện này xảy ra 14 năm trước luật bảo tồn năng lượng.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Знаток правила Ленца": {
+   "t": "Người biết luật Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт.": {
+   "t": "I. K. Eisengaardt.",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт. \"Портрет физика Э. Х. Ленца\"": {
+   "t": "I. K. Eisengaardt. \"Bức chân dung của nhà vật lý E.H. Lenz\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт. \"Портрет физика Э. Х. Ленца\", офорт, 1866. Хранит Нижегородский государственный художественный музей, Нижний Новгород.": {
+   "t": "I. K. Eisengaardt. \"Bức chân dung của nhà vật lý E. H. Lenz\", khắc, 1866. Bảo tàng nghệ thuật nhà nước Nizhny Novgorod, Nizhny Novgorod.",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт. Портрет физика Э. Х. Ленца, 1866": {
+   "t": "I. K. Eisengaardt. Bức chân dung của nhà vật lý E. H. Lenz, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша": {
+   "t": "I. Pasha",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша, \"Ленц на Эльбрусе\"": {
+   "t": "I. Pasha, \"Lens trên Elbrus\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша.": {
+   "t": "Y. Pasha.",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша. \"Ленц на Эльбрусе\"": {
+   "t": "Y. Pasha. \"Lens trên Elbrus\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Индукционный ток всегда мешает тому, что его вызвало": {
+   "t": "Điện cảm ứng luôn cản trở thứ gây ra nó",
+   "iz": "izobreteniya-02-12"
+  },
+  "Как физик из океана открыл правило тока": {
+   "t": "Làm thế nào một nhà vật lý đại dương đã khám phá ra quy tắc dòng điện",
+   "iz": "izobreteniya-02-12"
+  },
+  "Каспий ниже Черного моря": {
+   "t": "Caspian dưới Biển Đen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Кто не сразу решился напечатать опыты Ленца?": {
+   "t": "Ai dám không đăng những bài viết của Lenz ngay lập tức?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Куда течет глубинная вода океана?": {
+   "t": "Nước đáy đại dương chảy về đâu?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц Эмилий Христианович, Русский биографический словарь, т. 10": {
+   "t": "Lenz, Emiliy Kristianovich, Từ điển tiểu sử tiếng Nga, tập 10",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц доказал: крутишь вал двигателя Якоби - и он сам дает ток": {
+   "t": "Lenz đã chứng minh: bạn xoay trục động cơ Jacobi — và nó tự tạo ra dòng điện",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц доказал: крутишь вал двигателя Якоби - и он сам дает ток.": {
+   "t": "Lenz đã chứng minh: bạn xoay trục động cơ Jacobi — và nó tự tạo ra dòng điện.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц и Якоби первыми в мире научились рассчитывать электромагниты для машин": {
+   "t": "Lenz và Jacobi là những người đầu tiên trên thế giới học cách tính toán nam châm điện cho xe hơi",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц один опытом доказал, что он обычный.": {
+   "t": "Lenz đã chứng minh bằng một kinh nghiệm rằng anh ta bình thường.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире заглянул в глубины океана - отсюда началась океанография": {
+   "t": "Lenz là người đầu tiên trên thế giới nhìn sâu vào đại dương — đây là nơi bắt đầu của hải lý học",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире заглянул в глубины океана - отсюда началась океанография.": {
+   "t": "Lenz là người đầu tiên trên thế giới nhìn sâu vào đáy đại dương, và từ đó bắt đầu ngành nghiên cứu đại dương học.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире записал формулой, что природа сопротивляется вмешательству, - на его правиле стоит каждый электродвигатель": {
+   "t": "Lenz là người đầu tiên viết ra một công thức cho rằng thiên nhiên chống lại sự can thiệp, và luật của ông là tất cả các động cơ điện",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире понял: глубинная вода течет от полюсов к экватору": {
+   "t": "Lenz là người đầu tiên nhận ra rằng nước ngầm chảy từ cực đến xích đạo",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире понял: глубинная вода течет от полюсов к экватору.": {
+   "t": "Lenz là người đầu tiên nhận ra rằng nước ngầm chảy từ cực đến xích đạo.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц предсказал теплую воду в глубине Ледовитого океана за 60 лет до Нансена": {
+   "t": "Lenz đã dự đoán nước ấm ở đáy đại dương 60 năm trước Nansen",
+   "iz": "izobreteniya-02-12"
+  },
+  "ММО 1": {
+   "t": "MMO 1",
+   "iz": "izobreteniya-02-12"
+  },
+  "Магнит двигают к катушке - в катушке рождается ток": {
+   "t": "Nam châm được di chuyển đến cuộn dây — dòng điện được tạo ra trong cuộn dây",
+   "iz": "izobreteniya-02-12"
+  },
+  "Машину, что крутится от тока, можно крутить руками": {
+   "t": "Một chiếc xe chạy bằng điện có thể được điều khiển bằng tay",
+   "iz": "izobreteniya-02-12"
+  },
+  "Морская библиотека": {
+   "t": "Thư viện biển",
+   "iz": "izobreteniya-02-12"
+  },
+  "Музей истории города Микунь": {
+   "t": "Bảo tàng lịch sử thành phố Mikun",
+   "iz": "izobreteniya-02-12"
+  },
+  "НГХМ-Гр-347": {
+   "t": "NGHM-Gr-347",
+   "iz": "izobreteniya-02-12"
+  },
+  "На его правиле стоит каждый электродвигатель.": {
+   "t": "Tất cả các động cơ điện đều dựa vào nó.",
+   "iz": "izobreteniya-02-12"
+  },
+  "На сколько лет правило Ленца опередило закон сохранения энергии?": {
+   "t": "Quy tắc Lenz đi trước định luật duy trì năng lượng bằng bao nhiêu năm?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Наблюдения Ленца не только первые в хронологическом отношении, но первые и в качественном, и я ставлю их выше своих наблюдений и выше наблюдений \"Челленджера\"": {
+   "t": "Những quan sát của Lenz không chỉ là lần đầu tiên theo thời gian, mà còn là lần đầu tiên về chất lượng, và tôi đặt chúng lên trên những quan sát của mình và trên những quan sát của Challenger",
+   "iz": "izobreteniya-02-12"
+  },
+  "Насколько Каспий ниже Черного моря по барометру Ленца?": {
+   "t": "Caspian thấp hơn Biển Đen bằng bao nhiêu trên thước đo Lenz?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Но физик Ленц начинал в океане.": {
+   "t": "Nhưng nhà vật lý Lenz bắt đầu từ đại dương.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Но физик Ленц начинал в океане. Он первым в мире заглянул в его глубины, и отсюда началась океанография. В тропиках на глубине километра он намерил плюс два и две десятых градуса - рекордный холод того времени. Адмирал Макаров потом написал: наблюдения Ленца в океане первые и по времени, и по качеству.": {
+   "t": "Nhưng nhà vật lý Lenz bắt đầu từ đại dương. Ông là người đầu tiên trên thế giới nhìn sâu vào nó, và từ đó bắt đầu đại dương học. Ở vùng nhiệt đới, ở độ sâu một kilômét, ông đã tìm thấy âm 2 và hai phần mười độ C — mức lạnh kỷ lục của thời điểm đó. Đô đốc Makarov sau đó đã viết: quan sát của Lenz trên đại dương là đầu tiên về cả thời gian và chất lượng.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Он первым в мире заглянул в его глубины, и отсюда началась океанография.": {
+   "t": "Ông là người đầu tiên trên thế giới nhìn sâu vào nó, và từ đó bắt đầu đại dương học.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ответы: на 14 лет; на 30,5 метра; заморозил воду; редактор главного физического журнала; +2,2°.": {
+   "t": "Câu trả lời: 14 năm; 30,5 mét; đóng băng nước; biên tập viên của tạp chí vật lý chính; +2,2°.",
+   "iz": "izobreteniya-02-12"
+  },
+  "П. Бухарицин": {
+   "t": "P. Bukharitsyn",
+   "iz": "izobreteniya-02-12"
+  },
+  "П. Бухарицин, \"К началу 2030-х годов уровень Каспия вновь будет на подъеме\", \"Каспийский вестник\"": {
+   "t": "P. Bukharitsyn, \"Đến đầu những năm 2030, mực nước Caspian sẽ tăng trở lại\", \"Caspian Herald\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "П. Бухарицин, \"Каспийский вестник\"": {
+   "t": "P. Bukharitsyn, \"Caspian Herald\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "ПР-1029": {
+   "t": "PR-1029",
+   "iz": "izobreteniya-02-12"
+  },
+  "Плакат: Э. И. Расовский, худ.": {
+   "t": "Biểu tượng: E. I. Rasovsky, nghệ sĩ.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Плакат: Э. И. Расовский, худ. А. Меньшиков. Хранится: Микуньский филиал \"Музей истории города Микунь\" Усть-Вымского межпоселенческого музейного объединения (инв.": {
+   "t": "Biểu tượng: E. I. Rasovsky, nghệ sĩ. A. Menshikov. Được lưu trữ tại: Phòng bảo tàng lịch sử thành phố Mikun của Hiệp hội bảo tàng giữa các khu định cư Vimy (inv.",
+   "iz": "izobreteniya-02-12"
+  },
+  "План лагеря экспедиции на Эльбрус": {
+   "t": "Kế hoạch trại của chuyến thám hiểm Elbrus",
+   "iz": "izobreteniya-02-12"
+  },
+  "План лагеря экспедиции на Эльбрус, 1829.": {
+   "t": "Kế hoạch trại của chuyến thám hiểm Elbrus, 1829.",
+   "iz": "izobreteniya-02-12"
+  },
+  "План лагеря экспедиции на Эльбрус, 1829. Фотокопия из картографического фонда В. Г. Гниловского. Хранит Ставропольский музей-заповедник, Ставрополь.": {
+   "t": "Kế hoạch trại của chuyến thám hiểm Elbrus, 1829. Bản sao từ quỹ bản đồ của VG Gnilovsky. Bảo tàng bảo tồn Stavropol, Stavropol.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Портрет физика Э. Х. Ленца, 1866": {
+   "t": "Bức chân dung của nhà vật lý E. H. Lenz, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "Поэтому вал генератора под нагрузкой крутить тяжело - сила рук уходит в ток": {
+   "t": "Do đó, trục máy phát điện rất khó xoay khi bị áp lực — sức mạnh của bàn tay sẽ mất vào dòng điện",
+   "iz": "izobreteniya-02-12"
+  },
+  "Правило 1833 года": {
+   "t": "Quy tắc năm 1833",
+   "iz": "izobreteniya-02-12"
+  },
+  "Правило Ленца появилось в 1833-м - за 14 лет до закона сохранения энергии": {
+   "t": "Quy tắc Lenz xuất hiện vào năm 1833, 14 năm trước luật bảo tồn năng lượng",
+   "iz": "izobreteniya-02-12"
+  },
+  "Правило Ленца появилось в 1833-м - за 14 лет до закона сохранения энергии.": {
+   "t": "Quy tắc Lenz xuất hiện vào năm 1833, 14 năm trước luật bảo tồn năng lượng.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр гидрологический.": {
+   "t": "Chủ đề: máy đo nước.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр гидрологический. Хранится: Музей Мирового океана (ММО 1": {
+   "t": "Chủ đề: máy đo nước. Được lưu trữ tại: Bảo tàng Đại dương thế giới (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр морской БМ-48.": {
+   "t": "Chủ đề: Máy đo nước của tàu BM-48.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр морской БМ-48. Хранится: Музей Мирового океана (ММО 1": {
+   "t": "Chủ đề: Máy đo nước của tàu BM-48. Được lưu trữ tại: Bảo tàng Đại dương thế giới (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Расовский Э. И.": {
+   "t": "E. I. Rasovsky",
+   "iz": "izobreteniya-02-12"
+  },
+  "Редактор главного физического журнала не сразу решился напечатать опыты Ленца": {
+   "t": "Biên tập viên của tạp chí vật lý lớn nhất thế giới đã hoài nghi trước khi công bố những thí nghiệm của Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "Редактор главного физического журнала не сразу решился напечатать опыты Ленца.": {
+   "t": "Biên tập viên của một tạp chí vật lý hàng đầu không dám công bố những thí nghiệm của Lenz.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Русский биографический словарь": {
+   "t": "Từ điển tiểu sử tiếng Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "Русский биографический словарь, т. 10": {
+   "t": "Từ điển tiểu sử tiếng Nga, tập 10",
+   "iz": "izobreteniya-02-12"
+  },
+  "С 1 февраля 1837-го по просьбе Ленца в Баку мерят Каспий - отсюда счет всех измерений": {
+   "t": "Từ ngày 1 tháng 2 năm 1837, theo yêu cầu của Lenz, người ta đã đo đạc Caspian ở Baku — đó là lý do tại sao tất cả các phép đo đều được tính toán",
+   "iz": "izobreteniya-02-12"
+  },
+  "СГМЗ ОФ 22356/9": {
+   "t": "SGMZ OF 22356/9",
+   "iz": "izobreteniya-02-12"
+  },
+  "Сколько градусов Ленц намерил на глубине километра в тропиках?": {
+   "t": "Lenz tìm được bao nhiêu độ ở độ sâu 1 km trong vùng nhiệt đới?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ставропольский музей-заповедник": {
+   "t": "Bảo tàng bảo tồn Stavropol",
+   "iz": "izobreteniya-02-12"
+  },
+  "Старинный гравированный план: горные хребты, река и значки палаток лагеря": {
+   "t": "Kế hoạch khắc cổ xưa: dãy núi, sông và biểu tượng lều trại",
+   "iz": "izobreteniya-02-12"
+  },
+  "Стародубцев Б. М., Войшвилло Е. В.": {
+   "t": "Starodubtsev B. M., Voishvillo E.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Тогда все считали индукционный ток особым.": {
+   "t": "Lúc đó, mọi người đều nghĩ dòng điện cảm ứng là đặc biệt.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Тогда все считали индукционный ток особым. Ленц один опытом доказал, что он обычный. А потом показал: если крутить вал двигателя Якоби, двигатель сам дает ток. Вместе с Якоби Ленц первым в мире научился рассчитывать электромагниты для машин. На его правиле стоит каждый электродвигатель.": {
+   "t": "Lúc đó, mọi người đều nghĩ dòng điện cảm ứng là đặc biệt. Lenz đã chứng minh bằng một kinh nghiệm rằng anh ta bình thường. Và sau đó tôi cho họ thấy nếu bạn xoay trục động cơ Jacobi, động cơ sẽ tự tạo ra dòng điện. Cùng với Jacobi Lenz, ông là người đầu tiên trên thế giới học cách tính toán nam châm điện cho máy móc. Tất cả các động cơ điện đều dựa vào nó.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ток делает катушку магнитом, и этот магнит отталкивает пришедший": {
+   "t": "Dòng điện biến cuộn dây thành nam châm, và nam châm đẩy những gì đến từ đó ra",
+   "iz": "izobreteniya-02-12"
+  },
+  "Трехмачтовый парусник под всеми парусами идет по волнам, над ним чайки": {
+   "t": "Một chiếc thuyền buồm ba cột dưới tất cả các cánh buồm đi trên những con sóng, bên trên nó là những con cá heo",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ты прошел зал Эмилия Ленца.": {
+   "t": "Anh đã đi qua phòng Emilio Lenz.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Учебная таблица \"Закон Ленца - Джоуля\"": {
+   "t": "Bảng bài học \"Luật Lenz-Joel\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Учебная таблица \"Закон Ленца - Джоуля\", 1952.": {
+   "t": "Bảng bài học \"Luật Lenz — Joule\", 1952.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Учебная таблица: рисунки электрокамина, плиток, утюга, электросварщика и измерительных приборов с формулами": {
+   "t": "Bảng học tập: các bản vẽ của lò sưởi điện, gạch, thép, máy hàn điện và dụng cụ đo lường với công thức",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ученик Ленца": {
+   "t": "Học trò của Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "Физик в океане": {
+   "t": "Một nhà vật lý học trên đại dương",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фото с рисунка.": {
+   "t": "Bức ảnh từ bức tranh.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фото с рисунка. Хранится: Центральный музей связи имени А. С. Попова (ГКП-167064). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Bức ảnh từ bức tranh. Được lưu trữ tại: Bảo tàng Liên lạc Trung ương tên A. S. Popov (GKP-167064). Thư ký nhà nước của Quỹ bảo tàng Nga, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фотография с рисунка, 1970-е.": {
+   "t": "Bức ảnh từ bức tranh, những năm 1970.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фотокопия из картографического фонда В. Г. Гниловского.": {
+   "t": "Bản sao từ quỹ bản đồ của VG Gnilovsky.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фотокопия плана.": {
+   "t": "Bản sao kế hoạch.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фотокопия плана. Хранится: Ставропольский музей-заповедник (СГМЗ ОФ 22356/9). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Bản sao kế hoạch. Được lưu trữ: Bảo tàng bảo tồn Stavropol (SGMZ OF 22356/9). Thư ký nhà nước của Quỹ bảo tàng Nga, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Музей Мирового океана, Калининград.": {
+   "t": "Bảo tàng Đại dương Thế giới, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Музей истории города Микунь, Республика Коми.": {
+   "t": "Bảo tàng lịch sử thành phố Mikun, Cộng hòa Komi.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Нижегородский государственный художественный музей, Нижний Новгород.": {
+   "t": "Bảo tàng nghệ thuật nhà nước Nizhny Novgorod, Nizhny Novgorod.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Ставропольский музей-заповедник, Ставрополь.": {
+   "t": "Bảo tàng bảo tồn Stavropol, Stavropol.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Центральный музей связи имени А. С. Попова, Санкт-Петербург.": {
+   "t": "Bảo quản bảo tàng Trung tâm liên lạc tên A. S. Popov, Saint-Petersburg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Микуньский филиал \"Музей истории города Микунь\" Усть-Вымского межпоселенческого музейного объединения (инв.": {
+   "t": "Được lưu trữ tại: Phòng bảo tàng lịch sử thành phố Mikun của Hiệp hội bảo tàng giữa các khu định cư Vimy (inv.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Музей Мирового океана (ММО 1": {
+   "t": "Được lưu trữ tại: Bảo tàng Đại dương thế giới (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Ставропольский музей-заповедник (СГМЗ ОФ 22356/9).": {
+   "t": "Được lưu trữ: Bảo tàng bảo tồn Stavropol (SGMZ OF 22356/9).",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова (ГКП-167064).": {
+   "t": "Được lưu trữ tại: Bảo tàng Liên lạc Trung ương tên A. S. Popov (GKP-167064).",
+   "iz": "izobreteniya-02-12"
+  },
+  "Что Ленц сделал электрическим током в 1838 году?": {
+   "t": "Lenz đã làm gì với điện áp vào năm 1838?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Что сделано: правило Ленца 1833 года - первое в мире правило направления индукционного тока, за 14 лет до закона сохранения энергии.": {
+   "t": "Điều gì đã được thực hiện: quy tắc Lenz năm 1833 — quy tắc đầu tiên trên thế giới về hướng của dòng điện cảm ứng, 14 năm trước luật bảo tồn năng lượng.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Что сделать сейчас: выбери прибор и нажми на открытие, которое он помог сделать.": {
+   "t": "Bước tiếp theo là chọn một thiết bị và bấm vào khám phá mà nó đã giúp tạo ra.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Чтобы узнать воду на глубине, ее надо оттуда поднять": {
+   "t": "Để biết được độ sâu của nước, người ta phải nâng nó lên",
+   "iz": "izobreteniya-02-12"
+  },
+  "Штурман шлюпа \"Предприятие\"": {
+   "t": "Thuyền trưởng của Enterprise",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский, худ.": {
+   "t": "E. I. Rasovsky, nghệ sĩ.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский, худ. А. Меньшиков. Учебная таблица \"Закон Ленца - Джоуля\", 1952. Хранит Музей истории города Микунь, Республика Коми.": {
+   "t": "E. I. Rasovsky, nghệ sĩ. A. Menshikov. Bảng bài học \"Luật Lenz — Joule\", 1952. Bảo tàng lịch sử thành phố Mikun, Cộng hòa Komi.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский.": {
+   "t": "E. I. Rasovsky.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский. Учебная таблица \"Закон Ленца - Джоуля\"": {
+   "t": "E. I. Rasovsky. Bảng bài học \"Luật Lenz-Joel\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. Х. Ленц": {
+   "t": "E. H. Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. Х. Ленц, сборник \"Люди русской науки\", 1948": {
+   "t": "E. H. Lenz, tuyển tập \"Người của khoa học Nga\", 1948",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эйзенгардт И. К.": {
+   "t": "Eisengardt I. K.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Электродвигатель Якоби, 1834 (фотография с рисунка)": {
+   "t": "Động cơ điện Jacoby, 1834 (bức ảnh từ hình)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Электродвигатель Якоби, 1834.": {
+   "t": "Động cơ điện Jacoby, 1834.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Электродвигатель Якоби, 1834. Фотография с рисунка, 1970-е. Хранит Центральный музей связи имени А. С. Попова, Санкт-Петербург.": {
+   "t": "Động cơ điện Jacoby, 1834. Bức ảnh từ bức tranh, những năm 1970. Bảo quản bảo tàng Trung tâm liên lạc tên A. S. Popov, Saint-Petersburg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эмилий Ленц доложил в Петербургской академии наук правило: индукционный ток всегда направлен так, чтобы мешать своей причине.": {
+   "t": "Emilius Lenz đã trình bày tại Viện Hàn lâm Khoa học St. Petersburg một quy tắc: dòng điện cảm ứng luôn được hướng đến để cản trở nguyên nhân của nó.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эмилий Ленц записал правило, по которому индукционный ток всегда мешает своей причине, - за 14 лет до закона сохранения энергии.": {
+   "t": "Emil Lenz đã viết ra quy tắc rằng dòng điện cảm ứng luôn cản trở nguyên nhân của nó, 14 năm trước luật duy trì năng lượng.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эмилий Христианович Ленц, физик, академик Петербургской академии наук": {
+   "t": "Lenz, nhà vật lý, học giả của Viện Hàn lâm Khoa học Peterburg",
+   "iz": "izobreteniya-02-12"
+  },
+  "барометр на Эльбрусе": {
+   "t": "Máy đo nhiệt độ trên Elbrus",
+   "iz": "izobreteniya-02-12"
+  },
+  "батометр гидрологический, Музей Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "Máy đo nước thủy triết, Bảo tàng Đại dương thế giới — Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "батометр морской БМ-48, Музей Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "Máy đo nước biển BM-48, Bảo tàng Đại dương Thế giới — Thư mục quốc gia của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "зажег лампу": {
+   "t": "Đưa đèn lên",
+   "iz": "izobreteniya-02-12"
+  },
+  "заморозил воду": {
+   "t": "Tôi đã đóng băng nước",
+   "iz": "izobreteniya-02-12"
+  },
+  "инв. № Гр-94).": {
+   "t": "Thêm vào đó.",
+   "iz": "izobreteniya-02-12"
+  },
+  "инв. № Гр-94). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Thêm vào đó. Thư ký nhà nước của Quỹ bảo tàng Nga, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "инв. № ПР-1029). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Đơn vị này có tên là: Thư ký nhà nước của Quỹ bảo tàng Nga, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "как работает правило": {
+   "t": "Quy tắc làm việc như thế nào?",
+   "iz": "izobreteniya-02-12"
+  },
+  "книга \"\"Витязь\" и Тихий океан\"; приводит RusCable.Ru": {
+   "t": "cuốn sách \"Vityaz\" và Thái Bình Dương; trích dẫn từ RusCable.Ru",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 14 лет": {
+   "t": "14 năm",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 3 метра": {
+   "t": "3 mét",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 30,5 метра": {
+   "t": "30,5 mét",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 300 метров": {
+   "t": "300 mét",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 4 года": {
+   "t": "4 năm",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 40 лет": {
+   "t": "40 năm",
+   "iz": "izobreteniya-02-12"
+  },
+  "на глубине километра в тропиках": {
+   "t": "ở độ sâu một cây số ở vùng nhiệt đới",
+   "iz": "izobreteniya-02-12"
+  },
+  "на столько правило Ленца опередило закон сохранения энергии": {
+   "t": "luật Lenz đã vượt qua quy tắc duy trì năng lượng",
+   "iz": "izobreteniya-02-12"
+  },
+  "не сразу напечатал": {
+   "t": "Tôi không in ngay",
+   "iz": "izobreteniya-02-12"
+  },
+  "обзор печати РАН": {
+   "t": "Tổng quan về ấn phẩm của Viện Khoa học Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "общественное достояние (1829) · Ставропольский музей-заповедник · Госкаталог": {
+   "t": "phạm vi công cộng (1829) · Bảo tàng bảo tồn Stavropol",
+   "iz": "izobreteniya-02-12"
+  },
+  "общественное достояние (автор умер в 1896) · Нижегородский государственный художественный музей · Госкаталог": {
+   "t": "phạm vi công cộng (tác giả qua đời năm 1896) · Bảo tàng nghệ thuật nhà nước Nizhny Novgorod · Hồ sơ chính phủ",
+   "iz": "izobreteniya-02-12"
+  },
+  "около минуты": {
+   "t": "Khoảng 1 phút",
+   "iz": "izobreteniya-02-12"
+  },
+  "первые в мире измерения глубинной воды океана": {
+   "t": "Đây là lần đầu tiên thế giới đo được độ sâu của đại dương",
+   "iz": "izobreteniya-02-12"
+  },
+  "по просьбе Ленца начаты измерения уровня Каспия": {
+   "t": "Theo yêu cầu của Lenz, việc đo lường mực nước Caspian đã được bắt đầu",
+   "iz": "izobreteniya-02-12"
+  },
+  "правило Ленца доложено в Академии наук": {
+   "t": "Quy tắc của Lenz đã được trình bày tại Học viện Khoa học",
+   "iz": "izobreteniya-02-12"
+  },
+  "правило доложено в Академии наук": {
+   "t": "quy tắc đã được trình bày tại Học viện Khoa học",
+   "iz": "izobreteniya-02-12"
+  },
+  "раньше закона сохранения энергии": {
+   "t": "trước định luật bảo tồn năng lượng",
+   "iz": "izobreteniya-02-12"
+  },
+  "расплавил стекло": {
+   "t": "Anh ta đã làm tan thủy tinh",
+   "iz": "izobreteniya-02-12"
+  },
+  "редактор главного физического журнала": {
+   "t": "biên tập viên tạp chí vật lý chính",
+   "iz": "izobreteniya-02-12"
+  },
+  "сборник \"Люди русской науки\", 1948": {
+   "t": "Bộ sưu tập \"Người của khoa học Nga\", 1948",
+   "iz": "izobreteniya-02-12"
+  },
+  "у подножия Эльбруса, на реке Малке": {
+   "t": "dưới chân Elbrus, trên sông Malke",
+   "iz": "izobreteniya-02-12"
+  },
+  "учебная таблица \"Закон Ленца - Джоуля\", Музей истории города Микунь - Госкаталог музейного фонда РФ": {
+   "t": "bảng bài học \"Luật của Lenz — Joule\", Bảo tàng lịch sử thành phố Mikun — Thư mục quốc gia của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-12"
+  },
+  "факты дня и цитата": {
+   "t": "thực tế ngày và trích dẫn",
+   "iz": "izobreteniya-02-12"
+  },
+  "царь": {
+   "t": "Hoàng đế",
+   "iz": "izobreteniya-02-12"
+  },
+  "цитирование (ст. 1274 ГК) · Музей Мирового океана · Госкаталог": {
+   "t": "trích dẫn (Điều 1274 của Bộ luật) · Bảo tàng Đại dương thế giới",
+   "iz": "izobreteniya-02-12"
+  },
+  "цитирование (ст. 1274 ГК) · Музей истории города Микунь · Госкаталог": {
+   "t": "trích dẫn (Điều 1274 của Bộ luật pháp) · Bảo tàng lịch sử thành phố Mikun",
+   "iz": "izobreteniya-02-12"
+  },
+  "цитирование (ст. 1274 ГК) · Центральный музей связи имени А. С. Попова · Госкаталог": {
+   "t": "trích dẫn (Điều 1274 của Bộ luật) · Bảo tàng liên lạc trung ương tên A.S. Popov · Thư viện nhà nước",
+   "iz": "izobreteniya-02-12"
+  },
+  "шлюп \"Предприятие\"": {
+   "t": "Tàu Enterprise",
+   "iz": "izobreteniya-02-12"
+  },
+  "🎮 Три прибора Ленца - три открытия": {
+   "t": "Ba thiết bị Lenz — ba khám phá",
+   "iz": "izobreteniya-02-12"
+  }
+ }
+}

@@ -1,0 +1,961 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Великий закон\", 1976": {
+   "t": "\"Babban Dokar\", 1976",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий\"": {
+   "t": "\"Gallius\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий\", \"Химия и жизнь\", 1970": {
+   "t": "\"Hallium\", \"Kimiya da Rayuwa\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий: история открытия\" - химфак МГУ": {
+   "t": "\"Gallium: Tarihin Bincike\" — MSU Hymn Factor",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Германий\" - история открытия": {
+   "t": "\"Germany\" — Tarihin Ƙaddamarwa",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Германий: история открытия\" - химфак МГУ": {
+   "t": "\"Germany: Tarihin Ganowa\" — Cibiyar Kimiyya ta MSU",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Коммерсантъ\", статья о технеции": {
+   "t": "\"Kommersant\", wata kasida game da fasaha",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева": {
+   "t": "\"Ƙananan ma'auni\" da aka tsara ta D. I. Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева, мастер Саллерон, 1874.": {
+   "t": "\"Ƙananan ma'auni\" da aka tsara ta D. I. Mendeleev, masanin Salleron, 1874.",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева, мастер Саллерон, 1874. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "\"Ƙananan ma'auni\" da aka tsara ta D. I. Mendeleev, masanin Salleron, 1874. Ana adana gidan kayan tarihin D. I. Mendeleev na SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Менделевий: история открытия\" - химфак МГУ": {
+   "t": "\"Mendelevius: Tarihin Ganowa\" — wani ɓangare na MSU",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Наука и жизнь\", статья о Менделееве и открытии закона": {
+   "t": "\"Kimiyya da Rayuwa\", labarin game da Mendeleev da kuma gano doka",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Популярная библиотека химических элементов\" - n-t.ru": {
+   "t": "\"Shahararren ɗakin karatu na abubuwa masu sinadarai\" — n-t.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Популярная библиотека химических элементов\", n-t.ru": {
+   "t": "\"Shahararren ɗakin karatu na abubuwa masu sinadarai\", n-t.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Скандий\" - история открытия": {
+   "t": "\"Scandium\" — Tarihin Ganowa",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Скандий: история открытия\" - химфак МГУ": {
+   "t": "\"Scandium: Tarihin Ganowa\" — Cibiyar Nazarin Kimiyya ta Moscow",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Химия и жизнь\", 1970": {
+   "t": "\"Kimiya da Rayuwa\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "10 февраля 1871 г.": {
+   "t": "10 ga Fabrairu, shekara ta 1871",
+   "iz": "izobreteniya-02-08"
+  },
+  "101-й": {
+   "t": "Na goma sha ɗaya",
+   "iz": "izobreteniya-02-08"
+  },
+  "1869 · Санкт-Петербург, университет": {
+   "t": "1869 · St. Petersburg, jami'ar",
+   "iz": "izobreteniya-02-08"
+  },
+  "1955-й, холодная война - а американцы назвали 101-й элемент в честь русского Менделеева": {
+   "t": "A shekara ta 1955, sa'ad da ake yaƙin sanyi, 'yan Amirka sun ba wa kashi na 101 suna Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "1969 г.": {
+   "t": "Shekara ta 1969",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 лет": {
+   "t": "Shekaru 8",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 февраля - день музея; таблицу Менделеев составил 17 февраля (1 марта) 1869 года.": {
+   "t": "Fabrairu 8 — ranar gidan kayan gargajiya; Mendeleev ya tsara jadawalin a ranar 17 ga Fabrairu (1 Maris) 1869.",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 февраля · Таблица Менделеева": {
+   "t": "8 ga Fabrairu · Jadawalin Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "XIX - нач.": {
+   "t": "XIX — farkon.",
+   "iz": "izobreteniya-02-08"
+  },
+  "XX в.": {
+   "t": "Ƙarshen karni na 20",
+   "iz": "izobreteniya-02-08"
+  },
+  "alhimik.ru, статья о галлии и предсказаниях Менделеева": {
+   "t": "alhimik.ru, Labari game da Galiya da hasashen Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "khimiya.narod.ru, статья \"Бериллий\"": {
+   "t": "khimiya.narod.ru, labarin \"Berillius\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", 1953": {
+   "t": "Ƙasidar \"Table of Mendeleev\", 1953",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета": {
+   "t": "Ƙasidar \"Table of Mendeleev\", wallafe-wallafen Jami'ar Leningrad",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета, 1953.": {
+   "t": "Ƙasidar \"Table of Mendeleev\", littafin wallafe-wallafen Jami'ar Leningrad, 1953.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета, 1953. Хранит Музей-заповедник Д. И. Менделеева и А. А. Блока.": {
+   "t": "Ƙasidar \"Table of Mendeleev\", littafin wallafe-wallafen Jami'ar Leningrad, 1953. Yana adana gidan kayan gargajiya na D. I. Mendeleev da A.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал": {
+   "t": "Bunsen, wanda ya ƙera na'urar da ake kira spectroscope, ya kwatanta wannan teburin da takardar ma'auni",
+   "iz": "izobreteniya-02-08"
+  },
+  "Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал.": {
+   "t": "Bunsen, wanda ya ƙera na'urar da ake kira spectroscope, ya kwatanta wannan teburin da \"takardar musayar hannayen jari\" kuma na'urarsa ta tabbatar da hakan.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5.": {
+   "t": "Dukan sunadarai sun rubuta nauyin beryllium na 13.5.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5. Менделеев зачеркнул и поставил 9 - и мир исправился": {
+   "t": "Dukan sunadarai sun rubuta nauyin beryllium na 13.5. Mendeleev ya soke kuma ya sanya 9 — kuma duniya ta gyara",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5. Менделеев зачеркнул и поставил 9 - и мир исправился.": {
+   "t": "Dukan sunadarai sun rubuta nauyin beryllium na 13.5. Mendeleev ya soke shi kuma ya sa 9 — kuma duniya ta yi daidai.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия тринадцать с половиной.": {
+   "t": "Dukan masana sun rubuta nauyin beryllium a matsayin goma sha uku da rabi.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий": {
+   "t": "Galiyawa",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий и скандий": {
+   "t": "Gallium da Scandium",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий нашли по спектру - он под алюминием": {
+   "t": "An sami gallium a ƙarƙashin aluminum",
+   "iz": "izobreteniya-02-08"
+  },
+  "Где граница: повторяемость свойств элементов замечали и другие - англичанин Ньюлендс в 1864 году, немец Мейер в 1870-м.": {
+   "t": "Wasu kuma sun lura cewa abubuwa suna maimaitawa, kamar su Newlands na Ingila a shekara ta 1864 da Meyer na Jamus a shekara ta 1870.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Где граница: повторяемость свойств элементов замечали и другие - англичанин Ньюлендс в 1864 году, немец Мейер в 1870-м. Первое в мире у Менделеева - не сама таблица, а предсказание по закону элементов, которых еще никто не видел.": {
+   "t": "Wasu kuma sun lura cewa abubuwa suna maimaitawa, kamar su Newlands na Ingila a shekara ta 1864 da Meyer na Jamus a shekara ta 1870. Abu na farko da Mendeleev ya fara yi a duniya ba shi ne lissafin taurari ba, amma annabci ne game da ka'idar abubuwan da babu wanda ya taɓa gani.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гейдельберг": {
+   "t": "Birnin Heidelberg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий": {
+   "t": "Ƙasar Jamus",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий - экасилиций": {
+   "t": "Germanium — Ƙarfafawa",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий весит 72,32 - он под кремнием": {
+   "t": "Germanium yana da nauyin 72.32 — yana ƙarƙashin silicon",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге": {
+   "t": "Jamusawa sun so su kira shi \"Neptunium\": kamar yadda Neptune ya fara ganowa a kan takarda",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге.": {
+   "t": "Jamusawa sun so su kira shi \"Neptunium\", kamar duniyar Neptune da aka fara ganowa a kan takarda.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германия": {
+   "t": "Ƙasar Jamus",
+   "iz": "izobreteniya-02-08"
+  },
+  "Голос ведет по залу таблицы Менделеева: от пустых клеток тысяча восемьсот шестьдесят девятого года через галлий, скандий и германий к сто первому элементу.": {
+   "t": "Muryarta tana nuna teburin da Mendeleev ya yi amfani da shi a cikin zauren, daga ɗakuna marasa kome na shekara ta 1869 zuwa ga gallium, scandium, da germanium zuwa kashi na ɗari da ɗaya.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Госкаталог музейного фонда РФ: таблица Менделеева 1969 года, Музей политической истории России": {
+   "t": "Gidan ajiyar kayan tarihi na RF: teburin Mendeleev na 1969, Gidan Tarihi na Siyasa na Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гравированный портрет Менделеева в овальной рамке: седые длинные волосы, борода, галстук-бабочка": {
+   "t": "Hoton Mendeleev da aka zana a cikin siffar oval: dogon gashi mai launin toka, gemu, gilashin malam buɗe ido",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гравюра · портрет Менделеева": {
+   "t": "Hoton Mendeleev da aka zana",
+   "iz": "izobreteniya-02-08"
+  },
+  "Д. И. Менделеев (автор идеи), мастер Гейслер": {
+   "t": "D. I. Mendeleev (marubucin ra'ayin), masanin Geisler",
+   "iz": "izobreteniya-02-08"
+  },
+  "Д. И. Менделеев (конструкция), мастер Саллерон": {
+   "t": "D. I. Mendeleev (tsari), masanin Salleron",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для викторины нужен JavaScript. Ответы: 72; 9; нептуний; 17 атомов; спектроскопом.": {
+   "t": "Wannan jarrabawa tana buƙatar JavaScript. Amsar ita ce: 72; 9; neptunium; 17 atoms; da na'urar gani da ido.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через 8 лет": {
+   "t": "Mendeleev ya riga ya rubuta nauyin da za a yi amfani da shi, ma'aunin sinadarin oxide da chloride, na gishiri kuma hakan ya faru bayan shekara 8",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через 8 лет.": {
+   "t": "Don scandium, Mendeleev ya riga ya rubuta nauyin, da ma'auni na oxide da chloride, gishiri — an cika shi bayan shekaru 8.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через восемь лет.": {
+   "t": "Don Scandium, Mendeleev ya riga ya rubuta nauyin, ma'auni na oxide da chloride, gishiri — ya cika bayan shekaru takwas.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Дмитрий Иванович Менделеев, химик, профессор Петербургского университета": {
+   "t": "Dmitry Ivanovich Mendeleev, masanin kimiyyar sunadarai, farfesa na Jami'ar Petersburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Дмитрий Менделеев составил таблицу элементов с пустыми клетками и предсказал вещества, которых никто не видел; галлий, скандий и германий нашли ровно такими.": {
+   "t": "Dmitry Mendeleev ya tsara tsarin abubuwa da babu kome a ciki kuma ya faɗi abubuwan da ba wanda ya taɓa gani, kamar su gallium da scandium da germanium.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Доклад на заседании Русского химического общества шестого (восемнадцатого) марта прочитал за него профессор Николай Меншуткин.": {
+   "t": "Bayanin da aka gabatar a taron Kungiyar Kimiyya ta Rasha a ranar shida (goma sha takwas) na Maris, Farfesa Nikolai Menshutkin ya karanta shi.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Еще 5 - про элементы Менделеева": {
+   "t": "Sauran biyar game da abubuwa na Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Здравствуйте. Мы в зале периодической системы элементов. Тысяча восемьсот шестьдесят девятый год: семнадцатого февраля Менделеев закончил таблицу элементов. Менделеев оставил в таблице пустые клетки и описал вещества, которых никто не видел, - их нашли ровно такими. О законе века объявил не автор: Менделеев в марте уехал проверять сыроварни. Доклад на заседании Русского химического общества шестого (восемнадцатого) марта прочитал за него профессор Николай Меншуткин.": {
+   "t": "Barka dai. Muna cikin zauren tsarin abubuwa na zamani. A shekara ta 1869, a ranar 17 ga Fabrairu, Mendeleev ya kammala lissafin abubuwa. Mendeleev ya bar ɗakuna babu kome a cikin teburin kuma ya rubuta abubuwan da ba wanda ya taɓa gani — an same su kamar yadda suke. Mendeleev ya tafi duba gidajen da ake sarrafa cuku a watan Maris. Bayanin da aka gabatar a taron Kungiyar Kimiyya ta Rasha a ranar shida (goma sha takwas) na Maris, Farfesa Nikolai Menshutkin ya karanta shi.",
+   "iz": "izobreteniya-02-08"
+  },
+  "И. В. Петрянов, Д. Н. Трифонов": {
+   "t": "I. V. Petryanov, D. N. Trifonov da kuma",
+   "iz": "izobreteniya-02-08"
+  },
+  "И. В. Петрянов, Д. Н. Трифонов, \"Великий закон\", 1976": {
+   "t": "I. V. Petryanov, D. N. Trifonov, \"Babban Dokar\", 1976",
+   "iz": "izobreteniya-02-08"
+  },
+  "К. Хоффман, \"Можно ли сделать золото\"": {
+   "t": "Hoffman, \"Shin Za a Iya Yin Zinariya?\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Как пустые клетки оказались правдой": {
+   "t": "Yadda Ƙwaƙwalwar Banza ta Zama Gaskiya",
+   "iz": "izobreteniya-02-08"
+  },
+  "Как хотели назвать германий?": {
+   "t": "Me kuke so ku kira 'yan Jamus?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Каким прибором, по Менделееву, найдут экаалюминий?": {
+   "t": "Wace hanya ce Mendeleev ya yi amfani da ita wajen gano aluminum?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес бериллия поставил Менделеев вместо 13,5?": {
+   "t": "Mene ne nauyin beryllium da Mendeleev ya ba shi maimakon 13.5?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес германия предсказал Менделеев?": {
+   "t": "Mene ne Mendeleev ya ce zai faru da ƙasar Jamus?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес экасилиция предсказал Менделеев?": {
+   "t": "Mene ne ƙarfin da Mendeleev ya annabta?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре": {
+   "t": "Browning na aljihu spectroscope a cikin akwati",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре, конец XIX - начало XX века.": {
+   "t": "Browning ta aljihu spectroscope a cikin wani akwati, karshen XIX — farkon karni na XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре, конец XIX - начало XX века. Хранит Государственный Эрмитаж.": {
+   "t": "Browning ta aljihu spectroscope a cikin wani akwati, karshen XIX — farkon karni na XX. Ƙasar Ƙasar Hermitage.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне": {
+   "t": "Yanayi bai iya cika tantanin halitta ba — an yi shi a cikin cyclotron",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне.": {
+   "t": "Yanayi bai iya cika tantanin halitta ba — an yi shi ne a cikin cyclotron.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне. Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой. Тысяча девятьсот пятьдесят пятый, холодная война - а американцы назвали сто первый элемент в честь русского Менделеева. Менделевий нашли всего по семнадцати атомам - и назвали в честь того, кто таблицу придумал. Получила его в Беркли группа Гленна Сиборга.": {
+   "t": "Yanayi bai iya cika tantanin halitta ba — an yi shi ne a cikin cyclotron. Ekamarganets \"an gano\" a Japan da Jamus, an ba da sunaye — kuma duk abin ya zama kuskure. Shekara dubu tara da hamsin da biyar, yaƙin sanyi — kuma Amurkawa sun sa wa kashi na ɗari da ɗaya suna bayan Mendeleev na Rasha. Mendeleev ya gano abubuwa guda goma sha bakwai, kuma an ba shi suna ne don wanda ya ƙirƙiro jadawalin. Ƙungiyar Glenn Seaborg ce ta samo shi a Berkeley.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание": {
+   "t": "Littafin D. I. Mendeleev \"Tushen ilmin sunadarai\", bugu na 3",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание, Санкт-Петербург, 1877. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Littafin D. I. Mendeleev \"Tushen ilmin sunadarai\", bugu na 3, St. Petersburg, 1877. Ana adana gidan kayan tarihin D. I. Mendeleev na SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко": {
+   "t": "L. M. Suleimenko",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко, \"Галлий\", \"Химия и жизнь\", 1970": {
+   "t": "L. M. Sulimenko, \"Gallius\", \"Kimiya da rayuwa\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко.": {
+   "t": "L. M. Suleimenko.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко. \"Галлий\"": {
+   "t": "L. M. Suleimenko. \"Gallius\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Латунная трубка карманного спектроскопа рядом с черным кожаным футляром и крышкой": {
+   "t": "Bututun tagulla na aljihun spectroscope kusa da baƙar fata fata da murfi",
+   "iz": "izobreteniya-02-08"
+  },
+  "Латунные весы с двумя чашками под стеклянным колпаком в деревянном футляре на ножках": {
+   "t": "Sikeli na tagulla tare da kofuna biyu a ƙarƙashin murfin gilashi a cikin akwatin katako a ƙafafun",
+   "iz": "izobreteniya-02-08"
+  },
+  "Маленький металлический цилиндр транзистора с тремя тонкими проволочными выводами": {
+   "t": "Ƙananan silinda na ƙarfe tare da ƙananan igiyoyi guda uku",
+   "iz": "izobreteniya-02-08"
+  },
+  "Мастер таблицы Менделеева": {
+   "t": "Masanin teburin Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по 17 атомам - и назвали в честь того, кто таблицу придумал": {
+   "t": "Mendeleev ya gano guda 17 ne kawai, kuma an ba shi sunan wanda ya ƙirƙiro wannan jadawalin",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по 17 атомам - и назвали в честь того, кто таблицу придумал.": {
+   "t": "Mendeleev ya gano guda 17 ne kawai, kuma an ba shi sunan wanda ya ƙirƙiro jadawalin.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по семнадцати атомам - и назвали в честь того, кто таблицу придумал.": {
+   "t": "Mendeleev ya gano abubuwa guda goma sha bakwai, kuma an ba shi suna ne don wanda ya ƙirƙiro jadawalin.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев Дмитрий Иванович": {
+   "t": "Mendeleev Dmitry Ivanovich Ya kasance a cikin 'yan shekarun da suka gabata",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев зачеркнул и поставил 9 - и мир исправился": {
+   "t": "Mendeleev ya soke kuma ya sanya 9 — kuma duniya ta gyara",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев зачеркнул и поставил 9 - и мир исправился.": {
+   "t": "Mendeleev ya soke shi kuma ya sa 9 — kuma duniya ta yi daidai.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев оставил в таблице пустые клетки и описал вещества, которых никто не видел, - их нашли ровно такими.": {
+   "t": "Mendeleev ya bar ɗakuna babu kome a cikin teburin kuma ya rubuta abubuwan da ba wanda ya taɓa gani — an same su kamar yadda suke.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев оставил в таблице пустые клетки и описал элементы, которых никто не видел, - галлий, скандий и германий нашли ровно такими.": {
+   "t": "Mendeleev ya bar ɗakuna babu kome a ciki kuma ya rubuta abubuwan da ba a taɓa gani ba, kamar su gallium da scandium da germanium.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев первым в мире описал вещества, которых никто не видел, - их нашли ровно такими": {
+   "t": "Mendeleev shi ne mutum na farko a duniya da ya bayyana abubuwan da babu wanda ya taɓa gani — an same su kamar yadda suke",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72.": {
+   "t": "Mendeleev ya yi hasashen cewa za a sami kashi 72 cikin ɗari.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72. Через 15 лет германий взвесили - 72,32": {
+   "t": "Mendeleev ya yi hasashen cewa za a sami kashi 72 cikin ɗari. Shekaru 15 bayan haka, sai aka auna nauyinsa 72.32",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72. Через 15 лет германий взвесили - 72,32.": {
+   "t": "Mendeleev ya yi hasashen cewa za a sami kashi 72 cikin ɗari. Shekaru 15 bayan haka, an auna nauyinsa 72.32.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: семьдесят два.": {
+   "t": "Mendeleev ya annabta cewa za a sami karuwa mai yawa, wato kashi 72 cikin ɗari.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: семьдесят два. Через пятнадцать лет германий взвесили - семьдесят две целых тридцать две сотых. Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций. Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге. Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал.": {
+   "t": "Mendeleev ya annabta cewa za a sami karuwa mai yawa, wato kashi 72 cikin ɗari. Shekaru goma sha biyar bayan haka, an auna kuɗin Jamus ya kai kashi saba'in da biyu. Wani Bajamushe mai suna Winkler ya yi tunanin cewa ya gano inda surma take da zama. Jamusawa sun so su kira shi \"Neptunium\", kamar duniyar Neptune da aka fara ganowa a kan takarda. Bunsen, wanda ya ƙera na'urar da ake kira spectroscope, ya kwatanta wannan teburin da \"takardar musayar hannayen jari\" kuma na'urarsa ta tabbatar da hakan.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом.": {
+   "t": "Mendeleev har ma ya annabta cewa za a yi amfani da na'urar da ake kira spectroscope don gano aluminum.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли": {
+   "t": "Mendeleev har ma ya annabta cewa za a yi amfani da na'urar da ake kira spectroscope don gano aluminum. Haka suka same shi",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли.": {
+   "t": "Mendeleev har ma ya annabta cewa za a yi amfani da na'urar da ake kira spectroscope don gano aluminum. Haka suka same shi.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев составил таблицу с пустыми клетками": {
+   "t": "Mendeleev ya tsara jadawalin da babu kome a ciki",
+   "iz": "izobreteniya-02-08"
+  },
+  "Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета": {
+   "t": "Gidan Tarihi na D. I. Mendeleev na Jami'ar Jihar St. Petersburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Музей-заповедник Д. И. Менделеева и А. А. Блока": {
+   "t": "D. I. Mendeleev da kuma A",
+   "iz": "izobreteniya-02-08"
+  },
+  "Мы в зале периодической системы элементов.": {
+   "t": "Muna cikin zauren tsarin abubuwa na zamani.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав": {
+   "t": "Ba tare da ko ɗan gallium a hannunsa ba, Mendeleev ya gyara na'urarsa — kuma ya yi daidai",
+   "iz": "izobreteniya-02-08"
+  },
+  "Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав.": {
+   "t": "Duk da cewa ba shi da isashen gallium, Mendeleev ya gyara abin da ya gano — kuma hakan gaskiya ne.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций": {
+   "t": "Wani ɗan Jamus mai suna Winkler ya gaskata cewa ya gano inda surma take da zama",
+   "iz": "izobreteniya-02-08"
+  },
+  "Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций.": {
+   "t": "Wani Bajamushe mai suna Winkler ya yi tunanin cewa ya gano inda surma take da zama.",
+   "iz": "izobreteniya-02-08"
+  },
+  "О законе века объявил не автор: Менделеев в марте уехал проверять сыроварни.": {
+   "t": "Mendeleev ya tafi duba gidajen da ake sarrafa cuku a watan Maris.",
+   "iz": "izobreteniya-02-08"
+  },
+  "О законе века объявил не автор: Менделеев в тот день уехал проверять сыроварни": {
+   "t": "Ba marubucin ne ya sanar da dokar karni ba: Mendeleev a wannan rana ya tafi duba gidajen cuku",
+   "iz": "izobreteniya-02-08"
+  },
+  "О периодическом законе Менделеева": {
+   "t": "Game da dokar Mendeleev na lokaci-lokaci",
+   "iz": "izobreteniya-02-08"
+  },
+  "Обложка брошюры: Менделеев за столом пишет пером среди книжных полок": {
+   "t": "Bangon littafin: Mendeleev yana rubutu da alkalami a cikin littattafai",
+   "iz": "izobreteniya-02-08"
+  },
+  "Он зачеркнул и поставил девять - и мир исправился.": {
+   "t": "Sa'ad da ya yi hakan, sai duniya ta canja gaba ɗaya.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Ответы: 72; 9; нептуний; 17 атомов; спектроскопом.": {
+   "t": "Amsar ita ce: 72; 9; neptunium; 17 atoms; da na'urar gani da ido.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первое в мире у Менделеева - не сама таблица, а предсказание по закону элементов, которых еще никто не видел.": {
+   "t": "Abu na farko da Mendeleev ya fara yi a duniya ba shi ne lissafin taurari ba, amma annabci ne game da ka'idar abubuwan da babu wanda ya taɓa gani.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым в мире предсказал элементы по закону · Д. И. Менделеев, 1869": {
+   "t": "Na farko a duniya ya annabta abubuwa ta hanyar doka · D. I. Mendeleev, 1869",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым нашли галлий, в тысяча восемьсот семьдесят пятом году.": {
+   "t": "Galiyawa ne aka fara gano su a shekara ta 1875.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым нашли галлий, в тысяча восемьсот семьдесят пятом году. Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли. Француз, открывший галлий, узнал о законе из письма самого Менделеева. Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав. Все химики писали вес бериллия тринадцать с половиной. Он зачеркнул и поставил девять - и мир исправился. Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор, скандий. Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через восемь лет.": {
+   "t": "Galiyawa ne aka fara gano su a shekara ta 1875. Mendeleev har ma ya annabta cewa za a yi amfani da na'urar da ake kira spectroscope don gano aluminum. Haka suka same shi. Mutumin Faransanci da ya gano dutsen ya koyi game da dokar ne daga wasiƙar Mendeleev. Duk da cewa ba shi da isashen gallium, Mendeleev ya gyara abin da ya gano — kuma hakan gaskiya ne. Dukan masana sun rubuta nauyin beryllium a matsayin goma sha uku da rabi. Sa'ad da ya yi hakan, sai duniya ta canja gaba ɗaya. Wani ɗan ƙasar Sweden mai suna Nilsson ya yi jayayya da Mendeleev game da sinadarin beryllium, sai ya sami abin da Mendeleev ya ce zai zama eucalyptus wanda ake kira scandium. Don Scandium, Mendeleev ya riga ya rubuta nauyin, ma'auni na oxide da chloride, gishiri — ya cika bayan shekaru takwas.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Периодическая система Менделеева": {
+   "t": "Tsarin lokaci na Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Периодическая система элементов, 1869 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Tsarin lokaci na abubuwa, 1869 — Gidan kayan gargajiya \"Abin da Rasha ta fara ƙirƙirawa a duniya\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Печатная таблица элементов в рамке с пустыми клетками и пометками чернилами": {
+   "t": "Teburin abubuwa da aka buga a cikin firam tare da ɗakuna marasa amfani da alamun tawada",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр - прибор для измерения плотности - конструкции Д. И. Менделеева, 1859.": {
+   "t": "Picnometer — kayan aiki don auna ma'auni — tsarin D. I. Mendeleev, 1859.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр - прибор для измерения плотности - конструкции Д. И. Менделеева, 1859. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Picnometer — kayan aiki don auna ma'auni — tsarin D. I. Mendeleev, 1859. Ana adana gidan kayan tarihin D. I. Mendeleev na SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр конструкции Д. И. Менделеева": {
+   "t": "Pyknometer da aka tsara ta D. I. Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "По скольким атомам нашли менделевий?": {
+   "t": "A cikin atoms nawa ne aka gano Mendeleev?",
+   "iz": "izobreteniya-02-08"
+  },
+  "По соседям клетки он рассчитывал вес и свойства ненайденного элемента": {
+   "t": "Ya yi amfani da abubuwan da ke kusa da ƙwayoyin halitta don ya san nauyin da kuma halayen wani abu da ba a sani ba",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пожелтевший титульный лист книги \"Основы химии\" Менделеева со штампами": {
+   "t": "Shafin farko na littafin Mendeleev \"Basics of Chemistry\" tare da hatimin hatimi",
+   "iz": "izobreteniya-02-08"
+  },
+  "Получила его в Беркли группа Гленна Сиборга.": {
+   "t": "Ƙungiyar Glenn Seaborg ce ta samo shi a Berkeley.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев.": {
+   "t": "Hoton \"Dmitry Ivanovich Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев. Профессор\", гравюра": {
+   "t": "Hoton \"Dmitry Ivanovich Mendeleev. Farfesa\", da kuma zane-zane",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев. Профессор\", гравюра, конец XIX - начало XX века. Хранит Государственный исторический музей.": {
+   "t": "Hoton \"Dmitry Ivanovich Mendeleev. Farfesa\", zane-zane, ƙarshen XIX — farkon karni na XX. Yana riƙe da Gidan Tarihi na Ƙasar.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет Д. И. Менделеева, гравюра, конец XIX - начало XX века": {
+   "t": "Hoton D. I. Mendeleev, zane-zane, ƙarshen XIX — farkon karni na XX",
+   "iz": "izobreteniya-02-08"
+  },
+  "Похожие по свойствам элементы оказываются в одном столбце": {
+   "t": "Abubuwan da suke kama da juna suna cikin shafi ɗaya",
+   "iz": "izobreteniya-02-08"
+  },
+  "Профессор\", гравюра": {
+   "t": "Farfesa\", da kuma zane-zane",
+   "iz": "izobreteniya-02-08"
+  },
+  "Профессор\", гравюра, конец XIX - начало XX века.": {
+   "t": "Farfesa\", zane-zane, ƙarshen XIX — farkon karni na XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Скандий": {
+   "t": "Ƙasar Scandium",
+   "iz": "izobreteniya-02-08"
+  },
+  "Скандий нашел швед Нильсон - он под бором": {
+   "t": "Nilsson ɗan Sweden ne ya sami Scandius a ƙarƙashin katako",
+   "iz": "izobreteniya-02-08"
+  },
+  "Солнечногорск, Боблово": {
+   "t": "Birnin Solnechnoyrsk da ke yankin Boblowo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья \"Бериллий\" - khimiya.narod.ru": {
+   "t": "Labarin \"Berillius\" — khimiya.narod.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о Менделееве и открытии закона - \"Наука и жизнь\"": {
+   "t": "Labari game da Mendeleev da kuma gano doka — \"Kimiyya da Rayuwa\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о галлии и предсказаниях Менделеева - alhimik.ru": {
+   "t": "Labari game da Galia da hasashen Mendeleev — alhimik.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о технеции - \"Коммерсантъ\"": {
+   "t": "Labari game da fasaha — \"Kommersant\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Стеклянный пикнометр со шкалой и тремя трубками в бархатном ложе футляра": {
+   "t": "Gilashin pknometer tare da ma'auni da bututu uku a cikin akwatin jaket na katako",
+   "iz": "izobreteniya-02-08"
+  },
+  "Сто первый элемент": {
+   "t": "Abu na ɗari da ɗaya",
+   "iz": "izobreteniya-02-08"
+  },
+  "Студент Петербургского университета": {
+   "t": "Dalibi ne a jami'ar St. Petersburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\"": {
+   "t": "Shafin \"Tsarin halitta na abubuwa D. Mendeleev\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\" со свободными местами, 10 февраля 1871.": {
+   "t": "Tebur \"Tsarin halitta na abubuwa D. Mendeleev\" tare da wurare masu kyauta, Fabrairu 10, 1871.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\" со свободными местами, 10 февраля 1871. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Tebur \"Tsarin halitta na abubuwa D. Mendeleev\" tare da wurare masu kyauta, Fabrairu 10, 1871. Ana adana gidan kayan tarihin D. I. Mendeleev na SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", 1969": {
+   "t": "Tebur \"Tsarin lokaci na abubuwa na D. I. Mendeleev\", 1969",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", 1969, Музей политической истории России - Госкаталог музейного фонда РФ": {
+   "t": "Tebur \"Tsarin lokaci na abubuwa D. I. Mendeleev\", 1969, Gidan Tarihi na Siyasa na Rasha — Gidauniyar Gidauniyar Gidauniyar RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду": {
+   "t": "Tebur \"Tsarin Tsarin D. I. Mendeleev\", wanda aka buga zuwa taron X na Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду, 1969.": {
+   "t": "Tebur \"Tsarin tsarin abubuwa na D. I. Mendeleev\", wanda aka buga don taron Mendeleev na X, 1969.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду, 1969. Хранит Государственный музей политической истории России.": {
+   "t": "Tebur \"Tsarin tsarin abubuwa na D. I. Mendeleev\", wanda aka buga don taron Mendeleev na X, 1969. An adana shi a Gidan Tarihi na Siyasa na Rasha.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица с пустыми клетками": {
+   "t": "Jadawalin tare da ɗakuna marasa amfani",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблицу Менделеев составил 17 февраля 1869 года.": {
+   "t": "Mendeleev ya tsara jadawalin a ranar 17 ga Fabrairu, 1869.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Так его и нашли": {
+   "t": "Haka suka same shi",
+   "iz": "izobreteniya-02-08"
+  },
+  "Так его и нашли.": {
+   "t": "Haka suka same shi.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Там, где ряд ломается, Менделеев оставлял пустую клетку": {
+   "t": "Mendeleev ya bar akwatin da babu kome a ciki",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, лаборатория полупроводников ФИАН": {
+   "t": "Transistor daga Jamus, dakin gwaje-gwaje na semiconductors FIAN",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, сделанный в лаборатории полупроводников Физического института АН СССР, 1954.": {
+   "t": "Transistor daga germanium, wanda aka yi a cikin dakin gwaje-gwaje na semiconductors na Cibiyar Nazarin Kimiyya ta USSR, 1954.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, сделанный в лаборатории полупроводников Физического института АН СССР, 1954. Хранит Государственный центральный музей современной истории России.": {
+   "t": "Transistor daga germanium, wanda aka yi a cikin dakin gwaje-gwaje na semiconductors na Cibiyar Nazarin Kimiyya ta USSR, 1954. An ajiye shi a Gidan Tarihi na Kasuwancin Kasuwanci na Rasha.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Ты прошел зал таблицы Менделеева.": {
+   "t": "Ka wuce ta teburin Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Тысяча восемьсот шестьдесят девятый год: семнадцатого февраля Менделеев закончил таблицу элементов.": {
+   "t": "A shekara ta 1869, a ranar 17 ga Fabrairu, Mendeleev ya kammala lissafin abubuwa.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Тысяча девятьсот пятьдесят пятый, холодная война - а американцы назвали сто первый элемент в честь русского Менделеева.": {
+   "t": "Shekara dubu tara da hamsin da biyar, yaƙin sanyi — kuma Amurkawa sun sa wa kashi na ɗari da ɗaya suna bayan Mendeleev na Rasha.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Франция": {
+   "t": "Faransa",
+   "iz": "izobreteniya-02-08"
+  },
+  "Француз, открывший галлий, узнал о законе Менделеева из письма самого Менделеева": {
+   "t": "Wani Ba'faranse da ya gano dutsen ya koyi game da dokar Mendeleev daga wasiƙar da Mendeleev ya rubuta",
+   "iz": "izobreteniya-02-08"
+  },
+  "Француз, открывший галлий, узнал о законе из письма самого Менделеева.": {
+   "t": "Mutumin Faransanci da ya gano dutsen ya koyi game da dokar ne daga wasiƙar Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Химик Русского химического общества": {
+   "t": "Masanin kimiyyar Kimiyya na Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный Эрмитаж.": {
+   "t": "Ƙasar Ƙasar Hermitage.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный исторический музей.": {
+   "t": "Yana riƙe da Gidan Tarihi na Ƙasar.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный музей политической истории России.": {
+   "t": "An adana shi a Gidan Tarihi na Siyasa na Rasha.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный центральный музей современной истории России.": {
+   "t": "An ajiye shi a Gidan Tarihi na Kasuwancin Kasuwanci na Rasha.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Ana adana gidan kayan tarihin D. I. Mendeleev na SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Музей-заповедник Д. И. Менделеева и А. А. Блока.": {
+   "t": "Yana adana gidan kayan gargajiya na D. I. Mendeleev da A.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный Эрмитаж.": {
+   "t": "An adana shi a Ƙasar Hermitage.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный Эрмитаж. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi a Ƙasar Hermitage. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный исторический музей. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi a Gidan Tarihi na Ƙasar. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный музей политической истории России.": {
+   "t": "An adana shi: Gidan Tarihi na Siyasa na Rasha.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный музей политической истории России. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi: Gidan Tarihi na Siyasa na Rasha. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный центральный музей современной истории России. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi a: Gidan Tarihi na Kasuwanci na Ƙasar Rasha. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета.": {
+   "t": "An adana shi: Gidan Tarihi na D. I. Mendeleev na Jami'ar Jihar Saint Petersburg.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi: Gidan Tarihi na D. I. Mendeleev na Jami'ar Jihar Saint Petersburg. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-заповедник Д. И. Менделеева и А. А. Блока. Госкаталог музейного фонда РФ": {
+   "t": "Ana adana: Gidan kayan gargajiya na D. I. Mendeleev da A. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Цветная таблица элементов: клетки с символами и весами, справа портрет Менделеева": {
+   "t": "Teburin launuka na abubuwa: ɗakuna tare da alamomi da ma'auni, dama hoton Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через 15 лет германий взвесили - 72,32": {
+   "t": "Shekaru 15 bayan haka, sai aka auna nauyinsa 72.32",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через 15 лет германий взвесили - 72,32.": {
+   "t": "Shekaru 15 bayan haka, an auna nauyinsa 72.32.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через пятнадцать лет германий взвесили - семьдесят две целых тридцать две сотых.": {
+   "t": "Shekaru goma sha biyar bayan haka, an auna kuɗin Jamus ya kai kashi saba'in da biyu.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что открыли": {
+   "t": "Abin da Muka Gano",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что сделано: Менделеев первым в мире по закону предсказал элементы, которых никто не видел, - и их нашли ровно такими.": {
+   "t": "Abin da aka yi: Mendeleev ne mutum na farko a duniya da ya yi amfani da doka wajen annabta abubuwa da ba a taɓa gani ba, kuma an same su kamar yadda suke.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что сделать сейчас: выбери найденный элемент и нажми на клетку, которую Менделеев для него оставил.": {
+   "t": "Abin da za ku yi a nan shi ne, ku zaɓi abin da kuke so kuma ku danna maɓallin da Mendeleyev ya bari.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор": {
+   "t": "Wani ɗan ƙasar Sweden mai suna Nilsson ya yi jayayya da Mendeleev game da beryllium — kuma shi da kansa ya sami abin da Mendeleev ya annabta",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор, скандий.": {
+   "t": "Wani ɗan ƙasar Sweden mai suna Nilsson ya yi jayayya da Mendeleev game da sinadarin beryllium, sai ya sami abin da Mendeleev ya ce zai zama eucalyptus wanda ake kira scandium.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швеция": {
+   "t": "Ƙasar Sweden",
+   "iz": "izobreteniya-02-08"
+  },
+  "Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой": {
+   "t": "Ekamarganets an \"bude\" shi a Japan da Jamus, aka ba da sunaye — kuma duk abin ya zama kuskure",
+   "iz": "izobreteniya-02-08"
+  },
+  "Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой.": {
+   "t": "Ekamarganets \"an gano\" a Japan da Jamus, an ba da sunaye — kuma duk abin ya zama kuskure.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Элементы стоят по росту атомного веса": {
+   "t": "Abubuwa suna da nauyin atomic",
+   "iz": "izobreteniya-02-08"
+  },
+  "автор не указан; лаборатория полупроводников ФИАН": {
+   "t": "ba a nuna mawallafi ba; Cibiyar Nazarin Kimiyya ta Filato",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес германия по опыту": {
+   "t": "Nauyin germanium bisa ga kwarewa",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес экасилиция по Менделееву": {
+   "t": "Matsakaicin ƙarfin motsa jiki na Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес экасилиция по Менделееву; германий взвесили - 72,32": {
+   "t": "Mendeleev ta excalibur nauyi; Jamus auna — 72,32",
+   "iz": "izobreteniya-02-08"
+  },
+  "весами": {
+   "t": "tare da ma'auni",
+   "iz": "izobreteniya-02-08"
+  },
+  "единицы атомного веса": {
+   "t": "atomic nauyi raka ' a",
+   "iz": "izobreteniya-02-08"
+  },
+  "кон.": {
+   "t": "da doki.",
+   "iz": "izobreteniya-02-08"
+  },
+  "кон. XIX - нач. XX в.": {
+   "t": "da doki. XIX — farkon. Ƙarshen karni na 20",
+   "iz": "izobreteniya-02-08"
+  },
+  "конец XIX - начало XX вв.": {
+   "t": "ƙarshen XIX — farkon karni na XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "марсий": {
+   "t": "marsiya",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден галлий - экаалюминий Менделеева": {
+   "t": "An gano gallium — Mendeleev ecalouminium",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден германий - экасилиций Менделеева": {
+   "t": "An gano wani abu mai suna germanium — wanda ake kira Mendeleev's Ecacilium",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден скандий - экабор Менделеева": {
+   "t": "An gano wani dutse mai suna Scandium da ake kira Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "не установлена; в Госкаталоге предмет датирован концом XIX - началом XX века": {
+   "t": "ba a tabbatar da shi ba; a cikin Gidan Gidajen Gida na kayan tarihi ya kasance ƙarshen karni na XIX — farkon karni na XX",
+   "iz": "izobreteniya-02-08"
+  },
+  "нептуний": {
+   "t": "neptunium",
+   "iz": "izobreteniya-02-08"
+  },
+  "по 17": {
+   "t": "zuwa 17",
+   "iz": "izobreteniya-02-08"
+  },
+  "по миллиону": {
+   "t": "miliyan ɗaya",
+   "iz": "izobreteniya-02-08"
+  },
+  "по тысяче": {
+   "t": "Kowace dubu",
+   "iz": "izobreteniya-02-08"
+  },
+  "спектроскопом": {
+   "t": "da na'urar gani ta fuska",
+   "iz": "izobreteniya-02-08"
+  },
+  "таблица составлена": {
+   "t": "an tsara jadawalin",
+   "iz": "izobreteniya-02-08"
+  },
+  "телескопом": {
+   "t": "da na'urar hangen nesa",
+   "iz": "izobreteniya-02-08"
+  },
+  "уралий": {
+   "t": "Uraliyar",
+   "iz": "izobreteniya-02-08"
+  },
+  "химический факультет МГУ": {
+   "t": "Masanin kimiyyar kimiyyar MSU",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Галлий: история открытия\"": {
+   "t": "Jami'ar Kimiyya ta Moscow, \"Gallium: Tarihin Bincike\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Германий: история открытия\"": {
+   "t": "Jami'ar Kimiyya ta Moscow, \"Germany: Tarihin Bincike\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Менделевий: история открытия\"": {
+   "t": "Jami'ar Kimiyya ta Moscow, \"Mendelevius: Tarihin Bincike\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Скандий: история открытия\"": {
+   "t": "Jami'ar Kimiyya ta Moscow, \"Scandinavia: Tarihin Bincike\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный Эрмитаж · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da ilimi (Mataki na 1274 na FCC RF) · Ƙasar Hermitage · Gidajen yanar gizo",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный исторический музей · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da koyarwa (Mataki na 1274 na FCC RF) · Gidan Tarihi na Ƙasar · Daftarin Jiha",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный музей политической истории России · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da koyarwa (Mataki na 1274 na FCC RF) · Gidan Tarihi na Siyasa na Rasha",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный центральный музей современной истории России · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da ilimi (Mataki na 1274 na FCC RF) · Gidan Tarihi na Kasuwancin Kasuwanci na Kasuwanci na Kasuwanci na Kasuwanci na Kasuwanci na Kasuwanci na Kasuwanci",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da ilimi (Mataki na 1274 na FCC RF) · Gidan Tarihi na D. I. Mendeleev na Jami'ar Jihar St. Petersburg",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей-заповедник Д. И. Менделеева и А. А. Блока · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da ilimi (Mataki na 1274 na FCC RF) · Gidan kayan gargajiya-gidan ajiyar D. I. Mendeleev da A",
+   "iz": "izobreteniya-02-08"
+  },
+  "элементов в таблице сегодня": {
+   "t": "abubuwa a cikin teburin yau",
+   "iz": "izobreteniya-02-08"
+  },
+  "🎮 Пустые клетки - найденные элементы": {
+   "t": "Kwayoyin fanko — abubuwan da aka samo",
+   "iz": "izobreteniya-02-08"
+  }
+ }
+}
