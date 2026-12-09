@@ -412,6 +412,9 @@ const chromeSrc = fs.readFileSync('public/assets/museum-chrome.js', 'utf8');
 const chromeMap = (name) => vm.runInNewContext(`(${new RegExp(`var\\s+${name}\\s*=\\s*(\\{[\\s\\S]*?\\});`).exec(chromeSrc)[1]})`);
 const NAV_LABEL = chromeMap('LABEL');
 const NAV_SKIP = chromeMap('SKIP');
+// С #2545 (r1152-p35) LABEL даёт ключ подписи, а не слово: слово — из window.MUSEUM_CHROME_STROKI страницы
+// (obolochkaJs, src/lib/den-razmetka.mjs), без него — русское RU, как t() в museum-chrome.js.
+const NAV_RU = chromeMap('RU');
 // Р323 (28.10): ссылка на сайт с сертификатом НУЦ Минцифры (список — src/data/tls-nedoverie.json, пишет
 // scripts/proverka-tls.mjs): Chrome/Safari покажут «угрозу безопасности» — подписываем, куда ссылка откроется.
 const RU_CA = (() => { try { const h = JSON.parse(fs.readFileSync('src/data/tls-nedoverie.json', 'utf8')).hosts;
@@ -435,7 +438,7 @@ function chromeConfig(html) {
     if (!/MUSEUM_CHROME/.test(m[1])) continue;
     try { vm.runInNewContext(m[1], { window: win }, { timeout: 200 }); } catch { return null; }
   }
-  return win.MUSEUM_CHROME || {};
+  return win.MUSEUM_CHROME ? { ...win.MUSEUM_CHROME, stroki: win.MUSEUM_CHROME_STROKI } : {};
 }
 // Меню вставляется после перевода ссылок в абсолютные (выше): «← Музей» — от папки музея, якоря — на адрес
 // самой страницы, иначе при <base> чипсы уводят в папку музея, а lychee видит битый файл (rc-site#91, 34 ошибки).
@@ -453,7 +456,8 @@ function staticSecnav(html, base, dir, self) {
     if (!id || NAV_SKIP[id]) continue;
     if (Array.isArray(C.navIds) && !C.navIds.includes(id)) continue;
     const dn = /\sdata-nav=["']([^"']*)["']/i.exec(m[0])?.[1];
-    const lab = (dn && decode(dn)) || (C.labels && C.labels[id]) || NAV_LABEL[id];
+    const k = NAV_LABEL[id];
+    const lab = (dn && decode(dn)) || (C.labels && C.labels[id]) || (k && ((C.stroki && C.stroki[k]) || NAV_RU[k]));
     if (!lab || chips.some((c) => c.lab === lab)) continue;
     chips.push({ id, lab });
   }

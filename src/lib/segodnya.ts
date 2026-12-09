@@ -35,7 +35,7 @@ export interface Takzhe { museumTitle: string; href: string }
 // sv — ключи двойника (lyudi: из slovar, «название|год»); takzhe — тот же человек/событие в других музеях этой даты
 export interface Card { museum: string; museumTitle: string; title: string; hook?: string; img?: string; alt?: string; credit?: string; href: string; full: boolean; year?: string; sv: string[]; takzhe?: Takzhe[] }
 // cards[0] — «вещь дня» (poKrugu), остальные — «ещё сегодня»
-export interface Today { key: string; when: string; heading: string; shown: string; cards: Card[] }
+export interface Today { key: string; when: string; heading: string; kicker: string; shown: string; cards: Card[] }
 
 let cache: Map<string, Card[]> | undefined;
 
@@ -134,16 +134,19 @@ function poKrugu(k: string, cards: Card[]): Card[] {
   return bezDvoynikov([...cards].sort((a, b) => pervaya(a) - pervaya(b) || r(a) - r(b) || ves(b) - ves(a) || mesto(a) - mesto(b)));
 }
 
-// Карточки даты; нет ни одной — ближайшая следующая дата с карточками («Завтра в …» / «20 октября в …»).
+// Карточки даты; нет ни одной — ближайшая следующая дата с карточками. Заголовок и дата — всегда сегодняшние
+// (п.100, Р1189: было «14 декабря в Русской цивилизации» над «9 декабря»); чужую дату несёт строка над вещью
+// дня — kicker «Ближайший день · 14 декабря» вместо «Вещь дня», как у home/Today.astro (blizhayshiyPrefiks).
 export async function today(key: string, code: string = poUmolchaniyu): Promise<Today> {
   const all = await byKey();
   const i = KEYS.indexOf(key);
+  const heading = stroka(code, 'segodnyaVRC'), when = whenOf(key, code);
   for (let s = 0; s < KEYS.length; s++) {
     const k = KEYS[(i + s) % KEYS.length];
     const cards = all.get(k);
     if (!cards?.length) continue;
-    const heading = s === 0 ? stroka(code, 'segodnyaVRC') : s === 1 ? stroka(code, 'zavtraVRC') : stroka(code, 'dataVRC').replace('{d}', whenOf(k, code));
-    return { key, when: whenOf(key, code), heading, shown: k, cards: poKrugu(k, cards) };
+    const kicker = s === 0 ? stroka(code, 'veschDnya') : `${stroka(code, 'blizhayshiyPrefiks').replace(/[\s·]+$/, '')} · ${whenOf(k, code)}`;
+    return { key, when, heading, kicker, shown: k, cards: poKrugu(k, cards) };
   }
-  return { key, when: whenOf(key, code), heading: stroka(code, 'segodnyaVRC'), shown: key, cards: [] };
+  return { key, when, heading, kicker: stroka(code, 'veschDnya'), shown: key, cards: [] };
 }

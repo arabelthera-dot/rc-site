@@ -48,7 +48,7 @@ const SIZES_CARD = '(min-width: 1100px) 245px, (min-width: 561px) 45vw, calc(100
           </figure>
         )}
         <div class="p-vesch__lead">
-          <p class="p-vesch__kicker">{s('veschDnya')}</p>
+          <p class="p-vesch__kicker">{t.kicker}</p>
           <p class="p-vesch__museum">{v.museumTitle}</p>
           <h3 class="p-vesch__title">{v.title}</h3>
           {v.hook && <p class="p-vesch__hook">{v.hook}</p>}
@@ -136,7 +136,7 @@ const SIZES_CARD = '(min-width: 1100px) 245px, (min-width: 561px) 45vw, calc(100
       art.appendChild(fig);
     }
     var ld = el('div', 'p-vesch__lead');
-    ld.appendChild(el('p', 'p-vesch__kicker', box.getAttribute('data-vesch')));
+    ld.appendChild(el('p', 'p-vesch__kicker', t.kicker || box.getAttribute('data-vesch')));
     ld.appendChild(el('p', 'p-vesch__museum', v.museumTitle));
     ld.appendChild(el('h3', 'p-vesch__title', v.title));
     if (v.hook) ld.appendChild(el('p', 'p-vesch__hook', v.hook));
