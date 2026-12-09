@@ -26,8 +26,8 @@ const base = import.meta.env.BASE_URL;
 // «Поддержать проект» — на всех страницах (Р88, 21.10.2026, заменяет Р31); выключение — PUBLIC_PODDERZHKA=0.
 const podderzhka = import.meta.env.PUBLIC_PODDERZHKA !== '0';
 // «Паспорт» (Р975 п.18): открытые дни этого читателя — штампом в клетке и строкой «Открыто N из 365»
-// (public/assets/rc-pasport.js). Только два музея до конца февраля (Р783); у остальных календарь как был.
-const pasport = ['izobreteniya', 'iskusstvo'].includes(m.slug);
+// (public/assets/rc-pasport.js). Только музеи с полем pasport в src/data/museums.json (Р783; Р1179 — не перечнем в коде).
+const pasport = !!m.pasport;
 // Строки подвала — по языку страницы (Г20, src/data/stroki/<код>.json); русский вывод не меняется.
 const lang = yazyk(razobratPut(Astro.url.pathname, base).code);
 const s = (key: string): any => stroka(lang.code, key);

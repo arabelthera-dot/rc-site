@@ -15,7 +15,7 @@ import sharp from 'sharp';
 import { metrikaHtml } from '../lib/metrika.mjs';
 import { igrySchetOn, igrySchetHtml } from '../lib/igry-schet.mjs';
 import { privychkaOn, privychkaJs, blokZavtra } from '../lib/privychka.mjs';
-import { hreflangi, stroka, poUmolchaniyu, yazyk, golovaYazyka, yazyki } from '../lib/yazyki.mjs';
+import { hreflangi, stroka, poUmolchaniyu, yazyk, golovaYazyka, yazyki, MUZEI_PASPORT } from '../lib/yazyki.mjs';
 import { sitebarHtml, sitebarAssets, whenOfKey, podpiskaHtml } from '../lib/sitebar.mjs';
 import { slabovidHeadJs, slabovidButtonHtml, slabovidCssHtml } from '../lib/slabovid.mjs';
 import { failKalendarya } from '../lib/kalendar-dannye.mjs';
@@ -839,8 +839,8 @@ export default function fullPages() {
             // museum-score.js / museum-quiz.js и rc-vozrast.css не показывают очки и звания; фраза про очки в тексте — долой.
             const vz = znak(museum, key);
             const bez = bezOchkov(museum, key);
-            // Р975 п.19: итог дня до полуночи (museum-score.js) — только изобретения и искусство (заморозка остальных, Р783).
-            const pomnit = museum === 'izobreteniya' || museum === 'iskusstvo';
+            // Р975 п.19: итог дня до полуночи (museum-score.js) — музеи с полем pasport в каталоге (Р783, Р1179: не перечнем в коде).
+            const pomnit = MUZEI_PASPORT.includes(museum);
             html = html.replace(/<html\b/i, `<html data-rc-vozrast="${vz}"${bez ? ' data-rc-bez-ochkov' : ''}${pomnit ? ' data-rc-pomnit' : ''}`);
             // Направление письма (Г19, 20.10) — как у шаблонов (Base.astro: dir={lang.dir}): из src/data/yazyki.json по lang страницы.
             {
