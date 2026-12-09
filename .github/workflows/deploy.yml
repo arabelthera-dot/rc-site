@@ -360,9 +360,16 @@ jobs:
           set -euo pipefail
           # gh — через scripts/gh-povtor.sh (п.89, 09.12.2026): лимит API GitHub уронил выкладку 48152830548, теперь
           # шаг ждёт сброса лимита и повторяет, а не оставляет сайт прежним. Откат — убрать «bash scripts/gh-povtor.sh».
-          bash scripts/gh-povtor.sh release view "$TEG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || bash scripts/gh-povtor.sh release create "$TEG" -R "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --latest=false --title "Выкладка для сервера" \
-            --notes "Постоянный релиз для забора сервером (Р815): sayt.tar.gz + sayt.sha256 (ролики — в хранилище media.russian-civilization.ru, Р825). Перезаливают шаги пакета задачи build в deploy.yml."
+          # Создание — до цели «релиз есть», а не до кода create (Р1151 п.93, 09.12.2026): 48241860316 — view не ответил,
+          # create упёрся в лимит, после ожидания получил 422 «already exists», и выкладка упала при живом релизе.
+          # Ответ view теперь виден в журнале. Как в мире — идемпотентный повтор (AWS Builders' Library, «Making retries
+          # safe with idempotent APIs»). Откат — вернуть «view || create» одной строкой.
+          if ! bash scripts/gh-povtor.sh release view "$TEG" -R "$GITHUB_REPOSITORY" >/dev/null; then
+            bash scripts/gh-povtor.sh release create "$TEG" -R "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --latest=false --title "Выкладка для сервера" \
+              --notes "Постоянный релиз для забора сервером (Р815): sayt.tar.gz + sayt.sha256 (ролики — в хранилище media.russian-civilization.ru, Р825). Перезаливают шаги пакета задачи build в deploy.yml." \
+              || bash scripts/gh-povtor.sh release view "$TEG" -R "$GITHUB_REPOSITORY" >/dev/null
+          fi
       - name: сайт в релиз
         if: steps.novee.outputs.novee == 'true'
         env:
