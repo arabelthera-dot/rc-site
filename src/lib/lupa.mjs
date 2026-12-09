@@ -2,7 +2,8 @@
 // касанием, колесом, клавиатурой — и рассматривает детали. Просмотрщик — PhotoSwipe v5 (npm, MIT), не самоделка;
 // он заменил прежнюю картину во весь экран rc-uvelichenie.js (Р84, Б20). Сборка — src/integrations/lupa.mjs,
 // вид — public/assets/rc-lupa.css, поведение — public/assets/rc-lupa.js.
-//
+import { klyuchiStrok, stroka, poUmolchaniyu } from './yazyki.mjs';
+
 // ВЫКЛЮЧАТЕЛЬ — одна константа: false — кадры не размечаются и скрипт лупы на страницы не ставится,
 // страницы работают как раньше, кадр просто не приближается.
 export const LUPA_VKL = true;
@@ -130,4 +131,11 @@ export function razmetit(html, { base = '/', razmer, dz = () => null, min = VSE.
 
 // Подключение на страницу с хотя бы одним кадром под лупу: вид — в <head> (значок и курсор без мигания),
 // скрипт — defer; сам PhotoSwipe и его стиль скрипт подгружает при первом открытии.
-export const lupaHead = (base) => `<link rel="stylesheet" href="${base}assets/rc-lupa.css">\n<script defer src="${base}assets/rc-lupa.js"></script>\n`;
+// Страница не на русском (п.35) получает перед скриптом подписи лупы на своём языке — window.RC_LUPA_STROKI из словаря
+// src/data/stroki/<код>.json (ключи lupa*, перевод — scripts/perevod-strok.mjs); русская страница — прежний вывод, подписи в rc-lupa.js.
+export function strokiLupy(code) {
+  return Object.fromEntries(klyuchiStrok('lupa').map((k) => [k, stroka(code, k)]));
+}
+export const lupaHead = (base, code = poUmolchaniyu) => `<link rel="stylesheet" href="${base}assets/rc-lupa.css">\n`
+  + (code === poUmolchaniyu ? '' : `<script>window.RC_LUPA_STROKI=${JSON.stringify(strokiLupy(code)).replace(/</g, '\\u003c')};</script>\n`)
+  + `<script defer src="${base}assets/rc-lupa.js"></script>\n`;

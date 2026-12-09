@@ -12,6 +12,16 @@
   var me = document.currentScript && document.currentScript.src || '';
   var dir = me.replace(/[^/]*$/, '') + 'vendor/photoswipe/';
   var mod, css;
+  // подписи — по-русски здесь; страница не на русском кладёт свои в window.RC_LUPA_STROKI (src/lib/lupa.mjs, п.35)
+  var RU = {
+    lupaZnachok: 'Рассмотреть кадр крупно: открыть с приближением', lupaSr: 'открыть кадр крупно, можно приблизить',
+    lupaKrupno: 'Кадр крупно', lupaGlubokoe: 'Кадр крупно, глубокое приближение', lupaKadry: 'кадры', lupaKadr: 'кадр',
+    lupaZakryt: 'Закрыть (Esc)', lupaZum: 'Приблизить или отдалить (Z)', lupaPred: 'Предыдущий кадр', lupaSled: 'Следующий кадр',
+    lupaIz: '{n} из {m}', lupaOshibka: 'Кадр не загрузился', lupaPlus: 'Приблизить (+)', lupaMinus: 'Отдалить (−)', lupaVes: 'Весь кадр (0)'
+  };
+  var S = window.RC_LUPA_STROKI || {};
+  function t(k) { return S[k] || RU[k]; }
+  function razdelitel() { var m = /\{n\}([\s\S]*)\{m\}/.exec(t('lupaIz')); return m ? m[1] : ' / '; } // «{n} из {m}» → « из »
 
   function load() {
     if (!css) css = new Promise(function (ok) {
@@ -43,8 +53,8 @@
       });
       var pswp = new PhotoSwipe({
         dataSource: items, index: index, bgOpacity: 1, showHideAnimationType: 'zoom',
-        closeTitle: 'Закрыть (Esc)', zoomTitle: 'Приблизить или отдалить (Z)', arrowPrevTitle: 'Предыдущий кадр',
-        arrowNextTitle: 'Следующий кадр', indexIndicatorSep: ' из ', errorMsg: 'Кадр не загрузился',
+        closeTitle: t('lupaZakryt'), zoomTitle: t('lupaZum'), arrowPrevTitle: t('lupaPred'),
+        arrowNextTitle: t('lupaSled'), indexIndicatorSep: razdelitel(), errorMsg: t('lupaOshibka'),
         paddingFn: function (vp, item) { var top = vp.x < 600 ? 52 : 60; return { top: top, bottom: capHeight(item.caption, vp.x, vp.y) || 16, left: 0, right: 0 }; }
       });
       pswp.on('uiRegister', function () {
@@ -55,9 +65,9 @@
           } });
       });
       pswp.on('afterInit', function () {
-        pswp.element.setAttribute('aria-label', 'Кадр крупно');
-        pswp.scrollWrap.setAttribute('aria-roledescription', 'кадры');
-        pswp.element.querySelectorAll('[aria-roledescription="slide"]').forEach(function (e) { e.setAttribute('aria-roledescription', 'кадр'); });
+        pswp.element.setAttribute('aria-label', t('lupaKrupno'));
+        pswp.scrollWrap.setAttribute('aria-roledescription', t('lupaKadry'));
+        pswp.element.querySelectorAll('[aria-roledescription="slide"]').forEach(function (e) { e.setAttribute('aria-roledescription', t('lupaKadr')); });
       });
       pswp.init();
     });
@@ -81,10 +91,10 @@
   function openDz(img) {
     var back = document.activeElement;
     var box = document.createElement('div'); box.className = 'rc-dz';
-    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Кадр крупно, глубокое приближение');
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', t('lupaGlubokoe'));
     var bar = document.createElement('div'); bar.className = 'rc-dz-bar';
-    var plus = knopka('rc-dz-plus', 'Приблизить (+)', '+'), minus = knopka('rc-dz-minus', 'Отдалить (−)', '−'),
-      home = knopka('rc-dz-home', 'Весь кадр (0)', '⤢'), close = knopka('rc-dz-close', 'Закрыть (Esc)', '×');
+    var plus = knopka('rc-dz-plus', t('lupaPlus'), '+'), minus = knopka('rc-dz-minus', t('lupaMinus'), '−'),
+      home = knopka('rc-dz-home', t('lupaVes'), '⤢'), close = knopka('rc-dz-close', t('lupaZakryt'), '×');
     bar.append(plus, minus, home, close);
     var pole = document.createElement('div'); pole.className = 'rc-dz-pole';
     var cap = caption(img), podpis = document.createElement('div'); podpis.className = 'rc-dz-podpis';
@@ -144,10 +154,10 @@
     z.className = 'rc-lupa-znak';
     if (a) { // ссылка на файл и так фокусируется: значок только виден, читалке — пояснение в ссылке
       z.setAttribute('aria-hidden', 'true');
-      var sr = document.createElement('span'); sr.className = 'rc-lupa-sr'; sr.textContent = ' (открыть кадр крупно, можно приблизить)';
+      var sr = document.createElement('span'); sr.className = 'rc-lupa-sr'; sr.textContent = ' (' + t('lupaSr') + ')';
       a.appendChild(sr);
     } else {
-      z.type = 'button'; z.setAttribute('aria-label', 'Рассмотреть кадр крупно: открыть с приближением');
+      z.type = 'button'; z.setAttribute('aria-label', t('lupaZnachok'));
       z.addEventListener('click', function (e) { go(img, e); });
     }
     if (getComputedStyle(ramka).position === 'static') ramka.classList.add('rc-lupa-ramka');

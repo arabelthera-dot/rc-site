@@ -173,7 +173,7 @@ const heroImg = o && d.zum && d.zum.width > o.width && Math.abs(d.zum.height / d
   ? { src: d.zum.src, width: d.zum.width, height: d.zum.height } : o && { src: o.src, width: o.width, height: o.height };
 const chrome = chromeJs(d, muzeyName);
 // Механики яруса 1 (Р889): M-16 найди деталь (zum.detali), M-130 пазл (pazl), M-30 ставка (stavka) — у каждой свой файл public/assets/iskusstvo-mehaniki/<поле>.js и .css;
-// номер и файлы — реестр src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs), строки — src/data/stroki-mehanik/ru.json (Р902)
+// номер и файлы — реестр src/data/mehaniki-iskusstvo.json (scripts/gen-registry-mehaniki.mjs), строки — src/data/stroki/<язык>.json, ключи meh.* (Р902, п.35)
 const rsk = raskraskaDnya(d);
 // «Живая картина» (перечень п.18, образец Getty Museum Challenge): повторить позу героя перед камерой — src/lib/poza.mjs, только образцы 01-10..01-12
 const poza = pozaDnya(d);
@@ -692,7 +692,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {d.zum && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={`/muzei/${d.muzei}/vendor/openseadragon/openseadragon.min.js`}></script>}
 {d.zum && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={`window.RC_ZOOM=${json({src:d.zum.src,w:d.zum.width,h:d.zum.height,prefix:"/muzei/"+d.muzei+"/vendor/openseadragon/images/",sparks:d.zum.sparks||[],t:{ZoomIn:s('iskZumBlizhe'),ZoomOut:s('iskZumDalshe'),Home:s('iskZumVsya'),FullPage:s('iskZumVesEkran')}})};`}></script>}
 {d.zum && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={ZUM_JS}></script>}
-{meh && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={`window.RC_MEH=${json(meh)};window.RC_MEH_STROKI=${json(strokiMehanik('iskusstvo', mehAkt.map((m) => m.pole)))};`}></script>}
+{meh && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} set:html={`window.RC_MEH=${json(meh)};window.RC_MEH_STROKI=${json(strokiMehanik('iskusstvo', mehAkt.map((m) => m.pole), lang.code))};`}></script>}
 {meh && <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={K + 'assets/iskusstvo-mehaniki/obshchee.js'}></script>}
 {mehAkt.map((m) => <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={`${K}assets/${m.js}`}></script>)}
 {shtorka && <script is:inline type="text/plain" data-pozzhe="#shtorka" set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
