@@ -12,7 +12,7 @@
 Отчёт: код выхода 0. С --zamok <музей> (Р408, Р544) — код 1, если у дня этого музея повтор или портретов > 1/3;
 «разных < 6» не ловит (это ЗАМОК кадров сборки, src/data/kadry-dolg.json). Долг — снимок на 05.11.2026 в
 src/data/kadry-povtory-dolg.json: дни из него не роняют, пополнять нельзя, только убирать. В сборке стоит замок портретов
-по alt (portretyDnya, src/lib/den-obshchee.mjs); --zamok в proverka.yml не включён — правка .github/ идёт по st:gate-sergey.
+по alt (portretyDnya, src/lib/den-obshchee.mjs); --zamok в proverka.yml не включён — правка .github/ сливается автослиянием после проверок (AGENTS.md п. 5а).
 Откат --zamok — удалить разбор флага и функцию zamok().
 
   python3 tools/kadry-povtory.py dist                       # все музеи, таблица в stdout
