@@ -508,7 +508,16 @@ jobs:
           ocenka=""
           [ -z "$(git diff --cached --name-only -- src/data/perevod/)" ] || ocenka=$(node scripts/ocenka-perevoda.mjs $(git diff --cached --name-only -- src/data/perevod/) 2>&1) || { echo "$ocenka"; exit 1; }
           echo "$ocenka" | tee -a "$GITHUB_STEP_SUMMARY"
-          git commit -q -m "[avto] машинный перевод дня: $(echo $FAYLY | sed 's#src/content/dni-shablon/##g; s#\.yaml##g')$(git diff --cached --quiet -- src/data/stroki/ || echo ' + строки интерфейса')"
+          # в заголовке — дни плана, которых после этого коммита нет в долге (scripts/perevod-dolg.mjs), а не весь план (О2 п.4,
+          # 09.12.2026): #2606 называл переведёнными ne-sdayutsya/01-29..31 и izobreteniya/01-30, а запас взял их лишь частью
+          # языков (срок 180 мин, прогон 48274912300; ne-sdayutsya/01-31 — 10 из 39) — учёт плана и отчёты верили заголовку.
+          # Недоделанные — отдельно, их снова возьмёт долг. Как в мире — сообщение коммита описывает сам коммит
+          # (https://git-scm.com/docs/git-commit#_discussion). Откат — вернуть $FAYLY в заголовок.
+          ostalis=" $(node scripts/perevod-dolg.mjs 2>/dev/null | tr '\n' ' ') "
+          dni=""; ne_dodelany=""
+          for f in $FAYLY; do d=${f#src/content/dni-shablon/}; d=${d%.yaml}
+            case "$ostalis" in *" $f "*) ne_dodelany="$ne_dodelany $d" ;; *) dni="$dni $d" ;; esac; done
+          git commit -q -m "[avto] машинный перевод дня:${dni:- строки}$(git diff --cached --quiet -- src/data/stroki/ || echo ' + строки интерфейса')${ne_dodelany:+; не доделаны (в долг):$ne_dodelany}"
           # ручной пуск на ветке дня (Р1042): перевод — коммитом в ту же ветку, заявки в main нет
           if [ "$GITHUB_REF_NAME" != main ]; then
             git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"
