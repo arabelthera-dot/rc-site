@@ -8,20 +8,20 @@
 //             и tools/proverka-dnya.mjs ставят ссылку музея-хозяина вместо мёртвой.
 import fs from 'node:fs';
 import path from 'node:path';
-import { SKHEMY } from '../src/lib/dni-shablon.mjs';
+import { skhemaDnya } from '../src/lib/dni-shablon.mjs';
 import { proveritKartochku } from '../src/lib/den-obshchee.mjs';
 import { vklyucheno, ssylkiDnya, mertvyeSsylki, preduprezhdeniyaKachestva, preduprezhdeniyaLicenziy } from '../src/lib/proverki-kachestva.mjs';
 
 const args = process.argv.slice(2), flagi = new Set(args.filter((a) => a.startsWith('--')));
 const [muzei, ...dni] = args.filter((a) => !a.startsWith('--'));
-if (!muzei || !SKHEMY[muzei]) { console.error('нужен музей со схемой карточки: node scripts/proverki-kachestva.mjs <музей> [ММ-ДД…]'); process.exit(0); }
+if (!muzei) { console.error('нужен музей: node scripts/proverki-kachestva.mjs <музей> [ММ-ДД…]'); process.exit(0); }
 const DIR = `src/content/dni-shablon/${muzei}`;
 const kluchi = dni.length ? dni : fs.readdirSync(DIR).filter((f) => f.endsWith('.yaml')).map((f) => path.basename(f, '.yaml')).sort();
 const vse = (d) => flagi.has('--vse') || vklyucheno(d.muzei, d.key);
 
 const karty = [];
 for (const k of kluchi) {
-  const r = proveritKartochku(`${DIR}/${k}.yaml`, muzei, SKHEMY[muzei]);
+  const r = proveritKartochku(`${DIR}/${k}.yaml`, muzei, skhemaDnya(muzei));
   if (!r.data) { console.log(`${muzei}/${k}: карточка не собралась — ${r.oshibki[0]?.split('\n')[0]}`); continue; }
   karty.push(r.data);
 }

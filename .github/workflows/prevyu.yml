@@ -180,7 +180,7 @@ jobs:
             if [ -f "site/dist/$s/index.html" ]; then echo "$s/" >> stranicy.txt
             elif [ -f "site/dist/$alt/index.html" ]; then echo "$alt/" >> stranicy.txt
             else echo "::warning::в сборке нет страницы $s"; continue; fi
-            # день из dni-shablon/iskusstvo рисует DenIskusstvo — у него обязана быть «↑ Наверх» (О17)
+            # день из dni-shablon/iskusstvo рисует DenObshchiy — у него обязана быть «↑ Наверх» (О17)
             case "$s" in muzei/iskusstvo/den-shablon/*) echo "--naverh $(tail -1 stranicy.txt)" ;; *) tail -1 stranicy.txt ;; esac >> s390.txt
           done < den.txt
           # заявка меняет день, а страницы в сборке нет — сборка дня сломана, не молчим (п.93 z3a, строка 41)

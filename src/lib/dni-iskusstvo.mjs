@@ -1,5 +1,5 @@
 // Схема карточки дня Музея искусств (Р863): src/content/dni-shablon/iskusstvo/ММ-ДД.yaml →
-// src/layouts/DenIskusstvo.astro. Общие поля и замки — src/lib/den-obshchee.mjs. Игра — «найди деталь» (2D, по имени):
+// src/layouts/DenObshchiy.astro. Общие поля и замки — src/lib/den-obshchee.mjs. Игра — «найди деталь» (2D, по имени):
 // разметка src/data/igry/iskusstvo/<imya>.html (самодостаточный <section id="games">), скрипт public/muzei/iskusstvo/igry/<imya>.js;
 // нет файла — сборка красная; нет igra/imya — нет блока (игры «найди деталь» ещё нет, imya необязателен). 3D и «первенства» нет
 // (это галерея, не музей первенства): поля model3d/rc3d/pervenstvo в карточку не пишутся (strict). Разбор/сравнение/чат — razdely.

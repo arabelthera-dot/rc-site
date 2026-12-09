@@ -60,8 +60,11 @@ export const skhema = z.object({
 // Все карточки: [{ muzei, key, ... }]; схема — по папке музея. Имя файла и папки должны совпадать с key и muzei карточки.
 // Выход по дате (src/lib/vyhod.mjs): при RC_PO_DATE карточка до своего дня не отдаётся — как и её запись days.
 export const SKHEMY = { izobreteniya: skhema, 'ne-sdayutsya': skhemaNeSdayutsya, iskusstvo: skhemaIskusstvo };
+// Музей без своей схемы (новый, Р1179) — общая схема шаблона дня (src/lib/dni-iskusstvo.mjs: музейное в ней необязательно),
+// его день рисует общий шаблон src/layouts/DenObshchiy.astro.
+export const skhemaDnya = (muzei) => SKHEMY[muzei] ?? skhemaIskusstvo;
 export function kartochki() {
-  return zagruzitKartochki(DIR, SKHEMY).filter(vyshel);
+  return zagruzitKartochki(DIR, skhemaDnya).filter(vyshel);
 }
 
 // ── Приёмка выборкой (Р288: вариант 1 + разметка риска из варианта 2) ─────────────────────────────────────────────

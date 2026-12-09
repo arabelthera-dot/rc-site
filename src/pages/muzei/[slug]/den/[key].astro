@@ -18,7 +18,7 @@ import DenAnketa from '../../../../components/den/DenAnketa.astro';
 import DenSlovar from '../../../../components/den/DenSlovar.astro';
 import DenIzobreteniya from '../../../../layouts/DenIzobreteniya.astro';
 import DenNeSdayutsya from '../../../../layouts/DenNeSdayutsya.astro';
-import DenIskusstvo from '../../../../layouts/DenIskusstvo.astro';
+import DenObshchiy from '../../../../layouts/DenObshchiy.astro';
 import { kartochki } from '../../../../lib/dni-shablon.mjs';
 import { chernovikDnya, tolkoSsylki } from '../../../../lib/bolshie-dni.mjs';
 import { YEAR_KEYS, isDated, isReady, nearestReady, srcHtml } from '../../../../lib/kalendar';
@@ -33,8 +33,6 @@ export async function getStaticPaths() {
   const days = (await getCollection('days')).sort((a, b) => a.data.key.localeCompare(b.data.key));
   // Карточка шаблона с `adres: den` (Р286, src/lib/dni-shablon.mjs) — день рисует общий layout музея, не Base/DenAnketa.
   const shablony = kartochki().filter((k) => k.adres === 'den');
-  // Музеи с общим шаблоном дня (r602) — тот же список, что SHABLONY_DNYA ниже (getStaticPaths не видит переменных страницы).
-  for (const k of shablony) if (!['izobreteniya', 'ne-sdayutsya', 'iskusstvo'].includes(k.muzei)) throw new Error(`den: у музея ${k.muzei} нет шаблона дня`);
   const full = days.map((d) => {
     const own = days.filter((x) => x.data.museum === d.data.museum);
     const i = own.indexOf(d);
@@ -57,8 +55,9 @@ export async function getStaticPaths() {
 }
 const { d, m, prev, next, keys, own, empty = false, shablon } = Astro.props;
 // Общий шаблон дня по музею (r602): карточка с `adres: den` рисуется им.
-const SHABLONY_DNYA = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya, iskusstvo: DenIskusstvo };
-const ShablonDnya = shablon && SHABLONY_DNYA[shablon.muzei];
+// Свой layout — только у изобретений и «Не сдаются» (Р1042); любой другой музей с карточкой дня — общий шаблон (Р1179).
+const SHABLONY_DNYA = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya };
+const ShablonDnya = shablon && (SHABLONY_DNYA[shablon.muzei] ?? DenObshchiy);
 // Р798 п.4: ссылки на соседние дни у шаблонного дня — машиной из карточек соседей (src/lib/sosedi-dnya.mjs).
 const shablonNav = navDnya(shablon, prev, next, import.meta.env.BASE_URL);
 const base = import.meta.env.BASE_URL;
@@ -96,7 +95,7 @@ const podvalDnya = podvalDnyaHtml({ base, title, url: stranicaUrl, code: lang.co
 // Дата в <title> и карточке пересылки: «17 октября 1944: …» (п.2 очереди 1, 17.10).
 const dateTitle = d.year ? (dated ? `${when} ${d.year}` : `${when} · ${d.year}`) : when;
 // Р975 п.12: у дня старого формата искусства и изобретений с хуком — «4 января в истории России: <хук>», как у шаблона
-// (src/layouts/DenIskusstvo.astro); og:title прежний. Условной даты (data_uslovnaya) у карточки days нет — дата дня настоящая.
+// (src/layouts/DenObshchiy.astro); og:title прежний. Условной даты (data_uslovnaya) у карточки days нет — дата дня настоящая.
 const titleDnya = !soon && dated && d.hook && ['iskusstvo', 'izobreteniya'].includes(m.slug)
   ? titleIstorii(s('denVIstorii').replace('{d}', when), d.hook) : titleVkladki(`${dateTitle}: ${title}`, m.title_ru);
 const museumUrl = `${base}muzei/${m.slug}/`;

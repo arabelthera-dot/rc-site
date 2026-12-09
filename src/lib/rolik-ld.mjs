@@ -2,7 +2,7 @@
 // https://developers.google.com/search/docs/appearance/structured-data/video). Данные — только то, что уже есть у дня:
 // запись выпуска public/video/registry/<музей>/<id>.json (mp4 16:9, обложка, horizontal.sec), заголовок и описание дня.
 // Нет поля — нет ключа: duration без horizontal.sec, uploadDate без истории git (мелкий клон) не выдумываются.
-// Подключение: Base.astro (дни с DenMedia, пропс den.video) и три шаблона дней (DenIskusstvo, DenIzobreteniya, DenNeSdayutsya).
+// Подключение: Base.astro (дни с DenMedia, пропс den.video) и три шаблона дней (DenObshchiy, DenIzobreteniya, DenNeSdayutsya).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -56,7 +56,7 @@ export function rolikLd({ klyuch, name, description, sayt, oblozhka, stranica, i
     ...(duration ? { duration } : {}), ...(h.w && h.h ? { width: h.w, height: h.h } : {}), encodingFormat: 'video/mp4', inLanguage };
 }
 
-/** Шаблоны дней (DenIskusstvo, DenIzobreteniya, DenNeSdayutsya): d.video.klyuch, заголовок og и «История в N секунд»
+/** Шаблоны дней (DenObshchiy, DenIzobreteniya, DenNeSdayutsya): d.video.klyuch, заголовок og и «История в N секунд»
  *  ролика, описание, обложка og и canonical — из карточки дня; ролика у дня нет — undefined. */
 export function rolikShablonaLd({ d, ogTitle, h2, site, base = '/' }) {
   if (!d?.video?.klyuch) return undefined;

@@ -4,7 +4,7 @@
 // Louvre Kids — отдельный детский вход в те же залы (https://petitlouvre.louvre.fr/jeux-de-piste — «Petit Louvre»).
 // Всё машиной из полей дня, которые уже есть (zum, stavka, pazl, poryadok, kompoziciya, sravnenie, ohota za motivom, igra, raskraska, poza, quiz, fakty);
 // новых полей нет. Пока — только дни-образцы DNI; выключатель — PUBLIC_DOROZHKI=0.
-// Разметка — src/layouts/DenIskusstvo.astro (#doroga под кнопками первого экрана, #igrovaya перед играми);
+// Разметка — src/layouts/DenObshchiy.astro (#doroga под кнопками первого экрана, #igrovaya перед играми);
 // вид и поведение — строками ниже, вставляются в страницу как у «Вспомни» (своих файлов в public/ нет).
 import { stroka } from './yazyki.mjs';
 

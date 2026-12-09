@@ -64,10 +64,10 @@ export function perevodimyeStroki(d, skhema) {
 }
 
 /** Схема дня музея, если она описана своим файлом src/lib/dni-<музей>.mjs (export skhema…); нет своего файла — схема
- *  из общего списка SKHEMY (src/lib/dni-shablon.mjs: у изобретений схема там, Р1003); нет и там — null. */
+ *  из общего списка SKHEMY (src/lib/dni-shablon.mjs: у изобретений схема там, Р1003); нет и там — общая схема шаблона дня (Р1179). */
 export async function skhemaMuzeya(muzei) {
   const f = new URL(`./dni-${muzei}.mjs`, import.meta.url);
-  if (!fs.existsSync(f)) return (await import('./dni-shablon.mjs')).SKHEMY[muzei] ?? null;
+  if (!fs.existsSync(f)) return (await import('./dni-shablon.mjs')).skhemaDnya(muzei);
   const m = await import(f.href);
   return Object.entries(m).find(([k]) => k.startsWith('skhema'))?.[1] ?? null;
 }

@@ -67,7 +67,7 @@ export function tekstyDnya(code, key, perevod, koren = '.') {
   const p = perevod ?? {};
   const mes = stroka(koren, code, 'mesyacyR')?.[parseInt(key.slice(0, 2)) - 1] ?? '';
   const shablon = stroka(koren, code, 'denVIstorii') ?? '{d}';
-  // title — как в src/layouts/DenIskusstvo.astro и DenIzobreteniya.astro: «<дата> в истории России: <хук>» (Р975 п.12)
+  // title — как в src/layouts/DenObshchiy.astro и DenIzobreteniya.astro: «<дата> в истории России: <хук>» (Р975 п.12)
   const title = p['lead.hook'] ? `${shablon.replace('{d}', `${parseInt(key.slice(3))} ${mes}`)}: ${p['lead.hook']}` : p['head.title'] ?? null;
   return { title, h1: p['lead.h1'] ?? null, description: p['head.description'] ?? null };
 }
