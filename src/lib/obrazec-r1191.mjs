@@ -1,9 +1,9 @@
 // Образец одной страницы (Р1190, Р1191): «Музей военных побед России», 1 января. Включается флагом obrazecR1191
 // (src/data/nastroyki.json, «музей/ММ-ДД» или «музей») только у карточки dni-shablon и только на русской странице;
 // у остальных дней src/layouts/DenObshchiy.astro рисует всё как прежде. Подписи разделов — только русские (п.3 задания).
-// Пустое поле карточки — нет блока: svyaz_segodnya (п.21), dokument (п.22), metki_uroka (п.26).
-// Время чтения (п.24) — по словам текста, 180 слов в минуту (образец — Medium, «Read time»:
-// https://help.medium.com/hc/en-us/articles/214991667-Read-time). «Сохранить себе» (п.23) — альбом в localStorage
+// Пустое поле карточки — нет блока: svyaz_segodnya (п.21), dokument_epohi (п.22), metki_uroka (п.26).
+// Время чтения (п.24) — по словам текста, 180 слов в минуту (образец — Medium,
+// справка Medium «Read time»). «Сохранить себе» (п.23) — альбом в localStorage
 // браузера, без входа; «Поделиться альбомом» — ссылка с ключами дней в адресе (#albom=…), на сервер ничего не уходит.
 import fs from 'node:fs';
 import nastroyki from '../data/nastroyki.json' with { type: 'json' };
@@ -66,7 +66,7 @@ export const svyazHtml = (d) => d.svyaz_segodnya ? `<section class="block" id="s
   + `<p class="obr-svyaz">${d.svyaz_segodnya}</p></div></section>` : '';
 
 export const dokumentHtml = (d) => {
-  const x = d.dokument;
+  const x = d.dokument_epohi;
   if (!x) return '';
   return `<section class="block" id="dokument-epohi"><div class="wrap"><div class="kicker">Голос эпохи</div>`
     + `<blockquote class="obr-dok"><p>${x.tekst}</p><footer>${x.kto}, ${x.kogda} · <a href="${esc(x.istochnik_url)}" target="_blank" rel="noopener">источник</a></footer></blockquote></div></section>`;
