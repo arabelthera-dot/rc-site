@@ -146,36 +146,6 @@ else
     fi
   fi
 fi
-# Отказы выкладки Pages (Р1035 п.6, 05.12.2026): повтора выкладки нет, каждый отказ задачи deploy в deploy.yml
-# за московские сутки считается; счёт — в сводке запуска, больше VYKLADKA_POROG (1) — одно сообщение в сутки.
-# Попытка прогона смотрится один раз (.storozh/vykladka-ДАТА — «прогон:попытка итог»), запрос задач — только по новым.
-VPOROG="${VYKLADKA_POROG:-1}"
-den=$(TZ=Europe/Moscow date +%F)
-s0=$(date -u -d "$(TZ=Europe/Moscow date +%F) 00:00 +0300" +%FT%TZ)
-vf=".storozh/vykladka-$den"
-touch "$vf"
-find .storozh -name 'vykladka-*' ! -name "vykladka-$den*" -delete
-if [ -n "${GITHUB_REPOSITORY:-}" ]; then
-  gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?created=>=$s0&status=completed&per_page=100" \
-    --jq '.workflow_runs[] | "\(.id) \(.run_attempt)"' 2>/dev/null | while read -r id pop; do
-    for n in $(seq 1 "$pop"); do
-      grep -q "^$id:$n " "$vf" && continue
-      itog=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/attempts/$n/jobs" \
-        --jq '[.jobs[] | select(.name == "deploy") | .conclusion][0] // "net"' 2>/dev/null) || continue
-      echo "$id:$n $itog" >> "$vf"
-    done
-  done
-fi
-otkazy=$(grep -c ' failure$' "$vf" || true)
-echo "отказы выкладки Pages за $den (МСК): $otkazy (порог $VPOROG)"
-echo "Отказы выкладки Pages за $den (МСК): $otkazy" >> "$SVODKA"
-if [ "$otkazy" -gt "$VPOROG" ]; then
-  echo "::warning::выкладка Pages отказала $otkazy раз за $den (МСК)"
-  if [ ! -f ".storozh/vykladka-$den-skazal" ]; then
-    shli "🔴 Выкладка Pages отказала $otkazy раз за $den (МСК), порог $VPOROG. Прогоны: $(grep ' failure$' "$vf" | cut -d: -f1 | sort -u | sed "s|^|${GITHUB_SERVER_URL:-}/${GITHUB_REPOSITORY:-}/actions/runs/|" | tr '\n' ' ')Запуск: $ZAPUSK"
-    date -u +%FT%TZ > ".storozh/vykladka-$den-skazal"
-  fi
-fi
 # Окно недели (Р975 п.27, 07.12.2026): «принято» из окна не на живом сайте дольше OKNO_MIN (120) мин — одно сообщение
 # на день музея (.storozh/okno-<музей>-<ММ-ДД>), дошло — отметка снимается. Сверка — scripts/storozh/okno.mjs.
 okno=$(node scripts/storozh/okno.mjs 2>&1 | grep -v '^okno:' || true)
