@@ -112,6 +112,9 @@ const stroki = Object.assign({}, ...fs.readdirSync(PAPKA_STROK).filter((f) => f.
   .map((f) => JSON.parse(fs.readFileSync(`${PAPKA_STROK}/${f}`, 'utf8'))));
 delete stroki._;
 const ZAPASNOY = 'en';
+/** Ключи русского словаря с приставкой (obol…, podd… — подписи оболочки дня, r1152-p35). */
+export const klyuchiStrok = (pristavka) => Object.keys(stroki[poUmolchaniyu]).filter((k) => k.startsWith(pristavka));
+
 export function stroka(code, key) {
   return stroki[code]?.[key] ?? (code === poUmolchaniyu ? undefined : stroki[ZAPASNOY]?.[key]) ?? stroki[poUmolchaniyu][key];
 }

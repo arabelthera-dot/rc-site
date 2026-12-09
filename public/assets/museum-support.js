@@ -54,7 +54,9 @@
     correct:'Report an inaccuracy',
     more:'Support a new release →',
     final:'The museum is created by a small team. You can support it in three ways — <b>share</b> the page with someone who will enjoy it; <b>help improve accuracy</b> if you spot a wrong date or figure (<a href="MAILTO">write to us</a>); <b>support a new release</b> — archive scans, filming and voice-over.',
-    subject:MUSEUM + ' — note on ' + PAGE
+    subject:MUSEUM + ' — note on ' + PAGE,
+    copied:'Link copied',
+    notCopied:'Copy failed — copy the address bar'
   } : {
     label:'Поддержать проект',
     heart:'Поддержать проект',
@@ -63,8 +65,25 @@
     correct:'Сообщить об ошибке',
     more:'Поддержать выпуск →',
     final:'Музей создаёт небольшая команда. Поддержать его можно тремя способами — <b>рассказать</b> о странице; <b>помочь точности</b>, если нашли ошибку в дате или цифре (<a href="MAILTO">написать</a>); <b>поддержать выпуск новых материалов</b> — архивные сканы, съёмку и озвучку.',
-    subject:'Музей «' + MUSEUM + '» — замечание по ' + PAGE
+    subject:'Музей «' + MUSEUM + '» — замечание по ' + PAGE,
+    copied:'Ссылка скопирована',
+    notCopied:'Не скопировалось — скопируйте адрес из строки браузера'
   };
+  /* язык страницы (r1152-p35, как календарь в #2532): подписи — window.MUSEUM_SUPPORT_STROKI
+     (src/lib/den-razmetka.mjs, obolochkaJs); выделения и ссылка на письмо — по меткам {a} {b} {c} {d} строки */
+  var S = window.MUSEUM_SUPPORT_STROKI;
+  if(S){
+    var b = function(x){ return '<b>' + x + '</b>'; };
+    var vstavit = function(s, z){ return s.replace(/\{(\w+)\}/g, function(m, k){ return k in z ? z[k] : m; }); };
+    T = {
+      label:S.label, heart:S.label,
+      peak:vstavit(S.peak, {a:b(S.rasskazat), b:b(S.ispravit), c:b(S.vypusk)}),
+      share:'⤴ ' + S.share, correct:S.correct, more:S.more + ' →',
+      final:vstavit(S.final, {a:b(S.rasskazat), b:b(S.ispravit), c:'<a href="MAILTO">' + S.napisat + '</a>', d:b(S.vypusk)}),
+      subject:vstavit(S.tema, {muzey:MUSEUM, stranica:PAGE}),
+      copied:S.skopirovana, notCopied:S.neSkopirovalos
+    };
+  }
   var MAILTO = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(T.subject);
   T.final = T.final.replace('MAILTO', MAILTO);
 
@@ -420,7 +439,7 @@
      меняет подпись и возвращает прежнюю; в режиме слабовидящих (html.rc-slabovid) — 6 с (20.10). Нет clipboard API или отказ — запасной путь через execCommand */
   var toastT = 0;
   function sayCopied(btn, ok){
-    var msg = ok ? (EN ? 'Link copied' : 'Ссылка скопирована') : (EN ? 'Copy failed — copy the address bar' : 'Не скопировалось — скопируйте адрес из строки браузера');
+    var msg = ok ? T.copied : T.notCopied;
     var t = doc.getElementById('rc-copied');
     if(!t){
       t = doc.createElement('div'); t.id = 'rc-copied';
@@ -433,7 +452,7 @@
     t.textContent = ''; t.offsetWidth; t.textContent = (ok ? '✓ ' : '') + msg; t.style.opacity = '1';
     if(btn && ok){
       if(!btn.hasAttribute('data-sup-label')) btn.setAttribute('data-sup-label', btn.textContent);
-      btn.textContent = (EN ? 'Link copied' : 'Ссылка скопирована') + ' ✓';
+      btn.textContent = T.copied + ' ✓';
     }
     clearTimeout(toastT);
     toastT = setTimeout(function(){

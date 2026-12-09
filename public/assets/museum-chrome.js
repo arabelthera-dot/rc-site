@@ -33,22 +33,37 @@
   var doc = document, body = doc.body;
   if(!body) return;
 
-  /* ── подписи чипсов по id секции: единые для трёх музеев ── */
+  /* ── подписи оболочки: на языковой странице — window.MUSEUM_CHROME_STROKI (src/lib/den-razmetka.mjs,
+     obolochkaJs; r1152-p35, как календарь в #2532), без него — русские RU ── */
+  var RU = {
+    rolik:'Ролик', audiogid:'Аудиогид', zum:'Зум', kartina:'Картина', istoriya:'История', marshrut:'Маршрут',
+    atlas:'Атлас', fakty:'Факты', eshche:'Ещё', tema:'Тема', detali:'Детали', mir:'Мир', scena:'Сцена',
+    razbor:'Разбор', intervyu:'Интервью', igra:'Игра', igry:'Игры', sborka:'Сборка', viktorina:'Викторина',
+    sharada:'Шарада', mify:'Мифы', razvilka:'Развилка', ekskursiya:'Экскурсия', itog:'Итог', kalendar:'Календарь',
+    muzey:'Музей', razdely:'Разделы страницы', vse:'Все', svernut:'Свернуть', vseRazdely:'Все разделы страницы',
+    pred:'Предыдущий экспонат', sled:'Следующий экспонат', vseEksponaty:'Все экспонаты', sluchaynoe:'Случайное',
+    gorod:'В город-музей', chitat:'Читать историю', skopirovana:'Ссылка скопирована', share:'Поделиться страницей',
+    slushat:'Слушать аудиогид'
+  };
+  var S = window.MUSEUM_CHROME_STROKI || {};
+  function t(k){ return S[k] || RU[k]; }
+
+  /* ── подписи чипсов по id секции: единые для трёх музеев (ключ RU) ── */
   var LABEL = {
-    'video':'Ролик','rolik':'Ролик','rolik-kartiny':'Ролик','film':'Ролик',
-    'audioguide':'Аудиогид','audiogid':'Аудиогид',
-    'glubokiy-zum':'Зум','zum-po-polotnu':'Зум','zoomwrap':'Зум',
-    'kartina-i-hudozhnik':'Картина','story':'История','istoriya':'История',
-    'put':'Маршрут','routewrap':'Маршрут','atlas':'Атлас',
-    'trudno-poverit':'Факты','more':'Ещё','theme-inventions':'Тема',
+    'video':'rolik','rolik':'rolik','rolik-kartiny':'rolik','film':'rolik',
+    'audioguide':'audiogid','audiogid':'audiogid',
+    'glubokiy-zum':'zum','zum-po-polotnu':'zum','zoomwrap':'zum',
+    'kartina-i-hudozhnik':'kartina','story':'istoriya','istoriya':'istoriya',
+    'put':'marshrut','routewrap':'marshrut','atlas':'atlas',
+    'trudno-poverit':'fakty','more':'eshche','theme-inventions':'tema',
     /* 03.08: секции, которые выпадали из панели на всех трёх флагманах */
-    'chto-zametit':'Детали','mirovoy-kontekst':'Мир','scene-baku':'Сцена',
-    'kontekst':'Мир','razbor':'Разбор',
-    'chat':'Интервью','chat-sec':'Интервью',
-    'game':'Игра','games':'Игры','pohod':'Игра','geom-sec':'Игра',
-    'game-trajectory':'Игра','game-landing':'Игра','assemble':'Сборка',
-    'quiz':'Викторина','quiz-sec':'Викторина','sharada':'Шарада','myth-sec':'Мифы',
-    'fork':'Развилка','excursion':'Экскурсия','result':'Итог','calendar':'Календарь'
+    'chto-zametit':'detali','mirovoy-kontekst':'mir','scene-baku':'scena',
+    'kontekst':'mir','razbor':'razbor',
+    'chat':'intervyu','chat-sec':'intervyu',
+    'game':'igra','games':'igry','pohod':'igra','geom-sec':'igra',
+    'game-trajectory':'igra','game-landing':'igra','assemble':'sborka',
+    'quiz':'viktorina','quiz-sec':'viktorina','sharada':'sharada','myth-sec':'mify',
+    'fork':'razvilka','excursion':'ekskursiya','result':'itog','calendar':'kalendar'
   };
   var SKIP = {'catalog':1,'kuda-dalshe':1,'final':1};
 
@@ -258,9 +273,9 @@
     if(!doc.getElementById('story') || !doc.getElementById('audioguide')) return;
     var box = el('div', 'hero-btns',
       '<button class="btn gold" type="button" data-mc-to="story">'
-      + (T.readStory || 'Читать историю ↓') + '</button>'
+      + (T.readStory || t('chitat') + ' ↓') + '</button>'
       + '<button class="btn ghost" type="button" data-mc-to="audioguide">'
-      + (T.listenGuide || '<svg aria-hidden="true" focusable="false" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Слушать аудиогид') + '</button>');
+      + (T.listenGuide || '<svg aria-hidden="true" focusable="false" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> ' + t('slushat')) + '</button>');
     box.addEventListener('click', function(e){
       var b = e.target && e.target.closest ? e.target.closest('[data-mc-to]') : null;
       if(!b) return;
@@ -325,7 +340,7 @@
     oldBack = null;
   }
   if(!oldBack && M.href && !crumbHome){
-    var back = el('a','backbtn','<span class="ar">←</span>'+(M.title||'Музей'));
+    var back = el('a','backbtn','<span class="ar">←</span>'+(M.title||t('muzey')));
     back.href = M.href;
     body.insertBefore(back, body.firstChild);
   }
@@ -339,7 +354,7 @@
   if(C.shareRow !== false && !doc.querySelector('.sharerow') && anchor && anchor.parentNode){
     madeShare = true;
     var srow = el('div','sharerow',
-      '<button class="sharebtn" type="button" id="sharebtn"><span>⤴</span>'+(T.share||'Поделиться страницей')+'</button>'
+      '<button class="sharebtn" type="button" id="sharebtn"><span>⤴</span>'+(T.share||t('share'))+'</button>'
       + '<span class="sharehint" id="sharehint"></span>');
     anchor.parentNode.insertBefore(srow, anchor.nextSibling);
   }
@@ -358,7 +373,7 @@
       var payload = {title: s.title || doc.title, text: s.text || '', url: url};
       if(navigator.share){navigator.share(payload).catch(function(){}); return;}
       if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(function(){hint('Ссылка скопирована');}, function(){hint(url);});
+        navigator.clipboard.writeText(url).then(function(){hint(t('skopirovana'));}, function(){hint(url);});
         return;
       }
       hint(url);
@@ -377,15 +392,15 @@
       var id = s.id;
       if(!id || SKIP[id]) return;
       if(Array.isArray(C.navIds) && C.navIds.indexOf(id) === -1) return;
-      var lab = s.getAttribute('data-nav') || (C.labels && C.labels[id]) || LABEL[id];
+      var lab = s.getAttribute('data-nav') || (C.labels && C.labels[id]) || (LABEL[id] && t(LABEL[id]));
       if(!lab) return;
       if(chips.some(function(c){return c.lab === lab;})) return;   /* «Игра 1/2» — один чип */
       chips.push({id:id, lab:lab});
     });
     if(chips.length > 2){
-      madeNav = true; nav = el('nav'); nav.id = 'secnav'; nav.setAttribute('aria-label','Разделы страницы');
+      madeNav = true; nav = el('nav'); nav.id = 'secnav'; nav.setAttribute('aria-label',t('razdely'));
       var row = el('div','row');
-      if(M.href && C.showMuseumHome !== false){var hm = el('a','home', M.homeLabel || '← Музей'); hm.href = M.href; row.appendChild(hm);}
+      if(M.href && C.showMuseumHome !== false){var hm = el('a','home', M.homeLabel || '← ' + t('muzey')); hm.href = M.href; row.appendChild(hm);}
       chips.forEach(function(c){var a = el('a', null, c.lab); a.href = location.href.split('#')[0] + '#' + c.id; row.appendChild(a);});
       nav.appendChild(row);
       var prog = el('div','prog'); prog.id = 'secprog'; nav.appendChild(prog);
@@ -423,11 +438,11 @@
     /* Р383: на узком экране чипы, которые не влезают, не режутся краем («Ещ…»): строка переносится, видна первая,
        остальные — под кнопкой «Все ▾». Вид — rc-secnav.css (.sv, .vse). */
     if(nrow && !nav.querySelector('.vse')){
-      var vse = el('button','vse','Все ▾'); vse.type = 'button'; vse.setAttribute('aria-expanded','false');
-      vse.setAttribute('aria-label','Все разделы страницы');
+      var vse = el('button','vse',t('vse') + ' ▾'); vse.type = 'button'; vse.setAttribute('aria-expanded','false');
+      vse.setAttribute('aria-label',t('vseRazdely'));
       var svSet = function(open){
         nav.classList.toggle('open', open); vse.setAttribute('aria-expanded', open ? 'true' : 'false');
-        vse.textContent = open ? 'Свернуть ▴' : 'Все ▾';
+        vse.textContent = open ? t('svernut') + ' ▴' : t('vse') + ' ▾';
       };
       vse.addEventListener('click', function(){ svSet(!nav.classList.contains('open')); });
       nrow.addEventListener('click', function(e){ if(e.target.closest('a')) svSet(false); });
@@ -474,7 +489,7 @@
       if(doc.querySelector('.mcnav.'+cfg[0])) return;
       var a = el('a','mcnav '+cfg[0]);
       a.href = d.href;
-      a.setAttribute('aria-label', (cfg[0]==='prev'?'Предыдущий экспонат: ':'Следующий экспонат: ')+(d.title||''));
+      a.setAttribute('aria-label', t(cfg[0]==='prev'?'pred':'sled') + ': '+(d.title||''));
       var ar = el('span','ar', cfg[1]), tx = el('span','tx', d.title || '');
       if(cfg[0]==='prev'){a.appendChild(ar); a.appendChild(tx);} else {a.appendChild(tx); a.appendChild(ar);}
       body.appendChild(a); arrows.push(a);
@@ -491,7 +506,7 @@
   /* ── 5. строка «Случайное · Все экспонаты · В город-музей» ── */
   (function(){
     if(doc.querySelector('.wayrow')) return;
-    var all = C.all || (M.href ? {href:M.href, label:'Все экспонаты'} : null);
+    var all = C.all || (M.href ? {href:M.href, label:t('vseEksponaty')} : null);
     var pool = (C.random || []).filter(function(u){
       return u.split('/').pop() !== location.pathname.split('/').pop();
     });
@@ -500,7 +515,7 @@
     var inside = doc.getElementById('kuda-dalshe');
     var kartochki = !!(inside && inside.querySelector('.kd-grid'));
     if(pool.length){
-      var d = el('a','dice', T.dice || '🎲 Случайное');
+      var d = el('a','dice', T.dice || '🎲 ' + t('sluchaynoe'));
       d.href = '#';
       d.addEventListener('click', function(e){
         e.preventDefault();
@@ -508,9 +523,9 @@
       });
       row.appendChild(d);
     }
-    if(!kartochki && all && all.href){var a2 = el('a', null, all.label || T.all || 'Все экспонаты'); a2.href = all.href; row.appendChild(a2);}
+    if(!kartochki && all && all.href){var a2 = el('a', null, all.label || T.all || t('vseEksponaty')); a2.href = all.href; row.appendChild(a2);}
     var city = C.city || '../../index.html';
-    if(!kartochki){var a3 = el('a', null, T.city || 'В город-музей'); a3.href = city; row.appendChild(a3);}
+    if(!kartochki){var a3 = el('a', null, T.city || t('gorod')); a3.href = city; row.appendChild(a3);}
     if(row.children.length < (kartochki ? 1 : 2)) return;
 
     /* по стандарту строка живёт в блоке «Куда дальше»; где его нет —
