@@ -34,6 +34,7 @@
         "perevod_pervym": {"type": "boolean", "description": "Пункт 4 учёта (Р1077, Р1078): дни музея переводятся ночным долгом раньше прочих (MUZEI_PUNKTA4) и считаются в workspace tools/perevod-schet.py."},
         "pasport": {"type": "boolean", "description": "Р975 п.18–19 (Р783): «паспорт» в календаре музея (rc-pasport.js) и итог дня до полуночи на полных страницах (full-pages.mjs, data-rc-pomnit). Новый музей включается этой строкой, не правкой кода (Р1179)."},
         "title_istorii": {"type": "boolean", "description": "Р975 п.12: <title> дня старого формата с хуком — «<дата> в истории России: <хук>», как у шаблона DenObshchiy (src/pages/muzei/[slug]/den/[key].astro). Новый музей включается этой строкой, не правкой кода (Р1179)."},
+        "sosedi_polnye": {"type": "boolean", "description": "Р165: «Куда дальше» и стрелки шапки полной страницы дня — ближайшие по году полные страницы того же музея (src/lib/sosedi-polnye.mjs). Новый музей включается этой строкой, не правкой кода (Р1179)."},
         "stub": {"type": "boolean"}
       },
       "not": {"anyOf": [
