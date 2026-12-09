@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { nePerevodit } from '../lib/perevod.mjs';
 import { audiogidDnya } from '../lib/den-obshchee.mjs';
 import { urovniPazla } from '../lib/dni-iskusstvo.mjs';
-import { q, json, chromeJs, scoreJs, itogDnya, ballyDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka, skrytHronologiyu } from '../lib/den-razmetka.mjs';
+import { q, json, chromeJs, obolochkaJs, scoreJs, itogDnya, ballyDnya, ballyZaIgru, schetNol, quizJs, knopkiJs, udaryHtml, faktyHtml, kudaHtml, opisanieId, opisanieHtml, podpisHtml, stavkaPlashka, skrytHronologiyu } from '../lib/den-razmetka.mjs';
 import { vspomniOn, vspomniHtml, vspomniCss, vspomniJs, vspomniDannye, seriyaHtml, seriyaCss, seriyaJs } from '../lib/istoriya.mjs';
 // «Вспомни» (п.503, Р745): блок над викториной и скрипт — только при флаге, выключено.
 import { titleVkladki, titleIstorii } from '../lib/title-vkladki.mjs';
@@ -673,6 +673,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {poza && <script is:inline type="text/plain" data-pozzhe="#poza" src={K + 'assets/iskusstvo-poza.js'}></script>}
 <script is:inline>window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
 {chrome && <script is:inline set:html={chrome}></script>}
+{!ru && <script is:inline set:html={obolochkaJs(lang.code)}></script>}
 <script is:inline src={K + 'assets/museum-chrome.js'}></script>
 <script is:inline set:html={`window.MUSEUM_SUPPORT={museum:${q(muzeyName)}};`}></script>
 <script is:inline src={K + 'assets/museum-support.js'}></script>
