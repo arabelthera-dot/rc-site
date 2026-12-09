@@ -41,6 +41,14 @@ export function chitat(papka, id) {
   return est ? fayl : null;
 }
 
+/** Один язык дня: только файл <папка>/<код>/<id>.json — { _, <код>, _otpechatki, _gotovo } или null. Кому нужен один язык,
+ *  не склеивают все сорок через chitat(): страницы 404 и «Россия и вы» на каждый язык читали все файлы всех дней
+ *  (профиль сборки 09.12, п.89: chitat и readFileSync — 200 с из 338). */
+export function chitatYazyk(papka, id, code) {
+  const f = path.join(papka, code, `${id}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+
 /** Все id, у которых есть хоть один язык в папках языков. */
 export function vseId(papka) {
   const out = new Set();
