@@ -47,6 +47,7 @@ jobs:
       sha: ${{ steps.p.outputs.sha }}
       proverit: ${{ steps.p.outputs.proverit }}
       pages: ${{ steps.p.outputs.pages }}
+      slomana: ${{ steps.p.outputs.slomana }}
     steps:
       - id: p
         env:
@@ -69,7 +70,37 @@ jobs:
           paket=$(jq -r '.paket // .shag // .build // "net"' <<<"$zadachi"); pages=$(jq -r '.deploy // "net"' <<<"$zadachi")
           echo "deploy $RUN: ветка $vetka, коммит $sha, пакет $paket, Pages $pages"
           proverit=false; [ "$vetka" = main ] && [ "$paket" = success ] && proverit=true
-          printf 'run=%s\nsha=%s\nproverit=%s\npages=%s\n' "$RUN" "$sha" "$proverit" "$pages" >> "$GITHUB_OUTPUT"
+          slomana=false; [ "$vetka" = main ] && [ "$(jq -r '.build // "net"' <<<"$zadachi")" = failure ] && slomana=true
+          printf 'run=%s\nsha=%s\nproverit=%s\npages=%s\nslomana=%s\n' "$RUN" "$sha" "$proverit" "$pages" "$slomana" >> "$GITHUB_OUTPUT"
+  # Брак дней в main — отчёт после выкладки и ночной пересборки (Р1175, п.96). Заявка красна только своим днём, а брак
+  # чужого дня пропускает строкой «чужой день: …» (scripts/lib/svoy-den.mjs); main же собирается строго, и такой брак
+  # роняет build выкладки. Здесь он выносится в итог прогона zhivoy: строки «карточки дней …» из журнала упавшей сборки.
+  # Пять вопросов: задевает — только чтение журнала прогона deploy; нужно — github.token (actions: read); без нужного —
+  # красная задача; проверка — первый упавший build на main; откат — убрать эту задачу и выход slomana.
+  kartochki-main:
+    needs: nado
+    if: needs.nado.outputs.slomana == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ needs.nado.outputs.run }}
+        run: |
+          # Строка журнала: «задача<TAB>шаг<TAB>время текст» — берём текст от «карточки дней (» до стека «    at ».
+          # Журнал — сначала в файл: сбой gh (журнал истёк, лимит API) роняет шаг, а не выдаёт себя за «не карточки».
+          gh run view "$RUN" -R "$GITHUB_REPOSITORY" --log-failed > zhurnal.txt
+          nahodki=$(cut -f3- zhurnal.txt | sed -E 's/^[0-9T:.Z-]+ //' \
+            | sed -n '/карточки дней (/,/^ *at /p' | grep -v '^ *at ' | head -200)
+          {
+            echo "### Брак дней в main — сборка выкладки $RUN упала (Р1175)"
+            if [ -n "$nahodki" ]; then echo '```'; echo "$nahodki"; echo '```'
+            else echo "Сборка упала не на карточках дней — журнал: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$nahodki" ] && echo "$nahodki"
+          exit 1
   # Живой сайт после выкладки в Россию (Р536, п. 9) — post-deploy smoke на Playwright: машина открывает
   # https://russian-civilization.ru как посетитель — страницы дней, изменённых этой выкладкой (git diff от прошлой
   # успешной выкладки), а нет таких — выборку (tests/smoke/dni.spec.mjs). Страница 200 и равна выложенной сборке, хук
