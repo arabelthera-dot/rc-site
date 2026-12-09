@@ -4,10 +4,13 @@
 // (по кругу, 14 декабря → 1 января), подпись — её <h1>, строка под ней — хук её карточки дня. Новая полная страница
 // встаёт в цепочку сама; ссылка ведёт только на собранную полную страницу — битой не бывает. Нижняя строка
 // «← предыдущий / следующий день» (sosediHtml в full-pages.mjs) по-прежнему ведёт на соседние дни календаря.
+import fs from 'node:fs';
 import { decode } from './imya-muzeya.mjs';
 
-// Музеи, где блок и стрелки — соседи по дням года. Остальные музеи — своим порядком, пока не решено иначе.
-export const SOSEDI_POLNYE = new Set(['izobreteniya']);
+// Музеи, где блок и стрелки — соседи по дням года: поле sosedi_polnye в src/data/museums.json (Р1179 — новый музей
+// включается строкой каталога, не правкой кода). Остальные музеи — своим порядком, пока не решено иначе.
+export const SOSEDI_POLNYE = new Set(JSON.parse(fs.readFileSync('src/data/museums.json', 'utf8')).museums
+  .filter((m) => m.sosedi_polnye).map((m) => m.slug));
 
 export function polnyeSosedi(keys, key) {
   const k = [...new Set(keys)].sort(), i = k.indexOf(key), n = k.length;
