@@ -14,8 +14,10 @@ import { test, expect } from '@playwright/test';
 const KOREN = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const DIST = process.env.SMOKE_DIST ? path.resolve(process.env.SMOKE_DIST) : null;
 // Выборка без изменённых дней — только дни в работе: музеи не в работе живой проверкой не открываются (Р1027: zhivoy
-// красный на /muzei/arhitektura/den/01-01/ — первой по алфавиту шла архитектура, не в работе). Сменился музей — правка здесь.
-const V_RABOTE = 'iskusstvo/01';
+// красный на /muzei/arhitektura/den/01-01/ — первой по алфавиту шла архитектура, не в работе). Музеи и месяц — из рамки
+// data/rabochie-dni.json (Р1179: перечней музеев в коде нет, сменился музей — правка там).
+const RAMKA = JSON.parse(fs.readFileSync(path.join(KOREN, 'data/rabochie-dni.json'), 'utf8'));
+const V_RABOTE = RAMKA['музеи'].map((m) => `${m}/${RAMKA['месяц']}`).join(',');
 const MES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 const stranica = (d) => `/muzei/${d.split('/')[0]}/den/${d.split('/')[1]}/`;

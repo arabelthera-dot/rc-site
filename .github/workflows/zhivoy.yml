@@ -133,10 +133,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ needs.nado.outputs.sha }}
+          # data/gody — ради data/rabochie-dni.json: в cone-режиме берутся файлы прямо в папках-предках (git-scm.com/docs/git-sparse-checkout, cone mode);
+          # dni-shablon целиком — все музеи с konveyer (Р1179).
           sparse-checkout: |
             tests/smoke
             src/content/days
-            src/content/dni-shablon/iskusstvo
+            src/content/dni-shablon
+            data/gody
             src/data/perevod
             src/data/stroki
             src/lib
