@@ -1,5 +1,5 @@
 // Календарь музея для движка museum-calendar-month.js на языковой странице дня (r1148, п.35): записи на языке,
-// адрес дня — тот же язык, если день переведён (как naYazyke в DenIskusstvo), подписи — window.MUSEUM_CALENDAR_STROKI.
+// адрес дня — тот же язык, если день переведён (как naYazyke в DenObshchiy), подписи — window.MUSEUM_CALENDAR_STROKI.
 // Прежде языковая страница брала русский kalendar-dney.<хеш>.js, и при листании месяцев сетка рисовалась по-русски.
 // Один файл на музей и язык — браузер берёт его из кэша, как русский src/pages/muzei/[slug]/kalendar-dney.js.ts.
 import type { APIRoute } from 'astro';

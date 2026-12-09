@@ -6,17 +6,16 @@ import { getCollection } from 'astro:content';
 import { kartochki } from '../../../../lib/dni-shablon.mjs';
 import DenIzobreteniya from '../../../../layouts/DenIzobreteniya.astro';
 import DenNeSdayutsya from '../../../../layouts/DenNeSdayutsya.astro';
-import DenIskusstvo from '../../../../layouts/DenIskusstvo.astro';
+import DenObshchiy from '../../../../layouts/DenObshchiy.astro';
 export async function getStaticPaths() {
   const museums = await getCollection('museums');
-  const layouts = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya, iskusstvo: DenIskusstvo };
   // Карточки с `adres: den` (Р286) живут на обычном адресе den/ММ-ДД (den/[key].astro), здесь — только пробы.
   return kartochki().filter((d) => d.adres !== 'den').map((d) => {
-    if (!layouts[d.muzei]) throw new Error(`den-shablon: у музея ${d.muzei} нет шаблона дня`);
     return { params: { slug: d.muzei, key: d.key }, props: { d, museum: museums.find((m) => m.id === d.muzei)!.data } };
   });
 }
 const { d, museum } = Astro.props;
-const Layout = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya, iskusstvo: DenIskusstvo }[d.muzei];
+// Свой layout — у изобретений и «Не сдаются» (Р1042), остальные музеи — общий шаблон (Р1179).
+const Layout = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya }[d.muzei] ?? DenObshchiy;
 ---
 <Layout d={d} museum={museum} />

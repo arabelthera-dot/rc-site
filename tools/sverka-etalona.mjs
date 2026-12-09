@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 
-const { SKHEMY } = await import('../src/lib/dni-shablon.mjs');
+const { skhemaDnya } = await import('../src/lib/dni-shablon.mjs');
 const { kartochkaUtv } = await import('../src/lib/skhema-utverzhdeno.mjs');
 const { faktyIzUtverzhdeno, dolgPropuskov, propuskVneDolga } = await import('../src/lib/fakty-iz-utverzhdeno.mjs');
 const { rasskazIzUtverzhdeno } = await import('../src/lib/rasskaz-iz-utverzhdeno.mjs');
@@ -39,8 +39,7 @@ export async function sverkaEtalona(muzei, key) {
   // Карточка шаблона дня — есть не у каждого дня.
   const kartochka = path.join('src/content/dni-shablon', muzei, `${key}.yaml`);
   if (fs.existsSync(kartochka)) {
-    if (!SKHEMY[muzei]) oshibki[0].push(`у музея ${muzei} нет схемы карточки дня`);
-    else {
+    {
       const syro = YAML.parse(fs.readFileSync(kartochka, 'utf8'));
       // Часть 3: факты из утверждённой карточки (faktyIzUtverzhdeno) — ошибка, если день не на образце без копии.
       const izUtv = faktyIzUtverzhdeno(syro, muzei, key);
@@ -53,7 +52,7 @@ export async function sverkaEtalona(muzei, key) {
         // (proveritKartochku, Р968 п.2); без этого день со ссылкой на картину ложно красный по zum/oblozhka.
         const izKartin = zapolnitIzKartochek(dano, muzei);
         oshibki[3].push(...izKartin.oshibki);
-        const r = SKHEMY[muzei].safeParse(dano);
+        const r = skhemaDnya(muzei).safeParse(dano);
         if (!r.success) {
           for (const i of r.error.issues) {
             const p = osn(i);

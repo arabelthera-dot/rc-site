@@ -26,11 +26,10 @@ const MUZEI_NOVOGO_ETALONA = new Set(['iskusstvo']);
 // Карточка шаблона дня — есть не у каждого дня.
 const kartochka = path.join('src/content/dni-shablon', muzei, `${key}.yaml`);
 if (fs.existsSync(kartochka)) {
-  const { SKHEMY } = await import('../src/lib/dni-shablon.mjs');
+  const { skhemaDnya } = await import('../src/lib/dni-shablon.mjs');
   const { proveritKartochku } = await import('../src/lib/den-obshchee.mjs');
-  if (!SKHEMY[muzei]) oshibki.push(`src/content/dni-shablon/${muzei}: у музея нет схемы карточки дня`);
-  else {
-    const k = proveritKartochku(kartochka, muzei, SKHEMY[muzei]);
+  {
+    const k = proveritKartochku(kartochka, muzei, skhemaDnya(muzei));
     for (const s of k.preduprezhdeniya) console.warn(`[kartinki-fajly] ${s}`);
     for (const s of k.kachestvo ?? []) console.warn(`[proverki-kachestva] ${s}`);
     if (k.oshibki.length) oshibki.push(...k.oshibki); else ok(`${kartochka}: схема и стандарт дня`);

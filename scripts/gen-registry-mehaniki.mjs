@@ -1,7 +1,7 @@
 // Реестр механик дня искусства (Р906, шаг 5 стандарта дня): одна механика — свой public/assets/iskusstvo-mehaniki/<поле>.js и .css,
 // в шапке .js — «@mehanika pole=<поле карточки> nazvanie=<название из REGISTRY.md>». Номер (M-NN) берётся из таблиц
 // docs/interactive/REGISTRY.md russian-civilization по названию механики — свой номер в коде не пишется.
-// Выход — src/data/mehaniki-iskusstvo.json [{ pole, nomer, nazvanie, js, css }] по возрастанию номера; из него DenIskusstvo.astro
+// Выход — src/data/mehaniki-iskusstvo.json [{ pole, nomer, nazvanie, js, css }] по возрастанию номера; из него DenObshchiy.astro
 // подключает файлы механик, что есть у дня. Ошибка (выход 1): у механики нет номера в реестре, у названия два номера,
 // два файла с одним номером или полем, нет .css рядом с .js.
 // Запуск: node scripts/gen-registry-mehaniki.mjs        (реестр — $RC_REGISTRY или ~/projects/russian-civilization/docs/interactive/REGISTRY.md)

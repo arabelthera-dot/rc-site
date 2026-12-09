@@ -2,7 +2,7 @@
 // и «↑ Наверх» — собраны из старого main. prevyu.yml зовёт этот скрипт на вырезе дня до выкладки; красное — превью
 // не выкладывается, в заявке «не готов» без ссылок. Пункты — те же, что у живого сайта (tests/smoke/iskusstvo-390.spec.mjs):
 // шапка nav.rc-sitebar с «Русская цивилизация», кнопка меню ≡ в шапке; у страниц после --naverh ещё #rc-naverh видна,
-// когда страница прокручена ниже экрана (DenNaverh стоит только в DenIskusstvo.astro — дни из dni-shablon/iskusstvo).
+// когда страница прокручена ниже экрана (DenNaverh стоит только в DenObshchiy.astro — дни из dni-shablon/iskusstvo).
 // Образец — эмуляция телефона Playwright (https://playwright.dev/docs/emulation#viewport) и проверка видимости
 // (https://playwright.dev/docs/api/class-locator#locator-is-visible).
 // Запуск: node scripts/prevyu-390.mjs --adres http://127.0.0.1:8000/rc-museum-preview/prevyu/pr-2166 \

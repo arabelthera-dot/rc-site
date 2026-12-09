@@ -10,7 +10,7 @@ const osnovy = (t) => new Set((String(t ?? '').replace(/<[^>]+>/g, ' ').toLowerC
 // Общие слова, которые ответа не выдают.
 const OBSCHIE = new Set(['чтобы', 'котор', 'потом', 'после', 'когда', 'тольк', 'всего']);
 // Текст называет верный вариант ставки: в нём половина основ варианта без слов вопроса (Р928 п.8: ответ не раньше ставки).
-// Так прячутся пункты «Порядка» и факты до ответа — src/layouts/DenIskusstvo.astro, класс posle-stavki.
+// Так прячутся пункты «Порядка» и факты до ответа — src/layouts/DenObshchiy.astro, класс posle-stavki.
 export const nazyvaetOtvet = (t, st) => {
   const v = osnovy(st?.vopros), f = osnovy(t);
   const variant = [...osnovy(st?.varianty?.[st?.verno])].filter((o) => !v.has(o) && !OBSCHIE.has(o));

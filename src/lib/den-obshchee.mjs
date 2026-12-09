@@ -305,6 +305,7 @@ export function proveritKartochku(file, muzei, skhema) {
 // Карточки читаются и проверяются один раз на процесс сборки: страница дня зовёт загрузчик для себя и соседей,
 // повтор стоил ~1 с × 2 на страницу — сборка упиралась в лимит 15 мин (Р819). В astro dev (import.meta.env.DEV) —
 // без кэша, правка YAML видна сразу. Карточки только читаются — вызывающие их не меняют.
+// skhemy — функция «музей → схема карточки» (skhemaDnya, src/lib/dni-shablon.mjs).
 const KESH = new Map();
 export function zagruzitKartochki(DIR, skhemy) {
   if (import.meta.env?.DEV) return zagruzit(DIR, skhemy);
@@ -319,9 +320,8 @@ function zagruzit(DIR, skhemy) {
   const oshibki = [], chuzhie = [], preduprezhdeniya = [], kachestvo = [], propuski = [];
   const vse = fs.readdirSync(DIR).sort().flatMap((muzei) => {
     const files = fs.readdirSync(path.join(DIR, muzei)).filter((f) => f.endsWith('.yaml')).sort();
-    if (files.length && !skhemy[muzei]) throw new Error(`${DIR}/${muzei}: у музея нет схемы карточки дня`);
     return files.flatMap((f) => {
-      const k = proveritKartochku(path.join(DIR, muzei, f), muzei, skhemy[muzei]);
+      const k = proveritKartochku(path.join(DIR, muzei, f), muzei, skhemy(muzei));
       (chuzhoj(muzei, f.slice(0, -5)) ? chuzhie : oshibki).push(...k.oshibki); preduprezhdeniya.push(...k.preduprezhdeniya); kachestvo.push(...k.kachestvo ?? []);
       if (k.propusk) propuski.push(k.propusk);
       return k.data ? [k.data] : [];

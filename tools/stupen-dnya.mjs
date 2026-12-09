@@ -82,10 +82,10 @@ export async function prichinyDnya(muzei, key) {
       }
     });
     // 2. Предупреждения карточки (как в tools/proverka-dnya.mjs): размеры картинок и проверки качества.
-    const { SKHEMY } = await import('../src/lib/dni-shablon.mjs');
-    if (SKHEMY[muzei]) {
+    const { skhemaDnya } = await import('../src/lib/dni-shablon.mjs');
+    {
       const { proveritKartochku } = await import('../src/lib/den-obshchee.mjs');
-      const k = proveritKartochku(kartochka, muzei, SKHEMY[muzei]);
+      const k = proveritKartochku(kartochka, muzei, skhemaDnya(muzei));
       dobav('razmer', k.preduprezhdeniya);
       for (const t of k.kachestvo ?? []) {
         dobav(/\[п\.29/.test(t) ? 'povtor_teksta' : /\[п\.30/.test(t) ? 'ssylka' : 'licenziya', [t]);

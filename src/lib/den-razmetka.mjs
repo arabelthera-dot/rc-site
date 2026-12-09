@@ -239,7 +239,7 @@ export const stavkaPlashka = (code = 'ru', kratko = false) => `<div class="stavk
 export const poryadokPlashka = (code = 'ru') => `<div class="poryadok-plashka kratko"><span>${stroka(code, 'iskPoryadokPlashka')}</span> <a class="btn gold" href="#poryadok">${stroka(code, 'iskPoryadokSsylka')}</a></div>`;
 // Р1018: «Хронология» разбора (список, где каждый пункт <li><b>когда · что</b> — текст</li>) выдавала ответы «Порядка» и ставки.
 // Шаг с годом из poryadok.punkty[].kogda размыт до прохождения игры (класс skryt-poryadok), шаг с верным вариантом ставки — до ставки
-// (skryt-stavka); над списком — плашки с якорем к игре. Классы снимает POSLE_PORYADKA_JS / POSLE_STAVKI_JS в DenIskusstvo.astro.
+// (skryt-stavka); над списком — плашки с якорем к игре. Классы снимает POSLE_PORYADKA_JS / POSLE_STAVKI_JS в DenObshchiy.astro.
 const GOD = /\d{4}/g;
 export const skrytHronologiyu = (html, { poryadok, stavka } = {}, code = 'ru') => {
   const gody = new Set((poryadok?.punkty ?? []).flatMap((p) => String(p.kogda ?? '').match(GOD) ?? []));

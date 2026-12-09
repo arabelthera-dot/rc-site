@@ -7,7 +7,7 @@
 // /<код>/muzei/<музей>/kalendar-dney.js) — прогон в node:vm, 12 листаний месяца вперёд, карточка дня с записью и без:
 // прежде движок при листании рисовал «Февраль», «занято 3 дня из 28» на любой языковой странице.
 // r1152-p35: и подписи оболочки — полоса разделов, стрелки, «Поделиться» (public/assets/museum-chrome.js) и блок
-// «Поддержать проект» (public/assets/museum-support.js). Шаблон DenIskusstvo кладёт их словарь в страницу
+// «Поддержать проект» (public/assets/museum-support.js). Шаблон DenObshchiy кладёт их словарь в страницу
 // (src/lib/den-razmetka.mjs strokiObolochki/obolochkaJs, строки obol*/podd* в src/data/stroki). Машина проверяет:
 // в словаре языка нет кириллицы; каждая подпись движка (RU-ключ museum-chrome.js, S.<ключ> museum-support.js) есть
 // в словаре; в коде museum-chrome.js нет русских строк мимо словаря (кроме слогана SLOGAN, у него своя проверка).

@@ -24,21 +24,28 @@ export const PODPISI_SHABLONA = {
   },
 };
 
+// Музей без своих подписей (новый, Р1179) — подпись из карточки дня, нет её — общая строка; про картины в них ничего.
+export const PODPISI_OBSHCHIE = { ...PODPISI_SHABLONA.iskusstvo, 'kalendar.kicker': 'kalendarMuzeyaMenyu', 'kalendar.intro': null };
+
 const pole = (d, put) => put.split('.').reduce((o, k) => o?.[k], d);
 export const podpisShablona = (muzei, d, put, s, ru) => {
+  if (!PODPISI_SHABLONA[muzei]) return pole(d, put) ?? (PODPISI_OBSHCHIE[put] ? s(PODPISI_OBSHCHIE[put]) : undefined);
   const klyuch = PODPISI_SHABLONA[muzei][put];
   return ru ? s(klyuch) : pole(d, put) ?? s(klyuch);
 };
 
 // Файлы, из которых рисуется день музея; их отпечаток — версия шаблона. src/lib/den-razmetka.mjs общий с другими
 // музеями — в отпечаток не входит (заморозка не держит чужие дни); заголовки фактов из него сверяет проверка dist.
+// Общий шаблон дня (Р1179) — src/layouts/DenObshchiy.astro: им рисуется любой музей без своего layout, схема карточки —
+// src/lib/dni-iskusstvo.mjs (общая, музейное в ней — необязательные поля).
 export const SHABLON_FAYLY = {
-  iskusstvo: ['src/layouts/DenIskusstvo.astro', 'src/lib/dni-iskusstvo.mjs', 'src/lib/shablon-dnya.mjs'],
+  iskusstvo: ['src/layouts/DenObshchiy.astro', 'src/lib/dni-iskusstvo.mjs', 'src/lib/shablon-dnya.mjs'],
 };
+const faylyShablona = (muzei) => SHABLON_FAYLY[muzei] ?? SHABLON_FAYLY.iskusstvo;
 
 export const versiyaShablona = (muzei, koren = process.cwd()) => {
   const h = crypto.createHash('sha256');
-  for (const f of SHABLON_FAYLY[muzei]) h.update(f + '\0' + fs.readFileSync(path.join(koren, f), 'utf8').replace(/\r\n/g, '\n') + '\0');
+  for (const f of faylyShablona(muzei)) h.update(f + '\0' + fs.readFileSync(path.join(koren, f), 'utf8').replace(/\r\n/g, '\n') + '\0');
   return h.digest('hex').slice(0, 12);
 };
 
