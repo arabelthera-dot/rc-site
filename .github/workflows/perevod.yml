@@ -137,9 +137,12 @@ jobs:
             /package.json
             /package-lock.json
           sparse-checkout-cone-mode: false
-      # ночью список — долг перевода (Р1027): нужны src/lib и пакет yaml
-      - if: github.event_name == 'schedule' || inputs.dolg
-        run: npm ci --ignore-scripts --no-audit --no-fund
+      # ночью список — долг перевода (Р1027): нужны src/lib и пакет yaml.
+      # Пакеты — при любом запуске (О2 п.4, 09.12.2026): scripts/perevod-gruppy.mjs с #2575 берёт yaml и src/lib, а шаг ставил
+      # пакеты только догону — каждый прогон по слиянию карточки падал в plan (ERR_MODULE_NOT_FOUND, прогон 48264126645),
+      # новые карточки не переводились. Как в мире — зависимости ставятся до любого шага, что их зовёт
+      # (https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs#installing-dependencies). Откат — вернуть if.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - id: plan
         run: |
           if [ "$DOLG" = true ]; then
