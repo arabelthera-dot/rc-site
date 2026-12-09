@@ -3,11 +3,10 @@
 # Кто кандидат — scripts/adres-dnya.mjs spisok: карточка без adres: den, а выпуск реестра (16:9 и 9:16) и mp3 гида — в main.
 # Включает тот же штатный шаг: НС — scripts/ns-konveyer.mjs ММ-ДД (замки ns-zamki, схема дня), изобретения — схема и стандарт дня
 # сборки (scripts/adres-dnya.mjs vklyuchit). Замки не прошли — заявки нет, причина в сводке прогона. Сборка заявки — вторая проверка.
-# Когда: push в main по файлам роликов, гидов, реестра и карточек; по завершении rolik-na-sait; раз в час. Почему ещё и час:
-# до Р825 (18.11) заявки rolik-na-sait сливал GITHUB_TOKEN, а событие от GITHUB_TOKEN новых прогонов push не запускает (docs.github.com,
-# «Triggering a workflow from a workflow») — без расписания день ждал бы ручной правки.
+# Когда: push в main по файлам роликов, гидов, реестра и карточек — один запуск (п.93 z3a, строки 48–50): заявки
+# rolik-na-sait сливает SLIYANIE_TOKEN (Р825), их слияние запускает push; запуск после rolik-na-sait и час-страховка сняты.
 # Ветка дня — avto/adres-<музей>-<ММ-ДД>; открытая заявка не дублируется. Одобрение ждущих проверок — как rolik-na-sait.yml.
-# Выключатель — переменная ADRES_DNYA = '0' (push, расписание и rolik-na-sait спят, ручной пуск работает). Откат — удалить этот файл.
+# Выключатель — переменная ADRES_DNYA = '0' (push спит, ручной пуск работает). Откат — удалить этот файл.
 # Ручной пуск: gh workflow run adres-dnya.yml [-f den='izobreteniya 02-03']
 name: adres-dnya
 on:
@@ -15,14 +14,8 @@ on:
     branches: [main]
     paths:
       - 'public/muzei/*/audio-guide-*'
-      - 'public/muzei/*/video/day-*'
       - 'public/video/registry/**'
       - 'src/content/dni-shablon/**'
-  workflow_run:
-    workflows: [rolik-na-sait]
-    types: [completed]
-  schedule:
-    - cron: '41 * * * *'
   workflow_dispatch:
     inputs:
       den:

@@ -4,12 +4,9 @@ rules:
   dangerous-triggers:
     ignore:
       - kanaly-novyy-den.yml:9
-      - smoke.yml:11
-      # 16.11 (Р792): тот же шаблон — только свой репозиторий, код заявки не запускается
-      - adres-dnya.yml:21
       # 07.12 (Р975 п.27): issue_comment — пишет только владелец репозитория (if), код берётся из main, текст комментария — через env
       - okno-otvet.yml:15
-      # 07.12 (Р1129 п.89): живая проверка вынесена из deploy.yml — как smoke.yml, коммит берётся только с main после успешного paket
+      # 07.12 (Р1129 п.89): живая проверка вынесена из deploy.yml — коммит берётся только с main после успешного paket
       - zhivoy.yml:13
       # 09.12 (Р1129 п.89): замер выкладки — без actions/checkout и кода заявки, только с main (if), читает API прогона и живой /sborka.txt
       - zamer-vykladki.yml:16

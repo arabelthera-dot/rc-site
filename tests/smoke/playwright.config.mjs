@@ -3,7 +3,8 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
   timeout: 30_000,
-  retries: 1,
+  // без повтора (п.93 z3a): «retry #1» прятал нестабильную проверку — она должна быть красной с первого раза
+  retries: 0,
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'otchet' }]],
   use: {
     baseURL: process.env.SMOKE_URL || 'https://russian-civilization.ru',

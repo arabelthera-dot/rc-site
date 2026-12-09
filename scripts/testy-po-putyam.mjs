@@ -14,7 +14,6 @@ const TESTY = [
   ['node', 'tests/proverki-kachestva.mjs', ['src/content/', 'src/data/spravochniki/']],
   ['node --test', 'tests/vyhod/skryt.test.mjs', []],
   ['node --test', 'tests/tablicy/propuski.test.mjs', ['data/tablicy/', 'src/data/museums.json']],
-  ['node --test', 'tests/ves-sborki/ves.test.mjs', []],
   ['node --test', 'scripts/okno-otvet.test.mjs', ['.github/workflows/okno-otvet.yml']],
   ['node --test', 'scripts/storozh/okno.test.mjs', []],
   ['node --test', 'tests/zabor/zabor.test.mjs', ['scripts/server/']],

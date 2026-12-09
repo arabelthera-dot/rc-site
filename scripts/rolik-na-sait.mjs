@@ -37,8 +37,18 @@ const sekund = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'секунду' 
 const muzeiSajta = () => new Set(JSON.parse(fs.readFileSync(path.join(KOREN, 'src/data/museums.json'), 'utf8')).museums.map((m) => m.slug));
 const vetka = (teg) => `avto/rolik-${teg}`;
 
+// vypusk.json выпуска не меняется после публикации — читанный лежит в ROLIK_KESH (кэш прогонов rolik-na-sait.yml),
+// запрос к API — только за новыми выпусками (п.93 z3a, строка 43: каждый пуск качал все выпуски и съедал лимит API).
+function vypuskJson(teg) {
+  const kesh = process.env.ROLIK_KESH && path.join(process.env.ROLIK_KESH, `${teg}.json`);
+  if (kesh && fs.existsSync(kesh)) return fs.readFileSync(kesh, 'utf8');
+  const t = gh('release', 'download', teg, '-R', ROLIK, '-p', 'vypusk.json', '-O', '-');
+  if (kesh) { fs.mkdirSync(path.dirname(kesh), { recursive: true }); fs.writeFileSync(kesh, t); }
+  return t;
+}
+
 function manifest(teg) {
-  const m = JSON.parse(gh('release', 'download', teg, '-R', ROLIK, '-p', 'vypusk.json', '-O', '-'));
+  const m = JSON.parse(vypuskJson(teg));
   const muzei = muzeiSajta();
   if (!muzei.has(m.muzei)) throw new Error(`${teg}: музея «${m.muzei}» нет в src/data/museums.json`);
   if (m.vid === 'rolik') {

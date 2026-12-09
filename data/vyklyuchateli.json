@@ -58,15 +58,13 @@
     { "imya": "RC_SUBTITRY_PEREVOD", "znachenie": null, "po_umolchaniyu": "'1' — перевод субтитров на push в main работает", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "REDIR_STROGO", "znachenie": "1", "po_umolchaniyu": "в процессах не читается: polnota строгая всегда, обход continue-on-error снят (разбор заплаток п.32, Р1160, 09.12.2026)", "zhivaya": false, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "ROLIK_NA_SAIT", "znachenie": null, "po_umolchaniyu": "'1' — rolik-na-sait.yml работает", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
-    { "imya": "RU_DEPLOY_URL", "znachenie": null, "po_umolchaniyu": "пусто — адреса выкладки в РФ нет", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2026-12-31" },
     { "imya": "RU_ROLIK_MAX_MB", "znachenie": null, "po_umolchaniyu": "50 МБ на ролик", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "RU_SAYT_MAX_MB", "znachenie": null, "po_umolchaniyu": "1000 МБ на сайт без роликов — предупреждение, не отказ (Р1127); отказ — архив больше 2 ГиБ (предел файла релиза GitHub)", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2026-12-31" },
-    { "imya": "SMOKE_TEST", "znachenie": "1", "po_umolchaniyu": "проверка живых страниц после выкладки не идёт", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
+    { "imya": "SMOKE_TEST", "znachenie": "1", "po_umolchaniyu": "в процессах не читается: smoke идёт после каждой выкладки без выключателя (п.93 z3a, строка 35)", "zhivaya": false, "vladelec": "arabelthera-dot", "srok": "2026-12-31" },
     { "imya": "SROK_DNEY", "znachenie": null, "po_umolchaniyu": "14 дней", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "STOROZH_ADRES", "znachenie": "https://russian-civilization.ru", "po_umolchaniyu": "тот же адрес сайта", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "STOROZH_VKL", "znachenie": "1", "po_umolchaniyu": "сторож по расписанию спит", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "SVEZHEST_MIN", "znachenie": null, "po_umolchaniyu": "30 минут", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
-    { "imya": "VETKI_SVEZHIE", "znachenie": "1", "po_umolchaniyu": "сторож свежести веток спит", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
-    { "imya": "VYKLADKA_POROG", "znachenie": null, "po_umolchaniyu": "1 — больше одного отказа выкладки Pages за московские сутки → одно сообщение сторожа (Р1035 п.6, #2211)", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" }
+    { "imya": "VETKI_SVEZHIE", "znachenie": "1", "po_umolchaniyu": "сторож свежести веток спит", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" }
   ]
 }
