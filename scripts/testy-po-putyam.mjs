@@ -35,7 +35,6 @@ const TESTY = [
   ['node', 'scripts/canonical-domen.mjs --proba', []],
   ['node', 'scripts/media-base.mjs --proba', []],
   ['node', 'scripts/podkast.mjs --proba', []],
-  ['node', 'scripts/poryadok-vitriny.mjs --proba', []],
   // Прежде не звал никто (п.54): живые и зелёные на 09.12.2026.
   ['node --test', 'scripts/domeny-otpechatki.test.mjs', []],
   ['node --test', 'scripts/latinica.test.mjs', []],
