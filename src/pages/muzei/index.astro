@@ -10,7 +10,7 @@ import Vitrina from '../../components/portal/Vitrina.astro';
 import { getCollection } from 'astro:content';
 import { yazyk, razobratPut, sChislom } from '../../lib/yazyki.mjs';
 const base = import.meta.env.BASE_URL;
-const n = (await getCollection('museums')).length;
+const n = (await getCollection('museums')).filter((m) => !m.data.merged_into).length; // Р1182: объединённые не считаются
 const muzeev = sChislom(yazyk(razobratPut(Astro.url.pathname, base).code).code, 'nMuzeev', n, 'muzeevFormy');
 ---
 <Base portal schema="page" title="Все музеи — Русская цивилизация" ogTitle="Все музеи «Русской цивилизации»"
