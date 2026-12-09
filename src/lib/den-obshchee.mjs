@@ -18,6 +18,7 @@ import { izmerit, razmeryIzFajla } from './kartinki-fajly.mjs';
 import slovar from './slovar-dannye.mjs';
 import { vklyucheno as kachestvoVkl, zamenaSsylok, preduprezhdeniyaKachestva, preduprezhdeniyaLicenziy } from './proverki-kachestva.mjs';
 import { zapolnitIzKartochek } from './kartiny.mjs';
+import { chuzhoj, chuzhayaNahodka, zapisatChuzhie } from '../../scripts/lib/svoy-den.mjs';
 
 // Служебные подписи страницы (пункты меню, викторина, итог, аудиогид, ролик) — шаблоном из src/data/stroki/<код>.json (п. 54):
 // нет поля в карточке — берётся строка оттуда; есть — карточка как раньше. Своё имя пункта (игра, «Развилка») — в карточке.
@@ -314,13 +315,14 @@ export function zagruzitKartochki(DIR, skhemy) {
 }
 function zagruzit(DIR, skhemy) {
   if (!fs.existsSync(DIR)) return [];
-  const oshibki = [], preduprezhdeniya = [], kachestvo = [], propuski = [];
+  // chuzhie — брак дней, которых заявка не меняла: не останавливает её, идёт в итог прогона (Р1175).
+  const oshibki = [], chuzhie = [], preduprezhdeniya = [], kachestvo = [], propuski = [];
   const vse = fs.readdirSync(DIR).sort().flatMap((muzei) => {
     const files = fs.readdirSync(path.join(DIR, muzei)).filter((f) => f.endsWith('.yaml')).sort();
     if (files.length && !skhemy[muzei]) throw new Error(`${DIR}/${muzei}: у музея нет схемы карточки дня`);
     return files.flatMap((f) => {
       const k = proveritKartochku(path.join(DIR, muzei, f), muzei, skhemy[muzei]);
-      oshibki.push(...k.oshibki); preduprezhdeniya.push(...k.preduprezhdeniya); kachestvo.push(...k.kachestvo ?? []);
+      (chuzhoj(muzei, f.slice(0, -5)) ? chuzhie : oshibki).push(...k.oshibki); preduprezhdeniya.push(...k.preduprezhdeniya); kachestvo.push(...k.kachestvo ?? []);
       if (k.propusk) propuski.push(k.propusk);
       return k.data ? [k.data] : [];
     });
@@ -328,12 +330,14 @@ function zagruzit(DIR, skhemy) {
   // Расхождение ручных размеров с файлом — в журнал один раз на процесс, не ошибка (п. 90).
   if (preduprezhdeniya.length && !preduprezhdeno) { preduprezhdeno = true; console.warn(`[kartinki-fajly] размеры в карточке не совпали с файлом — ${preduprezhdeniya.length}:\n${preduprezhdeniya.join('\n')}`); }
   if (kachestvo.length && !preduprezhdenoKachestvo) { preduprezhdenoKachestvo = true; console.warn(`[proverki-kachestva] предупреждений ${kachestvo.length}:\n${kachestvo.join('\n')}`); }
-  oshibki.push(...nomeraDnej(vse));
+  const sbornye = nomeraDnej(vse);
   if (DIR === MERY_DIR) {
     const p = svodkaPropuskov(propuski);
     console.log(p.svodka);
-    oshibki.push(...p.oshibki);
+    sbornye.push(...p.oshibki);
   }
+  for (const o of sbornye) (chuzhayaNahodka(o) ? chuzhie : oshibki).push(o);
+  zapisatChuzhie(chuzhie);
   if (oshibki.length) throw new Error(`карточки дней (${DIR}) — ошибок ${oshibki.length}:\n${oshibki.join('\n')}`);
   return vse;
 }

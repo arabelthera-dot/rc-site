@@ -22,6 +22,7 @@ const TESTY = [
   ['node --test', 'scripts/perevod-potolok.test.mjs', ['.github/workflows/perevod.yml']],
   ['node --test', 'scripts/perevod-gruppy.test.mjs', ['src/content/dni-shablon/izobreteniya/01-22.yaml', 'src/content/dni-shablon/ne-sdayutsya/01-22.yaml']],
   ['node --test', 'scripts/perevod-polya.test.mjs', []],
+  ['node --test', 'scripts/svoy-den.test.mjs', []],
   ['node --test', 'scripts/vykladka-starye.test.mjs', []],
   // Прежде в npm run build (п.26): языки страниц и переводов.
   ['node', 'tests/podlinnik-yazyk.mjs', ['src/data/stroki/']],
