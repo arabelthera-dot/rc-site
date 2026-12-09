@@ -3,7 +3,7 @@
 // JS-строка в одинарных кавычках — как в старых страницах: конвейер (src/lib/sosedi-polnye.mjs) ищет
 // prev/next в window.MUSEUM_CHROME именно в таком виде и переписывает на ближайшие полные страницы.
 import { POMETKI } from './den-obshchee.mjs';
-import { stroka } from './yazyki.mjs';
+import { stroka, klyuchiStrok } from './yazyki.mjs';
 import { vydayotStavku } from './dve-minuty.mjs';
 
 export const q = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/</g, '\\u003c')}'`;
@@ -18,6 +18,13 @@ export const chromeJs = (d, muzeyName) => { const c = d.chrome; return c && `win
   city:'../../index.html',
   random:[${c.random.map(q).join(',')}]
 };` };
+// Подписи общей оболочки на языке страницы (r1152-p35, приём календаря #2532): museum-chrome.js берёт их из
+// window.MUSEUM_CHROME_STROKI, museum-support.js — из window.MUSEUM_SUPPORT_STROKI; без них — свои русские.
+// Ключ движка — ключ словаря без приставки (obolZum → zum); переводит строки perevod-strok.mjs (Р603).
+const poPristavke = (code, p) => Object.fromEntries(klyuchiStrok(p).map((k) => [k[p.length].toLowerCase() + k.slice(p.length + 1), stroka(code, k)]));
+export const strokiObolochki = (code) => ({ chrome: { ...poPristavke(code, 'obol'), share: stroka(code, 'podelitsyaStranicey') }, support: { ...poPristavke(code, 'podd'), share: stroka(code, 'podelitsyaStranicey'), skopirovana: stroka(code, 'obolSkopirovana') } });
+export const obolochkaJs = (code) => { const o = strokiObolochki(code);
+  return `window.MUSEUM_CHROME_STROKI=${json(o.chrome)};window.MUSEUM_SUPPORT_STROKI=${json(o.support)};` };
 // «Итог дня» (Р831): intro и note — из того, что есть на странице. Есть игра — как в карточке; нет игры — текст
 // утверждённого февраля без игры (src/data/stroki/ru.json), карточка, обещающая игру или опыт, на вывод не влияет.
 // pomnit (Р975 п.19) — счёт хранится до полуночи (museum-score.js): строка об этом; без хранения — прежняя. code — язык страницы (Р975 п.3).
