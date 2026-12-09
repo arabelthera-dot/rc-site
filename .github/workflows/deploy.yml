@@ -102,7 +102,7 @@ jobs:
     permissions:
       contents: write
     outputs:
-      novee: ${{ steps.novee.outputs.novee }}
+      novee: ${{ steps.v_reliz.outputs.novee || steps.novee.outputs.novee }}
     # Свой исполнитель для сборки (п.89, Р1129, 08.12.2026): переменная репо RC_RUNNER_SBORKA = '1' — build идёт на наш
     # сервер (метки self-hosted, vykladka) и не ждёт свободную машину GitHub: 48048259108 — сборка ~6 мин работы, а
     # начала через 55 мин после nado, пока 20 облачных машин заняты проверками заявок. Пик кучи сборки 2264 МБ при
@@ -362,6 +362,7 @@ jobs:
               || bash scripts/gh-povtor.sh release view "$TEG" -R "$GITHUB_REPOSITORY" >/dev/null
           fi
       - name: сайт в релиз
+        id: v_reliz
         if: steps.novee.outputs.novee == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -369,6 +370,31 @@ jobs:
           RU_SAYT_MAX_MB: ${{ vars.RU_SAYT_MAX_MB }}
         run: |
           set -euo pipefail
+          # Обгон в релизе (п.89, 09.12.2026): при RC_SBORKA_VMESTE = '1' две сборки льют в релиз в одну минуту. 48276891829
+          # и 48271965001 упали на закачке архива с 404 — соседняя сборка тем же --clobber сняла sayt.tar.gz; а если старая
+          # пишет sayt.sha256 и sayt-kommit.txt позже новой, на сервере хэш старой при архиве новой — сайт прежний до
+          # следующего слияния. Сверка «новее ли» повторяется перед записью хэша и после сбоя закачки: обогнала новая —
+          # шаг уступает без красного прогона (novee=false — зеркало не кладём), иначе закачка повторяется один раз.
+          # Как в мире — сравнение-и-запись (optimistic concurrency) с повтором при конфликте: docs.github.com REST
+          # «Compare two commits», AWS Builders' Library «Timeouts, retries, and backoff with jitter».
+          # Откат — убрать obognali, ustupit и «|| zalit_arkhiv».
+          obognali() {
+            local rel
+            rel=$(bash scripts/gh-povtor.sh release download "$TEG" -R "$GITHUB_REPOSITORY" -p sayt-kommit.txt -O - 2>/dev/null | tr -dc '0-9a-f')
+            [ -n "$rel" ] && [ "$rel" != "$GITHUB_SHA" ] || return 1
+            [ "$(bash scripts/gh-povtor.sh api "repos/$GITHUB_REPOSITORY/compare/$rel...$GITHUB_SHA" --jq .status 2>/dev/null)" = behind ]
+          }
+          ustupit() {
+            echo "::notice::в релизе уже сборка новее $GITHUB_SHA ($1) — уступаем, пакет и зеркало не кладём"
+            echo "novee=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+          zalit_arkhiv() {
+            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber "$@" && return 0
+            obognali && ustupit "после сбоя закачки"
+            echo "paket: закачка сорвалась, обгона нет — повтор"
+            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber "$@"
+          }
           mkdir -p paket
           echo "$GITHUB_SHA" > paket/sayt-kommit.txt
           # Р1129 (п.89): gzip в один поток — 23 с из 50 шага; pigz (есть в образе ubuntu-24.04) жмёт на всех ядрах тот же формат gzip.
@@ -404,13 +430,15 @@ jobs:
           if [ -f paket/sayt-raznica.txt ]; then
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.tar.gz paket/sayt-spisok.txt
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.txt
+            obognali && ustupit "перед записью хэша"
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256 paket/sayt-kommit.txt
             echo "paket: разница и хэш в релизе за $SECONDS с от начала шага"
-            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz
+            zalit_arkhiv paket/sayt.tar.gz
           else
             bash scripts/gh-povtor.sh release delete-asset "$TEG" sayt-raznica.txt -R "$GITHUB_REPOSITORY" -y 2>/dev/null || true
-            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz paket/sayt-spisok.txt
+            zalit_arkhiv paket/sayt.tar.gz paket/sayt-spisok.txt
             # sayt.sha256 — последним: сервер видит новый хэш, только когда архив уже на месте.
+            obognali && ustupit "перед записью хэша"
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256 paket/sayt-kommit.txt
           fi
           {
@@ -432,13 +460,13 @@ jobs:
       # Артефакт github-pages (его берёт zhivoy) не меняется: зеркало — копия dist. На своём исполнителе — ещё ~1 ГБ
       # диска на время сборки, в конце уборка.
       - name: zerkalo — пути под подпапку /rc-site/
-        if: steps.novee.outputs.novee != 'false'
+        if: (steps.v_reliz.outputs.novee || steps.novee.outputs.novee) != 'false'
         run: |
           set -euo pipefail
           rm -rf zerkalo && cp -a dist zerkalo
           node scripts/zerkalo-podpapka.mjs zerkalo /rc-site
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        if: steps.novee.outputs.novee != 'false'
+        if: (steps.v_reliz.outputs.novee || steps.novee.outputs.novee) != 'false'
         with:
           path: zerkalo
           name: github-pages-zerkalo
