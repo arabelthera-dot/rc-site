@@ -23,6 +23,11 @@ const museums = defineCollection({
     slogan_ru: z.string().optional(),
     status: z.string(),
     category_id: z.string().optional(),
+    // Р1179: признаки музея из каталога — страницы читают их с m; без строки здесь Zod их отрезает (pasport в #2614 пропал).
+    konveyer: z.boolean().optional(),
+    perevod_pervym: z.boolean().optional(),
+    pasport: z.boolean().optional(),
+    title_istorii: z.boolean().optional(),
   }),
 });
 
