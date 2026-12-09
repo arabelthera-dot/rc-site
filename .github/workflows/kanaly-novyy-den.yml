@@ -2,8 +2,9 @@
 # эту версию с прошлой удачно выложенной: день, который сейчас gotov() принимает (карточка, хук, большая
 # страница), а в прошлой версии — нет, получает свой пост (хук, ссылка, картинка дня) в Telegram и VK.
 # Пост проходит ту же проверку Е8 (scripts/kanaly/proverka.mjs), что пост 9:00; брак — пост не уходит.
-# Выключено по умолчанию: пока переменная репо KANALY_NOVYY_DEN не равна '1', пост только печатается в
-# журнал и сводку (--dry-run), ничего не отправляется. Откат — удалить переменную или выключить этот workflow.
+# Выключено по умолчанию: пока переменная репо KANALY_NOVYY_DEN не равна '1', после deploy задача не идёт;
+# ручной пуск — всегда пробный: пост только печатается в журнал и сводку (--dry-run), ничего не отправляется.
+# Откат — удалить переменную или выключить этот workflow.
 name: kanaly-novyy-den
 on:
   workflow_run:
@@ -23,7 +24,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   post:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    # После deploy задача идёт только при KANALY_NOVYY_DEN = '1': выключенной холостая проба на каждый deploy
+    # (1000 прогонов за 3 недели) занимала очередь kanaly без пользы. Пробный прогон — ручной пуск (workflow_dispatch).
+    if: github.event_name == 'workflow_dispatch' || (vars.KANALY_NOVYY_DEN == '1' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     environment: kanaly
     timeout-minutes: 15
