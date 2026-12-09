@@ -61,6 +61,17 @@
 
   function esc(s){ return String(s==null?'':s); }
 
+  /* подписи плеера: на языковой странице — window.MUSEUM_AUDIOGUIDE_STROKI (src/lib/den-razmetka.mjs,
+     obolochkaJs; r1153-p35, как оболочка в #2545), без него — русские RU */
+  var RU = {
+    kicker:'Аудиогид музея', heading:'Пройти зал с экскурсоводом', vklyuchit:'Включить аудиогид',
+    vesZal:'Весь зал за {dur}', ostanovka:'Перейти к остановке:', tekst:'Текст экскурсии — читать глазами',
+    minSek:'{m} мин {s} сек'
+  };
+  var S = window.MUSEUM_AUDIOGUIDE_STROKI || {};
+  function t(k){ return S[k] || RU[k]; }
+  var vesZal = t('vesZal').split('{dur}');
+
   var stopsHtml = (CFG.stops||[]).map(function(s){
     return '<button data-t="'+s.t+'"><i>'+esc(s.mark)+'</i>'+esc(s.title)+'</button>';
   }).join('');
@@ -68,19 +79,19 @@
   host.classList.add('block');
   host.innerHTML =
     '<div class="wrap">'
-    + '<div class="kicker">Аудиогид музея</div>'
-    + '<h2 style="margin-bottom:14px">'+esc(CFG.heading||'Пройти зал с экскурсоводом')+'</h2>'
+    + '<div class="kicker">'+t('kicker')+'</div>'
+    + '<h2 style="margin-bottom:14px">'+esc(CFG.heading||t('heading'))+'</h2>'
     + '<div class="agbox">'
       + '<div class="agtop">'
-        + '<button class="agbtn" id="agbtn" aria-label="Включить аудиогид">▶</button>'
+        + '<button class="agbtn" id="agbtn" aria-label="'+t('vklyuchit').replace(/"/g,'&quot;')+'">▶</button>'
         + '<div>'
-          + '<div class="agttl">Весь зал за <span id="agdur">'+esc(CFG.durationLabel||'…')+'</span></div>'
+          + '<div class="agttl">'+vesZal[0]+'<span id="agdur">'+esc(CFG.durationLabel||'…')+'</span>'+(vesZal[1]||'')+'</div>'
           + '<div class="agsub">'+esc(CFG.lead||'')+'</div>'
         + '</div>'
       + '</div>'
       + '<audio id="agaudio" data-src="'+esc(CFG.audioSrc)+'" preload="none" controls style="width:100%;margin:14px 0 0;border-radius:10px;display:none"></audio>'
-      + '<div class="agnav"><span class="lbl">Перейти к остановке:</span>'+stopsHtml+'</div>'
-      + (CFG.transcript && CFG.transcript.length ? '<details class="agtext"><summary>Текст экскурсии — читать глазами</summary>'+CFG.transcript.map(function(t){return /^\s*</.test(t)?t:'<p>'+String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>';}).join('')+'</details>' : '')
+      + '<div class="agnav"><span class="lbl">'+t('ostanovka')+'</span>'+stopsHtml+'</div>'
+      + (CFG.transcript && CFG.transcript.length ? '<details class="agtext"><summary>'+t('tekst')+'</summary>'+CFG.transcript.map(function(t){return /^\s*</.test(t)?t:'<p>'+String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>';}).join('')+'</details>' : '')
       + (CFG.lenta && CFG.lenta.href ? '<p class="ag-note"><a class="aglenta" href="'+esc(CFG.lenta.href)+'" type="application/rss+xml">'+esc(CFG.lenta.podpis)+'</a></p>' : '')
       + (CFG.note ? '<p class="ag-note">'+esc(CFG.note)+'</p>' : '')
     + '</div>'
@@ -102,7 +113,7 @@
     var d=a.duration; if(!isFinite(d))return;
     var m=Math.floor(d/60), s=Math.round(d%60); if(s===60){m++;s=0;}
     var el=document.getElementById('agdur');
-    if(el)el.textContent=m+' мин '+(s<10?'0':'')+s+' сек';
+    if(el)el.textContent=t('minSek').replace('{m}',m).replace('{s}',(s<10?'0':'')+s);
   });
   var btns=host.querySelectorAll('.agnav button');
   btns.forEach(function(btn){

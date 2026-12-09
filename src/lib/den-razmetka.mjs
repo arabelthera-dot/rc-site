@@ -22,9 +22,12 @@ export const chromeJs = (d, muzeyName) => { const c = d.chrome; return c && `win
 // window.MUSEUM_CHROME_STROKI, museum-support.js — из window.MUSEUM_SUPPORT_STROKI; без них — свои русские.
 // Ключ движка — ключ словаря без приставки (obolZum → zum); переводит строки perevod-strok.mjs (Р603).
 const poPristavke = (code, p) => Object.fromEntries(klyuchiStrok(p).map((k) => [k[p.length].toLowerCase() + k.slice(p.length + 1), stroka(code, k)]));
-export const strokiObolochki = (code) => ({ chrome: { ...poPristavke(code, 'obol'), share: stroka(code, 'podelitsyaStranicey') }, support: { ...poPristavke(code, 'podd'), share: stroka(code, 'podelitsyaStranicey'), skopirovana: stroka(code, 'obolSkopirovana') } });
+// r1153-p35: так же плеер аудиогида (museum-audioguide.js, window.MUSEUM_AUDIOGUIDE_STROKI, строки agid*) и «Вернись завтра»
+// (museum-return.js, window.MUSEUM_RETURN_STROKI, строки vozv*; даты — Intl по yazyk, формы числа — dneyFormy).
+export const strokiObolochki = (code) => ({ chrome: { ...poPristavke(code, 'obol'), share: stroka(code, 'podelitsyaStranicey') }, support: { ...poPristavke(code, 'podd'), share: stroka(code, 'podelitsyaStranicey'), skopirovana: stroka(code, 'obolSkopirovana') },
+  audiogid: poPristavke(code, 'agid'), vozvrat: { ...poPristavke(code, 'vozv'), yazyk: code, dney: stroka(code, 'dneyFormy') } });
 export const obolochkaJs = (code) => { const o = strokiObolochki(code);
-  return `window.MUSEUM_CHROME_STROKI=${json(o.chrome)};window.MUSEUM_SUPPORT_STROKI=${json(o.support)};` };
+  return `window.MUSEUM_CHROME_STROKI=${json(o.chrome)};window.MUSEUM_SUPPORT_STROKI=${json(o.support)};window.MUSEUM_AUDIOGUIDE_STROKI=${json(o.audiogid)};window.MUSEUM_RETURN_STROKI=${json(o.vozvrat)};` };
 // «Итог дня» (Р831): intro и note — из того, что есть на странице. Есть игра — как в карточке; нет игры — текст
 // утверждённого февраля без игры (src/data/stroki/ru.json), карточка, обещающая игру или опыт, на вывод не влияет.
 // pomnit (Р975 п.19) — счёт хранится до полуночи (museum-score.js): строка об этом; без хранения — прежняя. code — язык страницы (Р975 п.3).
