@@ -27,14 +27,15 @@
   }
   function segodnya() { var x = new Date(); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
   // Подписи (r1159-p35): русские — здесь, страница на другом языке кладёт свои в K.s (строки lsj* src/data/stroki,
-  // src/lib/lichnyy-sled.mjs kartinaDannye); разделители « · » — здесь, не в строке перевода.
+  // src/lib/lichnyy-sled.mjs kartinaDannye); разделители « · » — здесь, не в строке перевода. Текст карты — из коротких
+  // строк, не одной с {den}{chto}{fraza}: три заготовки NLLB теряет (r1161-p35: на 10 языках из 39 строка не записалась).
   var RU = { videlNet: 'Я видел подлинник', videlDa: '✓ Видел подлинник', kollekciya: 'Моя коллекция — подлинники, увиденные вживую: {n}',
     otmecheno: 'Отмечено: подлинник в моей коллекции.', otmetkaSnyata: 'Отметка снята.', neOtmetka: 'Браузер не даёт сохранить отметку.',
     zametkaOk: 'Заметка сохранена в этом браузере.', neZametka: 'Браузер не даёт сохранить заметку.',
     detaliDa: 'Все детали найдены', detaliNet: 'Детали в этот раз не нашлись', pazlDa: 'Пазл собран', stavkaDa: 'Ставка сыграла',
     stavkaNet: 'Ставка не сыграла', poryadokDa: 'Всё по порядку', sravnenieDa: 'Сравнение угадано', sravnenieNet: 'Сравнение не угадано',
     kompoziciyaDa: 'Композиция разобрана', sudbaDa: 'Судьба героя прочитана', igraDa: 'Игра дня пройдена', igraNet: 'Игра дня не далась',
-    kartaTekst: 'Моя картина дня, {den}: {chto}. {fraza} — а ты сможешь?', kartaK: 'Моя картина дня', otpravit: 'Отправить другу',
+    kartaK: 'Моя картина дня', aTySmozhesh: 'А ты сможешь?', otpravit: 'Отправить другу',
     skopirovano: 'Скопировано — вставь в сообщение.', videlVzhivuyu: 'подлинник видел вживую' };
   var S = K.s || RU;
   function t(k) { return S[k] || RU[k] || ''; }
@@ -181,7 +182,7 @@
     var igra = String(x.igra || 'igra'), uzel = x.el && x.el.nodeType === 1 ? x.el : null;
     if (!uzel) return;
     var fraza = t((IGRY[igra] || [])[x.e === 'vyigral' ? 0 : 1] || (x.e === 'vyigral' ? 'igraDa' : 'igraNet'));
-    var txt = sub(t('kartaTekst'), { den: K.den, chto: K.chto + (K.muzej ? ' (' + K.muzej + ')' : ''), fraza: fraza });
+    var txt = t('kartaK') + ', ' + K.den + ': ' + K.chto + (K.muzej ? ' (' + K.muzej + ')' : '') + '. ' + fraza + ' — ' + t('aTySmozhesh');
     var box = karty[igra];
     if (!box) {
       box = d.createElement('div'); box.className = 'ls-karta';
