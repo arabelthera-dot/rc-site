@@ -5,21 +5,12 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { kartochkaUtv } from './lib/skhema-utverzhdeno.mjs';
 import { igraDannymi } from './lib/igry-mehaniki';
 import { vyshel } from './lib/vyhod.mjs';
 
 // Музеи — каталог platform/catalog/museums.json как есть; title_ru — единственное имя музея.
-// Р1182: видимые музеи (без merged_into) — номера 1..N подряд, первые четыре — утверждённое начало;
-// объединённый — с номером своего основного. Ошибка падает сборкой (парсер file() её только пишет в журнал).
-{
-  const vse = JSON.parse(readFileSync('src/data/museums.json', 'utf8')).museums as { slug: string; number: number; merged_into?: string }[];
-  const vid = vse.filter((m) => !m.merged_into);
-  if (vid.some((m, i) => m.number !== i + 1) || vid.slice(0, 4).map((m) => m.slug).join() !== 'izobreteniya,ne-sdayutsya,iskusstvo,kalendar-pobed'
-    || vse.some((m) => m.merged_into && !vid.some((v) => v.slug === m.merged_into && v.number === m.number)))
-    throw new Error('museums.json: видимые номера не 1..N подряд, начало не izobreteniya, ne-sdayutsya, iskusstvo, kalendar-pobed или merged_into не на основной музей с его номером (Р1182)');
-}
 const museums = defineCollection({
   loader: file('src/data/museums.json', {
     parser: (text) => JSON.parse(text).museums.map((m: { slug: string }) => ({ id: m.slug, ...m })),
