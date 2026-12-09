@@ -3,7 +3,7 @@
 # предыдущее досверит живой сайт (zhivoy ~10 мин: забор сервером + шаг 390, снят п.93 z3a). Прогон 47811414232: слияние 11:34,
 # сборка началась 11:49 — 15 мин в очереди, на живом сайте 12:01 (27 мин). Теперь deploy.yml отпускает замок после
 # сборки, пакета и Pages, а сверка живого сайта идёт здесь, своей очередью (zhivoy: один работает, ждёт самый свежий).
-# Как в мире — docs.github.com «Events that trigger workflows» → workflow_run (тот же приём у smoke.yml здесь же),
+# Как в мире — docs.github.com «Events that trigger workflows» → workflow_run,
 # артефакт чужого прогона — actions/download-artifact с run-id и github-token.
 # Пять вопросов: задевает — только чтение живого сайта и IndexNow; нужно — github.token
 # (actions: read); без нужного — красная задача; проверка — первый прогон после
@@ -70,7 +70,7 @@ jobs:
           echo "deploy $RUN: ветка $vetka, коммит $sha, пакет $paket, Pages $pages"
           proverit=false; [ "$vetka" = main ] && [ "$paket" = success ] && proverit=true
           printf 'run=%s\nsha=%s\nproverit=%s\npages=%s\n' "$RUN" "$sha" "$proverit" "$pages" >> "$GITHUB_OUTPUT"
-  # Живой сайт после выкладки в Россию (Р536, п. 9) — post-deploy smoke на Playwright, как smoke.yml: машина открывает
+  # Живой сайт после выкладки в Россию (Р536, п. 9) — post-deploy smoke на Playwright: машина открывает
   # https://russian-civilization.ru как посетитель — страницы дней, изменённых этой выкладкой (git diff от прошлой
   # успешной выкладки), а нет таких — выборку (tests/smoke/dni.spec.mjs). Страница 200 и равна выложенной сборке, хук
   # карточки на странице, ролик и аудиогид отдаются (HEAD 200, тип). Брак — красный прогон и отчёт

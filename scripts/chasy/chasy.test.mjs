@@ -22,15 +22,15 @@ test('таблица сходится с .yml: период = cron, есть р�
 
 const seychas = Date.parse('2026-12-08T07:00:00Z');
 const nazad = (min) => new Date(seychas - min * 60_000).toISOString();
-const vars = { STOROZH_VKL: '1', AVTOSLIYANIE: '1', VETKI_SVEZHIE: '1', SMOKE_TEST: '1' };
+const vars = { STOROZH_VKL: '1', AVTOSLIYANIE: '1', VETKI_SVEZHIE: '1' };
 
 test('просрочено — пускать; свежее, выключенное, непрочитанное — нет', () => {
   const posledniy = Object.fromEntries(ZADANIYA.map((z) => [z.fayl, nazad(5)]));
   posledniy['storozh.yml'] = nazad(31);        // 20 + 10 запаса
-  posledniy['smoke.yml'] = nazad(600);         // выключен ниже
+  posledniy['vetki-svezhie.yml'] = nazad(600); // выключен ниже
   posledniy['globalping.yml'] = null;          // прогонов не было
   delete posledniy['zerkalo.yml'];             // не прочитано
-  const p = prosrocheny(ZADANIYA, posledniy, { ...vars, SMOKE_TEST: '0' }, seychas).map((z) => z.fayl);
+  const p = prosrocheny(ZADANIYA, posledniy, { ...vars, VETKI_SVEZHIE: '0' }, seychas).map((z) => z.fayl);
   assert.deepEqual(p, ['storozh.yml', 'globalping.yml']);
 });
 

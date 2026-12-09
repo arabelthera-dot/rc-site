@@ -17,7 +17,6 @@ export const ZADANIYA = [
   { fayl: 'dosliyanie.yml', min: 30, vkl: (v) => v.AVTOSLIYANIE === '1' },
   { fayl: 'vetki-svezhie.yml', min: 60, vkl: (v) => v.VETKI_SVEZHIE === '1' },
   { fayl: 'media-dostup.yml', min: 60, vkl: (v) => (v.MEDIA_DOSTUP || '1') !== '0' },
-  { fayl: 'smoke.yml', min: 180, vkl: (v) => v.SMOKE_TEST === '1' },
   { fayl: 'globalping.yml', min: 1440, vkl: (v) => (v.GLOBALPING || '1') !== '0' },
   { fayl: 'zerkalo.yml', min: 1440, vkl: () => true },
 ];
