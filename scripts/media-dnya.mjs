@@ -6,7 +6,7 @@
 //      файл есть и не пустой или ролик в хранилище (src/data/hranilishche-rolikov.sha256, Р825). Секция «Видео создаётся» без <video> — заглушка, не ролик.
 // Пути — как у браузера: страница дня стоит с <base href="/muzei/<музей>/"> (src/integrations/full-pages.mjs).
 // Аудиогид — СТРОГО: нарушение — код 1 и ::error::. Ролик здесь — только строка таблицы, без жёлтого и красного:
-// строгость ролика — у судьи рамки scripts/ramka-proverki.mjs, только для дней data/rabochie-dni.json (Р558, 05.11.2026).
+// строгого судьи ролика сейчас нет (scripts/ramka-proverki.mjs не звал ни один процесс, снят по Р1160, 09.12.2026).
 // Изменённые дни — git diff с базой, как у kartinki-dnya: full-pages/<музей>/ММ-ДД.html и карточки days/<музей>/ММ-ДД.json
 // (карточка — только если у дня есть полная страница). Без сборки и браузера, секунды. Описание — scripts/media-dnya.README.md.
 // Откат — удалить шаг из .github/workflows/proverka.yml.
@@ -131,7 +131,7 @@ function otchet(itog, zagolovok) {
     + ` (ролик — отчёт; строго — судья рамки, Р558)\n\n${stroki.join('\n')}\n`;
 }
 
-// Модуль подключает судья рамки (scripts/ramka-proverki.mjs) — без запуска главной части.
+// Главная часть — только при прямом запуске; при подключении модулем не идёт.
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) glavnaya();
 
 function glavnaya() {

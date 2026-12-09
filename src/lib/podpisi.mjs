@@ -1,4 +1,4 @@
-// Д2: подписи у кадров — общий разбор для страницы /avtory-izobrazheniy/ и проверки scripts/proverka-podpisey.mjs.
+// Д2: подписи у кадров — общий разбор для страницы /avtory-izobrazheniy/ и сборки src/integrations/full-pages.mjs.
 // Источники: карточки дней (src/content/days/<музей>/ММ-ДД.json: images, more[].images, more[].detail_images)
 // и полные страницы (src/data/full-pages/<музей>/<ключ>.html). Правила — как в замере
 // knowledge/razbory-2026-10/d2-zamer.py (19.10): «без подписи» — у кадра нет ни источника, ни лицензии рядом;

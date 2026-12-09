@@ -57,7 +57,7 @@
     { "imya": "RC_SBORKA_VMESTE", "znachenie": "1", "po_umolchaniyu": "пусто — сборки build deploy.yml идут по одной (группа sborka); '1' — каждая в своей группе, старшую выкладку не затирает шаг «новее ли» (п.89, Р1129: очередь за чужой сборкой до 10 мин)", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "RC_SITE_TO_PREVIEW", "znachenie": "0", "po_umolchaniyu": "в процессах не читается", "zhivaya": false, "vladelec": "arabelthera-dot", "srok": "2026-12-31" },
     { "imya": "RC_SUBTITRY_PEREVOD", "znachenie": null, "po_umolchaniyu": "'1' — перевод субтитров на push в main работает", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
-    { "imya": "REDIR_STROGO", "znachenie": "1", "po_umolchaniyu": "пусто — проверка переадресаций строгая; '0' — только предупреждение", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
+    { "imya": "REDIR_STROGO", "znachenie": "1", "po_umolchaniyu": "в процессах не читается: polnota строгая всегда, обход continue-on-error снят (разбор заплаток п.32, Р1160, 09.12.2026)", "zhivaya": false, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "ROLIK_NA_SAIT", "znachenie": null, "po_umolchaniyu": "'1' — rolik-na-sait.yml работает", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2027-02-28" },
     { "imya": "RU_DEPLOY_MAX_MB", "znachenie": "3000", "po_umolchaniyu": "в процессах не читается: порог берётся из RU_SAYT_MAX_MB (п.12 разбора)", "zhivaya": false, "vladelec": "arabelthera-dot", "srok": "2026-12-31" },
     { "imya": "RU_DEPLOY_URL", "znachenie": null, "po_umolchaniyu": "пусто — адреса выкладки в РФ нет", "zhivaya": true, "vladelec": "arabelthera-dot", "srok": "2026-12-31" },
