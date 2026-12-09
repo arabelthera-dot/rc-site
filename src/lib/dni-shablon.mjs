@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import { z } from 'astro/zod';
 import { POMETKI, NORMA_FAKTOV, BLOK_FAKTOV, BLOK_ESHCHE, obshchiePolya, zamokObshchiy, zagruzitKartochki } from './den-obshchee.mjs';
 import { skhemaNeSdayutsya } from './dni-ne-sdayutsya.mjs';
-import { skhemaIskusstvo } from './dni-iskusstvo.mjs';
+import { skhemaIskusstvo, skhemaObshchaya } from './dni-iskusstvo.mjs';
 import { vyshel } from './vyhod.mjs';
 
 export const DIR = 'src/content/dni-shablon';
@@ -62,7 +62,7 @@ export const skhema = z.object({
 export const SKHEMY = { izobreteniya: skhema, 'ne-sdayutsya': skhemaNeSdayutsya, iskusstvo: skhemaIskusstvo };
 // Музей без своей схемы (новый, Р1179) — общая схема шаблона дня (src/lib/dni-iskusstvo.mjs: музейное в ней необязательно),
 // его день рисует общий шаблон src/layouts/DenObshchiy.astro.
-export const skhemaDnya = (muzei) => SKHEMY[muzei] ?? skhemaIskusstvo;
+export const skhemaDnya = (muzei) => SKHEMY[muzei] ?? skhemaObshchaya;
 export function kartochki() {
   return zagruzitKartochki(DIR, skhemaDnya).filter(vyshel);
 }

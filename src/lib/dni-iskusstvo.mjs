@@ -32,7 +32,7 @@ export function galereyaHudozhnika(d) {
   return /class=["'][^"']*\bgal-row\b/.test(sekciya) ? { kartin: (sekciya.match(/<img\b/gi) ?? []).length } : null;
 }
 
-export const skhemaIskusstvo = z.object({
+const polyaDnya = z.object({
   ...obshchiePolya(BLOKI_ISKUSSTVO),
   igra: z.object({ imya: z.string().regex(/^[a-z0-9-]+$/).optional(), kicker: str.optional(), h2: str.optional(), lead: str.optional() }).optional(),
   zum: z.object({ src: z.string(), width: z.number(), height: z.number(), kicker: str.optional(), h2: str.optional(), intro: str.optional(), sparks: z.array(z.object({ x: z.number(), y: z.number(), t: z.string(), d: z.string(), tema: str.optional() })).optional(),
@@ -67,8 +67,10 @@ export const skhemaIskusstvo = z.object({
     zapad: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: str, podpis: str, muzei: str, data_source: z.string().url(), license: str }),
     vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: z.array(str).min(2).max(3),
     istochniki: z.array(z.object({ t: str, href: z.string().url() })).min(1) }).optional(),
-}).strict().superRefine((d, ctx) => {
-  zamokObshchiy(d, ctx, {});
+}).strict();
+
+// Замки музея картин (Р879, Р1027) — только у «Искусства»; новый музей без своей схемы их не наследует (Р1179).
+const zamokKartin = (d, ctx) => {
   // Р879: лента картин художника (блок #kadry) не пуста на любом адресе; собирает scripts/lenta-iskusstvo.py из карточек музея-хранителя.
   if (!d.figures.length) ctx.addIssue({ code: 'custom', path: ['figures'], message: `лента картин пуста (Р879) — собрать: python3 scripts/lenta-iskusstvo.py ${d.key}` });
   // ЗАМОК галереи художника (Р1027): на адресе den в razdely есть <section id="galereya"> с лентой .gal-row и в ней
@@ -78,6 +80,10 @@ export const skhemaIskusstvo = z.object({
     if (!gal) ctx.addIssue({ code: 'custom', path: ['razdely'], message: 'ЗАМОК галереи (Р1027): нет галереи художника — <section id="galereya"> с лентой .gal-row в razdely' });
     else if (gal.kartin < GALEREYA_MIN) ctx.addIssue({ code: 'custom', path: ['razdely'], message: `ЗАМОК галереи (Р1027): в галерее художника ${gal.kartin} картин, нужно не меньше ${GALEREYA_MIN}` });
   }
+};
+
+const zamokDnya = (d, ctx) => {
+  zamokObshchiy(d, ctx, {});
   if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && d.sravnenie.verno >= d.sravnenie.varianty.length) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && !fs.existsSync(`public${d.sravnenie.zapad.src}`)) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'zapad', 'src'], message: `нет файла public${d.sravnenie.zapad.src}` });
@@ -91,4 +97,8 @@ export const skhemaIskusstvo = z.object({
     const html = `src/data/igry/${d.muzei}/${d.igra.imya}.html`, js = `public/muzei/${d.muzei}/igry/${d.igra.imya}.js`;
     for (const f of [html, js]) if (!fs.existsSync(f)) ctx.addIssue({ code: 'custom', path: ['igra', 'imya'], message: `игры ${d.muzei}/${d.igra.imya} нет: ${f}` });
   }
-});
+};
+
+export const skhemaIskusstvo = polyaDnya.superRefine((d, ctx) => { zamokDnya(d, ctx); zamokKartin(d, ctx); });
+// Общая схема шаблона дня (Р1179): поля те же, музейное необязательно, без замков картин.
+export const skhemaObshchaya = polyaDnya.superRefine(zamokDnya);

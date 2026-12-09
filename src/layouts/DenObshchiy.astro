@@ -702,7 +702,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {mehAkt.map((m) => <script is:inline type="text/plain" data-pozzhe={POZZHE.zum} src={`${K}assets/${m.js}`}></script>)}
 {shtorka && <script is:inline type="text/plain" data-pozzhe="#shtorka" set:html={`window.MUSEUM_FIRSTLOOK=${json(shtorka)};`}></script>}
 {shtorka && <script is:inline type="text/plain" data-pozzhe="#shtorka" src={K + 'assets/museum-firstlook.js'}></script>}
-{sled && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d, lang.code)}></script>}
+{sled && (d.zum ?? d.oblozhka) && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d, lang.code)}></script>}
 {sled && <script is:inline src={K + 'assets/rc-lichnyy-sled.js'}></script>}
 <script is:inline set:html={POZZHE_JS}></script>
 </body>
