@@ -94,8 +94,12 @@ jobs:
   build:
     needs: nado
     if: needs.nado.outputs.sobrat == 'true'
+    # Сборки вместе (п.89, Р1129, 09.12.2026; выключено): переменная репо RC_SBORKA_VMESTE = '1' — у каждого прогона своя
+    # группа, сборка не ждёт чужую: в 48236729017 build 10 мин стоял в очереди за сборкой 48236043714 (05:32→05:41),
+    # слияние→сайт 24 мин. Чтобы старая сборка, кончив позже, не затёрла новую, шаг «новее ли» сверяет коммит в релизе
+    # (sayt-kommit.txt) с нашим. Пусто — одна группа sborka, как прежде. Откат — переменную очистить.
     concurrency:
-      group: sborka
+      group: ${{ vars.RC_SBORKA_VMESTE == '1' && format('sborka-{0}', github.run_id) || 'sborka' }}
       cancel-in-progress: false
     # contents: write — релиз vykladka из шагов пакета (п.89, прежде у задачи paket); токен — только в env тех шагов.
     permissions:
@@ -103,6 +107,7 @@ jobs:
     # zapas=1 — mp3 не легли в хранилище и остались в dist (шаг «mp3 в хранилище», Р1027): читает trevoga.
     outputs:
       mp3_zapas: ${{ steps.mp3.outputs.zapas }}
+      novee: ${{ steps.novee.outputs.novee }}
     # Свой исполнитель для сборки (п.89, Р1129, 08.12.2026): переменная репо RC_RUNNER_SBORKA = '1' — build идёт на наш
     # сервер (метки self-hosted, vykladka) и не ждёт свободную машину GitHub: 48048259108 — сборка ~6 мин работы, а
     # начала через 55 мин после nado, пока 20 облачных машин заняты проверками заявок. Пик кучи сборки 2264 МБ при
@@ -308,8 +313,34 @@ jobs:
           sayt=$(du -sm --apparent-size --exclude='*.mp3' dist | cut -f1); mp3=$(find dist -type f -name '*.mp3' -print0 | du -cm --apparent-size --files0-from=- | tail -n 1 | cut -f1)
           echo "paket: сайт без роликов и mp3 $sayt МБ, mp3 в сборке $mp3 МБ"
           [ "$sayt" -le "${RU_SAYT_MAX_MB:-1000}" ] || echo "::warning::paket: сайт без роликов и mp3 $sayt МБ больше бюджета ${RU_SAYT_MAX_MB:-1000} МБ — выкладка идёт, прогноз до предела — в шаге «сайт в релиз»"
-      - name: релиз vykladka
+      # Новее ли (п.89, Р1129, 09.12.2026): при RC_SBORKA_VMESTE = '1' сборки идут вместе, и старая может кончить позже
+      # новой. Коммит выпуска лежит в релизе (sayt-kommit.txt); сравнение — GET compare: «behind» — наш коммит старше
+      # выложенного, пакет и зеркало не кладём (сайт уже новее). Ручной запуск (откат на старый коммит) и выключатель
+      # пустой — без сверки, как прежде. Нет файла или сбой API — кладём. Окно гонки — время шага «сайт в релиз» (~1 мин):
+      # пропущенное поправит следующее слияние, а zhivoy новой сборки не дождётся и даст красный прогон.
+      # Как в мире — сравнение-и-запись (optimistic concurrency), docs.github.com REST «Compare two commits».
+      - name: новее ли
+        id: novee
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEG: vykladka
+          VMESTE: ${{ vars.RC_SBORKA_VMESTE }}
+        run: |
+          set -uo pipefail
+          novee=true
+          if [ "$VMESTE" = 1 ] && [ "$GITHUB_EVENT_NAME" = push ]; then
+            rel=$(bash scripts/gh-povtor.sh release download "$TEG" -R "$GITHUB_REPOSITORY" -p sayt-kommit.txt -O - 2>/dev/null | tr -dc '0-9a-f')
+            if [ -n "$rel" ] && [ "$rel" != "$GITHUB_SHA" ]; then
+              sostoyanie=$(bash scripts/gh-povtor.sh api "repos/$GITHUB_REPOSITORY/compare/$rel...$GITHUB_SHA" --jq .status 2>/dev/null || echo net)
+              echo "в релизе $rel, наш $GITHUB_SHA: $sostoyanie"
+              [ "$sostoyanie" = behind ] && novee=false
+            fi
+          fi
+          [ "$novee" = true ] || echo "::notice::в релизе уже сборка новее $GITHUB_SHA — пакет и зеркало не кладём"
+          echo "novee=$novee" >> "$GITHUB_OUTPUT"
+      - name: релиз vykladka
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.novee.outputs.novee == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TEG: vykladka
@@ -322,7 +353,7 @@ jobs:
             --target "$GITHUB_SHA" --latest=false --title "Выкладка для сервера" \
             --notes "Постоянный релиз для забора сервером (Р815): sayt.tar.gz + sayt.sha256 (ролики — в хранилище media.russian-civilization.ru, Р825). Перезаливают шаги пакета задачи build в deploy.yml."
       - name: сайт в релиз
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.novee.outputs.novee == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TEG: vykladka
@@ -330,6 +361,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p paket
+          echo "$GITHUB_SHA" > paket/sayt-kommit.txt
           # Р1129 (п.89): gzip в один поток — 23 с из 50 шага; pigz (есть в образе ubuntu-24.04) жмёт на всех ядрах тот же формат gzip.
           if command -v pigz >/dev/null; then tar -I pigz -cf paket/sayt.tar.gz -C dist .; else tar -czf paket/sayt.tar.gz -C dist .; fi
           echo "paket: сжато за $SECONDS с ($(command -v pigz >/dev/null && echo pigz || echo gzip))"
@@ -363,14 +395,14 @@ jobs:
           if [ -f paket/sayt-raznica.txt ]; then
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.tar.gz paket/sayt-spisok.txt
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt-raznica.txt
-            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256
+            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256 paket/sayt-kommit.txt
             echo "paket: разница и хэш в релизе за $SECONDS с от начала шага"
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz
           else
             bash scripts/gh-povtor.sh release delete-asset "$TEG" sayt-raznica.txt -R "$GITHUB_REPOSITORY" -y 2>/dev/null || true
             bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.tar.gz paket/sayt-spisok.txt
             # sayt.sha256 — последним: сервер видит новый хэш, только когда архив уже на месте.
-            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256
+            bash scripts/gh-povtor.sh release upload "$TEG" -R "$GITHUB_REPOSITORY" --clobber paket/sayt.sha256 paket/sayt-kommit.txt
           fi
           {
             echo "### 📦 Пакет для забора сервером"
@@ -385,11 +417,13 @@ jobs:
       # Артефакт github-pages (его берут msk и ves) не меняется: зеркало — копия dist. На своём исполнителе — ещё ~1 ГБ
       # диска на время сборки, в конце уборка.
       - name: zerkalo — пути под подпапку /rc-site/
+        if: steps.novee.outputs.novee != 'false'
         run: |
           set -euo pipefail
           rm -rf zerkalo && cp -a dist zerkalo
           node scripts/zerkalo-podpapka.mjs zerkalo /rc-site
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        if: steps.novee.outputs.novee != 'false'
         with:
           path: zerkalo
           name: github-pages-zerkalo
@@ -423,6 +457,8 @@ jobs:
   # Откат — revert заявки.
   deploy:
     needs: build
+    # Сборка старше выложенной (шаг «новее ли») — зеркало не выкладываем: Pages уже новее.
+    if: needs.build.outputs.novee != 'false'
     concurrency:
       group: pages
       cancel-in-progress: false
