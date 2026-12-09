@@ -52,9 +52,11 @@ jobs:
             RUN=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs" -f branch=main -f status=success -f per_page=1 --jq '.workflow_runs[0].id')
           fi
           read -r vetka sha sobytie < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.head_branch) \(.head_sha) \(.event)"')
-          zadachi=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" --jq '[.jobs[] | {(.name): .conclusion}] | add')
-          # Пакет — шаги задачи build (п.89, 08.12.2026); задача paket — у прогонов до переноса. По расписанию build пакет не кладёт.
-          paket=$(jq -r --arg e "$sobytie" '.paket // (if $e == "schedule" then null else .build end) // "net"' <<<"$zadachi"); pages=$(jq -r '.deploy // "net"' <<<"$zadachi")
+          zadachi=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" --jq '[.jobs[] | {(.name): .conclusion}] + [.jobs[] | select(.name == "build") | .steps[]? | select(.name == "сайт в релиз") | {shag: .conclusion}] | add')
+          # Пакет — шаг «сайт в релиз» задачи build (п.89, 09.12.2026): при RC_SBORKA_VMESTE старая сборка его пропускает
+          # (в релизе уже новее) — сверять нечего, иначе 20 мин ожидания и ложная ошибка. Шага нет — задача build (прогоны
+          # до 09.12); задача paket — у прогонов до переноса. По расписанию build пакет не кладёт.
+          paket=$(jq -r --arg e "$sobytie" '.paket // (if $e == "schedule" then null else (.shag // .build) end) // "net"' <<<"$zadachi"); pages=$(jq -r '.deploy // "net"' <<<"$zadachi")
           echo "deploy $RUN: ветка $vetka, коммит $sha, пакет $paket, Pages $pages"
           proverit=false; [ "$vetka" = main ] && [ "$paket" = success ] && proverit=true
           printf 'run=%s\nsha=%s\nproverit=%s\npages=%s\n' "$RUN" "$sha" "$proverit" "$pages" >> "$GITHUB_OUTPUT"
