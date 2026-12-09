@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import { MUSEUMS } from './imya-muzeya.mjs';
 import { yazyki, poUmolchaniyu, MUZEI_S_PEREVODOM } from './yazyki.mjs';
-import { PAPKA_DNYA, chitat } from './perevod-papki.mjs';
+import { PAPKA_DNYA, chitatYazyk } from './perevod-papki.mjs';
 
 export const PAPKA = 'src/data/stranica-404';
 
@@ -38,7 +38,7 @@ function dniYazyka(code) {
   return fs.readdirSync(papka).sort().flatMap((f) => {
     const m = /^([a-z-]+)-(\d\d-\d\d)\.json$/.exec(f);
     if (!m || !MUZEI_S_PEREVODOM.includes(m[1])) return [];
-    const d = chitat(PAPKA_DNYA, `${m[1]}-${m[2]}`);
+    const d = chitatYazyk(PAPKA_DNYA, `${m[1]}-${m[2]}`, code);
     const h1 = d?._gotovo?.[code] ? d[code]?.['lead.h1'] : undefined;
     return godno(code, h1) ? [{ muzei: m[1], key: m[2], h1 }] : [];
   });

@@ -14,7 +14,7 @@ import { SHABLONY } from '../../scripts/strany.mjs';
 import { vyshel } from './vyhod.mjs';
 import { MUSEUMS } from './imya-muzeya.mjs';
 import { MUZEI_S_PEREVODOM, poUmolchaniyu } from './yazyki.mjs';
-import { PAPKA_DNYA, chitat } from './perevod-papki.mjs';
+import { PAPKA_DNYA, chitatYazyk } from './perevod-papki.mjs';
 
 export const MESYAC = '01';
 export const ZAPASNOY = 'en';
@@ -104,10 +104,18 @@ export function chitatFayl(code) {
 }
 
 // Готовый машинный перевод дня (scripts/perevod-dnya.mjs, _gotovo) — берётся раньше своего.
+// Ключи одной карточки идут подряд — помнится только последний прочитанный файл языка, не все (память, Р1127).
+let posledniy = { put: '', f: null };
+function yazykDnya(id, code) {
+  const put = `${code}/${id}`;
+  if (posledniy.put !== put) posledniy = { put, f: chitatYazyk(PAPKA_DNYA, id, code) };
+  return posledniy.f;
+}
+
 function izDnya(code, kluch) {
   const m = /^([^/]+)\/(\d\d-\d\d)\/(.+)$/.exec(kluch);
   if (!m) return undefined;
-  const f = chitat(PAPKA_DNYA, `${m[1]}-${m[2]}`);
+  const f = yazykDnya(`${m[1]}-${m[2]}`, code);
   return f?._gotovo?.[code] ? f[code]?.[m[3]] : undefined;
 }
 
@@ -136,7 +144,7 @@ export function stranica(code, vse = dni()) {
     const hook = s(`${d.muzei}/${d.key}/lead.hook`, d.hook);
     const pochemu = s(`${d.muzei}/${d.key}/${d.prichina.put}`, d.prichina.ru);
     if (!muzej || !h1 || !hook || !pochemu) return [];
-    const perevedenDen = MUZEI_S_PEREVODOM.includes(d.muzei) && chitat(PAPKA_DNYA, `${d.muzei}-${d.key}`)?._gotovo?.[code];
+    const perevedenDen = MUZEI_S_PEREVODOM.includes(d.muzei) && yazykDnya(`${d.muzei}-${d.key}`, code)?._gotovo?.[code];
     return [{ ...d, muzej, h1z: h1, hookz: hook, pochemuz: pochemu, yazykDnya: perevedenDen ? code : poUmolchaniyu,
       data: data.format(new Date(`2001-${d.key}T00:00:00Z`)) + (Number.isInteger(d.god) ? ` · ${d.god}` : '') }];
   });
