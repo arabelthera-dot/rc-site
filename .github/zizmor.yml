@@ -10,3 +10,5 @@ rules:
       - zhivoy.yml:13
       # 09.12 (Р1129 п.89): замер выкладки — без actions/checkout и кода заявки, только с main (if), читает API прогона и живой /sborka.txt
       - zamer-vykladki.yml:16
+      # 09.12 (Р1175 п.96): журнал стадий — checkout только main, код заявки не запускается, имена файлов — через env
+      - etapy.yml:13

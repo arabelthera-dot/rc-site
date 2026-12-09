@@ -197,6 +197,8 @@ jobs:
             FAYLY="$ostav"
           fi
           echo "fayly=$FAYLY" >> "$GITHUB_OUTPUT"
+          # дни перевода — для журнала стадий (сборщик etapy.yml читает эту пометку, Р1175 п.96)
+          [ -z "${FAYLY// }" ] || echo "::notice title=etap-dni::$FAYLY"
           # правка ru.json слита — строки интерфейса переводятся и без карточек (О1 п.2)
           [ "$GITHUB_EVENT_NAME" = push ] && ! git diff --quiet HEAD~1 HEAD -- src/data/stroki/ru.json && STROKI=true
           [ -n "${FAYLY// }" ] || [ "$STROKI" = true ] || { echo "Новых карточек дня нет." | tee -a "$GITHUB_STEP_SUMMARY"; echo 'gruppy=[]' >> "$GITHUB_OUTPUT"; exit 0; }
