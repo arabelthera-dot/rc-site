@@ -40,7 +40,9 @@
         "konveyer": {"type": "boolean", "description": "Р1179: музей на конвейере дней — страницы дней из src/content/dni-shablon/<slug>/, перевод, счёт (yazyki.mjs, workspace tools/schet.py). Новый музей = эта строка + данные; перечни музеев в коде запрещены."},
         "perevod_pervym": {"type": "boolean", "description": "Пункт 4 учёта (Р1077, Р1078): дни музея переводятся ночным долгом раньше прочих (MUZEI_PUNKTA4) и считаются в workspace tools/perevod-schet.py."},
         "stub": {"type": "boolean"},
-        "merged_into": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Р1182: музей объединён с основным (slug), номер — номер основного; отдельной карточкой в витрине и перечнях не показывается, свои дни и страницы сохраняет."}
+        "merged_into": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Р1182: музей объединён с основным (slug), номер — номер основного; отдельной карточкой в витрине и перечнях не показывается, свои дни и страницы сохраняет."},
+        "pasport": {"type": "boolean", "description": "Р975 п.18–19 (Р783): «паспорт» в календаре музея (rc-pasport.js) и итог дня до полуночи на полных страницах (full-pages.mjs, data-rc-pomnit). Новый музей включается этой строкой, не правкой кода (Р1179)."},
+        "title_istorii": {"type": "boolean", "description": "Р975 п.12: <title> дня старого формата с хуком — «<дата> в истории России: <хук>», как у шаблона DenObshchiy (src/pages/muzei/[slug]/den/[key].astro). Новый музей включается этой строкой, не правкой кода (Р1179)."}
       },
       "not": {"anyOf": [
         {"required": ["href"]}, {"required": ["path"]}, {"required": ["public_path"]}, {"required": ["url"]},
