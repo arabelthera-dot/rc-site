@@ -97,7 +97,7 @@ jobs:
     # Сборки вместе (п.89, Р1129, 09.12.2026; выключено): переменная репо RC_SBORKA_VMESTE = '1' — у каждого прогона своя
     # группа, сборка не ждёт чужую: в 48236729017 build 10 мин стоял в очереди за сборкой 48236043714 (05:32→05:41),
     # слияние→сайт 24 мин. Чтобы старая сборка, кончив позже, не затёрла новую, шаг «новее ли» сверяет коммит в релизе
-    # (sayt-kommit.txt) с нашим. Пусто — одна группа sborka, как прежде. Откат — переменную очистить.
+    # (sayt-kommit.txt) с нашим — всегда, не только при переменной. Пусто — одна группа sborka, как прежде. Откат — переменную очистить.
     concurrency:
       group: ${{ vars.RC_SBORKA_VMESTE == '1' && format('sborka-{0}', github.run_id) || 'sborka' }}
       cancel-in-progress: false
@@ -322,16 +322,18 @@ jobs:
       # пустой — без сверки, как прежде. Нет файла или сбой API — кладём. Окно гонки — время шага «сайт в релиз» (~1 мин):
       # пропущенное поправит следующее слияние, а zhivoy новой сборки не дождётся и даст красный прогон.
       # Как в мире — сравнение-и-запись (optimistic concurrency), docs.github.com REST «Compare two commits».
+      # Сверка — при любом значении RC_SBORKA_VMESTE (п.89, 09.12.2026): vars прогона берутся при его создании, и
+      # 48248567567 (af6e133d6, создан до включения переменной) шёл в старой группе вместе с 48249570376 (b9af349c3),
+      # сверку пропустил и через 6 мин затёр в релизе более новую сборку — #2568 ушла с сайта. Одна сверка — один запрос.
       - name: новее ли
         id: novee
         env:
           GH_TOKEN: ${{ github.token }}
           TEG: vykladka
-          VMESTE: ${{ vars.RC_SBORKA_VMESTE }}
         run: |
           set -uo pipefail
           novee=true
-          if [ "$VMESTE" = 1 ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
             rel=$(bash scripts/gh-povtor.sh release download "$TEG" -R "$GITHUB_REPOSITORY" -p sayt-kommit.txt -O - 2>/dev/null | tr -dc '0-9a-f')
             if [ -n "$rel" ] && [ "$rel" != "$GITHUB_SHA" ]; then
               sostoyanie=$(bash scripts/gh-povtor.sh api "repos/$GITHUB_REPOSITORY/compare/$rel...$GITHUB_SHA" --jq .status 2>/dev/null || echo net)
