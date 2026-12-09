@@ -330,6 +330,7 @@ function zagruzit(DIR, skhemy) {
   // Расхождение ручных размеров с файлом — в журнал один раз на процесс, не ошибка (п. 90).
   if (preduprezhdeniya.length && !preduprezhdeno) { preduprezhdeno = true; console.warn(`[kartinki-fajly] размеры в карточке не совпали с файлом — ${preduprezhdeniya.length}:\n${preduprezhdeniya.join('\n')}`); }
   if (kachestvo.length && !preduprezhdenoKachestvo) { preduprezhdenoKachestvo = true; console.warn(`[proverki-kachestva] предупреждений ${kachestvo.length}:\n${kachestvo.join('\n')}`); }
+  // Сломанная чужая карточка в vse не попадает — её номер дня здесь не сверяется; сверит строгая сборка main.
   const sbornye = nomeraDnej(vse);
   if (DIR === MERY_DIR) {
     const p = svodkaPropuskov(propuski);

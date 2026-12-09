@@ -19,9 +19,10 @@ export function svoi() {
   if (kesh !== undefined) return kesh;
   const baza = process.env.RC_SVOI_BAZA, spisok = process.env.RC_SVOI_FAJLY;
   if (!baza && !spisok) return (kesh = null);
+  // --no-renames: переименованный файл дня даёт оба пути — старый день тоже свой, иначе его брак сошёл бы за чужой.
   let fajly;
   try {
-    fajly = (spisok ?? execFileSync('git', ['diff', '--name-only', `${baza}...HEAD`], { encoding: 'utf8' })).split(/\s+/).filter(Boolean);
+    fajly = (spisok ?? execFileSync('git', ['diff', '--name-only', '--no-renames', `${baza}...HEAD`], { encoding: 'utf8' })).split(/\s+/).filter(Boolean);
   } catch {
     console.log(`::warning::svoy-den: нет базы ${baza} — свои дни не определить, любой брак дня красный`);
     return (kesh = null);

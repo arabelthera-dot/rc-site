@@ -90,7 +90,9 @@ jobs:
           RUN: ${{ needs.nado.outputs.run }}
         run: |
           # Строка журнала: «задача<TAB>шаг<TAB>время текст» — берём текст от «карточки дней (» до стека «    at ».
-          nahodki=$(gh run view "$RUN" -R "$GITHUB_REPOSITORY" --log-failed | cut -f3- | sed -E 's/^[0-9T:.Z-]+ //' \
+          # Журнал — сначала в файл: сбой gh (журнал истёк, лимит API) роняет шаг, а не выдаёт себя за «не карточки».
+          gh run view "$RUN" -R "$GITHUB_REPOSITORY" --log-failed > zhurnal.txt
+          nahodki=$(cut -f3- zhurnal.txt | sed -E 's/^[0-9T:.Z-]+ //' \
             | sed -n '/карточки дней (/,/^ *at /p' | grep -v '^ *at ' | head -200)
           {
             echo "### Брак дней в main — сборка выкладки $RUN упала (Р1175)"
