@@ -24,7 +24,10 @@ export default defineConfig({
   trailingSlash: 'always',
   // Свои стили страниц (бандлы _astro/*.css) — внутрь <head>, а не отдельным блокирующим запросом
   // (render-blocking на главной ~750 мс, Lighthouse 18.10). museum.css подключён ссылкой (?url) и не затронут.
-  build: { inlineStylesheets: 'always' },
+  // Страниц в работе одновременно (п.89, Р1129, 09.12.2026): по умолчанию Astro строит по одной — генерация 7396 страниц
+  // заняла 3:38 из 9:20 от слияния до пакета (прогон 48227953527). Число — из RC_ASTRO_POTOKI, без неё 1, как было.
+  // Как в мире — docs.astro.build, build.concurrency. Откат — убрать переменную RC_ASTRO_POTOKI.
+  build: { inlineStylesheets: 'always', concurrency: Math.max(1, Number(process.env.RC_ASTRO_POTOKI) || 1) },
   // legacyRedirects — старые адреса rc-museum-preview → новые (scripts/redirects.mjs, план шаг 4).
   // fullPages — у дня с готовой страницей старого сайта адрес дня отдаёт её целиком (scripts/full-pages.mjs).
   // ogDen — своя карточка пересылки 1200×630 у готового дня без своей картинки (src/integrations/og-den.mjs).
