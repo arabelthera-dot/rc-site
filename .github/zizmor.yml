@@ -11,3 +11,5 @@ rules:
       - okno-otvet.yml:15
       # 07.12 (Р1129 п.89): живая проверка вынесена из deploy.yml — как smoke.yml, коммит берётся только с main после успешного paket
       - zhivoy.yml:13
+      # 09.12 (Р1129 п.89): замер выкладки — без actions/checkout и кода заявки, только с main (if), читает API прогона и живой /sborka.txt
+      - zamer-vykladki.yml:16

@@ -1,0 +1,71 @@
+# Замер выкладки каждой сборки (Р1129, цель ≤ 10 мин от слияния до живого сайта; п.89, 09.12.2026).
+# Прежде замер был шагом «ждём забора» в zhivoy.yml, а у zhivoy одна очередь и шаг 390 px до 17 мин (прогон 48265873084):
+# ночью 08–09.12 из 37 успешных deploy zhivoy досверил 14, остальные 19 GitHub вытеснил из очереди как ожидающие —
+# у этих выкладок срока нет вовсе, а у досверенных он «не больше N мин» (zhivoy пришёл, когда сайт давно живой).
+# Здесь — своя очередь на каждый прогон deploy, ничего не скачивает: маркер /sborka.txt «коммит прогон-попытка» пишет
+# deploy.yml (dist/sborka.txt), его и ждём на живом сайте раз в 15 с. Начинаем с запуска deploy, а не с его конца:
+# после «сайт в релиз» deploy ещё ~3,5 мин кладёт Pages (прогон 48268404319: релиз 09:18:06, конец 09:21:36) — сервер
+# успевает забрать раньше, и срок снова вышел бы завышенным.
+# Как в мире — docs.github.com «Events that trigger workflows» → workflow_run; concurrency по номеру прогона —
+# docs.github.com «Control the concurrency of workflows and jobs».
+# Пять вопросов: задевает — только чтение живого /sborka.txt и API прогона; нужно — github.token (actions: read);
+# без нужного — замера нет, сайт не задет; проверка — первый прогон после слияния (Actions → zamer-vykladki);
+# откат — удалить файл.
+name: zamer-vykladki
+on:
+  workflow_run:
+    workflows: [deploy]
+    types: [requested]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: zamer-vykladki-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+jobs:
+  zamer:
+    # Только выкладка с main.
+    if: github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: слияние → релиз → живой сайт
+        env:
+          SAYT: https://russian-civilization.ru
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN: ${{ github.event.workflow_run.id }}
+          POPYTKA: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          zhdem="$SHA $RUN-$POPYTKA"
+          s=$(date -d "$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA" --jq '.commit.committer.date')" +%s)
+          # Ждём релиза: deploy стоит в очереди pages и собирается до ~10 мин. Отменили или кончился без пакета — замера нет.
+          # Один запрос за 30 с (ночью 09.12 zhivoy упирался в лимит API): время релиза, «konec» — все задачи кончились без него.
+          for i in $(seq 1 120); do
+            rel=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" --jq '([.jobs[] | select(.name == "build") | .steps[]? | select(.name == "сайт в релиз" and .conclusion == "success") | .completed_at][0]) // (if (.jobs | length) > 0 and all(.jobs[]; .status == "completed") then "konec" else empty end)' || true)
+            [ "$rel" != konec ] || { echo "::notice::прогон $RUN кончился без релиза (отменён или ночью без пакета) — серверу забирать нечего"; exit 0; }
+            [ -z "$rel" ] || break
+            # Отменён, не дойдя до задач (вытеснен в очереди pages), — задач нет вовсе: раз в 3 мин спросить сам прогон.
+            [ $((i % 6)) != 0 ] || [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .status || true)" != completed ] || { echo "::notice::прогон $RUN отменён до сборки"; exit 0; }
+            sleep 30
+          done
+          [ -n "$rel" ] && r=$(date -d "$rel" +%s) || { echo "::warning::за час прогон $RUN так и не положил сборку в релиз"; exit 0; }
+          echo "ждём на $SAYT/sborka.txt: $zhdem (слияние $(TZ=Europe/Moscow date -d "@$s" +%H:%M:%S), релиз $(TZ=Europe/Moscow date -d "@$r" +%H:%M:%S) МСК)"
+          for i in $(seq 1 80); do
+            zhivoy=$(curl -fsS -m 10 -H 'Cache-Control: no-cache' "$SAYT/sborka.txt?t=$(date +%s)" 2>/dev/null | tr -d '\r\n' || true)
+            n=$(date +%s)
+            if [ "$zhivoy" = "$zhdem" ]; then
+              min=$(( (n - s + 30) / 60 ))
+              stroka="⏱ Слияние $(TZ=Europe/Moscow date -d "@$s" +%H:%M) → живой сайт $(TZ=Europe/Moscow date -d "@$n" +%H:%M) МСК: $min мин (цель Р1129 — 10); сборка до релиза $(( (r - s + 30) / 60 )) мин, забор сервером $(( (n - r + 30) / 60 )) мин"
+              echo "$stroka"; echo "### $stroka" >> "$GITHUB_STEP_SUMMARY"
+              [ $((n - r)) -le 120 ] || echo "::warning::сервер забрал сборку через $(( (n - r + 30) / 60 )) мин после релиза — таймер zabrat-sayt.timer (раз в 15 с) не работает, включение — docs/zabor-na-servere.md"
+              [ "$min" -le 10 ] || echo "::warning::выкладка дольше 10 минут: $min мин от слияния до живого сайта (Р1129)"
+              exit 0
+            fi
+            # Маркер новее нашего — сервер забрал следующую выкладку раньше этой, замер у неё.
+            tam=${zhivoy#* }; tam=${tam%%-*}
+            if [ "$tam" -gt "$RUN" ] 2>/dev/null; then
+              echo "::notice::на сайте уже сборка новее («$zhivoy») — эту сервер пропустил, замер у следующей"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::warning::сервер не забрал сборку за 20 минут после релиза — на $SAYT/sborka.txt «${zhivoy:-нет маркера}», ждали «$zhdem»"
