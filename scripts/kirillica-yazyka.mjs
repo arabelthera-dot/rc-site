@@ -6,6 +6,11 @@
 // r1148: и сам движок public/assets/museum-calendar-month.js с языковым файлом данных (kalendarDvizhkaJs, адрес
 // /<код>/muzei/<музей>/kalendar-dney.js) — прогон в node:vm, 12 листаний месяца вперёд, карточка дня с записью и без:
 // прежде движок при листании рисовал «Февраль», «занято 3 дня из 28» на любой языковой странице.
+// r1152-p35: и подписи оболочки — полоса разделов, стрелки, «Поделиться» (public/assets/museum-chrome.js) и блок
+// «Поддержать проект» (public/assets/museum-support.js). Шаблон DenIskusstvo кладёт их словарь в страницу
+// (src/lib/den-razmetka.mjs strokiObolochki/obolochkaJs, строки obol*/podd* в src/data/stroki). Машина проверяет:
+// в словаре языка нет кириллицы; каждая подпись движка (RU-ключ museum-chrome.js, S.<ключ> museum-support.js) есть
+// в словаре; в коде museum-chrome.js нет русских строк мимо словаря (кроме слогана SLOGAN, у него своя проверка).
 // Запуск: node scripts/kirillica-yazyka.mjs (в npm run build).
 // Как в мире: проверка «непереведённых строк» в собранном интерфейсе — i18next-parser и eslint-plugin-i18next
 // (https://github.com/edvardchen/eslint-plugin-i18next), Astro — страница на язык (https://docs.astro.build/en/guides/internationalization/).
@@ -15,6 +20,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { kalendarMesyac, kalendarDvizhkaJs } from '../src/lib/kalendar-mesyac.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
+import { strokiObolochki } from '../src/lib/den-razmetka.mjs';
 
 const KIRILLICA = /[Ѐ-ӿ]/;
 const SVOI = new Set(['ru', 'uk', 'kk']); // языки сайта, пишущие кириллицей
@@ -74,5 +80,31 @@ for (const p of parySpisok) {
       if (t) { oshibok++; console.log(`::error::${code}/muzei/${muzei}/kalendar-dney.js: кириллица в движке календаря — «${t.slice(0, 60)}»`); break; }
     }
 }
-console.log(`kirillica-yazyka: языковых дней ${dney}, пар «язык × музей» для движка календаря ${pary}, находок ${oshibok}`);
+
+// Оболочка: словари языков, где есть языковые дни искусства, и сами движки.
+const CHROME = 'public/assets/museum-chrome.js', SUPPORT = 'public/assets/museum-support.js';
+const chromeJs = fs.readFileSync(CHROME, 'utf8'), supportJs = fs.readFileSync(SUPPORT, 'utf8');
+const ruBlok = chromeJs.match(/var RU = \{[\s\S]*?\};/)?.[0] ?? '';
+const klyuchiChrome = [...ruBlok.matchAll(/(\w+)\s*:\s*'/g)].map((m) => m[1]);
+const klyuchiSupport = [...new Set([...supportJs.matchAll(/\bS\.(\w+)/g)].map((m) => m[1]))].filter((x) => x !== 'test' && x !== 'md');
+const oshibka = (t) => { oshibok++; console.log(`::error::${t}`); };
+if (!klyuchiChrome.length) oshibka(`${CHROME}: не найден словарь var RU = {…}`);
+const bezKommentariev = chromeJs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1');
+for (const stroka of bezKommentariev.replace(ruBlok, '').split('\n').filter((x) => !/var SLOGAN = /.test(x))) {
+  const s = plohoe(stroka);
+  if (s) oshibka(`${CHROME}: русская подпись мимо словаря RU/MUSEUM_CHROME_STROKI — «${s.slice(0, 60)}»`);
+}
+let yazykovObolochki = 0;
+for (const code of [...new Set([...parySpisok].filter((p) => p.endsWith(' iskusstvo')).map((p) => p.split(' ')[0]))]) {
+  yazykovObolochki++;
+  const { chrome, support } = strokiObolochki(code);
+  for (const [chto, slovar, klyuchi] of [['museum-chrome', chrome, klyuchiChrome], ['museum-support', support, klyuchiSupport]]) {
+    for (const k of klyuchi) if (!slovar[k]) oshibka(`${code}: подписи «${k}» (${chto}.js) нет в словаре оболочки — добавить obol*/podd* в src/data/stroki/ru.json`);
+    for (const [k, v] of Object.entries(slovar)) {
+      const s = plohoe(v);
+      if (s) oshibka(`${code}: кириллица в подписи оболочки ${chto}.${k} — «${s.slice(0, 60)}» (перевод: node scripts/perevod-strok.mjs ${code})`);
+    }
+  }
+}
+console.log(`kirillica-yazyka: языковых дней ${dney}, пар «язык × музей» для движка календаря ${pary}, языков оболочки ${yazykovObolochki}, находок ${oshibok}`);
 if (oshibok) process.exit(1);
