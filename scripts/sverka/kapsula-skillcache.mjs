@@ -15,15 +15,9 @@ import os from 'node:os';
 import path from 'node:path';
 
 const DOM = os.homedir();
-// Слаг музея (src/data/museums.json) ≠ папка скилла (museum-*): привязка известных пар, остальное — museum-<slug>.
-const SLUG_SKILL = {
-  izobreteniya: 'museum-inventions', 'ne-sdayutsya': 'museum-nesdayutsya', iskusstvo: 'museum-art',
-  arhitektura: 'museum-architecture', pervoprohodcy: 'museum-pervoprohodcy', literatura: 'museum-literatura',
-  karikatura: 'museum-karikatura', sport: 'museum-sport', skazki: 'museum-skazki',
-  'skazki-narodov': 'museum-skazki-narodov', 'narodnyy-kostyum': 'museum-narodnyy-kostyum',
-  'kostyum-narodov': 'museum-kostyum-narodov',
-};
-const skillDir = (m) => `${DOM}/.claude/skills/${SLUG_SKILL[m] ?? `museum-${m}`}`;
+// Папка скилла — поле skill музея в src/data/museums.json (Р1179 п.97); нет поля — museum-<slug>.
+const MUZEI = JSON.parse(fs.readFileSync(new URL('../../src/data/museums.json', import.meta.url), 'utf8')).museums;
+const skillDir = (m) => `${DOM}/.claude/skills/${MUZEI.find((x) => x.slug === m)?.skill ?? `museum-${m}`}`;
 const BRAK = `${DOM}/workspace/knowledge/brak-stranic.md`;
 const OUTDIR = `${DOM}/workspace/knowledge/kapsuly`;
 
