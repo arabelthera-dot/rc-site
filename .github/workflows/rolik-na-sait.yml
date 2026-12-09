@@ -1,9 +1,11 @@
 # Ролик и аудиогид из облака — на сайт заявкой (r538, Р524/Р525/Р529; корень «забыл ролик»).
 # rc-rolik публикует собранное как выпуск (render.yml — vypusk-<день>-<прогон>, audiogid.yml — vypusk-ag-…);
-# здесь машина по сигналу rc-rolik (repository_dispatch rolik-gotov, Р737 п.15) и для страховки раз в час забирает новые выпуски (scripts/rolik-na-sait.mjs spisok), на каждый — своя ветка
+# здесь машина по сигналу rc-rolik (repository_dispatch rolik-gotov, Р737 п.15) забирает новые выпуски (scripts/rolik-na-sait.mjs spisok), на каждый — своя ветка
 # avto/rolik-<тег>, файлы в public/muzei/<музей>/ и запись реестра public/video/registry/<реестр>/<imya>.json,
 # mp4 — не в public/, а в хранилище media.russian-civilization.ru (до push) и строкой в src/data/hranilishche-rolikov/<ролик>.sha256 (Р825, Р997),
-# заявка (автослияние — только у расписания). Руками mp4 и mp3 на сайт никто не носит. Одобрение ждущих проверок — как glazami-hrapovik.
+# заявка (автослияние — только у сигнала).
+# Час-страховка снята (п.93 z3a, строка 44): сигнал rolik-gotov доходит (542 пуска за 30 дней); пропущенный выпуск
+# возьмёт следующий сигнал или ручной пуск без teg — spisok берёт все новые. Руками mp4 и mp3 на сайт никто не носит. Одобрение ждущих проверок — как glazami-hrapovik.
 # Ролик и гид одного дня — одна заявка (Р790 п.6): spisok даёт строку «<ветка> <тег>…» на день; есть открытая заявка
 # этого дня — новый выпуск дописывается в её ветку (обычный push), ссылка на выпуск — в тело; одна проверка вместо двух.
 # Как в мире: последний шаг конвейера открывает заявку с результатом (peter-evans/create-pull-request, gh pr create).
@@ -13,8 +15,8 @@
 # Брак выпуска (нет файла, не mp4, нет длительности) — заявки нет, прогон красный (r544). Образцы брака — пререлизы rc-rolik,
 # расписание их не берёт: gh workflow run rolik-na-sait.yml -f teg=vypusk-proba-brak-…
 # Сигнал: gh api repos/arabelthera-dot/rc-site/dispatches -f event_type=rolik-gotov (ключ с правом contents:write на rc-site;
-# своим GITHUB_TOKEN rc-rolik в чужое репо не стучится). Сигнал берёт все новые выпуски, как расписание.
-# Выключатель — переменная ROLIK_NA_SAIT = '0' (расписание и сигнал спят, ручной пуск работает). Откат — удалить этот файл.
+# своим GITHUB_TOKEN rc-rolik в чужое репо не стучится). Сигнал берёт все новые выпуски.
+# Выключатель — переменная ROLIK_NA_SAIT = '0' (сигнал спит, ручной пуск работает). Откат — удалить этот файл.
 # Ручной пуск: gh workflow run rolik-na-sait.yml [-f teg=vypusk-…]
 # Очередь вместо отмены (Р1006 п.2, 03.12.2026): была одна группа rolik-na-sait — у GitHub в группе один идущий и один ждущий,
 # новый ждущий (час, сигнал) отменял ручной пуск выпуска и при cancel-in-progress: false (https://docs.github.com/en/actions/
@@ -25,11 +27,6 @@ name: rolik-na-sait
 on:
   repository_dispatch:
     types: [rolik-gotov]
-  schedule:
-    # Р789 (16.11.2026): раз в час, а не в 6 ч — сигнал rolik-gotov без ключа Михаила не доходит, выпуск лежал до 6 ч.
-    # Пустой прогон — ~30 с (новых выпусков нет — выход). Минута :37, не :00 — в начале часа GitHub задерживает крон.
-    # Откат в одну строку: '7 */6 * * *'.
-    - cron: '37 * * * *'
   workflow_dispatch:
     inputs:
       teg:
@@ -91,8 +88,15 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
+      # vypusk.json выпусков не меняются — читанные хранятся между прогонами (п.93 z3a, строка 43: лимит API)
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/rolik-kesh
+          key: rolik-vypuski-${{ github.run_id }}
+          restore-keys: rolik-vypuski-
       - env:
           SLIYANIE_TOKEN: ${{ steps.prilozhenie.outputs.token || secrets.SLIYANIE_TOKEN || github.token }}
+          ROLIK_KESH: ${{ runner.temp }}/rolik-kesh
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -158,10 +162,15 @@ jobs:
             else
               nomer=$(GH_TOKEN="$SLIYANIE_TOKEN" gh pr create --head "$VETKA" --base main --title "[avto] $pervaya" --body "$telo" | grep -o '[0-9]*$')
             fi
-            # автослияние — только у расписания и сигнала rc-rolik; ручной пуск (проба, разбор) оставляет заявку человеку
-            case "$GITHUB_EVENT_NAME" in schedule|repository_dispatch) GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash ;; esac
+            # автослияние — только у сигнала rc-rolik; ручной пуск (проба, разбор) оставляет заявку человеку
+            case "$GITHUB_EVENT_NAME" in repository_dispatch) GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash ;; esac
             echo "- $tegi → https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
             # ждущие проверки заявки — общая часть (Р1035 п.7): одобрить, пока не пойдут
             bash scripts/odobrit-proverki.sh "$nomer@$(git rev-parse HEAD)"
           done 3<<< "$spisok"
           exit "$brak"
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: always()
+        with:
+          path: ${{ runner.temp }}/rolik-kesh
+          key: rolik-vypuski-${{ github.run_id }}
