@@ -16,8 +16,10 @@ const { standartDnya } = await import('../src/lib/standart-dnya.mjs');
 const { kadryXX, bezOsnovaniya } = await import('../src/lib/zakon.mjs');
 const { zapolnitIzKartochek } = await import('../src/lib/kartiny.mjs');
 
-// Музеи, у которых «три строки до сборки» (тема/главный кадр) уже полями и под замком (Р878 шаг 2).
-const MUZEI_NOVOGO_ETALONA = new Set(['iskusstvo']);
+// Музеи, у которых «три строки до сборки» (тема/главный кадр) уже полями и под замком (Р878 шаг 2) — поле
+// novyy_etalon в src/data/museums.json (Р1179 — новый музей включается строкой каталога, не правкой кода).
+const MUZEI_NOVOGO_ETALONA = new Set(JSON.parse(fs.readFileSync('src/data/museums.json', 'utf8')).museums
+  .filter((m) => m.novyy_etalon).map((m) => m.slug));
 
 // 7 частей эталона → по каким path[0] ошибок схемы они собираются. Порядок — как в бланке.
 const CHASTI = [

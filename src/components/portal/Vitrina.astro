@@ -17,13 +17,17 @@ const count = (slug: string) => { const dated = isDated(slug); return days.filte
 // ссылка — только на страницы, которые реально собираются: src/pages/muzei/[slug]/index.astro
 // строит адрес для каждого музея из коллекции museums (getStaticPaths), других страниц музея нет
 const built = new Set(museums.map((m) => m.data.slug));
-const cards = museums
-  .map((m) => ({ ...m.data, n: count(m.data.slug),
+// Р1182: объединённый музей (merged_into) — не отдельная карточка; его дни — в счётчике основного,
+// а пока у основного своих дней нет, карточка ведёт туда, где дни уже есть (karikatura → yumor).
+const chleny = (slug: string) => museums.filter((m) => m.data.merged_into === slug).map((m) => m.data.slug);
+const cards = museums.filter((m) => !m.data.merged_into)
+  .map((m) => ({ m, kuda: count(m.data.slug) ? m.data.slug : chleny(m.data.slug).find((x) => count(x)) ?? m.data.slug }))
+  .map(({ m, kuda }) => ({ ...m.data, n: [m.data.slug, ...chleny(m.data.slug)].reduce((sum, x) => sum + count(x), 0),
     // обложки старого сайта (og/<slug>_index.jpg) несут зашитую надпись — текст на картинке запрещён (03.08), в витрине не берём
     cover: null as string | null,
-    href: built.has(m.data.slug) ? `${base}muzei/${m.data.slug}/` : null }))
-  // музеи с календарём — выше, внутри групп — по номеру
-  .sort((a, b) => (b.n > 0 ? 1 : 0) - (a.n > 0 ? 1 : 0) || a.number - b.number);
+    href: built.has(kuda) ? `${base}muzei/${kuda}/` : null }))
+  // Р1182: витрина — ровно утверждённый порядок museums.json (по номеру), без подъёма музеев с календарём;
+  .sort((a, b) => a.number - b.number);
 let eager = 2; // первые обложки — без ленивой загрузки
 ---
 <section class="p-vitrina" {...(bezZagolovka ? { 'aria-label': s('muzei') } : { 'aria-labelledby': 'p-vit-h' })}>

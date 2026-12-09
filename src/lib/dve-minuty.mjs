@@ -54,7 +54,9 @@ export const put5 = (d, { bez, code = 'ru' } = {}) => [
 // Данные слоя; null — слою не из чего собраться (меньше трёх фактов), блока нет.
 export const dveMinuty = (d, opts = {}) => {
   if (!dveMinutyOn()) return null;
-  const { blok, fakty } = triFakta(d);
-  if (fakty.length < 3) return null;
+  const { blok, fakty: tri } = triFakta(d);
+  // Р1191 п.19: строки dve_minuty карточки — вместо трёх фактов машины
+  const fakty = d.dve_minuty?.length ? d.dve_minuty.map((summary) => ({ summary })) : tri;
+  if (fakty.length < 3 && !d.dve_minuty?.length) return null;
   return { fakty, blok, stavka: d.stavka?.vopros ? d.stavka : null, put: put5(d, opts) };
 };
