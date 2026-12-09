@@ -1,6 +1,8 @@
 muzei: iskusstvo
 key: 01-06
 adres: den
+nomer_dnya: "iskusstvo-0106-grabar-zimniy-vecher"
+pokazan_sergeyu: {"data":"2026-12-02"}
 istochniki: [{"id":"rusmuseumvrm-zimnij-vecher","baza":"sajt-organizacii","nazvanie":"Виртуальный Русский музей · карточка картины И. Э. Грабаря «Зимний вечер», Ж-6113","ssylka":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php"},{"id":"artefakt-zimnij-vecher","baza":"ar_culture","nazvanie":"Культура.РФ, Артефакт · И. Э. Грабарь, «Зимний вечер» (ГРМ)","ssylka":"https://ar.culture.ru/ru/subject/zimniy-vecher-3"},{"id":"artefakt-inej","baza":"ar_culture","nazvanie":"Культура.РФ, Артефакт · И. Э. Грабарь, «Иней» (Ярославский художественный музей)","ssylka":"https://ar.culture.ru/ru/subject/iney"},{"id":"lavrus-sneg-i-inej","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея, «Лаврус» · «Снег и иней в пейзажах Игоря Грабаря»","ssylka":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/"},{"id":"lavrus-10-kartin","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея, «Лаврус» · «10 картин Игоря Грабаря, которые нужно знать»","ssylka":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/"},{"id":"tg-m-grabar-2022","baza":"sajt-organizacii","nazvanie":"Журнал «Третьяковская галерея», № 3, 2022 · «Мне нужно только искусство…» (выставка Игоря Грабаря)","ssylka":"https://www.tg-m.ru/articles/3-2022-76/mne-nuzhno-tolko-iskusstvo-iskusstvo-i-bolshe-nichego-vystavka-igorya-grabarya","god":2022},{"id":"my-tretyakov-ivanov-semya","baza":"tretyakov","nazvanie":"Третьяковская галерея · С. В. Иванов, «Семья»","ssylka":"https://my.tretyakov.ru/app/masterpiece/10896"},{"id":"tretyakov-impressionizm-grabar","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея · «Импрессионизм — знакомый и неизвестный. К выставке Игоря Грабаря»","ssylka":"https://www.tretyakovgallery.ru/edu/o/impressionizm-znakomyy-i-neizvestnyy-k-vystavke-igorya-grabarya/"},{"id":"tretyakov-fevralskaya-lazur","baza":"sajt-organizacii","nazvanie":"Третьяковская галерея · «От февральской лазури к мартовскому солнцу»","ssylka":"https://www.tretyakovgallery.ru/edu/o/ot-fevralskoy-lazuri-k-martovskomu-solntsu-/"},{"id":"rusmuseum-grabar-150","baza":"rusmuseum","nazvanie":"Русский музей · выставка «Игорь Грабарь. К 150-летию со дня рождения» (среди шедевров — «Зимний вечер», 1903)","ssylka":"https://rusmuseum.ru/exhibitions/archive/igor-grabar-k-150-letiyu-so-dnya-rozhdeniya/"}]
 god_pokaza: 2027
 citaty: []
@@ -266,6 +268,10 @@ fakty:
         href: https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/
         pometka: один источник
         n: 1
+        istochnik: "lavrus-sneg-i-inej"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f01"
       - summary: На «белом» снегу почти нет белой краски
         det:
           - Снег на картине светится лилово-синим, охрой и пронзительно голубым. Чистый ослепительный белый лежит только отдельными сгустками.
@@ -275,6 +281,10 @@ fakty:
         href: https://ar.culture.ru/ru/subject/zimniy-vecher-3
         pometka: один источник
         n: 2
+        istochnik: "artefakt-zimnij-vecher"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f02"
       - summary: Снег Грабарь лепил кусками белил, которые даже не растирал кистью
         det:
           - Это его собственный «масляно-лаковый» способ. Белила лежат на холсте нерастёртыми нашлёпками, а сверху их объединяют прозрачные лессировки, поэтому снежная поверхность переливается. Снег у Грабаря — «место наивысшего фактурного напряжения» картины.
@@ -284,6 +294,10 @@ fakty:
         href: https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/
         pometka: один источник
         n: 3
+        istochnik: "lavrus-sneg-i-inej"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f03"
       - summary: Картины бы не было, если бы не выглянуло солнце
         det:
           - "Грабарь писал: «На счастье, выглянуло солнце, и я впервые познал красоту бесконечных бирюзово-сиреневых переливов на снегу». Это «впервые» он увидел именно в тот день у Иванова."
@@ -293,6 +307,10 @@ fakty:
         href: https://ar.culture.ru/ru/subject/zimniy-vecher-3
         pometka: воспоминание
         n: 4
+        istochnik: "artefakt-zimnij-vecher"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f04"
       - summary: Грабаря к этому снегу заманила мастерская на санях
         det:
           - Сергей Иванов построил себе обогреваемую мастерскую на полозьях и писал из неё зиму с натуры в двадцатиградусные морозы. Он так рассказывал об этом «замечательном возке на санях», что Грабарь поехал посмотреть, и в эту поездку написал «Зимний вечер».
@@ -311,6 +329,21 @@ fakty:
           credit: "С. В. Иванов. «Семья», 1907. Хранится: Государственная Третьяковская галерея. Права: общественное достояние (автор умер в 1910 году)."
           width: 512
           height: 328
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1907"
+          podpis_gde: "Государственная Третьяковская галерея"
+          podpis_chto: "«Семья»"
+          nomer_snimka: "net"
+          nomer_predmeta: "net"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1910,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://my.tretyakov.ru/app/masterpiece/10896","avtor":"Сергей Иванов","god_sozdaniya":"1907","anonim":false,"otkuda":"Третьяковская галерея · «Семья»","baza":"tretyakov"}
+          podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://my.tretyakov.ru/app/masterpiece/10896"}
+          hranitel: "Государственная Третьяковская галерея"
+        istochnik: "artefakt-zimnij-vecher"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f05"
       - summary: Краски на этой картине смешивает не кисть, а глаз зрителя
         det:
           - Грабарь ни одной краски не смешивал на палитре. Каждый цвет положен чистым, коротким ударом кисти, а вся картина подчинена одной цветовой доминанте, поэтому снег вибрирует и мерцает.
@@ -320,6 +353,10 @@ fakty:
         href: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php
         pometka: документ
         n: 6
+        istochnik: "rusmuseumvrm-zimnij-vecher"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f06"
       - summary: Брёвна старого сарая Грабарь написал как опал и жемчуг
         det:
           - "Брёвна сарая он лепил густыми слоями краски. На солнце старое дерево отливает опалово-жемчужными оттенками: в простом дворе Грабарь нашёл драгоценность."
@@ -329,7 +366,7 @@ fakty:
         href: https://ar.culture.ru/ru/subject/zimniy-vecher-3
         pometka: один источник
         n: 7
-        kadr: &a1
+        kadr:
           src: /muzei/iskusstvo/img/01-06-zimniy-vecher-saray.jpg
           alt: "Фрагмент картины: бревенчатая стена сарая на солнце и синие тени на снегу перед ней."
           data_source: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php
@@ -338,6 +375,21 @@ fakty:
           credit: "И. Э. Грабарь. «Зимний вечер», 1903, фрагмент. Хранится: Государственный Русский музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
           width: 600
           height: 480
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1903"
+          podpis_gde: "Государственный Русский музей"
+          podpis_chto: "«Зимний вечер», фрагмент"
+          nomer_snimka: "net"
+          nomer_predmeta: "Ж-6113"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php","avtor":"Игорь Грабарь","god_sozdaniya":"1903","anonim":false,"otkuda":"Русский музей · «Зимний вечер», фрагмент (Ж-6113)","baza":"rusmuseum"}
+          podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php"}
+          hranitel: "Государственный Русский музей"
+        istochnik: "artefakt-zimnij-vecher"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f07"
       - summary: В тот же 1903 год снег застал Грабаря в сентябре, прямо на жёлтой листве
         det:
           - "В усадьбе Титово он проснулся и увидел, что сад засыпан снегом: «Зрелище снега с ярко-желтой листвой было столь неожиданно и в то же время прекрасно». Так появился его первый снежный пейзаж, «Сентябрьский снег», а зимой — «Зимний вечер»."
@@ -347,7 +399,7 @@ fakty:
         href: https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/
         pometka: два источника
         n: 8
-        kadr: &a2
+        kadr:
           src: /muzei/iskusstvo/img/01-06-sentyabrskiy-sneg.jpg
           alt: Осенний сад с жёлтой листвой, присыпанный ранним снегом, у деревянной террасы.
           data_source: https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/
@@ -356,6 +408,21 @@ fakty:
           credit: "И. Э. Грабарь. «Сентябрьский снег», 1903. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
           width: 1137
           height: 992
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1903"
+          podpis_gde: "Государственная Третьяковская галерея"
+          podpis_chto: "«Сентябрьский снег»"
+          nomer_snimka: "net"
+          nomer_predmeta: "net"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/","avtor":"Игорь Грабарь","god_sozdaniya":"1903","anonim":false,"otkuda":"Третьяковская галерея · «Сентябрьский снег»","baza":"tretyakov"}
+          podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/"}
+          hranitel: "Государственная Третьяковская галерея"
+        istochnik: "lavrus-10-kartin"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f08"
       - summary: Позировала крестьянка Лампейка, а картину Грабарь назвал в честь снега
         det:
           - "Для «Мартовского снега» 1904 года он позвал крестьянку Евлампию, Лампейку, постоять 10–15 минут. Но название дал не ей: героем стал сам снег. Белила Грабарь накидывал на холст «в исступлении», а от дерева на картине осталась одна тень."
@@ -365,7 +432,7 @@ fakty:
         href: https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/
         pometka: два источника
         n: 9
-        kadr: &a3
+        kadr:
           src: /muzei/iskusstvo/img/01-06-martovskiy-sneg.jpg
           alt: Женщина с вёдрами на коромысле идёт по талому мартовскому снегу, на снегу лежит синяя тень дерева.
           data_source: https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/
@@ -374,6 +441,21 @@ fakty:
           credit: "И. Э. Грабарь. «Мартовский снег», 1904. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
           width: 992
           height: 1268
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1904"
+          podpis_gde: "Государственная Третьяковская галерея"
+          podpis_chto: "«Мартовский снег»"
+          nomer_snimka: "net"
+          nomer_predmeta: "net"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/","avtor":"Игорь Грабарь","god_sozdaniya":"1904","anonim":false,"otkuda":"Третьяковская галерея · «Мартовский снег»","baza":"tretyakov"}
+          podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/"}
+          hranitel: "Государственная Третьяковская галерея"
+        istochnik: "lavrus-10-kartin"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f09"
       - summary: На морозе краска застывала, и иней Грабарь ловил маленькими набросками
         det:
           - "Иней он писал в пасмурные и солнечные дни, утром и вечером, но «краска на морозе быстро застывала». Поэтому с натуры шли небольшие цветные наброски, а большие полотна вырастали из них. Сам Грабарь писал: «Немного на свете таких потрясающих по красочной полифоничности моментов, как солнечный день инея»."
@@ -383,6 +465,10 @@ fakty:
         href: https://ar.culture.ru/ru/subject/iney
         pometka: один источник
         n: 10
+        istochnik: "artefakt-inej"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f10"
   - id: fakty-dnya
     kicker: Ещё пять фактов
     h2: Что «Зимний вечер» дал Грабарю потом
@@ -396,6 +482,10 @@ fakty:
         href: https://www.tg-m.ru/articles/3-2022-76/mne-nuzhno-tolko-iskusstvo-iskusstvo-i-bolshe-nichego-vystavka-igorya-grabarya
         pometka: мнение
         n: 11
+        istochnik: "tg-m-grabar-2022"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f11"
       - summary: Через год Грабарь ради снега вырыл траншею и писал из неё под голубым зонтиком
         det:
           - Для «Февральской лазури» 1904 года ему нужна была берёза снизу, на фоне неба. Он вырыл в снегу траншею и работал в ней под голубым зонтиком, из-за которого цвета приходилось делать ещё ярче. Эту картину называют самым последовательным воплощением импрессионизма в русском искусстве.
@@ -405,7 +495,7 @@ fakty:
         href: https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/
         pometka: один источник
         n: 12
-        kadr: &a4
+        kadr:
           src: /muzei/iskusstvo/img/01-06-fevralskaya-lazur.jpg
           alt: Берёза, увиденная снизу, на фоне ярко-синего неба.
           data_source: https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/
@@ -414,6 +504,21 @@ fakty:
           credit: "И. Э. Грабарь. «Февральская лазурь», 1904. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
           width: 704
           height: 1191
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1904"
+          podpis_gde: "Государственная Третьяковская галерея"
+          podpis_chto: "«Февральская лазурь»"
+          nomer_snimka: "net"
+          nomer_predmeta: "net"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/","avtor":"Игорь Грабарь","god_sozdaniya":"1904","anonim":false,"otkuda":"Третьяковская галерея · «Февральская лазурь»","baza":"tretyakov"}
+          podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/"}
+          hranitel: "Государственная Третьяковская галерея"
+        istochnik: "lavrus-10-kartin"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f12"
       - summary: "Серов признал: «Зима — действительно белая, а белил не чувствуешь»"
         det:
           - "Это Валентин Серов сказал про «Белую зиму. Грачиные гнёзда» 1904 года: «Трудная задача, а вышла у вас». Белое на белом, без белой краски, — вот что вырастило открытие «Зимнего вечера»."
@@ -423,7 +528,7 @@ fakty:
         href: https://www.tg-m.ru/articles/3-2022-76/mne-nuzhno-tolko-iskusstvo-iskusstvo-i-bolshe-nichego-vystavka-igorya-grabarya
         pometka: воспоминание
         n: 13
-        kadr: &a5
+        kadr:
           src: /muzei/iskusstvo/img/01-06-belaya-zima.jpg
           alt: Высокие берёзы с грачиными гнёздами над заснеженной землёй.
           data_source: https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/
@@ -432,6 +537,21 @@ fakty:
           credit: "И. Э. Грабарь. «Белая зима. Грачиные гнёзда», 1904. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
           width: 554
           height: 1191
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1904"
+          podpis_gde: "Государственная Третьяковская галерея"
+          podpis_chto: "«Белая зима. Грачиные гнёзда»"
+          nomer_snimka: "net"
+          nomer_predmeta: "net"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/","avtor":"Игорь Грабарь","god_sozdaniya":"1904","anonim":false,"otkuda":"Третьяковская галерея · «Белая зима. Грачиные гнёзда»","baza":"tretyakov"}
+          podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/"}
+          hranitel: "Государственная Третьяковская галерея"
+        istochnik: "tg-m-grabar-2022"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f13"
       - summary: В «Инее» снег и пушистые берёзы — это не краска, а голый грунт холста
         det:
           - "На картине 1906 года Грабарь вывел грунт на передний план: его фактура и белый цвет сами передают снег и пушистые ветви берёз. То, что зритель принимает за самое белое место, кисть почти не тронула."
@@ -441,7 +561,7 @@ fakty:
         href: https://ar.culture.ru/ru/subject/iney
         pometka: один источник
         n: 14
-        kadr: &a6
+        kadr:
           src: /muzei/iskusstvo/img/01-06-iney-1906.jpg
           alt: Берёзы в инее над заснеженной землёй.
           data_source: https://ar.culture.ru/ru/subject/iney
@@ -450,6 +570,21 @@ fakty:
           credit: "И. Э. Грабарь. «Иней», 1906. Хранится: Ярославский художественный музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
           width: 1103
           height: 835
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1906"
+          podpis_gde: "Ярославский художественный музей"
+          podpis_chto: "«Иней»"
+          nomer_snimka: "net"
+          nomer_predmeta: "net"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://ar.culture.ru/ru/subject/iney","avtor":"Игорь Грабарь","god_sozdaniya":"1906","anonim":false,"otkuda":"Ярославский художественный музей · «Иней»","baza":"ar_culture"}
+          podlinnik: {"gde":"Ярославский художественный музей","otkuda":"https://ar.culture.ru/ru/subject/iney"}
+          hranitel: "Ярославский художественный музей"
+        istochnik: "artefakt-inej"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f14"
       - summary: "На иней Грабарь брал с собой по пять холстов: свет менялся за 10–15 минут"
         det:
           - Для серии «День инея» он выходил на этюды сразу с 4–5 холстами, чтобы успевать переключаться, а на один холст иногда приходилось всего 10–15 минут.
@@ -468,6 +603,21 @@ fakty:
           credit: "И. Э. Грабарь. «Солнце поднимается. Из серии «День инея»», 1941. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
           width: 1284
           height: 992
+          glavnoe_na_kartinke: "net"
+          svyashchennoe: false
+          podpis_kogda: "1941"
+          podpis_gde: "Государственная Третьяковская галерея"
+          podpis_chto: "«Солнце поднимается. Из серии «День инея»»"
+          nomer_snimka: "net"
+          nomer_predmeta: "net"
+          vid: "kartina"
+          prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/","avtor":"Игорь Грабарь","god_sozdaniya":"1941","anonim":false,"otkuda":"Третьяковская галерея · «Солнце поднимается. Из серии «День инея»»","baza":"tretyakov"}
+          podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/"}
+          hranitel: "Государственная Третьяковская галерея"
+        istochnik: "lavrus-sneg-i-inej"
+        dlya_voprosa: false
+        sravnenie: "net"
+        id: "f15"
 razdely:
   - posle: story
     html: |
@@ -619,12 +769,131 @@ figures:
     credit: "И. Э. Грабарь. «Автопортрет с палитрой (в белом халате)», 1934–1935. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
     width: 992
     height: 1272
-  - *a1
-  - *a2
-  - *a3
-  - *a4
-  - *a5
-  - *a6
+    glavnoe_na_kartinke: "net"
+    svyashchennoe: false
+    podpis_kogda: "1934–1935"
+    podpis_gde: "Государственная Третьяковская галерея"
+    podpis_chto: "«Автопортрет с палитрой (в белом халате)»"
+    nomer_snimka: "net"
+    nomer_predmeta: "net"
+    vid: "kartina"
+    prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/","avtor":"Игорь Грабарь","god_sozdaniya":"1934–1935","anonim":false,"otkuda":"Третьяковская галерея · «Автопортрет с палитрой (в белом халате)»","baza":"tretyakov"}
+    podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/"}
+    hranitel: "Государственная Третьяковская галерея"
+  - src: /muzei/iskusstvo/img/01-06-zimniy-vecher-saray.jpg
+    alt: "Фрагмент картины: бревенчатая стена сарая на солнце и синие тени на снегу перед ней."
+    data_source: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php
+    license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
+    podpis: "Фрагмент «Зимнего вечера»: брёвна сарая в опалово-жемчужных отсветах и тени, стекающие с пригорка. Государственный Русский музей."
+    credit: "И. Э. Грабарь. «Зимний вечер», 1903, фрагмент. Хранится: Государственный Русский музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
+    width: 600
+    height: 480
+    glavnoe_na_kartinke: "net"
+    svyashchennoe: false
+    podpis_kogda: "1903"
+    podpis_gde: "Государственный Русский музей"
+    podpis_chto: "«Зимний вечер», фрагмент"
+    nomer_snimka: "net"
+    nomer_predmeta: "Ж-6113"
+    vid: "kartina"
+    prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php","avtor":"Игорь Грабарь","god_sozdaniya":"1903","anonim":false,"otkuda":"Русский музей · «Зимний вечер», фрагмент (Ж-6113)","baza":"rusmuseum"}
+    podlinnik: {"gde":"Государственный Русский музей","otkuda":"https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php"}
+    hranitel: "Государственный Русский музей"
+  - src: /muzei/iskusstvo/img/01-06-sentyabrskiy-sneg.jpg
+    alt: Осенний сад с жёлтой листвой, присыпанный ранним снегом, у деревянной террасы.
+    data_source: https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/
+    license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
+    podpis: «Сентябрьский снег», 1903 — снег на жёлтой листве, первый снежный пейзаж художника. Государственная Третьяковская галерея.
+    credit: "И. Э. Грабарь. «Сентябрьский снег», 1903. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
+    width: 1137
+    height: 992
+    glavnoe_na_kartinke: "net"
+    svyashchennoe: false
+    podpis_kogda: "1903"
+    podpis_gde: "Государственная Третьяковская галерея"
+    podpis_chto: "«Сентябрьский снег»"
+    nomer_snimka: "net"
+    nomer_predmeta: "net"
+    vid: "kartina"
+    prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/","avtor":"Игорь Грабарь","god_sozdaniya":"1903","anonim":false,"otkuda":"Третьяковская галерея · «Сентябрьский снег»","baza":"tretyakov"}
+    podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/"}
+    hranitel: "Государственная Третьяковская галерея"
+  - src: /muzei/iskusstvo/img/01-06-martovskiy-sneg.jpg
+    alt: Женщина с вёдрами на коромысле идёт по талому мартовскому снегу, на снегу лежит синяя тень дерева.
+    data_source: https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/
+    license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
+    podpis: «Мартовский снег», 1904 — от дерева осталась одна тень, главный герой — снег. Государственная Третьяковская галерея.
+    credit: "И. Э. Грабарь. «Мартовский снег», 1904. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
+    width: 992
+    height: 1268
+    glavnoe_na_kartinke: "net"
+    svyashchennoe: false
+    podpis_kogda: "1904"
+    podpis_gde: "Государственная Третьяковская галерея"
+    podpis_chto: "«Мартовский снег»"
+    nomer_snimka: "net"
+    nomer_predmeta: "net"
+    vid: "kartina"
+    prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/","avtor":"Игорь Грабарь","god_sozdaniya":"1904","anonim":false,"otkuda":"Третьяковская галерея · «Мартовский снег»","baza":"tretyakov"}
+    podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/sneg-i-iney-v-peyzazhakh-igorya-grabarya/"}
+    hranitel: "Государственная Третьяковская галерея"
+  - src: /muzei/iskusstvo/img/01-06-fevralskaya-lazur.jpg
+    alt: Берёза, увиденная снизу, на фоне ярко-синего неба.
+    data_source: https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/
+    license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
+    podpis: «Февральская лазурь», 1904 — написана из траншеи в снегу. Государственная Третьяковская галерея.
+    credit: "И. Э. Грабарь. «Февральская лазурь», 1904. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
+    width: 704
+    height: 1191
+    glavnoe_na_kartinke: "net"
+    svyashchennoe: false
+    podpis_kogda: "1904"
+    podpis_gde: "Государственная Третьяковская галерея"
+    podpis_chto: "«Февральская лазурь»"
+    nomer_snimka: "net"
+    nomer_predmeta: "net"
+    vid: "kartina"
+    prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/","avtor":"Игорь Грабарь","god_sozdaniya":"1904","anonim":false,"otkuda":"Третьяковская галерея · «Февральская лазурь»","baza":"tretyakov"}
+    podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/"}
+    hranitel: "Государственная Третьяковская галерея"
+  - src: /muzei/iskusstvo/img/01-06-belaya-zima.jpg
+    alt: Высокие берёзы с грачиными гнёздами над заснеженной землёй.
+    data_source: https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/
+    license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
+    podpis: «Белая зима. Грачиные гнёзда», 1904 — «Зима — действительно белая, а белил не чувствуешь» (Серов). Государственная Третьяковская галерея.
+    credit: "И. Э. Грабарь. «Белая зима. Грачиные гнёзда», 1904. Хранится: Государственная Третьяковская галерея. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
+    width: 554
+    height: 1191
+    glavnoe_na_kartinke: "net"
+    svyashchennoe: false
+    podpis_kogda: "1904"
+    podpis_gde: "Государственная Третьяковская галерея"
+    podpis_chto: "«Белая зима. Грачиные гнёзда»"
+    nomer_snimka: "net"
+    nomer_predmeta: "net"
+    vid: "kartina"
+    prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/","avtor":"Игорь Грабарь","god_sozdaniya":"1904","anonim":false,"otkuda":"Третьяковская галерея · «Белая зима. Грачиные гнёзда»","baza":"tretyakov"}
+    podlinnik: {"gde":"Государственная Третьяковская галерея","otkuda":"https://lavrus.tretyakov.ru/publications/10-kartin-igorya-grabarya-kotorye-nuzhno-znat/"}
+    hranitel: "Государственная Третьяковская галерея"
+  - src: /muzei/iskusstvo/img/01-06-iney-1906.jpg
+    alt: Берёзы в инее над заснеженной землёй.
+    data_source: https://ar.culture.ru/ru/subject/iney
+    license: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)
+    podpis: "«Иней», 1906: снег и пушистые ветви берёз переданы белым грунтом холста. Ярославский художественный музей."
+    credit: "И. Э. Грабарь. «Иней», 1906. Хранится: Ярославский художественный музей. Права: цитирование в информационных и учебных целях с указанием автора и источника (ст. 1274 ГК РФ)."
+    width: 1103
+    height: 835
+    glavnoe_na_kartinke: "net"
+    svyashchennoe: false
+    podpis_kogda: "1906"
+    podpis_gde: "Ярославский художественный музей"
+    podpis_chto: "«Иней»"
+    nomer_snimka: "net"
+    nomer_predmeta: "net"
+    vid: "kartina"
+    prava: {"god_smerti_avtora":1960,"god_reabilitacii":"net","sdelano_mashinoj":false,"ssylka":"https://ar.culture.ru/ru/subject/iney","avtor":"Игорь Грабарь","god_sozdaniya":"1906","anonim":false,"otkuda":"Ярославский художественный музей · «Иней»","baza":"ar_culture"}
+    podlinnik: {"gde":"Ярославский художественный музей","otkuda":"https://ar.culture.ru/ru/subject/iney"}
+    hranitel: "Ярославский художественный музей"
 sources:
   - href: https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-6113/index.php
     title: Виртуальный Русский музей · карточка картины «Зимний вечер», Ж-6113 (ГРМ)
@@ -707,17 +976,17 @@ audioguide:
     mark: '4:54'
     title: Итог зала
   transcript:
-  - '<p>«Здравствуйте. Мы в зале русской живописи, перед небольшим этюдом Игоря Грабаря «Зимний вечер». Посмотрите на снег. Он не белый: тени на нём бирюзово-сиреневые. Грабарь заехал к другу всего на один день, выглянуло солнце, и в тысяча девятьсот третьем году он впервые увидел то, чего раньше не замечал. Под обложкой четыре числа. Тысяча девятьсот третий — год картины. Один — столько дней Грабарь пробыл в гостях у Иванова. Два — столько этюдов он успел написать за этот день. И тысяча девятьсот пятьдесят четвёртый — год, когда картина пришла в Русский музей. Пройдём по залу по порядку.»</p>'
-  - '<p>«Начнём с того, что на холсте. Занесённый снегом угол крестьянского двора: изгородь, бревенчатый сарай, тонкие деревца. Солнце стоит низко, и тени на снегу не серые, а бирюзово-сиреневые. Теперь присмотритесь к брёвнам. Грабарь лепил их густыми слоями краски, и на солнце старое дерево отливает опалово-жемчужными оттенками. В простом дворе он нашёл драгоценность.»</p>'
-  - '<p>«Как Грабарь оказался в этом дворе. Его друг, художник Сергей Иванов, жил на даче в нескольких верстах от платформы Яхрома по Савеловской дороге. Иванов построил себе обогреваемую мастерскую на полозьях и писал из неё зиму с натуры, в двадцатиградусные морозы. Он так рассказывал об этом «замечательном возке на санях», что Грабарь поехал посмотреть. Потом он вспоминал: «Я уехал только на один день, но всё же успел написать два этюда».»</p>'
-  - '<p>«Картины бы не было, если бы не погода. Грабарь писал: «На счастье, выглянуло солнце, и я впервые познал красоту бесконечных бирюзово-сиреневых переливов на снегу». Это «впервые» случилось именно в тот день у Иванова. А снег в том году уже однажды застал его врасплох. В сентябре, в усадьбе Титово, Грабарь проснулся и увидел сад, засыпанный снегом прямо по жёлтой листве. Так появился его первый снежный пейзаж, «Сентябрьский снег». А зимой — «Зимний вечер».»</p>'
-  - '<p>«Теперь главное, что видно вблизи. На «белом» снегу почти нет белой краски. Снег светится лилово-синим, охрой и пронзительно голубым, а чистый ослепительный белый лежит только отдельными сгустками. И эти сгустки Грабарь даже не растирал кистью. Это его собственный масляно-лаковый способ: белила лежат на холсте нерастёртыми нашлёпками, а сверху их объединяют прозрачные лессировки. Поэтому снежная поверхность переливается. Снег у Грабаря — место наивысшего фактурного напряжения картины.»</p>'
-  - <p>«Для тех, кто смотрит внимательно. Грабарь ни одной краски не смешивал на палитре. Каждый цвет положен чистым, коротким ударом кисти. Смешивает их уже глаз зрителя. А вся картина подчинена одной цветовой доминанте, поэтому снег вибрирует и мерцает. Отойдите на несколько шагов, и мазки сольются в вечерний свет.»</p>
-  - '<p>«Поставьте картину в ряд. Синие и лиловые тени на снегу первым нашёл Клод Моне в «Сороке» тысяча восемьсот шестьдесят девятого года, за тридцать четыре года до Грабаря. Поздние французские импрессионисты снежными эффектами уже не занимались. А в России художник Филипп Малявин уверял, что после Левитана пейзаж писать бессмысленно: Левитан «всё переписал». Грабарь ответил снегом. Он нашёл новые приёмы и показал русскую природу по-новому, и главным таким приёмом стал цветной снег.»</p>'
-  - '<p>«Тот день у Иванова дал Грабарю тему на всю жизнь. Через год появилась «Февральская лазурь». Ему нужна была берёза снизу, на фоне неба, и он вырыл в снегу траншею и работал в ней под голубым зонтиком, из-за которого цвета приходилось делать ещё ярче. Эту картину называют самым последовательным воплощением импрессионизма в русском искусстве. Для «Мартовского снега» он позвал крестьянку Евлампию, Лампейку, постоять десять-пятнадцать минут, но назвал картину не в её честь: героем стал сам снег. А про «Белую зиму. Грачиные гнёзда» Валентин Серов сказал: «Зима — действительно белая, а белил не чувствуешь. Трудная задача, а вышла у вас».»</p>'
-  - '<p>«Потом была серия «День инея». Иней Грабарь писал в пасмурные и солнечные дни, утром и вечером, но краска на морозе быстро застывала. Поэтому с натуры шли небольшие цветные наброски, а большие полотна вырастали из них. На этюды он брал сразу четыре-пять холстов: свет менялся, и на один холст иногда приходилось всего десять-пятнадцать минут. А в «Инее» тысяча девятьсот шестого года снег и пушистые берёзы — это голый грунт холста. То, что зритель принимает за самое белое место, кисть почти не тронула. Сам Грабарь писал: «Немного на свете таких потрясающих по красочной полифоничности моментов, как солнечный день инея».»</p>'
-  - <p>«Судьба самого «Зимнего вечера» спокойная. Картина была в собрании Трояновских в Москве. В тысяча девятьсот пятьдесят четвёртом году Русский музей купил её у автора, и там она висит и сейчас. Художник одним абзацем. Игорь Эммануилович Грабарь жил с тысяча восемьсот семьдесят первого по тысяча девятьсот шестидесятый год. Живописец, историк искусства, реставратор. Пять лет учился в Мюнхене у словенского художника Антона Ашбе. В тысяча девятьсот втором — тысяча девятьсот третьем годах ездил по Пскову, Новгороду, Северной Двине и Сухоне. Писал пейзажи, портреты и натюрморты, а прославился снегом.»</p>
-  - '<p>«Вот и весь зал. Итог дня такой: Грабарь заехал к другу на один день, выглянуло солнце, и он увидел, что снег не белый, а бирюзово-сиреневый. Теперь попробуйте сами. В глубоком зуме найдите, где снег не белый, и сделайте ставку: какого цвета тени на снегу. Соберите «Зимний вечер» из девяти частей, расставьте по порядку, как Грабарь пришёл к цветному снегу, и пролистайте ленту «Снег Грабаря». Потом ответьте на четыре вопроса викторины. А напоследок задайте вопрос самому Грабарю. Спасибо, что прошли этот зал вместе со мной.»</p>'
+  - "«Здравствуйте. Мы в зале русской живописи, перед небольшим этюдом Игоря Грабаря «Зимний вечер». Посмотрите на снег. Он не белый: тени на нём бирюзово-сиреневые. Грабарь заехал к другу всего на один день, выглянуло солнце, и в тысяча девятьсот третьем году он впервые увидел то, чего раньше не замечал. Под обложкой четыре числа. Тысяча девятьсот третий — год картины. Один — столько дней Грабарь пробыл в гостях у Иванова. Два — столько этюдов он успел написать за этот день. И тысяча девятьсот пятьдесят четвёртый — год, когда картина пришла в Русский музей. Пройдём по залу по порядку.»"
+  - "«Начнём с того, что на холсте. Занесённый снегом угол крестьянского двора: изгородь, бревенчатый сарай, тонкие деревца. Солнце стоит низко, и тени на снегу не серые, а бирюзово-сиреневые. Теперь присмотритесь к брёвнам. Грабарь лепил их густыми слоями краски, и на солнце старое дерево отливает опалово-жемчужными оттенками. В простом дворе он нашёл драгоценность.»"
+  - "«Как Грабарь оказался в этом дворе. Его друг, художник Сергей Иванов, жил на даче в нескольких верстах от платформы Яхрома по Савеловской дороге. Иванов построил себе обогреваемую мастерскую на полозьях и писал из неё зиму с натуры, в двадцатиградусные морозы. Он так рассказывал об этом «замечательном возке на санях», что Грабарь поехал посмотреть. Потом он вспоминал: «Я уехал только на один день, но всё же успел написать два этюда».»"
+  - "«Картины бы не было, если бы не погода. Грабарь писал: «На счастье, выглянуло солнце, и я впервые познал красоту бесконечных бирюзово-сиреневых переливов на снегу». Это «впервые» случилось именно в тот день у Иванова. А снег в том году уже однажды застал его врасплох. В сентябре, в усадьбе Титово, Грабарь проснулся и увидел сад, засыпанный снегом прямо по жёлтой листве. Так появился его первый снежный пейзаж, «Сентябрьский снег». А зимой — «Зимний вечер».»"
+  - "«Теперь главное, что видно вблизи. На «белом» снегу почти нет белой краски. Снег светится лилово-синим, охрой и пронзительно голубым, а чистый ослепительный белый лежит только отдельными сгустками. И эти сгустки Грабарь даже не растирал кистью. Это его собственный масляно-лаковый способ: белила лежат на холсте нерастёртыми нашлёпками, а сверху их объединяют прозрачные лессировки. Поэтому снежная поверхность переливается. Снег у Грабаря — место наивысшего фактурного напряжения картины.»"
+  - "«Для тех, кто смотрит внимательно. Грабарь ни одной краски не смешивал на палитре. Каждый цвет положен чистым, коротким ударом кисти. Смешивает их уже глаз зрителя. А вся картина подчинена одной цветовой доминанте, поэтому снег вибрирует и мерцает. Отойдите на несколько шагов, и мазки сольются в вечерний свет.»"
+  - "«Поставьте картину в ряд. Синие и лиловые тени на снегу первым нашёл Клод Моне в «Сороке» тысяча восемьсот шестьдесят девятого года, за тридцать четыре года до Грабаря. Поздние французские импрессионисты снежными эффектами уже не занимались. А в России художник Филипп Малявин уверял, что после Левитана пейзаж писать бессмысленно: Левитан «всё переписал». Грабарь ответил снегом. Он нашёл новые приёмы и показал русскую природу по-новому, и главным таким приёмом стал цветной снег.»"
+  - "«Тот день у Иванова дал Грабарю тему на всю жизнь. Через год появилась «Февральская лазурь». Ему нужна была берёза снизу, на фоне неба, и он вырыл в снегу траншею и работал в ней под голубым зонтиком, из-за которого цвета приходилось делать ещё ярче. Эту картину называют самым последовательным воплощением импрессионизма в русском искусстве. Для «Мартовского снега» он позвал крестьянку Евлампию, Лампейку, постоять десять-пятнадцать минут, но назвал картину не в её честь: героем стал сам снег. А про «Белую зиму. Грачиные гнёзда» Валентин Серов сказал: «Зима — действительно белая, а белил не чувствуешь. Трудная задача, а вышла у вас».»"
+  - "«Потом была серия «День инея». Иней Грабарь писал в пасмурные и солнечные дни, утром и вечером, но краска на морозе быстро застывала. Поэтому с натуры шли небольшие цветные наброски, а большие полотна вырастали из них. На этюды он брал сразу четыре-пять холстов: свет менялся, и на один холст иногда приходилось всего десять-пятнадцать минут. А в «Инее» тысяча девятьсот шестого года снег и пушистые берёзы — это голый грунт холста. То, что зритель принимает за самое белое место, кисть почти не тронула. Сам Грабарь писал: «Немного на свете таких потрясающих по красочной полифоничности моментов, как солнечный день инея».»"
+  - "«Судьба самого «Зимнего вечера» спокойная. Картина была в собрании Трояновских в Москве. В тысяча девятьсот пятьдесят четвёртом году Русский музей купил её у автора, и там она висит и сейчас. Художник одним абзацем. Игорь Эммануилович Грабарь жил с тысяча восемьсот семьдесят первого по тысяча девятьсот шестидесятый год. Живописец, историк искусства, реставратор. Пять лет учился в Мюнхене у словенского художника Антона Ашбе. В тысяча девятьсот втором — тысяча девятьсот третьем годах ездил по Пскову, Новгороду, Северной Двине и Сухоне. Писал пейзажи, портреты и натюрморты, а прославился снегом.»"
+  - "«Вот и весь зал. Итог дня такой: Грабарь заехал к другу на один день, выглянуло солнце, и он увидел, что снег не белый, а бирюзово-сиреневый. Теперь попробуйте сами. В глубоком зуме найдите, где снег не белый, и сделайте ставку: какого цвета тени на снегу. Соберите «Зимний вечер» из девяти частей, расставьте по порядку, как Грабарь пришёл к цветному снегу, и пролистайте ленту «Снег Грабаря». Потом ответьте на четыре вопроса викторины. А напоследок задайте вопрос самому Грабарю. Спасибо, что прошли этот зал вместе со мной.»"
   note: Озвучено синтезом речи — временно, до записи голосом автора музея.
 skripty:
   - js: |
