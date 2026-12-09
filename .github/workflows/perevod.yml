@@ -421,7 +421,7 @@ jobs:
     if: always() && needs.plan.outputs.gruppy != '[]' && needs.plan.result == 'success'
     # своё исполнение — как у plan (догон, RC_RUNNER_PEREVOD)
     runs-on: ${{ (vars.RC_RUNNER_PEREVOD || '0') != '0' && (github.event_name == 'schedule' || inputs.dolg == true) && fromJSON('["self-hosted","perevod"]') || 'ubuntu-latest' }}
-    timeout-minutes: 30
+    timeout-minutes: 60  # сдача до ~10 мин + ожидание слияния своей заявки до 25 мин (цепочка, ZHDAT_MIN)
     permissions:
       contents: write
       pull-requests: write
@@ -541,13 +541,29 @@ jobs:
             GH_TOKEN="$SLIYANIE_TOKEN" gh pr close "$st" --comment "Закрыта машиной (perevod.yml): конфликт с main, сама не сольётся. Её дни вернулись в долг перевода; новая заявка — #$nomer." \
               && echo "- закрыта заявка #$st: конфликт с main" >> "$GITHUB_STEP_SUMMARY"
           done
-          # цепочка догона (О2; выключатель RC_PEREVOD = '0' её гасит): заявка сдана, долг остался — следующий прогон сразу, не ждать редкого расписания
+          # ждущие проверки заявки — общая часть (Р1035 п.7; Р975 п.4б «три тихих опроса» — в ней): одобрить, пока не пойдут
+          bash scripts/odobrit-proverki.sh "$nomer@$(git rev-parse HEAD)"
+          # цепочка догона (О2; выключатель RC_PEREVOD = '0' её гасит): заявка сдана, долг остался — следующий прогон сразу, не ждать редкого расписания.
+          # Следующий — после слияния своей заявки (О2 п.4, 09.12.2026): пуск сразу после открытия заявки давал plan, где она
+          # ещё открыта, и KROME снимал её карточки целиком, хотя медленные языки в них не доделаны, — недоделанное ждало лишний
+          # круг (~3,75 ч). Наборы карточек чередовались через прогон: #2540 и #2559 — одни дни, #2542 и #2594 — другие;
+          # прогон 48240621382 (06:03) не взял ne-sdayutsya 01-18…21 — они были в #2559 (открыта 06:02, слита 06:28).
+          # Слитая заявка — уже в main, от которого пойдёт следующий прогон: его долг видит только недоделанные языки.
+          # Ждём не дольше ZHDAT_MIN (заявки сливались за 10–26 мин); не слилась — пуск как раньше, KROME её не тронет.
+          # Как в мире — контроллер сверяет желаемое с наблюдаемым, следующий шаг — от свежего состояния
+          # (https://kubernetes.io/docs/concepts/architecture/controller/). Откат — ZHDAT_MIN=0.
           if [ "$DOLG" = true ] && [ "$RC_PEREVOD" != 0 ] && [ "${OSTATOK:-0}" -gt 0 ]; then
+            ZHDAT_MIN=25
+            sostoyanie=
+            for _ in $(seq $((ZHDAT_MIN * 2))); do
+              sostoyanie=$(gh pr view "$nomer" --json state -q .state || true)
+              [ "$sostoyanie" = OPEN ] || break
+              sleep 30
+            done
+            echo "- заявка #$nomer перед пуском следующего прогона: ${sostoyanie:-неизвестно}" >> "$GITHUB_STEP_SUMMARY"
             gh workflow run perevod.yml --ref main -f dolg=true
             echo "- долг: осталось $OSTATOK карточек — запущен следующий прогон догона" >> "$GITHUB_STEP_SUMMARY"
           fi
-          # ждущие проверки заявки — общая часть (Р1035 п.7; Р975 п.4б «три тихих опроса» — в ней): одобрить, пока не пойдут
-          bash scripts/odobrit-proverki.sh "$nomer@$(git rev-parse HEAD)"
   # тревога (Р1027): упал план, перевод группы языков или заявка — день остаётся без языков; сообщение в чат сторожа
   # (TG_STOROZH_CHAT, бот TG_BOT_TOKEN — как trevoga в deploy.yml; чат агентов, не Сергея). Нет секретов — спит строкой.
   trevoga:
