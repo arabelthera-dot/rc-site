@@ -1,0 +1,805 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Был захвачен стан Мамая со всем имуществом и стадами.\"": {
+   "t": "\"An kama gidan Mama da dukan dukiya da tumaki\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Задонщина великого князя господина Дмитрия Ивановича и брата его Владимира Андреевича\", чтение И. И. Срезневского": {
+   "t": "\"Abin da ya faru na Grand Prince Dmitry Ivanovich da ɗan'uwansa Vladimir Andreyevich\", karantawa ta I",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Задонщина\"": {
+   "t": "\"Rashin Gaskiya\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Задонщина\", Библиотека литературы Древней Руси, т. 6, ИРЛИ РАН (Пушкинский Дом)": {
+   "t": "\"Bayan Gida\", Littafin Littattafai na Tsohon Rus, kundin 6, IRLI RAN (Gidan Pushkin)",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"И гнали их до реки до Мечи, и там бесчисленное множество бегущих побили.\"": {
+   "t": "\"Sai suka bi su har bakin kogi, inda aka kashe masu gudu da yawa\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"И пришел Мамай в Кафу со множеством имения, золота и серебра. Кафинцы же, посовещавшись, решили обмануть Мамая, и тут он был ими убит. И так настал конец Мамаю.\" Кафа - нынешняя Феодосия.": {
+   "t": "\"Mamai ya zo Kafu da dukiya mai yawa, zinariya da azurfa. Sa'an nan mutanen Kaffin suka yi shawara, suka ƙulla su yaudari Mama, sai suka kashe shi. Kuma haka Mamaia ta ƙare. \" Kafa ita ce Theodosia a yau.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"И сказал Пересвет-чернец великому князю Дмитрию Ивановичу: \"Лучше нам убитым быть, нежели в плен попасть к поганым татарам!\"\"": {
+   "t": "\"Sa'an nan kuma Peresvet-black ya ce wa Grand Duke Dmitry Ivanovich: 'Ya fi kyau a kashe mu fiye da zama fursunoni ga Tatars masu banƙyama!' \"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"И так настал конец Мамаю\".": {
+   "t": "\"Haka kuwa ƙarshen Mamman ya zo\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"И увидел его Александр Пересвет, монах, который был в полку Владимира Всеволодовича, и, выступив из рядов, сказал: \"Этот человек ищет подобного себе, я хочу с ним переведаться!\"\"": {
+   "t": "\"Kuma ya ga Alexander Peresvet, wani masanin, wanda yake a cikin rukuni na Vladimir Vsevolodovich, kuma, ya fito daga cikin sahun, ya ce: 'Wannan mutumin yana neman irin wannan, ina so in canza tare da shi!'\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"И ударились крепко копьями, едва земля не проломилась под ними, и свалились оба с коней на землю и скончались.\"": {
+   "t": "\"Sai suka bugi juna da māshi, har ƙasa ta ɓalle a ƙarƙashin ƙafafunsu, sai dukansu biyu suka fāɗi daga kan dawakai suka mutu\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Князь же великий сказал: \"Дай мне, отче, двух воинов из своей братии - Пересвета Александра и брата его Андрея Ослябу, тем ты и сам нам поможешь\". Старец же преподобный велел тем обоим быстро собраться идти с великим князем…\"": {
+   "t": "\"Babban Yarima ya ce, 'Ya Uba, ka ba ni jarumawa biyu daga cikin 'yan'uwanka — Peresvet Alexander da ɗan'uwansa Andrei Oslyab, don haka kai ma za ka taimake mu.' \"Sai dattijon ya umurce su da su yi sauri su tafi tare da babban sarkin\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Летописная повесть о Куликовской битве\", Библиотека литературы Древней Руси, т. 6, ИРЛИ РАН (Пушкинский Дом)": {
+   "t": "\"Littafin tarihi game da yakin Kulikov\", Littafin wallafe-wallafen Tsohon Rasha, kundin 6, IRLI RAN (Gidan Pushkin)",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Мамаево побоище\", 1880": {
+   "t": "\"Mahaifiyar Mama\", 1880",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Не следует тебе, великому князю, прежде всех самому в бою биться\"": {
+   "t": "\"Ya mai girma sarki, bai kamata ka fara yaƙi da kanka ba\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Но и от тех Бог избавил, ибо не поспели немного к сроку, на один день или меньше. … литовцы с Ягайлом поспешно повернули назад, не будучи никем гонимы.": {
+   "t": "\"Amma Allah ya cece su daga waɗannan, domin ba su da ɗan lokaci kaɗan, na kwana ɗaya ko ƙasa da haka.... 'yan Lithuania tare da Yagaile sun juya baya cikin hanzari ba tare da wani ya bi su ba.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Но и от тех Бог избавил, ибо не поспели немного к сроку, на один день или меньше. … литовцы с Ягайлом поспешно повернули назад, не будучи никем гонимы. Не видели они тогда ни князя великого, ни рати его, ни оружия его…\"": {
+   "t": "\"Amma Allah ya cece su daga waɗannan, domin ba su da ɗan lokaci kaɗan, na kwana ɗaya ko ƙasa da haka.... 'yan Lithuania tare da Yagaile sun juya baya cikin hanzari ba tare da wani ya bi su ba. Ba su ga sarki mai girma ba, da rundunarsa, da makamansa\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Под тем знаменем и убит был вместо великого князя\".": {
+   "t": "\"A ƙarƙashin wannan tuta, an kashe shi a madadin babban sarki\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Поединок Пересвета с Челубеем на Куликовом поле\".": {
+   "t": "\"Matsayi na Farin Ciki da Gwanin a filin Kulikovo\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Поединок Пересвета с Челубеем на Куликовом поле\". Копия картины М. И. Авилова, 1952 год.": {
+   "t": "\"Matsayi na Farin Ciki da Gwanin a filin Kulikovo\". Kwafin hoton M. I. Avilov, shekarar 1952.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"После схваток сторож ордынцы всей силой обрушились на Передовой полк, который практически полностью погиб, но ослабил наступательный порыв войск Мамая.\"": {
+   "t": "\"Bayan gwagwarmayar, masu tsaron sansanin sun kai hari ga Rundunar Soji ta gaba, wanda kusan ya mutu, amma ya raunana mamakin sojojin Mama\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Прежнего же коня своего отдал Михаилу Андреевичу Бренку и ту одежду на него надел, ибо любил он его сверх меры, и знамя свое багряное повелел оруженосцу своему над Бренком держать.": {
+   "t": "\"Ya ba da tsohon dokinsa ga Michael Andreyevich Branko kuma ya sa masa tufafi, domin yana ƙaunarsa fiye da kima, kuma ya umurci mai ɗaukar makamansa ya riƙe shi a kan Brenk.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Прежнего же коня своего отдал Михаилу Андреевичу Бренку и ту одежду на него надел, ибо любил он его сверх меры, и знамя свое багряное повелел оруженосцу своему над Бренком держать. Под тем знаменем и убит был вместо великого князя.\"": {
+   "t": "\"Ya ba da tsohon dokinsa ga Michael Andreyevich Branko kuma ya sa masa tufafi, domin yana ƙaunarsa fiye da kima, kuma ya umurci mai ɗaukar makamansa ya riƙe shi a kan Brenk. A ƙarƙashin wannan tutar ne aka kashe shi a madadin sarkin sarakuna\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Само сражение длилось три часа\"": {
+   "t": "\"Yaƙin ya ɗauki tsawon awa uku\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Сказание о Мамаевом побоище\", 1907, копия Президентской библиотеки": {
+   "t": "\"Labari game da Mummy's Slaughter\", 1907, kwafin ɗakin karatu na Shugaban kasa",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Сказание о Мамаевом побоище\", Библиотека литературы Древней Руси, т. 6, ИРЛИ РАН (Пушкинский Дом)": {
+   "t": "\"Labari game da Mama's Slaughter\", Littafin Littattafai na Tsohon Rus, kundin 6, IRLI RAN (Gidan Pushkin)",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Сказание о Мамаевом побоище\", с предисловием С. К. Шамбинаго, 1907": {
+   "t": "\"Labari game da Mama's Slaughter\", tare da gabatarwa na S. K. Shambino, 1907",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Ход битвы\", Государственный военно-исторический и природный музей-заповедник \"Куликово поле\"": {
+   "t": "\"Hanyar yaƙi\", Gidan Tarihi na Soja da Gidajen Tarihi na Kasa \"Kulikovo pole\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"Чуть отошли от места битвы - набрели на великого князя, избитого и израненного всего и утомленного, лежал он в тени срубленного дерева березового.\" Князя нашли Федор Сабур и Григорий Холопищев.": {
+   "t": "\"Kusan sun janye daga wurin da aka yi yaƙi, sai suka ga babban sarkin yana kwance a cikin inuwar itacen birch da aka sare\". Fedor Sabur da Grigory Holopishchev sun sami Sarkin.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"в бой вступил Засадный полк\"": {
+   "t": "\"Rundunar 'Yan Bindiga ta shiga yaƙi\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "\"прикажи за Дон перейти, чтобы не было ни у одного мысли об отступлении\"": {
+   "t": "\"Ka umurci Don ya wuce, don kada wani ya yi tunanin komawa baya\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1380 года - день поединка и Куликовской битвы": {
+   "t": "1380 — Ranar gwagwarmaya da kuma yakin Kulikovo",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1890 год": {
+   "t": "Shekara ta 1890",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1952 год": {
+   "t": "A shekara ta 1952",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1968 год": {
+   "t": "A shekara ta 1968",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1980 год": {
+   "t": "Shekarar 1980",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1990-е годы": {
+   "t": "Shekaru na 1990",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1994 (по сведениям ПастВу)": {
+   "t": "1994 (bisa ga bayanin PastVu)",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "1994); сейчас - музей-заповедник \"Куликово поле\", страница \"Мемориал на Красном холме\"": {
+   "t": "1994); yanzu — gidan kayan gargajiya na \"Kulikovo polye\", shafin \"Memorial a kan Red Hill\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "2 · Дмитрий Овчаренко": {
+   "t": "2 · Dimitriy Ovcharenko",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "2009-2010 годы": {
+   "t": "Shekaru na 2009 zuwa 2010",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "3 часа": {
+   "t": "Sa'a uku",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "31 · Андрей Борзенко": {
+   "t": "31 · Andrey Borzenko",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "5 сажен": {
+   "t": "Shuka guda biyar",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "8 сентября": {
+   "t": "8 ga watan Satumba",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "А. Петрушевский.": {
+   "t": "A. Petrushevsky, wanda ya yi aiki a matsayin mai ba da shawara na musamman.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "А. Петрушевский. \"Мамаево побоище\", 1880": {
+   "t": "A. Petrushevsky, wanda ya yi aiki a matsayin mai ba da shawara na musamman. \"Mahaifiyar Mama\", 1880",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Александр Пересвет": {
+   "t": "Alexander Peresvet, wanda aka haife shi",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Александр Пересвет - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Alexander Peresvet — \"Rashawa ba su daina\" — Ƙasar Rasha",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Александр Пересвет - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Alexander Peresvet — Gidan Tarihi na juriya da ƙarfin hali \"Rashawa ba su daina\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Александр Пересвет · инок Троицкой обители, ратник": {
+   "t": "Alexander Peresvet, mai kula da gidan ibada na Trotsky, wani soja",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Баллы - за верные ответы викторины.": {
+   "t": "Ana ba da maki don amsa tambayoyin daidai.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Бегущее войско Мамая гнали до самой реки Мечи, погоню возглавил Владимир Серпуховской, и она длилась до темноты.": {
+   "t": "Sojojin Mamai da ke gudu sun kori har zuwa kogin Sword, Vladimir Serpukhovskaya ya jagoranci jagorancin, kuma ya ci gaba har sai dare.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Бегущее войско Мамая гнали до самой реки Мечи, погоню возглавил Владимир Серпуховской, и она длилась до темноты. Русские взяли стан Мамая со всем имуществом и стадами. Литовская рать Ягайла опоздала на день или меньше и бежала, даже не увидев русских: \"Не видели они тогда ни князя великого, ни рати его, ни оружия его\". Мамай бежал с золотом в Кафу, нынешнюю Феодосию, и там его приняли, а потом сами же убили. \"И так настал конец Мамаю\".": {
+   "t": "Sojojin Mamai da ke gudu sun kori har zuwa kogin Sword, Vladimir Serpukhovskaya ya jagoranci jagorancin, kuma ya ci gaba har sai dare. Sojojin Rasha sun ƙwace sansanin Mama tare da dukan dukiyarsa da garkensa. Sojojin Lithuania na Yagaila sun makara kwana ɗaya ko ƙasa da haka kuma suka gudu, ba tare da ganin Rashawa ba: \"Ba su ga sarki mai girma ba a lokacin, ko sojojinsa, ko makamansa\". Mamai ya gudu da zinariya zuwa Kafou, yanzu Theodosia, kuma a can suka karbe shi, sa'an nan kuma aka kashe su. \"Haka kuwa ƙarshen Mamman ya zo\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Битва длилась три часа.": {
+   "t": "Yaƙin ya ɗauki sa'o'i uku.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Битва длилась три часа. Передовой полк лег почти весь, но сломал удар Мамаевой конницы, а из Зеленой дубравы ударил спрятанный Засадный полк. Мамай бежал, а великого князя нашли живым под срубленной березой.": {
+   "t": "Yaƙin ya ɗauki sa'o'i uku. Rukunin da ke gaba ya kwanta kusan duka, amma ya karya bugun Mamae na doki, kuma daga Green Oak ya buga asirin Assault Regiment. Mamai ya gudu, amma sai aka ga sarkin yana da rai a ƙarƙashin itacen birch.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Бойцы сшиблись копьями, \"едва земля не проломилась под ними\", и оба упали с коней мертвыми.": {
+   "t": "Sojojin sun harbi kansu da mashi, \"har ƙasa ta ɓalle daga ƙarƙashinsu\", kuma dukansu biyu suka faɗi dawakai matattu.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Бояре просили князя не биться первым, но он ответил: \"Если умру - с вами, если спасусь - с вами!\" Перед боем он отдал свою одежду, коня и багряное знамя боярину Михаилу Андреевичу Бренку.": {
+   "t": "Boyar ya roƙi sarki kada ya fara fada da farko, amma ya amsa: \"Idan na mutu — tare da ku, idan na tsira — tare da ku!\" Kafin yaƙin, ya ba da tufafinsa, doki da tutar ja ga boyarin Michael Andreyevich Brenk.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Бояре просили князя не биться первым, но он ответил: \"Если умру - с вами, если спасусь - с вами!\" Перед боем он отдал свою одежду, коня и багряное знамя боярину Михаилу Андреевичу Бренку. \"Под тем знаменем и убит был вместо великого князя\". После боя князя искали среди мертвых. Федор Сабур и Григорий Холопищев нашли его живым, \"избитого и израненного всего и утомленного\", в тени срубленной березы.": {
+   "t": "Boyar ya roƙi sarki kada ya fara fada da farko, amma ya amsa: \"Idan na mutu — tare da ku, idan na tsira — tare da ku!\" Kafin yaƙin, ya ba da tufafinsa, doki da tutar ja ga boyarin Michael Andreyevich Brenk. \"A ƙarƙashin wannan tuta, an kashe shi a madadin babban sarki\". Bayan yaƙin, an nemi sarkin a cikin matattu. Fedor Sabur da Grigory Holopishchev sun same shi da rai, \"ya ji rauni sosai kuma ya gaji\", a cikin inuwar bishiyar birch.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Боярину Михаилу Бренку": {
+   "t": "Boyarin Mihail Brenko",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "В Астрахань": {
+   "t": "Zuwa Birnin Astrakhan",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "В Кафу": {
+   "t": "Zuwa Kafu",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "В Сарай": {
+   "t": "Zuwa Saraya",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "В шатре": {
+   "t": "A Cikin Tenti",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Великий князь попросил у игумена в войско двух монахов: \"Дай мне, отче, двух воинов из своей братии - Пересвета Александра и брата его Андрея Ослябу, тем ты и сам нам поможешь\". Старец отпустил их в бой. Пересвет перед боем сказал князю Дмитрию Ивановичу: \"Лучше нам убитым быть, нежели в плен попасть к поганым татарам!\" А войско нарочно перешло Дон, \"чтобы не было ни у одного мысли об отступлении\". Полки пошли за Дон в ночь с седьмого на восьмое сентября тысяча триста восьмидесятого года.": {
+   "t": "Babbar Yarima ta nemi limamin ya sa 'yan'uwa biyu a cikin rundunarsa: \"Ka ba ni, Uba, mayaƙa biyu daga cikin' yan uwanka — Peresvet Alexander da ɗan'uwansa Andrei Oslyab, don haka kai ma za ka taimake mu\". Sai dattijon ya ce musu su je su yi yaƙi. Peresvet kafin yaƙin ya gaya wa Prince Dmitry Ivanovich: \"Zai fi kyau a kashe mu fiye da zama fursuna ga 'yan Tatars masu banƙyama!\" Rukunin sojojin sun bi Don a daren ranar bakwai ga watan Satumba na shekara dubu da ɗari uku da tamanin.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Викторина работает при включенном JavaScript.": {
+   "t": "Tambayar tana aiki idan an kunna JavaScript.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Воевода": {
+   "t": "Sarkin sarakuna",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Войско великого князя Дмитрия Ивановича": {
+   "t": "Sojojin babban yarima Dmitry Ivanovich",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Вызов никто не приказывал: Пересвет сам вышел из строя, без доспеха, в одной схиме.": {
+   "t": "Babu wanda ya ba da umarnin kiran: Hasken rana da kansa ya fita daga cikin layi, ba tare da makamai ba, a cikin tsari ɗaya.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Вызов никто не приказывал: монах Александр Пересвет сам вышел из строя.": {
+   "t": "Babu wanda ya ba da umarnin kiran: Monk Alexander Peresvet kansa ya fita daga cikin layi.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Вызов никто не приказывал: монах Александр Пересвет сам вышел из строя. Он был в полку Владимира Всеволодовича и, выступив из рядов, сказал: \"Этот человек ищет подобного себе, я хочу с ним переведаться!\" Музей-заповедник \"Куликово поле\" пишет: \"битва началась с поединка Челубея (Темир-бея) с Александром Пересветом\". Противники \"ударились крепко копьями, едва земля не проломилась под ними, и свалились оба с коней на землю и скончались\". Пересвет и богатырь упали мертвыми.": {
+   "t": "Babu wanda ya ba da umarnin kiran: Monk Alexander Peresvet kansa ya fita daga cikin layi. Ya kasance a cikin rukuni na Vladimir Vsevolodovich kuma, bayan ya fita daga cikin sahu, ya ce: \"Wannan mutumin yana neman wani kamarsa, ina so in canza tare da shi!\" Gidan kayan gargajiya mai suna \"Kulikovo pole\" ya rubuta cewa: \"yaƙin ya fara ne da gwagwarmayar Chelubey (Temir-bey) tare da Alexander Peresvet\". Magabtan \"suka yi ta jifan juna da māshi, har ƙasa ta ɓalle a ƙarƙashinsu, suka faɗo daga kan dawakai, suka mutu\". The lighthouse da bogatyr fadi matacce.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "ГБУК г. Москвы \"Музейное объединение \"Музей Москвы\"\", Госкаталог": {
+   "t": "GBUK na shekara ta Moscow \"Museumungiyar Gidan Tarihi\" Museum of Moscow \"Gidajen Tarihi na Jihar",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Где после боя нашли великого князя?": {
+   "t": "To, a ina ne aka ga babban sarkin bayan yaƙin?",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Голос ведет по Куликовской битве: от поединка монаха Пересвета с ордынским богатырем через гибель Передового полка и удар из Зеленой дубравы к бегству Мамая.": {
+   "t": "Muryar tana jagorantar yakin Kulikovo: daga gwagwarmayar masanin Peresvet tare da bogatyr na Orda ta hanyar mutuwar Rundunar Sojan Sama da kuma bugun daga Green Oak zuwa gudun hijirar Mama.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Госкаталог, № предмета 11187628": {
+   "t": "Littafin Tarihi na Ƙasa, Abu na 11187628",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Госкаталог, № предмета 19350830": {
+   "t": "Littafin Tarihi na Ƙasa, Abu na 19350830",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Госкаталог, № предмета 6490358": {
+   "t": "Labarin Gwamnati, Abu na 6490358",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Госкаталог, № предмета 6514335": {
+   "t": "Littafin Tarihi na Ƙasa, Abu na 6514335",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Госкаталог, № предмета 6518142": {
+   "t": "Littafin Tarihi na Ƙasa, Abu na 6518142",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Госкаталог, № предмета 7446203": {
+   "t": "Labarin Gwamnati, Abu na 7446203",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Государственный военно-исторический и природный музей-заповедник \"Куликово поле\"": {
+   "t": "Jihar soja-tarihi da kuma na halitta gidan kayan gargajiya-kare \"Kulikovo filin\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Гравюра \"Сергий Радонежский благословляет Дмитрия Донского\", начало XX века": {
+   "t": "Rubutun \"Sergius na Radonezh ya albarkaci Dmitry Donsky\", farkon karni na XX",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Гравюра, начало XX века.": {
+   "t": "Rubutun da aka sassaƙa, farkon ƙarni na 20.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Гравюра: в храме святой в монашеском облачении благословляет коленопреклоненного князя, вокруг иноки и иконы.": {
+   "t": "Rubuta: a cikin haikalin tsarkaka a cikin tufafi na monastic yana sa albarka ga yarima mai durƙusawa, kewaye da masallaci da kuma icon.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Дата условная: 1 февраля - 1-й день февраля в музее; событие - поединок Александра Пересвета перед Куликовской битвой 8 сентября 1380 года (по старому стилю).": {
+   "t": "Ranar da aka ƙayyade: 1 ga Fabrairu — ranar 1 ga Fabrairu a gidan kayan gargajiya; taron shine gwagwarmayar Alexander Peresvet kafin yakin Kulikovo a ranar 8 ga Satumba, 1380 (bisa ga tsohon salon).",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Два воина из братии": {
+   "t": "Sojoji biyu 'yan'uwa",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Два всадника сшиблись копьями: русский воин в остроконечном шлеме, кольчуге и красном плаще на вороном коне и ордынец в узорном халате со щитом; позади копья и знамена русского войска.": {
+   "t": "Sojoji biyu sun yi amfani da māshi: jarumi na Rasha a cikin kwalkwali mai kaifi, kwalkwali da ja ja a kan doki mai tsalle-tsalle da kuma mayafi a cikin rigar ado tare da garkuwa; a baya da māshi da tutar sojojin Rasha.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "День 1 · Александр Пересвет": {
+   "t": "Rana ta 1 · Alexander Peresvet",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "День 1 · февраль · Куликово поле, 8 сентября 1380 года": {
+   "t": "Ranar 1 · Fabrairu · Kulikovo filin, 8 Satumba 1380 shekara",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Еще": {
+   "t": "Ƙari",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "За верный ответ - 10 баллов.": {
+   "t": "Amsar daidai tana da maki 10.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Засадный полк": {
+   "t": "Ƙarƙashin ƙasa",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Засадный полк стоял в лесном массиве Зеленая Дубрава.": {
+   "t": "Rundunar da aka kafa ta kasance a cikin gandun daji na Green Dubrava.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Знамя над Бренком": {
+   "t": "Alamar a kan Brink",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Знаток Куликовской битвы": {
+   "t": "Masanin yakin Kulikovo",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Значок \"Пересвет и Челубей\"": {
+   "t": "Alamar \"Rashin haske da Shell\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Значок \"Пересвет и Челубей\", 1980 год.": {
+   "t": "Alamar \"Peresvet da Cheluby\", 1980 shekara.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Золотистый значок: два всадника сшиблись скрещенными копьями над рядами копий; надпись на самом значке - \"Пересвет и Челубей\".": {
+   "t": "Alamar zinariya: mahaya biyu sun yi tsalle tare da makamai masu linzami a kan layuka na kwafi; rubutun akan alamar kanta — \"Peresvet and Chelubey\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Из Зеленой дубравы": {
+   "t": "Daga Green Oak",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Из ордынских рядов выехал богатырь, \"пяти сажен высота его\".": {
+   "t": "Daga cikin 'yan Horde ya fito da bogatyr, \"shekaru biyar ne tsayinsa\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Из ордынских рядов выехал богатырь, \"пяти сажен высота его\". Вызов никто не приказывал: Пересвет сам вышел из строя, без доспеха, в одной схиме. Бойцы сшиблись копьями, \"едва земля не проломилась под ними\", и оба упали с коней мертвыми.": {
+   "t": "Daga cikin 'yan Horde ya fito da bogatyr, \"shekaru biyar ne tsayinsa\". Babu wanda ya ba da umarnin kiran: Hasken rana da kansa ya fita daga cikin layi, ba tare da makamai ba, a cikin tsari ɗaya. Sojojin sun harbi kansu da mashi, \"har ƙasa ta ɓalle daga ƙarƙashinsu\", kuma dukansu biyu suka faɗi dawakai matattu.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Из-за Дона": {
+   "t": "Domin Don",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Икона \"Куликовская битва\"": {
+   "t": "Alamar \"Yakin Kulik\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Икона \"Куликовская битва\", 1990-е годы": {
+   "t": "Alamar \"Yakin Kulik\", shekarun 1990",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Икона \"Куликовская битва\", 1990-е годы.": {
+   "t": "Alamar \"Yakin Kulik\", shekarun 1990.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Инок Пересвет без доспеха вышел против богатыря в пять сажен - и с этого поединка началась победа на Куликовом поле": {
+   "t": "Enoch Peresvet ba tare da makamai ya zo a kan bogatyr a cikin biyar seedlings — kuma daga wannan duel fara nasara a kan Kulikovo filin",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Иноку Пересвету": {
+   "t": "Wani Baƙo a Ƙasar Aljanna",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Карта Шуберта Тульской губернии (трехверстовка) - на месте отмечен \"Памятникъ 1380\"": {
+   "t": "Taswirar Shubert na lardin Tula (hudu) — an rubuta \"Tunawa 1380\" a wurin",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Картина: у деревянной кельи старец благословляет коленопреклоненного князя, справа воины с красными щитами.": {
+   "t": "Hoton: a kusa da katako na katako, wani dattijo ya albarkaci dan jaririn da ke durƙusawa, a hannun dama akwai mayaƙa tare da garkuwoyi ja.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Князь Дмитрий Иванович попросил у игумена Сергия в войско двух монахов - Александра Пересвета и Андрея Ослябю, и игумен отпустил их в бой. 8 сентября 1380 года русское войско и Мамаева орда встали друг против друга на Куликовом поле.": {
+   "t": "Prince Dmitry Ivanovich ya tambayi Sergius a cikin rundunar sojojin biyu — Alexander Peresvet da Andrei Oslaby, kuma igumen ya bar su zuwa yaki. Ranar 8 ga watan Satumba, 1380, sojojin Rasha da Mamaev sun yi adawa da juna a filin Kulikovo.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Князь лежал \"в тени срубленного дерева березового\" - живой.": {
+   "t": "Sarkin yana kwance \"a cikin inuwar itacen birch da aka sare\" — yana da rai.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Князю Владимиру": {
+   "t": "Yarima Vladimir",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Кому князь перед боем отдал своих коня, одежду и знамя?": {
+   "t": "Su wanene sarkin ya ba da dokinsa, tufafinsa, da kuma tuta kafin ya yi yaƙi?",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Конец Мамая": {
+   "t": "Ƙarshen Mama",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Копия картины М. И. Авилова, 1952 год": {
+   "t": "Kwafin hoton M. I. Avilov, 1952 shekara",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Копия картины М. И. Авилова, 1952 год.": {
+   "t": "Kwafin hoton M. I. Avilov, shekarar 1952.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Красный холм, Куликово поле": {
+   "t": "Red Hill da kuma Kulikovo Polje",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Крестообразная резная расписная икона: вверху сшиблись конники, внизу святой и молящиеся.": {
+   "t": "Alamar gicciye mai zane-zane: a sama an zana mahayan dawakai, a kasa tsarkaka da masu addu'a.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Куда бежал Мамай после битвы?": {
+   "t": "A ina ne Mamai ya gudu bayan yaƙin?",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Куликово поле": {
+   "t": "Ƙungiyar Kulik",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Куликово поле, Красный холм": {
+   "t": "Ƙungiyar Kulik, Red Hill",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Куликовская битва": {
+   "t": "Yaƙin Kulikovo",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Литовская рать Ягайла опоздала на день или меньше и бежала, даже не увидев русских: \"Не видели они тогда ни князя великого, ни рати его, ни оружия его\".": {
+   "t": "Sojojin Lithuania na Yagaila sun makara kwana ɗaya ko ƙasa da haka kuma suka gudu, ba tare da ganin Rashawa ba: \"Ba su ga sarki mai girma ba a lokacin, ko sojojinsa, ko makamansa\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Лучше нам убитым быть, нежели в плен попасть к поганым татарам!": {
+   "t": "Zai fi kyau a kashe mu fiye da a kama mu a hannun 'yan Tartar!",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "М. В. Фаюстов": {
+   "t": "M. V. Faustov ya ba da labarin cewa:",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "М. В. Фаюстов. \"Преподобный Сергий Радонежский благословляет князя Дмитрия Ивановича на битву\", 2009-2010 годы.": {
+   "t": "M. V. Faustov ya rubuta cewa: \"Sergius Radonezhsky mai daraja ya albarkaci Prince Dmitry Ivanovich don yaƙi\", 2009-2010.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "МБУК \"Музей\"": {
+   "t": "MBUK \"Gidan kayan gargajiya\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "МБУК \"Музей\", Госкаталог": {
+   "t": "MBUK \"Gidajen Tarihi\", Gidan ajiyar kayan tarihi",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Мамай бежал с золотом в Кафу, нынешнюю Феодосию, и там его приняли, а потом сами же убили.": {
+   "t": "Mamai ya gudu da zinariya zuwa Kafou, yanzu Theodosia, kuma a can suka karbe shi, sa'an nan kuma aka kashe su.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Мамай бежал, а великого князя нашли живым под срубленной березой.": {
+   "t": "Mamai ya gudu, amma sai aka ga sarkin yana da rai a ƙarƙashin itacen birch.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Мамай в Кафе, опоздание Ягайла": {
+   "t": "Mamai a cikin Cafe, Yagaila ya makara",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Музейное объединение \"Музей Москвы\"": {
+   "t": "Ƙungiyar gidan kayan gargajiya \"Museum of Moscow\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "На Куликовом поле поединком инока Александра Пересвета началась битва, в которой русское войско разбило Мамая.": {
+   "t": "A filin Kulikovo, yaƙin da aka yi da masanin Alexander Peresvet ya fara, inda sojojin Rasha suka ci Mama.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "На берегу Дона": {
+   "t": "A Kogin Don",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "На одном листе - два мгновения: вверху Пересвет и Челубей сшибаются копьями между полками, внизу оба лежат мертвыми рядом с конями.": {
+   "t": "A shafi guda, akwai abubuwa biyu: a saman Peresvet da Chelubie suna cinyewa tsakanin ɗakunan ajiya, a kasa duka sun mutu kusa da dawakai.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Не видели они тогда ни князя великого, ни рати его, ни оружия его…\"": {
+   "t": "Ba su ga sarki mai girma ba, da rundunarsa, da makamansa\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Он был в полку Владимира Всеволодовича и, выступив из рядов, сказал: \"Этот человек ищет подобного себе, я хочу с ним переведаться!\" Музей-заповедник \"Куликово поле\" пишет: \"битва началась с поединка Челубея (Темир-бея) с Александром Пересветом\".": {
+   "t": "Ya kasance a cikin rukuni na Vladimir Vsevolodovich kuma, bayan ya fita daga cikin sahu, ya ce: \"Wannan mutumin yana neman wani kamarsa, ina so in canza tare da shi!\" Gidan kayan gargajiya mai suna \"Kulikovo pole\" ya rubuta cewa: \"yaƙin ya fara ne da gwagwarmayar Chelubey (Temir-bey) tare da Alexander Peresvet\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Откуда ударил спрятанный полк?": {
+   "t": "Daga ina ne rundunar da ba a gani ta kai hari?",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Памятник-колонна Дмитрию Донскому": {
+   "t": "Ginshiƙin tunawa da Dmitry Donsky",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Памятник-колонна Дмитрию Донскому на Красном холме Куликова поля.": {
+   "t": "Ginshiƙin tunawa da Dmitry Donsky a kan Red Hill na Kulikov Field.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Памятник-колонна Дмитрию Донскому на Красном холме Куликова поля. Фото, 1890 год.": {
+   "t": "Ginshiƙin tunawa da Dmitry Donsky a kan Red Hill na Kulikov Field. Hoton da aka ɗauka a shekara ta 1890",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "ПастВу (pastvu.com), из журнала \"Наше наследие\"": {
+   "t": "PastVu (pastvu.com), daga mujallar \"Our Heritage\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "ПастВу, снимок": {
+   "t": "Fastow, hoton da aka ɗauka",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Перед боем и в бою": {
+   "t": "Kafin Yaƙi da Kuma Sa'ad da Ake Yaƙi",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Передовой полк лег почти весь, но сломал удар Мамаевой конницы, а из Зеленой дубравы ударил спрятанный Засадный полк.": {
+   "t": "Rukunin da ke gaba ya kwanta kusan duka, amma ya karya bugun Mamae na doki, kuma daga Green Oak ya buga asirin Assault Regiment.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Пересвет и богатырь упали мертвыми.": {
+   "t": "The lighthouse da bogatyr fadi matacce.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "По \"Летописной повести о Куликовской битве\", Мамай пришел в Кафу - нынешнюю Феодосию - и там был убит кафинцами.": {
+   "t": "Dangane da \"Labarin Tarihi game da Yaƙin Kulikov\", Mamai ya zo Kafu — Feodosia na yanzu — kuma Kafinci sun kashe shi a can.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "По современным оценкам, у Мамая было от пятнадцати до тридцати тысяч человек, у русских от десяти до пятнадцати тысяч. Ордынцы всей силой обрушились на Передовой полк, и он лег почти весь, но ослабил наступательный порыв войск Мамая. Битву почти проиграли, и из Зеленой дубравы ударил спрятанный Засадный полк. Введение в сражение свежих сил \"коренным образом изменило ситуацию на поле боя\", среди ордынцев началась паника. Само сражение длилось три часа.": {
+   "t": "Bisa ga ƙididdigar zamani, Mamay yana da mutane dubu goma sha biyar zuwa talatin, a cikin Rasha daga goma zuwa dubu goma sha biyar. 'Yan Ordyn sun rushe gaba da gaba a kan Regiment na gaba, kuma ya kwanta kusan duka, amma ya raunana mamakin sojojin Mama. Yaƙin ya kusan ɓacewa, kuma daga Green Dubra wani ɓoyayyen Assault Regiment ya kai hari. Shigar da sabon karfi a cikin yakin \"ya canza halin da ake ciki a fagen fama\", tsoro ya fara tsakanin Ordyn. Yaƙin ya ɗauki sa'o'i uku.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Под знаменем князя был убит Михаил Бренк - вместо великого князя.": {
+   "t": "A karkashin tutar sarki, an kashe Mikhail Brenk — maimakon babban sarkin.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Под срубленной березой": {
+   "t": "A ƙarƙashin itacen birch da aka sare",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Под тем знаменем и убит был вместо великого князя.\"": {
+   "t": "A ƙarƙashin wannan tutar ne aka kashe shi a madadin sarkin sarakuna\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Поединок Пересвета с Челубеем": {
+   "t": "Wasan Peresvet da Chelubey",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Поединок Пересвета с Челубеем, копия картины М. И. Авилова": {
+   "t": "Wasan Peresvet tare da Chelubey, kwafin hoton M. I. Avilov",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Поединок в летописи": {
+   "t": "Gwagwarmaya a cikin tarihin",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "После боя князя искали среди мертвых.": {
+   "t": "Bayan yaƙin, an nemi sarkin a cikin matattu.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Приближайте: знамена, шлемы, кольчуга ордынского богатыря, монашеская ряса Пересвета.": {
+   "t": "Ku zo kusa da ni: alamu, kwalkwali, makamai na Bogatyr na Ordyn, mai tsarkakewa na Peresvet.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Противники \"ударились крепко копьями, едва земля не проломилась под ними, и свалились оба с коней на землю и скончались\".": {
+   "t": "Magabtan \"suka yi ta jifan juna da māshi, har ƙasa ta ɓalle a ƙarƙashinsu, suka faɗo daga kan dawakai, suka mutu\".",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Пять вопросов по фактам дня.": {
+   "t": "Tambayoyi biyar game da abubuwan da suka faru a ranar.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Пять вопросов по фактам дня. За верный ответ - 10 баллов.": {
+   "t": "Tambayoyi biyar game da abubuwan da suka faru a ranar. Amsar daidai tana da maki 10.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Рисунок, 1968 год.": {
+   "t": "Hoton da aka zana a shekara ta 1968.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Рисунок: белый храм с золотыми крестами на главах.": {
+   "t": "Hoto: fararen haikalin tare da giciye na zinariya a kan kawunansu.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Русские взяли стан Мамая со всем имуществом и стадами.": {
+   "t": "Sojojin Rasha sun ƙwace sansanin Mama tare da dukan dukiyarsa da garkensa.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "С Красного холма": {
+   "t": "Daga Red Hill",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Сергий Радонежский благословляет Дмитрия Донского, гравюра": {
+   "t": "Sergius na Radonezh ya albarkaci Dmitry na Donskoy, zane",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Сергий Радонежский благословляет Дмитрия Донского.": {
+   "t": "Sergius na Radonezh ya albarkaci Dmitry na Donskoy.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Сергий Радонежский благословляет Дмитрия Донского. Гравюра, начало XX века.": {
+   "t": "Sergius na Radonezh ya albarkaci Dmitry na Donskoy. Rubutun da aka sassaƙa, farkon ƙarni na 20.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Сергий Радонежский благословляет князя Дмитрия Ивановича на битву, картина М. В. Фаюстова": {
+   "t": "Sergius na Radonezh ya albarkaci Yarima Dmitry Ivanovich don yakin, zane-zane na M. V. Fayustov",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Сколько часов длилась Куликовская битва?": {
+   "t": "Tsawon awa nawa ne aka yi yaƙin a garin Kulikovo?",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Сражение длилось три часа - с 6-го по 9-й час по древнерусскому счету.": {
+   "t": "Yaƙin ya ɗauki sa'o'i uku — daga 6 zuwa 9 na tsohuwar Rasha.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Старый снимок: высокая чугунная колонна с золоченым куполом и крестом на ступенчатом постаменте посреди поля, у подножия стоят люди.": {
+   "t": "Tsohon hoto: babban ginshiki na baƙin ƙarfe tare da ginshiƙan zinariya da gicciye a kan matakala mai tsayi a tsakiyar filin, mutane suna tsaye a ƙafafun.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Так поединок нарисовал мастер Лицевого летописного свода при Иване Грозном.": {
+   "t": "Wannan shi ne yadda masanin littafin tarihin mutum na Ivan the Terrible ya zana wasan.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Так поединок нарисовал мастер Лицевого летописного свода при Иване Грозном. На одном листе - два мгновения: вверху Пересвет и Челубей сшибаются копьями между полками, внизу оба лежат мертвыми рядом с конями. Приближайте: знамена, шлемы, кольчуга ордынского богатыря, монашеская ряса Пересвета.": {
+   "t": "Wannan shi ne yadda masanin littafin tarihin mutum na Ivan the Terrible ya zana wasan. A shafi guda, akwai abubuwa biyu: a saman Peresvet da Chelubie suna cinyewa tsakanin ɗakunan ajiya, a kasa duka sun mutu kusa da dawakai. Ku zo kusa da ni: alamu, kwalkwali, makamai na Bogatyr na Ordyn, mai tsarkakewa na Peresvet.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Твой результат": {
+   "t": "Sakamakonku",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Три часа": {
+   "t": "Sa'a uku",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Троицкая обитель": {
+   "t": "Ƙungiyar Triniti",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "ФГБУК \"Государственный военно-исторический и природный музей-заповедник \"Куликово поле\"\"": {
+   "t": "FGBUK \"Jami'ar soja-tarihi da kuma kayan tarihi na kasa\" Kulikovo pole \"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "ФГБУК \"Государственный военно-исторический и природный музей-заповедник \"Куликово поле\"\", Госкаталог": {
+   "t": "FGBUK \"Gidan Tarihi na Kasuwanci da Gidajen Tarihi na Kasuwanci\",",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Федор Сабур и Григорий Холопищев нашли его живым, \"избитого и израненного всего и утомленного\", в тени срубленной березы.": {
+   "t": "Fedor Sabur da Grigory Holopishchev sun same shi da rai, \"ya ji rauni sosai kuma ya gaji\", a cikin inuwar bishiyar birch.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Фото, 1890 год.": {
+   "t": "Hoton da aka ɗauka a shekara ta 1890",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Храм-памятник Сергия Радонежского": {
+   "t": "Haikali-tushen Sergius na Radonezh",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Храм-памятник Сергия Радонежского на Куликовом поле.": {
+   "t": "Haikali-tushen Sergei Radonezhsky a filin Kulikovo.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Храм-памятник Сергия Радонежского на Куликовом поле. Рисунок, 1968 год.": {
+   "t": "Haikali-tushen Sergei Radonezhsky a filin Kulikovo. Hoton da aka zana a shekara ta 1968.",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Я хочу с ним переведаться": {
+   "t": "Ina so in yi hira da shi",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "Яндекс Панорамы, 2022 год - дорожка к памятнику-колонне на Красном холме": {
+   "t": "Yandex Panorama, 2022 — hanya zuwa ga ginshiƙan-tushen a kan Red Hill",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "воинов у Мамая против 15 тысяч русских": {
+   "t": "Sojojin Mamay sun yi yaƙi da sojojin Rasha dubu goma sha biyar",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "длилось сражение": {
+   "t": "Yaƙin ya ci gaba",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "до 30 тысяч": {
+   "t": "zuwa dubu 30",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "журнал \"Наше наследие\"": {
+   "t": "mujallar nan Our Heritage",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "копиист не указан (копия картины М. И. Авилова)": {
+   "t": "ba a nuna mai kwafin ba (kwafin hoton M. I. Avilov)",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "на ПастВу": {
+   "t": "a kan PastVu",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "общественное достояние: снимок 1890 года, автор не указан": {
+   "t": "mallakar jama'a: hoto daga 1890, ba a ambaci marubucin ba",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "памятник-колонна Дмитрию Донскому на Красном холме, около 1890 года (из \"Наше наследие\"": {
+   "t": "ginshiƙi-tushen Dmitry Donsky a kan Red Hill, game da 1890 (daga \"Our Heritage\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "поединок, Бренк, береза, два инока": {
+   "t": "Ƙaƙwalwar ƙwallon ƙafa, Brink, birch, biyu monks",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "рост ордынского богатыря по \"Сказанию о Мамаевом побоище\"": {
+   "t": "girman bogatyr na Ord bisa ga \"Tarihin game da Mummy's Massacre\"",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "слова Пересвета перед боем": {
+   "t": "Kalmomin da aka yi amfani da su kafin yaƙin",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "снимок": {
+   "t": "hoton da aka ɗauka",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "столько, самое большее, было у Мамая против 15 тысяч русских": {
+   "t": "Wannan shi ne mafi girma da mahaifiyata ta samu a kan dubu goma sha biyar na Rasha",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "тогда - PastVu": {
+   "t": "Sa'an nan kuma PastVu",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "три часа - как два футбольных матча подряд": {
+   "t": "Sa'o'i uku kamar wasan ƙwallon ƙafa biyu ne a jere",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "тысяч воинов": {
+   "t": "Sojoji dubbai",
+   "iz": "ne-sdayutsya-02-01"
+  },
+  "ход битвы, силы сторон, Засадный полк": {
+   "t": "hanyar yaƙi, ƙarfin bangarorin, Assault Regiment",
+   "iz": "ne-sdayutsya-02-01"
+  }
+ }
+}

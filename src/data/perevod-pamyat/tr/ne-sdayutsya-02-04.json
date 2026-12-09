@@ -1,0 +1,949 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Адмирал Того сам сообщил об этом в своем докладе императору, отмечая мужество врагов.\"": {
+   "t": "\"Togo Amiral, imparatora yaptığı açıklamada düşmanlarının cesaretini övdü\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Баян\"": {
+   "t": "\"Bayan\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Бой \"Стерегущего\" 26-го февраля 1904 г.": {
+   "t": "\"Gözcü Savaşı, 26 Şubat 1904.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Бой \"Стерегущего\" 26-го февраля 1904 г. (По японской официальной истории)\"": {
+   "t": "\"Gözcü Savaşı, 26 Şubat 1904. (Resmi Japon Tarihine Göre)",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Вообще положение миноносца было настолько ужасное, что не поддается описанию\".": {
+   "t": "\"Momin gemisinin durumu tarif edilemeyecek kadar korkunçtu\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Вы, господа, сражались храбро за свое Отечество, - говорилось в нем, - и защищали его прекрасно.\"": {
+   "t": "\"Siz beyler, ülkeniz için cesurca savaştınız ve onu mükemmel bir şekilde savundunuz\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Геройская гибель миноносца \"Стерегущий\" 26 февраля 1904 г.": {
+   "t": "26 Şubat 1904'te \"Gözcü\" mayın gemisinin kahramanca öldürülmesi Anıtın açılışına St.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Геройская гибель миноносца \"Стерегущий\" 26 февраля 1904 г. К открытию памятника в С.-Петербурге 10-го мая 1911 г.\"": {
+   "t": "26 Şubat 1904'te \"Gözcü\" mayın gemisinin kahramanca öldürülmesi Anıtın açılışına St. Petersburg'da 10 Mayıs 1911\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Геройская гибель моряков миноносца \"Стерегущий\"\"": {
+   "t": "\"Gözcü gemisi denizcilerinin kahramanca ölümü\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Деритесь так, чтобы каждый выполнил свой долг перед Родиной до конца, не помышляя о позорной сдаче неприятелю родного корабля\"": {
+   "t": "\"Gemiyi düşmana teslim etmeyi aklından bile geçirmeden, vatanımız için görevinizi sonuna kadar yapın\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"До последнего снаряда\": из 49 моряков погибли 45, а корабль врагу так и не сдали": {
+   "t": "\"Son mermiye kadar\": 49 denizciden 45'i öldü ve gemi asla teslim edilmedi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"До последнего снаряда\": из сорока девяти моряков погибли сорок пять, а корабль врагу так и не сдали.": {
+   "t": "\"Son mermiye kadar\": Kırk dokuz denizciden kırk beşi öldü, ve gemi düşmana teslim edilmedi.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Изъявляю глубокую симпатию всему экипажу русского миноносца \"Стерегущий\", который выказал храбрость и решительность в бою против нашего более сильного отряда\"": {
+   "t": "\"Rus mayın gemisi 'Guardian'ın tüm mürettebatına derin şefkatimi sunuyorum. Güçlü birliklerimize karşı gösterilen cesaret ve kararlılıktan dolayı\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Кто больше жизни Родину чтил\".": {
+   "t": "\"Hayatından daha çok vatanına saygı duyan\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Культура\", 13.03.2024": {
+   "t": "\"Kültür\", 13.03.2024",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Медлить было нельзя, и адмирал перенес свой флаг на \"Новик\", уже разворачивавшийся для выхода из гавани\"": {
+   "t": "\"Admiral bayrağını Novik'e taşıdı, o da limanı terk etmek üzereydi\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Новик\"": {
+   "t": "\"Yeni Başlayan\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Петропавловск\"": {
+   "t": "\"Petropavlovsk\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Получилось 64 орудия против четырех!": {
+   "t": "\"Dört kişiye karşı 64 silah!",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Получилось 64 орудия против четырех! Это был настоящий ад: японские снаряды снесли все мачты и трубы на русском миноносце, был пробит корпус.\"": {
+   "t": "\"Dört kişiye karşı 64 silah! Gerçek bir cehennemdi: Japon mermileri Rus denizaltının tüm direklerini ve borularını yıktı, gövdesini de deldi\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Правда о \"Стерегущем\"\".": {
+   "t": "\"Gözcü Hakkında Gerçekler\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Пробив борт \"Акебоно\", русский снаряд разорвался в командирской каюте в опасной близости к кормовому патронному погребу.\"": {
+   "t": "\"Akebono'yu deştikten sonra, Rus mühimmatı komutan odasında patladı ve tehlikeli bir şekilde arkadaki ambardan ayrıldı\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Смертельно раненный сигнальщик Кружков перед подходом вражеского вельбота при помощи кочегара Осинина выбросил за борт сигнальные книги и секретные документы, привязав к ним кусок железа.\"": {
+   "t": "\"Ölümcül bir şekilde yaralanan sinyalci Krüjkov, düşman velboti yaklaşırken koçegar Osinin'in yardımıyla işaret kitaplarını ve gizli belgeleri demirden bir parça bağlayarak gemiden dışarı attı\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Спустив японский флаг и прихватив в виде трофеев компас и найденные на миноносце бинокли, японцы спустились в подошедший вельбот\"": {
+   "t": "\"Japon bayrağını indirip, kompası ve bombardıman gemisinden alınan gözlükleri ele geçiren Japonlar bir gemiye bindiler\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Стерегущий\" // \"Гангут\"": {
+   "t": "\"Gözcü\" // \"Gangot\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Стерегущий\" уходит на дно, врагу достаются только компас и бинокли.": {
+   "t": "\"Guardian\" batıyor, düşmana sadece pusula ve gözlükler veriliyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Столетие\", 11.03.2014": {
+   "t": "\"Yüzyıl\", 11.03.2014",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"Читосе\"": {
+   "t": "\"Chitose\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"в \"Сазанами\" попало восемь снарядов, а в \"Акебоно\" - около тридцати\"": {
+   "t": "\"Sazanami'ye 8 mermi, Akebono'ya ise 30 tane isabet etti\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"в 6 ч 40 мин японский снаряд, разорвавшись в угольной яме, повредил два смежных котла.": {
+   "t": "\"Saat 6.40'da, bir Japon füzesi kömür kuyusunda patlayarak yan yana yerleşen iki kazanı vurdu.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"в 6 ч 40 мин японский снаряд, разорвавшись в угольной яме, повредил два смежных котла. Миноносец стал быстро терять ход.\"": {
+   "t": "\"Saat 6.40'da, bir Japon füzesi kömür kuyusunda patlayarak yan yana yerleşen iki kazanı vurdu. Minik hızını kaybetmeye başladı\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"в 8 ч 10 мин японцы завели буксир, и \"Сазанами\", постепенно увеличивая скорость, потащил \"Стерегущий\" в море… через 18 мин буксир лопнул.\"": {
+   "t": "\"Saat 8.10'da Japonlar bir römork başlattı ve Sazanami, hızını yavaş yavaş arttırarak Gözcü'nü denize sürükledi... 18 dakika sonra römork patladı\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"в Сасебо, где их уже ждало письмо от имени японского морского министра адмирала Ямамото.": {
+   "t": "Sasebo'da, Japonya Deniz Bakanı Amiral Yamamoto'dan gelen bir mektup bekliyordu.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"в Сасебо, где их уже ждало письмо от имени японского морского министра адмирала Ямамото. \"Вы, господа, сражались храбро за свое Отечество, - говорилось в нем, - и защищали его прекрасно.\"": {
+   "t": "Sasebo'da, Japonya Deniz Bakanı Amiral Yamamoto'dan gelen bir mektup bekliyordu. \"Siz beyler, ülkeniz için cesurca savaştınız ve onu mükemmel bir şekilde savundunuz\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"приближавшиеся со стороны Порт-Артура \"Новик\" и \"Баян\" с максимальной дистанции открыли огонь… последовавший с флагманского крейсера \"Читосе\" приказ: бросить захваченный миноносец\"": {
+   "t": "\"Port Arthur'dan yaklaşan Novik ve Bayan, en uzak mesafeden ateş açtılar... \"...ve Chitossa amiral gemisinden emir geldi:",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "\"…ПОТЕРЯВ КОМАНДИРА, ВСЕХ ОФИЦЕРОВ, 45 ИЗ 49 МАТРОСОВ, ПОСЛЕ ЧАСОВОГО, ДО ПОСЛЕДНЕГО СНАРЯДА БОЯ, ПОШЕЛ КО ДНУ, ИЗУМЛЯЯ ВРАГА ДОБЛЕСТЬЮ СВОЕГО ЭКИПАЖА!\"": {
+   "t": "\"...komutanın ve tüm subayların emriyle, 49 gemiden 45'i, bir saat sonra, savaşın son safhasına kadar, güneye doğru ilerledi, ekibinin bütün gücüyle düşmanı takip etti!\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "(По японской официальной истории)\"": {
+   "t": "(Resmi Japon Tarihine Göre)",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "18 минут - урок в школе длится 45": {
+   "t": "18 dakika — okulda ders 45",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "1904 год": {
+   "t": "1904 yılı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "1904-1905 годы": {
+   "t": "1904-1905 yılları",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "1910-е годы": {
+   "t": "1910 yılları",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "1930-е годы": {
+   "t": "1930'lar",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "1970 год": {
+   "t": "1970 yılı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "1993 год": {
+   "t": "1993 yılı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "26 февраля 1904 года, Желтое море у Порт-Артура. Миноносцы \"Решительный\" и \"Стерегущий\" возвращаются из ночной разведки, и путь им отрезают четыре японских миноносца. У японцев 64 орудия, у \"Стерегущего\" - четыре. В 6 часов 40 минут снаряд разбивает два котла, миноносец теряет ход, но его пушки бьют дальше: в \"Акебоно\" попадает почти 30 снарядов.": {
+   "t": "26 Şubat 1904, Sarı Deniz, Port Arthur. Resolute ve Sentinel gemileri gece keşiflerinden dönerken, dört Japon denizaltısı yollarını kesiyor. Japonların 64 tane silahı var. Guardian'ın ise 4. Saat 6.40'da iki kazanı patlatan bir mermi, denizaltının hareketini kaybeder, ancak topları daha da ilerler: Akebono'ya neredeyse 30 mermi düşer.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "3 · оборона Троице-Сергиевой лавры": {
+   "t": "3 · Trinity-Sergius Lavra ' nın savunması",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "4 февраля - 4-й день февраля в музее; событие - бой миноносца \"Стерегущий\" 26 февраля 1904 года по старому стилю (10 марта по новому).": {
+   "t": "4 Şubat — Müze'de Şubat ayının 4. günü; olay — eski stille 26 Şubat 1904 tarihinde \"Gözcü\" mayın gemisi savaşı (yeni stille 10 Mart).",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "49 человек - почти два школьных класса": {
+   "t": "49 kişi, neredeyse iki okul sınıfı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "5 · Виктор Талалихин": {
+   "t": "5, Viktor Talalihin",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "64 орудия против четырех": {
+   "t": "Dört kişiye karşı 64 silah",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "64 японских орудия против четырех - \"Стерегущий\" стрелял, пока не замолчала последняя пушка": {
+   "t": "64 Japon tüfeği 4'e karşı. \"Guardian\", son silahı kesilene kadar ateş etti",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "А. Павлович (фотограф)": {
+   "t": "A. Pavloviç (fotoğrafçı)",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "А. Самохин.": {
+   "t": "A. Samokhin.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "А. Самохин. \"Кто больше жизни Родину чтил\". \"Культура\", 13.03.2024": {
+   "t": "A. Samokhin. \"Hayatından daha çok vatanına saygı duyan\". \"Kültür\", 13.03.2024",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Адмирал Того доложил своему императору о мужестве русских со \"Стерегущего\"": {
+   "t": "Amiral Togo, İmparator'a Rusların \"Gözcü\"deki cesaretini anlattı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Адмирал Ямамото, морской министр Японии": {
+   "t": "Amiral Yamamoto, Japonya Deniz Bakanı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Бой идет около часа, до последнего снаряда.": {
+   "t": "Son kurşuna kadar savaş yaklaşık bir saat sürer.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Буксир и письмо министра": {
+   "t": "Çekici ve bakanın mektubu",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Бурное серое море, русский миноносец в кольце дыма и разрывов, за ним идут несколько японских миноносцев, в волнах слева тонущий корабль и человек в воде.": {
+   "t": "Fırtınalı gri deniz, duman ve çatlaklar halinde bir Rus mayın gemisi, arkasında birkaç Japon mayın gemisi, solunda dalgalarda batmakta olan bir gemi ve sudaki bir adam.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "В \"Сазанами\" попадает восемь снарядов, в \"Акебоно\" - около тридцати.": {
+   "t": "\"Sazanami\"ye sekiz, \"Akebono\"ya da otuz kadar mermi isabet etti.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "В 6 часов 40 минут японский снаряд рвется в угольной яме и разбивает два соседних котла.": {
+   "t": "Saat 06.40'da bir Japon füzesi kömür kuyusuna girip iki komşu kazanı parçalıyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "В 6 часов 40 минут японский снаряд рвется в угольной яме и разбивает два соседних котла. Миноносец теряет ход, а его пушки продолжают стрелять.": {
+   "t": "Saat 06.40'da bir Japon füzesi kömür kuyusuna girip iki komşu kazanı parçalıyor. Müzayedeci hareketini kaybediyor ama topları ateşlemeye devam ediyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "В 8 часов 10 минут японцы заводят буксир, и миноносец \"Сазанами\" тянет \"Стерегущий\" в море. Через 18 минут трос лопается. Трофея у японцев нет.": {
+   "t": "Saat 08.10'da Japonlar gemiyi çekmeye başladılar ve Sazanami gemisi \"Guardian\"ı denize doğru sürükledi. 18 dakika sonra halat kopar. Japonların ödülü yok.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "В. Малышев.": {
+   "t": "V. Malışev.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "В. Малышев. \"Правда о \"Стерегущем\"\". \"Столетие\", 11.03.2014": {
+   "t": "V. Malışev. \"Gözcü Hakkında Gerçekler\". \"Yüzyıl\", 11.03.2014",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "В. П. Андреевская, Д. С. Истомин. \"Наши герои моряки на Дальнем Востоке и в Турции\"": {
+   "t": "V. P. Andreyevskaya, D. \"Uzak Doğu'daki ve Türkiye'deki kahraman denizcilerimiz\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Вдова командира Н. П. Сергеева получает ответ от имени японского морского министра адмирала Ямамото: экипаж \"Стерегущего\" показал храбрость и решительность в бою против более сильного отряда.": {
+   "t": "Komutan N. P. Sergeyev'in dul eşi, Japon deniz bakanı Amiral Yamamoto adına bir yanıt alıyor: \"Gözcü\" ekibinin daha güçlü bir gruba karşı savaşta cesaret ve kararlılık gösterdiğini söylüyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Вице-адмирал С. О. Макаров, портрет": {
+   "t": "Vice-Admiral S. O. Makarov, portresi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Вице-адмирал Степан Осипович Макаров.": {
+   "t": "Amiral Yardımcısı Stepan Osipoviç Makarov.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Вице-адмирал Степан Осипович Макаров. Портрет работы В. П. Яркина, 1993 год.": {
+   "t": "Amiral Yardımcısı Stepan Osipoviç Makarov. V.P.Yarkin'in portresi, 1993",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Вы, господа, сражались храбро за свое Отечество и защищали его прекрасно": {
+   "t": "Siz beyler, ülkeniz için cesurca savaştınız ve onu harika bir şekilde savundunuz",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Голос ведет от шестидесяти четырех японских орудий через утопленные секретные книги и флаг Макарова на \"Новике\" - к буксиру, который не вытащил трофей: пять остановок.": {
+   "t": "Ses, 64 Japon silahından batmış gizli kitaplara ve Novik'teki Makarov bayrağına kadar, ödülünü alamayan bir çekiciye kadar götürüyor: beş durak.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Госкаталог, № предмета 14381151": {
+   "t": "14381151 konu numarası",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Госкаталог, № предмета 14381166": {
+   "t": "14381166 konu numarası",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Госкаталог, № предмета 18469591": {
+   "t": "Olay numarası 18469591",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Госкаталог, № предмета 20119347": {
+   "t": "Dövlet Arşivi, konu numarası 20119347",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Госкаталог, № предмета 20822654": {
+   "t": "Devlet Arşivinde, madde numarası 20822654",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Госкаталог, № предмета 20824123": {
+   "t": "Dövlət kataloğu, madde numarası 20824123",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Госкаталог, № предмета 21996252": {
+   "t": "Devlet Arşivi, madde numarası 21996252",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Государственный музей городской скульптуры": {
+   "t": "Devlet Şehir Heykel Müzesi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Государственный музей городской скульптуры, Госкаталог": {
+   "t": "Devlet Şehir Heykel Müzesi, Devsketalog",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Государственный центральный музей современной истории России, Госкаталог": {
+   "t": "Rusya Çağdaş Tarihi Devlet Merkezi Müzesi, Devlet Kataloğu",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Д. С. Истомин.": {
+   "t": "D. S. Istomin tarafından yazılmıştır.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Д. С. Истомин. \"Геройская гибель моряков миноносца \"Стерегущий\"\"": {
+   "t": "D. S. Istomin tarafından yazılmıştır. \"Gözcü gemisi denizcilerinin kahramanca ölümü\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Дата условная: 4 февраля - 4-й день февраля в музее; событие - бой миноносца \"Стерегущий\" 26 февраля 1904 года по старому стилю (10 марта по новому).": {
+   "t": "Şartlı tarih: 4 Şubat — Müze'deki Şubat ayının 4. günü; olay — eski stilde 26 Şubat 1904 tarihinde (yeni stilde 10 Mart) \"Gözcü\" mayın gemisi savaşı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "День 4 · Миноносец \"Стерегущий\"": {
+   "t": "Dördüncü gün: \"Gözcü\" bomba gemisi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "День 4 · февраль · Желтое море у Порт-Артура, 26 февраля (10 марта) 1904 года": {
+   "t": "Gün 4 · Şubat · Port Arthur'daki Sarı Deniz, 26 Şubat (10 Mart) 1904",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Дерево, стекло, 1970 год.": {
+   "t": "Ahşap, cam, 1970 yılı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Деритесь так, чтобы каждый выполнил свой долг перед Родиной до конца, не помышляя о позорной сдаче неприятелю родного корабля": {
+   "t": "Savaşın ki, herkes vatanına olan borcunu sonuna kadar yerine getirsin. Gemiyi düşmana teslim etme düşüncesi bile aklına gelmesin",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Желтое море, у Порт-Артура": {
+   "t": "Port Arthur'da Sarı Deniz",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Желтое море, у маяка Ляотешань": {
+   "t": "Sarı Deniz, Lyaoteshan fenerinin yanında",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Из 49 моряков \"Стерегущего\" погибают 45, уцелели четверо.": {
+   "t": "\"Guardian\"ın 49 denizcisinden 45'i ölmüş, 4'ü hayatta kalmış.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Из 49 моряков \"Стерегущего\" погибают 45, уцелели четверо. Бой идет около часа, до последнего снаряда. Эти слова стоят в книге Е. Н. Квашнина-Самарина 1910 года.": {
+   "t": "\"Guardian\"ın 49 denizcisinden 45'i ölmüş, 4'ü hayatta kalmış. Son kurşuna kadar savaş yaklaşık bir saat sürer. Bu sözler E. N. Kvasnin-Samarin'in 1910 tarihli kitabında yer almaktadır.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Из Порт-Артура идут \"Новик\" и \"Баян\", на \"Новике\" - флаг адмирала Макарова.": {
+   "t": "Port Arthur'dan \"Novik\" ve \"Bayan\" geliyor, \"Novik\"te de Amiral Makarov'un bayrağı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Из Порт-Артура идут \"Новик\" и \"Баян\", на \"Новике\" - флаг адмирала Макарова. Японский флагман приказывает бросить добычу. \"Стерегущий\" уходит на дно, врагу достаются только компас и бинокли. Четырех пленных в Японии встречает письмо министра: \"Вы, господа, сражались храбро\".": {
+   "t": "Port Arthur'dan \"Novik\" ve \"Bayan\" geliyor, \"Novik\"te de Amiral Makarov'un bayrağı. Japon amiral gemisi, ganimeti bırakmanızı emrediyor. \"Guardian\" batıyor, düşmana sadece pusula ve gözlükler veriliyor. Japonya'daki dört esir, bakanın mektubunu alıyor: \"Siz beyler cesurca savaştınız\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "К открытию памятника в С.-Петербурге 10-го мая 1911 г.\"": {
+   "t": "Petersburg'da 10 Mayıs 1911\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Командир лейтенант Александр Сергеев смертельно ранен и отдает последний приказ: драться до конца и не сдавать корабль.": {
+   "t": "Komutan teğmen Alexander Sergeyev ölümcül yaralanmış ve son emrini veriyor: Sonuna kadar savaşmak ve gemiyi teslim etmemek.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Командующий флотом Макаров сам поднял флаг на легком \"Новике\" и пошел выручать \"Стерегущий\"": {
+   "t": "Donanma komutanı Makarov, \"Novik\" gemisinde bayrağını kaldırdı ve \"Gözcü\"nü kurtarmaya gitti",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Командующий флотом Макаров сам поднял флаг на легком \"Новике\" и пошел выручать \"Стерегущий\". Подошли \"Новик\" и \"Баян\" - японский флагман приказал бросить захваченный миноносец.": {
+   "t": "Donanma komutanı Makarov, hafif bir Novik'te bayrağı kaldırdı ve \"Gözcü\"ye yardım etmeye gitti. \"Novik\" ve \"Bayyan\" yaklaşıyor. Japon amiral gemisi, ele geçirilen denizaltıyı atmayı emrediyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Командующий флотом вице-адмирал Степан Макаров узнает о бое.": {
+   "t": "Donanma komutanı Vice-Admiral Stepan Makarov savaşı öğrenir.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Командующий флотом вице-адмирал Степан Макаров узнает о бое. Медлить нельзя: он переносит свой флаг на легкий крейсер \"Новик\", который уже разворачивается к выходу из гавани.": {
+   "t": "Donanma komutanı Vice-Admiral Stepan Makarov savaşı öğrenir. Bayrağını, limanı terk etmek üzere dönmeye başlayan \"Novik\" adlı hafif gemiye taşıyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Компас и бинокли": {
+   "t": "Pusula ve Gözlükler",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Крейсер II ранга \"Новик\" на бочке": {
+   "t": "\"Novik\" II rütbeli kruvazör bir fıçıda",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Крейсер II ранга \"Новик\" на бочке в Порт-Артуре. Негатив, 1904 год.": {
+   "t": "Port Arthur'daki fıçıda II. Rütbeli \"Novik\" gemisi. Negatif, 1904.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Лейтенант А. С. Сергеев, командир миноносца \"Стерегущий\"": {
+   "t": "Teğmen A.S. Sergeyev, \"Gözcü\" mayın gemisi komutanı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Лейтенант Александр Семенович Сергеев, командир \"Стерегущего\".": {
+   "t": "Teğmen Sergeyev, \"Gözcü\" komutanı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Лейтенант Александр Семенович Сергеев, командир \"Стерегущего\". Открытка, 1904-1905 годы.": {
+   "t": "Teğmen Sergeyev, \"Gözcü\" komutanı. Kart, 1904-1905 yılları.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Лейтенант Александр Сергеев, командир \"Стерегущего\"": {
+   "t": "Teğmen Alexander Sergeyev, \"Gözcü\"nin komutanı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Ленинград (Санкт-Петербург), Александровский парк": {
+   "t": "Leningrad (Sankt-Petersburg), Aleksandr Parkı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Макаров на \"Новике\"": {
+   "t": "Makarov Novik'te",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Макет миноносца \"Стерегущий\"": {
+   "t": "\"Gözcü\" mayın gemisi maketi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Макет миноносца \"Стерегущий\".": {
+   "t": "\"Guardian\" minik gemisinin maketleri.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Макет миноносца \"Стерегущий\". Дерево, стекло, 1970 год.": {
+   "t": "\"Guardian\" minik gemisinin maketleri. Ahşap, cam, 1970 yılı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Макет: длинный темный миноносец с четырьмя трубами и двумя мачтами стоит на подставке, на корме флаг.": {
+   "t": "Maket: Dört boru ve iki direğe sahip uzun, koyu renkli bir bomba gemisi.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Маленький \"Стерегущий\" всадил в японский \"Акебоно\" почти 30 снарядов": {
+   "t": "Küçük Gözcü Japonya'nın Akebono'suna 30 mermi yerleştirdi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Маленький \"Стерегущий\" всадил в японский \"Акебоно\" почти тридцать снарядов. Русский снаряд разорвался в каюте командира \"Акебоно\" - в шаге от его порохового погреба. Снаряд вывел из строя два котла - миноносец встал, но его пушки били еще полчаса.": {
+   "t": "Küçük \"Gözcü\" Japonya'nın \"Akebono\"suna neredeyse otuz mermi yerleştirdi. Rus füzesi, Akebono komutanının odasında patladı. Top, iki kazanı etkisiz hale getirdi. Minik taşıyıcısı ayağa kalktı ama topları yarım saat daha çalıştı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Медлить было нельзя: Макаров перенес флаг на легкий крейсер \"Новик\".": {
+   "t": "Gecikmek mümkün değildi: Makarov bayrağı \"Novik\" hafif kruvazörüne taşıdı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Медлить нельзя: он переносит свой флаг на легкий крейсер \"Новик\", который уже разворачивается к выходу из гавани.": {
+   "t": "Bayrağını, limanı terk etmek üzere dönmeye başlayan \"Novik\" adlı hafif gemiye taşıyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\"": {
+   "t": "\"Guardian\" bir bomba gemisi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Minik \"Gözcü\" — \"Ruslar teslim olmuyor\" — Rus uygarlığı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Minik \"Gözcü\" — Dayanıklılık ve Cesaret Müzesi \"Ruslar Pes Etmiyor\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" · 49 моряков, командир лейтенант Александр Сергеев": {
+   "t": "Minik taşıyıcısı \"Gözcü\" · 49 denizci, komutanı teğmen Alexander Sergeyev",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" в бою в ночь на 26 февраля 1904 года.": {
+   "t": "26 Şubat 1904 gecesi savaşta \"Gözcü\" mayın gemisi.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" в бою в ночь на 26 февраля 1904 года. Открытка, 1904-1905 годы.": {
+   "t": "26 Şubat 1904 gecesi savaşta \"Gözcü\" mayın gemisi. Kart, 1904-1905 yılları.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" в бою, открытка": {
+   "t": "Savaşta \"Guardian\" topçu gemisi, kart",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" в бою, открытка 1904-1905 годов": {
+   "t": "Savaşta \"Gözcü\" mayın taşıyıcısı, 1904-1905 yıllarındaki kartpostal",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец \"Стерегущий\" вел бой против четырех японских миноносцев до последнего снаряда и ушел на дно, не доставшись врагу.": {
+   "t": "\"Gözcü\" mayın gemisi son mermiye kadar dört Japon mayın gemisine karşı savaştı ve düşmana ulaşmadan battı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец стал быстро терять ход.\"": {
+   "t": "Minik hızını kaybetmeye başladı\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Миноносец теряет ход, а его пушки продолжают стрелять.": {
+   "t": "Müzayedeci hareketini kaybediyor ama topları ateşlemeye devam ediyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Музей боевой славы воинов-сибиряков ФГБУ \"Дом офицеров Новосибирского гарнизона\" Министерства обороны Российской Федерации": {
+   "t": "Sibirya Savaşçılarının Savaş Şöhreti Müzesi, Rusya Federasyonu Savunma Bakanlığı \"Novosibirsk Garnizonu Memurları Evi\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Музей боевой славы воинов-сибиряков ФГБУ \"Дом офицеров Новосибирского гарнизона\" Министерства обороны Российской Федерации, Госкаталог": {
+   "t": "Sibirya Savaşçılarının Savaş Şöhreti Müzesi, Rusya Federasyonu Savunma Bakanlığı \"Novosibirsk Garnizonu Subaylar Evi\" Federal Devlet Müdürlüğü",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Н. Н. Афонин.": {
+   "t": "N. N. Afonin tarafından yazılmıştır.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Н. Н. Афонин. \"Стерегущий\" // \"Гангут\"": {
+   "t": "N. N. Afonin tarafından yazılmıştır. \"Gözcü\" // \"Gangot\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Н. Протопопов. \"Погибаю, но не сдаюсь!\". РИА Новости, 10.03.2019": {
+   "t": "N. Protopopov tarafından yazılmıştır. \"Ölüyorum ama pes etmiyorum!\" RIA Haberleri, 10.03.2019",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "На какой корабль перенес свой флаг адмирал Макаров, чтобы выручать \"Стерегущий\"?": {
+   "t": "Amiral Makarov \"Guardian\"ı kurtarmak için bayrağını hangi gemiye taşıdı?",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Нажми - и рассмотри миноносец вблизи.": {
+   "t": "Tıklayın ve bombayı yakından görün.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Новосибирск, Музей боевой славы воинов-сибиряков": {
+   "t": "Novosibirsk, Sibirya Savaşçılarının Savaş Şöhreti Müzesi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Оборона Порт-Артура": {
+   "t": "Port Arthur Savunması",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Ответы: 1 - 18; 2 - 64; 3 - \"Новик\"; 4 - 45; 5 - компас и бинокли.": {
+   "t": "Cevaplar: 1 — 18; 2 — 64; 3 — \"Novik\"; 4 — 45; 5 — pusula ve gözlük.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Открытка \"Миноносец \"Стерегущий\" при битве в ночь на 26 февраля 1904 г.\"": {
+   "t": "\"26 Şubat 1904 gecesi yapılan savaşta \"Gözcü\" Minik taşıyıcısı\" kartı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Открытка 1904 года": {
+   "t": "1904 yılındaki kart",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Открытка по фотографии А. Павловича, 1910-е годы.": {
+   "t": "A. Pavlovich'in fotoğrafı, 1910 yılları.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Открытка, 1904-1905 годы.": {
+   "t": "Kart, 1904-1905 yılları.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Открытка: высокий гранитный памятник-скала с бронзовой скульптурой у вершины, по бокам два каменных маяка-светильника, к памятнику ведут ступени, вокруг деревья.": {
+   "t": "Açıklık: tepesinde bronz heykel olan yüksek granit kaya anıt, yanlarında iki taş ışıktaşı var, anıtın etrafında bir ağaç ile merdivenler var.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Памятник \"Стерегущему\" в Петербурге, деталь.": {
+   "t": "Petersburg'daki \"Gözcü\" anıtı, detay.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Памятник \"Стерегущему\" в Петербурге, деталь. Открытка по фотографии А. Павловича, 1910-е годы.": {
+   "t": "Petersburg'daki \"Gözcü\" anıtı, detay. A. Pavlovich'in fotoğrafı, 1910 yılları.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Памятник \"Стерегущему\", деталь": {
+   "t": "\"Gözcü\" Anıtı, detay",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Памятник миноносцу \"Стерегущий\"": {
+   "t": "\"Gözcü\" mayın gemisi anıtı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Памятник миноносцу \"Стерегущий\" в Александровском парке. Открытка, 1930-е годы.": {
+   "t": "Alexander Parkı'ndaki \"Gözcü\" mayın gemisi anıtı. 1930'lu yılların kartı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Памятник миноносцу \"Стерегущий\", фотография": {
+   "t": "\"Gözcü\" mayın gemisi anıtı, fotoğraf",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Пленных матросов в Японии уже ждало письмо министра: \"Вы сражались храбро\"": {
+   "t": "Japonya'daki esir denizciler, Bakanın mektubunu bekliyordu: \"Cesurca savaştınız\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "По Афонину, японцы завели буксир в 8 часов 10 минут, а через 18 минут он лопнул.": {
+   "t": "Afonin'e göre, Japonlar arabayı 08.10'da devreye soktu ve 18 dakika sonra patladı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Погрудный фотопортрет мужчины с окладистой темной бородой в морском мундире с эполетами; внизу подпись мелким шрифтом.": {
+   "t": "Epoletli bir deniz üniforması giyen koyu sakallı bir adamın göğüs fotoğrafı; altta küçük yazı ile imza.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Подошли \"Новик\" и \"Баян\" - японский флагман приказал бросить захваченный миноносец": {
+   "t": "\"Novik\" ve \"Bayan\" yaklaşıyor. Japon amiral gemisi, ele geçirilen gemiyi bırakma emri veriyor",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Порт-Артур": {
+   "t": "Port Arthur",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Портрет в деревянной раме: пожилой адмирал с длинной раздвоенной седой бородой в черном мундире с золотыми погонами и белым крестом на груди.": {
+   "t": "Ahşap çerçevedeki portre: uzun, ikili gri sakallı yaşlı bir amiral. Siyah bir üniforma giyiyor ve göğsünde beyaz bir haç var.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Портрет работы В. П. Яркина, 1993 год.": {
+   "t": "V.P.Yarkin'in portresi, 1993",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Почтовая открытка издания Н. Апостоли, 1904 год - матросы стоят вдоль борта \"Стерегущего\".": {
+   "t": "N. Apostoli'nin posta kartı, 1904 — denizciler \"Gözcü\" gemisinin kenarında duruyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Почтовая открытка издания Н. Апостоли, 1904 год - матросы стоят вдоль борта \"Стерегущего\". Нажми - и рассмотри миноносец вблизи.": {
+   "t": "N. Apostoli'nin posta kartı, 1904 — denizciler \"Gözcü\" gemisinin kenarında duruyor. Tıklayın ve bombayı yakından görün.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Против \"Стерегущего\" выходят четыре японских миноносца.": {
+   "t": "\"Guardian\"a karşı dört Japon torpido gemisi geliyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Против \"Стерегущего\" выходят четыре японских миноносца. У них 64 орудия, у русского - четыре. Японские снаряды сносят мачты и трубы, пробивают корпус, а миноносец бьет в ответ, пока стреляет хоть одна пушка.": {
+   "t": "\"Guardian\"a karşı dört Japon torpido gemisi geliyor. Onların 64 silahı var, Rusların 4'ü. Japon mermileri direkleri ve boruları yıkar, gövdeleri deler ve bir tüfek bile ateş edene kadar denizaltı geri saldırır.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Раненый сигнальщик привязал к секретным книгам железо и утопил их на глазах у японской шлюпки": {
+   "t": "Yaralı bir sinyalci, gizli kitaplara demir bağladı ve onları Japon teknesinin önünde boğdu",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Раненый сигнальщик привязал к секретным книгам железо и утопил их на глазах у японской шлюпки.": {
+   "t": "Yaralı bir sinyalci, gizli kitaplara demir bağladı ve onları Japon teknesinin önünde boğdu.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Раненый сигнальщик привязал к секретным книгам железо и утопил их на глазах у японской шлюпки. \"До последнего снаряда\": из сорока девяти моряков погибли сорок пять, а корабль врагу так и не сдали. Японский офицер на палубе \"Стерегущего\": \"картина такая, что не поддается описанию\".": {
+   "t": "Yaralı bir sinyalci, gizli kitaplara demir bağladı ve onları Japon teknesinin önünde boğdu. \"Son mermiye kadar\": Kırk dokuz denizciden kırk beşi öldü, ve gemi düşmana teslim edilmedi. \"Guardian'ın güvertesindeki Japon subayı: \"Tıpkı tarif edilemeyecek bir görüntü\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Русские комендоры стреляют точно.": {
+   "t": "Rus komutanları kesin ateş ediyorlar.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Русские комендоры стреляют точно. В \"Сазанами\" попадает восемь снарядов, в \"Акебоно\" - около тридцати.": {
+   "t": "Rus komutanları kesin ateş ediyorlar. \"Sazanami\"ye sekiz, \"Akebono\"ya da otuz kadar mermi isabet etti.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Русский снаряд пробивает борт \"Акебоно\" и рвется в командирской каюте, совсем близко от кормового патронного погреба.": {
+   "t": "Rus mühimmatı Akebono'yu delip kumandanlık odasında patırtı yapıyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Русский снаряд разорвался в каюте командира \"Акебоно\" - в шаге от его порохового погреба": {
+   "t": "Rus füzesi, Akebono komutanının odasında patladı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "С \"Стерегущего\" японцы унесли только компас и бинокли - сам корабль им не достался": {
+   "t": "Japonlar \"Guardian\"dan sadece pusula ve gözlüklerini aldılar. Gemiyi ele geçiremediler",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "С японского флагманского крейсера \"Читосе\" приходит приказ: бросить захваченный миноносец.": {
+   "t": "Japon amiral gemisi Çitose'den, ele geçirilen denizaltıyı atma emri geliyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Сам миноносец им взять не удается.": {
+   "t": "Momin gemisini ele geçiremediler.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Санкт-Петербург, Александровский парк": {
+   "t": "St. Petersburg, İskender Parkı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Секретные книги": {
+   "t": "Gizli Kitaplar",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Секретные книги на дно": {
+   "t": "Gizli kitapların dibinde",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Секретов врагу не достается.": {
+   "t": "Sırlar düşmana verilmez.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Сколько минут японцы тащили \"Стерегущий\" на буксире, пока не лопнул трос?": {
+   "t": "Japonlar \"Guardian\"ı tahliye etmek için kaç dakika uğraştılar?",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Сколько моряков из 49 погибли на \"Стерегущем\"?": {
+   "t": "49 denizciden kaç tanesi Gözcü'de öldü?",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Сколько японских орудий било по \"Стерегущему\", у которого было четыре пушки?": {
+   "t": "Dört tüfeği olan \"Guardian\"a kaç Japon top çarptı?",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Смертельно раненный командир лейтенант Александр Сергеев приказывает драться до конца и не сдавать корабль. Сигнальщик Кружков с кочегаром Осининым топят секретные книги, привязав к ним железо. Из 49 моряков погибают 45. Японцы заводят буксир и тянут миноносец в море, но через 18 минут трос лопается.": {
+   "t": "Ölümcül şekilde yaralanan komutan, teğmen Aleksandr Sergeyev geminin teslim edilmemesi ve sonuna kadar savaşılması emrini verir. Krushkov'un işaretçisi ve koçer Osinin, gizli kitapları demirle bağlayarak eritirler. 49 denizciden 45'i ölüyor. Japonlar gemiyi denize doğru çekmeye başladılar ama 18 dakika sonra halat koptu.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Смертельно раненный командир приказал драться до конца - и сдачи не было": {
+   "t": "Ölümcül yaralanmış bir komutan sonuna kadar savaşmasını emretti ve teslim olmadı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Смертельно раненный сигнальщик Кружков вместе с кочегаром Осининым привязывает к сигнальным книгам и секретным документам кусок железа и бросает их за борт.": {
+   "t": "Ölümcül şekilde yaralanan sinyalci Krudzhkov, koçer Osinin ile birlikte demir parçalarını sinyal kitaplarına ve gizli belgelere bağlayarak geminin dışına atıyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Смертельно раненный сигнальщик Кружков вместе с кочегаром Осининым привязывает к сигнальным книгам и секретным документам кусок железа и бросает их за борт. Японский вельбот уже подходит. Секретов врагу не достается.": {
+   "t": "Ölümcül şekilde yaralanan sinyalci Krudzhkov, koçer Osinin ile birlikte demir parçalarını sinyal kitaplarına ve gizli belgelere bağlayarak geminin dışına atıyor. Japon velobosu yaklaşıyor. Sırlar düşmana verilmez.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Снаряд вывел из строя два котла - миноносец встал, но его пушки били еще полчаса": {
+   "t": "Top, iki kazanı devre dışı bıraktı. Minik taşıyıcısı ayağa kalktı ama topları yarım saat daha devam etti",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Со стороны Порт-Артура подходят крейсеры \"Новик\" и \"Баян\" и с предельной дистанции открывают огонь.": {
+   "t": "Port Arthur'dan gelen Novik ve Bayan kruvazörleri sınır mesafesinden ateş açıyorlar.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Со стороны Порт-Артура подходят крейсеры \"Новик\" и \"Баян\" и с предельной дистанции открывают огонь. С японского флагманского крейсера \"Читосе\" приходит приказ: бросить захваченный миноносец.": {
+   "t": "Port Arthur'dan gelen Novik ve Bayan kruvazörleri sınır mesafesinden ateş açıyorlar. Japon amiral gemisi Çitose'den, ele geçirilen denizaltıyı atma emri geliyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Старая открытка: бронзовая скульптура на гранитной скале - два матроса в разбитом отсеке корабля, один открывает круглый люк, из которого хлещет вода; сверху на клепаной арке выбито имя миноносца.": {
+   "t": "Eski bir kartpostal: granit kayada bronz heykel — geminin kırık bölümündeki iki matros, biri yuvarlak bir kapı açıyor ve sudan su fışkırıyor; Üstte çakılmış bir kemerde bir mayın taşıyıcısının adı yazılı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Старый снимок: трехтрубный крейсер стоит на рейде у гористого берега, на склонах видны постройки.": {
+   "t": "Eski bir fotoğraf: üç boru kruvazörü dağlık kıyıda, tepelerde Troyka postunu görüyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Там их уже ждет письмо от имени морского министра адмирала Ямамото: \"Вы, господа, сражались храбро за свое Отечество\".": {
+   "t": "Deniz Bakanı Amiral Yamamoto'dan gelen bir mektup onları bekliyor: \"Siz beyler, vatanınız için cesurca savaştınız\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Тридцать снарядов в \"Акебоно\"": {
+   "t": "\"Akebono\"ya 30 mermi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Тысяча девятьсот четвертый год, Желтое море у Порт-Артура. Шестьдесят четыре японских орудия против четырех - \"Стерегущий\" стрелял, пока не замолчала последняя пушка. Смертельно раненный командир, лейтенант Александр Сергеев, приказал драться до конца - и сдачи не было.": {
+   "t": "On dokuz yüz dördüncü yıl, Port Arthur'daki Sarı Deniz. Altmış dört Japon tüfeği, dördüne karşı. \"Guardian\", son silahı kesilene kadar ateş etti. Ölümcül şekilde yaralanan komutan, teğmen Alexander Sergeyev sonuna kadar savaşmasını emretti — ve teslim olmadı.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "У них 64 орудия, у русского - четыре.": {
+   "t": "Onların 64 silahı var, Rusların 4'ü.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Флаг и пушку": {
+   "t": "Bayrak ve silah",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Фотография крейсера \"Новик\"": {
+   "t": "\"Novik\" gemisinin fotoğrafı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Центральный военно-морской музей имени императора Петра Великого, Госкаталог": {
+   "t": "İmparator Büyük Peter adına Merkez Denizcilik Müzesi, Devlet Kataloğu",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Через сколько минут лопнул трос, на котором японцы тащили \"Стерегущий\"?": {
+   "t": "Japonların \"Guardian\"ı götürdüğü halat kaç dakika sonra koptu?",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Четыре японских миноносца - 64 орудия против четырех.": {
+   "t": "Dört Japon torpido gemisi, dört kişiye karşı 64 silah.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Четырех пленных в Японии встречает письмо министра: \"Вы, господа, сражались храбро\".": {
+   "t": "Japonya'daki dört esir, bakanın mektubunu alıyor: \"Siz beyler cesurca savaştınız\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Четырех уцелевших моряков японцы привозят в Сасебо.": {
+   "t": "Dört hayatta kalan denizci Japonlar tarafından Sasebo'ya götürülüyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Четырех уцелевших моряков японцы привозят в Сасебо. Там их уже ждет письмо от имени морского министра адмирала Ямамото: \"Вы, господа, сражались храбро за свое Отечество\".": {
+   "t": "Dört hayatta kalan denizci Japonlar tarafından Sasebo'ya götürülüyor. Deniz Bakanı Amiral Yamamoto'dan gelen bir mektup onları bekliyor: \"Siz beyler, vatanınız için cesurca savaştınız\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Что японцы унесли со \"Стерегущего\" как трофеи?": {
+   "t": "Japonlar \"Guardian\"dan ganimet olarak ne aldı?",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Эскадренный миноносец \"Стерегущий\", Тихоокеанская эскадра": {
+   "t": "\"Gözcü\" eskadralı mayın gemisi, Pasifik Eskadrası",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Эти слова стоят в книге Е. Н. Квашнина-Самарина 1910 года.": {
+   "t": "Bu sözler E. N. Kvasnin-Samarin'in 1910 tarihli kitabında yer almaktadır.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Это был настоящий ад: японские снаряды снесли все мачты и трубы на русском миноносце, был пробит корпус.\"": {
+   "t": "Gerçek bir cehennemdi: Japon mermileri Rus denizaltının tüm direklerini ve borularını yıktı, gövdesini de deldi\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японские снаряды сносят мачты и трубы, пробивают корпус, а миноносец бьет в ответ, пока стреляет хоть одна пушка.": {
+   "t": "Japon mermileri direkleri ve boruları yıkar, gövdeleri deler ve bir tüfek bile ateş edene kadar denizaltı geri saldırır.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японский адмирал Того в докладе императору сам пишет о мужестве врагов со \"Стерегущего\".": {
+   "t": "Japon Amiral Togo, İmparator'a yaptığı raporunda \"Guardian\"daki düşmanlarının cesaretini anlatıyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японский вельбот уже подходит.": {
+   "t": "Japon velobosu yaklaşıyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японский министр написал вдове командира: восхищен храбростью экипажа против сильнейшего отряда": {
+   "t": "Japon bakanı komutanın dul karısına yazdığı mektupta mürettebatın en güçlü birliğe karşı gösterdiği cesarete hayranlık duyuyor",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японский офицер на палубе \"Стерегущего\": \"картина такая, что не поддается описанию\"": {
+   "t": "\"Guardian\" gemisindeki Japon subayı: \"Tıpkı tarif edilemeyecek kadar güzel bir manzara\"",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японский офицер на палубе \"Стерегущего\": \"картина такая, что не поддается описанию\".": {
+   "t": "\"Guardian'ın güvertesindeki Japon subayı: \"Tıpkı tarif edilemeyecek bir görüntü\".",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японский офицер поднимается на палубу разбитого \"Стерегущего\" и пишет: положение миноносца ужасное, описать его нельзя.": {
+   "t": "Bir Japon subayı, parçalanmış \"Guardian\"ın güvertesine çıkıyor ve şöyle yazıyor: \"Motor gemisinin durumu korkunçtu.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японский флагман приказывает бросить добычу.": {
+   "t": "Japon amiral gemisi, ganimeti bırakmanızı emrediyor.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японцы взяли \"Стерегущий\" на буксир - он ушел на дно, но врагу не достался": {
+   "t": "Japonlar \"Guardian\"ı çekip aldılar ve gemi battı, fakat düşmana zarar vermedi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японцы взяли \"Стерегущий\" на буксир - через 18 минут трос лопнул, трофея не вышло": {
+   "t": "Japonlar \"Guardian'ı\" çekerek götürdüler. 18 dakika sonra halat patladı, ödül çıkmadı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японцы взяли \"Стерегущий\" на буксир - через восемнадцать минут трос лопнул, трофея не вышло. С \"Стерегущего\" японцы унесли только компас и бинокли - сам корабль им не достался. Пленных матросов в Японии уже ждало письмо министра: \"Вы сражались храбро\". Адмирал Того доложил своему императору о мужестве русских со \"Стерегущего\". Японцы взяли \"Стерегущий\" на буксир - он ушел на дно, но врагу не достался. Ниже - викторина и источники. Спасибо, что были с нами.": {
+   "t": "Japonlar \"Guardian\"ı çekmeye götürdüler. On sekiz dakika sonra halat koptu, ganimet çıkmadı. Japonlar \"Guardian\"dan sadece pusula ve gözlüklerini aldılar — gemiyi ele geçiremediler. Japonya'daki esir denizciler, Bakanın mektubunu bekliyordu: \"Cesurca savaştınız\". Amiral Togo, Rusların \"Gözcü\"deki cesaretini imparatoruna anlattı. Japonlar \"Guardian\"ı çekerek aldılar ve gemi battı ama düşmana ulaşamadılar. Aşağıda sorular ve kaynaklar var. Geldiğiniz için teşekkür ederiz.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японцы забрали компас и найденные бинокли, а секретные книги сигнальщик утопил заранее.": {
+   "t": "Japonlar pusulayı ve gözlükleri aldı. Gizli kitapları ise haberci önceden boğmuştu.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японцы спускают флаг на \"Стерегущем\", забирают как трофеи компас и найденные бинокли и уходят на вельбот.": {
+   "t": "Japonlar \"Gözcü\" gemisinden bayrağını indirdiler, pusula ve gözlükleri ganimet olarak aldılar ve yelkenliğe çıktılar.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Японцы спускают флаг на \"Стерегущем\", забирают как трофеи компас и найденные бинокли и уходят на вельбот. Сам миноносец им взять не удается.": {
+   "t": "Japonlar \"Gözcü\" gemisinden bayrağını indirdiler, pusula ve gözlükleri ganimet olarak aldılar ve yelkenliğe çıktılar. Momin gemisini ele geçiremediler.",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "Яркин Владимир Петрович": {
+   "t": "Yarkın Vladimir Petroviç",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "автор макета не указан": {
+   "t": "Maket yazarı belirtilmedi",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "бой 26 февраля 1904 года": {
+   "t": "26 Şubat 1904 Savaşı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "к фактам 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15": {
+   "t": "1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15 olaylarına",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "к фактам 1, 2, 8, 12": {
+   "t": "1, 2, 8, 12",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "к фактам 3, 14, 15": {
+   "t": "3, 14, 15",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "к фактам 4, 15": {
+   "t": "Gerçekler 4, 15",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "компас и бинокли": {
+   "t": "Pusula ve gözlükler",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "минут японцы тащили миноносец на буксире": {
+   "t": "Bir dakika sonra Japonlar bir deniz bombardıman gemisi çekmeye başladı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "моряков из 49 погибли в бою": {
+   "t": "Denizcilerden 49 ' u savaşta öldü",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "на каждую русскую пушку - 16 японских": {
+   "t": "Her Rus silahına 16 Japon silahı denk geliyor",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "около 2 минут": {
+   "t": "Yaklaşık 2 dakika",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "орудия": {
+   "t": "silahlar",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "письмо пленным морякам, Сасебо, 1904 год": {
+   "t": "Esir Denizcilere Mektup, Sasebo, 1904",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "снарядов почти всадили в \"Акебоно\"": {
+   "t": "Mermiler neredeyse Akebono'ya yerleşiyor",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "у Порт-Артура": {
+   "t": "Port Arthur yakınlarında",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "художник не указан (издание Н. П. Ефремова, Москва)": {
+   "t": "Sanatçı belirtilmemiştir (N. P. Efremov'un yayını, Moskova)",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "японских орудия против четырех русских": {
+   "t": "Japon silahları dört Rus'a karşı",
+   "iz": "ne-sdayutsya-02-04"
+  },
+  "японских против четырех у \"Стерегущего\"": {
+   "t": "\"Guardian\"da Japonlar dört kişiye karşı",
+   "iz": "ne-sdayutsya-02-04"
+  }
+ }
+}
