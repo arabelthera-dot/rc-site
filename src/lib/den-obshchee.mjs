@@ -231,8 +231,11 @@ export function zamokObshchiy(d, ctx, { dolgKadrov = {}, dolgVTekste = {}, portr
   if (vTekste.size < porogT) iss(ctx, ['fakty'], 'ЗАМОК кадров: ни одного кадра в тексте (kadr у факта, <img> в razdely или dop)');
   else if (dolgT !== undefined && vTekste.size >= 1)
     console.log(`::warning::${d.muzei}/${d.key}: кадр в тексте есть — снять из долга «в тексте» (src/data/kadry-dolg.json)`);
+  // Р1191: скрытый день (skryt_do_da, src/lib/vyhod.mjs) не показан Сергею — гид и ролик ему нельзя (п. 174 standart-dnya,
+  // Р1032), они придут своей заявкой после «да» (Р776). Замок гида и ролика у такого дня молчит; на живом сайте — «День готовится».
+  const bezMediaDoDa = d.skryt_do_da === true && !d.pokazan_sergeyu;
   // ЗАМОК аудиогида (r602): поле есть; файл в public — mp3 не короче AUDIO_MIN_SEK.
-  if (!d.audioguide) iss(ctx, ['audioguide'], 'на адресе den нужен аудиогид (audioguide)');
+  if (!d.audioguide) { if (!bezMediaDoDa) iss(ctx, ['audioguide'], 'на адресе den нужен аудиогид (audioguide)'); }
   else {
     // Нет файла — не ошибка: блок снимает bezMedia, гид придёт своей заявкой (Р776). Файл есть — должен быть mp3 ≥30 с.
     const f = failPublic(d.muzei, d.audioguide.audioSrc);
@@ -243,7 +246,7 @@ export function zamokObshchiy(d, ctx, { dolgKadrov = {}, dolgVTekste = {}, portr
     }
   }
   // ЗАМОК ролика (r602): на живом адресе ролик обязателен.
-  if (!d.video) iss(ctx, ['video'], 'на адресе den нужен ролик (video)');
+  if (!d.video && !bezMediaDoDa) iss(ctx, ['video'], 'на адресе den нужен ролик (video)');
   // ЗАМОК источников (Р550): у каждого пункта sources есть ссылка — href или <a href="http…"> в html. Долг — снимок
   // src/data/dyry-dolg.json на 05.11.2026: пунктов без ссылки не больше, чем в долге; стало меньше — снять строку.
   const bez = d.sources.filter((s) => !istochnikSoSsylkoy(s)), dolgI = DOLG_DYR['istochnik-bez-ssylki']?.[d.muzei]?.[d.key] ?? 0;

@@ -201,6 +201,12 @@ export const polyaDnya = (slovar) => ({
   // коды ISO 3166-1 alpha-2, только по источникам самой записи; RU не пишется (она в каждом дне). Предлагает scripts/strany.mjs.
   strany: z.array(z.string().regex(/^[A-Z]{2}$/, 'strany — коды ISO 3166-1 alpha-2 (две заглавные латинские)')
     .refine((k) => k !== 'RU', 'strany: RU не пишется — Россия в каждом дне')).min(1).optional(),
+  // Р1191 (п.100): содержание образцовой страницы — «за две минуты», связь с сегодняшним днём, документ эпохи и метки
+  // урока. Необязательные (заморозка Р783): нет поля — нет блока; вёрстка блоков — отдельной заявкой.
+  dve_minuty: str.optional(),
+  svyaz_segodnya: str.optional(),
+  dokument: z.object({ tekst: str, kto: str, kogda: str, istochnik_url: z.string().url() }).strict().optional(),
+  metki_uroka: z.array(str).min(1).optional(),
   ...polyaR733,
   slovar: z.array(z.string().regex(/^(lyudi|mesto|narod|tema):[a-z0-9-]+$/, 'slovar — «tip:id», tip: lyudi|mesto|narod|tema')
     .superRefine((id, ctx) => { if (!(id in slovar)) ctx.addIssue({ code: 'custom', message: `slovar: «${id}» нет в src/data/slovar/` }); })).optional(),
