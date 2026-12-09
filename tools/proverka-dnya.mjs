@@ -19,9 +19,11 @@ if (!muzei || !/^\d\d-\d\d$/.test(key ?? '')) {
 }
 const oshibki = [];
 const ok = (s) => console.log(`✓ ${s}`);
-// Р878 ч.2 («три строки до сборки»): тема и главный кадр обязательны только у музеев нового эталона. Старые
+// Р878 ч.2 («три строки до сборки»): тема и главный кадр обязательны только у музеев нового эталона — поле
+// novyy_etalon в src/data/museums.json (Р1179 — новый музей включается строкой каталога, не правкой кода). Старые
 // принятые страницы (изобретения, «Не сдаются») не меняются — полей у них нет, замок их не трогает.
-const MUZEI_NOVOGO_ETALONA = new Set(['iskusstvo']);
+const MUZEI_NOVOGO_ETALONA = new Set(JSON.parse(fs.readFileSync('src/data/museums.json', 'utf8')).museums
+  .filter((m) => m.novyy_etalon).map((m) => m.slug));
 
 // Карточка шаблона дня — есть не у каждого дня.
 const kartochka = path.join('src/content/dni-shablon', muzei, `${key}.yaml`);
