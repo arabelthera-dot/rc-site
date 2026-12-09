@@ -1,4 +1,5 @@
 ---
+import { obrazecOn, vremyaChteniya, pohozhieDni, dlyaUroka, zagadkaHtml, svyazHtml, dokumentHtml, pohozhieHtml, urokHtml, sohranitHtml, zalHtml, OBRAZEC_CSS, PERENOS_JS, OBRAZEC_JS } from '../lib/obrazec-r1191.mjs';
 // Общий шаблон дня (Р1179, Р1162 разд.3 п.5): им рисуется день любого музея из карточки src/content/dni-shablon/<музей>/ММ-ДД.yaml,
 // у которого нет своего layout (изобретения и «Не сдаются» — свои, Р1042). Музейное (картина, художник, игра, пазл, раскраска)
 // включается по полям карточки, а не по имени музея. Первым им идёт Музей искусств.
@@ -90,6 +91,11 @@ const rolik = rolikRyadom(d.video, d.muzei);
 const muzeyName = (lang.code !== 'ru' && stroka(lang.code, `muzeyImya-${d.muzei}`)) || museum.title_ru;
 const DEVIZ = (lang.code !== 'ru' && stroka(lang.code, `muzeyDeviz-${d.muzei}`)) || museum.slogan_ru || museum.promise_ru;
 const ru = lang.code === poUmolchaniyu;
+// Р1191: образец страницы (только kalendar-pobed/01-01 по nastroyki.obrazecR1191); у остальных дней obr = false и разметка прежняя.
+const obr = obrazecOn(d, ru);
+const obrMin = obr ? vremyaChteniya(d) : null;
+const obrPohozhie = obr ? pohozhieDni(d, 4) : [];
+const obrUrok = obr ? dlyaUroka(d) : [];
 // Р1021: на переводной странице календарь ведёт на тот же язык, если день на него переведён; иначе — на русскую.
 const naYazyke = (k, href) => ru || !estPerevod(d.muzei, k, lang.code) ? href
   : putNaYazyke(razobratPut(href, import.meta.env.BASE_URL).rest, lang.code, import.meta.env.BASE_URL);
@@ -229,7 +235,7 @@ const POZZHE_JS = `(function(){var D=document,ochered=[],idyot=0;function dalshe
 const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(Z.t)for(var k in Z.t)OpenSeadragon.setString('Tooltips.'+k,Z.t[k]);var v=OpenSeadragon({id:"viewer",prefixUrl:Z.prefix,tileSources:{type:"image",url:Z.src},showNavigationControl:true,navigationControlAnchor:OpenSeadragon.ControlAnchor.BOTTOM_RIGHT,gestureSettingsTouch:{pinchToZoom:true,flickEnabled:true},maxZoomPixelRatio:2.2,visibilityRatio:1,minZoomLevel:.8,animationTime:1.1,springStiffness:7});window.RC_ZV=v;var fs=document.getElementById('zfs');if(fs){fs.hidden=false;fs.addEventListener('click',function(){v.setFullScreen(true);});}function show(s){var c=document.getElementById('zcard');document.getElementById('zct').textContent='✦ '+s.t;document.getElementById('zcx').textContent=s.d;c.style.display='block';var h=document.getElementById('zhint');if(h)h.style.opacity='0';v.viewport.panTo(new OpenSeadragon.Point(s.x,s.y*AR),false);if(v.viewport.getZoom()<2.2)v.viewport.zoomTo(2.6);}function mesto(s){var m=Math.min(.5,26/Math.max(1,v.viewport.getContainerSize().x*v.viewport.getHomeZoom()));return new OpenSeadragon.Point(Math.min(Math.max(s.x,m),1-m),Math.min(Math.max(s.y*AR,m),AR-m));}var tochki=[];v.addHandler('open',function(){Z.sparks.forEach(function(s,i){var el=document.createElement('div');el.className='spark';el.textContent=i+1;new OpenSeadragon.MouseTracker({element:el,clickHandler:function(){show(s);}}).setTracking(true);v.addOverlay({element:el,location:mesto(s)});tochki.push([el,s]);});});v.addHandler('resize',function(){tochki.forEach(function(t){v.updateOverlay(t[0],mesto(t[1]));});});var x=document.querySelector('#zcard .x');if(x)x.addEventListener('click',function(){document.getElementById('zcard').style.display='none';});v.addHandler('canvas-press',function(){document.getElementById('zcard').style.display='none';});setTimeout(function(){var h=document.getElementById('zhint');if(h)h.style.opacity='0';},6000);})();`;
 ---
 <!DOCTYPE html>
-<html lang={lang.code} dir={lang.dir} data-museum={d.muzei} data-shablon="den-iskusstvo" data-lupa-vse data-rc-lichnyy={sled ? '' : undefined}>
+<html lang={lang.code} dir={lang.dir} data-museum={d.muzei} data-shablon="den-iskusstvo" data-obrazec={obr ? 'r1191' : undefined} data-lupa-vse data-rc-lichnyy={sled ? '' : undefined}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -258,6 +264,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {mehAkt.map((m) => <link rel="stylesheet" href={`${K}assets/${m.css}`}>)}
 {rsk && <link rel="stylesheet" href={K + 'assets/iskusstvo-raskraska.css'}>}
 {poza && <link rel="stylesheet" href={K + 'assets/iskusstvo-poza.css'}>}
+{obr && <Fragment set:html={`<style>${OBRAZEC_CSS}</style>`} />}
 </head>
 <body>
 
@@ -336,6 +343,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   {dm2.put.length > 1 && (<nav class="dm-put" aria-label={s('iskDm2Put')}><span class="dm-put-z">{s('iskDm2Put')}</span><ol>{dm2.put.map((sh) => <li><a href={sh.href}><b>{sh.t}</b> <span>{sh.p}</span></a></li>)}</ol></nav>)}
   <p class="dm-chas"><button class="btn gold" id="readBtn" type="button">{s('denChitat')}</button>{d.audioguide && <button class="btn ghost" id="listenBtn" type="button">{s('denSlushat')}</button>}{kolVid && <a class="btn ghost moya-kol" href="#vzhivuyu">{s('diMoyaKollekciya')}</a>}{dm2.blok && <a class="btn ghost" href={`#${dm2.blok}`}>{s('iskDm2Fakty')}</a>}</p>
 </div></section>)}
+{obr && <Fragment set:html={`<div id="obr-put"></div>${zagadkaHtml(d)}${zalHtml()}`} />}
 {d.zum && (<section class="block" id="zoom">
   <div class="wrap">
     <div class="kicker">{pd('zum.kicker')}</div>
@@ -377,12 +385,12 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 <section class="block" id="story">
   <div class="wrap">
     <div class="kicker">{d.story.kicker}</div>
-    <h2>{d.story.h2}</h2>
+    <h2>{d.story.h2}</h2>{obrMin?.story && <p class="obr-min">{obrMin.story} мин чтения</p>}
     {d.story.intro && <p style="color:var(--muted);max-width:62ch"><Fragment set:html={d.story.intro} /></p>}
     {d.story.udary && <Fragment set:html={nePerevodit(udaryHtml(d.story.udary, lang.code), d.ne_perevodit)} />}
     {d.story.abzacy && <Fragment set:html={d.story.abzacy.map((a) => (/^\s*</.test(a) ? a : `<p>${a}</p>`)).join('\n    ')} />}
   </div>
-</section>{st && (<section class="block" id="stavka-sverka" hidden><div class="wrap">
+</section>{obr && <Fragment set:html={svyazHtml(d) + dokumentHtml(d) + sohranitHtml(d)} />}{st && (<section class="block" id="stavka-sverka" hidden><div class="wrap">
   <div class="kicker">{s('iskSverkaKicker')}</div>
   <p>{s('iskVashaStavka')} <b id="stavka-moya"></b></p>
   <button class="btn gold" id="stavka-proverit" type="button">{s('iskProveritStavku')}</button>
@@ -420,6 +428,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 </section>)}<Fragment set:html={posle('video')} />
 
 {d.audioguide && <section class="block" id="audioguide"></section>}<Fragment set:html={posle('audioguide')} />
+{obr && <script is:inline set:html={PERENOS_JS}></script>}
 
 {/* Блоки razdely с posle: kadry — один раз, в той ветке (с игрой ik или без), что выводит кадры; без условия шли дважды (r1136, 01-01). */}
 {ik && d.figures.length > 0 && (<section class="block" id="kadry"><div class="wrap">{d.figures.map((f) => <figure class={f.klass ? `fig ${f.klass}` : 'fig'}><img src={f.src} width={f.width} height={f.height} loading="lazy" decoding="async" alt={f.alt} data-source={f.data_source} data-license={f.license} aria-describedby={f.opisanie_dlinnoe ? opisanieId(f.src) : undefined}><figcaption><Fragment set:html={podpisHtml(f)} /></figcaption>{f.opisanie_dlinnoe && <Fragment set:html={opisanieHtml(f, lang.code)} />}</figure>)}</div></section>)}{ik && <Fragment set:html={posle('kadry')} />}
@@ -576,6 +585,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
     <p style="color:var(--muted)">{s('diObshcheeDostoyanie')} <span id="skachat-podpis">{snimok.podpis}</span></p>
   </div>)}
 </div></section>)}
+{obr && <Fragment set:html={urokHtml(d, obrUrok)} />}
 {uch && (<section class="block" id="uchitelyu"><div class="wrap">
   <div class="kicker">{s('diUchKicker')}</div>
   <h2>{s('diUchH2')} {d.lead.h1}</h2>
@@ -600,6 +610,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   </div>
 </section><Fragment set:html={posle('sources')} />
 
+{obr && <Fragment set:html={pohozhieHtml(d, obrPohozhie)} />}
 {estSvyazi && (<section class="block" id="svyazi"><div class="wrap">
   <div class="kicker">{s('diSvyaziKicker')}</div>
   <h2>{s('diSvyaziH2')}</h2>
@@ -705,5 +716,6 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 {sled && (d.zum ?? d.oblozhka) && <script type="application/json" id="rc-kartina-dnya" is:inline set:html={kartinaDannye(d, lang.code)}></script>}
 {sled && <script is:inline src={K + 'assets/rc-lichnyy-sled.js'}></script>}
 <script is:inline set:html={POZZHE_JS}></script>
+{obr && <script is:inline set:html={OBRAZEC_JS}></script>}
 </body>
 </html>

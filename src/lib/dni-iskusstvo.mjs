@@ -42,7 +42,15 @@ const polyaDnya = z.object({
   // M-130 «Собери пазл картины»: холст зума режется на setka×setka; собрал — открывается деталь (t/d)
   pazl: z.object({ setka: z.number().int().min(3).max(5).default(3), kicker: str.optional(), h2: str, lead: str.optional(), t: str, d: str }).optional(),
   // M-30 «Ставка до ответа»: вопрос — до рассказа, сверка — после него
-  stavka: z.object({ vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: str }).optional(),
+  // Р1191 п.19: вторая запись — otvet (номер или текст верного варианта), razbor необязателен; к странице — тот же verno
+  stavka: z.union([z.object({ vopros: str, varianty: z.array(str).min(2).max(4), verno: z.number().int().min(0), razbor: str }),
+    z.object({ vopros: str, varianty: z.array(str).min(2).max(4), otvet: z.union([z.number().int().min(0), str]), razbor: str.default('') }).strict()
+      .transform(({ otvet, ...st }) => ({ ...st, verno: typeof otvet === 'number' ? otvet : st.varianty.indexOf(otvet) }))]).optional(),
+  // Р1191 (образец kalendar-pobed 01-01, src/lib/obrazec-r1191.mjs): пустое поле — нет блока
+  svyaz_segodnya: str.optional(), // п.21 связь с сегодняшним днём, 1–2 строки
+  dokument: z.object({ tekst: str, kto: str, kogda: str, istochnik_url: z.string().url() }).optional(), // п.22 голос или документ эпохи
+  dve_minuty: z.array(str).min(1).max(5).optional(), // п.19 «Две минуты» своими строками; нет — собирает машина
+  metki_uroka: z.array(str).min(1).optional(), // п.26 метки подборки «Для урока»
   // M-134 «Расставь по порядку» (Р889 ярус 2): события жизни художника/картины в верном порядке (порядок в yaml — верный),
   // на странице перемешаны; kogda открывается после сборки. Факты — только из утверждённых текстов дня.
   poryadok: z.object({ kicker: str.optional(), h2: str, lead: str.optional(), punkty: z.array(z.object({ kogda: str, t: str })).min(3).max(8), itog: str.optional() }).optional(),
@@ -84,7 +92,7 @@ const zamokKartin = (d, ctx) => {
 
 const zamokDnya = (d, ctx) => {
   zamokObshchiy(d, ctx, {});
-  if (d.stavka && d.stavka.verno >= d.stavka.varianty.length) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
+  if (d.stavka && (d.stavka.verno < 0 || d.stavka.verno >= d.stavka.varianty.length)) ctx.addIssue({ code: 'custom', path: ['stavka', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && d.sravnenie.verno >= d.sravnenie.varianty.length) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'verno'], message: 'номер верного варианта вне списка' });
   if (d.sravnenie && !fs.existsSync(`public${d.sravnenie.zapad.src}`)) ctx.addIssue({ code: 'custom', path: ['sravnenie', 'zapad', 'src'], message: `нет файла public${d.sravnenie.zapad.src}` });
   if (d.sravnenie && !d.zum && !d.oblozhka) ctx.addIssue({ code: 'custom', path: ['sravnenie'], message: 'нет русского полотна — нужен zum или oblozhka' });
