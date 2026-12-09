@@ -23,7 +23,7 @@ const YAZYKI = Object.fromEntries(yazyki404().map((code) => {
   return [code, { d: yazyk(code).dir, t: s['str.title'], h: s['str.h1'], p: s['str.tekst'], g: s['str.glavnaya'] }];
 }));
 // Б8 (Р84, 21.10): 404 — не тупик: поиск и все музеи (названия дословно title_ru).
-const museums = (await getCollection('museums')).map((m) => m.data).sort((a, b) => a.number - b.number);
+const museums = (await getCollection('museums')).map((m) => m.data).filter((m) => !m.merged_into).sort((a, b) => a.number - b.number);
 ---
 <Base title="Страница не найдена · Русская цивилизация" description="Такой страницы нет." noindex bezAdresa crumbs={[{ label: 'Страница не найдена' }]}>
   <script is:inline slot="head" define:vars={{ RABOCHEE, PREFIXES, base }}>
