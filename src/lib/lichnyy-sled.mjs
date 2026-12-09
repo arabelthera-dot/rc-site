@@ -14,7 +14,7 @@
 const VKLYUCHENO = true;
 export const lichnyySledOn = (env = process.env) => VKLYUCHENO || env.PUBLIC_LICHNYY_SLED === '1';
 
-import { stroka } from './yazyki.mjs';
+import { stroka, klyuchiStrok, poUmolchaniyu } from './yazyki.mjs';
 
 const MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -106,11 +106,15 @@ export function oboiHtml(d, code = 'ru') {
 </section>`;
 }
 
+// Подписи скрипта public/assets/rc-lichnyy-sled.js (r1159-p35): строки lsj* словаря, ключ без приставки — lsjVidelNet → videlNet.
+export const strokiLichnyySleda = (code) => Object.fromEntries(klyuchiStrok('lsj').map((k) => [k[3].toLowerCase() + k.slice(4), stroka(code, k)]));
+
 // Данные для скрипта: холст (зум, иначе обложка), что за картина, где висит, точки для кадров, дата словами.
+// Страница не на русском получает подписи на своём языке (s) и код для форм числа (yazyk); русская — как прежде, без них.
 export function kartinaDannye(d, code = 'ru') {
   const h = d.zum ?? d.oblozhka;
   const t = (d.zum?.sparks ?? []).map((s) => [s.x, s.y]);
   return JSON.stringify({ klyuch: `${d.muzei}/${d.key}`, den: code === 'ru' ? `${parseInt(d.key.slice(3))} ${MES[parseInt(d.key.slice(0, 2)) - 1]}`
       : new Intl.DateTimeFormat(code, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(2001, parseInt(d.key.slice(0, 2)) - 1, parseInt(d.key.slice(3)))),
-    src: h.src, w: h.width, h: h.height, chto: chtoKartina(d.oblozhka), muzej: mestaPodlinnika(d)[0]?.muzej ?? '', tochki: t }).replace(/</g, '\\u003c');
+    src: h.src, w: h.width, h: h.height, chto: chtoKartina(d.oblozhka), muzej: mestaPodlinnika(d)[0]?.muzej ?? '', tochki: t, ...(code === poUmolchaniyu ? {} : { yazyk: code, s: strokiLichnyySleda(code) }) }).replace(/</g, '\\u003c');
 }

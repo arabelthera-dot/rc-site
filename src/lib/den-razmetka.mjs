@@ -3,7 +3,7 @@
 // JS-строка в одинарных кавычках — как в старых страницах: конвейер (src/lib/sosedi-polnye.mjs) ищет
 // prev/next в window.MUSEUM_CHROME именно в таком виде и переписывает на ближайшие полные страницы.
 import { POMETKI } from './den-obshchee.mjs';
-import { stroka, klyuchiStrok } from './yazyki.mjs';
+import { stroka, klyuchiStrok, poUmolchaniyu } from './yazyki.mjs';
 import { vydayotStavku } from './dve-minuty.mjs';
 
 export const q = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/</g, '\\u003c')}'`;
@@ -73,7 +73,7 @@ export const zvaniyaDnya = (ranks, code = 'ru') => {
 // Строка счёта до первого ответа — та же, что пишет museum-score.js render(), а не result.zvanie карточки («0 / 50»).
 export const schetNol = (d, code = 'ru') => { const r = zvaniyaDnya(d.score.ranks, code); return `0 / 100 · ${stroka(code, 'zvanie')} ${(r.find((x) => 0 >= x[0]) ?? r[r.length - 1])[1]}`; };
 // Ключи без кавычек — как в старых страницах: проверка счёта (scripts/staroe-pravilo.py) ищет реестр «awards:{…}».
-export const scoreJs = (d, code = 'ru') => `window.MUSEUM_SCORE = ${json({ ...d.score, awards: ballyDnya(d), ranks: zvaniyaDnya(d.score.ranks, code) }).replace(/"(\w+)":/g, '$1:')};`;
+export const scoreJs = (d, code = 'ru') => `window.MUSEUM_SCORE = ${json({ ...d.score, awards: ballyDnya(d), ranks: zvaniyaDnya(d.score.ranks, code), ...(code === poUmolchaniyu ? {} : { zvanie: stroka(code, 'zvanie') }) }).replace(/"(\w+)":/g, '$1:')};`;
 // Викторина дня: вопросы — из карточки, вёрстка ответов — общая (была в одном inline-скрипте с игрой).
 // Событие rc-igra (Р286 п.3, Р289 п.1): первый ответ — «nachal», последний — исход (верно не меньше половины —
 // «vyigral»). Его ловят rc-privychka.js (кнопка «Поделиться итогом» под викториной) и выключенный счёт rc-igra-schet.js.

@@ -1,0 +1,74 @@
+# Профиль процессора сборки (п.89, Р1129, 09.12.2026): найти, чья общая синхронная работа держит первые страницы Astro
+# 1–2 мин и ещё ~2 мин тишины до них (прогон 48258021595). Только по кнопке (workflow_dispatch) и на заявке, которая
+# меняет этот файл или сводку, — выкладку, deploy.yml и обязательные проверки не трогает. Та же сборка, что в deploy.yml
+# (node 22, npm install, npm run build, кэш сборки — только чтение), с NODE_OPTIONS=--cpu-prof; сводка — в журнале шага
+# и в итоге прогона, сам профиль — артефактом (открывается в Chrome DevTools → Performance). Как в мире —
+# https://nodejs.org/en/learn/getting-started/profiling (--cpu-prof). Откат — удалить этот файл и scripts/profil-sborki.mjs.
+name: profil-sborki
+on:
+  workflow_dispatch:
+    inputs:
+      potoki:
+        description: 'RC_ASTRO_POTOKI на время замера (пусто — как у выкладки)'
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - .github/workflows/profil-sborki.yml
+      - scripts/profil-sborki.mjs
+permissions:
+  contents: read
+concurrency:
+  group: profil-sborki-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  profil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      RC_POISK: ${{ vars.RC_POISK }}
+      PUBLIC_PODDERZHKA: ${{ vars.PUBLIC_PODDERZHKA }}
+      PUBLIC_CSP: ${{ vars.PUBLIC_CSP }}
+      PUBLIC_POCHTA: ${{ vars.PUBLIC_POCHTA }}
+      PUBLIC_POCHTA_FORMA: ${{ vars.PUBLIC_POCHTA_FORMA }}
+      PUBLIC_POCHTA_SPISOK: ${{ vars.PUBLIC_POCHTA_SPISOK }}
+      RC_PO_DATE: ${{ vars.RC_PO_DATE }}
+      RC_ASTRO_POTOKI: ${{ inputs.potoki || vars.RC_ASTRO_POTOKI }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      # Кэш — тот же ключ, что у deploy.yml, но только восстановление: замер не пишет в общий кэш.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            node_modules/.astro
+            node_modules/.cache/rc-og-den
+            node_modules/.cache/rc-kartinki
+            node_modules/.cache/rc-dz
+            node_modules/.cache/rc-tls
+          key: rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'public/**') }}
+          restore-keys: |
+            rc-sborka-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      # Отсчёт раз в 10 мс: на 10 мин сборки ~60 тыс. отсчётов, профиль читается одним JSON.parse.
+      - name: сборка с профилем
+        env:
+          NODE_OPTIONS: --cpu-prof --cpu-prof-dir=${{ runner.temp }}/profil --cpu-prof-interval=10000
+        run: npm run build
+      - name: сводка профиля
+        if: always()
+        run: |
+          { echo "\`\`\`"; node scripts/profil-sborki.mjs "${{ runner.temp }}/profil" 40; echo "\`\`\`"; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: profil-sborki
+          path: ${{ runner.temp }}/profil/
+          retention-days: 7

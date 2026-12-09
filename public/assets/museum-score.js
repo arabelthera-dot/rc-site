@@ -27,6 +27,8 @@
  */
 (function () {
   var cfg = window.MUSEUM_SCORE || {};
+  // Подпись «звание:» — со страницы (cfg.zvanie, src/lib/den-razmetka.mjs scoreJs), на русской её нет (r1159-p35).
+  var zvanie = cfg.zvanie || 'звание:';
 
   // Достижимое число очков. 11.09.2026: поле max писалось рукой и на проверенных страницах
   // января оказывалось суммой ОДНИХ ЛИШЬ литеральных наград — награды из циклов
@@ -117,7 +119,7 @@
     if (bar) bar.style.width = v + '%';
 
     var txt = document.getElementById('dayTxt');
-    if (txt) txt.textContent = v + ' / 100 · звание: ' + rank(v);
+    if (txt) txt.textContent = v + ' / 100 · ' + zvanie + ' ' + rank(v);
 
     if (diplomaAt != null) {
       var d = document.getElementById('dipl');
