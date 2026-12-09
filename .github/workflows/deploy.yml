@@ -125,6 +125,8 @@ jobs:
       # Выход по дате (Р686 п.7, src/lib/vyhod.mjs): '1' — день с god_pokaza выходит в свой день ночной пересборкой
       # (schedule выше); пусто — выключено, все готовые дни на сайте сразу, как раньше.
       RC_PO_DATE: ${{ vars.RC_PO_DATE }}
+      # п.89: страниц Astro сразу (astro.config.mjs build.concurrency); без переменной — 1, как было.
+      RC_ASTRO_POTOKI: ${{ vars.RC_ASTRO_POTOKI }}
     steps:
       # Свой исполнитель (п.89): каталог работы общий с ves (прежде и zerkalo/paket), а та берёт sparse-checkout. actions/checkout
       # зовёт git sparse-checkout disable, но на git 2.39 core.sparseCheckout в .git/config остаётся — build видел
