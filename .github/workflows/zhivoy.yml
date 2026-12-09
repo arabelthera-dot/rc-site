@@ -32,7 +32,12 @@ concurrency:
 jobs:
   # Что выложил прогон deploy.yml: коммит, прошёл ли пакет для забора (без него сервер сборку не возьмёт — сверять
   # нечего, ночью paket не идёт) и Pages (для IndexNow). Только main: выкладка идёт только с main.
+  # Отменённая выкладка не сверяется (п.89, 09.12.2026): её build вытеснил из очереди sborka более свежий прогон — сверит
+  # он. Прежде nado ходил в API и за ней: 6 из 10 прогонов 09.12 06:19–06:28 — отменённые, nado упирался в лимит API
+  # («rate limit exceeded for installation», 48244006349) и слал ложную тревогу «живой сайт не прошёл». Как в мире —
+  # docs.github.com «Events that trigger workflows» → workflow_run: if по github.event.workflow_run.conclusion.
   nado:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
@@ -47,11 +52,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.event.workflow_run.id || inputs.run }}
+          VETKA: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          SOBYTIE: ${{ github.event.workflow_run.event }}
         run: |
           if [ -z "$RUN" ]; then
             RUN=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs" -f branch=main -f status=success -f per_page=1 --jq '.workflow_runs[0].id')
           fi
-          read -r vetka sha sobytie < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.head_branch) \(.head_sha) \(.event)"')
+          # Ветка, коммит и событие — из самого события workflow_run, без запроса к API; вручную — запросом.
+          vetka=$VETKA sha=$SHA sobytie=$SOBYTIE
+          [ -n "$sha" ] || read -r vetka sha sobytie < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.head_branch) \(.head_sha) \(.event)"')
           zadachi=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" --jq '[.jobs[] | {(.name): .conclusion}] + [.jobs[] | select(.name == "build") | .steps[]? | select(.name == "сайт в релиз") | {shag: .conclusion}] | add')
           # Пакет — шаг «сайт в релиз» задачи build (п.89, 09.12.2026): при RC_SBORKA_VMESTE старая сборка его пропускает
           # (в релизе уже новее) — сверять нечего, иначе 20 мин ожидания и ложная ошибка. Шага нет — задача build (прогоны
