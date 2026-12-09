@@ -26,10 +26,29 @@
    брак (строка museum-return-dated-false-0810). */
 (function () {
   var me = document.currentScript;
-  var MONR = ['января','февраля','марта','апреля','мая','июня',
-              'июля','августа','сентября','октября','ноября','декабря'];
-  var MON  = ['Январь','Февраль','Март','Апрель','Май','Июнь',
-              'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  /* подписи блока: на языковой странице — window.MUSEUM_RETURN_STROKI (src/lib/den-razmetka.mjs, obolochkaJs;
+     r1153-p35, как оболочка в #2545), без него — русские RU. Даты и месяцы языка — Intl по S.yazyk, формы числа —
+     Intl.PluralRules по S.dney (dneyFormy словаря). */
+  var RU = {
+    zagolovok:'Вернись завтра', otkrytye:'Твои открытые дни',
+    otkrytoIz:'Открыто {n} {dney} из {total} в календаре музея. Отметка хранится только в этом браузере.',
+    otkryto:'Открыто {n} {dney}. Отметка хранится только в этом браузере.',
+    denMesyac:'День {n} · {m}', zavtraData:'Завтра, {d}', zavtraDen:'Завтра — день {n} · {m}',
+    zagadka:'Загадка с ответом завтра', tvoyVariant:'Твой вариант:', otvet:'Ответ.', istochnik:'Источник:',
+    variantAria:'Твой вариант ответа', variantPole:'Твой вариант', zapomnit:'Запомнить',
+    otkroetsya:'Ответ откроется здесь завтра — вернись на эту страницу.', sohranyon:'Твой вариант сохранён.',
+    sohranyonOtkroetsya:'Твой вариант сохранён. Ответ откроется здесь завтра.',
+    neSohranit:'Браузер не даёт сохранить вариант (приватный режим?). Ответ всё равно откроется завтра.',
+    dney:{one:'день', few:'дня', many:'дней'},
+    monr:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    mon:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь']
+  };
+  var S = window.MUSEUM_RETURN_STROKI || {};
+  function t(k){ return S[k] || RU[k]; }
+  var LANG = S.yazyk;
+  function intl(m, d, opts) {
+    try { return new Intl.DateTimeFormat(LANG, opts).format(new Date(Date.UTC(2024, m - 1, d || 1))); } catch (e) { return null; }
+  }
   var DIM  = [31,29,31,30,31,30,31,31,30,31,30,31];
 
   var CSS = '' +
@@ -63,6 +82,10 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function plural(n, one, few, many) {
+    if (LANG && S.dney) {
+      var kat = window.Intl && Intl.PluralRules ? new Intl.PluralRules(LANG).select(n) : 'other';
+      return S.dney[kat] || S.dney.other;
+    }
     var a = n % 10, b = n % 100;
     if (a === 1 && b !== 11) return one;
     if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return few;
@@ -70,7 +93,12 @@
   }
   /* местная дата посетителя, а не UTC: «завтра» наступает у него в полночь */
   function localDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function human(key) { var p = key.split('-'); return (+p[1]) + ' ' + MONR[+p[0] - 1]; }
+  function human(key) {
+    var p = key.split('-');
+    return (LANG && intl(+p[0], +p[1], {day: 'numeric', month: 'long', timeZone: 'UTC'})) || (+p[1]) + ' ' + RU.monr[+p[0] - 1];
+  }
+  function month(m) { return (LANG && intl(m, 1, {month: 'long', timeZone: 'UTC'})) || RU.mon[m - 1]; }
+  function sub(s, o) { return s.replace(/\{(\w+)\}/g, function (x, k) { return k in o ? o[k] : x; }); }
   function nextKey(key) {
     var m = +key.slice(0, 2), d = +key.slice(3, 5) + 1;
     if (d > DIM[m - 1]) { d = 1; m = m === 12 ? 1 : m + 1; }
@@ -92,7 +120,7 @@
     /* подпись дня: дата у датированного музея, номер единицы — у недатированного */
     var label = function (key) {
       var p = key.split('-');
-      return dated ? human(key) : 'День ' + (+p[1]) + ' · ' + MON[+p[0] - 1];
+      return dated ? human(key) : sub(t('denMesyac'), {n: +p[1], m: month(+p[0])});
     };
     /* следующий день: календарный +1 или следующая единица состава (без круга года:
        после последней единицы намёка нет — выдумывать «завтра» нельзя) */
@@ -130,9 +158,8 @@
       if (k === day) return '<li><span class="rt-now" aria-current="page">' + chip + '</span></li>';
       return hrefs[k] ? '<li><a href="' + esc(hrefs[k]) + '">' + chip + '</a></li>' : '<li><span>' + chip + '</span></li>';
     }).join('');
-    parts.push('<div class="rt-part"><div class="rt-lbl">Твои открытые дни</div>' +
-      '<p>Открыто ' + n + ' ' + plural(n, 'день', 'дня', 'дней') +
-      (total ? ' из ' + total + ' в календаре музея' : '') + '. Отметка хранится только в этом браузере.</p>' +
+    parts.push('<div class="rt-part"><div class="rt-lbl">' + t('otkrytye') + '</div>' +
+      '<p>' + esc(sub(t(total ? 'otkrytoIz' : 'otkryto'), {n: n, dney: plural(n, RU.dney.one, RU.dney.few, RU.dney.many), total: total})) + '</p>' +
       '<ul class="rt-days">' + chips + '</ul></div>');
 
     /* 2. Намёк на завтра — только из календаря. Поле tease (если задано) — короткий намёк
@@ -145,7 +172,7 @@
       var tease = nx.tease ? esc(nx.tease) : (nx.href ? '<a href="' + esc(nx.href) + '">' + name + '</a>' : name) +
         (nx.y ? ' <span>(' + esc(nx.y) + ')</span>' : '') + (nx.d ? '</p><p class="rt-hook">' + esc(nx.d) : '');
       parts.push('<div class="rt-part"><div class="rt-lbl">' +
-        (dated ? 'Завтра, ' + esc(human(nk)) : 'Завтра — ' + esc(label(nk).replace('День', 'день'))) + '</div>' +
+        esc(dated ? sub(t('zavtraData'), {d: human(nk)}) : sub(t('zavtraDen'), {n: +nk.slice(3), m: month(+nk.slice(0, 2))})) + '</div>' +
         '<p>' + tease + '</p></div>');
     }
 
@@ -154,17 +181,17 @@
     if (r && r.q && r.a) {
       var rs = st.riddles[day] || (st.riddles[day] = {seen: today});
       var open = rs.seen < today;
-      var html = '<div class="rt-part"><div class="rt-lbl">Загадка с ответом завтра</div>' +
+      var html = '<div class="rt-part"><div class="rt-lbl">' + t('zagadka') + '</div>' +
         '<p class="rt-q">' + esc(r.q) + '</p>';
       if (open) {
-        html += (rs.guess ? '<p class="rt-note">Твой вариант: ' + esc(rs.guess) + '</p>' : '') +
-          '<div class="rt-ans"><p><b>Ответ.</b> ' + esc(r.a) + '</p>' +
-          (r.src ? '<p class="rt-src">Источник: ' + esc(r.src) + '</p>' : '') + '</div>';
+        html += (rs.guess ? '<p class="rt-note">' + t('tvoyVariant') + ' ' + esc(rs.guess) + '</p>' : '') +
+          '<div class="rt-ans"><p><b>' + t('otvet') + '</b> ' + esc(r.a) + '</p>' +
+          (r.src ? '<p class="rt-src">' + t('istochnik') + ' ' + esc(r.src) + '</p>' : '') + '</div>';
       } else {
-        html += '<form class="rt-form" action="#"><input id="rt-guess" name="guess" autocomplete="off" aria-label="Твой вариант ответа" placeholder="Твой вариант" value="' + esc(rs.guess || '') + '">' +
-          '<button type="submit">Запомнить</button></form>' +
-          '<p class="rt-note" id="rt-when">Ответ откроется здесь завтра — вернись на эту страницу.' +
-          (rs.guess ? ' Твой вариант сохранён.' : '') + '</p>';
+        html += '<form class="rt-form" action="#"><input id="rt-guess" name="guess" autocomplete="off" aria-label="' + esc(t('variantAria')) + '" placeholder="' + esc(t('variantPole')) + '" value="' + esc(rs.guess || '') + '">' +
+          '<button type="submit">' + t('zapomnit') + '</button></form>' +
+          '<p class="rt-note" id="rt-when">' + t('otkroetsya') +
+          (rs.guess ? ' ' + t('sohranyon') : '') + '</p>';
       }
       parts.push(html + '</div>');
     }
@@ -185,7 +212,7 @@
     var style = document.createElement('style');
     style.textContent = CSS;
     document.head.appendChild(style);
-    box.innerHTML = '<div class="rt-box"><h2 id="rt-title">Вернись завтра</h2>' + parts.join('') + '</div>';
+    box.innerHTML = '<div class="rt-box"><h2 id="rt-title">' + t('zagolovok') + '</h2>' + parts.join('') + '</div>';
 
     var form = box.querySelector('.rt-form');
     if (form) form.addEventListener('submit', function (e) {
@@ -194,8 +221,8 @@
       st.riddles[day].guess = v;
       var ok = save(KEY, st);
       box.querySelector('#rt-when').textContent = ok
-        ? (v ? 'Твой вариант сохранён. Ответ откроется здесь завтра.' : 'Ответ откроется здесь завтра — вернись на эту страницу.')
-        : 'Браузер не даёт сохранить вариант (приватный режим?). Ответ всё равно откроется завтра.';
+        ? (v ? t('sohranyonOtkroetsya') : t('otkroetsya'))
+        : t('neSohranit');
     });
   }
 
