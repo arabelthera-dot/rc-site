@@ -9,17 +9,35 @@
 // Запуск (шаг plan в perevod.yml): GRUPPA=4 SVOI_N=1 DOLG=true FAYLY="…" node scripts/perevod-gruppy.mjs
 // → две строки gruppy=[…] и svoi=[…] для $GITHUB_OUTPUT; svoi — последние SVOI_N групп, в gruppy они первыми (как раньше).
 // Не догон — порядок yazyki.json, как раньше. Откат — вернуть в perevod.yml прежние node -e вместо вызова.
+// Сила своей группы (О2 п.4, 09.12.2026): поровну долга — поровну времени только при равных машинах. Свой сервер (8 ядер,
+// пачка 1024) переводит строку за 0,57 с (ha+ps+km — 948 строк за 545 с), облако (4 ядра, пачка 256) — за 1,6–2,5 с
+// (en — 220 строк за 558 с, nl — 214 за 470 с, sw — 211 за 348 с), прогон 48211877888: своя группа ha,ps,km кончила
+// за 43 мин и стояла, облачные шли по 3,5 ч. Теперь у догона своей группе долга в RC_PEREVOD_SVOI_SILA раз больше
+// (по умолчанию 3, замер — 3,9): языки по убыванию веса уходят туда, где (нагрузка + вес) / сила меньше — жадная раскладка
+// «сначала длинные» по машинам разной скорости (Graham, https://doi.org/10.1137/0117039; так Knapsack Pro раздаёт тесты
+// по замеренному времени узлов). Облачных групп столько же, языков в них меньше. SILA=1 — змейка, как было.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
 
 // ves: { код: вес } — языки по убыванию веса (при равном — порядок kody) змейкой в ceil(n/razmer) групп
-export function razlozhit(kody, razmer, ves = null) {
+// sila: [сила группы] длиной ceil(n/razmer) — не все 1 → жадная раскладка по силе (см. выше), иначе змейка
+export function razlozhit(kody, razmer, ves = null, sila = null) {
   const n = Math.ceil(kody.length / razmer);
   if (!ves) return Array.from({ length: n }, (_, i) => kody.slice(i * razmer, (i + 1) * razmer));
   const po = kody.map((c, i) => [c, i]).sort((a, b) => (ves[b[0]] ?? 0) - (ves[a[0]] ?? 0) || a[1] - b[1]).map(([c]) => c);
   const g = Array.from({ length: n }, () => []);
+  if (sila && sila.some((s) => s !== 1)) {
+    const nagr = new Array(n).fill(0);
+    for (const c of po) {
+      const w = ves[c] ?? 0;
+      let j = 0;
+      for (let i = 1; i < n; i++) if ((nagr[i] + w) / sila[i] < (nagr[j] + w) / sila[j] - 1e-9) j = i;
+      g[j].push(c); nagr[j] += w;
+    }
+    return g.filter((x) => x.length);
+  }
   po.forEach((c, i) => { const krug = Math.floor(i / n), j = i % n; g[krug % 2 ? n - 1 - j : j].push(c); });
   return g.filter((x) => x.length);
 }
@@ -34,8 +52,10 @@ export function vesa(kody, fayly, chitatFayl = (id) => chitat(PAPKA_DNYA, id)) {
   return ves;
 }
 
-export function gruppy({ kody, razmer, svoiN, dolg, fayly, chitatFayl }) {
-  const g = razlozhit(kody, razmer, dolg && fayly.length ? vesa(kody, fayly, chitatFayl) : null).map((x) => x.join(','));
+export function gruppy({ kody, razmer, svoiN, dolg, fayly, chitatFayl, svoiSila = 1 }) {
+  const vsego = Math.ceil(kody.length / razmer), k = Math.min(vsego, Math.max(0, svoiN));
+  const sila = Array.from({ length: vsego }, (_, i) => (i >= vsego - k ? Math.max(1, svoiSila) : 1));
+  const g = razlozhit(kody, razmer, dolg && fayly.length ? vesa(kody, fayly, chitatFayl) : null, sila).map((x) => x.join(','));
   const n = Math.min(g.length, Math.max(0, svoiN));
   return { gruppy: n ? g.slice(-n).concat(g.slice(0, -n)) : g, svoi: n ? g.slice(-n) : [] };
 }
@@ -48,6 +68,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     svoiN: parseInt(process.env.SVOI_N, 10) || 0,
     dolg: process.env.DOLG === 'true',
     fayly: (process.env.FAYLY ?? '').split(/\s+/).filter(Boolean),
+    svoiSila: parseFloat(process.env.SVOI_SILA) || 1,
   });
   console.log(`gruppy=${JSON.stringify(r.gruppy)}`);
   console.log(`svoi=${JSON.stringify(r.svoi)}`);
