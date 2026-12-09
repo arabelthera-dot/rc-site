@@ -44,7 +44,7 @@
       if (kb) kb.hidden = true;
       res.hidden = false;
       res.innerHTML = pobeda
-        ? s('detali.vse', { bally: celi.length * 5 })
+        ? '<b style="color:var(--gold)">' + s('detali.vse', { bally: celi.length * 5 }) + '</b> ' + s('detali.vse-dalshe')
         : s('detali.vremya', { n: g.found.length, m: celi.length });
       $('gstart').textContent = s('detali.snova');
       itog('detali', pobeda, 'gres');

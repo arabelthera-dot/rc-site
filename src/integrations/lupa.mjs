@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { LUPA_VKL, MIN_STORONA, GLUBOKIY_ZUM_VKL, MIN_GLUBOKIY, razmetit, lupaHead } from '../lib/lupa.mjs';
+import { yazyki, poUmolchaniyu } from '../lib/yazyki.mjs';
 
 const DZ_CACHE = 'node_modules/.cache/rc-dz';
 const ves = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? ves(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
@@ -94,7 +95,8 @@ export default function lupa() {
             }
           }
           if (!r.vkl) continue;
-          fs.writeFileSync(f, r.html.replace(/<\/head>/i, `${lupaHead(base)}</head>`));
+          const lang = /<html[^>]*\slang="([^"]+)"/i.exec(r.html)?.[1]; // язык страницы — подписи лупы на нём (п.35)
+          fs.writeFileSync(f, r.html.replace(/<\/head>/i, `${lupaHead(base, yazyki.some((y) => y.code === lang) ? lang : poUmolchaniyu)}</head>`));
         }
         logger.info(`лупа: включена на ${sVkl} из ${sMuz} страниц музеев с кадром (порог ${MIN_STORONA} px по длинной стороне)`);
         if (bez.length) logger.info(`лупа: без лупы ${bez.length} стр., причины по кадрам: ${Object.entries(prichiny).map(([k, v]) => `${k} — ${v}`).join('; ')}`);

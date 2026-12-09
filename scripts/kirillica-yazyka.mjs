@@ -11,6 +11,9 @@
 // (src/lib/den-razmetka.mjs strokiObolochki/obolochkaJs, строки obol*/podd* в src/data/stroki). Машина проверяет:
 // в словаре языка нет кириллицы; каждая подпись движка (RU-ключ museum-chrome.js, S.<ключ> museum-support.js) есть
 // в словаре; в коде museum-chrome.js нет русских строк мимо словаря (кроме слогана SLOGAN, у него своя проверка).
+// r1157-p35: и подписи игр дня искусства (public/assets/iskusstvo-mehaniki/*.js, строки meh.iskusstvo.*, на страницу —
+// window.RC_MEH_STROKI, src/lib/stroki-mehanik.mjs) и лупы галереи (public/assets/rc-lupa.js, строки lupa*, на страницу —
+// window.RC_LUPA_STROKI, src/lib/lupa.mjs): в коде нет русских строк мимо словаря, ключи есть, в словаре языка нет кириллицы.
 // Запуск: node scripts/kirillica-yazyka.mjs (в npm run build).
 // Как в мире: проверка «непереведённых строк» в собранном интерфейсе — i18next-parser и eslint-plugin-i18next
 // (https://github.com/edvardchen/eslint-plugin-i18next), Astro — страница на язык (https://docs.astro.build/en/guides/internationalization/).
@@ -21,6 +24,9 @@ import vm from 'node:vm';
 import { kalendarMesyac, kalendarDvizhkaJs } from '../src/lib/kalendar-mesyac.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
 import { strokiObolochki } from '../src/lib/den-razmetka.mjs';
+import { strokiMehanik } from '../src/lib/stroki-mehanik.mjs';
+import { strokiLupy } from '../src/lib/lupa.mjs';
+import { klyuchiStrok } from '../src/lib/yazyki.mjs';
 
 const KIRILLICA = /[Ѐ-ӿ]/;
 const SVOI = new Set(['ru', 'uk', 'kk']); // языки сайта, пишущие кириллицей
@@ -106,5 +112,27 @@ for (const code of [...new Set([...parySpisok].filter((p) => p.endsWith(' iskuss
     }
   }
 }
+// Игры дня искусства и лупа галереи (r1157-p35): движки — без русских строк мимо словаря, словари языков — без кириллицы.
+const MEH = 'public/assets/iskusstvo-mehaniki', LUPA = 'public/assets/rc-lupa.js';
+const bezKomm = (js) => js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1');
+const klyuchiMeh = new Set(klyuchiStrok('meh.iskusstvo.').map((k) => k.slice('meh.iskusstvo.'.length)));
+for (const f of fs.readdirSync(MEH).filter((x) => x.endsWith('.js'))) {
+  const js = bezKomm(fs.readFileSync(`${MEH}/${f}`, 'utf8'));
+  for (const stroka of js.split('\n')) { const s = plohoe(stroka); if (s) { oshibok++; console.log(`::error::${MEH}/${f}: русская подпись мимо словаря meh.* — «${s.slice(0, 60)}»`); } }
+  for (const [, k] of js.matchAll(/\bs\('([\w.-]+)'/g)) if (!klyuchiMeh.has(k)) { oshibok++; console.log(`::error::${MEH}/${f}: подписи «${k}» нет в словаре — добавить meh.iskusstvo.${k} в src/data/stroki/ru.json`); }
+}
+const lupaJs = fs.readFileSync(LUPA, 'utf8'), lupaRu = lupaJs.match(/var RU = \{[\s\S]*?\};/)?.[0] ?? '';
+const klyuchiLupy = new Set(klyuchiStrok('lupa'));
+if (!lupaRu) { oshibok++; console.log(`::error::${LUPA}: не найден словарь var RU = {…}`); }
+for (const stroka of bezKomm(lupaJs.replace(lupaRu, '')).split('\n')) { const s = plohoe(stroka); if (s) { oshibok++; console.log(`::error::${LUPA}: русская подпись мимо словаря RU/RC_LUPA_STROKI — «${s.slice(0, 60)}»`); } }
+for (const [, k] of [...lupaRu.matchAll(/(\w+)\s*:\s*'/g), ...lupaJs.matchAll(/\bt\('(\w+)'\)/g)]) if (!klyuchiLupy.has(k)) { oshibok++; console.log(`::error::${LUPA}: подписи «${k}» нет в словаре — добавить в src/data/stroki/ru.json`); }
+let yazykovIgr = 0;
+for (const code of [...new Set([...parySpisok].filter((p) => p.endsWith(' iskusstvo')).map((p) => p.split(' ')[0]))]) {
+  yazykovIgr++;
+  for (const [chto, slovar] of [['игры дня', strokiMehanik('iskusstvo', [...new Set([...klyuchiMeh].map((k) => k.split('.')[0]))], code)], ['лупа', strokiLupy(code)]]) {
+    for (const [k, v] of Object.entries(slovar)) { const s = plohoe(v); if (s) { oshibok++; console.log(`::error::${code}: кириллица в подписи (${chto}) ${k} — «${s.slice(0, 60)}» (перевод: node scripts/perevod-strok.mjs ${code})`); } }
+  }
+}
+console.log(`kirillica-yazyka: игры дня и лупа — языков ${yazykovIgr}`);
 console.log(`kirillica-yazyka: языковых дней ${dney}, пар «язык × музей» для движка календаря ${pary}, языков оболочки ${yazykovObolochki}, находок ${oshibok}`);
 if (oshibok) process.exit(1);
