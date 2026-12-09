@@ -97,7 +97,7 @@ jobs:
     # Сборки вместе (п.89, Р1129, 09.12.2026; выключено): переменная репо RC_SBORKA_VMESTE = '1' — у каждого прогона своя
     # группа, сборка не ждёт чужую: в 48236729017 build 10 мин стоял в очереди за сборкой 48236043714 (05:32→05:41),
     # слияние→сайт 24 мин. Чтобы старая сборка, кончив позже, не затёрла новую, шаг «новее ли» сверяет коммит в релизе
-    # (sayt-kommit.txt) с нашим. Пусто — одна группа sborka, как прежде. Откат — переменную очистить.
+    # (sayt-kommit.txt) с нашим — всегда, не только при переменной. Пусто — одна группа sborka, как прежде. Откат — переменную очистить.
     concurrency:
       group: ${{ vars.RC_SBORKA_VMESTE == '1' && format('sborka-{0}', github.run_id) || 'sborka' }}
       cancel-in-progress: false
@@ -166,9 +166,8 @@ jobs:
           rsync --version | head -1; ssh -V
       # Кэш сборки (Р737 п.7а) — тот же путь и ключ, что в proverka.yml: заявки берут кэш, сохранённый здесь на main.
       # Кадры пересылки rc-og-den, картинки rc-kartinki, плитки лупы rc-dz и кэш Astro ключуются хешем содержимого.
-      # Восстанавливается до withastro/action: там npm install (не ci), папки на точку в node_modules он не трогает.
-      # Свой кэш Astro у withastro/action выключен (cache: false) — он лишь дублировал бы node_modules/.astro.
-      # Как в мире — docs.github.com «Caching dependencies». Откат — удалить шаг и строку cache: false.
+      # Восстанавливается до сборки: там npm install (не ci), папки на точку в node_modules он не трогает.
+      # Как в мире — docs.github.com «Caching dependencies». Откат — удалить шаг.
       - name: кэш сборки — og, картинки, лупа, Astro
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -253,14 +252,22 @@ jobs:
       # Рамка зеркала (п.501, Р745): scripts/ramka-zerkala.mjs — копия на *.github.io не показывается внутри чужой
       # страницы; на своём сервере скрипт молчит. Откат — убрать три строки ramka/csp из build-cmd.
       # Маркер сборки dist/sborka.txt (коммит и прогон): по нему zhivoy ждёт, пока сервер заберёт именно эту сборку.
-      - uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5
+      # Сборка — шагами withastro/action, а не им самим (п.89, Р1129, 09.12.2026): действие внутри себя архивирует dist и
+      # выгружает артефакт github-pages — в 48251500308 32 с ДО «сайт в релиз», а сервер .ru ждёт именно релиз. Те же
+      # setup-node (node 22, кэш npm), npm install и build-cmd; артефакт github-pages (берут ves и zhivoy) выгружается
+      # тем же upload-pages-artifact после релиза. Как в мире — docs.astro.build «Deploy to GitHub Pages» и
+      # https://github.com/withastro/action/blob/main/action.yml (шаги Setup Node, Install, Build, Upload). Откат — revert заявки.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: сборка Astro
         env:
           MEDIA_BASE: ${{ vars.MEDIA_BASE }}
           MEDIA_KLYUCH: ${{ vars.MEDIA_KARTINKI != '' && secrets.MEDIA_SSH_KEY || '' }}
           IZVESTNYE: 45.8.146.150 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBnZnqTPSKo4DQgrZ1hAm7Wnr8OHZ8McCkydMGN0o5B
-        with:
-          cache: false
-          build-cmd: >-
+        run: >-
+            npm install &&
             npm run build &&
             bash scripts/kartinki-k-v-hranilishche.sh &&
             node scripts/ramka-zerkala.mjs --proba &&
@@ -322,16 +329,18 @@ jobs:
       # пустой — без сверки, как прежде. Нет файла или сбой API — кладём. Окно гонки — время шага «сайт в релиз» (~1 мин):
       # пропущенное поправит следующее слияние, а zhivoy новой сборки не дождётся и даст красный прогон.
       # Как в мире — сравнение-и-запись (optimistic concurrency), docs.github.com REST «Compare two commits».
+      # Сверка — при любом значении RC_SBORKA_VMESTE (п.89, 09.12.2026): vars прогона берутся при его создании, и
+      # 48248567567 (af6e133d6, создан до включения переменной) шёл в старой группе вместе с 48249570376 (b9af349c3),
+      # сверку пропустил и через 6 мин затёр в релизе более новую сборку — #2568 ушла с сайта. Одна сверка — один запрос.
       - name: новее ли
         id: novee
         env:
           GH_TOKEN: ${{ github.token }}
           TEG: vykladka
-          VMESTE: ${{ vars.RC_SBORKA_VMESTE }}
         run: |
           set -uo pipefail
           novee=true
-          if [ "$VMESTE" = 1 ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
             rel=$(bash scripts/gh-povtor.sh release download "$TEG" -R "$GITHUB_REPOSITORY" -p sayt-kommit.txt -O - 2>/dev/null | tr -dc '0-9a-f')
             if [ -n "$rel" ] && [ "$rel" != "$GITHUB_SHA" ]; then
               sostoyanie=$(bash scripts/gh-povtor.sh api "repos/$GITHUB_REPOSITORY/compare/$rel...$GITHUB_SHA" --jq .status 2>/dev/null || echo net)
@@ -412,6 +421,12 @@ jobs:
             [ -f paket/sayt-raznica.tar.gz ] && echo "Разница к прошлому выпуску: sayt-raznica.tar.gz $(du -m paket/sayt-raznica.tar.gz | cut -f1) МБ."
             echo "Прогноз роста: $prognoz."
           } >> "$GITHUB_STEP_SUMMARY"
+      # Артефакт github-pages (dist как есть) — после релиза, прежде его до релиза выгружал withastro/action.
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: dist
+          name: github-pages
+          retention-days: 1
       # Зеркало Pages — тоже шагами сборки (п.89): задача zerkalo так же качала артефакт ~2 мин; выкладку Pages по-прежнему
       # делает отдельная задача deploy (артефакт из той же задачи deploy-pages не находит, Р1035 п.6).
       # Зеркало для заграницы (Р815, 18.11.2026): Pages живёт в подпапке /rc-site/, сборка — под корень домена, поэтому
