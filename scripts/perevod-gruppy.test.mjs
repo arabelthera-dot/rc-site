@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { razlozhit, vesa, gruppy } from './perevod-gruppy.mjs';
+import { otpechatok } from '../src/lib/otpechatok.mjs';
 
 const K = ['en', 'fr', 'de', 'pt', 'kk', 'my', 'am', 'ro'];
 
@@ -49,4 +50,15 @@ test('сила своей группы: свой сервер берёт дол�
   const p = gruppy({ kody: k, razmer: 4, svoiN: 1, dolg: true, fayly: ['a/b/01-01.yaml'], chitatFayl: () => null });
   assert.deepEqual(p, gruppy({ kody: k, razmer: 4, svoiN: 1, dolg: true, fayly: ['a/b/01-01.yaml'], chitatFayl: () => null, svoiSila: 1 }));
   assert.equal(p.gruppy[0].split(',').length, 4);
+});
+
+test('вес по строкам: язык без терминов словаря весит долю строк на перевод заново (изобр. 01-28 en — 84 из 281)', () => {
+  const fayl = { ru: { a: 'Хавкин', b: 'чума', c: 'вакцина', d: 'Бомбей' },
+    en: { a: 'Havkin', b: 'plague', c: 'vaccine', d: 'Bombay' }, fr: { a: 'Haffkine', b: 'peste', c: 'vaccin', d: 'Bombay' } };
+  const ot = Object.fromEntries(Object.entries(fayl.ru).map(([k, t]) => [k, otpechatok(t)]));
+  fayl._otpechatki = { en: ot, fr: ot };
+  const v = vesa(['en', 'fr', 'kk'], ['a/b/01-28.yaml'], () => fayl); // словарь — src/data/slovar/ (lyudi--vladimir-havkin)
+  assert.equal(v.kk, 1);
+  assert.equal(v.fr, 0.1);
+  assert.ok(Math.abs(v.en - 0.25) < 1e-9, String(v.en));
 });
