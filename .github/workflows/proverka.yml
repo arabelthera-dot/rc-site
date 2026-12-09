@@ -100,7 +100,25 @@ jobs:
         run: node scripts/storozh-ssylok.mjs && node scripts/innerhtml-opis.mjs
       # Реестр выключателей (Р1035 пп.10–11, 05.12.2026): VKL_* в коде и vars.X в процессах = data/vyklyuchateli.json,
       # комментарий не спорит со значением, нет «vars.X != '0'» без запасного значения; просрочка срока — в сводку. Откат — удалить этот шаг.
+      # Только на заявках, которые меняют настройки (Р1175, разбор Р1162 п.3): реестр, сам скрипт, процессы .github/workflows/
+      # или код src/*.mjs|js|ts|astro, где живут выключатели. Заявка дня (src/content, src/data/full-pages/*.html, медиа)
+      # сверку не ждёт — шаг пропущен, задание зелёное. Ручной запуск — всегда. Откат — удалить шаг reestr-filtr и if.
+      - name: reestr-filtr — заявка меняет настройки?
+        id: reestr
+        run: |
+          if [ "${{ github.event_name }}" != pull_request ]; then echo "nado=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          nado=false
+          while IFS= read -r f; do
+            case "$f" in
+              data/vyklyuchateli.json|scripts/reestr-vyklyuchateley.mjs|.github/workflows/*) nado=true ;;
+              src/*.mjs|src/*.js|src/*.ts|src/*.astro) nado=true ;;
+            esac
+            if [ "$nado" = true ]; then echo "сверка нужна: $f"; break; fi
+          done < <(git diff --name-only origin/main...HEAD)
+          echo "Сверка реестра выключателей: $nado" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "nado=$nado" >> "$GITHUB_OUTPUT"
       - name: reestr-vyklyuchateley — выключатели и переменные по реестру
+        if: steps.reestr.outputs.nado == 'true'
         timeout-minutes: 1
         env:
           VARS_JSON: ${{ toJSON(vars) }}
