@@ -11,6 +11,8 @@
 // (src/lib/den-razmetka.mjs strokiObolochki/obolochkaJs, строки obol*/podd* в src/data/stroki). Машина проверяет:
 // в словаре языка нет кириллицы; каждая подпись движка (RU-ключ museum-chrome.js, S.<ключ> museum-support.js) есть
 // в словаре; в коде museum-chrome.js нет русских строк мимо словаря (кроме слогана SLOGAN, у него своя проверка).
+// r1153-p35: так же — плеер аудиогида (public/assets/museum-audioguide.js, строки agid*) и блок «Вернись завтра»
+// (public/assets/museum-return.js, строки vozv*; месяцы и даты — Intl, формы числа — dneyFormy).
 // Запуск: node scripts/kirillica-yazyka.mjs (в npm run build).
 // Как в мире: проверка «непереведённых строк» в собранном интерфейсе — i18next-parser и eslint-plugin-i18next
 // (https://github.com/edvardchen/eslint-plugin-i18next), Astro — страница на язык (https://docs.astro.build/en/guides/internationalization/).
@@ -82,26 +84,38 @@ for (const p of parySpisok) {
 }
 
 // Оболочка: словари языков, где есть языковые дни искусства, и сами движки.
-const CHROME = 'public/assets/museum-chrome.js', SUPPORT = 'public/assets/museum-support.js';
-const chromeJs = fs.readFileSync(CHROME, 'utf8'), supportJs = fs.readFileSync(SUPPORT, 'utf8');
-const ruBlok = chromeJs.match(/var RU = \{[\s\S]*?\};/)?.[0] ?? '';
-const klyuchiChrome = [...ruBlok.matchAll(/(\w+)\s*:\s*'/g)].map((m) => m[1]);
-const klyuchiSupport = [...new Set([...supportJs.matchAll(/\bS\.(\w+)/g)].map((m) => m[1]))].filter((x) => x !== 'test' && x !== 'md');
 const oshibka = (t) => { oshibok++; console.log(`::error::${t}`); };
-if (!klyuchiChrome.length) oshibka(`${CHROME}: не найден словарь var RU = {…}`);
-const bezKommentariev = chromeJs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1');
-for (const stroka of bezKommentariev.replace(ruBlok, '').split('\n').filter((x) => !/var SLOGAN = /.test(x))) {
-  const s = plohoe(stroka);
-  if (s) oshibka(`${CHROME}: русская подпись мимо словаря RU/MUSEUM_CHROME_STROKI — «${s.slice(0, 60)}»`);
+const bezKommentariev = (js) => js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1');
+// Движок со словарём var RU = {…}: ключи верхнего уровня (вложенные {…} и […] — запасной русский, не подписи словаря);
+// русская строка в коде мимо RU — ошибка.
+function dvizhokRU(put, krome = () => false) {
+  const js = fs.readFileSync(put, 'utf8');
+  const ruBlok = js.match(/var RU = \{[\s\S]*?\};/)?.[0] ?? '';
+  const verh = ruBlok.slice(ruBlok.indexOf('{') + 1).replace(/\{[^{}]*\}/g, '').replace(/\[[^\]]*\]/g, '');
+  const klyuchi = [...verh.matchAll(/(\w+)\s*:\s*'/g)].map((m) => m[1]);
+  if (!klyuchi.length) oshibka(`${put}: не найден словарь var RU = {…}`);
+  for (const stroka of bezKommentariev(js).replace(ruBlok, '').split('\n').filter((x) => !krome(x))) {
+    const s = plohoe(stroka);
+    if (s) oshibka(`${put}: русская подпись мимо словаря RU — «${s.slice(0, 60)}»`);
+  }
+  return klyuchi;
 }
+const SUPPORT = 'public/assets/museum-support.js';
+const supportJs = fs.readFileSync(SUPPORT, 'utf8');
+const klyuchiChrome = dvizhokRU('public/assets/museum-chrome.js', (x) => /var SLOGAN = /.test(x));
+const klyuchiSupport = [...new Set([...supportJs.matchAll(/\bS\.(\w+)/g)].map((m) => m[1]))].filter((x) => x !== 'test' && x !== 'md');
+const klyuchiAudiogid = dvizhokRU('public/assets/museum-audioguide.js');
+const klyuchiVozvrat = dvizhokRU('public/assets/museum-return.js');
 let yazykovObolochki = 0;
 for (const code of [...new Set([...parySpisok].filter((p) => p.endsWith(' iskusstvo')).map((p) => p.split(' ')[0]))]) {
   yazykovObolochki++;
-  const { chrome, support } = strokiObolochki(code);
-  for (const [chto, slovar, klyuchi] of [['museum-chrome', chrome, klyuchiChrome], ['museum-support', support, klyuchiSupport]]) {
-    for (const k of klyuchi) if (!slovar[k]) oshibka(`${code}: подписи «${k}» (${chto}.js) нет в словаре оболочки — добавить obol*/podd* в src/data/stroki/ru.json`);
+  const { chrome, support, audiogid, vozvrat } = strokiObolochki(code);
+  for (const [chto, slovar, klyuchi, pristavka] of [['museum-chrome', chrome, klyuchiChrome, 'obol'],
+    ['museum-support', support, klyuchiSupport, 'podd'], ['museum-audioguide', audiogid, klyuchiAudiogid, 'agid'],
+    ['museum-return', vozvrat, klyuchiVozvrat, 'vozv']]) {
+    for (const k of klyuchi) if (!slovar[k]) oshibka(`${code}: подписи «${k}» (${chto}.js) нет в словаре оболочки — добавить ${pristavka}* в src/data/stroki/ru.json`);
     for (const [k, v] of Object.entries(slovar)) {
-      const s = plohoe(v);
+      const s = plohoe(typeof v === 'string' ? v : JSON.stringify(v));
       if (s) oshibka(`${code}: кириллица в подписи оболочки ${chto}.${k} — «${s.slice(0, 60)}» (перевод: node scripts/perevod-strok.mjs ${code})`);
     }
   }
