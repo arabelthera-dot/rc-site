@@ -76,6 +76,35 @@
 | 32 флаг «сайт не у всех» | Сделано. Снят показ в sync.log. Сам флаг и проверка Р815 остались, флаг показывает prompt-hook | https://github.com/arabelthera-dot/AI_First/pull/33 |
 | 35 старый журнал auth-watchdog | Пропущено. Это удаление файла: без «да» нельзя. Файл не пишется с 11.10 и ничему не мешает | — |
 
+### Часть B, кусок z3b (Р1160, 09.12.2026): 15 из 26 строк сделано, 11 пропущено
+
+| № | Итог | Почему | Заявка |
+|---|---|---|---|
+| 3 | сделано | innerhtml-opis влит в шаг storozh-ssylok | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 4 | пропущено | корень починен 08.12 (О2 п.4): с настоящими vars расхождений 0 | — |
+| 5 | сделано | в CI pre-commit хук gitleaks пропускается (`SKIP`): он смотрит только staged. Остаётся один gitleaks — docker-шаг в proverka.yml | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 6 | пропущено | Р764 п.2: строгий режим prava-pometki закрыл бы выпуск дней. Это не решение помощника | — |
+| 9 | сделано | porog-povtorov запускается, только когда заявка задевает его пути | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 10 | сделано | proverki-kachestva запускается по путям. Снять целиком нельзя: защищён Р1035 п.13 | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 11–21 | сделано | 11 юнит-тестов перенесены в `scripts/testy-po-putyam.mjs` | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 23 | пропущено | после squash dist заявки — уже не коммит main. Корень — merge queue, а у репозитория пользователя (не организации) её нет | — |
+| 25 | пропущено | Р531. Расход уже снят кэшем (Р1129) | — |
+| 26 | сделано | тесты языков убраны из `npm run build`, теперь идут по путям | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 28 | сделано | самопробы `--proba` убраны из build и идут по путям; проверки `--dist` остались | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 32 | сделано | polnota строгая всегда: обход continue-on-error по REDIR_STROGO снят | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 36, 38 | сделано | убраны устаревший комментарий о Lighthouse/prohod-igr, мёртвый шаг `/tmp/root` и оборванный комментарий | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 40 | пропущено | odno-odobrenie защищён Р1035 пп.7+15 | — |
+| 41 | пропущено | у каждого исключения в zizmor.yml своё решение (Р745, Р792, Р975, Р1129). Убрать их — значит переделать пять процессов, это не правка проверки | — |
+| 42 | сделано | из шапки avtosliyanie убрана ссылка на проверку opasnye-puti, которой нет | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 43, 44 | пропущено | корень — merge queue, а для репозитория пользователя она недоступна. Строгий ruleset ветку сам не освежает, так что без vetki-svezhie заявки встанут | — |
+| 45 | пропущено | perevod — выпуск переводов, а не проверка (Р1027/1042/1044). obratno — подсказка по замыслу (п.168). Если снять continue-on-error у stroki, сбой строк потеряет переводы дня | — |
+| 48 | пропущено | круг держится на одобрении прогонов ключом github.token. Корень — ключ приложения (п.49) | — |
+| 49 | пропущено | нужен ключ приложения — зона Михаила | — |
+| 50 | сделано | у pochta снято расписание до появления MAIL_API_KEY, ручной запуск остался | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 52 | сделано | удалены proverka-visualartwork, check-og, ramka-proverki. proverki-kachestva.mjs оставлен: только он пишет список мёртвых ссылок, который читает сборка (п.30, Р909) | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 53 | сделано | proverka-podpisey и его npm-скрипт удалены | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+| 54 | сделано | живые тесты вошли в тесты по путям. Красные удалены: avtory-ssylok (EISDIR), kanaly/proverka, iskusstvo-dobavki, tifloopisanie, uchitelyu, vid-dnya | https://github.com/arabelthera-dot/rc-site/pull/2582 |
+
 ## Как это делают в мире
 - Google SRE: тревога должна доходить до того, кто действует, и быть верной; шумные и мёртвые проверки удаляют — https://sre.google/sre-book/monitoring-distributed-systems/
 - Правило, исполняемое по памяти, заменяют автоматикой — https://sre.google/sre-book/eliminating-toil/

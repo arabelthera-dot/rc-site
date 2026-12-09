@@ -4,12 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "PROVERKA_TLS=0 node scripts/proverka-tls.mjs && node scripts/reestr-rolikov.mjs && astro dev",
-    "build": "node scripts/proverka-tls.mjs && node tests/podlinnik-yazyk.mjs && node tests/poisk-yazyki.mjs && node scripts/yazyk-perevoda.mjs && node scripts/kirillica-yazyka.mjs && node scripts/reestr-rolikov.mjs --proba && node scripts/reestr-rolikov.mjs && node scripts/sborka-astro.mjs && node scripts/versii.mjs dist && node scripts/canonical-domen.mjs --proba && node scripts/canonical-domen.mjs --dist dist && node scripts/media-base.mjs --proba && node scripts/media-base.mjs --dist dist && node scripts/podkast.mjs --proba && node scripts/podkast.mjs --dist dist && node scripts/proverka-shablona-dnya.mjs --proba && node scripts/proverka-shablona-dnya.mjs --dist dist",
+    "build": "node scripts/proverka-tls.mjs && node scripts/reestr-rolikov.mjs && node scripts/sborka-astro.mjs && node scripts/versii.mjs dist && node scripts/canonical-domen.mjs --dist dist && node scripts/media-base.mjs --dist dist && node scripts/podkast.mjs --dist dist && node scripts/proverka-shablona-dnya.mjs --proba && node scripts/proverka-shablona-dnya.mjs --dist dist",
     "versii": "node scripts/versii.mjs dist",
     "preview": "astro preview",
     "import": "node scripts/redirects.mjs && node scripts/full-pages.mjs",
     "full-pages": "node scripts/full-pages.mjs",
-    "proverka-podpisey": "node scripts/proverka-podpisey.mjs",
     "og-razmer": "node scripts/og-razmer.mjs dist",
     "priemka": "node -e \"import('./src/lib/dni-shablon.mjs').then(async (m) => console.log(await m.otchetPriemki(process.argv[1])))\"",
     "prohod-igr": "node scripts/prohodchik-igr.mjs"

@@ -92,15 +92,12 @@ jobs:
       # страницах, шаблонах и движках — из data/razreshennye-domeny.txt (206 с main); eval/new Function/atob/
       # document.write/location= на чужой адрес/склейка 'ht'+'tps' — запрещены. На main 0 нарушений — строгий сразу.
       # Откат — удалить этот шаг.
-      - name: storozh-ssylok — разрешённые домены и опасный JS
-        timeout-minutes: 2
-        run: node scripts/storozh-ssylok.mjs
-      # Опись HTML-вставок (OWASP DOM XSS, 20.10.2026): innerHTML/outerHTML/insertAdjacentHTML/document.write
-      # с данными из адреса, localStorage, fetch или ввода (класс «в») — только сверх базы
-      # scripts/innerhtml-isklyucheniya.txt. На main 0 таких мест. Откат — удалить этот шаг.
-      - name: innerhtml-opis — новые небезопасные вставки HTML
-        timeout-minutes: 1
-        run: node scripts/innerhtml-opis.mjs
+      - name: storozh-ssylok — разрешённые домены и опасный JS, новые небезопасные вставки HTML
+        timeout-minutes: 3
+      # Опись HTML-вставок (OWASP DOM XSS, 20.10.2026) — в том же шаге (Р1160, разбор заплаток п.3): innerHTML/outerHTML/
+      # insertAdjacentHTML/document.write с данными из адреса, localStorage, fetch или ввода — только сверх базы
+      # scripts/innerhtml-isklyucheniya.txt. Откат — вернуть отдельный шаг innerhtml-opis.
+        run: node scripts/storozh-ssylok.mjs && node scripts/innerhtml-opis.mjs
       # Реестр выключателей (Р1035 пп.10–11, 05.12.2026): VKL_* в коде и vars.X в процессах = data/vyklyuchateli.json,
       # комментарий не спорит со значением, нет «vars.X != '0'» без запасного значения; просрочка срока — в сводку. Откат — удалить этот шаг.
       - name: reestr-vyklyuchateley — выключатели и переменные по реестру
@@ -138,68 +135,15 @@ jobs:
       - name: check-facts-iskusstvo — год, название, первенство, повторы по v2
         timeout-minutes: 1
         run: node scripts/check-facts-iskusstvo.test.mjs && node scripts/check-facts-iskusstvo.mjs
-      # Порог повторов фактов (Р1035 п.14): на неизменном наборе размеченных пар известные повторы ловятся
-      # не реже, разные факты не чаще записанной планки; правка модели сравнения или POROG хуже планки — красное.
-      - name: porog-povtorov — порог повторов на неизменном наборе
-        timeout-minutes: 1
-        run: node --test tests/sverka/porog-povtorov.test.mjs
-      # Проверки качества дня (Р909 п.29–31, Р1035 п.13): повторы и ссылки — по флагу proverkiKachestva, лицензии
-      # снимков — у всех музеев всегда; день без флага без п.31 или ложный повтор на датах — красное. Откат — удалить шаг.
-      - name: proverki-kachestva — лицензии у всех музеев, повторы на данных изобретений
-        timeout-minutes: 1
-        run: node tests/proverki-kachestva.mjs
-      # Флаг «скрыт до „да“ Сергея» (Р1032 п.7, src/lib/vyhod.mjs): скрытый день на живой сборке не выходит, здесь — выходит.
-      - name: skryt_do_da — пробы флага дня
-        timeout-minutes: 1
-        run: node --test tests/vyhod/skryt.test.mjs
-      # Пропуски разборщика таблиц (Р1035 п.22): адаптер 'todo', таблиц нет или музей без адаптера — счёт в сводку,
-      # больше планки в tests/tablicy/propuski.test.mjs — красное. Откат — удалить этот шаг.
-      - name: tablicy-propuski — счёт пропущенных музеев не растёт
-        timeout-minutes: 1
-        run: node --test tests/tablicy/propuski.test.mjs
-      # Отчёт «что весит в сборке» (Р1035 п.12): вес папок, рост больше 10 % — тревога с перечнем папок (задача ves в deploy.yml).
-      - name: ves-sborki — пробы отчёта веса сборки
-        timeout-minutes: 1
-        run: node --test tests/ves-sborki/ves.test.mjs
-      # Ответ из окна недели (Р975 п.27): разбор комментария, «принято» в журнал и pokazan_sergeyu, ответ workflow
-      # и в заявку, и в наряд (живой день без заявки, Р1078). Откат — удалить шаг.
-      - name: okno-otvet — пробы ответа из окна и сторожа окна (scripts/storozh/okno.mjs)
-        timeout-minutes: 1
-        run: node --test scripts/okno-otvet.test.mjs scripts/storozh/okno.test.mjs
-      # Забор сайта разницей (п.89, Р1129): сервер с прошлым выпуском качает только изменённые файлы, устаревшая разница
-      # и испорченный сайт уходят в полный архив. Откат — удалить шаг.
-      - name: zabor — пробы забора сайта разницей (scripts/server/zabrat-sayt.sh, raznica-sayta.sh)
-        timeout-minutes: 2
-        run: node --test tests/zabor/zabor.test.mjs
-      # gh с ожиданием сброса лимита API (п.89, 09.12.2026): шаги релиза выкладки ждут x-ratelimit-reset, а не падают.
-      # Откат — удалить шаг.
-      - name: gh-povtor — пробы повтора gh после лимита API (scripts/gh-povtor.sh)
-        timeout-minutes: 1
-        run: node --test tests/gh-povtor/gh-povtor.test.mjs
-      # Внешние часы расписаний (п.89, 08.12.2026): таблица scripts/chasy/chasy.mjs сходится с cron и выключателями
-      # в .github/workflows — поменял cron, а часы пускают по старому периоду, — красное. Откат — удалить шаг.
-      - name: chasy — таблица внешних часов сходится с cron (scripts/chasy/chasy.mjs)
-        timeout-minutes: 1
-        run: node --test scripts/chasy/chasy.test.mjs
-      # Потолок облака на весь перевод (п.89, Р1129, 08.12.2026): прогоны перевода вместе не больше 12 машин GitHub из 20 —
-      # выкладке и проверкам остаются места. Откат — удалить шаг.
-      - name: perevod-potolok — перевод не занимает машины выкладки (scripts/perevod-potolok.mjs)
-        timeout-minutes: 1
-        run: node --test scripts/perevod-potolok.test.mjs
-      # Группы догона по весу долга (О2 п.4, 09.12.2026): у групп поровну долга, хвост не ждёт. Откат — удалить шаг.
-      - name: perevod-gruppy — языки догона раздаются по весу долга (scripts/perevod-gruppy.mjs)
-        timeout-minutes: 1
-        run: node --test scripts/perevod-gruppy.test.mjs
-      # Строки перевода по схеме (О2 п.4, r1141-p4, 08.12.2026): fakty: [блок] без src не терять — у 10 январских дней искусства
-      # «15 фактов» на /de/, /ar/ … стояли по-русски. Тест приходит заявкой #2480; до неё шаг спит. Откат — удалить шаг.
-      - name: perevod-polya — факты дня идут в перевод (src/lib/perevod-polya.mjs)
-        if: hashFiles('scripts/perevod-polya.test.mjs') != ''
-        timeout-minutes: 1
-        run: node --test scripts/perevod-polya.test.mjs
-      # Старые выкладки не держат машины (п.89, Р1129, 08.12.2026). Откат — удалить шаг.
-      - name: vykladka-starye — прошлые прогоны выкладки снимаются, идущие нет (scripts/vykladka-starye.mjs)
-        timeout-minutes: 1
-        run: node --test scripts/vykladka-starye.test.mjs
+      # Тесты служебных машин — по путям (разбор заплаток 09.12.2026, Часть B пп.9–21, 26, 28, 54; Р1160): прежде 13 шагов
+      # тестов шли в каждой заявке, языки и самопробы --proba — в каждой сборке. Теперь тест идёт, если заявка тронула его,
+      # его импорты или его пути (таблица в scripts/testy-po-putyam.mjs); ручной запуск и правка таблицы — все.
+      # Как в мире: https://nx.dev/ci/features/affected. Откат — вернуть 13 шагов из истории этого файла.
+      - name: testy-po-putyam — тесты служебных машин по задетым путям
+        timeout-minutes: 5
+        env:
+          BAZA: ${{ github.event.pull_request.base.ref && format('origin/{0}', github.event.pull_request.base.ref) || '' }}
+        run: node scripts/testy-po-putyam.mjs
       # Замок кадров дня (Р408, Р90, Р536 п. 4; возвращён из архива Р627 по Р801, 17.11.2026): по карточкам
       # src/content/dni-shablon/<музей>/ — разных кадров ≥ 6, повтор по pHash (Хэмминг ≤ 8) и тот же файл дважды — брак,
       # адрес Википедии или Викисклада — брак, кадра нет в public/ — брак. Недобор лечит машина:
@@ -322,7 +266,6 @@ jobs:
       - name: dlitelnost-podpis — подпись длины гида и ролика = файл (Р1035 п.23)
         run: node scripts/dlitelnost-podpis.mjs --dist dist
       - name: polnota — старые адреса не умирают
-        continue-on-error: ${{ format('{0}', vars.REDIR_STROGO) == '0' }}
         timeout-minutes: 2
         run: node scripts/polnota.mjs --dist dist
   brauzer:
@@ -334,8 +277,6 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.55.1-noble
       options: --user 1001
-    # 25, не 15 (27.10.2026): oshibki-js ~3,5, glazami ~2,5, Lighthouse обрывался на 15-й минуте (#515, #516, #520).
-    # 45, не 25 (r561, 06.11.2026): prohod-igr проходит все игры и съедает свои 10; oshibki-js обрывался на 25-й (#876).
     timeout-minutes: 45
     steps:
       # Вся история: glazami и kartinki-dnya берут изменённые в заявке дни из git diff с origin/main.
@@ -356,8 +297,6 @@ jobs:
           name: dist
           path: /tmp
       - run: tar -xf /tmp/dist.tar && rm /tmp/dist.tar
-      # Корень для Lighthouse (lighthouserc.json: staticDistDir /tmp/root).
-      - run: ln -s "$PWD/dist" /tmp/root
       # Автопроверка: тег образа = playwright из package.json и браузер этой версии лежит в образе; иначе красное, не тихий пропуск.
       - name: obraz — версия образа и браузер, время подготовки в сводке
         run: |
@@ -393,4 +332,3 @@ jobs:
               if (v.result!=="success") plokho=1; }
             if (bezSborki) console.log("заявка без сборки — только машины и документы (filtr)");
             if (plokho) { console.log("::error::proverka: не все задания зелёные — смотри задание с красным итогом выше"); process.exit(1); }'
-  # Таблица = запись (план ядра, шаг 2; 19.10.2026): утверждённые таблицы года лежат в data/tablicy/
