@@ -146,8 +146,10 @@ jobs:
             # О2 п.4, 08.12: брался только ru/…, а догон русский файл не меняет (в #2435 из 100 файлов ru — 0), и --json files
             # отдаёт не больше 100 файлов — KROME был пуст, прогон цепочки 48002791462 80 мин переводил дни из #2435 заново (итог #2440 — 1 файл).
             # Полный список файлов — REST с постраничной выдачей (https://docs.github.com/en/rest/pulls/pulls#list-pull-requests-files).
-            KROME=$(gh pr list --state open --limit 100 --json number,headRefName \
-              -q '.[] | select(.headRefName | startswith("avto/perevod-")) | .number' \
+            # Заявка в конфликте с main (CONFLICTING) сама не сольётся — её дни снова в долге, саму её закрывает sdat
+            # (09.12.2026: #2536 стояла DIRTY с 08.12 20:19; с днями в списке она держала бы их вне догона навсегда).
+            KROME=$(gh pr list --state open --limit 100 --json number,headRefName,mergeable \
+              -q '.[] | select((.headRefName | startswith("avto/perevod-")) and .mergeable != "CONFLICTING") | .number' \
               | while read -r n; do gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$n/files" -q '.[].filename'; done \
               | sed -n 's#^src/data/perevod/[^/]*/\([^/]*-[0-9][0-9]-[0-9][0-9]\)\.json$#\1#p' | sort -u | tr '\n' ' ')
             FAYLY=$(node scripts/perevod-dolg.mjs --do="$DOLG_N" --krome="$KROME")
@@ -519,6 +521,14 @@ jobs:
           # автослияние — у слияния дня и ночного догона (Р1027); ручной пуск (проба, разбор) оставляет заявку человеку
           { [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] || [ "$DOLG" = true ]; } && GH_TOKEN="$SLIYANIE_TOKEN" gh pr merge "$nomer" --auto --squash
           echo "- заявка https://github.com/$GITHUB_REPOSITORY/pull/$nomer" >> "$GITHUB_STEP_SUMMARY"
+          # прежние заявки перевода в конфликте с main — закрыть: plan уже вернул их дни в долг, новая заявка их заменяет.
+          # Как в мире — Dependabot сам закрывает свою устаревшую заявку («Superseded by #N»):
+          # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/managing-pull-requests-for-dependency-updates
+          for st in $(gh pr list --state open --limit 100 --json number,headRefName,mergeable \
+              -q ".[] | select((.headRefName | startswith(\"avto/perevod-\")) and .mergeable == \"CONFLICTING\" and .number != ${nomer:-0}) | .number"); do
+            GH_TOKEN="$SLIYANIE_TOKEN" gh pr close "$st" --comment "Закрыта машиной (perevod.yml): конфликт с main, сама не сольётся. Её дни вернулись в долг перевода; новая заявка — #$nomer." \
+              && echo "- закрыта заявка #$st: конфликт с main" >> "$GITHUB_STEP_SUMMARY"
+          done
           # цепочка догона (О2; выключатель RC_PEREVOD = '0' её гасит): заявка сдана, долг остался — следующий прогон сразу, не ждать редкого расписания
           if [ "$DOLG" = true ] && [ "$RC_PEREVOD" != 0 ] && [ "${OSTATOK:-0}" -gt 0 ]; then
             gh workflow run perevod.yml --ref main -f dolg=true
