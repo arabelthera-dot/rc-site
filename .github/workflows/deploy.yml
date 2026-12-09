@@ -498,6 +498,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/vykladka-starye.mjs
   # Выкладка на Pages — одна попытка, без повтора (Р1035 п.6, 05.12.2026; был повтор через 60 с, Р568, Р1032 п.4).
+  # Предел ожидания — 30 мин, а не 10 по умолчанию (п.89, Р1127, 09.12.2026): 48282282841 упал «Timeout reached» в
+  # syncing_files на 10-й минуте при артефакте 819 МБ (размер ровный 808–819 МБ); обычно 30 с, бывает 2–6 мин — разброс
+  # на стороне GitHub. Вход timeout — https://github.com/actions/deploy-pages#inputs. Откат — убрать timeout.
   # Выкладки идут по одной (concurrency: pages у задачи), у deploy-pages свои внутренние повторы статуса.
   # Отказ — красный прогон; отказы за сутки считает сторож (scripts/storozh/storozh.sh), больше одного — Telegram.
   # Откат — revert заявки.
@@ -522,3 +525,4 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: github-pages-zerkalo
+          timeout: 1800000
