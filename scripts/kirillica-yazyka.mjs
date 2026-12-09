@@ -16,6 +16,8 @@
 // r1157-p35: и подписи игр дня искусства (public/assets/iskusstvo-mehaniki/*.js, строки meh.iskusstvo.*, на страницу —
 // window.RC_MEH_STROKI, src/lib/stroki-mehanik.mjs) и лупы галереи (public/assets/rc-lupa.js, строки lupa*, на страницу —
 // window.RC_LUPA_STROKI, src/lib/lupa.mjs): в коде нет русских строк мимо словаря, ключи есть, в словаре языка нет кириллицы.
+// r1159-p35: и «личный след» (public/assets/rc-lichnyy-sled.js, строки lsj*, на страницу — поле s в #rc-kartina-dnya,
+// src/lib/lichnyy-sled.mjs) и «звание:» счёта дня (public/assets/museum-score.js, cfg.zvanie из scoreJs) — так же.
 // Запуск: node scripts/kirillica-yazyka.mjs (в npm run build).
 // Как в мире: проверка «непереведённых строк» в собранном интерфейсе — i18next-parser и eslint-plugin-i18next
 // (https://github.com/edvardchen/eslint-plugin-i18next), Astro — страница на язык (https://docs.astro.build/en/guides/internationalization/).
@@ -28,7 +30,8 @@ import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
 import { strokiObolochki } from '../src/lib/den-razmetka.mjs';
 import { strokiMehanik } from '../src/lib/stroki-mehanik.mjs';
 import { strokiLupy } from '../src/lib/lupa.mjs';
-import { klyuchiStrok } from '../src/lib/yazyki.mjs';
+import { klyuchiStrok, stroka as strokaYazyka } from '../src/lib/yazyki.mjs';
+import { strokiLichnyySleda } from '../src/lib/lichnyy-sled.mjs';
 
 const KIRILLICA = /[Ѐ-ӿ]/;
 const SVOI = new Set(['ru', 'uk', 'kk']); // языки сайта, пишущие кириллицей
@@ -148,5 +151,18 @@ for (const code of [...new Set([...parySpisok].filter((p) => p.endsWith(' iskuss
   }
 }
 console.log(`kirillica-yazyka: игры дня и лупа — языков ${yazykovIgr}`);
+// «Личный след» и «звание:» счёта (r1159-p35): движок — русское только в var RU, ключи есть в словаре lsj*.
+const SLED = 'public/assets/rc-lichnyy-sled.js', SCHET = 'public/assets/museum-score.js';
+const sledJs = fs.readFileSync(SLED, 'utf8'), sledRu = sledJs.match(/var RU = \{[\s\S]*?\};/)?.[0] ?? '';
+const klyuchiSleda = new Set(klyuchiStrok('lsj').map((k) => k[3].toLowerCase() + k.slice(4)));
+if (!sledRu) { oshibok++; console.log(`::error::${SLED}: не найден словарь var RU = {…}`); }
+for (const stroka of bezKomm(sledJs.replace(sledRu, '')).split('\n')) { const s = plohoe(stroka); if (s) { oshibok++; console.log(`::error::${SLED}: русская подпись мимо словаря RU/K.s — «${s.slice(0, 60)}»`); } }
+for (const [, k] of [...sledRu.replace(/\{\s*one:[^}]*\}/g, "''").matchAll(/(\w+)\s*:\s*'/g), ...sledJs.matchAll(/\bt\('(\w+)'\)/g)]) if (!klyuchiSleda.has(k)) { oshibok++; console.log(`::error::${SLED}: подписи «${k}» нет в словаре — добавить lsj${k[0].toUpperCase() + k.slice(1)} в src/data/stroki/ru.json`); }
+const schetJs = bezKomm(fs.readFileSync(SCHET, 'utf8')).replace(/cfg\.zvanie \|\| '[^']*'/, '');
+if (!/cfg\.zvanie/.test(fs.readFileSync(SCHET, 'utf8'))) { oshibok++; console.log(`::error::${SCHET}: «звание:» не берётся из cfg.zvanie`); }
+for (const stroka of schetJs.split('\n')) { const s = plohoe(stroka); if (s && /звание/.test(s)) { oshibok++; console.log(`::error::${SCHET}: подпись «звание» мимо cfg.zvanie — «${s.slice(0, 60)}»`); } }
+for (const code of [...new Set([...parySpisok].filter((p) => p.endsWith(' iskusstvo')).map((p) => p.split(' ')[0]))]) {
+  for (const [k, v] of [...Object.entries(strokiLichnyySleda(code)), ['zvanie', strokaYazyka(code, 'zvanie')]]) { const s = plohoe(typeof v === 'string' ? v : JSON.stringify(v)); if (s) { oshibok++; console.log(`::error::${code}: кириллица в подписи (личный след) ${k} — «${s.slice(0, 60)}» (перевод: node scripts/perevod-strok.mjs ${code})`); } }
+}
 console.log(`kirillica-yazyka: языковых дней ${dney}, пар «язык × музей» для движка календаря ${pary}, языков оболочки ${yazykovObolochki}, находок ${oshibok}`);
 if (oshibok) process.exit(1);

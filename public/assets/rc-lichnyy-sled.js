@@ -27,13 +27,31 @@
   }
   function segodnya() { var x = new Date(); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
   function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
+  // Подписи (r1159-p35): русские — здесь, страница на другом языке кладёт свои в K.s (строки lsj* src/data/stroki,
+  // src/lib/lichnyy-sled.mjs kartinaDannye), формы числа — Intl.PluralRules по K.yazyk.
+  var RU = { videlNet: 'Я видел подлинник', videlDa: '✓ Видел подлинник', kollekciya: 'Моя коллекция: {n} {podlinnikov} видел вживую',
+    podlinnik: { one: 'подлинник', few: 'подлинника', many: 'подлинников' },
+    otmecheno: 'Отмечено: подлинник в моей коллекции.', otmetkaSnyata: 'Отметка снята.', neOtmetka: 'Браузер не даёт сохранить отметку.',
+    zametkaOk: 'Заметка сохранена в этом браузере.', neZametka: 'Браузер не даёт сохранить заметку.',
+    detaliDa: 'Все детали найдены', detaliNet: 'Детали в этот раз не нашлись', pazlDa: 'Пазл собран', stavkaDa: 'Ставка сыграла',
+    stavkaNet: 'Ставка не сыграла', poryadokDa: 'Всё по порядку', sravnenieDa: 'Сравнение угадано', sravnenieNet: 'Сравнение не угадано',
+    kompoziciyaDa: 'Композиция разобрана', sudbaDa: 'Судьба героя прочитана', igraDa: 'Игра дня пройдена', igraNet: 'Игра дня не далась',
+    kartaTekst: 'Моя картина дня, {den}: {chto}{gde}. {fraza} — а ты сможешь?', kartaK: 'Моя картина дня · ', otpravit: 'Отправить другу',
+    skopirovano: 'Скопировано — вставь в сообщение.', videlVzhivuyu: ' · подлинник видел вживую' };
+  var S = K.s || RU;
+  function t(k) { return S[k] || RU[k] || ''; }
+  function sub(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? m : o[k]; }); }
+  function podlinnikov(n) {
+    if (K.s && S.podlinnik) { var kat = w.Intl && Intl.PluralRules ? new Intl.PluralRules(K.yazyk).select(n) : 'other'; return S.podlinnik[kat] || S.podlinnik.other; }
+    return plural(n, RU.podlinnik.one, RU.podlinnik.few, RU.podlinnik.many);
+  }
 
   /* ─ п.23 видел подлинник, заметка, моя коллекция ─ */
   // У изобретений (Р975 п.21) отметка стоит в «Где увидеть подлинник» (#gde-uvidet), подписи кнопки — из data-net/data-da.
   var vz = d.getElementById('vzhivuyu') || d.getElementById('gde-uvidet'), moyo = vz && vz.querySelector('.ls-moyo');
   if (moyo) {
     var kn = moyo.querySelector('.ls-videl'), ta = moyo.querySelector('.ls-zametka'), st = moyo.querySelector('.ls-status'), kol = moyo.querySelector('.ls-kollekciya');
-    var NET = kn.getAttribute('data-net') || 'Я видел подлинник', DA = kn.getAttribute('data-da') || '✓ Видел подлинник';
+    var NET = kn.getAttribute('data-net') || t('videlNet'), DA = kn.getAttribute('data-da') || t('videlDa');
     var pusto = kol.textContent; // «пока пуста» — из разметки, видна до первой отметки (Р928 п.8)
     var pokazat = function () {
       var z = moya();
@@ -42,7 +60,7 @@
       var vse = chitat().k, est = Object.keys(vse).filter(function (k) { return vse[k].videl; });
       kol.textContent = est.length ? '' : pusto;
       if (!est.length) return;
-      kol.appendChild(d.createTextNode('Моя коллекция: ' + est.length + ' ' + plural(est.length, 'подлинник', 'подлинника', 'подлинников') + ' видел вживую'));
+      kol.appendChild(d.createTextNode(sub(t('kollekciya'), { n: est.length, podlinnikov: podlinnikov(est.length) })));
       est.slice(-12).forEach(function (k, i) {
         var x = vse[k];
         kol.appendChild(d.createTextNode(i ? ', ' : ' — '));
@@ -54,7 +72,7 @@
     ta.value = moya().z || '';
     kn.addEventListener('click', function () {
       var ok = izmenit(function (z) { if (z.videl) delete z.videl; else z.videl = segodnya(); });
-      st.textContent = ok ? (moya().videl ? 'Отмечено: подлинник в моей коллекции.' : 'Отметка снята.') : 'Браузер не даёт сохранить отметку.';
+      st.textContent = ok ? t(moya().videl ? 'otmecheno' : 'otmetkaSnyata') : t('neOtmetka');
       pokazat();
     });
     var tm;
@@ -63,7 +81,7 @@
       tm = setTimeout(function () {
         var t = ta.value.trim();
         var ok = izmenit(function (z) { if (t) z.z = t; else delete z.z; });
-        st.textContent = ok ? 'Заметка сохранена в этом браузере.' : 'Браузер не даёт сохранить заметку.';
+        st.textContent = t(ok ? 'zametkaOk' : 'neZametka');
       }, 500);
     });
     moyo.hidden = false;
@@ -146,9 +164,9 @@
   }
 
   /* ─ п.25 «Моя картина дня» после игры ─ */
-  var IGRY = { detali: ['Все детали найдены', 'Детали в этот раз не нашлись'], pazl: ['Пазл собран', ''], stavka: ['Ставка сыграла', 'Ставка не сыграла'],
-    poryadok: ['Всё по порядку', ''], sravnenie: ['Сравнение угадано', 'Сравнение не угадано'],
-    kompoziciya: ['Композиция разобрана', ''], sudba: ['Судьба героя прочитана', ''] };
+  var IGRY = { detali: ['detaliDa', 'detaliNet'], pazl: ['pazlDa', ''], stavka: ['stavkaDa', 'stavkaNet'],
+    poryadok: ['poryadokDa', ''], sravnenie: ['sravnenieDa', 'sravnenieNet'],
+    kompoziciya: ['kompoziciyaDa', ''], sudba: ['sudbaDa', ''] };
   function kopirovat(s) {
     if (navigator.clipboard && w.isSecureContext) return navigator.clipboard.writeText(s);
     return Promise.reject();
@@ -168,16 +186,17 @@
     if (x.e !== 'vyigral' && x.e !== 'proigral') return;
     var igra = String(x.igra || 'igra'), uzel = x.el && x.el.nodeType === 1 ? x.el : null;
     if (!uzel) return;
-    var fraza = (IGRY[igra] || [])[x.e === 'vyigral' ? 0 : 1] || (x.e === 'vyigral' ? 'Игра дня пройдена' : 'Игра дня не далась');
-    var txt = 'Моя картина дня, ' + K.den + ': ' + K.chto + (K.muzej ? ' (' + K.muzej + ')' : '') + '. ' + fraza + ' — а ты сможешь?';
+    var fraza = t((IGRY[igra] || [])[x.e === 'vyigral' ? 0 : 1] || (x.e === 'vyigral' ? 'igraDa' : 'igraNet'));
+    var txt = sub(t('kartaTekst'), { den: K.den, chto: K.chto, gde: K.muzej ? ' (' + K.muzej + ')' : '', fraza: fraza });
     var box = karty[igra];
     if (!box) {
       box = d.createElement('div'); box.className = 'ls-karta';
-      box.innerHTML = '<img class="ls-karta-img" alt="" decoding="async"><div class="ls-karta-t"><span class="ls-karta-k">Моя картина дня · </span>'
+      box.innerHTML = '<img class="ls-karta-img" alt="" decoding="async"><div class="ls-karta-t"><span class="ls-karta-k"></span>'
         + '<b class="ls-karta-chto"></b><span class="ls-karta-gde"></span><span class="ls-karta-itog"></span>'
-        + '<span class="ls-karta-knopki"><button type="button" class="btn gold ls-karta-otpr">Отправить другу</button><span class="ls-karta-st" role="status" aria-live="polite"></span></span></div>';
+        + '<span class="ls-karta-knopki"><button type="button" class="btn gold ls-karta-otpr"></button><span class="ls-karta-st" role="status" aria-live="polite"></span></span></div>';
       box.querySelector('img').src = K.src;
-      box.querySelector('.ls-karta-k').textContent += K.den;
+      box.querySelector('.ls-karta-k').textContent = t('kartaK') + K.den;
+      box.querySelector('.ls-karta-otpr').textContent = t('otpravit');
       box.querySelector('.ls-karta-chto').textContent = K.chto;
       box.querySelector('.ls-karta-gde').textContent = K.muzej;
       var wr = uzel.querySelector('.wrap') || uzel;
@@ -188,7 +207,7 @@
         var st = box.querySelector('.ls-karta-st'), t = box.getAttribute('data-txt'), url = location.origin + location.pathname;
         st.textContent = '';
         var kop = function () {
-          kopirovat(t + ' ' + url).then(function () { st.textContent = 'Скопировано — вставь в сообщение.'; }, function () { st.textContent = t + ' ' + url; });
+          kopirovat(t + ' ' + url).then(function () { st.textContent = t('skopirovano'); }, function () { st.textContent = t + ' ' + url; });
         };
         if (!navigator.share) return kop();
         sdelatOtkrytku(function (f) {
@@ -198,7 +217,7 @@
         });
       });
     }
-    box.querySelector('.ls-karta-itog').textContent = fraza + (moya().videl ? ' · подлинник видел вживую' : '');
+    box.querySelector('.ls-karta-itog').textContent = fraza + (moya().videl ? t('videlVzhivuyu') : '');
     box.setAttribute('data-txt', txt);
   });
 })(window, document);
