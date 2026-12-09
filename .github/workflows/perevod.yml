@@ -487,21 +487,20 @@ jobs:
           # коммита, поверх main молча откатывали то, что main успел слить (08.12: #2430 вернул 305 из 307 файлов #2424 к виду до неё).
           # Прогон и main правили одни строки файла — остаётся слитое в main (git checkout --ours), файл — в сводку; нужен ещё
           # перевод — его снова возьмёт долг (scripts/perevod-dolg.mjs). Не применилось иначе — красный прогон, заявки нет.
-          if [ "$GITHUB_REF_NAME" = main ]; then
-            git diff --cached --binary > "$RUNNER_TEMP/perevod.diff"
-            git reset -q --hard
-            git fetch -q --depth=1 origin main
-            git switch -q -C "$VETKA" FETCH_HEAD
-            if ! git apply --3way "$RUNNER_TEMP/perevod.diff"; then
-              stolk=$(git diff --name-only --diff-filter=U)
-              [ -n "$stolk" ] || { echo "::error::изменения прогона не легли на свежий main — заявку не открываю"; exit 1; }
-              for f in $stolk; do git checkout -q --ours -- "$f" && git add --sparse "$f"; done
-              { echo "- прогон и main правили одни файлы — оставлено слитое в main:"; printf '  - %s\n' $stolk; } | tee -a "$GITHUB_STEP_SUMMARY"
-            fi
-            git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
-          else
-            git switch -q -C "$VETKA"
+          # Ручной пуск на ветке дня (Р1042) — так же, от свежей головы этой ветки (О2 п.4, 09.12.2026): коммит от старого
+          # коммита прогона ветка не принимала, если автор успел её дополнить, — 48253014367 (p35-podpisi-shablona-r1159):
+          # «rejected (fetch first)», 47 мин перевода 10 групп пропали. Откат — вернуть условие «= main» и прежний else.
+          git diff --cached --binary > "$RUNNER_TEMP/perevod.diff"
+          git reset -q --hard
+          git fetch -q --depth=1 origin "$GITHUB_REF_NAME"
+          git switch -q -C "$VETKA" FETCH_HEAD
+          if ! git apply --3way "$RUNNER_TEMP/perevod.diff"; then
+            stolk=$(git diff --name-only --diff-filter=U)
+            [ -n "$stolk" ] || { echo "::error::изменения прогона не легли на свежую $GITHUB_REF_NAME — переводы не сданы"; exit 1; }
+            for f in $stolk; do git checkout -q --ours -- "$f" && git add --sparse "$f"; done
+            { echo "- прогон и $GITHUB_REF_NAME правили одни файлы — оставлено то, что уже в $GITHUB_REF_NAME:"; printf '  - %s\n' $stolk; } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+          git diff --cached --quiet && { echo "Переводы уже свежие."; exit 0; }
           # оценка качества (п. 165) — замечания только подсказка в сводку и заявку (Р627); но без единого словаря имён и реалий
           # src/data/slovar/ оценка падает (код 1) — и прогон красный, заявка не открывается (Р937)
           ocenka=""
