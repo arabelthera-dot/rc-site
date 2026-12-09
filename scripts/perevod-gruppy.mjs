@@ -16,10 +16,18 @@
 // (по умолчанию 3, замер — 3,9): языки по убыванию веса уходят туда, где (нагрузка + вес) / сила меньше — жадная раскладка
 // «сначала длинные» по машинам разной скорости (Graham, https://doi.org/10.1137/0117039; так Knapsack Pro раздаёт тесты
 // по замеренному времени узлов). Облачных групп столько же, языков в них меньше. SILA=1 — змейка, как было.
+// Вес по строкам (О2 п.4, 09.12.2026): язык, который в карточке есть, весил 0,1 — а прогон дня переводит заново и строки
+// без термина словаря (nado в scripts/perevod-dnya.mjs). Словарь пополнен 08.12 (#2459, #2464) после перевода 07.12 —
+// у изобр. 01-28 en, es, fr, de… без термина 84 строки из 281, у 01-21…01-30 таких языков 28; они весили как готовые
+// и копились в одной группе. Теперь вес такого языка — доля строк карточки на перевод заново (не меньше 0,1, как было).
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import YAML from 'yaml';
+import { ustarevshie } from '../src/lib/otpechatok.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
+import { kuski } from '../src/lib/perevod-polya.mjs';
+import { podskazki, slovar } from '../src/lib/perevod-pamyat.mjs';
 
 // ves: { код: вес } — языки по убыванию веса (при равном — порядок kody) змейкой в ceil(n/razmer) групп
 // sila: [сила группы] длиной ceil(n/razmer) — не все 1 → жадная раскладка по силе (см. выше), иначе змейка
@@ -42,12 +50,26 @@ export function razlozhit(kody, razmer, ves = null, sila = null) {
   return g.filter((x) => x.length);
 }
 
+// строки карточки, которые прогон дня переведёт заново (как nado в scripts/perevod-dnya.mjs, без кириллицы — её чинят обороты)
+const perevodimoe = (t, ne) => kuski(t, ne).filter((c) => c.p).map((c) => c.t).join('\n');
+export function zanovo(fayl, c, slova, ne = []) {
+  const staroe = new Set(ustarevshie(fayl).map((u) => `${u.code} ${u.kluch}`));
+  return Object.keys(fayl.ru ?? {}).filter((k) => !(k in (fayl[c] ?? {})) || staroe.has(`${c} ${k}`)
+    || (slova.length > 0 && podskazki(slova, perevodimoe(fayl.ru[k], ne), fayl[c][k], c).length > 0)).length;
+}
+
 // вес языка по карточкам FAYLY (src/content/dni-shablon/<музей>/ММ-ДД.yaml)
-export function vesa(kody, fayly, chitatFayl = (id) => chitat(PAPKA_DNYA, id)) {
+export function vesa(kody, fayly, chitatFayl = (id) => chitat(PAPKA_DNYA, id), slova = null) {
   const ves = Object.fromEntries(kody.map((c) => [c, 0]));
   for (const kart of fayly) {
     const fayl = chitatFayl(`${kart.split('/').at(-2)}-${path.basename(kart, '.yaml')}`);
-    for (const c of kody) ves[c] += !fayl || !Object.keys(fayl[c] ?? {}).length ? 1 : 0.1;
+    const ne = fs.existsSync(kart) ? [].concat(YAML.parse(fs.readFileSync(kart, 'utf8'))?.ne_perevodit ?? []) : [];
+    const vsego = Object.keys(fayl?.ru ?? {}).length;
+    for (const c of kody) {
+      if (!fayl || !Object.keys(fayl[c] ?? {}).length) { ves[c] += 1; continue; }
+      const n = vsego ? zanovo(fayl, c, slova ??= slovar(), ne) : 0;
+      ves[c] += Math.max(0.1, vsego ? n / vsego : 0);
+    }
   }
   return ves;
 }
