@@ -19,7 +19,8 @@ import YAML from 'yaml';
 import { ustarevshie } from '../src/lib/otpechatok.mjs';
 import { PAPKA_DNYA, chitat } from '../src/lib/perevod-papki.mjs';
 import { latinizirovat, ostatki, RUSSKIE } from '../src/lib/latinica.mjs';
-import { doslovnye, perevodimyeStroki, skhemaMuzeya } from '../src/lib/perevod-polya.mjs';
+import { doslovnye, kuski, perevodimyeStroki, skhemaMuzeya } from '../src/lib/perevod-polya.mjs';
+import { podskazki, slovar } from '../src/lib/perevod-pamyat.mjs';
 import { MUZEI_PEREVODA, MUZEI_PUNKTA4, MUZEI_S_PEREVODOM } from '../src/lib/yazyki.mjs';
 
 const DIR = 'src/content/dni-shablon';
@@ -35,6 +36,15 @@ const kirillicaImen = (fayl, ne) => KODY.filter((c) => !(c in RUSSKIE) && !fayl.
 // Раньше такие языки долгом не считались — 194 страницы января с файлом перевода отвечали 404.
 const kirillicaOstalas = (fayl, ne) => KODY.filter((c) => !fayl._gotovo?.[c]
   && Object.entries(fayl[c] ?? {}).some(([k, t]) => k in fayl.ru && ostatki(t, doslovnye(fayl.ru[k], k, ne), c, () => '') !== t));
+
+// О2, пункт 4 учёта (09.12.2026): язык без _gotovo, у которого не на месте термин словаря (src/data/slovar/), — долг
+// «термины словаря»: perevod-dnya.mjs снимает готовность за пустые строки, кириллицу и термины (pomehi), а долг знал только
+// первые две — у дня со всеми языками такой язык не брался больше никогда (в main 28 языков дней Изобретений 01-21…01-30
+// без страницы; прогон дня строку без термина переводит заново). Ничего не перевёл — цепочка стоит до расписания (perevod.yml).
+const SLOVA = slovar();
+const perevodimoe = (t, ne) => kuski(t, ne).filter((c) => c.p).map((c) => c.t).join('\n');
+const terminyNeNaMeste = (fayl, ne) => KODY.filter((c) => !fayl._gotovo?.[c] && Object.keys(fayl[c] ?? {}).length
+  && Object.entries(fayl[c]).some(([k, t]) => k in fayl.ru && podskazki(SLOVA, perevodimoe(fayl.ru[k], ne), t, c).length));
 
 export async function dolg(muzei_ = MUZEI_PEREVODA) {
   const out = [];
@@ -55,14 +65,15 @@ export async function dolg(muzei_ = MUZEI_PEREVODA) {
         else if (ustarevshie(fayl).some((u) => u.prichina !== 'net-ru')) prichina = 'перевод устарел';
         else if (kirillicaImen(fayl, [].concat(d.ne_perevodit ?? [])).length) prichina = `имена кириллицей: ${kirillicaImen(fayl, [].concat(d.ne_perevodit ?? [])).join(', ')}`;
         else if (kirillicaOstalas(fayl, [].concat(d.ne_perevodit ?? [])).length) prichina = `кириллица в переводе: ${kirillicaOstalas(fayl, [].concat(d.ne_perevodit ?? [])).join(', ')}`;
+        else if (terminyNeNaMeste(fayl, [].concat(d.ne_perevodit ?? [])).length) prichina = `термины словаря: ${terminyNeNaMeste(fayl, [].concat(d.ne_perevodit ?? [])).join(', ')}`;
       }
       if (prichina) out.push({ kart, prichina });
     }
   }
-  // сначала дни без страницы на языке (перевода нет, нет языков, имена или прочая кириллица в переводе), потом дни музеев,
+  // сначала дни без страницы на языке (перевода нет, нет языков, имена или прочая кириллица в переводе, термины словаря), потом дни музеев,
   // чьи страницы на языках ещё не строятся (MUZEI_PEREVODA без MUZEI_S_PEREVODOM — перевод впрок), потом устаревшие — устаревший перевод страницу не прячет
   const rang = (x) => (!MUZEI_S_PEREVODOM.includes(x.kart.split('/').at(-2)) ? 1
-    : x.prichina === 'перевода нет' || /^(нет языков|имена кириллицей|кириллица в переводе)/.test(x.prichina) ? 0 : 2);
+    : x.prichina === 'перевода нет' || /^(нет языков|имена кириллицей|кириллица в переводе|термины словаря)/.test(x.prichina) ? 0 : 2);
   // месяц — раньше ранга: работа идёт по январю (пункт 4 учёта — январь на 40 языках), февраль не обгоняет январский долг
   const mesyac = (x) => path.basename(x.kart).slice(0, 2);
   // музеи пункта 4 — раньше прочих (08.12.2026): цепочка берёт 2 тяжёлые карточки за прогон ~80 мин, а 10 из 52 январских дней
