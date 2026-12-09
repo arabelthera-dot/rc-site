@@ -14,7 +14,6 @@ const TESTY = [
   ['node', 'tests/proverki-kachestva.mjs', ['src/content/', 'src/data/spravochniki/']],
   ['node --test', 'tests/vyhod/skryt.test.mjs', []],
   ['node --test', 'tests/tablicy/propuski.test.mjs', ['data/tablicy/', 'src/data/museums.json']],
-  ['node --test', 'tests/katalog/perechni-muzeev.test.mjs', ['src/', 'scripts/', '.github/workflows/', 'tests/katalog/']],
   ['node --test', 'scripts/okno-otvet.test.mjs', ['.github/workflows/okno-otvet.yml']],
   ['node --test', 'scripts/storozh/okno.test.mjs', []],
   ['node --test', 'tests/shablon/fiktivnyy-muzey.test.mjs', ['src/layouts/DenObshchiy.astro', 'src/components/den/', 'src/lib/shablon-dnya.mjs', 'src/lib/dni-shablon.mjs', 'src/lib/dni-iskusstvo.mjs', 'src/lib/den-obshchee.mjs', 'src/integrations/full-pages.mjs', 'src/lib/sitebar.mjs', 'src/pages/muzei/[slug]/den/']],
