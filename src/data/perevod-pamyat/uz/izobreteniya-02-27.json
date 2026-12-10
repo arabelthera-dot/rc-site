@@ -1,0 +1,633 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"100 лет стебельчатой кожной пластике по методу В. П. Филатова\"": {
+   "t": "\"V.P. Filatovning usuli bo'yicha 100 yillik terini plastiklashtirish\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"100 лет стебельчатой кожной пластике по методу В. П. Филатова\" - научная статья, КиберЛенинка": {
+   "t": "\"V. P. Filatov usuli bo'yicha 100 yillik teri plastikasi\" — ilmiy maqola, CyberLeninka",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"150 лет со дня рождения офтальмолога В. П. Филатова\"": {
+   "t": "\"Oftalmolog V. P. Filatovning tug'ilgan kunidan 150 yil\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"150 лет со дня рождения офтальмолога В. П. Филатова\" - Российская государственная библиотека для слепых": {
+   "t": "\"Oftalmolog V.P. Filatovning tug'ilgan kunidan 150 yil\" — Rossiya davlat ko'rlar kutubxonasi",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Академик Владимир Петрович Филатов\" - \"Кто есть кто в медицине\", 2025": {
+   "t": "\"Akademik Vladimir Petrovich Filatov\" — \"Tibbiyotda kim kim\", 2025",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Милосердие.ru\"": {
+   "t": "\"Mehribonlik.ru\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Одаренные светом.": {
+   "t": "\"Nur bilan to'ldirilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Одаренные светом. Врач Филатов доказал, что и слепым можно вернуть зрение\" - \"Аргументы и факты\"": {
+   "t": "\"Nur bilan to'ldirilgan. Shifokor Filatov ko'rlarning ham ko'zlari ochilishini isbotladi\" — \"Argumentlar va faktlar\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Он дарил людям свет: 150 лет назад родился врач-офтальмолог Владимир Филатов\"": {
+   "t": "\"U odamlarga nur berdi: 150 yil oldin oftalmolog shifokor Vladimir Filatov dunyoga keldi\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Он дарил людям свет: 150 лет назад родился врач-офтальмолог Владимир Филатов\" - журнал \"Родина\"": {
+   "t": "\"U odamlarga yorugʻlik berdi: 150 yil oldin oftalmolog shifokor Vladimir Filatov dunyoga keldi\" — \"Rodina\" jurnali",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Офтальмолог Владимир Филатов: подвиг аполитичности\"": {
+   "t": "\"Oftalmolog Vladimir Filatov: siyosatsizlik qahramoni\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Офтальмолог Владимир Филатов: подвиг аполитичности\" - \"Милосердие.ru\"": {
+   "t": "\"Oftalmolog Vladimir Filatov: siyosatsizlik qahramoni\" — \"Miloserdiye.ru\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Тканевая терапия\" - Большая советская энциклопедия": {
+   "t": "\"To'qimalar terapiyasi\" — Katta sovet ensiklopediyasi",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Тканевая терапия\" - Популярная медицинская энциклопедия": {
+   "t": "\"To'qimalar terapiyasi\" — Mashhur tibbiy ensiklopediya",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Трупное заражение\"": {
+   "t": "\"O'lik infektsiya\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Филатовский стебель\" вернул миллионы губ, щек и носов раненым двух мировых войн": {
+   "t": "\"Filatov shtampi\" ikki jahon urushida yarador bo'lgan millionlab odamlarning lablari, tizzalari va burunlarini tikladi",
+   "iz": "izobreteniya-02-27"
+  },
+  "\"Хирург от Бога\" - \"АиФ - Ульяновск\"": {
+   "t": "\"Xudodan kelgan jarroh\" — \"AIF — Ulyanovsk\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "16 дней - это от освобождения из-под ареста до первенства": {
+   "t": "16 kun — bu qamoqdan ozod bo ' lishdan to chempionlikkacha",
+   "iz": "izobreteniya-02-27"
+  },
+  "1946 - это японские ученые": {
+   "t": "1946 yilda yaponiyalik olimlar",
+   "iz": "izobreteniya-02-27"
+  },
+  "23 депутата парламента Японии приехали к Филатову и открыли у себя общество его имени": {
+   "t": "Yaponiya parlamentining 23 nafar deputati Filatovga tashrif buyurib, uning nomidagi jamiyatni ochdi",
+   "iz": "izobreteniya-02-27"
+  },
+  "27 февраля - день музея; 6 мая 1931 года в Одессе Владимир Филатов первым в мире вернул слепому зрение роговицей умершего человека.": {
+   "t": "27 fevral — muzey kuni; 1931 yil 6 mayda Odessada Vladimir Filatov dunyodagi birinchi bo'lib ko'rning ko'zini o'lgan odamning shoxog'i bilan qaytargan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "27 февраля · Пересадка роговицы": {
+   "t": "27 fevral · Ko ' rg ' oqni ko ' chirib o ' tkazish",
+   "iz": "izobreteniya-02-27"
+  },
+  "40 см - это трубка из кожи": {
+   "t": "40 sm — bu charm shlang",
+   "iz": "izobreteniya-02-27"
+  },
+  "6 мая 1931 · Одесса": {
+   "t": "1931 yil 6 may · Odessa",
+   "iz": "izobreteniya-02-27"
+  },
+  "6 мая 1931 года в Одессе Владимир Филатов первым в мире вернул слепому зрение роговицей умершего человека.": {
+   "t": "1931-yil 6-mayda Odessada Vladimir Filatov dunyodagi birinchi bo'lib ko'rning ko'zini o'lgan odamning shoxchasi bilan qaytargan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Академик глазной клиники": {
+   "t": "Ko ' z klinikasi akademigi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Англичанин Гиллис придумал кожный стебель позже - и сам признал первенство Филатова": {
+   "t": "Ingliz Gillis charm po ' stini keyinroq ixtiro qildi — va o ' zi Filatovning ustunligini tan oldi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Арест и 16 дней": {
+   "t": "Qamoq va 16 kun",
+   "iz": "izobreteniya-02-27"
+  },
+  "Ассистент клиники": {
+   "t": "Klinika yordamchisi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Бельмо светлеет": {
+   "t": "Belmo yorishib bormoqda",
+   "iz": "izobreteniya-02-27"
+  },
+  "В апреле 1931-го Филатова выпустили из-под ареста, а через 16 дней он сделал мировое первенство": {
+   "t": "1931-yil aprel oyida Filatov qamoqdan ozod bo'ldi va 16 kundan so'ng u jahon chempionligini qo'lga kiritdi",
+   "iz": "izobreteniya-02-27"
+  },
+  "В апреле 1931-го Филатова выпустили из-под ареста, а через 16 дней он сделал мировое первенство.": {
+   "t": "1931 yil aprel oyida Filatov qamoqdan ozod bo'ldi, 16 kundan so'ng esa u jahon chempionati musobaqasini o'tkazdi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "В апреле 1931-го Филатова выпустили из-под ареста, а через 16 дней он сделал мировое первенство. Коллеги пугали \"трупным заражением\" - Филатов все равно пересадил роговицу умершего, и все обошлось.": {
+   "t": "1931 yil aprel oyida Filatov qamoqdan ozod bo'ldi, 16 kundan so'ng esa u jahon chempionati musobaqasini o'tkazdi. Hamkasblari \"o'lik infektsiya\" bilan qo'rqitishdi — Filatov baribir marhumning ko'zoynagini transplantatsiya qildi va hammasi yaxshi bo'ldi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "В каком году японские ученые приехали учиться у Филатова?": {
+   "t": "Yaponiyalik olimlar qaysi yili Filatovga o'qishga kelishdi?",
+   "iz": "izobreteniya-02-27"
+  },
+  "В отверстие вставляют кусочек здоровой роговицы умершего человека": {
+   "t": "Oʻlgan kishining sogʻlom koʻzoynak qismining bir qismini teshik ichiga solib qoʻyishadi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Владимир Филатов, глазной хирург": {
+   "t": "Vladimir Filatov, koʻz jarrohligi shifokori",
+   "iz": "izobreteniya-02-27"
+  },
+  "Вокруг роговицы умершего у слепого начало светлеть бельмо - так родилась тканевая терапия": {
+   "t": "Koʻzi ojiz kishining koʻzoynagi atrofida belmo paydo boʻldi — shunday qilib toʻqima terapiyasi tugʻildi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Вокруг роговицы умершего у слепого начало светлеть бельмо - так родилась тканевая терапия.": {
+   "t": "Ko'zi ojiz odamning ko'zoynagi atrofida chiroq paydo bo'ldi va shu tariqa to'qima terapiyasi paydo bo'ldi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Вокруг роговицы умершего у слепого начало светлеть бельмо - так родилась тканевая терапия. Филатов открыл: ткань на грани жизни и смерти сама копит лекарство.": {
+   "t": "Ko'zi ojiz odamning ko'zoynagi atrofida chiroq paydo bo'ldi va shu tariqa to'qima terapiyasi paydo bo'ldi. Filatov kashf etgan: hayot va o'lim chegarasidagi to'qima o'z-o'zidan dori jamlaydi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Врач Филатов доказал, что и слепым можно вернуть зрение\" - \"Аргументы и факты\"": {
+   "t": "Shifokor Filatov ko'rlarning ham ko'zlari ochilishini isbotladi\" — \"Argumentlar va faktlar\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "Выцветший портрет: мужчина с бородкой в пиджаке и галстуке смотрит в сторону": {
+   "t": "Bo'yalgan portret: piyoda va galstukdagi soqolli kishi bir tomonga qarayapti",
+   "iz": "izobreteniya-02-27"
+  },
+  "Глазной хирург": {
+   "t": "Ko ' z jarrohligi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Голос ведет по залу Филатова: от двух неудачных пересадок через арест к слепому, который прозрел, и к японцам, приехавшим учиться.": {
+   "t": "Uning ovozi Filatov xonasi bo'ylab ketadi: ikki marta muvaffaqiyatsizlikka uchragan ko'chirilishdan, hibsga olinganidan so'ng, ko'rning ko'zlari ochilganidan va o'qishga kelgan yaponlargacha.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Две неудачи": {
+   "t": "Ikkita muvaffaqiyatsizlik",
+   "iz": "izobreteniya-02-27"
+  },
+  "Две пересадки, в 1912-м и 1914-м, провалились - Филатов не бросил, и слепой прозрел": {
+   "t": "1912 va 1914 yillarda ikki marta ko'chirib o'tish muvaffaqiyatsizlikka uchradi — Filatov taslim bo'lmadi va ko'zi ochildi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Для викторины нужен JavaScript. Ответы: 16 дней; 1946 год; 23 депутата; до 40 сантиметров; девяти тысячам слепых.": {
+   "t": "Bu savollar uchun JavaScript kerak. Javoblar: 16 kun; 1946 yil; 23 deputat; 40 santimetrgacha; to'qqiz ming ko'r.",
+   "iz": "izobreteniya-02-27"
+  },
+  "До операции мир затянут бельмом, после - ясен.": {
+   "t": "Jarrohlik operatsiyasidan oldin dunyoni bezovta qilamiz, undan keyin — aniq.",
+   "iz": "izobreteniya-02-27"
+  },
+  "До операции мир затянут бельмом, после - ясен. Тяни шторку \"до/после\" и снимай бельмо со всех сцен, пока пациент не прозреет.": {
+   "t": "Jarrohlik operatsiyasidan oldin dunyoni bezovta qilamiz, undan keyin — aniq. Oldingi va keyingi pardozni tortib, bemor ko'rmaguncha barcha sahnalarni yoping.",
+   "iz": "izobreteniya-02-27"
+  },
+  "До скольких сантиметров бывала трубка из кожи - \"филатовский стебель\"?": {
+   "t": "\"Filatning poyagi\" deb atalgan teridan yasalgan quvur necha santimetrgacha bo'lgan?",
+   "iz": "izobreteniya-02-27"
+  },
+  "Еще 5 - о стебле и признании": {
+   "t": "Yana 5 ta — tayanch va tan olish",
+   "iz": "izobreteniya-02-27"
+  },
+  "И. Д. Воронина": {
+   "t": "I. D. Voronin",
+   "iz": "izobreteniya-02-27"
+  },
+  "И. Д. Воронина - Госкаталог музейного фонда РФ": {
+   "t": "I. D. Voronin — RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "И. Д. Воронина.": {
+   "t": "I. D. Voronin tomonidan yozilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Как слепой увидел свет чужими глазами": {
+   "t": "Koʻzi koʻr odamning koʻzlari bilan nurni koʻrganligi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Как это работало дальше: вокруг роговицы умершего у слепого начало светлеть бельмо - так родилась тканевая терапия.": {
+   "t": "Bu qanday amalga oshdi: ko'zi ojiz kishining ko'zoynagi atrofida chiroq paydo bo'ldi — shunday qilib to'qima terapiyasi tug'ildi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Книга В. П. Филатова \"Оптическая пересадка роговицы и тканевая терапия\"": {
+   "t": "V. P. Filatovning \"Kornea optik transplantatsiyasi va to'qimali terapiya\" kitobi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Книга В. П. Филатова \"Оптическая пересадка роговицы и тканевая терапия\", 1945": {
+   "t": "V. P. Filatovning \"Korniyakning optik transplantatsiyasi va to'qima terapiyasi\" kitobi, 1945",
+   "iz": "izobreteniya-02-27"
+  },
+  "Книга В. П. Филатова \"Оптическая пересадка роговицы и тканевая терапия\", 1945.": {
+   "t": "V. P. Filatovning \"Korniyakning optik transplantatsiyasi va to'qimali terapiya\" kitobi, 1945.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Книга В. П. Филатова \"Оптическая пересадка роговицы и тканевая терапия\", 1945. Хранит Российский музей медицины НИИ общественного здоровья имени Н. А. Семашко.": {
+   "t": "V. P. Filatovning \"Korniyakning optik transplantatsiyasi va to'qimali terapiya\" kitobi, 1945. N. A. Semashko nomidagi Jamoat salomatligi ilmiy-tadqiqot institutining Rossiya tibbiyot muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Книга В. П. Филатова \"Оптическая пересадка роговицы и тканевая терапия\", Российский музей медицины НИИ общественного здоровья имени Н. А. Семашко - Госкаталог музейного фонда РФ": {
+   "t": "V. P. Filatovning \"Kornea optik transplantatsiyasi va to'qimali terapiya\" kitobi, Rossiya tibbiyot muzeyi N. A. Semashko nomidagi jamoat salomatligi ilmiy-tadqiqot instituti — RF davlat muzey jamg'armasi katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Кожный \"филатовский стебель\" хирурги шьют до сих пор - больше ста лет": {
+   "t": "Jarrohlar yuz yildan ortiq vaqt davomida teriga \"filat toʻgʻriligi\"ni tikishadi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Коллеги пугали \"трупным заражением\" - Филатов все равно пересадил роговицу умершего, и все обошлось": {
+   "t": "Hamkasblari \"o'lik infektsiya\" bilan qo'rqitishdi — Filatov baribir marhumning ko'zoynagini transplantatsiya qildi va hammasi yaxshi chiqdi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Коллеги пугали \"трупным заражением\" - Филатов все равно пересадил роговицу умершего, и все обошлось.": {
+   "t": "Hamkasblari \"o'lik infektsiya\" bilan qo'rqitishdi — Filatov baribir marhumning ko'zoynagini transplantatsiya qildi va hammasi yaxshi bo'ldi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Мордовский республиканский объединенный краеведческий музей им.": {
+   "t": "O ' simov nomidagi Mordoviya respublika birlashgan o ' zani bilish muzeyi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина": {
+   "t": "O ' simov nomidagi Mordoviya respublika birlashgan o ' zani bilish muzeyi. I. D. Voronin",
+   "iz": "izobreteniya-02-27"
+  },
+  "Обложка старой книги: темная ткань, сверху золотыми буквами имя академика и название, внизу год 1945": {
+   "t": "Eski kitobning muqovasi: qorong'i gazlama, yuqori qismida oltin harflar bilan akademikning ismi va nomi, pastki qismida 1945 yil",
+   "iz": "izobreteniya-02-27"
+  },
+  "Один одесский врач вернул зрение девяти тысячам слепых": {
+   "t": "Odessalik bir shifokor toʻqqiz ming koʻrning koʻzini ochdi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Острым краем трепана в бельме вырезают круглое отверстие": {
+   "t": "Trepanning oʻtkir qirralari bilan belmda dumaloq teshik kesib chiqariladi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Ответы: 16 дней; 1946 год; 23 депутата; до 40 сантиметров; девяти тысячам слепых.": {
+   "t": "Javoblar: 16 kun; 1946 yil; 23 deputat; 40 santimetrgacha; to'qqiz ming ko'r.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Первая в мире пересадка роговицы от умершего человека": {
+   "t": "Dunyodagi birinchi marotaba oʻlgan odamdan kornea transplantatsiyasi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Первая в мире пересадка роговицы от умершего человека · 1931": {
+   "t": "Dunyodagi birinchi marhum kishidan ko ' rg ' oq qavat transplantatsiyasi · 1931",
+   "iz": "izobreteniya-02-27"
+  },
+  "Первая в мире пересадка роговицы от умершего человека, 1931": {
+   "t": "Dunyodagi birinchi marhum odamdan kornea transplantatsiyasi, 1931",
+   "iz": "izobreteniya-02-27"
+  },
+  "Первая в мире пересадка роговицы от умершего человека, 1931 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "O'lgan odamdan dunyodagi birinchi ko'zoynak transplantatsiyasi, 1931 — \"Ruslar dunyoda birinchi bo'lib nimani ixtiro qilishdi\" muzeyi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Пересадка роговицы": {
+   "t": "Kornea transplantatsiyasi",
+   "iz": "izobreteniya-02-27"
+  },
+  "После Хиросимы японские ученые приехали учиться у Филатова - в 1946 году": {
+   "t": "Xirosimadan keyin yapon olimlari Filatovdan oʻqishga kelishdi — 1946 yilda",
+   "iz": "izobreteniya-02-27"
+  },
+  "После Хиросимы японские ученые приехали учиться у Филатова - в 1946 году. 23 депутата парламента Японии приехали к Филатову и открыли у себя общество его имени.": {
+   "t": "Xirosimadan so'ng yapon olimlari Filotovdan o'qishga kelishdi — 1946 yilda Yaponiya parlamentining 23 deputati Filotovga kelishdi va o'zlarida uning nomidagi jamiyatni ochishdi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Роговица": {
+   "t": "Boʻgʻiz",
+   "iz": "izobreteniya-02-27"
+  },
+  "Роговица приживается - и свет снова проходит в глаз": {
+   "t": "Koʻzguga yana nur kiradi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Российская государственная библиотека для слепых": {
+   "t": "Rossiyaning ko ' zi ojizlar uchun davlat kutubxonasi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Российский музей медицины НИИ общественного здоровья имени Н. А. Семашко": {
+   "t": "Rossiya tibbiyot muzeyi N. A. Semashko nomidagi Jamoat salomatligi ilmiy-tadqiqot instituti",
+   "iz": "izobreteniya-02-27"
+  },
+  "Саранск": {
+   "t": "Saransk shahri",
+   "iz": "izobreteniya-02-27"
+  },
+  "Скольким слепым вернул зрение один одесский врач?": {
+   "t": "Odessalik shifokor necha ko'rning ko'zini ochdi?",
+   "iz": "izobreteniya-02-27"
+  },
+  "Сколько депутатов парламента Японии приехали к Филатову?": {
+   "t": "Yaponiya parlamentining necha a'zosi Filatovga tashrif buyurdi?",
+   "iz": "izobreteniya-02-27"
+  },
+  "Слепой прозрел": {
+   "t": "Koʻrning koʻzlari ochildi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Сталинскую премию Филатов себе не взял: раздал детским домам и храму": {
+   "t": "Stalin mukofoti Filatovni oʻziga olmagan: bolalar uylari va maʼbadga tarqatgan",
+   "iz": "izobreteniya-02-27"
+  },
+  "Старая фотография: врач с бородкой в белом халате и шапочке сидит в плетеном кресле, рядом на столе черепа и книги": {
+   "t": "Qadimgi fotosurat: oq palto va bosh kiyimli shifokor, stolda o'tiradi, yonida bosh suyak va kitoblar",
+   "iz": "izobreteniya-02-27"
+  },
+  "Старая фотография: высокое окно с аркой распахнуто в сад, у стола сидят люди в белом, в углу бюст на полке": {
+   "t": "Qadimgi fotosurat: baland arxali deraza bog'ga ochilgan, stol yonida oq kiyimdagi odamlar o'tirgan, burchakda to'shakda bust",
+   "iz": "izobreteniya-02-27"
+  },
+  "Старая фотография: пожилой лысый человек с бородкой стоит у кафедры с раскрытой папкой перед полным залом": {
+   "t": "Qadimgi fotosurat: sochli, soqolli keksa kishi kafedra oldida toʻla zal oldida ochiq papka bilan turibdi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Старая фотография: седой бородатый человек в очках и темной шапочке говорит в микрофон за трибуной": {
+   "t": "Eski fotosurat: koʻzoynakli, qora shlyapa kiygan, soqolli odam mikrofonga gapirmoqda",
+   "iz": "izobreteniya-02-27"
+  },
+  "Старая фотография: хирурги в масках и белых шапочках склонились над больным в операционной, один держит лампу на проводе": {
+   "t": "Qadimgi fotosurat: operatsiya xonasida shifokorlar bemorning ustiga boshini egib, bitta chiroqni simda ushlab turishadi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Статья о пластической хирургии - \"Лента.ру\", 28.02.2015": {
+   "t": "Plastik jarrohlik haqidagi maqola — \"Lenta.ru\", 28.02.2015",
+   "iz": "izobreteniya-02-27"
+  },
+  "Трубка из кожи длиной до 40 см \"шагала\" по телу раненого к ране на лице": {
+   "t": "Jarohatlangan odamning tanasi bo'ylab yuzidagi yarasiga qadar 40 sm uzunlikdagi teridan yasalgan quvur",
+   "iz": "izobreteniya-02-27"
+  },
+  "Ты прошел зал Владимира Филатова.": {
+   "t": "Siz Vladimir Filatovning zalidan o'tdingiz.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Тяни шторку \"до/после\" и снимай бельмо со всех сцен, пока пациент не прозреет.": {
+   "t": "Oldingi va keyingi pardozni tortib, bemor ko'rmaguncha barcha sahnalarni yoping.",
+   "iz": "izobreteniya-02-27"
+  },
+  "У слепого глаз закрыт мутным бельмом - свет не проходит": {
+   "t": "Koʻzi koʻrning koʻzidan nur oʻtmaydi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Учиться у Филатова": {
+   "t": "Filatovdan oʻrganish",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов Владимир Петрович": {
+   "t": "Filatov Vladimir Petrovich",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов вернул зрение девяти тысячам слепых - и первым в мире взял для этого роговицу умершего": {
+   "t": "Filatov toʻqqiz ming koʻrning koʻzini ochdi — va bu uchun dunyodagi birinchi marotaba oʻlgan kishining koʻzoynagini oldi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов оперировал Сталину глаукому - и получил в подарок целый институт": {
+   "t": "Filatov Stalinga glaukomani operatsiya qildi — va butun institutni sovgʻa qildi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов открыл: ткань на грани жизни и смерти сама копит лекарство": {
+   "t": "Filatov kashf etdi: hayot va oʻlim chegarasidagi toʻqima oʻzi dori-darmon yigʻadi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов открыл: ткань на грани жизни и смерти сама копит лекарство.": {
+   "t": "Filatov kashf etgan: hayot va o'lim chegarasidagi to'qima o'z-o'zidan dori jamlaydi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов первым в мире вернул слепому зрение роговицей умершего человека - 6 мая 1931-го": {
+   "t": "Filatov dunyoda birinchi bo ' lib ko ' zi ojizga o ' limgan odamning shoxini qaytardi — 1931-yil 6-may",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов первым в мире вернул слепому зрение роговицей умершего человека - 6 мая 1931-го. Две пересадки, в 1912-м и 1914-м, провалились - Филатов не бросил, и слепой прозрел.": {
+   "t": "Filatov dunyoda birinchi bo'lib ko'rning ko'zini o'lgan odamning shoxog'i bilan tikladi — 1931-yil 6-may. 1912 va 1914 yillarda ikki marta ko'chirib o'tish muvaffaqiyatsizlikka uchradi — Filatov taslim bo'lmadi va ko'zi ochildi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Филатов первым в мире вернул слепому зрение роговицей умершего человека: два провала, арест, 16 дней - и прозрение, а следом тканевая терапия.": {
+   "t": "Filatov dunyodagi birinchi odam bo'lib, ko'rning ko'zini o'lgan kishining ko'zoynagi bilan tikladi: ikki marta muvaffaqiyatsizlikka uchradi, hibsga olindi, 16 kun — va ko'rish qobiliyati, keyin esa to'qima terapiyasi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в кабинете за изучением глазных впадин на черепах\"": {
+   "t": "\"Akademik V. P. Filatov kapalaklarning ko'z qopqog'ini o'rganish xonasida\" fotosurati",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в кабинете за изучением глазных впадин на черепах\", 1930-е. Хранит Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина.": {
+   "t": "\"Akademik V.P. Filatovning toshbaqalarning ko'z qopqog'ini o'rganish xonasidagi\" fotosurati, 1930-yillar Uning nomidagi Mordoviya respublika birlashgan o'lkashunoslik muzeyi saqlanmoqda. I. D. Voronin tomonidan yozilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в кабинете за изучением глазных впадин на черепах\", Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина - Госкаталог музейного фонда РФ": {
+   "t": "\"Akademik V.P. Filatovning toshbaqalarning ko'z qopqog'ini o'rganish xonasida\" fotosurati, Mordofa nomidagi respublika birlashgan vatanshunoslik muzeyi I. D. Voronin — RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в кабинете\", 1930-е": {
+   "t": "\"Akademik V. P. Filatov kabinetda\", 1930-yillar fotosurati",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в операционной\"": {
+   "t": "\"Akademik V.P. Filatov operatsiya xonasida\" fotosurati",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в операционной\", 1950": {
+   "t": "\"Akademik V. P. Filatovning operatsiya xonasidagi\" fotosurati, 1950",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в операционной\", 1950.": {
+   "t": "\"Akademik V. P. Filatovning operatsiya xonasidagi\" fotosurati, 1950.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в операционной\", 1950. Хранит Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина.": {
+   "t": "\"Akademik V. P. Filatovning operatsiya xonasidagi\" fotosurati, 1950. Uning nomidagi Mordoviya respublika birlashgan o'lkashunoslik muzeyi saqlanmoqda. I. D. Voronin tomonidan yozilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов в операционной\", Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина - Госкаталог музейного фонда РФ": {
+   "t": "\"Akademik V. P. Filatov operatsiya xonasida\" fotosurati, Mordoba respublika birlashgan o'zboshimchalik muzeyi I. D. Voronin — RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов за трибуной с микрофоном\"": {
+   "t": "\"Akademik V.P. Filatov mikrofonli minbarda\" fotosurati",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов за трибуной с микрофоном\", 1955.": {
+   "t": "\"Akademik V. P. Filatov mikrofonli tribuna ortida\" fotosurati, 1955.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов за трибуной с микрофоном\", 1955. Хранит Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина.": {
+   "t": "\"Akademik V. P. Filatov mikrofonli tribuna ortida\" fotosurati, 1955. Uning nomidagi Mordoviya respublika birlashgan o'lkashunoslik muzeyi saqlanmoqda. I. D. Voronin tomonidan yozilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов за трибуной с микрофоном\", Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина - Госкаталог музейного фонда РФ": {
+   "t": "\"Akademik V. P. Filatov mikrofonli minbar ortida\" fotosurati, Mordoba nomidagi respublika birlashgan o'lkashunoslik muzeyi I. D. Voronin — RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов читает лекцию в Союзе писателей\"": {
+   "t": "Foto \"Akademik V.P. Filatov Yozuvchilar uyushmasida ma'ruza o'qiydi\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов читает лекцию в Союзе писателей\", 1952.": {
+   "t": "Foto \"Akademik V.P. Filatov Yozuvchilar uyushmasida ma'ruza o'qiydi\", 1952.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов читает лекцию в Союзе писателей\", 1952. Хранит Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина.": {
+   "t": "Foto \"Akademik V.P. Filatov Yozuvchilar uyushmasida ma'ruza o'qiydi\", 1952. Uning nomidagi Mordoviya respublika birlashgan o'lkashunoslik muzeyi saqlanmoqda. I. D. Voronin tomonidan yozilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Академик В. П. Филатов читает лекцию в Союзе писателей\", Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина - Госкаталог музейного фонда РФ": {
+   "t": "\"Akademik V.P.Filatov Yozuvchilar uyushmasida ma'ruza o'qiydi\" fotosurati I. D. Voronin — RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Вид из конференц-зала Института имени академика В. П. Филатова на Пролетарский бульвар\"": {
+   "t": "\"Akademik V.P. Filatov nomidagi institutning konferensiya zalidan Proletar bulvarining ko'rinishi\"",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Вид из конференц-зала Института имени академика В. П. Филатова на Пролетарский бульвар\", 1956.": {
+   "t": "\"Akademik V. P. Filatov nomidagi institutning konferensiya zalidan Proletar bulvarining ko'rinishi\" fotosurati, 1956.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Вид из конференц-зала Института имени академика В. П. Филатова на Пролетарский бульвар\", 1956. Хранит Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина.": {
+   "t": "\"Akademik V. P. Filatov nomidagi institutning konferensiya zalidan Proletar bulvarining ko'rinishi\" fotosurati, 1956. Uning nomidagi Mordoviya respublika birlashgan o'lkashunoslik muzeyi saqlanmoqda. I. D. Voronin tomonidan yozilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Вид из конференц-зала Института имени академика В. П. Филатова на Пролетарский бульвар\", Мордовский республиканский объединенный краеведческий музей им.": {
+   "t": "Foto \"Akademik V.P.Filatov nomidagi institutning konferensiya zalidan Proletar bulvarining ko'rinishi\".",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото \"Вид из конференц-зала Института имени академика В. П. Филатова на Пролетарский бульвар\", Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина - Госкаталог музейного фонда РФ": {
+   "t": "Foto \"Akademik V.P.Filatov nomidagi institutning konferensiya zalidan Proletar bulvarining ko'rinishi\". I. D. Voronin — RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото · в операционной": {
+   "t": "Operatsiya xonasidagi fotosurat",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фото. Академик В. П. Филатов в операционной, 1950": {
+   "t": "Rasmlar Akademik V. P. Filatov operatsiya xonasida, 1950",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фотопортрет \"Владимир Петрович Филатов - ассистент глазной клиники Новороссийского университета\"": {
+   "t": "\"Vladimir Petrovich Filatov — Novorossiya universitetining ko'z klinikasi assistenti\" fotosurati",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фотопортрет \"Владимир Петрович Филатов - ассистент глазной клиники Новороссийского университета\", 1910-1911.": {
+   "t": "\"Vladimir Petrovich Filatov — Novorossiya universitetining ko'z klinikasi assistenti\" fotosurati, 1910-1911.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фотопортрет \"Владимир Петрович Филатов - ассистент глазной клиники Новороссийского университета\", 1910-1911. Хранит Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина.": {
+   "t": "\"Vladimir Petrovich Filatov — Novorossiya universitetining ko'z klinikasi assistenti\" fotosurati, 1910-1911. Uning nomidagi Mordoviya respublika birlashgan o'lkashunoslik muzeyi saqlanmoqda. I. D. Voronin tomonidan yozilgan.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фотопортрет \"Владимир Петрович Филатов - ассистент глазной клиники Новороссийского университета\", Мордовский республиканский объединенный краеведческий музей им.": {
+   "t": "\"Vladimir Petrovich Filatov — Novorossiya universiteti ko'z klinikasining assistenti\" fotosurati.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Фотопортрет \"Владимир Петрович Филатов - ассистент глазной клиники Новороссийского университета\", Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина - Госкаталог музейного фонда РФ": {
+   "t": "\"Vladimir Petrovich Filatov — Novorossiya universiteti ko'z klinikasining assistenti\" fotosurati. I. D. Voronin — RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Хранит Мордовский республиканский объединенный краеведческий музей им.": {
+   "t": "Uning nomidagi Mordoviya respublika birlashgan o'lkashunoslik muzeyi saqlanmoqda.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Хранит Российский музей медицины НИИ общественного здоровья имени Н. А. Семашко.": {
+   "t": "N. A. Semashko nomidagi Jamoat salomatligi ilmiy-tadqiqot institutining Rossiya tibbiyot muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Хранится: Мордовский республиканский объединенный краеведческий музей им.": {
+   "t": "O ' simov nomidagi Mordoviya respublika birlashgan o ' z hududini bilish muzeyi saqlanmoqda.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Хранится: Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина. Госкаталог музейного фонда РФ": {
+   "t": "O ' simov nomidagi Mordoviya respublika birlashgan o ' z hududini bilish muzeyi saqlanmoqda. I. D. Voronin tomonidan yozilgan. RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Хранится: Российский музей медицины НИИ общественного здоровья имени Н. А. Семашко.": {
+   "t": "N. A. Semashko nomidagi Jamoat salomatligi ilmiy-tadqiqot institutining Rossiya tibbiyot muzeyi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "Хранится: Российский музей медицины НИИ общественного здоровья имени Н. А. Семашко. Госкаталог музейного фонда РФ": {
+   "t": "N. A. Semashko nomidagi Jamoat salomatligi ilmiy-tadqiqot institutining Rossiya tibbiyot muzeyi. RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "Через сколько дней после освобождения из-под ареста Филатов сделал мировое первенство?": {
+   "t": "Qamoqdan ozod bo'lganidan necha kun o'tgach, Filatov jahon chempionligini qo'lga kiritdi?",
+   "iz": "izobreteniya-02-27"
+  },
+  "Что сделано: 6 мая 1931 года Филатов первым в мире вернул слепому зрение роговицей умершего человека.": {
+   "t": "Nima amalga oshirildi: 1931 yil 6 mayda Filatov dunyodagi birinchi bo'lib ko'rning ko'zini o'lgan odamning shoxchasi bilan tikladi.",
+   "iz": "izobreteniya-02-27"
+  },
+  "год - слепой прозрел с роговицей умершего": {
+   "t": "yil — ko ' zi ojiz vafot etgan kishining shoxog ' i bilan ko ' rgan",
+   "iz": "izobreteniya-02-27"
+  },
+  "дней - от освобождения из-под ареста до мирового первенства": {
+   "t": "qamoqdan ozod etilgandan jahon birinchiligiga qadar",
+   "iz": "izobreteniya-02-27"
+  },
+  "научная статья, КиберЛенинка": {
+   "t": "ilmiy maqola, KiberLeninka",
+   "iz": "izobreteniya-02-27"
+  },
+  "пересадка роговицы": {
+   "t": "ko ' rg ' oqchani ko ' chirib o ' tkazish",
+   "iz": "izobreteniya-02-27"
+  },
+  "приехали учиться": {
+   "t": "o ' qish uchun keldik",
+   "iz": "izobreteniya-02-27"
+  },
+  "провал": {
+   "t": "muvaffaqiyatsizlik",
+   "iz": "izobreteniya-02-27"
+  },
+  "роговица умершего человека": {
+   "t": "vafot etgan odamning ko ' z burchagi",
+   "iz": "izobreteniya-02-27"
+  },
+  "слепой прозрел": {
+   "t": "koʻrning koʻzlari ochildi",
+   "iz": "izobreteniya-02-27"
+  },
+  "слепых": {
+   "t": "koʻrlar uchun",
+   "iz": "izobreteniya-02-27"
+  },
+  "слепых - вернул зрение один врач": {
+   "t": "Bir shifokor koʻzi ojiz kishining koʻzini ochgan",
+   "iz": "izobreteniya-02-27"
+  },
+  "см - трубка из кожи шагала к ране": {
+   "t": "ko ' r — jarohatga qadam qo ' yilgan teridan yasalgan quvur",
+   "iz": "izobreteniya-02-27"
+  },
+  "стольким слепым вернул зрение один одесский врач": {
+   "t": "Odessa shifokori koʻzi ojizlarning koʻzini ochdi",
+   "iz": "izobreteniya-02-27"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Мордовский республиканский объединенный краеведческий музей им. И. Д. Воронина · Госкаталог": {
+   "t": "ilmiy va o ' quv maqsadlarida iqtiboslar keltirish (Rossiya Federatsiyasi FKning 1274-moddasi) I. D. Voronin · Davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Российский музей медицины НИИ общественного здоровья имени Н. А. Семашко · Госкаталог": {
+   "t": "ilmiy va o ' quv maqsadlarida iqtibos berish (Rossiya FKning 1274-moddasi) · Rossiya tibbiyot muzeyi N. A. Semashko nomidagi Jamoat salomatligi ilmiy-tadqiqot instituti · Davlat katalogi",
+   "iz": "izobreteniya-02-27"
+  },
+  "японские ученые": {
+   "t": "yaponiyalik olimlar",
+   "iz": "izobreteniya-02-27"
+  },
+  "👁 До и после: мир глазами пациента": {
+   "t": "👁 Oldin va keyin: dunyo bemorning koʻzi bilan",
+   "iz": "izobreteniya-02-27"
+  }
+ }
+}

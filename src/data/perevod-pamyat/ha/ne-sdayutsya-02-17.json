@@ -1,0 +1,961 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"А дальше были крайние слова: \"Уходи в облака\"\"": {
+   "t": "\"Sa'an nan kuma kalmomin ƙarshe sun kasance, 'Ku tafi cikin girgije.'\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали!": {
+   "t": "\"An harbe ni!",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали! Хорошо попали! Тяну на юг...\"": {
+   "t": "\"An harbe ni! Wannan ya yi kyau! Ina janyewa zuwa kudu\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали…": {
+   "t": "\"An harbe ni da...",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали… Хорошо попали\" - так спокойно он доложил с горящим двигателем": {
+   "t": "\"An harbe ni da... \"Kyakkyawan harbi\", in ji shi cikin natsuwa yayin da motar ke ci gaba da ƙonewa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Вызывай ПСО…": {
+   "t": "\"Ka kira ofishin 'yan sanda...",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Вызывай ПСО… (поисково-спасательный отряд)\"": {
+   "t": "\"Ka kira ofishin 'yan sanda... (rukunin bincike da ceto) \"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Комсомольская правда\"": {
+   "t": "\"Gaskiyar Komsomol\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Комсомольская правда\". Последние переговоры Романа Филипова с пилотом второго Су-25: \"В меня попали! Хорошо попали! Тяну на юг...\"": {
+   "t": "\"Gaskiya ta Komsomol\". Tattaunawa ta ƙarshe na Roman Filipov tare da matukin jirgi na biyu na Su-25: \"An harbe ni! Wannan ya yi kyau! Ina janyewa zuwa kudu\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Комсомольская правда\". Почему пилот Су-25 перед смертью крикнул \"Это вам за пацанов\"": {
+   "t": "\"Gaskiya ta Komsomol\". Me ya sa matukin jirgin saman SU-25 ya yi kururuwa kafin ya mutu, \"Wannan don 'ya'yanku\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Несколько террористов были убиты осколками\"": {
+   "t": "\"An kashe 'yan ta'adda da dama\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Пистолет каждый выбирает сам.": {
+   "t": "\"Kowa ya zaɓi makamin da zai yi amfani da shi.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Пистолет каждый выбирает сам. Когда мы летали, я выбрал себе пистолет Макарова. Он выбрал себе такой, который может стрелять очередями\"": {
+   "t": "\"Kowa ya zaɓi makamin da zai yi amfani da shi. A lokacin da muke cikin jirgin, na zaɓi bindiga mai suna Makarov. Ya zaɓi wanda zai iya yin harbi a jere\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\".": {
+   "t": "\"Jaridar Rasha\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\". В Минобороны рассказали, как геройски погиб летчик в Сирии": {
+   "t": "\"Jaridar Rasha\". Ma'aikatar Tsaro ta bayyana yadda wani matukin jirgi ya mutu a Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\". В Сирии найдено место гибели Героя России Романа Филипова": {
+   "t": "\"Jaridar Rasha\". An gano inda Jarumin Rasha Roman Filipov ya mutu a Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\". Минобороны РФ: удар нанесен по району, откуда был сбит Су-25": {
+   "t": "\"Jaridar Rasha\". Ma'aikatar Tsaro ta Rasha: an kai hari a yankin da aka harbe Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Тяну на юг...\"": {
+   "t": "\"Zuwa kudu\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Уходить пришлось с аварийным остатком топлива, хватавшим только дотянуть до аэродрома\"": {
+   "t": "\"Abin da ya rage na iskar gas da muke da ita ya kai mu filin jirgin sama\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\"": {
+   "t": "\"Wannan domin 'ya'yanku ne!\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\" - и граната в руке вместо плена": {
+   "t": "\"Wannan don 'ya'yanku!\" — da kuma grenade a hannun maimakon ganima",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\" - и граната в руке вместо плена.": {
+   "t": "\"Wannan na 'ya'yanku ne!\" — da kuma grenade a hannunsa maimakon ganima.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\": каким был Герой России Роман Филипов": {
+   "t": "(A Turanci) \"Wannan shi ne ku ga yara!\": abin da Jarumin Rasha Roman Filipov ya kasance",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов\": на базе Хмеймим открыли памятник летчику Филиппову": {
+   "t": "\"Wannan ya dace da ku\": An buɗe abin tunawa ga matukin jirgi na Philippov a sansanin Hmeimim",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…когда освобождали Пальмиру, их командир с легкостью уводил самолет от удара зенитных установок\"": {
+   "t": "\"...a lokacin da aka kwato Palmyra, kwamandansa ya yi nasarar kauce wa harin jiragen sama\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…напечатали стоп-кадры с видео, которое распространяли террористы и сверяли \"каждый валун\"\"": {
+   "t": "\"... sun buga hotuna daga bidiyon da 'yan ta'addar suka yada kuma suna gwada \"kowane dutse\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…одну обойму офицер успел отстрелять полностью, а вторую - только наполовину\"": {
+   "t": "\"...wani jami'i ya harbe daya daga cikin bindigogin, sa'an nan kuma ya kashe rabin\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…он продолжал передавать на командный пункт координаты, вызывал поисково-спасательную службу\"": {
+   "t": "\"...ya ci gaba da aikawa zuwa ga ofishin kwamandan, ya kira search and rescue\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…отработал по машинам, которые приближались к оливковой роще… два автомобиля\"": {
+   "t": "\"...ya yi aiki a kan motocin da suka zo kusa da gonar zaitun... motoci biyu\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…по данным радиоперехватов, в результате удара уничтожено более 30…\"": {
+   "t": "\"Binciken da aka yi ya nuna cewa sama da mutane 30 ne suka mutu\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…по данным разведки, там скопились формирования числом до 3 тыс…\"": {
+   "t": "\"... bisa ga rahotannin da aka samu, akwai rundunonin sojoji dubu uku a can\"..",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…ранее обстрелов наших самолетов с земли там не было\"": {
+   "t": "\"...ba a taba kai wa jiragenmu hari daga ƙasa ba\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "(поисково-спасательный отряд)\"": {
+   "t": "(rukunin bincike da ceto) \"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "16 · Зина Портнова": {
+   "t": "16 · Zina Portnova",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "17 февраля - день музея; событие - последний бой майора Романа Филипова 3 февраля 2018 года.": {
+   "t": "Fabrairu 17 — ranar gidan kayan gargajiya; taron shine yakin karshe na Manjo Roman Filipov a ranar 3 ga Fabrairu, 2018.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "18 · Подольские курсанты": {
+   "t": "18 · Masu karatun digiri na Podol",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1978 год": {
+   "t": "A shekara ta 1978",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1980-1990-е годы": {
+   "t": "Shekaru na 1980-1990",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1990-е годы": {
+   "t": "Shekaru na 1990",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1992 год": {
+   "t": "Shekara ta 1992",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года два русских штурмовика Су-25 облетали зону деэскалации \"Идлиб\" в Сирии.": {
+   "t": "A ranar 3 ga watan Fabrairun 2018, wasu jiragen sama masu saukar ungulu guda biyu kirar Su-25 na Rasha sun zagaya yankin da ake kira Idlib a Siriya.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года два русских штурмовика Су-25 облетали зону деэскалации \"Идлиб\" в Сирии. Ведущим был майор Роман Филипов. С земли по его самолету пустили ракету переносного зенитного комплекса. \"В меня попали! Хорошо попали! Тяну на юг...\" - спокойно доложил он ведомому. Через двадцать секунд он уже вызывал спасателей, а напарнику приказал уходить в облака.": {
+   "t": "A ranar 3 ga watan Fabrairun 2018, wasu jiragen sama masu saukar ungulu guda biyu kirar Su-25 na Rasha sun zagaya yankin da ake kira Idlib a Siriya. Mai gabatarwa shi ne Manjo Roman Filipov. An harba wani makami mai linzami a kan jirginsa. \"An harbe ni! Wannan ya yi kyau! Ya ba da rahoto cikin natsuwa. Bayan 'yan mintoci kaɗan, sai ya kira masu ceto kuma ya gaya wa abokin aikinsa ya koma sama.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года над сирийской провинцией Идлиб в штурмовик Су-25 майора Романа Филипова попала ракета.": {
+   "t": "Ranar 3 ga watan Fabrairun 2018 a lardin Idlib na Siriya, wani makami mai linzami ya harbi jirgin saman soja na Su-25 na Manjo Roman Filipov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года над сирийской провинцией Идлиб в штурмовик Су-25 майора Романа Филипова попала ракета. \"В меня попали! Хорошо попали! Тяну на юг...\" - спокойно доложил он.": {
+   "t": "Ranar 3 ga watan Fabrairun 2018 a lardin Idlib na Siriya, wani makami mai linzami ya harbi jirgin saman soja na Su-25 na Manjo Roman Filipov. \"An harbe ni! Wannan ya yi kyau! Ya ba da rahoto cikin natsuwa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года штурмовик Су-25 майора Романа Филипова сбили ракетой при облете зоны деэскалации \"Идлиб\" в Сирии.": {
+   "t": "A ranar 3 ga watan Fabrairun 2018, an harbo jirgin saman soja mai suna Su-25 na Manjo Roman Filipov da makami mai linzami yayin da yake zagaya yankin rage tashin hankali na Idlib a Siriya.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года штурмовик Су-25 майора Романа Филипова сбили ракетой при облете зоны деэскалации \"Идлиб\" в Сирии. Летчик катапультировался, принял бой на земле и, окруженный боевиками, подорвал себя гранатой со словами \"Это вам за пацанов!\". Герой России (посмертно).": {
+   "t": "A ranar 3 ga watan Fabrairun 2018, an harbo jirgin saman soja mai suna Su-25 na Manjo Roman Filipov da makami mai linzami yayin da yake zagaya yankin rage tashin hankali na Idlib a Siriya. Jirgin ya yi tsalle, ya shiga cikin gwagwarmaya a ƙasa kuma, kewaye da 'yan bindiga, ya tayar da kansa da grenade tare da kalmomin \"Wannan na yara ne!\". Jarumi na Rasha (bayan mutuwarsa).",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "5 лет назад военный летчик Роман Филипов был сбит в Сирии и подорвал себя гранатой вместе с террористами": {
+   "t": "Shekaru biyar da suka wuce, wani matukin jirgi na soji Roman Filipov an harbe shi a Siriya kuma ya kashe kansa tare da wasu 'yan ta'adda",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "RT.": {
+   "t": "RT.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "RT. \"Это вам за пацанов!\": каким был Герой России Роман Филипов": {
+   "t": "RT. (A Turanci) \"Wannan shi ne ku ga yara!\": abin da Jarumin Rasha Roman Filipov ya kasance",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "А напарнику приказал уходить в облака - спасал его, а не себя.": {
+   "t": "Sa'ad da ya gaya wa abokin aikinsa ya tafi sama, yana ceton shi ne ba kansa ba.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина (АПС)": {
+   "t": "Makami mai sarrafa kansa na Stechkin (APS)",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина (АПС) калибра 9 миллиметров, 1957 год.": {
+   "t": "An yi amfani da bindiga na atomatik Stechkin (APS) mai nauyin 9 millimeters, 1957.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина (АПС) калибра 9 миллиметров, 1957 год. Такой пистолет бьет очередями. Хранится в Военно-историческом музее артиллерии, инженерных войск и войск связи.": {
+   "t": "An yi amfani da bindiga na atomatik Stechkin (APS) mai nauyin 9 millimeters, 1957. Irin wannan bindiga tana kashe mutane a jere. An adana shi a cikin Tarihin Tarihi na Artillery, Injiniya da Sojojin Sadarwa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина: длинный вороненый ствол, коричневые пластмассовые щечки на рукоятке.": {
+   "t": "Makamin Stechkin na atomatik: dogon katako, mai launin ruwan kasa da filastik a hannun hannu.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Атаковать": {
+   "t": "Kai farmaki",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В Минобороны рассказали, как геройски погиб летчик в Сирии": {
+   "t": "Ma'aikatar Tsaro ta bayyana yadda wani matukin jirgi ya mutu a Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В Сирии найдено место гибели Героя России Романа Филипова": {
+   "t": "An gano inda Jarumin Rasha Roman Filipov ya mutu a Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В переговорах - короткая команда ведомому: \"Вызывай ПСО\".": {
+   "t": "A cikin tattaunawar, an ba da umurni ga Vedomom: \"Ka kira hukumar tsaro\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В тот же день наши ракеты накрыли место, откуда стреляли, - больше 30 боевиков": {
+   "t": "A wannan ranar, makamai masu linzami sun rufe wurin da 'yan bindiga 30 suka yi ta harbi",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В тот же день наши ракеты накрыли место, откуда стреляли.": {
+   "t": "A wannan ranar, makamai masu linzami sun rufe wurin da aka harbe su.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый": {
+   "t": "Wanda aka sani",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый в одиночку сжег две машины боевиков, мчавшиеся к роще, где был командир": {
+   "t": "Mutum daya ne ya kona motocin 'yan bindiga guda biyu da suke gudu zuwa inda kwamandan yake",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый впервые ослушался своего командира.": {
+   "t": "Wannan shi ne karo na farko da wani soja ya ƙi bin umurnin kwamandansa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый вспоминал: голос командира не дрогнул.": {
+   "t": "Mutumin ya tuna: muryar kwamandan ba ta girgiza.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый нарушил приказ \"Уходи в облака\" и остался над командиром на последнем топливе": {
+   "t": "Mutumin ya yi watsi da umarnin \"Ku tafi cikin girgije\" kuma ya kasance a kan kwamandan tare da man fetur na karshe",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый нарушил приказ и остался над командиром на последнем топливе.": {
+   "t": "Mutumin ya ƙi bin umurnin da aka ba shi kuma ya ci gaba da zama a kan kwamandan tare da man fetur na ƙarshe.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый нарушил приказ и остался над командиром на последнем топливе. Он сжег две машины боевиков, мчавшиеся к роще, где был командир.": {
+   "t": "Mutumin ya ƙi bin umurnin da aka ba shi kuma ya ci gaba da zama a kan kwamandan tare da man fetur na ƙarshe. Ya ƙone motocin 'yan bindiga guda biyu da suke gudu zuwa inda kwamandan yake.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый ослушался приказа и остался над командиром на последнем топливе, сжег две машины, мчавшиеся к роще.": {
+   "t": "Mutumin ya ƙi bin umurnin da aka ba shi kuma ya ci gaba da zama a kan kwamandan tare da man fetur na ƙarshe, ya ƙone motoci biyu da ke gudu zuwa cikin daji.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый остался в районе и выполнил несколько атак.": {
+   "t": "Mutumin ya ci gaba da zama a yankin kuma ya kai wasu hare-hare.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведущим был майор Роман Филипов.": {
+   "t": "Mai gabatarwa shi ne Manjo Roman Filipov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Взрыв его гранаты унес и нескольких боевиков - плена они так и не получили": {
+   "t": "Harin da aka kai masa ya kashe wasu 'yan bindiga, amma ba a kama su ba",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Взрыв унес и нескольких боевиков.": {
+   "t": "Har ila yau, 'yan bindiga da dama sun mutu a fashewar.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Герой России (посмертно).": {
+   "t": "Jarumi na Rasha (bayan mutuwarsa).",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Голос ведет от попадания ракеты через бой на земле - к последним словам: пять остановок.": {
+   "t": "Muryarka tana kaiwa daga harin makami mai linzami zuwa yaƙi a ƙasa — zuwa kalmomin ƙarshe: tsayawa biyar.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Дата условная: 17 февраля - день музея; событие - последний бой майора Романа Филипова 3 февраля 2018 года.": {
+   "t": "Ranar da aka ƙayyade: 17 ga Fabrairu — ranar gidan kayan gargajiya; taron shine yakin karshe na Manjo Roman Filipov a ranar 3 ga Fabrairu, 2018.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "День 17 · Роман Филипов": {
+   "t": "Rana ta 17 · Roman Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "День 17 · февраль · окрестности Серакиба, провинция Идлиб, Сирия, 2018 год": {
+   "t": "Rana ta 17 · Fabrairu · kewaye da Serakiba, lardin Idlib, Siriya, 2018",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Доволенский историко-краеведческий музей, Госкаталог": {
+   "t": "Gidan Tarihi da Tarihin Yankin Dowolensky, Kasuwancin Kasuwanci",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Доволенский историко-краеведческий музей, Новосибирская область": {
+   "t": "Gidan Tarihi na Tarihi da Yanki, Novosibirsk yankin",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ждать над ним": {
+   "t": "Ku yi jira a kansa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "За годы войны в Сирии первую ракету ПЗРК по нашим самолетам пустили в его штурмовик": {
+   "t": "A lokacin yakin Siriya, an harba makamin farko na RPG a cikin jirgin samansa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "За пацанов": {
+   "t": "Ga 'ya'yanku maza",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Идлиб - зона ответственности Турции, и раньше наши самолеты там с земли не обстреливали.": {
+   "t": "Idlib yanki ne na Turkiyya, kuma ba mu taba kai harin jiragen sama a can ba.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Имя погибшего в Сирии пилота Филипова присвоят штурмовику Су-25": {
+   "t": "Za a saka sunan matukin jirgi na Su-25 da aka kashe a Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Как нашли место боя через два года?": {
+   "t": "Ta yaya suka sami wurin da aka yi yaƙi bayan shekara biyu?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло К-36ДМ": {
+   "t": "K-36DM kujera mai saukar ungulu",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло К-36ДМ, 1990-е годы.": {
+   "t": "K-36DM kujera mai saukar ungulu, shekarun 1990.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло К-36ДМ, 1990-е годы. Такое кресло выбрасывает летчика из сбитого самолета. Хранится в Музее истории города Иркутска имени А. М. Сибирякова.": {
+   "t": "K-36DM kujera mai saukar ungulu, shekarun 1990. Irin wannan kujera ce take fitar da matukin jirgi daga jirgin sama da ya fadi. An adana shi a cikin Tarihin Tarihi na Birnin Irkutsk mai suna A. M. Sibiryakov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло летчика К-36ДМ: черное кожаное сиденье, серые привязные ремни, сверху подголовник, сбоку трубы и рычаги механизма.": {
+   "t": "Katapult kujerar matukin jirgi K-36DM: wurin zama na fata baƙar fata, ɗamara mai ɗaure launin toka, saman kai, gefen bututu da sandunan inji.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда враги окружили его, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой.": {
+   "t": "Sa'ad da maƙiyansa suka kewaye shi, sai ya yi ihu: \"Waɗannan 'ya'yanku ne!\" kuma ya jefa grenade a kansa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда враги окружили летчика, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой.": {
+   "t": "Sa'ad da abokan gaba suka kewaye shi, sai ya yi kururuwa cewa: \"Wannan don 'yan uwanku ne!\" kuma ya jefa grenade a kansa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда враги окружили летчика, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой. Взрыв унес и нескольких боевиков. В тот же день наши ракеты накрыли место, откуда стреляли.": {
+   "t": "Sa'ad da abokan gaba suka kewaye shi, sai ya yi kururuwa cewa: \"Wannan don 'yan uwanku ne!\" kuma ya jefa grenade a kansa. Har ila yau, 'yan bindiga da dama sun mutu a fashewar. A wannan ranar, makamai masu linzami sun rufe wurin da aka harbe su.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда мы летали, я выбрал себе пистолет Макарова.": {
+   "t": "A lokacin da muke cikin jirgin, na zaɓi bindiga mai suna Makarov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался - туда, где, по данным разведки, скопились до 3 тысяч боевиков.": {
+   "t": "Wani matukin jirgi ya yi tsalle zuwa wani wurin da 'yan bindiga dubu uku suka taru.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался - туда, где, по данным разведки, скопились до 3 тысяч боевиков. Ведомый ослушался приказа и остался над командиром на последнем топливе, сжег две машины, мчавшиеся к роще. На земле Филипов передавал координаты и отстреливался из пистолета: одну обойму целиком, вторую наполовину. Когда враги окружили его, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой. Взрыв унес и нескольких боевиков. В тот же день наши ракеты накрыли место, откуда стреляли.": {
+   "t": "Wani matukin jirgi ya yi tsalle zuwa wani wurin da 'yan bindiga dubu uku suka taru. Mutumin ya ƙi bin umurnin da aka ba shi kuma ya ci gaba da zama a kan kwamandan tare da man fetur na ƙarshe, ya ƙone motoci biyu da ke gudu zuwa cikin daji. A ƙasa, Filipov ya ba da haɗin kai kuma ya harbe kansa daga bindiga: daya gaba ɗaya, ɗayan rabi. Sa'ad da maƙiyansa suka kewaye shi, sai ya yi ihu: \"Waɗannan 'ya'yanku ne!\" kuma ya jefa grenade a kansa. Har ila yau, 'yan bindiga da dama sun mutu a fashewar. A wannan ranar, makamai masu linzami sun rufe wurin da aka harbe su.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался туда, где, по данным разведки, скопились до 3 тысяч боевиков.": {
+   "t": "Wani matukin jirgi ya yi tsalle zuwa wani wurin da, a cewar 'yan leƙen asirin ƙasar, mayakan sun kai dubu uku.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался туда, где, по данным разведки, скопились до 3 тысяч боевиков. У него был только пистолет. Раненый, он отстрелял полторы обоймы и до конца передавал на командный пункт координаты.": {
+   "t": "Wani matukin jirgi ya yi tsalle zuwa wani wurin da, a cewar 'yan leƙen asirin ƙasar, mayakan sun kai dubu uku. Abin da yake da shi ne kawai a gun. Da yake ya ji rauni, sai ya harbi bindiga mai tsawon inci ɗaya da rabi kuma ya ci gaba da ba wa rundunarsa bayanai.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался, принял бой на земле и, окруженный боевиками, подорвал себя гранатой со словами \"Это вам за пацанов!\".": {
+   "t": "Jirgin ya yi tsalle, ya shiga cikin gwagwarmaya a ƙasa kuma, kewaye da 'yan bindiga, ya tayar da kansa da grenade tare da kalmomin \"Wannan na yara ne!\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик успел катапультироваться.": {
+   "t": "Matukin jirgin ya yi tsalle.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Место боя нашли через два года по видео самих боевиков - сверяли каждый валун": {
+   "t": "An gano wurin da aka yi yaƙin bayan shekara biyu ta hanyar bidiyon 'yan bindigar — an gwada kowane dutse",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Место боя нашли через два года по видео самих боевиков - сверяли каждый валун.": {
+   "t": "Bayan shekara biyu, 'yan bindigar sun gano wurin da aka yi yaƙin ta yin amfani da bidiyon da suka ɗauka sa'ad da suke gwada dukan duwatsun.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Минобороны РФ: удар нанесен по району, откуда был сбит Су-25": {
+   "t": "Ma'aikatar Tsaro ta Rasha: an kai hari a yankin da aka harbe Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель самолета-штурмовика Су-25, 1992 год. Сделали моделисты ОКБ имени П. О. Сухого, где создан этот штурмовик. Хранится в Центральном музее Военно-воздушных сил.": {
+   "t": "Samfurin jirgin sama mai hare-hare na Su-25, 1992 An yi ta ne da masu zane-zane na OKB mai suna P. O. Sukhoi, inda aka kirkiro wannan jirgin sama mai kai hari. An adana shi a Gidan Tarihi na Rundunar Sojan Sama.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель самолета-штурмовика Су-25, ОКБ имени П. О. Сухого": {
+   "t": "Model na jirgin sama mai kai hari Su-25, OKB mai suna P. O. Sukhoi",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель самолета-штурмовика Су-25, ОКБ имени П. О. Сухого, 1992": {
+   "t": "Model na jirgin sama mai kai hare-hare na Su-25, OKB mai suna P. O. Sukhoi, 1992",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25": {
+   "t": "Samfurin jirgin sama mai saukar ungulu na Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 - на таком самолете летал Роман Филипов. 1980-1990-е годы.": {
+   "t": "Samfurin jirgin sama mai saukar ungulu na Su-25 — Roman Filipov ya yi amfani da irin wannan jirgin a shekarun 1980-1990.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 - на таком самолете летал Роман Филипов. 1980-1990-е годы. Хранится в Шебекинском историко-художественном музее.": {
+   "t": "Samfurin jirgin sama mai saukar ungulu na Su-25 — Roman Filipov ya yi amfani da irin wannan jirgin a shekarun 1980-1990. An adana shi a Gidan Tarihi da Fasaha na Shebek.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 в зелено-коричневом камуфляже: красные звезды на крыльях и киле, под крыльями подвешены ракеты и бомбы, на носу желтый номер 46.": {
+   "t": "Samfurin jirgin sama mai saukar ungulu na Su-25 a cikin camouflage kore da launin ruwan kasa: jan taurari a kan fuka-fuki da kirji, an rataye makamai masu linzami da bama-bamai a ƙarƙashin fuka-fukai, lambar rawaya ta 46.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 в пятнистом зелено-коричневом камуфляже, на носу красный номер 05, на крыльях красные звезды.": {
+   "t": "Samfurin jirgin sama mai saukar ungulu na Su-25 a cikin kama-da-wane mai launin kore da ruwan kasa, lambar ja 05 a hanci, da jajayen taurari a fuka-fuki.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25, 1980-1990-е": {
+   "t": "Samfurin jirgin sama mai saukar ungulu na Su-25, 1980-1990",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Монино, Московская область": {
+   "t": "Monino, yankin Moscow",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Музей истории города Иркутска имени А. М. Сибирякова": {
+   "t": "Gidan tarihi na garin Irkutsk mai suna A. M. Sibiryakov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Музей истории города Иркутска имени А. М. Сибирякова, Госкаталог": {
+   "t": "Gidan tarihi na birnin Irkutsk mai suna A. M. Sibiryakov, Gidajen Tarihi na Gwamnati",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "НТВ. Имя погибшего в Сирии пилота Филипова присвоят штурмовику Су-25": {
+   "t": "NTV. Za a saka sunan matukin jirgi na Su-25 da aka kashe a Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На земле": {
+   "t": "A Duniya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На земле Филипов передавал координаты и отстреливался из пистолета: одну обойму целиком, вторую наполовину.": {
+   "t": "A ƙasa, Filipov ya ba da haɗin kai kuma ya harbe kansa daga bindiga: daya gaba ɗaya, ɗayan rabi.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На снимке пистолета видно: одна обойма отстреляна полностью, вторая - наполовину.": {
+   "t": "A wannan hoton da aka ɗauko daga bindigar, an ga cewa an harbi ɗaya cikin ƙyallen, ɗayan kuma a rabi.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На таком самолете летал Роман Филипов.": {
+   "t": "Jirgin da Roman Filippov ya yi amfani da shi ke nan.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На таком самолете летал Роман Филипов. Приблизь штурмовик: звезда на киле, кабина летчика, ракетные блоки под крылом.": {
+   "t": "Jirgin da Roman Filippov ya yi amfani da shi ke nan. A kusa da jirgin sama mai saukar ungulu: tauraro a kan jirgi, ɗakin matukin jirgi, makamai masu linzami a ƙarƙashin fuka-fuki.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Окруженный на земле, он до конца передавал на командный пункт координаты": {
+   "t": "Da yake an kewaye shi a ƙasa, ya ci gaba da gaya wa ofishin shugaban 'yan sanda inda za su je",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Он выбрал себе такой, который может стрелять очередями\"": {
+   "t": "Ya zaɓi wanda zai iya yin harbi a jere\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Он вызывал поисково-спасательную службу и вел бой.": {
+   "t": "Ya kira masu ceto kuma ya yi faɗa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Он сжег две машины боевиков, мчавшиеся к роще, где был командир.": {
+   "t": "Ya ƙone motocin 'yan bindiga guda biyu da suke gudu zuwa inda kwamandan yake.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Операция Вооруженных Сил России в Сирии": {
+   "t": "Rundunar Sojin Rasha a Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ответы: 1 - до 3 тысяч; 2 - уходить в облака; 3 - полторы; 4 - через 20; 5 - по видео самих боевиков.": {
+   "t": "Amsoshi: 1 — zuwa 3 dubu; 2 — tafi cikin girgije; 3 — da rabi; 4 — bayan 20; 5 — ta hanyar bidiyo na 'yan bindiga kansu.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Пилот второго Су-25 рассказал, как прикрывал ведущего бой майора Филипова": {
+   "t": "Matukin jirgin na biyu na Su-25 ya ba da labarin yadda ya kare Manjo Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Пистолет летчик выбирает сам: отец летал с Макаровым, а Роман взял Стечкин, бьющий очередями, - им и держал врага на земле": {
+   "t": "Jirgin ya zaɓi bindiga da kansa: mahaifinsa ya tashi tare da Makarov, kuma Roman ya ɗauki Stechkin, wanda ke buga jerin gwano — yana riƙe abokan gaba a ƙasa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По видео самих боевиков": {
+   "t": "Daga bidiyon 'yan bindigar da kansu",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По карте": {
+   "t": "Ta hanyar taswira",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По письму": {
+   "t": "A cikin wasiƙa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По району, откуда сбили штурмовик, ударили высокоточным оружием.": {
+   "t": "An yi amfani da makamai masu ƙarfi wajen kai hari a yankin da aka harbo jirgin.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По следам": {
+   "t": "Bin sawunsa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Под Пальмирой, вспоминают товарищи, он легко уводил штурмовик от зенитного огня": {
+   "t": "A kusa da Palmyra, kamar yadda abokan aikinsa suka tuna, ya sauƙaƙe mayaƙan jirgin sama daga wuta",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Поисковики напечатали стоп-кадры с видео боевиков и шли по ним, камень за камнем.": {
+   "t": "Masu bincike sun buga hotuna daga bidiyon 'yan ta'addar kuma suka bi su, dutse da dutse.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Полторы": {
+   "t": "Ɗaya da rabi",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Последние переговоры Романа Филипова с пилотом второго Су-25": {
+   "t": "Tattaunawar karshe da Roman Filipov ya yi da matukin jirgin saman Su-25 na biyu",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Последние переговоры Романа Филипова с пилотом второго Су-25: \"В меня попали!": {
+   "t": "Tattaunawa ta ƙarshe na Roman Filipov tare da matukin jirgi na biyu na Su-25: \"An harbe ni!",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Последние слова из кабины - \"Тяну на юг\".": {
+   "t": "Kalmominsa na ƙarshe a cikin jirgin sun kasance \"Tanu zuwa kudu\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Последние слова летчика - \"Это вам за пацанов!\".": {
+   "t": "Kalmomin karshe na matukin jirgin sun kasance, \"Wannan ga 'ya'yanku!\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Почему пилот Су-25 перед смертью крикнул \"Это вам за пацанов\"": {
+   "t": "Me ya sa matukin jirgin saman SU-25 ya yi kururuwa kafin ya mutu, \"Wannan don 'ya'yanku\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Приблизь штурмовик: звезда на киле, кабина летчика, ракетные блоки под крылом.": {
+   "t": "A kusa da jirgin sama mai saukar ungulu: tauraro a kan jirgi, ɗakin matukin jirgi, makamai masu linzami a ƙarƙashin fuka-fuki.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Приземлился туда, где разведка насчитала до 3 тысяч боевиков, - с одним пистолетом": {
+   "t": "Ya sauka a wurin da 'yan leƙen asirin suka ce akwai sojoji dubu uku tare da bindiga guda ɗaya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Приземлился туда, где разведка насчитала до 3 тысяч боевиков, - с одним пистолетом.": {
+   "t": "Ya sauka a wurin da 'yan leƙen asirin suka ce akwai sojoji dubu uku da suke riƙe da bindiga guda ɗaya.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "РИА Новости.": {
+   "t": "Ka yi la'akari da wannan.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "РИА Новости. Пилот второго Су-25 рассказал, как прикрывал ведущего бой майора Филипова": {
+   "t": "Ka yi la'akari da wannan. Matukin jirgin na biyu na Su-25 ya ba da labarin yadda ya kare Manjo Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ракета": {
+   "t": "Makami mai linzami",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Раненый, он отстрелял полторы обоймы и до конца передавал на командный пункт координаты.": {
+   "t": "Da yake ya ji rauni, sai ya harbi bindiga mai tsawon inci ɗaya da rabi kuma ya ci gaba da ba wa rundunarsa bayanai.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Раненый, он отстрелял полторы обоймы и не подпускал врага, пока не окружили": {
+   "t": "Da yake ya ji rauni, sai ya yi harbi mai zurfi kuma bai ƙyale magabtansa su shiga ba sai da aka kewaye shi",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Раненый, он отстрелял полторы обоймы и не подпускал врага, пока не окружили.": {
+   "t": "Da yake ya ji rauni, sai ya harbi mutane da yawa kuma bai ƙyale su su shiga ba.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ровеньский краеведческий музей, Белгородская область": {
+   "t": "Gidan kayan gargajiya na Rivne, yankin Belgorod",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ровеньский краеведческий музей, Госкаталог": {
+   "t": "Gidan Tarihi na Yankin Rivne, Kasuwancin Kasuwanci",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов": {
+   "t": "Labarin Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Littafin Filipov — \"Rashawa ba su daina\" — Ƙasar Rasha",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Roman Filipov — Gidan Tarihi na juriya da ƙarfin hali \"Rashawa ba su daina\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов · майор, летчик-штурмовик, Герой России (посмертно)": {
+   "t": "Roman Filipov · Manjo, jirgin sama mai harbi, Jarumi na Rasha (bayan mutuwarsa)",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная граната Ф-1: ржавый ребристый чугунный корпус, разделенный на квадратные дольки.": {
+   "t": "Hand grenade F-1: rusty ribbed baƙin ƙarfe jiki, raba cikin murabba'i kwasfa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная противопехотная граната Ф-1": {
+   "t": "Ƙaramar bindiga ta hannun hannu F-1",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная противопехотная граната Ф-1, корпус без запала.": {
+   "t": "Ƙaramar bindiga mai amfani da hannu F-1, jikinsa ba shi da wuta.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная противопехотная граната Ф-1, корпус без запала. Хранится в Ровеньском краеведческом музее.": {
+   "t": "Ƙaramar bindiga mai amfani da hannu F-1, jikinsa ba shi da wuta. An adana shi a cikin gidan kayan gargajiya na Rivne.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "С горящим правым двигателем, когда отказывал и левый, он тянул штурмовик на юг, к своим": {
+   "t": "Tare da injin na dama yana ƙonewa, lokacin da hagu ya ƙi kuma, sai ya jawo mai harin zuwa kudu, ga nasa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "С земли по его самолету пустили ракету переносного зенитного комплекса.": {
+   "t": "An harba wani makami mai linzami a kan jirginsa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Садиться рядом": {
+   "t": "Ku zauna kusa da juna",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Самолет-штурмовик Су-25": {
+   "t": "Jirgin sama mai kai hari na Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сбитый, он первым делом приказал напарнику уходить в облака - спасал его, а не себя": {
+   "t": "Sa'ad da aka yi masa dūka, abu na farko da ya yi shi ne ya gaya wa abokin aikinsa ya koma sama don ya ceci ran ɗan'uwan maimakon kansa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сбитый, он первым делом приказал напарнику уходить в облака - спасал его, а не себя.": {
+   "t": "Sa'ad da aka doke shi, abu na farko da ya yi shi ne ya gaya wa abokin aikinsa ya gudu zuwa cikin gajimare don ya ceci abokin aikinsa maimakon kansa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сирия, провинция Идлиб, февраль 2018 года": {
+   "t": "Syria, lardin Idlib, watan Fabrairun shekara ta 2018",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сколько боевиков, по данным разведки, было в районе, куда приземлился летчик?": {
+   "t": "Da yawa daga cikin 'yan ta'addar suka bayyana a yankin da matukin jirgin ya sauka?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сколько обойм отстрелял раненый летчик?": {
+   "t": "Da yawa daga cikin bindigogin da aka ji wa rauni ya kashe?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют ПС-М, 1978 год.": {
+   "t": "Parachute na ceto PS-M, shekara ta 1978.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют ПС-М, 1978 год. Такой парашют спасает летчика после катапультирования. Хранится в Доволенском историко-краеведческом музее.": {
+   "t": "Parachute na ceto PS-M, shekara ta 1978. Irin wannan parachute yana ceton matukin jirgi sa'ad da ya yi tsalle. An adana shi a cikin Gidan Tarihi na Tarihi da Yankin Dovolensk.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют ПС-М, серия 3": {
+   "t": "Parachute na ceto PS-M, jerin 3",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют летчика: оранжевые и белые полотнища купола и длинные белые стропы свисают с перекладины.": {
+   "t": "Parachute mai ceto na matukin jirgi: launin orange da fari na ginshiƙan kuma dogon farin tsalle suna rataye a kan shimfiɗa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "ТВ Центр.": {
+   "t": "Cibiyar Talabijin.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "ТВ Центр. \"Это вам за пацанов\": на базе Хмеймим открыли памятник летчику Филиппову": {
+   "t": "Cibiyar Talabijin. \"Wannan ya dace da ku\": An buɗe abin tunawa ga matukin jirgi na Philippov a sansanin Hmeimim",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Так рассказал отец, военный летчик Николай Филипов.": {
+   "t": "Abin da mahaifinsa, wani matukin jirgin sama mai suna Nikolai Filipov ya gaya mana ke nan.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такое кресло выбрасывает летчика из сбитого самолета.": {
+   "t": "Irin wannan kujera ce take fitar da matukin jirgi daga jirgin sama da ya fadi.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такой парашют спасает летчика после катапультирования.": {
+   "t": "Irin wannan parachute yana ceton matukin jirgi sa'ad da ya yi tsalle.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такой пистолет бьет очередями.": {
+   "t": "Irin wannan bindiga tana kashe mutane a jere.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такой самолет вел Роман Филипов.": {
+   "t": "Roman Filippov ne ya tuka irin wannan jirgin.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Тяну на юг...\"": {
+   "t": "Ina janyewa zuwa kudu\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Тяну на юг...\" - спокойно доложил он ведомому.": {
+   "t": "Ya ba da rahoto cikin natsuwa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Тяну на юг...\" - спокойно доложил он.": {
+   "t": "Ya ba da rahoto cikin natsuwa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "У него был только пистолет.": {
+   "t": "Abin da yake da shi ne kawai a gun.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Уходи в облака": {
+   "t": "Ku tafi cikin girgije",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Уходил ведомый с аварийным остатком топлива - его хватило только дотянуть до аэродрома.": {
+   "t": "Jirgin ya tafi da ragowar man fetur na gaggawa — sai kawai aka kai shi filin jirgin sama.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Уходить в облака": {
+   "t": "Tafiya zuwa gajimare",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хорошо попали!": {
+   "t": "Wannan ya yi kyau!",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хорошо попали\" - так спокойно он доложил с горящим двигателем": {
+   "t": "\"Kyakkyawan harbi\", in ji shi cikin natsuwa yayin da motar ke ci gaba da ƙonewa",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Военно-историческом музее артиллерии, инженерных войск и войск связи.": {
+   "t": "An adana shi a cikin Tarihin Tarihi na Artillery, Injiniya da Sojojin Sadarwa.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Доволенском историко-краеведческом музее.": {
+   "t": "An adana shi a cikin Gidan Tarihi na Tarihi da Yankin Dovolensk.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Музее истории города Иркутска имени А. М. Сибирякова.": {
+   "t": "An adana shi a cikin Tarihin Tarihi na Birnin Irkutsk mai suna A. M. Sibiryakov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Ровеньском краеведческом музее.": {
+   "t": "An adana shi a cikin gidan kayan gargajiya na Rivne.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Центральном музее Военно-воздушных сил.": {
+   "t": "An adana shi a Gidan Tarihi na Rundunar Sojan Sama.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Шебекинском историко-художественном музее.": {
+   "t": "An adana shi a Gidan Tarihi da Fasaha na Shebek.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил - филиал Центрального музея Вооруженных Сил РФ": {
+   "t": "Gidan Tarihi na Tsakiya na Rundunar Sojan Sama — reshe na Gidan Tarihi na Tsakiya na Rundunar Sojan Rasha",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил - филиал Центрального музея Вооруженных Сил РФ, Госкаталог": {
+   "t": "Gidan Tarihi na Tsakiyar Rundunar Sojojin Sama — reshe na Gidan Tarihi na Tsakiyar Rundunar Sojan Rasha, Gidajen Tarihi na Gwamnati",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил - филиал Центрального музея Вооруженных Сил РФ, Монино, Московская область": {
+   "t": "Gidan Tarihi na Tsakiya na Sojojin Sama — reshe na Gidan Tarihi na Tsakiya na Rundunar Sojan Rasha, Monino, yankin Moscow",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил, Госкаталог": {
+   "t": "Gidan Tarihi na Tsakiya na Rundunar Sojan Sama, Kasuwancin Kasuwanci",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 2": {
+   "t": "A cikin 2",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 20": {
+   "t": "Bayan shekara 20",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 200": {
+   "t": "Bayan shekara 200",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 2000": {
+   "t": "Bayan shekara ta 2000",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд он уже вызывал спасателей, а напарнику приказал уходить в облака.": {
+   "t": "Bayan 'yan mintoci kaɗan, sai ya kira masu ceto kuma ya gaya wa abokin aikinsa ya koma sama.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания он уже вызывал спасателей.": {
+   "t": "A cikin sakan ashirin da ya ji rauni, sai ya yi kira ga masu ceto.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания он уже вызывал спасателей. А напарнику приказал уходить в облака - спасал его, а не себя.": {
+   "t": "A cikin sakan ashirin da ya ji rauni, sai ya yi kira ga masu ceto. Sa'ad da ya gaya wa abokin aikinsa ya tafi sama, yana ceton shi ne ba kansa ba.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания ракеты он уже вызывал спасателей": {
+   "t": "Bayan 'yan dakikoki 20 da harin, sai ya kira masu aikin ceto",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания ракеты он уже вызывал спасателей.": {
+   "t": "Sa'ad da aka kai masa hari, sai ya soma kiran masu ceto.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через сколько секунд после попадания ракеты он вызывал спасателей?": {
+   "t": "Bayan da makamin ya yi karo da jirgin sama, 'yan mintoci nawa ne suka rage kafin ya kira masu ceto?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Что крикнул Роман Филипов в последнем бою?": {
+   "t": "Menene Roman Filippov ya yi kururuwa a fafatawarsa ta ƙarshe?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Что приказал командир ведомому, когда его самолет подбили?": {
+   "t": "Wane umurni ne kwamandan ya ba wa Vedomom, sa'ad da aka harbi jirginsa?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекино, Белгородская область": {
+   "t": "Shebekino, yankin Belgorod",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекинский историко-художественный музей": {
+   "t": "Gidan Tarihi da Fasaha na Shebeki",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекинский историко-художественный музей, Госкаталог": {
+   "t": "Gidan Tarihi na Tarihi da Zane-zane na Shebekia, Gidajen Bayanai na Gwamnati",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекинский историко-художественный музей, Шебекино, Белгородская область": {
+   "t": "Gidan Tarihi da Fasaha na Shebekino, Shebekino, yankin Belgorod",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25": {
+   "t": "Jirgin saman soja mai suna Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25 в зелено-песочном камуфляже стоит на траве под открытым небом, под крыльями подвешены блоки ракет, на борту красный номер 66.": {
+   "t": "Jirgin sama mai saukar ungulu na Su-25 yana tsaye a kan ciyawa a sararin samaniya, tare da makamai masu linzami a ƙarƙashin fuka-fukansa, kuma lambar 66 tana cikin jirgin.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25, 1975 год, конструктор Павел Осипович Сухой.": {
+   "t": "Jirgin saman jirgin sama na Su-25, 1975 shekara, mai tsara Pavel Osipovich Dry.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25, 1975 год, конструктор Павел Осипович Сухой. Такой самолет вел Роман Филипов. Хранится в Центральном музее Военно-воздушных сил.": {
+   "t": "Jirgin saman jirgin sama na Su-25, 1975 shekara, mai tsara Pavel Osipovich Dry. Roman Filippov ne ya tuka irin wannan jirgin. An adana shi a Gidan Tarihi na Rundunar Sojan Sama.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик сбили 3 февраля 2018 года при облете зоны деэскалации \"Идлиб\".": {
+   "t": "An harbo jirgin sama mai saukar ungulu a ranar 3 ga watan Fabrairun 2018 yayin da aka kewaye yankin rage tashin hankali na Idlib.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик сбили 3 февраля 2018 года при облете зоны деэскалации \"Идлиб\". Летчик успел катапультироваться.": {
+   "t": "An harbo jirgin sama mai saukar ungulu a ranar 3 ga watan Fabrairun 2018 yayin da aka kewaye yankin rage tashin hankali na Idlib. Matukin jirgin ya yi tsalle.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовой авиационный полк Воздушно-космических сил России": {
+   "t": "Rundunar sojan sama ta Rasha",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Это была его вторая командировка в Сирию.": {
+   "t": "Wannan ita ce tafiyarsa ta biyu a Siriya.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "боевиков - по данным разведки - в районе, куда он приземлился": {
+   "t": "'Yan bindiga sun kai hari a yankin da jirgin ya sauka",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "боевиков уничтожил ответный удар": {
+   "t": "An kashe 'yan bindiga a wani hari da aka kai musu",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "время изготовления не указано": {
+   "t": "Ba a nuna lokacin da aka yi ba",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "до 3 тысяч": {
+   "t": "zuwa dubu 3",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "до 30 тысяч": {
+   "t": "zuwa dubu 30",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "до 3000": {
+   "t": "zuwa 3000",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "к фактам 1, 9": {
+   "t": "ga abubuwan da suka faru 1, 9",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "к фактам 2, 7, 10, 11": {
+   "t": "ga abubuwa na 2, 7, 10, 11",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "к фактам 5, 8, 13": {
+   "t": "ga abubuwa na 5, 8, 13",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "конструктор Павел Осипович Сухой": {
+   "t": "mai tsarawa Pavel Osipovich Dry",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "моделисты модельного цеха ОКБ имени П. О. Сухого": {
+   "t": "'Yan wasan kwaikwayo na gidan zane-zane mai suna P. O. Sukhoi",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "обоймы": {
+   "t": "Ƙararru",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "обоймы отстрелял раненым": {
+   "t": "An harbe wadanda suka ji rauni da bindigogi",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "окрестности Серакиба, провинция Идлиб, Сирия": {
+   "t": "kewaye da Serakiba, lardin Idlib, Siriya",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "отстрелял раненый летчик, не подпуская врага": {
+   "t": "Ya harbe wani matukin jirgi da ya ji rauni, ba tare da barin abokan gaba su shiga ba",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "секунд - и он уже вызывал спасателей": {
+   "t": "Ba da daɗewa ba, sai ya soma kiran masu ceto",
+   "iz": "ne-sdayutsya-02-17"
+  }
+ }
+}

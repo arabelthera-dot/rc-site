@@ -1,0 +1,905 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Амурская правда\"": {
+   "t": "\"Gaskiyar Amur\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Амурская правда\".": {
+   "t": "\"Gaskiyar Amur\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Амурская правда\". Мама Героя России Солнечникова": {
+   "t": "\"Gaskiyar Amur\". Mahaifiyar Jarumin Rasha Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"В комбата попало 32 осколка, спасти офицера не удалось.\"": {
+   "t": "\"An harbi 'yan bindiga 32 a cikin jirgin, amma an kasa ceton jami'in\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"В первый раз Сережа спас человека в 14 лет.\"": {
+   "t": "\"Serge ya ceci ran mutum na farko yana ɗan shekara 14\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"В роковой день 28 марта по плану боевой подготовки в батальоне Солнечникова - ребята-срочники первый раз метали боевые гранаты.\"": {
+   "t": "\"A ranar 28 ga watan Maris, a cikin shirin shiri na soja a battalion Solnechnikov — 'yan wasan da aka ba su izini sun jefa garambawul na farko\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Вести\"": {
+   "t": "\"Bishara\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Вести\".": {
+   "t": "\"Bishara\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Вести\". Майор Солнечников накрыл гранату собой": {
+   "t": "\"Bishara\". Manjo Solnechnikov ya yi amfani da kansa wajen rufe wani makami mai linzami",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Всего четыре секунды было у майора Солнечникова для принятия решения.\"": {
+   "t": "\"Major Solnechnikov yana da minti huɗu kawai ya tsai da shawara\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Герои страны\". Солнечников Сергей Александрович": {
+   "t": "\"Jarumi na Ƙasar\". Solnechnikov Sergey Alexandrovich, wanda aka haife shi a shekara ta 2008",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Готов на помощь, жил бы для себя... а он жил для других и на гранату эту, дурак, лег\"": {
+   "t": "\"A shirye yake ya taimaka, zai rayu don kansa... amma yana rayuwa ne don wasu kuma a kan wannan grenade, wawa, kwance\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"К вам присоединяется и \"Комсомольская правда\", тысячи наших читателей из разных уголков страны…\"": {
+   "t": "\"Komsomolskaya Pravda, tare da dubban masu karatunmu daga ko'ina cikin ƙasar..",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Коммерсантъ\". Спасенному рядовому грозит срок": {
+   "t": "\"Kommersant\" (Shugaban Kasuwanci) Sojan da aka ceto zai yi zaman gidan yari",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\" - Амур.": {
+   "t": "\"Gaskiya ta Komsomol\" — Amur.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\" - Амур. Комбат накрыл собой гранату": {
+   "t": "\"Gaskiya ta Komsomol\" — Amur. Sojan ya rufe grenade da kansa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\" - Амур. Последний статус комбата": {
+   "t": "\"Gaskiya ta Komsomol\" — Amur. Matsayi na baya-bayan nan",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\". Комбат по имени Солнце": {
+   "t": "\"Gaskiya ta Komsomol\". Yaƙin da ake kira Sun",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Мы обратили внимание, только когда наш комбат оттолкнул солдата и накрыл гранату собой\"": {
+   "t": "\"Abin da muka lura shi ne, mayaƙinmu ya kori sojan kuma ya rufe grenade ɗin da kansa\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Не волнуйся.": {
+   "t": "\"Kada ka damu.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Не волнуйся. Комбат у нас правильный. Все могу ему рассказать.\"": {
+   "t": "\"Kada ka damu. Yaƙin da muke yi daidai ne. Zan iya gaya masa kome\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Нельзя винить этого мальчишку.": {
+   "t": "\"Kada ka zargi wannan yaron.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Нельзя винить этого мальчишку. Он же не специально. Если еще и ему жизнь перечеркнуть, зачем же погиб наш сын?\"": {
+   "t": "\"Kada ka zargi wannan yaron. Ba da gangan ba ne. Idan ya mutu, me ya sa aka kashe ɗanmu?\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Русская семерка\".": {
+   "t": "\"Rasha bakwai\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Русская семерка\". Ценой своей жизни спас солдат": {
+   "t": "\"Rasha bakwai\". Ya ceci sojoji da ransa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Сегодня на Амуре\"": {
+   "t": "\"Yau a kan Amur\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Счастье - это когда звезда упала, а загадать-то и нечего\".": {
+   "t": "\"Farin ciki shine lokacin da tauraron ya fadi, kuma babu abin da za a yi tsammani\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Счастье - это когда звезда упала, а загадать-то и нечего\". Это последний статус, который Сергей Солнечников… оставил на своей страничке в соцсети.": {
+   "t": "\"Farin ciki shine lokacin da tauraron ya fadi, kuma babu abin da za a yi tsammani\". Wannan shi ne sakon karshe da Sergei Solnechnikov ya wallafa a shafinsa na sada zumunta.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Там же весь батальон был, больше ста человек\"": {
+   "t": "\"Dukan rundunar sojoji fiye da ɗari ne suke wurin\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Теперь спасенному рядовому Максиму Журавлеву грозит до пяти лет лишения свободы.\"": {
+   "t": "\"Yanzu wanda aka ceto, Sergeant Maxim Zhuravlev yana fuskantar hukuncin daurin shekaru biyar a gidan yari\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Указом Президента Российской Федерации от 3 апреля 2012 года… присвоено звание Героя Российской Федерации (посмертно)\"": {
+   "t": "\"Da umurnin shugaban kasar Rasha a ranar 3 ga Afrilu, 2012... an ba shi lambar yabo ta Hero of the Russian Federation (bayan mutuwarsa) \"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"…за присвоение высокого звания офицеру ходатайствовали матери срочников, которые остались невредимы лишь благодаря подвигу майора.\"": {
+   "t": "\"... don ba da babban matsayi ga jami'in ya nemi uwar 'yan fursunoni, waɗanda suka tsira daga rauni saboda jaruntakar Manjo\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"…находилось целое отделение, то есть около 10 человек.\"": {
+   "t": "\"... akwai ma'aikata da yawa, kusan mutum 10\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "25 февраля - день музея; событие - подвиг майора Сергея Солнечникова 28 марта 2012 года.": {
+   "t": "25 ga Fabrairu — ranar gidan kayan gargajiya; abin da ya faru — aikin mai girma Sergei Solnechnikov a ranar 28 ga Maris, 2012.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "26 февраля · Святитель Лука (Войно-Ясенецкий)": {
+   "t": "26 ga Fabrairu · Saint Luka (Jami'ar Yasen)",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "28 марта 2012 года ребята-срочники впервые метали боевые гранаты.": {
+   "t": "A ranar 28 ga Maris, 2012, 'yan wasan da aka yanke musu hukuncin kisa sun jefa grenades a karo na farko.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "28 марта 2012 года ребята-срочники впервые метали боевые гранаты. Рядовой Максим Журавлев бросил РГД-5 неудачно: граната ударилась о край бруствера и скатилась в окоп, где стояло целое отделение. Майор оттолкнул солдата и накрыл гранату собой. В него попало 32 осколка. Он погиб. 3 апреля 2012 года ему присвоено звание Героя России посмертно.": {
+   "t": "A ranar 28 ga Maris, 2012, 'yan wasan da aka yanke musu hukuncin kisa sun jefa grenades a karo na farko. Sergeant Maxim Zhuravlev ya jefa RGD-5 ba tare da nasara ba: grenade ya buga a gefen mashaya kuma ya rushe cikin rami, inda dukan sashen ke tsaye. Mai gadin ya tura sojan baya kuma ya rufe grenade da kansa. An samu guda 32 a cikinsa. Ya mutu a ranar 3 ga Afrilu, 2012, an ba shi lambar yabo ta Hero of Russia bayan rasuwarsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "32 осколка": {
+   "t": "32 ƙanƙara",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "32 осколка - весь взрыв он принял на себя одного.": {
+   "t": "Abubuwa 32 ne suka fashe, kuma shi kaɗai ne ya yi wannan fashewar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "V102.ru. Волжанин Сергей Солнечников": {
+   "t": "V102.ru ta ba da sanarwar cewa: Volzhyan Sergei Solnechnikov ya bayyana cewa:",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России С. А. Солнечникова, Госкаталог": {
+   "t": "Tarihin tarihin Jarumin Rasha S. A. Solnechnikov, masanin ilimin kimiyya na jihar",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России Сергея Солнечникова с портретом, 2012": {
+   "t": "Labarin Jarumin Rasha Sergei Solnechnikov tare da hoto, 2012",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России Сергея Солнечникова, 2012": {
+   "t": "Labarin Jarumin Rasha Sergei Solnechnikov, 2012",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России майора Сергея Солнечникова, 2012 год: портрет и рассказ о жизни и подвиге.": {
+   "t": "Tarihin tarihin Jarumin Rasha, Major Sergei Solnechnikov, 2012: hoto da labarin rayuwa da ƙarfin hali.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России майора Сергея Солнечникова, 2012 год: портрет и рассказ о жизни и подвиге. Хранится в Белогорском краеведческом музее имени Н. Г. Ельченинова.": {
+   "t": "Tarihin tarihin Jarumin Rasha, Major Sergei Solnechnikov, 2012: hoto da labarin rayuwa da ƙarfin hali. An adana shi a gidan kayan gargajiya na garin Belogorsk.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Амур.инфо. Дело рядового Журавлева": {
+   "t": "Amur.info: Ƙungiyar 'Yancin Dan Adam ta Duniya Abin da ya faru da ɗan soja mai suna Zuravlev",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорск": {
+   "t": "Birnin Belogorsk",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорский краеведческий музей имени Н. Г. Ельченинова": {
+   "t": "Gidan kayan gargajiya na Belogorsk mai suna N.G. Yelcheninov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорский краеведческий музей имени Н. Г. Ельченинова, Белогорск, Амурская область": {
+   "t": "Gidan kayan gargajiya na Belogorsk mai suna N.G. Yelcheninov, Belogorsk, yankin Amur",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорский краеведческий музей имени Н. Г. Ельченинова, Госкаталог": {
+   "t": "Gidan kayan gargajiya na garin Belogorsk mai suna N.G. Yelcheninov, Masanin ilimin gida",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 10 лет": {
+   "t": "Sa'ad da nake ɗan shekara goma",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 14 лет": {
+   "t": "Sa'ad da nake ɗan shekara 14",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 14 лет он вытащил тонущую шестилетнюю девочку из речной воронки.": {
+   "t": "Sa'ad da yake ɗan shekara 14, ya ciro wata yarinya 'yar shekara shida daga cikin wani kogi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 18 лет": {
+   "t": "Sa'ad da nake 'yar shekara 18",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 25 лет": {
+   "t": "Sa'ad da nake 'yar shekara 25",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В каком возрасте Сергей Солнечников впервые спас человека?": {
+   "t": "Shekara nawa ne Sergei Solnechnikov ya ceci ran mutum a karon farko?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В комбата попало 32 осколка - весь взрыв он принял на себя одного.": {
+   "t": "Ya kashe mutane 32 da bindigogi, kuma shi kaɗai ne ya jawo fashewar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В него попало 32 осколка.": {
+   "t": "An samu guda 32 a cikinsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В окопе было целое отделение, около десяти человек.": {
+   "t": "Akwai sojoji guda goma a cikin ramin.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Восточный военный округ, Амурская область, мирное время": {
+   "t": "Yankin Soja na Gabas, yankin Amur, lokacin zaman lafiya",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Все могу ему рассказать.\"": {
+   "t": "Zan iya gaya masa kome\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Всего четыре секунды - и ни одной он не потратил на себя.": {
+   "t": "Yana da kawai hudu seconds — kuma ya ba ciyar a kan kansa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "ГАУК \"СИПК \"Музей боевой и трудовой славы\", Госкаталог": {
+   "t": "GAUK \"CIPK\" Gidan Tarihi na Yaƙi da Ma'aikata, Gidajen Bayanai na Jiha",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "ГАУК \"СИПК \"Музей боевой и трудовой славы\", Россия": {
+   "t": "GAUC \"SIPC\" Gidan Tarihi na Yaƙi da Girma, Rasha",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Газета присоединилась к просьбе сослуживцев, друзей и матерей солдат.": {
+   "t": "Jaridar ta shiga cikin roƙon abokan aiki, abokai da kuma iyayen sojoji.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Голос ведет от первого спасенного через учебные стрельбы и четыре секунды - к слову родителей: пять остановок.": {
+   "t": "Muryar tana kaiwa daga wanda aka ceto na farko zuwa wasan harbi, da kuma dakika huɗu zuwa maganar iyaye: tsayawa biyar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната РГД-5, инертная": {
+   "t": "RGD-5 grenade, mai ƙarancin ƙarfi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната РГД-5, инертная, XX век.": {
+   "t": "Ƙarfin RGD-5, ƙarni na 20.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната РГД-5, инертная, XX век. Хранится в Национальном музее Республики Дагестан имени А. Тахо-Годи.": {
+   "t": "Ƙarfin RGD-5, ƙarni na 20. An adana shi a Gidan Tarihi na Kasa na Jamhuriyar Dagestan mai suna A. Taho-Godi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната отскочила назад, в окоп.": {
+   "t": "Harin ya koma baya, a cikin rami.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната упала в метре от солдат - в окопе стояло целое отделение, около десяти человек.": {
+   "t": "An kai harin ne a wani wuri mai nisan mita ɗaya daga inda sojoji suke — akwai mutane goma da ke tsaye a cikin rami.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Дата условная: 25 февраля - день музея; событие - подвиг майора Сергея Солнечникова 28 марта 2012 года.": {
+   "t": "Ranar da aka ƙayyade: Fabrairu 25 — ranar gidan kayan gargajiya; taron — aikin mai girma Sergei Solnechnikov Maris 28, 2012.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Двадцать восьмое марта две тысячи двенадцатого года.": {
+   "t": "Ranar ashirin da takwas ga watan Maris shekara dubu biyu da goma sha biyu.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Двадцать восьмое марта две тысячи двенадцатого года. Первое в батальоне занятие с боевыми гранатами. Граната отскочила назад, в окоп. Она упала в метре от солдат - в окопе стояло целое отделение, около десяти человек.": {
+   "t": "Ranar ashirin da takwas ga watan Maris shekara dubu biyu da goma sha biyu. Darasi na farko a rukuninmu shi ne yin amfani da bindigogi. Harin ya koma baya, a cikin rami. Ta fadi a cikin mita daga sojoji — a cikin rami akwai dukan sashen, kimanin mutane goma.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "День 25 · Сергей Солнечников": {
+   "t": "Rana ta 25 · Sergei Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "День 25 · февраль · полигон под Белогорском, Амурская область, 2012 год": {
+   "t": "Rana ta 25 · Fabrairu · filin wasa kusa da Belogorsk, yankin Amur, 2012 shekara",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Если еще и ему жизнь перечеркнуть, зачем же погиб наш сын?\"": {
+   "t": "Idan ya mutu, me ya sa aka kashe ɗanmu?\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звание Героя России - через 6 дней после гибели: 28 марта погиб, 3 апреля указ.": {
+   "t": "Sunan Hero na Rasha — bayan kwanaki 6 bayan mutuwar: Maris 28 ya mutu, Afrilu 3 umarni.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звание Героя России - через шесть дней после гибели.": {
+   "t": "Sunan Hero na Rasha — kwanaki shida bayan mutuwar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звание присвоено посмертно.": {
+   "t": "An ba shi mukamin ne bayan rasuwarsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звезда": {
+   "t": "Tauraruwa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звезду Героя для комбата попросили матери спасенных срочников.": {
+   "t": "Uwar 'yan fursunonin da aka ceto ta nemi a ba ta tauraron Jarumi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звезду дали ему.": {
+   "t": "Sun ba shi tauraron.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Интерфакс.": {
+   "t": "Wannan shi ne Interfax.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Интерфакс. Солдатские матери просят представить майора к званию Героя": {
+   "t": "Wannan shi ne Interfax. Mahaifiyar sojoji ta nemi a bai wa Manjo lambar yabo ta Jarumi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Кандалакша": {
+   "t": "Ƙandalashya",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Командир батальона майор Сергей Солнечников оттолкнул солдата и накрыл гранату собой, спас отделение и погиб; Герой России посмертно.": {
+   "t": "Kwamandan battalion, Manjo Sergei Solnechnikov ya kori soja kuma ya rufe grenade da kansa, ya ceci sashen kuma ya mutu; Jarumin Rasha ya mutu.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат Солнце": {
+   "t": "Yaƙin Rana",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат накрыл собой гранату": {
+   "t": "Sojan ya rufe grenade da kansa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат по имени Солнце": {
+   "t": "Yaƙin da ake kira Sun",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат у нас правильный.": {
+   "t": "Yaƙin da muke yi daidai ne.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат успел оттолкнуть солдата и лечь на гранату.": {
+   "t": "Sojan ya ja da baya kuma ya kwanta a kan grenade.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комитет солдатских матерей обратился с просьбой представить майора к званию Героя России.": {
+   "t": "Kwamitin Iyayen Soja ya nemi a ba shi lambar yabo ta Jarumin Rasha.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Корпус учебно-тренировочной гранаты РГД-5": {
+   "t": "Jirgin RGD-5 na koyarwa da horo",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Корпус учебно-тренировочной гранаты РГД-5, XX век.": {
+   "t": "Jirgin RGD-5 na koyarwa da horo, karni na XX.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Корпус учебно-тренировочной гранаты РГД-5, XX век. Хранится в Самарском областном историко-краеведческом музее имени П. В. Алабина.": {
+   "t": "Jirgin RGD-5 na koyarwa da horo, karni na XX. Ana ajiye shi a cikin Tarihin Tarihi na Tarihi na Tarihi na Tarihi na P. V. Alabin.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Лист \"Солнечников Сергей Александрович, Герой России\" с портретом и биографией": {
+   "t": "Shafin \"Solnechnikov Sergey Alexandrovich, Jarumin Rasha\" tare da hoto da tarihin rayuwa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Лист с биографией: слева вверху портрет офицера в форме, рядом и ниже - напечатанный текст, вверху крупно фамилия и годы жизни.": {
+   "t": "Shafin tarihin rayuwa: a saman hagu, hoton jami'in da ke cikin kayan aiki, kusa da ƙasa — rubutun da aka buga, sunan mai suna da shekaru na rayuwa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "МБУ \"Музей истории города Кандалакша\", Госкаталог": {
+   "t": "MBU \"Gidan Tarihi na Garin Kandalaksh\", Kasuwancin Kasuwanci",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "МБУ \"Музей истории города Кандалакша\", Кандалакша": {
+   "t": "MBU \"Gidan Tarihi na Gidan Tarihi na Kandalaksh\", Kandalaksh",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор Солнечников накрыл гранату собой": {
+   "t": "Manjo Solnechnikov ya yi amfani da kansa wajen rufe wani makami mai linzami",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор лег на гранату грудью.": {
+   "t": "Mai gadin ya kwanta a kan makamin da aka harba.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор лег на гранату грудью. Осколки, которые разлетелись бы по окопу, остались в нем.": {
+   "t": "Mai gadin ya kwanta a kan makamin da aka harba. Duk wani abu da zai iya faɗuwa a cikin rami, ya kasance a ciki.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор оттолкнул солдата и накрыл гранату собой.": {
+   "t": "Mai gadin ya tura sojan baya kuma ya rufe grenade da kansa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Мама Героя России Солнечникова": {
+   "t": "Mahaifiyar Jarumin Rasha Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Мама Героя России Солнечникова: \"Сережа в первый раз спас человека в 14 лет\"": {
+   "t": "Mahaifiyar Jarumin Rasha Solnechnikov: \"Sereja ya ceci mutum a karo na farko yana da shekaru 14\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Мать и отец погибшего комбата попросили не винить солдата.": {
+   "t": "Iyayen mutumin da ya mutu sun ce kada su zargi sojan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Музей истории города Кандалакша": {
+   "t": "Gidan tarihi na garin Kandalaksh",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На полигоне в тот день был весь батальон - больше ста человек.": {
+   "t": "A wannan ranar, dukan rundunar sojoji fiye da ɗari ne suke wurin.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На решение у комбата было четыре секунды - он не потратил ни одной на себя. Солдаты даже не увидели гранату - увидели, как комбат уже лежит на ней. В комбата попало тридцать два осколка.": {
+   "t": "Ɗan ƙaramin ya yi amfani da sakan huɗu don ya tsai da shawara, amma bai kashe ko ɗaya ba. Sojojin ba su ga makamin ba, amma sun ga bindigar da ke jikinsa. 'Yan bindiga 32 ne suka tarwatsa jirgin.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На решение у него было четыре секунды - он не потратил ни одной на себя.": {
+   "t": "Yana da sa'o'i huɗu don ya tsai da shawara, kuma bai yi amfani da ko ɗaya ba.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На рядового Максима Журавлева завели дело о нарушении правил обращения с опасными предметами.": {
+   "t": "An kama wani soja mai suna Maxim Zhuravlev da laifin karya dokokin sarrafa abubuwa masu haɗari.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На учебных стрельбах под Белогорском граната РГД-5, неудачно брошенная рядовым, отскочила в окоп с солдатами.": {
+   "t": "A lokacin horo a kusa da Belogorsk, RGD-5 grenade, wanda ba shi da kyau ya jefa ta, ya koma cikin rami tare da sojoji.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На учебных стрельбах под Белогорском граната РГД-5, неудачно брошенная рядовым, отскочила в окоп с солдатами. Командир батальона майор Сергей Солнечников оттолкнул солдата и накрыл гранату собой, спас отделение и погиб; Герой России посмертно.": {
+   "t": "A lokacin horo a kusa da Belogorsk, RGD-5 grenade, wanda ba shi da kyau ya jefa ta, ya koma cikin rami tare da sojoji. Kwamandan battalion, Manjo Sergei Solnechnikov ya kori soja kuma ya rufe grenade da kansa, ya ceci sashen kuma ya mutu; Jarumin Rasha ya mutu.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Наверху колонки приведены слова указа о звании Героя России.": {
+   "t": "A saman shafi an ba da kalmomin umarni game da taken Jarumin Rasha.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Накрыл собой боевую гранату - и спас солдат": {
+   "t": "Ya ɓoye grenade da kansa kuma ya ceci sojoji",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Накрыл собой боевую гранату - и спас солдат.": {
+   "t": "Ya rufe grenade da kansa kuma ya ceci sojoji.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Национальный музей Республики Дагестан имени А. Тахо-Годи, Госкаталог": {
+   "t": "Gidan Tarihi na Kasa na Jamhuriyar Dagestan mai suna A. Taho-Godi, Gidan Tarihi na Jiha",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Национальный музей Республики Дагестан имени А. Тахо-Годи, Махачкала": {
+   "t": "Gidan Tarihi na Kasa na Jamhuriyar Dagestan mai suna A. Taho-Godi, Makhachkala",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Оливковая граната РГД-5 лежит на светлом столе: виден запал с латунным кольцом и длинный рычаг.": {
+   "t": "RGD-5 grenade na zaitun yana kwance a kan tebur mai haske: ana iya ganin ƙonewa tare da zoben tagulla da kuma dogon makami.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Оливковая ручная граната РГД-5 рычагом вверх на розовом каменном фоне.": {
+   "t": "Rigar hannu ta RGD-5 mai ruwan zaitun tare da sandar sama a kan dutse mai launin ruwan hoda.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Он же не специально.": {
+   "t": "Ba da gangan ba ne.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Он погиб. 3 апреля 2012 года ему присвоено звание Героя России посмертно.": {
+   "t": "Ya mutu a ranar 3 ga Afrilu, 2012, an ba shi lambar yabo ta Hero of Russia bayan rasuwarsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Она упала в метре от солдат - в окопе стояло целое отделение, около десяти человек.": {
+   "t": "Ta fadi a cikin mita daga sojoji — a cikin rami akwai dukan sashen, kimanin mutane goma.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Осколки, которые разлетелись бы по окопу, остались в нем.": {
+   "t": "Duk wani abu da zai iya faɗuwa a cikin rami, ya kasance a ciki.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ответы: 1 - 4 секунды; 2 - 32 осколка; 3 - около 10 человек; 4 - 6 дней; 5 - в 14 лет.": {
+   "t": "Amsoshi: 1 — 4 seconds; 2 — 32 fashewa; 3 — kimanin mutane 10; 4 — 6 days; 5 — a cikin shekaru 14.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Отдельный батальон связи 54-й бригады управления 35-й общевойсковой армии, войсковая часть 53790": {
+   "t": "Battalion sadarwa na musamman na brigade 54 na rundunar soja ta 35, sashin sojoji 53790",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Отец майора Солнечникова": {
+   "t": "Mahaifin mai suna Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Отец: \"Жил бы для себя… а он жил для других - и на гранату эту лег\".": {
+   "t": "Uba: \"Ya rayu don kansa... amma ya yi rayuwa ga wasu — kuma a kan wannan grenade\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первое в батальоне занятие с боевыми гранатами - и граната отскочила назад, в окоп.": {
+   "t": "A karo na farko da rundunar ta yi amfani da makamai masu linzami, sai wannan makamin ya fashe a cikin rami.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первое в батальоне занятие с боевыми гранатами.": {
+   "t": "Darasi na farko a rukuninmu shi ne yin amfani da bindigogi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в 14 лет - вытащил тонущую шестилетнюю девочку из речной воронки на Волге.": {
+   "t": "Rayuwa ta farko da Sergei Solnechnikov ya ceci yana ɗan shekara 14 — ya ciro wata yarinya 'yar shekaru shida daga ramin kogin Volga.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в 14 лет - вытащил тонущую шестилетнюю девочку из речной воронки на Волге. Потом стал майором и командиром батальона связи. Солдаты звали его \"Комбат Солнце\".": {
+   "t": "Rayuwa ta farko da Sergei Solnechnikov ya ceci yana ɗan shekara 14 — ya ciro wata yarinya 'yar shekaru shida daga ramin kogin Volga. Daga baya ya zama Manjo kuma kwamandan rundunar sadarwa. Sojojin sun kira shi Combat Sun.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в четырнадцать лет - вытащил тонущую шестилетнюю девочку из речной воронки.": {
+   "t": "Rayuwa ta farko da Sergei Solnechnikov ya ceci yana ɗan shekara goma sha huɗu — ya ciro wata yarinya mai shekaru shida daga ramin kogi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в четырнадцать лет - вытащил тонущую шестилетнюю девочку из речной воронки. Через много лет он стал майором и командиром батальона связи под Белогорском.": {
+   "t": "Rayuwa ta farko da Sergei Solnechnikov ya ceci yana ɗan shekara goma sha huɗu — ya ciro wata yarinya mai shekaru shida daga ramin kogi. Bayan shekaru da yawa ya zama Manjo kuma kwamandan battalion sadarwa a kusa da Belogorsk.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь он спас в 14 лет - вытащил тонущую шестилетнюю девочку из речной воронки.": {
+   "t": "Ya ceci ransa na farko sa'ad da yake ɗan shekara 14 — ya ceto wata yarinya 'yar shekara shida daga ramin ruwa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первые гранаты": {
+   "t": "Ƙararrawa ta farko",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Погиб 28 марта, указ - 3 апреля 2012 года.": {
+   "t": "Ya mutu a ranar 28 ga Maris, umarni — 3 ga Afrilu, 2012.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Полигон под Белогорском, Амурская область": {
+   "t": "Yankin da ke kusa da Belogorsk, yankin Amur",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "После того как отпущен рычаг, запал РГД-5 горит три-четыре секунды.": {
+   "t": "Sa'ad da aka saki makamin, RGD-5 zai ƙone na tsawon dakika uku zuwa huɗu.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "После того как отпущен рычаг, запал РГД-5 горит три-четыре секунды. Комбат успел оттолкнуть солдата и лечь на гранату.": {
+   "t": "Sa'ad da aka saki makamin, RGD-5 zai ƙone na tsawon dakika uku zuwa huɗu. Sojan ya ja da baya kuma ya kwanta a kan grenade.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата": {
+   "t": "Matsayi na baya-bayan nan",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата: \"Счастье - когда звезда упала, а загадать-то и нечего\".": {
+   "t": "Matsayi na ƙarshe: \"Abin farin ciki shi ne lokacin da tauraron ya faɗi, kuma babu abin da za a yi tsammani\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата: \"Счастье - когда звезда упала, а загадать-то и нечего\". Звезду Героя для комбата попросили матери спасенных срочников. Звание Героя России - через шесть дней после гибели.": {
+   "t": "Matsayi na ƙarshe: \"Abin farin ciki shi ne lokacin da tauraron ya faɗi, kuma babu abin da za a yi tsammani\". Uwar 'yan fursunonin da aka ceto ta nemi a ba ta tauraron Jarumi. Sunan Hero na Rasha — kwanaki shida bayan mutuwar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата: \"Счастье - когда звезда упала, а загадать-то и нечего\". Звезду дали ему.": {
+   "t": "Matsayi na ƙarshe: \"Abin farin ciki shi ne lokacin da tauraron ya faɗi, kuma babu abin da za a yi tsammani\". Sun ba shi tauraron.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Потом стал майором и командиром батальона связи.": {
+   "t": "Daga baya ya zama Manjo kuma kwamandan rundunar sadarwa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Православие.ру. Комбат Солнечников": {
+   "t": "Addini na Kirista.ru Gwagwarmayar Sun",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Приблизь правую колонку белогорской газеты от 25 апреля 2012 года: в ней рассказано, как 24 апреля в городе открыли памятную стелу в честь майора Сергея Солнечникова.": {
+   "t": "Ka duba shafi na dama na jaridar Belogorsk da aka buga a ranar 25 ga Afrilu, 2012: ya ba da labarin yadda a ranar 24 ga Afrilu aka buɗe wani abin tunawa a garin don girmama Manjo Sergei Solnechnikov.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Приблизь правую колонку белогорской газеты от 25 апреля 2012 года: в ней рассказано, как 24 апреля в городе открыли памятную стелу в честь майора Сергея Солнечникова. Наверху колонки приведены слова указа о звании Героя России.": {
+   "t": "Ka duba shafi na dama na jaridar Belogorsk da aka buga a ranar 25 ga Afrilu, 2012: ya ba da labarin yadda a ranar 24 ga Afrilu aka buɗe wani abin tunawa a garin don girmama Manjo Sergei Solnechnikov. A saman shafi an ba da kalmomin umarni game da taken Jarumin Rasha.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Против рядового, чья граната отскочила в окоп, завели уголовное дело.": {
+   "t": "An tuhumi wani soja da bindigarsa ta fashe a cikin rami.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Против рядового, чья граната отскочила в окоп, завели уголовное дело. Мать и отец погибшего комбата попросили не винить солдата.": {
+   "t": "An tuhumi wani soja da bindigarsa ta fashe a cikin rami. Iyayen mutumin da ya mutu sun ce kada su zargi sojan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "РИА Новости. Отец майора Солнечникова": {
+   "t": "Ka yi la'akari da wannan. Mahaifin mai suna Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ржавый корпус гранаты РГД-5 без запала: два полушария, перехваченные ободком, на песочном фоне.": {
+   "t": "Rusted RGD-5 grenade jiki ba tare da wuta: biyu hemispheres, intercepted da wani gefe, a kan yashi baya.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Родители": {
+   "t": "Iyaye",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Родители героя заступились за него: \"Если и ему жизнь перечеркнуть - зачем погиб наш сын?\" Отец сказал: \"Жил бы для себя… а он жил для других - и на гранату эту лег\".": {
+   "t": "Iyayensa sun ce: \"Idan ya mutu, me ya sa aka kashe shi?\" Mahaifinsa ya ce: \"Ya rayu don kansa... amma yana rayuwa ga wasu — kuma a kan wannan grenade\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Родители героя заступились за солдата: \"Если и ему жизнь перечеркнуть - зачем погиб наш сын?\"": {
+   "t": "Iyayen jarumin sun goyi bayan sojan: \"Idan za a kashe shi, me ya sa ɗanmu ya mutu?\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная": {
+   "t": "Hand grenade RGD-5, inert",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная, 1964": {
+   "t": "Hand grenade RGD-5, wani inert, 1964",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная, 1964 год.": {
+   "t": "Hand grenade RGD-5, inert, 1964 shekara.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная, 1964 год. Такой гранатой на занятии и был ранен майор Солнечников. Хранится в Военно-историческом музее артиллерии, инженерных войск и войск связи.": {
+   "t": "Hand grenade RGD-5, inert, 1964 shekara. Irin wannan garambawul ne ya ji wa Manjo Solnechnikov rauni a darasi. An adana shi a cikin Tarihin Tarihi na Artillery, Injiniya da Sojojin Sadarwa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная": {
+   "t": "Hand grenade RGD-5, koyarwa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1976 год.": {
+   "t": "Hand grenade RGD-5, koyarwa, 1976 shekara.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1976 год. Хранится в Музее боевой и трудовой славы.": {
+   "t": "Hand grenade RGD-5, koyarwa, 1976 shekara. An adana shi a Gidan Tarihi na Yaƙi da Girma.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1990-е годы.": {
+   "t": "Hand grenade RGD-5, koyarwa, 1990s.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1990-е годы. Хранится в Музее боевой и трудовой славы.": {
+   "t": "Hand grenade RGD-5, koyarwa, 1990s. An adana shi a Gidan Tarihi na Yaƙi da Girma.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная": {
+   "t": "RGD-5 na hannu da aka yanka, mai koyarwa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная, 1990-е": {
+   "t": "Hannun RGD-5 na hannu, koyarwa, 1990",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная, 1990-е годы.": {
+   "t": "Hannun hannu na RGD-5, koyarwa, shekarun 1990.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная, 1990-е годы. Хранится в Музее истории города Кандалакша.": {
+   "t": "Hannun hannu na RGD-5, koyarwa, shekarun 1990. An adana shi a Gidan Tarihi na Kandalaksha.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядовой Максим Журавлев бросил РГД-5 неудачно: граната ударилась о край бруствера и скатилась в окоп, где стояло целое отделение.": {
+   "t": "Sergeant Maxim Zhuravlev ya jefa RGD-5 ba tare da nasara ba: grenade ya buga a gefen mashaya kuma ya rushe cikin rami, inda dukan sashen ke tsaye.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядовой Максим Журавлев звонил домой и рассказывал о службе.": {
+   "t": "Soja Maxim Zuravlev ya kira gida kuma ya gaya mana game da aikinsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядовой бросил гранату неудачно: она ударилась о край бруствера и скатилась обратно.": {
+   "t": "Wani soja ya jefa grenade ba tare da nasara ba: ta buga gefen shinge kuma ta koma baya.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядом с солдатами в окопе был и сам комбат.": {
+   "t": "Sojojin da ke cikin rami suna tare da wani soja.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников": {
+   "t": "Sergei Solnechnikov ya ba da labarin cewa:",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Sergei Solnechnikov — \"Rashawa ba su daina\" — Ƙasar Rasha",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Sergei Solnechnikov — Gidan Tarihi na juriya da ƙarfin hali \"Rashawa ba su daina\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников · майор, командир батальона связи 54-й бригады управления, Герой России": {
+   "t": "Sergei Solnechnikov · Manjo, kwamandan battalion sadarwa na brigade 54 na gudanarwa, Jarumin Rasha",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько осколков попало в комбата?": {
+   "t": "Da yawa ne suka shiga cikin jirgin?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько осколков принял на себя майор Солнечников?": {
+   "t": "Da yawa daga cikin 'yan bindigar da Major Sunshine ya karba?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько секунд было у комбата на решение?": {
+   "t": "Yaya tsawon lokacin da aka yi amfani da shi don yanke shawara?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько человек стояло в окопе, куда скатилась граната?": {
+   "t": "Mutane nawa ne suke tsaye a cikin rami lokacin da bam ɗin ya faɗo?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдат, чья граната его убила, до того говорил отцу: \"Комбат у нас правильный\".": {
+   "t": "Sojan da aka kashe shi ya gaya wa mahaifinsa cewa: \"Matsayinmu daidai ne\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдатские матери просят представить майора к званию Героя": {
+   "t": "Mahaifiyar sojoji ta nemi a bai wa Manjo lambar yabo ta Jarumi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдату грозило 5 лет - дело закрыли, и спасенный продолжил службу.": {
+   "t": "Sojan ya fuskanci barazanar shekaru 5 — an rufe shari'ar, kuma wanda aka ceto ya ci gaba da aiki.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдату грозило пять лет.": {
+   "t": "Sojan ya fuskanci hukuncin shekara biyar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдату грозило пять лет. Родители героя заступились за него: \"Если и ему жизнь перечеркнуть - зачем погиб наш сын?\" Отец сказал: \"Жил бы для себя… а он жил для других - и на гранату эту лег\".": {
+   "t": "Sojan ya fuskanci hukuncin shekara biyar. Iyayensa sun ce: \"Idan ya mutu, me ya sa aka kashe shi?\" Mahaifinsa ya ce: \"Ya rayu don kansa... amma yana rayuwa ga wasu — kuma a kan wannan grenade\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдаты даже не увидели гранату - увидели, как комбат уже лежит на ней.": {
+   "t": "Sojojin ba su ga makamin ba, amma sun ga bindigar da ke jikinsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдаты звали его \"Комбат Солнце\".": {
+   "t": "Sojojin sun kira shi Combat Sun.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солнечников Сергей Александрович": {
+   "t": "Solnechnikov Sergey Alexandrovich, wanda aka haife shi a shekara ta 2008",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Стела в честь героя": {
+   "t": "Wani dutse don girmama jarumi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Так рассказал офицер Сергей Фролов из части, где служил комбат; его слова приводит Православие.ру.": {
+   "t": "Haka jami'in Sergei Frolov ya fada daga ɓangaren da ya yi aiki; Orthodox.ru ta kawo kalmominsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Так рассказал солдат срочной службы Рустам Хисамов, который был в том окопе.": {
+   "t": "Wannan shi ne labarin wani soja mai suna Rustam Hissamov, wanda ya kasance a cikin wannan rami.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Такой гранатой на занятии и был ранен майор Солнечников.": {
+   "t": "Irin wannan garambawul ne ya ji wa Manjo Solnechnikov rauni a darasi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Тысячи читателей \"Комсомолки\" написали: дайте комбату Героя.": {
+   "t": "Dubban mutanen da suka karanta mujallar sun ce: \"Ka ba wa jarumin yaƙi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Указ Президента подписан 3 апреля 2012 года.": {
+   "t": "An sanya hannu kan Dokar Shugaban kasa a ranar 3 ga Afrilu, 2012.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Указ Президента подписан 3 апреля 2012 года. Звание присвоено посмертно.": {
+   "t": "An sanya hannu kan Dokar Shugaban kasa a ranar 3 ga Afrilu, 2012. An ba shi mukamin ne bayan rasuwarsa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Учебные стрельбы с боевыми гранатами на полигоне": {
+   "t": "Harbe-harben horo da makamai masu linzami a filin wasa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Белогорском краеведческом музее имени Н. Г. Ельченинова.": {
+   "t": "An adana shi a gidan kayan gargajiya na garin Belogorsk.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Музее боевой и трудовой славы.": {
+   "t": "An adana shi a Gidan Tarihi na Yaƙi da Girma.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Музее истории города Кандалакша.": {
+   "t": "An adana shi a Gidan Tarihi na Kandalaksha.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Национальном музее Республики Дагестан имени А. Тахо-Годи.": {
+   "t": "An adana shi a Gidan Tarihi na Kasa na Jamhuriyar Dagestan mai suna A. Taho-Godi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Самарском областном историко-краеведческом музее имени П. В. Алабина.": {
+   "t": "Ana ajiye shi a cikin Tarihin Tarihi na Tarihi na Tarihi na Tarihi na P. V. Alabin.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ценой своей жизни спас солдат": {
+   "t": "Ya ceci sojoji da ransa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Через много лет он стал майором и командиром батальона связи под Белогорском.": {
+   "t": "Bayan shekaru da yawa ya zama Manjo kuma kwamandan battalion sadarwa a kusa da Belogorsk.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Через сколько дней после гибели вышел указ о звании Героя России?": {
+   "t": "Kwana nawa bayan mutuwarsa aka ba da umarnin a naɗa shi gwarzon ƙasar Rasha?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Черная граната РГД-5 с запалом и красным рычагом, к кольцу привязан бумажный ярлык, под ней листок с номером.": {
+   "t": "Black RGD-5 grenade tare da wuta da kuma ja lever, a kan zobe da aka ɗaure takarda lakabi, a karkashin shi da wani shafi da lambar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Черная граната РГД-5 стоит запалом вверх на холщовом фоне; на светлом рычаге выбиты буквы и цифры.": {
+   "t": "Baƙar fata RGD-5 grenade yana tsaye a kan zane-zane na zane-zane; an rubuta haruffa da lambobi a kan haske.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Черная ручная граната РГД-5 с запалом и прижатым к корпусу рычагом на белом фоне.": {
+   "t": "Hand grenade RGD-5 baƙar fata tare da ƙonewa kuma an matse shi zuwa ga jiki a kan farin bango.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Четыре секунды": {
+   "t": "Biyu na biyu",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Эти слова Сергей Солнечников оставил на своей странице в соцсети.": {
+   "t": "Sergei Solnechnikov ne ya wallafa wannan sakon a shafinsa na sada zumunta.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Эти слова Сергей Солнечников оставил на своей странице в соцсети. Солдаты звали его \"Комбат Солнце\".": {
+   "t": "Sergei Solnechnikov ne ya wallafa wannan sakon a shafinsa na sada zumunta. Sojojin sun kira shi Combat Sun.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Эти слова отец Сергея Солнечникова сказал журналистам на следующий день после гибели сына.": {
+   "t": "Wannan shi ne abin da mahaifin Sergei Solnechnikov ya fada wa manema labarai a rana ta biyu bayan rasuwar ɗansa.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Это было на Волге, в селе Пологое Займище: шестилетняя Маша прыгнула в воду и попала в яму.": {
+   "t": "Ya faru ne a kan Kogin Volga, a ƙauyen Pologoye Zaymishche: Masha mai shekaru shida ya yi tsalle cikin ruwa kuma ya shiga rami.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Это последний статус, который Сергей Солнечников… оставил на своей страничке в соцсети.": {
+   "t": "Wannan shi ne sakon karshe da Sergei Solnechnikov ya wallafa a shafinsa na sada zumunta.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "дней до указа о Герое": {
+   "t": "kwanaki kafin umurnin Jarumi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 1, 7, 13": {
+   "t": "ga abubuwan da suka faru 1, 7, 13",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 1, 8, 10": {
+   "t": "ga abubuwan da suka faru 1, 8, 10",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 2, 4": {
+   "t": "ga abubuwan da suka faru 2, 4",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 5, 6": {
+   "t": "ga abubuwan da suka faru 5, 6",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 7, 10": {
+   "t": "ga abubuwa na 7, 10",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "осколка": {
+   "t": "Ƙwaƙwalwa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "осколка принял на себя": {
+   "t": "Fuskar da aka dauka a kan kansa",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "принял на себя комбат": {
+   "t": "Ya ɗauki aikin yaƙi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "секунды на решение": {
+   "t": "seconds don yanke shawara",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "солдат в окопе": {
+   "t": "Soja a cikin rami",
+   "iz": "ne-sdayutsya-02-25"
+  }
+ }
+}

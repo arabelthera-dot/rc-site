@@ -1,0 +1,789 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Бессмертный барак\"": {
+   "t": "The Immortal Barracks",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"В России запущен первый в мире метеорологический радиозонд\" - rus.team": {
+   "t": "\"Russia has launched the world's first meteorological radio probe\" — rus.team",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\"": {
+   "t": "\"To commemorate the 90th anniversary of the launch of the first radio probe\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\" - ГГО им.": {
+   "t": "\"To the 90th anniversary of the launch of the first radio probe\" — GSO.",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\" - ГГО им. А. И. Воейкова": {
+   "t": "\"To the 90th anniversary of the launch of the first radio probe\" — GSO. A. I. Voykova is the author of",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\" is the name of",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\" - \"Бессмертный барак\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\" — \"Immortal barracks\" was written by",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Павел Молчанов - отец мировой метеорологии\" - ratnik.tv": {
+   "t": "\"Pavel Molchanov is the father of world meteorology\" — ratnik.tv",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\"": {
+   "t": "\"Pioneer of the upper atmosphere\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\" - Ростех": {
+   "t": "\"A pioneer of the high atmosphere\" — Rostec",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\"": {
+   "t": "\"The first automatic weather stations for the Arctic\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\" - \"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"The first automatic meteorological stations for the Arctic\" — \"Problems of the Arctic and the Antarctic\" (AANI)",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"Problems of the Arctic and Antarctic\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "1,5 км": {
+   "t": "One and a half miles",
+   "iz": "izobreteniya-02-16"
+  },
+  "10,5 км": {
+   "t": "It's 10.5 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "105 км": {
+   "t": "It's 105 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля - день музея; первый в мире радиозонд Молчанов выпустил в Павловске 30 января 1930 года.": {
+   "t": "February 16 is the day of the museum; Molchanov released the world's first radio probe in Pavlovsk on January 30, 1930.",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля · Первый в мире радиозонд": {
+   "t": "February 16 · The world's first radio probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "1958 г.": {
+   "t": "The year is 1958.",
+   "iz": "izobreteniya-02-16"
+  },
+  "3 часа": {
+   "t": "3 hours",
+   "iz": "izobreteniya-02-16"
+  },
+  "30 января 1930 · Павловск": {
+   "t": "January 30, 1930 · Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "32 минуты": {
+   "t": "Thirty two minutes",
+   "iz": "izobreteniya-02-16"
+  },
+  "А. И. Воейкова": {
+   "t": "A. I. Voykova is the author of",
+   "iz": "izobreteniya-02-16"
+  },
+  "Арктика": {
+   "t": "The Arctic",
+   "iz": "izobreteniya-02-16"
+  },
+  "Бухта Тихая": {
+   "t": "The Bay of Tranquility",
+   "iz": "izobreteniya-02-16"
+  },
+  "Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "Choose a firing angle and press, will you pass the ball through the corridor at the right height?",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им.": {
+   "t": "I'll give it to them.",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им. А. И. Воейкова": {
+   "t": "I'll give it to them. A. I. Voykova is the author of",
+   "iz": "izobreteniya-02-16"
+  },
+  "Главный аэролог": {
+   "t": "Chief Aerologist",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день.": {
+   "t": "The voice goes through the radiosonde hall: from a balloon over Pavlovsky to a dirigible over the Arctic to eighty probes a day.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день. Четыре остановки.": {
+   "t": "The voice goes through the radiosonde hall: from a balloon over Pavlovsky to a dirigible over the Arctic to eighty probes a day. It's four stops.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "The state archivist of the museum fund of the Russian Federation, the Crested radio probe constructed by professor P. A",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Датчик радиозонда системы профессора Молчанова": {
+   "t": "The state historian of the museum fund of the Russian Federation, the radio probe sensor system of Professor Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "State catalog of the museum fund of the Russian Federation, Radiosond RZ-049 with a transmitter (Molchanov probe)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "The state catalogue of the museum fund of the Russian Federation, Photography \"Dirijable\" Count Ceppelin \"in the area of the island of New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "The state archivist of the museum fund of the Russian Federation, Photography \"The rise of the radio probe system of Professor Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенка и цифровой код": {
+   "t": "The crest and the numeric code",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции П. А. Молчанова, 1939": {
+   "t": "The crested radio probe designed by P. A. Molchanov, 1939",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "The crested radio probe designed by Professor P. A. Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939, Ледокол \"Красин\" - филиал Музея Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "The crested radio probe of the construction of professor P. A. Molchanov, 1939, \"Krasin\" icebreaker — a branch of the Museum of the World Ocean — State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939.": {
+   "t": "The crested radio probe designed by Professor P. A. Molchanov, 1939.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939. Хранит Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "The crested radio probe designed by Professor P. A. Molchanov, 1939. The Krasin Ice Shelf is a branch of the Museum of the World Ocean.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова": {
+   "t": "It's a radio probe from Professor Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938": {
+   "t": "Sensor of the radio probe system by Professor Molchanov, 1938",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938, Центральный музей связи имени А. С. Попова - Госкаталог музейного фонда РФ": {
+   "t": "Sensor of the radio probe system by Professor Molchanov, 1938, Central Museum of Communication named after A. S. Popov — State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938.": {
+   "t": "The sensor of the radio probe system by Professor Molchanov, 1938.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938. Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "The sensor of the radio probe system by Professor Molchanov, 1938. It is kept by the Central Museum of Communication named after A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Десятки радиозондов разных стран построены на его принципах.": {
+   "t": "Dozens of radio probes in different countries are built on its principles.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Десятки радиозондов разных стран построены на принципах Молчанова": {
+   "t": "Dozens of radio probes from around the world are built on Molchanov's principles",
+   "iz": "izobreteniya-02-16"
+  },
+  "Для викторины нужен JavaScript. Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "This quiz requires JavaScript. The answer is 32 minutes; −40.7 °C; 27; 10.5 km; about 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Долгопрудненский историко-художественный музей": {
+   "t": "The Dolgoprudno historical and art museum",
+   "iz": "izobreteniya-02-16"
+  },
+  "Еще 5 - про зонды над Арктикой": {
+   "t": "Five more on the Arctic probes",
+   "iz": "izobreteniya-02-16"
+  },
+  "Здравствуйте. Мы в зале первого в мире радиозонда. Тысяча девятьсот тридцатый год, тридцатое января, Павловск под Ленинградом. Павел Александрович Молчанов выпускает в небо шар с приборами. Передатчик для этого зонда он собрал своими руками. Шар поднялся на семь и восемь десятых километра и сам сообщил по радио: за бортом минус сорок и семь десятых градуса. Через тридцать две минуты после старта в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Hi. How are you? We're in the hall of the world's first radio probe. In the year one thousand nine hundred and thirty, on the thirtieth of January, Pavlovsk near Leningrad. Pavel Molchanov releases a balloon with instruments into the sky. He assembled the transmitter for this probe with his own hands. The balloon rose seven and eight tenths of a kilometer, and he himself reported over the radio that it was minus forty-seven degrees below zero. Thirty-two minutes after takeoff, the world's first high-altitude weather report was sent to Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд": {
+   "t": "The probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд 1930 года передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки": {
+   "t": "The 1930 probe transmitted the weather in a digital code: the arrow jumped on the teeth of the crest",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд Молчанова почти 30 лет работал без переделок, а сменщика \"Волну\" пришлось переделывать": {
+   "t": "Molchanov's probe worked for almost 30 years without modifications, and the Wave's replacement had to be redesigned",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "The probe hadn't been modified in almost 30 years, and the replacement called \"The Wave\" had to be redesigned.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля": {
+   "t": "Molchanov's probes were launched from the Graf Zeppelin over the Arctic, and the balloon was inflated with hydrogen by the airship",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля.": {
+   "t": "Molchanov's probes were launched from the Graf Zeppelin over the Arctic, and the balloon was inflated with hydrogen by a dirigible.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля.": {
+   "t": "Molchanov's probes were launched from the Graf Zeppelin airship over the Arctic, and the balloon was inflated with hydrogen from the airship itself.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля. Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами. С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут. Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах. Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Molchanov's probes were launched from the Graf Zeppelin airship over the Arctic, and the balloon was inflated with hydrogen from the airship itself. To prevent the probe from hitting the propeller, it was first lowered and then cut off by a guillotine with a clock. From the airship, the probe could travel ten to twenty kilometers, and its voice could be heard for up to fifty minutes. These probes have shown that over the entire Arctic, the stratosphere starts at ten and a half kilometers. Krenkel called the Molchanov probe a wonderful gift to mankind.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\"": {
+   "t": "Probes from the Graf Zeppelin",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км": {
+   "t": "Probes from the Graf Zeppelin have shown that over all of the Arctic, the stratosphere begins at 10.5 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км.": {
+   "t": "Probes from the Graf Zeppelin have shown that over all of the Arctic, the stratosphere begins at 10.5 km.",
+   "iz": "izobreteniya-02-16"
+  },
+  "И сегодня мир каждый день выпускает около восьмисот радиозондов - потомков зонда из Павловска.": {
+   "t": "And today, the world releases about eight hundred radio probes every day — descendants of the Pavlovsk probe.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Интинский краеведческий музей": {
+   "t": "The museum of local history",
+   "iz": "izobreteniya-02-16"
+  },
+  "История ЦАО - Центральная аэрологическая обсерватория": {
+   "t": "The history of the Central Aerological Observatory",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть": {
+   "t": "By 1937, Molchanov's probes had been lifted by 27 stations in the country — the world's first network",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "By 1937, Molchanov's probes were being raised by 27 stations across the country — the world's first network.",
+   "iz": "izobreteniya-02-16"
+  },
+  "К тысяча девятьсот тридцать седьмому году его зонды поднимали двадцать семь станций страны - первая в мире сеть.": {
+   "t": "By 1937, its probes were picking up twenty-seven stations across the country — the world's first network.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска": {
+   "t": "Every day the world releases about 800 radio probes — descendants of the Pavlovsk probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска.": {
+   "t": "Every day, the world releases about 800 radio probes — descendants of the Pavlovsk probe.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей?": {
+   "t": "How did the probe talk to the ground?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей? Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал. Самые первые зонды Молчанова мерили почти так же точно, как нынешние. Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "How did the probe talk to the ground? It transmitted the weather in a digital code, with the arrow jumping on the teeth of the crest and each tooth giving its signal. The very first Molchanov probes measured almost as accurately as the current ones. The probe hadn't been modified in almost 30 years, and the replacement called \"The Wave\" had to be redesigned.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как шар заговорил с землей": {
+   "t": "How the ball spoke to the earth",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как это работало дальше: К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "How it worked next: By 1937, Molchanov's probes were lifting 27 stations in the country — the world's first network.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Какую температуру передал первый зонд с высоты 7,8 км?": {
+   "t": "What temperature did the first probe report from a height of 7.8 kilometers?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\"": {
+   "t": "The book by E. S. Selezneva and E. A. Tudorovskaya \"P. A. Molchanov — an outstanding Soviet aerologist\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\", 1958.": {
+   "t": "The book by E. S. Selezneva and E. A. Tudorovskaya \"P. A. Molchanov is an outstanding Soviet aerologist\", 1958.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\", 1958. Хранит Интинский краеведческий музей.": {
+   "t": "The book by E. S. Selezneva and E. A. Tudorovskaya \"P. A. Molchanov is an outstanding Soviet aerologist\", 1958. It is kept by the Intinsky Museum of Local History.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\"": {
+   "t": "The book \"Air ocean\" by P. A. Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924.": {
+   "t": "The book by P. A. Molchanov \"Air ocean\", 1924.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924. Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "The book by P. A. Molchanov \"Air ocean\", 1924. It is kept by the Long-Prudence Historical and Art Museum.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова \"прекрасным даром человечеству\"": {
+   "t": "Krenkel called the Molchanov probe \"a wonderful gift to mankind\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Krenkel called the Molchanov probe a wonderful gift to mankind.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ледокол \"Красин\" - филиал Музея Мирового океана": {
+   "t": "The Krasin Icebreaker is a branch of the World Ocean Museum",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом 1933-го в бухте Тихой заработала первая в мире автоматическая метеостанция - Молчанова": {
+   "t": "In the summer of 1933, the world's first automated weather station went into operation in Quiet Bay",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом тысяча девятьсот тридцать третьего года в бухте Тихой заработала первая в мире автоматическая метеостанция - тоже Молчанова.": {
+   "t": "In the summer of 1933, the world's first automated weather station, also by Molchanova, was put into operation in Quiet Bay.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом тысяча девятьсот тридцать третьего года в бухте Тихой заработала первая в мире автоматическая метеостанция - тоже Молчанова. К тысяча девятьсот тридцать седьмому году его зонды поднимали двадцать семь станций страны - первая в мире сеть. Десятки радиозондов разных стран построены на его принципах. И сегодня мир каждый день выпускает около восьмисот радиозондов - потомков зонда из Павловска.": {
+   "t": "In the summer of 1933, the world's first automated weather station, also by Molchanova, was put into operation in Quiet Bay. By 1937, its probes were picking up twenty-seven stations across the country — the world's first network. Dozens of radio probes in different countries are built on its principles. And today, the world releases about eight hundred radio probes every day — descendants of the Pavlovsk probe.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.": {
+   "t": "I'm not sure.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А..": {
+   "t": "I'd like to thank you very much.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.. Хранится: Муниципальное бюджетное учреждение \"Долгопрудненский историко-художественный музей\". Госкаталог": {
+   "t": "I'd like to thank you very much. It is stored in the Municipal budgetary institution \"Long-spruce Historical and Artistic Museum\". It's the State Register",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов выпустил в Павловске первый в мире радиозонд: шар сам передал по радио погоду с высоты, и через 32 минуты сводка ушла в Москву.": {
+   "t": "Molchanov launched the world's first radio probe in Pavlovsk: the ball itself transmitted the weather on the radio from a height, and after 32 minutes the report went to Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Москва - Петроград": {
+   "t": "Moscow to Petrograd",
+   "iz": "izobreteniya-02-16"
+  },
+  "На земле сигналы принимают по радио и пересчитывают в сводку погоды на высоте": {
+   "t": "On the ground, signals are picked up by radio and converted into high-altitude weather reports",
+   "iz": "izobreteniya-02-16"
+  },
+  "На какой высоте над Арктикой начинается стратосфера по зондам с \"Графа Цеппелина\"?": {
+   "t": "At what altitude over the Arctic begins the stratosphere on the Zeppelin probe?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Наблюдатель станции": {
+   "t": "The station watcher",
+   "iz": "izobreteniya-02-16"
+  },
+  "Над Арктикой": {
+   "t": "Over the Arctic",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новая Земля": {
+   "t": "The New Earth",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новость о первом радиозонде Молчанова - Росгидромет": {
+   "t": "News about the first radio probe of Molchanov — Roshydromet",
+   "iz": "izobreteniya-02-16"
+  },
+  "Нужная высота - 7,8 км, высота первого в мире радиозонда": {
+   "t": "The desired altitude is 7.8 km, the height of the world's first radio probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал.": {
+   "t": "It transmitted the weather in a digital code, with the arrow jumping on the teeth of the crest and each tooth giving its signal.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "The answer is 32 minutes; −40.7 °C; 27; 10.5 km; about 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов выпустил в Павловске под Ленинградом первый в мире радиозонд: шар с приборами и передатчиком поднялся на 7,8 км и сам передал по радио давление и температуру. Через 32 минуты сводка ушла в Москву.": {
+   "t": "Pavel Molchanov released the world's first radio probe in Pavlovsk near Leningrad: a ball with instruments and transmitter rose to 7.8 km and himself transmitted pressure and temperature by radio. 32 minutes later, the convoy left for Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов, аэролог из Павловска": {
+   "t": "Pavel Molchanov, an aerologist from Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павловск": {
+   "t": "This is Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд": {
+   "t": "The world's first radio probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду.": {
+   "t": "The world's first radio probe climbed 7.8 kilometers and transmitted the weather itself.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду. Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "The world's first radio probe climbed 7.8 kilometers and transmitted the weather itself. Choose a firing angle and press, will you pass the ball through the corridor at the right height?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд, 1930 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "The world's first radio probe, 1930 — Museum \"What the Russians invented first in the world\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C": {
+   "t": "The first probe itself reported by radio from a height of 7.8 km: overboard -40.7 °C",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C.": {
+   "t": "The first probe itself reported over the radio from an altitude of 7.8 km: -40.7 °C.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками": {
+   "t": "Molchanov assembled the transmitter for the world's first radio probe with his own hands",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками.": {
+   "t": "Molchanov built the transmitter for the world's first radio probe with his own hands.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пожелтевшая бумажная обложка в черной рамке с пятнами; красным - \"Воздушный океан\", над заглавием - \"П. А. Молчанов, заведывающий Павловской аэрологической обсерваторией\", внизу - \"Молодая гвардия, Москва - Петроград, 1924\"": {
+   "t": "Yellow paper cover in a black frame with spots; red — \"Air ocean\", above the title — \"P. A. Molchanov, head of Pavlovsk aerological observatory\", at the bottom — \"Young guard, Moscow — Petrograd, 1924\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прибор: над алюминиевой коробкой с прозрачной янтарной стенкой стоит стержень с четырьмя квадратными лопастями, внутри видны шестеренки и изогнутая пластина-гребенка": {
+   "t": "Device: over an aluminum box with a transparent amber wall there is a rod with four square blades, inside are visible gears and a curved plate-crest",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пройди коридор - передатчик передаст давление и температуру, через 32 минуты сводка уйдет в Москву": {
+   "t": "Go through the corridor. The transmitter will relay pressure and temperature. In 32 minutes, the briefing will leave for Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прямоугольная коробка с алюминиевым верхом и корпусом из слюды, над ней крест из стержней с четырьмя круглыми металлическими лопастями": {
+   "t": "A rectangular box with an aluminum top and a body made of mica, over it a cross of rods with four round metal blades",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "Radio probe RZ-049 with a transmitter (Molchanov probe)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е": {
+   "t": "Radio probe RZ-049 with transmitter (Molchanov's probe), from the 1950s",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е, Политехнический музей - Госкаталог музейного фонда РФ": {
+   "t": "Radio probe RZ-049 with a transmitter (Molchanov's probe), 1950s, Polytechnic Museum — State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е.": {
+   "t": "Radio probe RZ-049 with a transmitter (Molchanov probe), from the 1950s.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е. Хранит Политехнический музей.": {
+   "t": "Radio probe RZ-049 with a transmitter (Molchanov probe), from the 1950s. Maintained by the Polytechnic Museum.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радист зонда": {
+   "t": "The probe's radio",
+   "iz": "izobreteniya-02-16"
+  },
+  "Раскрытый белый картонный корпус радиозонда, внутри металлическая рамка, катушка и цилиндр": {
+   "t": "The open white cardboard housing of the radio probe, inside a metal frame, coil and cylinder",
+   "iz": "izobreteniya-02-16"
+  },
+  "Резиновый шар надувают и подвешивают к нему легкий ящик с приборами и передатчиком": {
+   "t": "The rubber ball is inflated and a light box with instruments and transmitter is hung to it",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ростех": {
+   "t": "It's growing",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на 15-20 км, а его голос слушали до 50 минут": {
+   "t": "From the airship, the probe was 15 to 20 kilometers away, and his voice was heard up to 50 minutes",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут.": {
+   "t": "From the airship, the probe could travel ten to twenty kilometers, and its voice could be heard for up to fifty minutes.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние": {
+   "t": "The very first Molchanov probes measured almost as accurately as the current ones",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние.": {
+   "t": "The very first Molchanov probes measured almost as accurately as the current ones.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Светло-зеленая обложка с синей рамкой и завитками по углам; крупно - \"П. А. Молчанов, выдающийся советский аэролог\", внизу - флюгер-эмблема и \"Гидрометеоиздат, 1958\"": {
+   "t": "Light green cover with a blue frame and curls at the corners; large — \"P. A. Molchanov, outstanding Soviet aerologist\", below — fluger-emblem and \"Hydrometeorology, 1958\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сводка в Москву": {
+   "t": "Gathering in Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Селезнева Е. С., Тудоровская Е. А.": {
+   "t": "She was born in Moscow, Russia.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сеть станций и потомки": {
+   "t": "Network of stations and descendants",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько радиозондов мир выпускает каждый день?": {
+   "t": "How many radio probes does the world put out every day?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько станций поднимали зонды Молчанова к 1937 году?": {
+   "t": "How many stations did Molchanov's probes pick up by 1937?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старт в Павловске": {
+   "t": "The start in Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: дирижабль низко висит над тихой арктической водой и отражается в ней, слева темная скала, вдали заснеженный берег": {
+   "t": "Old picture: airship hanging low over calm Arctic waters and reflected in it, on the left dark rock, far away snow-covered shore",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: над палубой судна поднимается связка из десятка резиновых шаров, внизу люди и матрос в тельняшке, за ними гавань с лодками": {
+   "t": "An old photo: a bundle of dozens of rubber balls rising above the ship's deck, below people and a sailor in a canoe, behind them a harbor with boats",
+   "iz": "izobreteniya-02-16"
+  },
+  "Стрелка прибора скользит по зубцам гребенки, и каждый зубец дает свой радиосигнал": {
+   "t": "The device's arrow slides along the teeth of the comb, and each tooth emits its own radio signal",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ты прошел зал первого в мире радиозонда.": {
+   "t": "You've passed the world's first radio probe.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фото · Подъем радиозонда": {
+   "t": "Photo · The lifting of the radio probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "The photograph \"Dirijable\" Count Zeppelin in the area of the island of New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Photography \"Dirijabl \"Graf Ceppelin\" in the area of the island of New Earth\", 1931, The Central naval museum named after Emperor Peter the Great — State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931.": {
+   "t": "The photograph \"Dirijable \"Graf Ceppelin\" in the area of the island of New Earth\", 1931.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "The photograph \"Dirijable \"Graf Ceppelin\" in the area of the island of New Earth\", 1931. It is kept by the Central Naval Museum named after Emperor Peter the Great.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "Photography \"Raising the radio probe of the system of Professor Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е": {
+   "t": "Photograph of the \"Raising of the radio probe system by Professor Molchanov\", 1930s",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Photography \"Lifting the radio probe system of Professor Molchanov\", 1930s, Central naval museum named after Emperor Peter the Great — State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е.": {
+   "t": "Photography \"Picking up the radio probe of the system of Professor Molchanov\", 1930s.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Photography \"Picking up the radio probe of the system of Professor Molchanov\", 1930s. It is kept by the Central Naval Museum named after Emperor Peter the Great.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "It is kept by the Long-Prudence Historical and Art Museum.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Интинский краеведческий музей.": {
+   "t": "It is kept by the Intinsky Museum of Local History.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "The Krasin Ice Shelf is a branch of the Museum of the World Ocean.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Политехнический музей.": {
+   "t": "Maintained by the Polytechnic Museum.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "It is kept by the Central Museum of Communication named after A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "The icebreaker \"Krasin\" is a branch of the Museum of the World Ocean.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана. Госкаталог музейного фонда РФ": {
+   "t": "The icebreaker \"Krasin\" is a branch of the Museum of the World Ocean. State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение \"Долгопрудненский историко-художественный музей\".": {
+   "t": "It is stored in the Municipal budgetary institution \"Long-spruce Historical and Artistic Museum\".",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\".": {
+   "t": "It is stored in the Municipal Budget Cultural Institution \"Inta Landscape Museum\".",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\". Госкаталог": {
+   "t": "It is stored in the Municipal Budget Cultural Institution \"Inta Landscape Museum\". It's the State Register",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей.": {
+   "t": "It is kept by the Polytechnic Museum.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей. Госкаталог музейного фонда РФ": {
+   "t": "It is kept by the Polytechnic Museum. State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова.": {
+   "t": "It is stored in the Central Museum of Communications named after A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова. Госкаталог музейного фонда РФ": {
+   "t": "It is stored in the Central Museum of Communications named after A. S. Popov. State catalog of the museum fund of the Russian Federation",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чем круче угол - тем выше поднимется шар": {
+   "t": "The sharper the angle, the higher the ball goes",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты": {
+   "t": "32 minutes after the start of the probe in Moscow went the world's first weather report from a height",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "32 minutes after launch, the world's first high-altitude weather report was sent to Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта в Москву ушла первая в мире сводка с высоты?": {
+   "t": "How many minutes after launch did the world's first high-altitude report go to Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта зонда в Москву ушла первая в мире сводка с высоты?": {
+   "t": "How many minutes after the probe was launched, did the world's first high-altitude report go to Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Что сделано: Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "What was done: 32 minutes after the probe's launch, the world's first high-altitude weather report went to Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт дирижабля, его сначала роняли вниз, а груз отрезала гильотина с часами": {
+   "t": "To prevent the probe from hitting the propeller of the airship, it was first lowered and the load was cut off by a guillotine with a clock",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами.": {
+   "t": "To prevent the probe from hitting the propeller, it was first lowered and then cut off by a guillotine with a clock.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар Молчанова поднялся на 7,8 километра и сам рассказал по радио, что творится наверху, - так начался прогноз погоды": {
+   "t": "Char Molchanova climbed to 7.8 kilometers and he told on the radio what was happening upstairs, — so began the weather forecast",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар над Павловском": {
+   "t": "The balloon over the Pavlovsky",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар поднимается, а датчики меряют давление и температуру воздуха": {
+   "t": "The balloon rises, and the sensors measure air pressure and temperature",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар с радио": {
+   "t": "Ball with radio",
+   "iz": "izobreteniya-02-16"
+  },
+  "Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах.": {
+   "t": "These probes have shown that over the entire Arctic, the stratosphere starts at ten and a half kilometers.",
+   "iz": "izobreteniya-02-16"
+  },
+  "выпускает мир каждый день - потомков зонда из Павловска": {
+   "t": "releases the world every day — descendants of the probe from Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "зонды с \"Графа Цеппелина\"": {
+   "t": "Probes from the Graf Zeppelin",
+   "iz": "izobreteniya-02-16"
+  },
+  "минуты - и сводка с высоты ушла в Москву": {
+   "t": "minutes — and the report from the height went to Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 8": {
+   "t": "About eight",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 80 000": {
+   "t": "about 80,000",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 800": {
+   "t": "about 800",
+   "iz": "izobreteniya-02-16"
+  },
+  "первая в мире автоматическая метеостанция": {
+   "t": "The world's first automatic weather station",
+   "iz": "izobreteniya-02-16"
+  },
+  "первый в мире радиозонд Молчанова": {
+   "t": "The world's first Molchanov radio probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "передал первый зонд с высоты 7,8 км": {
+   "t": "transmitted the first probe from a height of 7.8 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов": {
+   "t": "of radio probes",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов в день выпускает мир сегодня": {
+   "t": "radio probes a day releases the world today",
+   "iz": "izobreteniya-02-16"
+  },
+  "сеть из 27 станций": {
+   "t": "A network of 27 stations",
+   "iz": "izobreteniya-02-16"
+  },
+  "станций поднимали зонды к 1937 году": {
+   "t": "The stations were lifting up their probes by 1937",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Ледокол \"Красин\" - филиал Музея Мирового океана · Госкаталог": {
+   "t": "citation for scientific and educational purposes (Article 1274 of the Civil Code of the Russian Federation) · Icebreaker \"Krasin\" — a branch of the Museum of the World Ocean · State catalog",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Политехнический музей · Госкаталог": {
+   "t": "citation for scientific and educational purposes (Article 1274 of the Civil Code of the Russian Federation) · Polytechnic Museum · State Catalog",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Центральный музей связи имени А. С. Попова · Госкаталог": {
+   "t": "citation for scientific and educational purposes (Article 1274 of the Civil Code of the Russian Federation) · A. S. Popov Central Museum of Communication · State catalog",
+   "iz": "izobreteniya-02-16"
+  },
+  "🎈 Запусти радиозонд": {
+   "t": "Launch the radio probe",
+   "iz": "izobreteniya-02-16"
+  }
+ }
+}

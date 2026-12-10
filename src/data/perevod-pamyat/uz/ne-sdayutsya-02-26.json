@@ -1,0 +1,989 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"- Я режу людей для их спасения, а во имя чего режете людей вы, гражданин общественный обвинитель?": {
+   "t": "- Men odamlarni qutqarish uchun ularni o'ldiraman, siz esa nima uchun odamlarni o'ldirasiz, fuqarolik prokurori?",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"- Я режу людей для их спасения, а во имя чего режете людей вы, гражданин общественный обвинитель? Зал встретил удачный ответ хохотом и аплодисментами.\"": {
+   "t": "- Men odamlarni qutqarish uchun ularni o'ldiraman, siz esa nima uchun odamlarni o'ldirasiz, fuqarolik prokurori? Jamoat yaxshi javobni kulgi va qarsaklar bilan kutib oldi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Бога я действительно не видел, гражданин общественный обвинитель.": {
+   "t": "\"Xudo men haqiqatan ham ko'rmadim, fuqaro jamoat prokurori.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Бога я действительно не видел, гражданин общественный обвинитель. Но я много оперировал на мозге и, открывая черепную коробку, никогда не видел там также и ума. И совести там тоже не находил.\"": {
+   "t": "\"Xudo men haqiqatan ham ko'rmadim, fuqaro jamoat prokurori. Lekin men ko'p miya jarrohligi operatsiyalarini o'tkazdim va bosh suyagini ochganimda, u yerda hech qachon aqlni ko'rmadim. U yerda ham vijdonni topolmadim\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"В базарный день один из вылеченных мной слепых влез на бочку, произнес зажигательную речь по поводу моего увольнения, и под его предводительством толпа народа пошла громить земскую управу\"": {
+   "t": "\"Bozor kuni men sog'aytirgan ko'rlardan biri idishga chiqib, meni ishdan bo'shatish to'g'risida qizg'in nutq so'zladi va uning boshchiligida xalq yig'ini shahar hokimiyatni vayron qildi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Допрос конвейером продолжался тринадцать суток, и не раз меня водили под водопроводный кран, из которого обливали мою голову холодной водой\".": {
+   "t": "\"Meni 13 kun konveyer orqali so'roq qilishdi. Ko'p marotaba meni suv quvuriga olib borishdi va boshimga sovuq suv quyishdi\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Доставивший больную заявил, что дает \"честное слово\", что икона завтра же будет на месте, лишь бы врач немедленно оперировал больную…": {
+   "t": "\"Bu bemorni olib kelgan kishi, shifokor bemorni darhol operatsiya qilishi sharti bilan ikona ertaga o'sha joyda bo'lishiga \"so'z berganini\" aytdi...",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Доставивший больную заявил, что дает \"честное слово\", что икона завтра же будет на месте, лишь бы врач немедленно оперировал больную… На следующее утро икона действительно висела в операционной\".": {
+   "t": "\"Bu bemorni olib kelgan kishi, shifokor bemorni darhol operatsiya qilishi sharti bilan ikona ertaga o'sha joyda bo'lishiga \"so'z berganini\" aytdi... Ertasi kuni ertalab operatsiya xonasida asardim\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Завтра же начнем оперировать\".": {
+   "t": "\"Ertaga operatsiyani boshlaymiz\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Завтра же начнем оперировать\". И через десять дней: \"Я назначен консультантом всех госпиталей Красноярского края и, по-видимому, буду освобожден от ссылки\".": {
+   "t": "\"Ertaga operatsiyani boshlaymiz\". O'n kundan so'ng: \"Meni Krasnoyarsk viloyatidagi barcha shifoxonalarga maslahatchi etib tayinlashdi va, ehtimol, men surgunlikdan ozod bo'laman\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Заключенный профессор просил у наркома не свободы и не справедливого суда.": {
+   "t": "\"Qamab qo'yilgan professor narkomandan ozodlik va adolatli sudni so'ramadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Заключенный профессор просил у наркома не свободы и не справедливого суда. Он лишь хотел, чтобы на обложке будущей медицинской монографии рядом с фамилией автора обозначен был его духовный сан.\"": {
+   "t": "\"Qamab qo'yilgan professor narkomandan ozodlik va adolatli sudni so'ramadi. U faqat kelajakdagi tibbiy monografiya muqovasida muallifning familiyasi yonida uning ma'naviy darajasini ko'rsatishni xohlagan\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Недовольство населения даже затормозило заготовку пушнины. Поэтому свт. Луку решено было вернуть в Туруханск.\"": {
+   "t": "\"Aholining noroziligi hatto mo'yna tayyorlashni ham to'xtatdi. Shuning uchun ham Piyozni Turuxanskga qaytarishga qaror qilindi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Некоторые из них, безуспешно оперированные в других госпиталях по поводу ранения в больших суставах, излеченные мною, неизменно салютовали мне высоко поднятыми прямыми ногами.\"": {
+   "t": "\"Boshqa shifoxonalarda katta bo'g'imdagi jarohatlar uchun muvaffaqiyatsizlikka uchragan ba'zi bemorlar menga doimo to'g'ri oyoqlarini baland ko'tarib salom berishardi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"От меня неуклонно требовали признания в шпионаже, но в ответ я только просил указать, в пользу какого государства я шпионил.": {
+   "t": "\"Mendan doimiy ravishda josuslik to'g'risida tan olishni talab qilishdi, lekin men faqat qaysi davlat foydasiga josuslik qilganimni ko'rsatishni so'radim.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"От меня неуклонно требовали признания в шпионаже, но в ответ я только просил указать, в пользу какого государства я шпионил. На это ответить, конечно, не могли.\"": {
+   "t": "\"Mendan doimiy ravishda josuslik to'g'risida tan olishni talab qilishdi, lekin men faqat qaysi davlat foydasiga josuslik qilganimni ko'rsatishni so'radim. Albatta, ular bunga javob bera olishmasdi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Очерки гнойной хирургии\", 1934": {
+   "t": "\"Yunli jarrohlik sharhlari\", 1934 yil",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Очерки гнойной хирургии\", 1934, Госкаталог": {
+   "t": "\"Yunli jarrohlik sharhlari\", 1934, Davlat katalogi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Очерки гнойной хирургии\", 1946, Госкаталог": {
+   "t": "\"Yunli jarrohlik sharhlari\", 1946, Davlat katalogi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Очерки гнойной хирургии\", 2-е издание, 1946": {
+   "t": "\"Yunli jarrohlik sharhlari\", 2-nashr, 1946",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Очерки гнойной хирургии\", 3-е издание, 1956": {
+   "t": "\"Yunli jarrohlik sharhlari\", 3-nashr, 1956 yil",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Очерки гнойной хирургии\", 3-е издание, 1956, Госкаталог": {
+   "t": "\"Yunli jarrohlik sharhlari\", 3-chi nashr, 1956, Davlat katalogi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Святитель Лука: Совершенствование духа - вечное бессмертие\"": {
+   "t": "\"Muqaddas Luqo: Ruhning mukammalligi — abadiy o'lmaslik\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Сталинская премия первой степени в размере 200 тысяч рублей, из которых 130 тысяч он передал на помощь детским домам.\"": {
+   "t": "\"Stalin mukofoti birinchi darajali 200 ming rubl miqdorida, shundan 130 mingini u bolalar uylariga yordamga o'tkazdi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Я полюбил страдание\".": {
+   "t": "\"Men azob-uqubatni sevdim\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Я попросил найти слесарные щипцы и ими без всякого затруднения вытащил огромный секвестр\"": {
+   "t": "\"Men chilangarlarni so'radim va ular bilan hech qanday qiyinchiliksiz ulkan sekvestrni chiqarib oldim\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Я режу людей ради спасения, а вы во имя чего?\" - спросил хирург обвинителя, и зал аплодировал.": {
+   "t": "\"Men qutqarish uchun odamlarni kesaman, siz esa nima uchun?\" — dedi shifokor prokurorga va zaldagilar qarsak chalishdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Я, епископ Лука, профессор Войно-Ясенецкий, отбываю ссылку…": {
+   "t": "\"Men, ustoz Luka, professor Voyno-Yasenetskiy, sizlarni surgun qilyapman...",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"Я, епископ Лука, профессор Войно-Ясенецкий, отбываю ссылку… Прошу ссылку мою прервать и направить в госпиталь. По окончании войны готов вернуться в ссылку.\"": {
+   "t": "\"Men, ustoz Luka, professor Voyno-Yasenetskiy, sizlarni surgun qilyapman... Iltimos, mening aloqamni uzing va shifoxonaga yuboring. Urush tugagach, surgun qilinishga tayyorman\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"молодой нищий, слепой с раннего детства, прозрел после операции.": {
+   "t": "\"bolalikdan ko'zi ojiz bo'lgan kambag'al yigit operatsiyadan so'ng ko'zini ochdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"молодой нищий, слепой с раннего детства, прозрел после операции. Месяца через два он собрал множество слепых со всей округи, и все они длинной вереницей пришли ко мне, ведя друг друга за палки\"": {
+   "t": "\"bolalikdan ko'zi ojiz bo'lgan kambag'al yigit operatsiyadan so'ng ko'zini ochdi. Ikki oy o'tgach, u butun viloyatdan ko'r odamlarni yig'di va ular menga uzun arqon bilan kelishdi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"от меня хотят добиться отречения от священного сана.": {
+   "t": "Ular mendan muqaddas lavozimimdan voz kechishni talab qilmoqdalar.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "\"от меня хотят добиться отречения от священного сана. Тогда я объявил голодовку протеста… Я голодал семь дней… под конец появилась рвота кровью.\"": {
+   "t": "Ular mendan muqaddas lavozimimdan voz kechishni talab qilmoqdalar. O'shanda men protest sifatida ochlik e'lon qildim... Men yetti kun ro'za tutdim va oxirida qon chiqarib yubordim\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "13 суток": {
+   "t": "13 sutka",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "130 тысяч": {
+   "t": "130 minglab",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "130 тысяч - две трети огромной суммы.": {
+   "t": "130 ming — bu juda katta pulning uchdan ikki qismidir.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "1948 год": {
+   "t": "1948 yil",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "200 тысяч": {
+   "t": "200 minglab",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "2008 год": {
+   "t": "2008-yilda",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "26 февраля - день музея; событие - приговор святителю Луке 13 февраля 1940 года: пять лет ссылки в Красноярский край.": {
+   "t": "26 fevral — muzey kuni; voqea — 1940 yil 13 fevralda Lukaning hukm qilinishi: Krasnoyarsk o'lkasiga besh yillik surgun.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "27 февраля · Азовское осадное сидение": {
+   "t": "27 fevral · Ozoz qamal oʻtirish",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "50 тысяч": {
+   "t": "50 ming so ' m",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Автобиография": {
+   "t": "Tarjimai hol",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Азбука веры": {
+   "t": "Imon alifbosi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Азбука веры.": {
+   "t": "Imon alifbosi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Азбука веры. Святитель Лука (Войно-Ясенецкий). \"Я полюбил страдание\". Автобиография": {
+   "t": "Imon alifbosi. Sankt Luka (Voyno-Yasenetskiy). \"Men azob-uqubatni sevdim\". Tarjimai hol",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Архиепископ Лука в панагии и с четками, фото 1946": {
+   "t": "Arxiyepiskop Luka panagiyada va cho'tkalar bilan, 1946 yil fotosurati",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Архиепископ Тамбовский и Мичуринский Лука в панагии и с четками": {
+   "t": "Tombo va Michurin arxiyepiskopi Luka panagida va cho'tkalar bilan",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Архиепископ Тамбовский и Мичуринский Лука в панагии и с четками, фото 1946 года.": {
+   "t": "Tombo va Michur arxiyepiskopi Luka panagida va cho'tkalar bilan, 1946 yil fotosurati.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Архиепископ Тамбовский и Мичуринский Лука в панагии и с четками, фото 1946 года. Хранится в Тамбовском областном краеведческом музее.": {
+   "t": "Tombo va Michur arxiyepiskopi Luka panagida va cho'tkalar bilan, 1946 yil fotosurati. Tombo viloyat o'zboshimchalik muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Большая Мурта": {
+   "t": "Katta Murt",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Большая Мурта Красноярского края, 1941 год.": {
+   "t": "Krasnoyarskning katta murti, 1941 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Большая Мурта Красноярского края, 1941 год. Рассказ И. М. Назарова, бывшего начальника Енисейского пароходства.": {
+   "t": "Krasnoyarskning katta murti, 1941 yil. I. M. Nazarovning hikoyasi, Yenisey parvozchiligining sobiq boshlig'i.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Большая Мурта, Красноярский край": {
+   "t": "Katta Murta, Krasnoyarsk viloyati",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Большемуртинский краеведческий музей": {
+   "t": "Boʻlmoqurt oʻlkashunoslik muzeyi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "В 1937 году его снова арестовали в Ташкенте: тринадцать суток допроса \"конвейером\", требования признаться в шпионаже и отречься от сана. Он не признал вину. 13 февраля 1940 года вынесли приговор - пять лет ссылки в Красноярский край. В Большой Мурте он оперировал в районной больнице, а с войной стал хирургом эвакогоспиталя в Красноярске. В 1946 году за \"Очерки гнойной хирургии\" получил Сталинскую премию.": {
+   "t": "1937 yilda uni Toshkentda yana hibsga olishdi: \"konveyer\" tomonidan o'n uch kun so'roq qilish, josuslik qilganini tan olish va sanadan voz kechish talablari. U aybini tan olmaydi. 1940 yil 13 fevralda hukm chiqarildi — besh yilga Krasnoyarsk viloyatiga surgun qilindi. Katta Murtda u tuman kasalxonasida jarrohlik qilgan, urush boshlanganidan so'ng esa Krasnoyarskdagi evako shifoxonada jarroh bo'lgan. 1946 yilda Stalin mukofoti bilan taqdirlandi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "В пользу какого государства он шпионил": {
+   "t": "U qaysi davlat foydasiga josuslik qilgan",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "В ссылке он продолжал оперировать, а с войной стал хирургом эвакогоспиталя.": {
+   "t": "U surgunda operatsiya qilishni davom ettiradi, urush boshlanganida esa evaqo shifoxonada jarroh bo'ladi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "В шестьдесят четыре года он стал консультантом всех госпиталей Красноярского края.": {
+   "t": "Oltmish to'rt yoshida u Krasnoyarskning barcha gospitallarida maslahatchi bo'ldi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Валентин Войно-Ясенецкий был земским хирургом, затем профессором в Ташкенте. В 1921 году он принял сан священника, в 1923-м стал епископом Лукой - и в том же году был арестован и отправлен в первую ссылку, в Туруханский край. Всего на его долю пришлись три ссылки и годы тюрем.": {
+   "t": "Valentin Voyno-Yasenetskiy zema shifokori, keyin Toshkentda professor bo'lgan. 1921 yilda u ruhoniylik martabasiga ega bo'ldi, 1923 yilda Luqoy episkopligiga tayinlandi — va o'sha yili hibsga olindi va birinchi surgunda Turuxon yurtiga jo'natildi. U uch marta surgun qilingan va bir necha yil qamoqda o'tirgan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Военно-медицинский музей": {
+   "t": "Harbiy-tibbiy muzey",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Военно-медицинский музей, Госкаталог": {
+   "t": "Harbiy-tibbiy muzey, Davlat katalog",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Военно-медицинский музей, Санкт-Петербург": {
+   "t": "Harbiy tibbiyot muzeyi, Sankt-Peterburg",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Вылеченный слепой влез на бочку, и толпа пошла громить управу.": {
+   "t": "Shifo topgan ko'r odam idishga kirdi va xaloyiq idishni vayron qilmoqchi bo'ldi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Галкина С. Г.": {
+   "t": "S. G. Galkina",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Голодовка протеста в заключении.": {
+   "t": "Qamoqda ochlik namoyishi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Голодовка протеста в заключении. Сана он так и не снял.": {
+   "t": "Qamoqda ochlik namoyishi. U Sanani hech qachon olib qo'ymagan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Голос ведет от суда в Ташкенте через тюрьму и ссылки - к госпиталю и премии: пять остановок.": {
+   "t": "Ovoz Toshkentdagi suddan, qamoqxona va surgunlar orqali shifoxonaga va mukofotlargacha boradi: besh to'xtash joyi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Городской голова": {
+   "t": "Shahar boshlig ' i",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Дата условная: 26 февраля - день музея; событие - приговор 13 февраля 1940 года: третья ссылка в Красноярский край.": {
+   "t": "Shartli sana: 26 fevral — muzey kuni; voqea — hukm 1940 yil 13 fevral: Krasnoyarsk viloyatiga uchinchi surgun.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "День 26 · Святитель Лука": {
+   "t": "26-kun · Aziz Luqo",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "День 26 · февраль · Ташкент - Красноярский край, 1940 год": {
+   "t": "Kun 26 · fevral · Toshkent — Krasnoyarsk viloyati, 1940 yil",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Допрос \"конвейером\": следователи сменяют друг друга день и ночь, спать не дают.": {
+   "t": "\"Konveyerli\" so'roq: tergovchilar bir-birini kecha-kunduz almashtirishadi, uyqusiz qoldirishadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Допрос \"конвейером\": следователи сменяют друг друга день и ночь, спать не дают. Ташкент, 1937 год.": {
+   "t": "\"Konveyerli\" so'roq: tergovchilar bir-birini kecha-kunduz almashtirishadi, uyqusiz qoldirishadi. Toshkent, 1937 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Его обвинили в шпионаже, он спросил, на какую страну, - следователи ответить не смогли.": {
+   "t": "Uni josuslikda ayblashdi, u qaysi mamlakatga borishini so'radi — tergovchilar javob bera olmadilar.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Его обвинили в шпионаже. Он спросил, в пользу какого государства, - следователи ответить не смогли. Тринадцать суток допроса без сна, голову обливали холодной водой. От него требовали отречься от сана - он голодал семь дней и не отрекся.": {
+   "t": "Uni josuslikda ayblashdi. U qaysi davlat foydasiga, deb so'radi — tergovchilar javob bera olmadilar. 13 kun uxlamay so'roq qilishdi, boshiga sovuq suv quyishdi. Undan sanadan voz kechishni talab qilishdi — u yetti kun ochlik qildi va undan voz kechmadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Живописный портрет: седой старик в очках с длинной белой бородой, в светлом халате, с крестом на груди стоит у деревянного дома с голубым наличником, рядом тонкое дерево.": {
+   "t": "Chiroyli portret: uzun oq soqolli ko'zoynakli, sariq libos kiygan, ko'ksiga xoch qo'ygan oqsoqol ko'k rangdagi naqd pul bilan yog'och uy oldida turadi, yonida nozik daraxt.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Житие священноисповедника Луки.": {
+   "t": "Luqo imonlilarning hayoti.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Житие священноисповедника Луки. Святитель-хирург": {
+   "t": "Luqo imonlilarning hayoti. Ruhoniy jarroh",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "За \"Очерки гнойной хирургии\" ему дали Сталинскую премию - двести тысяч рублей.": {
+   "t": "\"Yunli jarrohlik inshooti\" uchun unga Stalin mukofoti berildi — ikki yuz ming so'm.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "За \"Очерки гнойной хирургии\" ему дали Сталинскую премию - двести тысяч рублей. Сто тридцать тысяч он отдал детским домам. Хирург-архиепископ: в ссылках продолжал оперировать и не отрекся.": {
+   "t": "\"Yunli jarrohlik inshooti\" uchun unga Stalin mukofoti berildi — ikki yuz ming so'm. U 130 ming so'mni bolalar uylariga bergan. Jarroh-arxiyepiskop: surgunda operatsiya qilishni davom ettirdi va rad etmadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Заключенный профессор просил наркома не о свободе - только поставить его сан на обложку книги.": {
+   "t": "Qamoqda o'tirgan professor narkomandan ozod bo'lishni so'ramadi — faqatgina uning sanasini kitob muqovasiga qo'yishni so'radi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Зал встретил удачный ответ хохотом и аплодисментами.\"": {
+   "t": "Jamoat yaxshi javobni kulgi va qarsaklar bilan kutib oldi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Зал хохотал, \"дело врачей\" провалилось.": {
+   "t": "Jamoat kuldi, shifokorlar ishi muvaffaqiyatsizlikka uchradi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Зал хохотал.": {
+   "t": "Tinglovchilar kulishdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Земская больница, годы до революции: хирург сам выучился глазным операциям.": {
+   "t": "Shimoliy kasalxona, inqilobdan oldingi yillar: jarroh o'zi ko'z operatsiyalarini o'rgangan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "И совести там тоже не находил.\"": {
+   "t": "U yerda ham vijdonni topolmadim\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "И через десять дней: \"Я назначен консультантом всех госпиталей Красноярского края и, по-видимому, буду освобожден от ссылки\".": {
+   "t": "O'n kundan so'ng: \"Meni Krasnoyarsk viloyatidagi barcha shifoxonalarga maslahatchi etib tayinlashdi va, ehtimol, men surgunlikdan ozod bo'laman\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Из 200 тысяч Сталинской премии архиепископ 130 тысяч отдал детским домам сирот войны.": {
+   "t": "200 ming Stalin mukofoti arxiyepiskop 130 mingini urush yetimlari bolalar uylariga berdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Икона": {
+   "t": "Nishoncha",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Икону сняли из операционной - хирург не оперировал, пока ради жены партийца ее не вернули.": {
+   "t": "Ikonani operatsiya xonasidan olib tashlashdi — jarroh uni partizanning rafiqasi uchun qaytarib bermaguncha, operatsiyani o'tkazmadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Институт имени Н. В. Склифосовского, Москва": {
+   "t": "N. V. Sklifosovskiy nomidagi institut, Moskva",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "КГАУК \"Красноярский краевой краеведческий музей\", Госкаталог": {
+   "t": "KGAUK \"Krasnoyarskiy o'lka muzeyi\", Davlat katalog",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "КГАУК \"Красноярский краевой краеведческий музей\", Красноярск": {
+   "t": "KSAUK \"Krasnoyarskiy o'lka muzeyi\", Krasnoyarsk",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Карандашный рисунок: седой старец в очках с длинными волосами и бородой, в профиль; справа - несколько рукописных строк и подпись.": {
+   "t": "Qalam rasmlari: uzun sochli, soqol va ko'zoynak kiygan oqsoqol profilda; o'ng tomonda — bir nechta qo'lda yozilgan satrlar va imzo.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Картина Р. Г. Назмутдинова \"Портрет Валентина Феликсовича Войно-Ясенецкого в Большой Мурте\", 2008 год.": {
+   "t": "R. G. Nazmutdinovning \"Valentin Feliksovich Voyn-Yasenetskiy portretini katta Murtda\", 2008 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Картина Р. Г. Назмутдинова \"Портрет Валентина Феликсовича Войно-Ясенецкого в Большой Мурте\", 2008 год. Хранится в Большемуртинском краеведческом музее - в поселке, куда хирурга сослали.": {
+   "t": "R. G. Nazmutdinovning \"Valentin Feliksovich Voyn-Yasenetskiy portretini katta Murtda\", 2008 yil. Jarroh surgun qilingan qishloqda joylashgan Bolshemurt o'lkashunoslik muzeyida saqlanmoqda.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга \"Очерки гнойной хирургии\", Биомедгиз, 1934 год.": {
+   "t": "\"Yunli jarrohlik sharhlari\" kitobi, Biomedgis, 1934 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга \"Очерки гнойной хирургии\", Биомедгиз, 1934 год. Хранится в Музее истории Тетюшского края.": {
+   "t": "\"Yunli jarrohlik sharhlari\" kitobi, Biomedgis, 1934 yil. Tetush o'lkasi tarixi muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга \"Очерки гнойной хирургии\", второе издание, Медгиз, 1946 год.": {
+   "t": "\"Qo'ng'izli jarrohlik sharhlari\" kitobi, ikkinchi nashr, Medgiz, 1946 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга \"Очерки гнойной хирургии\", второе издание, Медгиз, 1946 год. Хранится в Военно-медицинском музее.": {
+   "t": "\"Qo'ng'izli jarrohlik sharhlari\" kitobi, ikkinchi nashr, Medgiz, 1946 yil. Harbiy-tibbiy muzeyda saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга \"Очерки гнойной хирургии\", третье издание, Медгиз, 1956 год.": {
+   "t": "\"Yig'ishli jarrohlik sharhlari\" kitobi, uchinchi nashr, Medgiz, 1956 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга \"Очерки гнойной хирургии\", третье издание, Медгиз, 1956 год. Хранится в Красноярском краевом краеведческом музее.": {
+   "t": "\"Yig'ishli jarrohlik sharhlari\" kitobi, uchinchi nashr, Medgiz, 1956 yil. Krasnoyarsk o'lka muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга В. Ф. Войно-Ясенецкого \"Очерки гнойной хирургии\", второе издание": {
+   "t": "V.F.Voyno-Yasenetskiyning \"Pnoy chirurgiya sharhlari\" kitobi, ikkinchi nashr",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга В. Ф. Войно-Ясенецкого \"Очерки гнойной хирургии\", первое издание": {
+   "t": "V.F.Voyno-Yasenetskiyning \"Pnoy chirurgiya sharhlari\" kitobi, birinchi nashr",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга В. Ф. Войно-Ясенецкого \"Очерки гнойной хирургии\", третье издание": {
+   "t": "V.F.Voyno-Yasenetskiyning \"Pnoy chirurgiya sharhlari\" kitobi, uchinchi nashr",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга в светлой обложке на холщовом фоне; на обложке напечатаны название и имя автора.": {
+   "t": "Kitobning yorug' muqovasi to'shak fonida; muqovasiga muallifning nomi va ismi yozilgan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга в светлом переплете с коричневым полем на обложке лежит на синем фоне; на обложке название и имя автора.": {
+   "t": "Kitobning yorug' rangdagi muqovasi ko'k fon ustida joylashgan bo'lib, muqovasida muallifning nomi va ismi yozilgan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Книга в серой обложке с двойной рамкой; на обложке напечатаны имя автора, название и издательство.": {
+   "t": "Kitobning kulrang qopqog'i ikkita ramka bilan o'ralgan; muqovasiga muallifning ismi, nomi va nashriyot nomi yozilgan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Красноярск, эвакогоспиталь 15-15, годы войны.": {
+   "t": "Krasnoyarsk, evakuatsiya shifoxonasi 15-15, urush yillari.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Кто на него донес": {
+   "t": "Kim uni chaqirgan",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Кто поднял базар, когда хирурга уволили в Фатеже?": {
+   "t": "Fatejda jarrohni ishdan bo'shatishganida kim g'alaba qozondi?",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "МБУ \"Музей истории Тетюшского края\", Госкаталог": {
+   "t": "MBU \"Tetush viloyati tarixi muzeyi\", Davlat katalogi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "МБУ \"Музей истории Тетюшского края\", Тетюши, Республика Татарстан": {
+   "t": "\"Tetyush o'lkasi tarixi muzeyi\" MBU, Tetyushi, Tatariston Respublikasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "МБУК \"Большемуртинский краеведческий музей\", Большая Мурта, Красноярский край": {
+   "t": "\"Katta Murta o'lkashunoslik muzeyi\" MBUK, Katta Murt, Krasnoyarsk viloyati",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "МБУК \"Большемуртинский краеведческий музей\", Госкаталог": {
+   "t": "\"Bolshemurt o'lkashunoslik muzeyi\" MBUK, Davlat katalog",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "МБУК \"Историко-краеведческий музей\"": {
+   "t": "\"Tarixiy-o'lkashunoslik muzeyi\" MBUK",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "МБУК \"Историко-краеведческий музей\", Госкаталог": {
+   "t": "\"Tarixiy-o'lka muzeyi\" MBUK, Davlat katalog",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Месяца через два он собрал множество слепых со всей округи, и все они длинной вереницей пришли ко мне, ведя друг друга за палки\"": {
+   "t": "Ikki oy o'tgach, u butun viloyatdan ko'r odamlarni yig'di va ular menga uzun arqon bilan kelishdi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Можно ли позвать адвоката": {
+   "t": "Advokatni chaqirish mumkinmi ?",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Музей истории Тетюшского края": {
+   "t": "Tetush oʻlkasi tarixi muzeyi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "На следующее утро икона действительно висела в операционной\".": {
+   "t": "Ertasi kuni ertalab operatsiya xonasida asardim\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "На суде чекист спросил: \"Вы видели Бога?\" - \"Я вскрывал черепа, но и ума там не видел\".": {
+   "t": "Sudda chekist so'radi: \"Xudoni ko'rdingizmi?\" — \"Men bosh suyagini ochdim, lekin unda aql ham ko'rmadim\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "На этапе в ссылку, на ночлеге, слесарными щипцами вынул гнилую кость из ноги крестьянина.": {
+   "t": "Qamoqqa olib ketilish paytida, cholg'uxonada, chilangar pinchalar bilan dehqonning oyog'idan chirigan suyakni chiqarib oldi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "На это ответить, конечно, не могли.\"": {
+   "t": "Albatta, ular bunga javob bera olishmasdi\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Назмутдинов Равиль Геннадьевич": {
+   "t": "Nazmutdinov Ravil Genadyevich",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Нарком Луначарский отказал. Книга \"Очерки гнойной хирургии\" вышла в 1934 году.": {
+   "t": "Narkom Lunacharskiy rad etdi. 1934 yilda \"Yunli jarrohlik insholari\" kitobi nashr etilgan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Нина Кайшаури.": {
+   "t": "Nina Kayshauri.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Нина Кайшаури. Три ссылки святителя Луки Крымского": {
+   "t": "Nina Kayshauri. Luqo Qrimskiyning uchta ko'rsatmasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Но я много оперировал на мозге и, открывая черепную коробку, никогда не видел там также и ума\".": {
+   "t": "Lekin men ko'p miya jarrohligi qildim va bosh suyagini ochganimda, u yerda hech qachon aqlni ham ko'rmadim\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Но я много оперировал на мозге и, открывая черепную коробку, никогда не видел там также и ума.": {
+   "t": "Lekin men ko'p miya jarrohligi operatsiyalarini o'tkazdim va bosh suyagini ochganimda, u yerda hech qachon aqlni ko'rmadim.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Обвинитель - чекист Петерс.": {
+   "t": "Ayblovchi — chekist Peters.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Обложка без сана": {
+   "t": "Sanasiz muqova",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Он лишь хотел, чтобы на обложке будущей медицинской монографии рядом с фамилией автора обозначен был его духовный сан.\"": {
+   "t": "U faqat kelajakdagi tibbiy monografiya muqovasida muallifning familiyasi yonida uning ma'naviy darajasini ko'rsatishni xohlagan\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "От него требовали отречься от сана - он голодал семь дней до рвоты кровью и не отрекся.": {
+   "t": "Undan sanadan voz kechishni talab qilishdi — u yetti kun davomida qon quyguncha ochlikdan o'tdi va rad etmadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ответить следователи не смогли.": {
+   "t": "Tergovchilar javob bera olishmadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ответы: 1 - 13 суток; 2 - 7 дней; 3 - 130 тысяч; 4 - в пользу какого государства он шпионил; 5 - слепой, которого он вылечил.": {
+   "t": "Javoblar: 1 — 13 sutka; 2 — 7 kun; 3 — 130 ming; 4 — u qaysi davlat foydasiga josuslik qilgan; 5 — u davolagan ko'r odam.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Первая ссылка, Туруханский край, 1924 год.": {
+   "t": "Birinchi surgun, Turuhon viloyati, 1924 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Письма из Красноярска, осень 1941 года.": {
+   "t": "Krasnoyarskdan kelgan xatlar, 1941 yil kuz.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Письма из Красноярска, осень 1941 года. Ссыльным он оставался еще два года.": {
+   "t": "Krasnoyarskdan kelgan xatlar, 1941 yil kuz. U surgunda yana ikki yil qoldi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "По окончании войны готов вернуться в ссылку.\"": {
+   "t": "Urush tugagach, surgun qilinishga tayyorman\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Показательный суд провалился.": {
+   "t": "Ko'rgazmali sud muvaffaqiyatsizlikka uchradi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Портрет В. Ф. Войно-Ясенецкого в Большой Мурте": {
+   "t": "Katta Murtdagi V. F. Voyn-Yasenetskiy portret",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Портрет В. Ф. Войно-Ясенецкого в Большой Мурте, 2008, Госкаталог": {
+   "t": "V.F.Voyno-Yasenetskiyning portretini Buyuk Murtda, 2008, Davlat katalogida",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Портрет В. Ф. Войно-Ясенецкого в Большой Мурте, картина Р. Г. Назмутдинова, 2008": {
+   "t": "Katta Murtdagi V.F.Voyno-Yasenetskiy portret, R.G.Nazmutdinovning rasmlari, 2008",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "После двух лет следствия, допросов \"конвейером\" и голодовок хирурга-архиепископа Луку, так и не признавшего вину, приговорили к ссылке в Красноярский край.": {
+   "t": "Ikki yillik tergovdan so'ng, \"konveyer\" va ocharchilik bilan so'roq qilingan jarroh-arxiyepiskop Luka hech qachon aybini tan olmagan bo'lsa-da, Krasnoyarsk viloyatiga surgun qilinishga hukm qilindi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "После двух лет следствия, допросов \"конвейером\" и голодовок хирурга-архиепископа Луку, так и не признавшего вину, приговорили к ссылке в Красноярский край. В ссылке он продолжал оперировать, а с войной стал хирургом эвакогоспиталя.": {
+   "t": "Ikki yillik tergovdan so'ng, \"konveyer\" va ocharchilik bilan so'roq qilingan jarroh-arxiyepiskop Luka hech qachon aybini tan olmagan bo'lsa-da, Krasnoyarsk viloyatiga surgun qilinishga hukm qilindi. U surgunda operatsiya qilishni davom ettiradi, urush boshlanganida esa evaqo shifoxonada jarroh bo'ladi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Православие.Ru": {
+   "t": "Ortodokslik. Ru",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Православие.Ru. Нина Кайшаури. Три ссылки святителя Луки Крымского": {
+   "t": "Ortodokslik. Ru. Nina Kayshauri. Luqo Qrimskiyning uchta ko'rsatmasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Православие.Ru. Святитель Лука, исповедник, архиепископ Симферопольский": {
+   "t": "Ortodokslik. Ru. Sankt-Luka, konfessor, Simferopol arxiyepiskopi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Православная электронная библиотека": {
+   "t": "Ortodoks elektron kutubxonasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Православная электронная библиотека.": {
+   "t": "Ortodoks elektron kutubxonasi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Православная электронная библиотека. Житие священноисповедника Луки. Святитель-хирург": {
+   "t": "Ortodoks elektron kutubxonasi. Luqo imonlilarning hayoti. Ruhoniy jarroh",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Премию дали в 1946 году за \"Очерки гнойной хирургии\" и \"Поздние резекции при инфицированных ранениях больших суставов\".": {
+   "t": "Mukofot 1946 yilda \"Yunli jarrohlik sharhlari\" va \"Katta bo'g'imlarning yuqtirilgan yaralanishlarida kech rezeksiyalar\" uchun berilgan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Премия": {
+   "t": "Mukofot",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Прижизненный портрет святителя Луки": {
+   "t": "Sankt-Luka portretining tirikligi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Прижизненный портрет святителя Луки с его благословением и подписью": {
+   "t": "Sankt-Luka portretining barakali va imzosi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Прижизненный портрет святителя Луки, рисунок С. Г. Галкиной, Институт имени Н. В. Склифосовского, 1946 год.": {
+   "t": "Sankt Luka portretini suratga olish, S. G. Galkina tasviri, N. V. Sklifosovskiy nomidagi institut, 1946 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Прижизненный портрет святителя Луки, рисунок С. Г. Галкиной, Институт имени Н. В. Склифосовского, 1946 год. Хранится в МБУК \"Историко-краеведческий музей\".": {
+   "t": "Sankt Luka portretini suratga olish, S. G. Galkina tasviri, N. V. Sklifosovskiy nomidagi institut, 1946 yil. \"Tarixiy-vatanshunoslik muzeyi\" MBUKda saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Прижизненный портрет святителя Луки, рисунок С. Г. Галкиной, Симферополь, 1948 год.": {
+   "t": "Aziz Luka portretini suratga olish, S. G. Galkina tomonidan chizilgan, Simferopol, 1948 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Прижизненный портрет святителя Луки, рисунок С. Г. Галкиной, Симферополь, 1948 год. Справа - благословение и подпись самого архиепископа. Хранится в МБУК \"Историко-краеведческий музей\".": {
+   "t": "Aziz Luka portretini suratga olish, S. G. Galkina tomonidan chizilgan, Simferopol, 1948 yil. O'ng tomonda arxiyepiskopning imzosi va duosi bor. \"Tarixiy-vatanshunoslik muzeyi\" MBUKda saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Прошу ссылку мою прервать и направить в госпиталь.": {
+   "t": "Iltimos, mening aloqamni uzing va shifoxonaga yuboring.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Путь в первую ссылку, 1923 год.": {
+   "t": "Birinchi manzilga yo'l, 1923 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Путь в первую ссылку, 1923 год. Секвестр - омертвевший кусок кости при остеомиелите.": {
+   "t": "Birinchi manzilga yo'l, 1923 yil. Sekvestr — osteomiyelitda suyakning o'lik bo'lib qolgan qismi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Р. Г. Назмутдинов.": {
+   "t": "R. G. Nazmutdinov tomonidan nashr etilgan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Р. Г. Назмутдинов. Портрет В. Ф. Войно-Ясенецкого в Большой Мурте, 2008, Госкаталог": {
+   "t": "R. G. Nazmutdinov tomonidan nashr etilgan. V.F.Voyno-Yasenetskiyning portretini Buyuk Murtda, 2008, Davlat katalogida",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "РИА Новости Крым": {
+   "t": "RIA Novosti Qrim nashri",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "РИА Новости Крым.": {
+   "t": "\"RIA Novosti Krym\" nashri.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "РИА Новости Крым. \"Святитель Лука: Совершенствование духа - вечное бессмертие\"": {
+   "t": "\"RIA Novosti Krym\" nashri. \"Muqaddas Luqo: Ruhning mukammalligi — abadiy o'lmaslik\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Раненые, чьи суставы он спас после чужих неудач, салютовали ему поднятыми прямыми ногами.": {
+   "t": "U boshqalarning muvaffaqiyatsizligidan keyin qo'l-oyoqlarini qutqargan yaradorlar unga to'g'ri oyoqlar bilan salom berishdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Раненые, чьи суставы он спас, салютовали ему поднятыми прямыми ногами.": {
+   "t": "Uning qo'l-oyoqlarini qutqargan yaradorlar unga to'g'ri oyoqlarini ko'tarib salom berishdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Рассказ И. М. Назарова, бывшего начальника Енисейского пароходства.": {
+   "t": "I. M. Nazarovning hikoyasi, Yenisey parvozchiligining sobiq boshlig'i.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Рассказ профессора Л. В. Ошанина.": {
+   "t": "Professor L. V. Oshaninning hikoyasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Рисунок карандашом: седой старец в очках с длинной бородой сидит в рясе; на груди панагия, в руках четки.": {
+   "t": "Qalam bilan chizilgan rasm: uzun soqolli, ko'zoynak kiygan oq rangli keksa kishi qatorda o'tiradi; ko'ksida panagiya, qo'lida cho'tka.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Сана он так и не снял.": {
+   "t": "U Sanani hech qachon olib qo'ymagan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Святитель Лука": {
+   "t": "Aziz Luqo",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Святитель Лука (Валентин Феликсович Войно-Ясенецкий) · хирург, профессор, архиепископ": {
+   "t": "Sankt Lukas (Valentin Feliksovich Voyn-Yasenetskiy) · jarroh, professor, arxiyepiskop",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Святитель Лука (Войно-Ясенецкий).": {
+   "t": "Sankt Luka (Voyno-Yasenetskiy).",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Святитель Лука (Войно-Ясенецкий). \"Я полюбил страдание\". Автобиография": {
+   "t": "Sankt Luka (Voyno-Yasenetskiy). \"Men azob-uqubatni sevdim\". Tarjimai hol",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Святитель Лука - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Sankt Luka — \"Ruslar taslim bo'lmaydi\" — Rus sivilizatsiyasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Святитель Лука - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Sankt Luka — \"Ruslar taslim bo'lmaydi\" jasorat va mardlik muzeyi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Святитель-хирург": {
+   "t": "Ruhoniy jarroh",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Священник": {
+   "t": "Ruhoniy",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Секвестр - омертвевший кусок кости при остеомиелите.": {
+   "t": "Sekvestr — osteomiyelitda suyakning o'lik bo'lib qolgan qismi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Семь дней, до рвоты кровью, - и не отрекся.": {
+   "t": "Yetti kun, qon chiqishiga qadar — va inkor etmadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Симферополь": {
+   "t": "Simferopol shahri",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Сколько дней голодал хирург, когда от него требовали отречься от сана?": {
+   "t": "Shifokor sanadan voz kechishni talab qilganda, qancha kun ro'za tutgan?",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Сколько ему дадут": {
+   "t": "Unga qancha berishadi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Сколько из 200 тысяч Сталинской премии он отдал детским домам?": {
+   "t": "200 mingdan qanchaStalin mukofotiU bolalar uylariga berganmi?",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Сколько суток длился допрос \"конвейером\"?": {
+   "t": "\"Konveyer\" bilan so'roq qilish necha kun davom etdi?",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Слепой с детства нищий прозрел - и привел к хирургу вереницу слепых со всей округи.": {
+   "t": "Bolaligidan ko'r bo'lgan bir kambag'alning ko'zlari ochildi — va jarrohga butun hududdan ko'zi ojizlarni olib keldi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Слепой, которого он вылечил": {
+   "t": "Iso sogʻaytirgan koʻr kishi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Справа - благословение и подпись самого архиепископа.": {
+   "t": "O'ng tomonda arxiyepiskopning imzosi va duosi bor.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ссылка и госпиталь": {
+   "t": "Bog ' lanish va gospital",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ссыльный 64 лет - консультант всех госпиталей Красноярского края, \"завтра же оперируем\".": {
+   "t": "64 yoshli surgun qilingan shaxs — Krasnoyarsk viloyatining barcha shifoxonalarida maslahatchi, \"ertaga operatsiya qilamiz\".",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ссыльный епископ телеграфировал Калинину: дайте раненых, а после войны вернусь в ссылку.": {
+   "t": "Asirlikdagi episkop Kaliningga telgraf yubordi: yaradorlarni bering, urushdan so'ng esa asirlikka qaytib kelaman.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ссыльный епископ телеграфировал Калинину: дайте раненых, а после войны вернусь в ссылку. В шестьдесят четыре года он стал консультантом всех госпиталей Красноярского края. Раненые, чьи суставы он спас, салютовали ему поднятыми прямыми ногами.": {
+   "t": "Asirlikdagi episkop Kaliningga telgraf yubordi: yaradorlarni bering, urushdan so'ng esa asirlikka qaytib kelaman. Oltmish to'rt yoshida u Krasnoyarskning barcha gospitallarida maslahatchi bo'ldi. Uning qo'l-oyoqlarini qutqargan yaradorlar unga to'g'ri oyoqlarini ko'tarib salom berishdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ссыльным он оставался еще два года.": {
+   "t": "U surgunda yana ikki yil qoldi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Сто тридцать тысяч он отдал детским домам.": {
+   "t": "U 130 ming so'mni bolalar uylariga bergan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Студенты": {
+   "t": "Talabalar",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Суд": {
+   "t": "Sud tomonidan",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "ТОГБУК \"Тамбовский областной краеведческий музей\", Госкаталог": {
+   "t": "TOGBUK \"Tambov viloyati o'zboshimchalik muzeyi\", Davlat katalogi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "ТОГБУК \"Тамбовский областной краеведческий музей\", Тамбов": {
+   "t": "TOGBUK \"Tambov viloyat o'lkashunoslik muzeyi\", Tambov",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Тамбовский областной краеведческий музей": {
+   "t": "Tambov viloyat o ' zbekistonga oid muzeyi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкент, \"дело врачей\", 1921 год.": {
+   "t": "Toshkent, \"shifokorlar ishi\", 1921 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкент, \"дело врачей\", 1921 год. Обвинитель - чекист Петерс. Зал хохотал, \"дело врачей\" провалилось.": {
+   "t": "Toshkent, \"shifokorlar ishi\", 1921 yil. Ayblovchi — chekist Peters. Jamoat kuldi, shifokorlar ishi muvaffaqiyatsizlikka uchradi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкент, 1937 год.": {
+   "t": "Toshkent, 1937 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкент, суд.": {
+   "t": "Toshkent, sud.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкент, суд. Чекист спросил хирурга: \"Вы видели Бога?\" Ответ: \"Бога я действительно не видел. Но я много оперировал на мозге и, открывая черепную коробку, никогда не видел там также и ума\". Зал хохотал. Показательный суд провалился.": {
+   "t": "Toshkent, sud. Chekist jarrohdan so'radi: \"Siz Xudoni ko'rdingizmi?\" Javob: \"Men chindan ham Xudoni ko'rmadim. Lekin men ko'p miya jarrohligi qildim va bosh suyagini ochganimda, u yerda hech qachon aqlni ham ko'rmadim\". Tinglovchilar kulishdi. Ko'rgazmali sud muvaffaqiyatsizlikka uchradi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкент, тюрьма НКВД, 1937-1938 годы.": {
+   "t": "Toshkent, NKVD qamoqxonasi, 1937-1938 yillar.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкентская городская больница, начало 1920 года.": {
+   "t": "Toshkent shahar shifoxonasi, 1920 yil boshida.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Ташкентская городская больница, начало 1920 года. Рассказ профессора Л. В. Ошанина.": {
+   "t": "Toshkent shahar shifoxonasi, 1920 yil boshida. Professor L. V. Oshaninning hikoyasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Тетюши": {
+   "t": "Onasichalar",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Тогда я объявил голодовку протеста…": {
+   "t": "O'shanda men protest sifatida ochlik e'lon qildim...",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Тот же суд в Ташкенте: хирург был свидетелем-экспертом, а обвинитель пытался высмеять его веру.": {
+   "t": "Toshkentdagi xuddi shu sud: jarroh ekspert guvoh bo'lgan, prokuror esa uning e'tiqodini masxara qilishga uringan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Три ссылки святителя Луки Крымского": {
+   "t": "Luqo Qrimskiyning uchta ko'rsatmasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Тринадцать суток без сна - и он не оговорил себя.": {
+   "t": "U 13 kun uxlamagan va o'zini ayblamagan.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Тринадцать суток допроса без сна, голову обливали холодной водой - он не оговорил себя.": {
+   "t": "13 kun uxlamay so'roq qilishdi, boshiga sovuq suv quyishdi — u o'zini oqlamadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Тюрьма": {
+   "t": "Qamoqxona",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Фатеж Курской губернии, 1909 год.": {
+   "t": "Kursk guberniyasining fajeti, 1909 yil.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Фото архиепископа Луки в панагии и с четками, 1946": {
+   "t": "Luka arxiyepiskopining panagiyadagi va cho'tkalar bilan fotosurati, 1946",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Фото архиепископа Луки, 1946, Госкаталог": {
+   "t": "Luka arxiyepiskopining fotosurati, 1946, Davlat kutubxonasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хирург-архиепископ: в ссылках продолжал оперировать и не отрекся": {
+   "t": "Jarroh-arxiyepiskop: surgunda operatsiya qilishni davom ettirdi va rad etmadi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хирург-архиепископ: в ссылках продолжал оперировать и не отрекся.": {
+   "t": "Jarroh-arxiyepiskop: surgunda operatsiya qilishni davom ettirdi va rad etmadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хирурга уволили - вылеченный им слепой поднял базар, и толпа пошла громить управу.": {
+   "t": "Jarroh ishdan bo'shatildi — u sog'aytirgan ko'r odam bozorni ko'tardi, va xaloyiq boshqarmani buzishga tushdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хирурга угнали за Полярный круг - Туруханск сорвал заготовку пушнины, и его вернули.": {
+   "t": "Jarrohni qutb aylanasi orqasidan o'g'irlashdi — Turuxansk mo'yna tayyorgarligini buzdi va uni qaytarib berishdi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хранится в Большемуртинском краеведческом музее - в поселке, куда хирурга сослали.": {
+   "t": "Jarroh surgun qilingan qishloqda joylashgan Bolshemurt o'lkashunoslik muzeyida saqlanmoqda.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хранится в Военно-медицинском музее.": {
+   "t": "Harbiy-tibbiy muzeyda saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хранится в Красноярском краевом краеведческом музее.": {
+   "t": "Krasnoyarsk o'lka muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хранится в МБУК \"Историко-краеведческий музей\".": {
+   "t": "\"Tarixiy-vatanshunoslik muzeyi\" MBUKda saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хранится в Музее истории Тетюшского края.": {
+   "t": "Tetush o'lkasi tarixi muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Хранится в Тамбовском областном краеведческом музее.": {
+   "t": "Tombo viloyat o'zboshimchalik muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Чекист спросил хирурга: \"Вы видели Бога?\" Ответ: \"Бога я действительно не видел.": {
+   "t": "Chekist jarrohdan so'radi: \"Siz Xudoni ko'rdingizmi?\" Javob: \"Men chindan ham Xudoni ko'rmadim.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Черно-белый снимок: пожилой архиерей в очках, с седой бородой, в клобуке сидит в кресле; на груди панагия, в правой руке четки.": {
+   "t": "Qora va oq rangdagi surat: ko'zoynakli keksa arxiyer, kulrang soqol bilan klobukda o'tirgan; ko'ksida panagiya, o'ng qo'lida cho'tka.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Что он спросил у следователей, когда его обвинили в шпионаже?": {
+   "t": "U casuslikda ayblanganida tergovchilarga nima deb so'ragan?",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Эту книгу он писал между тюрьмами и ссылками. Приблизь обложку первого издания 1934 года: на ней стоит только \"В. Ф. Войно-Ясенецкий\" - сана, о котором он просил наркома, нет.": {
+   "t": "Bu kitobni u qamoq va surgunlar orasida yozgan. 1934 yilgi birinchi nashrning muqovasi yaqinida: unda faqat \"V. F. Voyn-Yasenetskiy\" — narkoman so'ragan sana yo'q.",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "Я голодал семь дней… под конец появилась рвота кровью.\"": {
+   "t": "Men yetti kun ro'za tutdim va oxirida qon chiqarib yubordim\"",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "галерея": {
+   "t": "galereya",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "года - в госпиталь из ссылки": {
+   "t": "ko ' chirma kasalxonaga",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "дней голодовки": {
+   "t": "ochlik kunlari",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "допроса без сна выдержал хирург": {
+   "t": "shifokor so ' roq qilishda uyqusiz qolgan",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "к фактам 1, 2, 3, 5, 6, 9, 10, 11, 13, 14, 15": {
+   "t": "1, 2, 3, 5, 6, 9, 10, 11, 13, 14, 15-faktlarga",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "к фактам 7, 12": {
+   "t": "7-, 12-faktlarga",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "обложка дня": {
+   "t": "Kunning muqovasi",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "суток допроса без сна": {
+   "t": "Uyqusiz so ' roq",
+   "iz": "ne-sdayutsya-02-26"
+  },
+  "тысяч рублей - детским домам": {
+   "t": "ming so ' m — bolalar uylariga",
+   "iz": "ne-sdayutsya-02-26"
+  }
+ }
+}
