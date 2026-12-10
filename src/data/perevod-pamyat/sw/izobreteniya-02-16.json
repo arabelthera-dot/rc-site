@@ -1,0 +1,793 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Бессмертный барак\"": {
+   "t": "\"Jumba la Kifo cha Milele\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"В России запущен первый в мире метеорологический радиозонд\" - rus.team": {
+   "t": "\"Sonde ya kwanza ya hali ya hewa duniani imezinduliwa nchini Urusi\" — rus.team",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\"": {
+   "t": "\"Ili kuadhimisha miaka 90 tangu kuzinduliwa kwa redio ya kwanza\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\" - ГГО им.": {
+   "t": "\"Kupitia maadhimisho ya miaka 90 ya uzinduzi wa radiosonde ya kwanza\" — GSO.",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\" - ГГО им. А. И. Воейкова": {
+   "t": "\"Kupitia maadhimisho ya miaka 90 ya uzinduzi wa radiosonde ya kwanza\" — GSO. A. I. Voeykova",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\" - \"Бессмертный барак\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\" — \"Barafu isiyoweza kufa\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Павел Молчанов - отец мировой метеорологии\" - ratnik.tv": {
+   "t": "\"Pavel Molchanov — baba wa hali ya hewa duniani\" — ratnik.tv",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\"": {
+   "t": "\"Mchunguzi wa Anga za Juu Zaidi\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\" - Ростех": {
+   "t": "\"Mtangulizi wa tabaka za juu za angahewa\" — Rostec",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\"": {
+   "t": "\"Vituo vya Kwanza vya Hali ya Hewa Vilivyojiendesha kwa Ajili ya Aktiki\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\" - \"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"Kwanza Automatic Meteorological Stations kwa Arctic\" — \"Matatizo ya Arctic na Antarctic\" (AANI)",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"Matatizo ya Arctic na Antarctic\" (AANI)",
+   "iz": "izobreteniya-02-16"
+  },
+  "1,5 км": {
+   "t": "Kilomita 1.5",
+   "iz": "izobreteniya-02-16"
+  },
+  "10,5 км": {
+   "t": "Kilomita 10.5",
+   "iz": "izobreteniya-02-16"
+  },
+  "105 км": {
+   "t": "Kilomita 105",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля - день музея; первый в мире радиозонд Молчанов выпустил в Павловске 30 января 1930 года.": {
+   "t": "Februari 16 — siku ya makumbusho; Molchanov alitoa redio ya kwanza ulimwenguni huko Pavlovsk mnamo Januari 30, 1930.",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля · Первый в мире радиозонд": {
+   "t": "Februari 16 · Radiosonde ya kwanza duniani",
+   "iz": "izobreteniya-02-16"
+  },
+  "1958 г.": {
+   "t": "Mwaka wa 1958",
+   "iz": "izobreteniya-02-16"
+  },
+  "3 часа": {
+   "t": "Saa 3",
+   "iz": "izobreteniya-02-16"
+  },
+  "30 января 1930 · Павловск": {
+   "t": "Januari 30, 1930 · Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "32 минуты": {
+   "t": "Dakika 32",
+   "iz": "izobreteniya-02-16"
+  },
+  "А. И. Воейкова": {
+   "t": "A. I. Voeykova",
+   "iz": "izobreteniya-02-16"
+  },
+  "Арктика": {
+   "t": "Aktiki",
+   "iz": "izobreteniya-02-16"
+  },
+  "Бухта Тихая": {
+   "t": "Ghuba ya Pasifiki",
+   "iz": "izobreteniya-02-16"
+  },
+  "Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "Chagua pembe ya kuifungua na uifungue — je, utaipitisha mpira kupitia korido yenye urefu unaofaa?",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им.": {
+   "t": "WAKATI wao.",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им. А. И. Воейкова": {
+   "t": "WAKATI wao. A. I. Voeykova",
+   "iz": "izobreteniya-02-16"
+  },
+  "Главный аэролог": {
+   "t": "Mtaalamu Mkuu wa Hewa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день.": {
+   "t": "Sauti inaongoza kwenye ukumbi wa radiosonde: kutoka kwa mpira juu ya Pavlovsky kupitia dirisha juu ya Arctic hadi upelelezi mia nane kwa siku.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день. Четыре остановки.": {
+   "t": "Sauti inaongoza kwenye ukumbi wa radiosonde: kutoka kwa mpira juu ya Pavlovsky kupitia dirisha juu ya Arctic hadi upelelezi mia nane kwa siku. Vituo vinne.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "Mtaalam wa serikali ya makumbusho ya Shirikisho la Urusi, Rangi ya radio ya ujenzi wa profesa P. A",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Датчик радиозонда системы профессора Молчанова": {
+   "t": "Mtaalam wa serikali ya hifadhi ya makumbusho ya Shirikisho la Urusi, Sensorer ya redio ya mfumo wa profesa Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "State Catalog of the Museum Fund ya Urusi, Radiosond RZ-049 na transmitter (Molchanov's probe)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "Mtaalam wa Jimbo wa Mfuko wa Makumbusho ya Urusi, Picha \"Dirijable\" Graf Ceppelin \"katika eneo la kisiwa cha New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "Mtaalam wa Jimbo la Mfuko wa Makumbusho wa Urusi, Picha \"Kuinua radio ya mfumo wa profesa Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенка и цифровой код": {
+   "t": "Rangi na Nambari ya Nambari",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции П. А. Молчанова, 1939": {
+   "t": "Radiosondasi yenye mihimili iliyoundwa na P. A. Molchanov, 1939",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "Mchunguzi wa redio ya mchanga iliyoundwa na profesa P. A. Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939, Ледокол \"Красин\" - филиал Музея Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "Radiosond ya mchanga iliyoundwa na profesa P. A. Molchanov, 1939, Mto wa barafu \"Krasin\" — tawi la Makumbusho ya Bahari ya Dunia — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939.": {
+   "t": "Radiosond ya mchanga iliyoundwa na profesa P. A. Molchanov, 1939.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939. Хранит Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "Radiosond ya mchanga iliyoundwa na profesa P. A. Molchanov, 1939. Hifadhi Icebreaker \"Krasin\" — tawi la Makumbusho ya Bahari ya Dunia.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова": {
+   "t": "Sensorer ya radio ya mfumo wa Profesa Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938": {
+   "t": "Sensorer ya mfumo wa radio za Molchanov, 1938",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938, Центральный музей связи имени А. С. Попова - Госкаталог музейного фонда РФ": {
+   "t": "Sensorer ya radio zonda mfumo wa profesa Molchanov, 1938, A. S. Popov Kituo cha Makumbusho cha Mawasiliano — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938.": {
+   "t": "Kifaa cha radio ya mfumo wa profesa Molchanov, 1938.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938. Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "Kifaa cha radio ya mfumo wa profesa Molchanov, 1938. Inahifadhiwa na Makumbusho ya Uhusiano wa Kati ya A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Десятки радиозондов разных стран построены на принципах Молчанова": {
+   "t": "Mamia ya vituo vya redio kutoka nchi mbalimbali vimejengwa kwa kanuni za Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Для викторины нужен JavaScript. Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "Jaribio hili linahitaji JavaScript. Majibu: Dakika 32; −40,7 °C; 27; 10,5 km; karibu 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Долгопрудненский историко-художественный музей": {
+   "t": "Dolgoprudnaya historia na sanaa ya makumbusho",
+   "iz": "izobreteniya-02-16"
+  },
+  "Еще 5 - про зонды над Арктикой": {
+   "t": "Wengine watano ni kuhusu upelelezi wa Arctic",
+   "iz": "izobreteniya-02-16"
+  },
+  "Здравствуйте. Мы в зале первого в мире радиозонда. Тысяча девятьсот тридцатый год, тридцатое января, Павловск под Ленинградом. Павел Александрович Молчанов выпускает в небо шар с приборами. Передатчик для этого зонда он собрал своими руками. Шар поднялся на семь и восемь десятых километра и сам сообщил по радио: за бортом минус сорок и семь десятых градуса. Через тридцать две минуты после старта в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Habari za asubuhi. Tuko katika jumba la kwanza duniani la radio probe. Mwaka elfu moja mia tisa na thelathini, Januari thelathini, Pavlovsk karibu Leningrad. Pavel Aleksandrovich Molchanov anatoa mpira wenye vifaa angani. Alitengeneza kiunganishi hicho cha mawimbi kwa mikono yake mwenyewe. Mlipuko huo ulifikia mwendo wa kilometa saba na nusu, kisha akatoa taarifa kupitia redio kwamba kulikuwa na baridi kali sana. Dakika thelathini na mbili baada ya kuanza, ripoti ya kwanza ulimwenguni kuhusu hali ya hewa kutoka juu ilipelekwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд": {
+   "t": "Mchanganuo",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд 1930 года передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки": {
+   "t": "Chombo cha mwaka wa 1930 kilitoa habari za hali ya hewa kwa njia ya tarakimu",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд Молчанова почти 30 лет работал без переделок, а сменщика \"Волну\" пришлось переделывать": {
+   "t": "Chombo cha Molchanov kilifanya kazi bila kurekebishwa kwa miaka 30 hivi, na chombo cha kuchangia \"Wimbi\" kilipaswa kutengenezwa upya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "Chombo hicho kiliendelea kufanya kazi kwa karibu miaka 30 bila kubadilishwa, lakini kibadilishaji chake kinachoitwa Wimbi lilibadilishwa.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля": {
+   "t": "Vipimo vya Molchanov viliendeshwa kutoka kwa Graf Zeppelin juu ya Arctic, na mpira uliongezwa hidrojeni kwenye ndege",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля.": {
+   "t": "Vipimo vya Molchanov vilirushwa kutoka kwa Graf Zeppelin juu ya Arctic, na mpira uliongezwa hidrojeni kwenye ndege.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля.": {
+   "t": "Vipimo vya Molchanov viliendeshwa kutoka kwa ndege ya \"Graf Zeppelin\" juu ya Arctic, na mpira uliongezwa hidrojeni kwenye ndege hiyo.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля. Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами. С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут. Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах. Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Vipimo vya Molchanov viliendeshwa kutoka kwa ndege ya \"Graf Zeppelin\" juu ya Arctic, na mpira uliongezwa hidrojeni kwenye ndege hiyo. Ili kuzuia chombo hicho kisigongane na visuli, kilitupwa chini kisha kiling'olewa na gurudumu lenye saa. Chombo hicho kilitumiwa kusafiri umbali wa kilometa 15 hadi 20, na sauti yake ilisikilizwa kwa muda wa dakika 50. Vipimo hivyo vilionyesha kwamba juu ya eneo lote la Aktiki, stratosphere huanzia umbali wa kilometa kumi na nusu. Kränkel aliliita chombo cha Molchanov kuwa zawadi nzuri kwa wanadamu.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\"": {
+   "t": "Zonda kutoka \"Graf Zeppelin\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км": {
+   "t": "Vipimo vya Graf Zeppelin vinaonyesha kwamba katika eneo lote la Aktiki, tabaka ya juu huanzia umbali wa kilometa 10.5",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км.": {
+   "t": "Vipimo vya Graf Zeppelin vinaonyesha kwamba stratosphere huanzia kilomita 10.5 juu ya eneo lote la Aktiki.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Интинский краеведческий музей": {
+   "t": "Jumba la kumbukumbu ya asili ya Inti",
+   "iz": "izobreteniya-02-16"
+  },
+  "История ЦАО - Центральная аэрологическая обсерватория": {
+   "t": "Historia ya CAO — Central Aerological Observatory",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть": {
+   "t": "Kufikia mwaka wa 1937, vituo 27 nchini kote vilikuwa vikiinua chombo cha Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "Kufikia mwaka wa 1937, vituo 27 nchini kote vilikuwa vikiinua chombo cha Molchanov, na huo ulikuwa mtandao wa kwanza ulimwenguni.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска": {
+   "t": "Kila siku, ulimwengu hutokeza vituo vya redio 800 hivi — wazao wa kituo cha Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска.": {
+   "t": "Kila siku, ulimwengu hutokeza vituo vya redio 800 hivi ambavyo vimetokana na kituo cha Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей?": {
+   "t": "Je, chombo hicho kilizungumzaje na dunia?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей? Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал. Самые первые зонды Молчанова мерили почти так же точно, как нынешние. Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "Je, chombo hicho kilizungumzaje na dunia? Alikuwa akipitisha habari za hali ya hewa kwa njia ya tarakimu, ambapo mshale ulikuwa ukiruka juu ya meno yake na kila jino lilikuwa likitoa ishara. Vipimo vya kwanza-kwanza vya Molchanov vilikuwa na usahihi sawa na vipimo vya sasa. Chombo hicho kiliendelea kufanya kazi kwa karibu miaka 30 bila kubadilishwa, lakini kibadilishaji chake kinachoitwa Wimbi lilibadilishwa.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как шар заговорил с землей": {
+   "t": "Jinsi Saruji Ilivyozungumza na Dunia",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как это работало дальше: К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "Jinsi ilivyotumika baadaye: Kufikia mwaka wa 1937, chombo cha Molchanov kilikuwa kikiinua vituo 27 nchini — mtandao wa kwanza ulimwenguni.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Какую температуру передал первый зонд с высоты 7,8 км?": {
+   "t": "Ni joto gani lililoripotiwa na chombo cha kwanza kutoka umbali wa kilometa 7.8?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\"": {
+   "t": "Kitabu cha E. S. Selezneva na E. A. Tudorovskaya \"P. A. Molchanov — aerologist maarufu wa Soviet\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\", 1958. Хранит Интинский краеведческий музей.": {
+   "t": "Kitabu cha E. S. Selezneva na E. A. Tudorovskaya \"P. Inahifadhi Makumbusho ya Akiolojia ya Intinsky.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\"": {
+   "t": "Kitabu cha P. A. Molchanov \"Bahari ya hewa\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924.": {
+   "t": "Kitabu cha P. A. Molchanov \"Bahari ya hewa\", 1924.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924. Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "Kitabu cha P. A. Molchanov \"Bahari ya hewa\", 1924. Inahifadhi Dolgoprudnensky historia na sanaa ya makumbusho.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова \"прекрасным даром человечеству\"": {
+   "t": "Krenkel aliliita chombo cha Molchanov \"zawadi nzuri kwa wanadamu\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Kränkel aliliita chombo cha Molchanov kuwa zawadi nzuri kwa wanadamu.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ледокол \"Красин\" - филиал Музея Мирового океана": {
+   "t": "Icebreaker \"Krasin\" — tawi la Makumbusho ya Bahari ya Dunia",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом 1933-го в бухте Тихой заработала первая в мире автоматическая метеостанция - Молчанова": {
+   "t": "Katika majira ya kiangazi ya mwaka wa 1933 katika ghuba ya Tychy, kituo cha kwanza cha hali ya hewa duniani kilianza kufanya kazi — Molchanova",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом тысяча девятьсот тридцать третьего года в бухте Тихой заработала первая в мире автоматическая метеостанция - тоже Молчанова. К тысяча девятьсот тридцать седьмому году его зонды поднимали двадцать семь станций страны - первая в мире сеть. Десятки радиозондов разных стран построены на его принципах. И сегодня мир каждый день выпускает около восьмисот радиозондов - потомков зонда из Павловска.": {
+   "t": "Katika kiangazi cha mwaka elfu moja mia tisa na thelathini na tatu, kituo cha kwanza cha hali ya hewa cha moja kwa moja ulimwenguni kilianza kufanya kazi katika Ghuba ya Utulivu. Kituo hicho pia ni cha Molchanova. Kufikia mwaka wa 1937, vituo 27 vya uchunguzi nchini kote vilikuwa vikifanya kazi kwa kutumia chombo hicho, na huo ulikuwa mtandao wa kwanza ulimwenguni. Vituo vingi vya mawasiliano katika nchi mbalimbali vimejengwa kwa kutumia kanuni hiyo. Na leo, kila siku ulimwengu unatoa vipimo vya redio 800 hivi — wazao wa kipimo cha Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.": {
+   "t": "Silchanov P. A.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А..": {
+   "t": "Mchanow P. A..",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.. Хранится: Муниципальное бюджетное учреждение \"Долгопрудненский историко-художественный музей\". Госкаталог": {
+   "t": "Mchanow P. A.. Imehifadhiwa: Taasisi ya Bajeti ya Manispaa \"Makumbusho ya Kihistoria na Sanaa ya Dolgoprudnaya\". Daftari la Serikali",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов выпустил в Павловске первый в мире радиозонд: шар сам передал по радио погоду с высоты, и через 32 минуты сводка ушла в Москву.": {
+   "t": "Molchanov alitoa katika Pavlovsk radio ya kwanza ulimwenguni: mpira mwenyewe ulipitisha hali ya hewa kwa redio kutoka urefu, na baada ya dakika 32 kumbukumbu ilienda Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Москва - Петроград": {
+   "t": "Moscow — Petrograd",
+   "iz": "izobreteniya-02-16"
+  },
+  "Мы в зале первого в мире радиозонда.": {
+   "t": "Tuko katika jumba la kwanza duniani la radio probe.",
+   "iz": "izobreteniya-02-16"
+  },
+  "На земле сигналы принимают по радио и пересчитывают в сводку погоды на высоте": {
+   "t": "Wakiwa ardhini, ishara hizo hupokewa kupitia redio na kuhesabiwa ili kutokeza habari kuhusu hali ya hewa hewani",
+   "iz": "izobreteniya-02-16"
+  },
+  "На какой высоте над Арктикой начинается стратосфера по зондам с \"Графа Цеппелина\"?": {
+   "t": "Ni urefu gani juu ya Arctic ambapo stratosphere huanza kwa kutumia jaribio la Zeppelin?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Наблюдатель станции": {
+   "t": "Mwangalizi wa Kituo",
+   "iz": "izobreteniya-02-16"
+  },
+  "Над Арктикой": {
+   "t": "Juu ya Aktiki",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новая Земля": {
+   "t": "Dunia Mpya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новость о первом радиозонде Молчанова - Росгидромет": {
+   "t": "Habari kuhusu sondo ya kwanza ya redio ya Molchanov — Roshydromet",
+   "iz": "izobreteniya-02-16"
+  },
+  "Нужная высота - 7,8 км, высота первого в мире радиозонда": {
+   "t": "Urefu unaohitajika ni kilomita 7.8, urefu wa kituo cha kwanza ulimwenguni cha redio",
+   "iz": "izobreteniya-02-16"
+  },
+  "Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал.": {
+   "t": "Alikuwa akipitisha habari za hali ya hewa kwa njia ya tarakimu, ambapo mshale ulikuwa ukiruka juu ya meno yake na kila jino lilikuwa likitoa ishara.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "Majibu: Dakika 32; −40,7 °C; 27; 10,5 km; karibu 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Александрович Молчанов выпускает в небо шар с приборами.": {
+   "t": "Pavel Aleksandrovich Molchanov anatoa mpira wenye vifaa angani.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов выпустил в Павловске под Ленинградом первый в мире радиозонд: шар с приборами и передатчиком поднялся на 7,8 км и сам передал по радио давление и температуру.": {
+   "t": "Pavel Molchanov alitoa katika Pavlovsk karibu na Leningrad redio ya kwanza duniani: mpira na vifaa na transmitter ilipanda kwa kilomita 7.8 na yeye mwenyewe aliwasilisha shinikizo na joto kupitia redio.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов выпустил в Павловске под Ленинградом первый в мире радиозонд: шар с приборами и передатчиком поднялся на 7,8 км и сам передал по радио давление и температуру. Через 32 минуты сводка ушла в Москву.": {
+   "t": "Pavel Molchanov alitoa katika Pavlovsk karibu na Leningrad redio ya kwanza duniani: mpira na vifaa na transmitter ilipanda kwa kilomita 7.8 na yeye mwenyewe aliwasilisha shinikizo na joto kupitia redio. Dakika 32 baadaye, ujumbe ulipelekwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов, аэролог из Павловска": {
+   "t": "Pavel Molchanov, aerologist kutoka Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павловск": {
+   "t": "Jiji la Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд": {
+   "t": "Chombo cha Kwanza Duniani cha Kupima Redio",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду.": {
+   "t": "Kituo cha redio cha kwanza ulimwenguni kilipaa kilometa 7.8 na kutoa habari za hali ya hewa.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду. Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "Kituo cha redio cha kwanza ulimwenguni kilipaa kilometa 7.8 na kutoa habari za hali ya hewa. Chagua pembe ya kuifungua na uifungue — je, utaipitisha mpira kupitia korido yenye urefu unaofaa?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд, 1930 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Radio ya kwanza duniani, 1930 — Jumba la kumbukumbu \"Ni nini Warusi waligundua kwanza ulimwenguni\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C": {
+   "t": "Jaribio la kwanza liliripoti kupitia redio kutoka urefu wa kilomita 7.8: -40.7 °C",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C.": {
+   "t": "Jaribio la kwanza liliripoti kwa redio kutoka urefu wa kilomita 7.8: -40.7 °C.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками": {
+   "t": "Molchanov alikusanya kipeperushi cha redio ya kwanza duniani kwa mikono yake mwenyewe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками.": {
+   "t": "Molchanov alikusanya kipeperushi cha redio ya kwanza ulimwenguni kwa mikono yake.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для этого зонда он собрал своими руками.": {
+   "t": "Alitengeneza kiunganishi hicho cha mawimbi kwa mikono yake mwenyewe.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пожелтевшая бумажная обложка в черной рамке с пятнами; красным - \"Воздушный океан\", над заглавием - \"П. А. Молчанов, заведывающий Павловской аэрологической обсерваторией\", внизу - \"Молодая гвардия, Москва - Петроград, 1924\"": {
+   "t": "Kifuniko cha karatasi ya manjano katika fremu nyeusi na matangazo; nyekundu — \"Bahari ya hewa\", juu ya kichwa — \"P. A. Molchanov, mkurugenzi wa Pavlovsk Aerological Observatory\", chini — \"Jamaa vijana, Moscow — Petrograd, 1924\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прибор: над алюминиевой коробкой с прозрачной янтарной стенкой стоит стержень с четырьмя квадратными лопастями, внутри видны шестеренки и изогнутая пластина-гребенка": {
+   "t": "Kifaa: juu ya sanduku la alumini lenye ukuta wa amber unaoonekana wazi kuna shina lenye mabawa manne ya mraba, ndani yake kuna magurudumu na ubao uliojipinda",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пройди коридор - передатчик передаст давление и температуру, через 32 минуты сводка уйдет в Москву": {
+   "t": "Nenda kwenye kijia cha chini ili upate habari za joto na shinikizo. Baada ya dakika 32 ujumbe utawasili Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прямоугольная коробка с алюминиевым верхом и корпусом из слюды, над ней крест из стержней с четырьмя круглыми металлическими лопастями": {
+   "t": "Sanduku lenye umbo la pembe moja lenye sehemu ya juu ya alumini na kiunzi cha shaba, likiwa na msalaba wa mihimili wenye mabawa manne ya chuma yenye umbo la duara",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "RZ-049 radio probe na transmitter (Molchanov sonde)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е": {
+   "t": "Radiosond RZ-049 na transmitter (Molchanov sonde), miaka ya 1950",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е, Политехнический музей - Госкаталог музейного фонда РФ": {
+   "t": "Radiosond RZ-049 na transmitter (Molchanov sonde), miaka ya 1950, Makumbusho ya Polytechnic — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е.": {
+   "t": "Radiosond RZ-049 na transmitter (sond Molchanov), miaka ya 1950.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е. Хранит Политехнический музей.": {
+   "t": "Radiosond RZ-049 na transmitter (sond Molchanov), miaka ya 1950. Inahifadhiwa na Makumbusho ya Polytechnic.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радист зонда": {
+   "t": "Radhi ya Zonda",
+   "iz": "izobreteniya-02-16"
+  },
+  "Раскрытый белый картонный корпус радиозонда, внутри металлическая рамка, катушка и цилиндр": {
+   "t": "Karatasi nyeupe iliyofunguliwa ya radiosonde, ndani yake kuna fremu ya chuma, coil na silinda",
+   "iz": "izobreteniya-02-16"
+  },
+  "Резиновый шар надувают и подвешивают к нему легкий ящик с приборами и передатчиком": {
+   "t": "Mpira wa mpira hupulizwa na sanduku nyepesi lenye vyombo na kipeperushi huwekwa kando yake",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ростех": {
+   "t": "Rostekh",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на 15-20 км, а его голос слушали до 50 минут": {
+   "t": "Chombo hicho kilitumiwa kusafiri umbali wa kilometa 15 hadi 20, na sauti yake ilisikilizwa kwa muda wa dakika 50 hivi",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут.": {
+   "t": "Chombo hicho kilitumiwa kusafiri umbali wa kilometa 15 hadi 20, na sauti yake ilisikilizwa kwa muda wa dakika 50.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние": {
+   "t": "Vipimo vya kwanza-kwanza vilivyofanywa na Molchanov vilikuwa sawa kabisa na vipimo vinavyofanywa leo",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние.": {
+   "t": "Vipimo vya kwanza-kwanza vya Molchanov vilikuwa na usahihi sawa na vipimo vya sasa.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Светло-зеленая обложка с синей рамкой и завитками по углам; крупно - \"П. А. Молчанов, выдающийся советский аэролог\", внизу - флюгер-эмблема и \"Гидрометеоиздат, 1958\"": {
+   "t": "Kifuniko cha kijani-kibichi chenye fremu ya bluu na kukunjwa kwenye pembe; kwa ukubwa — \"P. A. Molchanov, mtaalam mashuhuri wa ndege wa Usovieti\", chini — nembo ya fluger na \"Hidrometeo-uchapishaji, 1958\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сводка в Москву": {
+   "t": "Mkutano huko Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Селезнева Е. С., Тудоровская Е. А.": {
+   "t": "Selezneva E. S., Tudorovskaya EA",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сеть станций и потомки": {
+   "t": "Mtandao wa vituo na watoto",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько радиозондов мир выпускает каждый день?": {
+   "t": "Ulimwengu unatoa vipimo vingapi vya redio kila siku?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько станций поднимали зонды Молчанова к 1937 году?": {
+   "t": "Ni vituo vingapi vilivyochunguzwa na chombo cha Molchanov kufikia mwaka wa 1937?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старт в Павловске": {
+   "t": "Mwanzo katika Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: дирижабль низко висит над тихой арктической водой и отражается в ней, слева темная скала, вдали заснеженный берег": {
+   "t": "Picha ya zamani: Helikopta ikining'inia chini juu ya maji matulivu ya Arctic na kutafakari ndani yake, kwenye upande wa kushoto mwamba mweusi, mbali pwani iliyofunikwa kwa theluji",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: над палубой судна поднимается связка из десятка резиновых шаров, внизу люди и матрос в тельняшке, за ними гавань с лодками": {
+   "t": "Picha ya zamani: Kikundi cha mipira kumi ya mpira wa rabara kinainuka juu ya ngazi ya meli, chini kuna watu na baharia aliye ndani ya mashua, nyuma yao kuna bandari yenye mashua",
+   "iz": "izobreteniya-02-16"
+  },
+  "Стрелка прибора скользит по зубцам гребенки, и каждый зубец дает свой радиосигнал": {
+   "t": "Kifaa hicho huteleza juu ya meno yake, na kila jino hutoa mawimbi ya redio",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ты прошел зал первого в мире радиозонда.": {
+   "t": "Umepitia chumba cha kwanza duniani cha kupima mawimbi ya redio.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Тысяча девятьсот тридцатый год, тридцатое января, Павловск под Ленинградом.": {
+   "t": "Mwaka elfu moja mia tisa na thelathini, Januari thelathini, Pavlovsk karibu Leningrad.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фото · Подъем радиозонда": {
+   "t": "Picha · Kuinua radiosonde",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "Picha \"Dirijable\" Graf Zeppelin \"katika eneo la kisiwa cha New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Picha \"Dirijable \"Graf Ceppelin\" katika eneo la kisiwa cha New Earth\", 1931, Makumbusho ya Kati ya Jeshi-Bahari ya jina la Mfalme Peter Mkuu — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931.": {
+   "t": "Picha ya \"Dirijable \"Graf Ceppelin\" katika eneo la kisiwa cha New Earth\", 1931.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Picha ya \"Dirijable \"Graf Ceppelin\" katika eneo la kisiwa cha New Earth\", 1931. Inahifadhi Makumbusho ya Kati ya Jeshi la Majini la Mfalme Peter Mkuu.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "Picha \"Kuinua mfumo wa radio ya Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е": {
+   "t": "Picha ya \"Kuinua mfumo wa radio zondo profesa Molchanov\", 1930",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Picha \"Kuongezeka kwa mfumo wa radio zonda ya profesa Molchanov\", miaka ya 1930, Makumbusho ya Kati ya Jeshi la Majini la Mfalme Peter Mkuu — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е.": {
+   "t": "Picha \"Kuinua mfumo wa radio zonda ya profesa Molchanov\", 1930s.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Picha \"Kuinua mfumo wa radio zonda ya profesa Molchanov\", 1930s. Inahifadhi Makumbusho ya Kati ya Jeshi la Majini la Mfalme Peter Mkuu.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "Inahifadhi Dolgoprudnensky historia na sanaa ya makumbusho.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "Hifadhi Icebreaker \"Krasin\" — tawi la Makumbusho ya Bahari ya Dunia.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Политехнический музей.": {
+   "t": "Inahifadhiwa na Makumbusho ya Polytechnic.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "Inahifadhiwa na Makumbusho ya Uhusiano wa Kati ya A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "Imehifadhiwa: Icebreaker \"Krasin\" — tawi la Makumbusho ya Bahari ya Dunia.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана. Госкаталог музейного фонда РФ": {
+   "t": "Imehifadhiwa: Icebreaker \"Krasin\" — tawi la Makumbusho ya Bahari ya Dunia. Daftari la serikali ya hazina ya makumbusho ya Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение \"Долгопрудненский историко-художественный музей\".": {
+   "t": "Imehifadhiwa: Taasisi ya Bajeti ya Manispaa \"Makumbusho ya Kihistoria na Sanaa ya Dolgoprudnaya\".",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\".": {
+   "t": "Imehifadhiwa na: Taasisi ya bajeti ya manispaa ya utamaduni \"Inta akiolojia makumbusho\".",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\". Госкаталог": {
+   "t": "Imehifadhiwa na: Taasisi ya bajeti ya manispaa ya utamaduni \"Inta akiolojia makumbusho\". Daftari la Serikali",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей.": {
+   "t": "Imehifadhiwa: Makumbusho ya Polytechnic.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей. Госкаталог музейного фонда РФ": {
+   "t": "Imehifadhiwa: Makumbusho ya Polytechnic. Daftari la serikali ya hazina ya makumbusho ya Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова. Госкаталог музейного фонда РФ": {
+   "t": "Imehifadhiwa: Makumbusho ya Kituo cha Mawasiliano cha Popov. Daftari la serikali ya hazina ya makumbusho ya Urusi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чем круче угол - тем выше поднимется шар": {
+   "t": "Unapoona pembe iliyochongoka, ndivyo mpira utakavyoinuka",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты": {
+   "t": "Dakika 32 baada ya kuanzishwa kwa chombo hicho, ripoti ya kwanza ulimwenguni kuhusu hali ya hewa kutoka juu iliwasili jijini Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Dakika 32 baada ya ndege hiyo kuanza safari, habari za kwanza kuhusu hali ya hewa kutoka angani zilipelekwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты сводка ушла в Москву.": {
+   "t": "Dakika 32 baadaye, ujumbe ulipelekwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта в Москву ушла первая в мире сводка с высоты?": {
+   "t": "Ni dakika ngapi baada ya kupaa angani, ndege ya kwanza duniani iliwasili Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта зонда в Москву ушла первая в мире сводка с высоты?": {
+   "t": "Ni dakika ngapi baada ya kuondoka kwa chombo cha kuchunguza angani, ndege ya kwanza ulimwenguni iliwasili Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через тридцать две минуты после старта в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Dakika thelathini na mbili baada ya kuanza, ripoti ya kwanza ulimwenguni kuhusu hali ya hewa kutoka juu ilipelekwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Что сделано: Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Jambo lililofanywa: Dakika 32 baada ya chombo hicho kuanza kuruka, ripoti ya kwanza ulimwenguni kuhusu hali ya hewa kutoka juu ilipelekwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт дирижабля, его сначала роняли вниз, а груз отрезала гильотина с часами": {
+   "t": "Ili kuzuia chombo hicho kisigongane na upepo, ndege hiyo iliteremshwa chini, na mzigo wake ukatenganishwa na gurudumu lenye saa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами.": {
+   "t": "Ili kuzuia chombo hicho kisigongane na visuli, kilitupwa chini kisha kiling'olewa na gurudumu lenye saa.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар Молчанова поднялся на 7,8 километра и сам рассказал по радио, что творится наверху, - так начался прогноз погоды": {
+   "t": "Char Molchanova alipanda kwa kilomita 7.8 na yeye mwenyewe alielezea kwenye redio kile kinachotokea juu, — ndivyo hali ya hewa ilivyoanza",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар над Павловском": {
+   "t": "Ndege juu ya Pavlovsky",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар поднимается, а датчики меряют давление и температуру воздуха": {
+   "t": "Mpira huo unapoinuka, vipimo vya joto na shinikizo vinachunguzwa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар поднялся на семь и восемь десятых километра и сам сообщил по радио: за бортом минус сорок и семь десятых градуса.": {
+   "t": "Mlipuko huo ulifikia mwendo wa kilometa saba na nusu, kisha akatoa taarifa kupitia redio kwamba kulikuwa na baridi kali sana.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар с радио": {
+   "t": "Redio ya mpira",
+   "iz": "izobreteniya-02-16"
+  },
+  "Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах.": {
+   "t": "Vipimo hivyo vilionyesha kwamba juu ya eneo lote la Aktiki, stratosphere huanzia umbali wa kilometa kumi na nusu.",
+   "iz": "izobreteniya-02-16"
+  },
+  "выпускает мир каждый день - потомков зонда из Павловска": {
+   "t": "releases dunia kila siku — uzao wa upelelezi kutoka Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "зонды с \"Графа Цеппелина\"": {
+   "t": "uchunguzi kutoka \"Graf Zeppelin\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "минуты - и сводка с высоты ушла в Москву": {
+   "t": "Dakika chache baadaye, ndege hiyo ilirudi Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 8": {
+   "t": "karibu saa 8",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 80 000": {
+   "t": "karibu 80,000",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 800": {
+   "t": "karibu 800",
+   "iz": "izobreteniya-02-16"
+  },
+  "первая в мире автоматическая метеостанция": {
+   "t": "Kituo cha kwanza cha hali ya hewa ulimwenguni",
+   "iz": "izobreteniya-02-16"
+  },
+  "первый в мире радиозонд Молчанова": {
+   "t": "Mchanganuo wa redio wa kwanza ulimwenguni, Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "передал первый зонд с высоты 7,8 км": {
+   "t": "alitoa jaribio la kwanza kutoka urefu wa kilomita 7.8",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов": {
+   "t": "za redio",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов в день выпускает мир сегодня": {
+   "t": "radio probes kwa siku releases dunia leo",
+   "iz": "izobreteniya-02-16"
+  },
+  "сеть из 27 станций": {
+   "t": "mtandao wa vituo 27",
+   "iz": "izobreteniya-02-16"
+  },
+  "станций поднимали зонды к 1937 году": {
+   "t": "Kituo cha kuinuliwa sonde na 1937",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Ледокол \"Красин\" - филиал Музея Мирового океана · Госкаталог": {
+   "t": "kunukuu kwa madhumuni ya kisayansi na mafunzo (kifungu cha 1274 cha RF Civil Code) · Icebreaker \"Krasin\" — tawi la Makumbusho ya Bahari ya Dunia · Daftari la serikali",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Политехнический музей · Госкаталог": {
+   "t": "kunukuu kwa madhumuni ya kisayansi na mafunzo (kifungu cha 1274 cha RF CC) · Makumbusho ya Polytechnic · Daftari la Serikali",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Центральный музей связи имени А. С. Попова · Госкаталог": {
+   "t": "kunukuu kwa madhumuni ya kisayansi na mafunzo (kifungu cha 1274 cha Mkataba wa Taifa wa Urusi) · Jumba la kumbukumbu kuu la A. S. Popov · Daftari la serikali",
+   "iz": "izobreteniya-02-16"
+  },
+  "🎈 Запусти радиозонд": {
+   "t": "Anzisha uchunguzi wa redio",
+   "iz": "izobreteniya-02-16"
+  }
+ }
+}

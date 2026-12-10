@@ -1,0 +1,953 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Великий закон\", 1976": {
+   "t": "\"A Grande Lei\", 1976",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий\"": {
+   "t": "O \"Gallion\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий\", \"Химия и жизнь\", 1970": {
+   "t": "\"Hallium\", \"Química e Vida\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Галлий: история открытия\" - химфак МГУ": {
+   "t": "\"Gallium: a história da descoberta\" — DMU",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Германий\" - история открытия": {
+   "t": "O \"Germanium\" é uma história de descoberta",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Германий: история открытия\" - химфак МГУ": {
+   "t": "\"Germânio: história da descoberta\" — HIMFAC MSU",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Коммерсантъ\", статья о технеции": {
+   "t": "\"Kommersant\", artigo sobre tecneção",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева": {
+   "t": "\"Pequenas pesas\" de construção D. I. Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева, мастер Саллерон, 1874.": {
+   "t": "\"Pequenas pesas\" de construção D. I. Mendeleev, mestre Salleron, 1874.",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Малые весы\" конструкции Д. И. Менделеева, мастер Саллерон, 1874. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "\"Pequenas pesas\" de construção D. I. Mendeleev, mestre Salleron, 1874. É mantido no Museu-Arquivo de D. I. Mendeleev da SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Менделевий: история открытия\" - химфак МГУ": {
+   "t": "\"Mendelevius: a história da descoberta\" — HIMFAC MSU",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Наука и жизнь\", статья о Менделееве и открытии закона": {
+   "t": "\"Ciência e Vida\", um artigo sobre Mendeleev e a descoberta da lei",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Популярная библиотека химических элементов\" - n-t.ru": {
+   "t": "\"Biblioteca popular de elementos químicos\" — n-t.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Популярная библиотека химических элементов\", n-t.ru": {
+   "t": "\"Biblioteca popular de elementos químicos\", n-t.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Скандий\" - история открытия": {
+   "t": "\"Scandium\" — a história da descoberta",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Скандий: история открытия\" - химфак МГУ": {
+   "t": "\"Escândia: história da descoberta\" — HIMFAC MSU",
+   "iz": "izobreteniya-02-08"
+  },
+  "\"Химия и жизнь\", 1970": {
+   "t": "\"Química e Vida\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "10 февраля 1871 г.": {
+   "t": "10 de fevereiro de 1871",
+   "iz": "izobreteniya-02-08"
+  },
+  "101-й": {
+   "t": "A 101.a",
+   "iz": "izobreteniya-02-08"
+  },
+  "1869 · Санкт-Петербург, университет": {
+   "t": "1869 · São Petersburgo, Universidade",
+   "iz": "izobreteniya-02-08"
+  },
+  "1955-й, холодная война - а американцы назвали 101-й элемент в честь русского Менделеева": {
+   "t": "1955, a Guerra Fria — e os americanos chamaram o elemento 101 em homenagem ao russo Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "1969 г.": {
+   "t": "Em 1969.",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 лет": {
+   "t": "8 anos",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 февраля - день музея; таблицу Менделеев составил 17 февраля (1 марта) 1869 года.": {
+   "t": "8 de fevereiro é o dia do museu; Mendeleev compôs a tabela em 17 de fevereiro (1o de março) de 1869.",
+   "iz": "izobreteniya-02-08"
+  },
+  "8 февраля · Таблица Менделеева": {
+   "t": "8 de fevereiro · Tabela Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "XIX - нач.": {
+   "t": "XIX — início.",
+   "iz": "izobreteniya-02-08"
+  },
+  "XX в.": {
+   "t": "Século XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "alhimik.ru, статья о галлии и предсказаниях Менделеева": {
+   "t": "alhimik.ru, artigo sobre a gallia e as previsões de Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "khimiya.narod.ru, статья \"Бериллий\"": {
+   "t": "khimiya.narod.ru, artigo \"Berílias\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", 1953": {
+   "t": "Brochura \"Tabela de Mendeleev\", 1953",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета": {
+   "t": "Brochura \"Tabela de Mendeleev\", a editora da Universidade de Leningrado",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета, 1953.": {
+   "t": "Brochura \"Tabela de Mendeleev\", Editora da Universidade de Leningrado, 1953.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Брошюра \"Таблица Менделеева\", издательство Ленинградского университета, 1953. Хранит Музей-заповедник Д. И. Менделеева и А. А. Блока.": {
+   "t": "Brochura \"Tabela de Mendeleev\", Editora da Universidade de Leningrado, 1953. O Museu-reserva de D. I. Mendeleiev e A.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал": {
+   "t": "Bunsen, o criador do espectroscópio, comparou a tabela com uma \"folha de câmbio\" — seu instrumento provou isso",
+   "iz": "izobreteniya-02-08"
+  },
+  "Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал.": {
+   "t": "Bunsen, o criador do espectroscópio, comparou a tabela com uma \"folha de câmbio\" — e seu aparelho provou isso.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5.": {
+   "t": "Todos os químicos escreveram um peso de berílio de 13,5.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5. Менделеев зачеркнул и поставил 9 - и мир исправился": {
+   "t": "Todos os químicos escreveram um peso de berílio de 13,5. Mendeleev marcou e colocou 9 — e o mundo corrigido",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия 13,5. Менделеев зачеркнул и поставил 9 - и мир исправился.": {
+   "t": "Todos os químicos escreveram um peso de berílio de 13,5. Mendeleiev cortou e colocou um 9 — e o mundo corrigiu.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Все химики писали вес бериллия тринадцать с половиной.": {
+   "t": "Todos os químicos escreveram que o peso do berílio era de treze e meio.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий": {
+   "t": "Galês",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий и скандий": {
+   "t": "Gallium e escândio",
+   "iz": "izobreteniya-02-08"
+  },
+  "Галлий нашли по спектру - он под алюминием": {
+   "t": "O Halley foi encontrado no espectro. Está debaixo do alumínio",
+   "iz": "izobreteniya-02-08"
+  },
+  "Где граница: повторяемость свойств элементов замечали и другие - англичанин Ньюлендс в 1864 году, немец Мейер в 1870-м. Первое в мире у Менделеева - не сама таблица, а предсказание по закону элементов, которых еще никто не видел.": {
+   "t": "Onde está a fronteira? A repetição das propriedades dos elementos foi observada por outros, como o inglês Newlands em 1864, e o alemão Meyer em 1870. A primeira coisa que Mendeleev fez no mundo não foi a tabela em si, mas uma previsão da lei dos elementos que ninguém tinha visto antes.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гейдельберг": {
+   "t": "O Heidelberg",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий": {
+   "t": "Alemão",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий - экасилиций": {
+   "t": "Germânio — Ecacilício",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий весит 72,32 - он под кремнием": {
+   "t": "O germânio pesa 72,32 — é de silício",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге": {
+   "t": "Os alemães queriam chamar \"Neptunium\": como o planeta Neptuno, descoberto pela primeira vez no papel",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге.": {
+   "t": "Os alemães queriam chamar \"neptunium\", como o planeta Neptuno, descoberto pela primeira vez no papel.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Германия": {
+   "t": "Alemanha",
+   "iz": "izobreteniya-02-08"
+  },
+  "Голос ведет по залу таблицы Менделеева: от пустых клеток тысяча восемьсот шестьдесят девятого года через галлий, скандий и германий к сто первому элементу.": {
+   "t": "A voz percorre a sala com as tabelas de Mendeleev: das células vazias do ano mil oitocentos e sessenta e nove, passando pelo galo, escândio e germânio até ao elemento cento e um.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Госкаталог музейного фонда РФ: таблица Менделеева 1969 года, Музей политической истории России": {
+   "t": "O catálogo estatal do fundo de museus da RF: a tabela de Mendeleiev de 1969, o Museu de História Política da Rússia",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гравированный портрет Менделеева в овальной рамке: седые длинные волосы, борода, галстук-бабочка": {
+   "t": "Retrato gravado de Mendeleiev em moldura oval: cabelos longos grisalhos, barba, gravata-borboleta",
+   "iz": "izobreteniya-02-08"
+  },
+  "Гравюра · портрет Менделеева": {
+   "t": "Gravura · retrato de Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Д. И. Менделеев (автор идеи), мастер Гейслер": {
+   "t": "D. I. Mendeleiev (autor da idéia), mestre Geisler",
+   "iz": "izobreteniya-02-08"
+  },
+  "Д. И. Менделеев (конструкция), мастер Саллерон": {
+   "t": "D. I. Mendeleiev (construção), mestre Salleron",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для викторины нужен JavaScript. Ответы: 72; 9; нептуний; 17 атомов; спектроскопом.": {
+   "t": "O questionário precisa de JavaScript. As respostas são: 72; 9; neptúnio; 17 átomos; espectroscópio.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через 8 лет": {
+   "t": "Para o escândalo, Mendeleev previamente desenhou o peso, as fórmulas de óxido e cloreto, sal — aconteceu depois de 8 anos",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через 8 лет.": {
+   "t": "Para o escândalo, Mendeleiev previamente desenhou o peso, as fórmulas de óxido e cloreto, sal — aconteceu depois de 8 anos.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через восемь лет.": {
+   "t": "Para o escândalo, Mendeleiev previamente desenhou o peso, as fórmulas de óxido e cloreto, sal — aconteceu depois de oito anos.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Дмитрий Иванович Менделеев, химик, профессор Петербургского университета": {
+   "t": "Dmitry Ivanovich Mendeleev, químico, professor da Universidade de Petersburgo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Дмитрий Менделеев составил таблицу элементов с пустыми клетками и предсказал вещества, которых никто не видел; галлий, скандий и германий нашли ровно такими.": {
+   "t": "Dmitri Mendeleev construiu uma tabela de elementos com células vazias e previu substâncias que ninguém tinha visto; o gálio, o escândio e o germânio foram encontrados exatamente assim.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Доклад на заседании Русского химического общества шестого (восемнадцатого) марта прочитал за него профессор Николай Меншуткин.": {
+   "t": "O relatório na reunião da Sociedade Química Russa do sexto (dezoito) de março foi lido por ele pelo professor Nikolai Menshutkin.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Еще 5 - про элементы Менделеева": {
+   "t": "Mais cinco sobre os elementos de Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Здравствуйте. Мы в зале периодической системы элементов. Тысяча восемьсот шестьдесят девятый год: семнадцатого февраля Менделеев закончил таблицу элементов. Менделеев оставил в таблице пустые клетки и описал вещества, которых никто не видел, - их нашли ровно такими. О законе века объявил не автор: Менделеев в марте уехал проверять сыроварни. Доклад на заседании Русского химического общества шестого (восемнадцатого) марта прочитал за него профессор Николай Меншуткин.": {
+   "t": "- Olá, pessoal. Estamos na sala do sistema periódico dos elementos. Mil oitocentos e sessenta e nove: Em 17 de fevereiro, Mendeleev terminou a tabela dos elementos. Mendeleev deixou as células vazias na tabela e descreveu substâncias que ninguém tinha visto — encontradas exatamente como estavam. A lei do século não foi anunciada pelo autor: Mendeleiev, em março, partiu para verificar os queijos. O relatório na reunião da Sociedade Química Russa do sexto (dezoito) de março foi lido por ele pelo professor Nikolai Menshutkin.",
+   "iz": "izobreteniya-02-08"
+  },
+  "И. В. Петрянов, Д. Н. Трифонов": {
+   "t": "I. V. Petryanov, D. N. Trifonov",
+   "iz": "izobreteniya-02-08"
+  },
+  "И. В. Петрянов, Д. Н. Трифонов, \"Великий закон\", 1976": {
+   "t": "I. V. Petryanov, D. N. Trifonov, \"A Grande Lei\", 1976",
+   "iz": "izobreteniya-02-08"
+  },
+  "К. Хоффман, \"Можно ли сделать золото\"": {
+   "t": "K. Hoffman, \"Pode-se fazer ouro?\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Как пустые клетки оказались правдой": {
+   "t": "Como as células vazias se tornaram verdadeiras",
+   "iz": "izobreteniya-02-08"
+  },
+  "Как хотели назвать германий?": {
+   "t": "O que queriam chamar aos alemães?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Каким прибором, по Менделееву, найдут экаалюминий?": {
+   "t": "Qual é a ferramenta de Mendeleev para encontrar o ecoalumínio?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес бериллия поставил Менделеев вместо 13,5?": {
+   "t": "Qual é o peso do berílio que Mendeleev colocou em vez de 13,5?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес германия предсказал Менделеев?": {
+   "t": "Qual é o peso germânico previsto por Mendeleev?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Какой вес экасилиция предсказал Менделеев?": {
+   "t": "Qual é o peso da escalação prevista por Mendeleev?",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре": {
+   "t": "O espectroscópio de bolso Browning na caixa",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре, конец XIX - начало XX века.": {
+   "t": "O espectroscópio de bolso de Browning em uma caixa, final do século XIX — início do século XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Карманный спектроскоп Броунинга в футляре, конец XIX - начало XX века. Хранит Государственный Эрмитаж.": {
+   "t": "O espectroscópio de bolso de Browning em uma caixa, final do século XIX — início do século XX. É guardado pelo O Hermitage do Estado.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне": {
+   "t": "A natureza não pôde preencher a célula de Ekumargance. O elemento teve que ser feito num ciclotrão",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне.": {
+   "t": "A natureza não pôde preencher a célula do ecamargante — o elemento teve de ser feito num ciclotrão.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Клетку экамарганца не смогла заполнить природа - элемент пришлось сделать в циклотроне. Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой. Тысяча девятьсот пятьдесят пятый, холодная война - а американцы назвали сто первый элемент в честь русского Менделеева. Менделевий нашли всего по семнадцати атомам - и назвали в честь того, кто таблицу придумал. Получила его в Беркли группа Гленна Сиборга.": {
+   "t": "A natureza não pôde preencher a célula do ecamargante — o elemento teve de ser feito num ciclotrão. O ecamarganês foi \"descoberto\" no Japão e na Alemanha, deram-lhe nomes — e tudo se revelou um erro. Mil novecentos e cinquenta e cinco, a Guerra Fria — e os americanos chamaram o cem primeiro elemento em homenagem ao russo Mendeleev. Mendeleev descobriu apenas 17 átomos — e nomeou-os em homenagem ao inventor da tabela. Recebido em Berkeley pelo grupo de Glenn Seaborg.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание": {
+   "t": "O livro de D. I. Mendeleev \"Os Fundamentos da Química\", 3a edição",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание, Санкт-Петербург, 1877.": {
+   "t": "O livro de D. I. Mendeleev \"Os Fundamentos da Química\", 3a edição, São Petersburgo, 1877.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Книга Д. И. Менделеева \"Основы химии\", 3-е издание, Санкт-Петербург, 1877. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "O livro de D. I. Mendeleev \"Os Fundamentos da Química\", 3a edição, São Petersburgo, 1877. É mantido no Museu-Arquivo de D. I. Mendeleev da SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко": {
+   "t": "L. M. Sulimenko",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко, \"Галлий\", \"Химия и жизнь\", 1970": {
+   "t": "L. M. Sulimenko, \"Gallius\", \"Química e vida\", 1970",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко.": {
+   "t": "L. M. Sulimenko.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Л. М. Сулименко. \"Галлий\"": {
+   "t": "L. M. Sulimenko. O \"Gallion\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Латунная трубка карманного спектроскопа рядом с черным кожаным футляром и крышкой": {
+   "t": "Tubo de latão do espectroscópio de bolso ao lado da caixa de couro preta e tampa",
+   "iz": "izobreteniya-02-08"
+  },
+  "Латунные весы с двумя чашками под стеклянным колпаком в деревянном футляре на ножках": {
+   "t": "Balanças de latão com dois copos sob um capuz de vidro em uma caixa de madeira nas pernas",
+   "iz": "izobreteniya-02-08"
+  },
+  "Маленький металлический цилиндр транзистора с тремя тонкими проволочными выводами": {
+   "t": "Pequeno cilindro metálico de transistor com três terminações finas de fios",
+   "iz": "izobreteniya-02-08"
+  },
+  "Мастер таблицы Менделеева": {
+   "t": "Mestre da tabela de Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по 17 атомам - и назвали в честь того, кто таблицу придумал": {
+   "t": "Mendeleev descobriu apenas 17 átomos — e nomeou-os em homenagem ao inventor da tabela",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по 17 атомам - и назвали в честь того, кто таблицу придумал.": {
+   "t": "Mendeleev descobriu apenas 17 átomos — e nomeou-os em homenagem ao inventor da tabela.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделевий нашли всего по семнадцати атомам - и назвали в честь того, кто таблицу придумал.": {
+   "t": "Mendeleev descobriu apenas 17 átomos — e nomeou-os em homenagem ao inventor da tabela.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев Дмитрий Иванович": {
+   "t": "Mendeleiev, Dmitri Ivanovich",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев зачеркнул и поставил 9 - и мир исправился": {
+   "t": "Mendeleev marcou e colocou 9 — e o mundo corrigido",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев зачеркнул и поставил 9 - и мир исправился.": {
+   "t": "Mendeleiev cortou e colocou um 9 — e o mundo corrigiu.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев оставил в таблице пустые клетки и описал вещества, которых никто не видел, - их нашли ровно такими.": {
+   "t": "Mendeleev deixou as células vazias na tabela e descreveu substâncias que ninguém tinha visto — encontradas exatamente como estavam.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев оставил в таблице пустые клетки и описал элементы, которых никто не видел, - галлий, скандий и германий нашли ровно такими.": {
+   "t": "Mendeleev deixou as células vazias na tabela e descreveu elementos que ninguém tinha visto — o gálio, o escândio e o germânio foram encontrados exatamente assim.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев первым в мире описал вещества, которых никто не видел, - их нашли ровно такими": {
+   "t": "Mendeleev foi o primeiro do mundo a descrever substâncias que ninguém tinha visto",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72.": {
+   "t": "Mendeleev previu um peso de excitação: 72.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72. Через 15 лет германий взвесили - 72,32": {
+   "t": "Mendeleev previu um peso de excitação: 72. Depois de 15 anos, os alemães pesaram 72,32",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: 72. Через 15 лет германий взвесили - 72,32.": {
+   "t": "Mendeleev previu um peso de excitação: 72. Depois de 15 anos, os alemães pesaram 72,32.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: семьдесят два.": {
+   "t": "Mendeleev previu o peso da exaustão: setenta e dois.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал вес экасилиция: семьдесят два. Через пятнадцать лет германий взвесили - семьдесят две целых тридцать две сотых. Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций. Германий хотели назвать \"нептуний\": как планету Нептун, найденную сперва на бумаге. Бунзен, создатель спектроскопа, сравнил таблицу с \"биржевым листком\" - его прибор ее и доказал.": {
+   "t": "Mendeleev previu o peso da exaustão: setenta e dois. Quinze anos depois, os alemães foram pesados — setenta e dois, um total de trinta e dois centésimos. O alemão Winkler decidiu que tinha encontrado a terra natal do surma, — a disputa terminou com a confissão: é uma exascilação. Os alemães queriam chamar \"neptunium\", como o planeta Neptuno, descoberto pela primeira vez no papel. Bunsen, o criador do espectroscópio, comparou a tabela com uma \"folha de câmbio\" — e seu aparelho provou isso.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом.": {
+   "t": "Mendeleev até predisse um instrumento: o ecoalumínio seria encontrado com um espectroscópio.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли": {
+   "t": "Mendeleev até predisse um instrumento: o ecoalumínio seria encontrado com um espectroscópio. Foi assim que o encontraram",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли.": {
+   "t": "Mendeleev até predisse um instrumento: o ecoalumínio seria encontrado com um espectroscópio. Foi assim que o encontraram.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Менделеев составил таблицу с пустыми клетками": {
+   "t": "Mendeleev construiu uma tabela com células vazias",
+   "iz": "izobreteniya-02-08"
+  },
+  "Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета": {
+   "t": "Museu-arquivo de D. I. Mendeleiev da Universidade Estadual de São Petersburgo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Музей-заповедник Д. И. Менделеева и А. А. Блока": {
+   "t": "Museu-reserva de D. I. Mendeleev e A",
+   "iz": "izobreteniya-02-08"
+  },
+  "Мы в зале периодической системы элементов.": {
+   "t": "Estamos na sala do sistema periódico dos elementos.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав": {
+   "t": "Sem um grão de gallium em suas mãos, Mendeleev corrigia seu descobridor — e estava certo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав.": {
+   "t": "Sem um grão de gallium nas mãos, Mendeleev corrigiu o seu descobridor — e estava certo.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций": {
+   "t": "O alemão Winkler pensou que tinha encontrado a terra natal do surma. A disputa terminou com uma confissão:",
+   "iz": "izobreteniya-02-08"
+  },
+  "Немец Винклер решил, что нашел родню сурьмы, - спор кончился признанием: это экасилиций.": {
+   "t": "O alemão Winkler decidiu que tinha encontrado a terra natal do surma, — a disputa terminou com a confissão: é uma exascilação.",
+   "iz": "izobreteniya-02-08"
+  },
+  "О законе века объявил не автор: Менделеев в марте уехал проверять сыроварни.": {
+   "t": "A lei do século não foi anunciada pelo autor: Mendeleiev, em março, partiu para verificar os queijos.",
+   "iz": "izobreteniya-02-08"
+  },
+  "О законе века объявил не автор: Менделеев в тот день уехал проверять сыроварни": {
+   "t": "O autor não anunciou a lei do século: Mendeleiev foi naquele dia verificar o queijo",
+   "iz": "izobreteniya-02-08"
+  },
+  "О периодическом законе Менделеева": {
+   "t": "Sobre a lei periódica de Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Обложка брошюры: Менделеев за столом пишет пером среди книжных полок": {
+   "t": "Capa da brochura: Mendeleev a escrever com uma caneta entre as prateleiras de livros",
+   "iz": "izobreteniya-02-08"
+  },
+  "Он зачеркнул и поставил девять - и мир исправился.": {
+   "t": "Ele cortou e colocou um nove, e o mundo ficou bem.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Ответы: 72; 9; нептуний; 17 атомов; спектроскопом.": {
+   "t": "As respostas são: 72; 9; neptúnio; 17 átomos; espectroscópio.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым в мире предсказал элементы по закону · Д. И. Менделеев, 1869": {
+   "t": "O primeiro no mundo a prever os elementos de acordo com a lei · D. I. Mendeleev, 1869",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым нашли галлий, в тысяча восемьсот семьдесят пятом году.": {
+   "t": "O primeiro a ser encontrado foi um galo, em 1875.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Первым нашли галлий, в тысяча восемьсот семьдесят пятом году. Менделеев предсказал даже прибор: экаалюминий найдут спектроскопом. Так его и нашли. Француз, открывший галлий, узнал о законе из письма самого Менделеева. Не держа в руках ни крупинки галлия, Менделеев поправил его первооткрывателя - и оказался прав. Все химики писали вес бериллия тринадцать с половиной. Он зачеркнул и поставил девять - и мир исправился. Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор, скандий. Для скандия Менделеев заранее расписал вес, формулы окисла и хлорида, соли - сбылось через восемь лет.": {
+   "t": "O primeiro a ser encontrado foi um galo, em 1875. Mendeleev até predisse um instrumento: o ecoalumínio seria encontrado com um espectroscópio. Foi assim que o encontraram. O francês que descobriu os galos soube da lei através de uma carta do próprio Mendeleev. Sem um grão de gallium nas mãos, Mendeleev corrigiu o seu descobridor — e estava certo. Todos os químicos escreveram que o peso do berílio era de treze e meio. Ele cortou e colocou um nove, e o mundo ficou bem. O sueco Nilsson discutiu com Mendeleev sobre a berília — e ele mesmo encontrou o ecábor, escândio, predito por ele. Para o escândalo, Mendeleiev previamente desenhou o peso, as fórmulas de óxido e cloreto, sal — aconteceu depois de oito anos.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Периодическая система Менделеева": {
+   "t": "Sistema periódico de Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Периодическая система элементов, 1869 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Sistema periódico de elementos, 1869 — Museu \"O que os russos inventaram primeiro no mundo\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Печатная таблица элементов в рамке с пустыми клетками и пометками чернилами": {
+   "t": "Tabela de elementos impressa em moldura com células vazias e marcas de tinta",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр - прибор для измерения плотности - конструкции Д. И. Менделеева, 1859.": {
+   "t": "Picnômetro — instrumento para medir a densidade — construção de D. I. Mendeleev, 1859.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр - прибор для измерения плотности - конструкции Д. И. Менделеева, 1859. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Picnômetro — instrumento para medir a densidade — construção de D. I. Mendeleev, 1859. É mantido no Museu-Arquivo de D. I. Mendeleev da SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пикнометр конструкции Д. И. Менделеева": {
+   "t": "Picnômetro construído por D. I. Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "По скольким атомам нашли менделевий?": {
+   "t": "Em quantos átomos encontraram o Mendeleev?",
+   "iz": "izobreteniya-02-08"
+  },
+  "По соседям клетки он рассчитывал вес и свойства ненайденного элемента": {
+   "t": "Ele calculou o peso e as propriedades do elemento não encontrado pelos vizinhos da célula",
+   "iz": "izobreteniya-02-08"
+  },
+  "Пожелтевший титульный лист книги \"Основы химии\" Менделеева со штампами": {
+   "t": "A folha de título amarelada do livro \"Os Fundamentos da Química\" de Mendeleev com selos",
+   "iz": "izobreteniya-02-08"
+  },
+  "Получила его в Беркли группа Гленна Сиборга.": {
+   "t": "Recebido em Berkeley pelo grupo de Glenn Seaborg.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев.": {
+   "t": "O retrato \"Dmitri Ivanovich Mendeleiev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев. Профессор\", гравюра": {
+   "t": "O retrato \"Dmitri Ivanovich Mendeleiev. Professor\", gravura",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет \"Дмитрий Иванович Менделеев. Профессор\", гравюра, конец XIX - начало XX века. Хранит Государственный исторический музей.": {
+   "t": "O retrato \"Dmitri Ivanovich Mendeleiev. Professor\", gravura, final do século XIX — início do século XX. É mantido pelo Museu Histórico Estadual.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Портрет Д. И. Менделеева, гравюра, конец XIX - начало XX века": {
+   "t": "Retrato de D. I. Mendeleev, gravura, final do século XIX — início do século XX",
+   "iz": "izobreteniya-02-08"
+  },
+  "Похожие по свойствам элементы оказываются в одном столбце": {
+   "t": "Elementos semelhantes em propriedades aparecem na mesma coluna",
+   "iz": "izobreteniya-02-08"
+  },
+  "Профессор\", гравюра": {
+   "t": "Professor\", gravura",
+   "iz": "izobreteniya-02-08"
+  },
+  "Профессор\", гравюра, конец XIX - начало XX века.": {
+   "t": "Professor\", gravura, final do século XIX — início do século XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Скандий": {
+   "t": "Escandinávia",
+   "iz": "izobreteniya-02-08"
+  },
+  "Скандий нашел швед Нильсон - он под бором": {
+   "t": "O sueco Nilsson encontrou o Scandia debaixo do pinheiro",
+   "iz": "izobreteniya-02-08"
+  },
+  "Солнечногорск, Боблово": {
+   "t": "Solnechnohrsk, em Boblowo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья \"Бериллий\" - khimiya.narod.ru": {
+   "t": "Artigo \"Berília\" — khimiya.narod.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о Менделееве и открытии закона - \"Наука и жизнь\"": {
+   "t": "O artigo sobre Mendeleev e a descoberta da lei — \"Ciência e vida\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о галлии и предсказаниях Менделеева - alhimik.ru": {
+   "t": "Artigo sobre galos e previsões de Mendeleev — alhimik.ru",
+   "iz": "izobreteniya-02-08"
+  },
+  "Статья о технеции - \"Коммерсантъ\"": {
+   "t": "Artigo sobre tecnecia — \"Kommersant\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Стеклянный пикнометр со шкалой и тремя трубками в бархатном ложе футляра": {
+   "t": "Picnômetro de vidro com escala e três tubos em uma caixa de veludo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Сто первый элемент": {
+   "t": "Cento e primeiro elemento",
+   "iz": "izobreteniya-02-08"
+  },
+  "Студент Петербургского университета": {
+   "t": "Estudante da Universidade de Petersburgo",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\"": {
+   "t": "Tabela \"Sistema natural de elementos de D. Mendeleev\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\" со свободными местами, 10 февраля 1871.": {
+   "t": "Tabela \"Sistema natural de elementos de D. Mendeleev\" com lugares livres, 10 de fevereiro de 1871.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Естественная система элементов Д. Менделеева\" со свободными местами, 10 февраля 1871. Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "Tabela \"Sistema natural de elementos de D. Mendeleev\" com lugares livres, 10 de fevereiro de 1871. É mantido no Museu-Arquivo de D. I. Mendeleev da SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", 1969": {
+   "t": "Tabela \"Sistema Periódico dos Elementos de D. I. Mendeleev\", 1969",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", 1969, Музей политической истории России - Госкаталог музейного фонда РФ": {
+   "t": "Tabela \"Sistema periódico de elementos de D. I. Mendeleiev\", 1969, Museu da história política da Rússia — O catálogo do fundo de museus da RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду": {
+   "t": "Tabela \"Sistema Periódico dos Elementos de D. I. Mendeleev\", publicada para o X Congresso de Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду, 1969.": {
+   "t": "Tabela \"Sistema Periódico dos Elementos de D. I. Mendeleev\", publicada para o X Congresso de Mendeleev, 1969.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица \"Периодическая система элементов Д. И. Менделеева\", изданная к X Менделеевскому съезду, 1969. Хранит Государственный музей политической истории России.": {
+   "t": "Tabela \"Sistema Periódico dos Elementos de D. I. Mendeleev\", publicada para o X Congresso de Mendeleev, 1969. É mantido pelo Museu Estadual de História Política da Rússia.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблица с пустыми клетками": {
+   "t": "Tabela com células vazias",
+   "iz": "izobreteniya-02-08"
+  },
+  "Таблицу Менделеев составил 17 февраля 1869 года.": {
+   "t": "Mendeleev compôs a tabela em 17 de fevereiro de 1869.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Так его и нашли": {
+   "t": "Foi assim que o encontraram",
+   "iz": "izobreteniya-02-08"
+  },
+  "Так его и нашли.": {
+   "t": "Foi assim que o encontraram.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Там, где ряд ломается, Менделеев оставлял пустую клетку": {
+   "t": "Onde a linha se quebra, Mendeleev deixava uma caixa vazia",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, лаборатория полупроводников ФИАН": {
+   "t": "Transistor de germânio, laboratório de semicondutores FIAN",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, сделанный в лаборатории полупроводников Физического института АН СССР, 1954.": {
+   "t": "Um transistor de germânio feito no laboratório de semicondutores do Instituto de Física da Academia das Ciências da URSS, 1954.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Транзистор из германия, сделанный в лаборатории полупроводников Физического института АН СССР, 1954. Хранит Государственный центральный музей современной истории России.": {
+   "t": "Um transistor de germânio feito no laboratório de semicondutores do Instituto de Física da Academia das Ciências da URSS, 1954. É guardado pelo Museu Central de História Moderna da Rússia.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Ты прошел зал таблицы Менделеева.": {
+   "t": "Passaste pela sala da tabela de Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Тысяча восемьсот шестьдесят девятый год: семнадцатого февраля Менделеев закончил таблицу элементов.": {
+   "t": "Mil oitocentos e sessenta e nove: Em 17 de fevereiro, Mendeleev terminou a tabela dos elementos.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Тысяча девятьсот пятьдесят пятый, холодная война - а американцы назвали сто первый элемент в честь русского Менделеева.": {
+   "t": "Mil novecentos e cinquenta e cinco, a Guerra Fria — e os americanos chamaram o cem primeiro elemento em homenagem ao russo Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Франция": {
+   "t": "- França",
+   "iz": "izobreteniya-02-08"
+  },
+  "Француз, открывший галлий, узнал о законе Менделеева из письма самого Менделеева": {
+   "t": "O francês que descobriu os galos soube da lei de Mendeleev por uma carta do próprio Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Француз, открывший галлий, узнал о законе из письма самого Менделеева.": {
+   "t": "O francês que descobriu os galos soube da lei através de uma carta do próprio Mendeleev.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Химик Русского химического общества": {
+   "t": "Químico da Sociedade Russa de Química",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный Эрмитаж.": {
+   "t": "É guardado pelo O Hermitage do Estado.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный исторический музей.": {
+   "t": "É mantido pelo Museu Histórico Estadual.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный музей политической истории России.": {
+   "t": "É mantido pelo Museu Estadual de História Política da Rússia.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Государственный центральный музей современной истории России.": {
+   "t": "É guardado pelo Museu Central de História Moderna da Rússia.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Музей-архив Д. И. Менделеева СПбГУ.": {
+   "t": "É mantido no Museu-Arquivo de D. I. Mendeleev da SPbSU.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранит Музей-заповедник Д. И. Менделеева и А. А. Блока.": {
+   "t": "O Museu-reserva de D. I. Mendeleiev e A.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный Эрмитаж. Госкаталог музейного фонда РФ": {
+   "t": "Em conservação: O Hermitage do Estado. Estado catálogo do fundo de museus da RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный исторический музей. Госкаталог музейного фонда РФ": {
+   "t": "Mantido pelo Museu Histórico Estadual. Estado catálogo do fundo de museus da RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный музей политической истории России.": {
+   "t": "É armazenado no Museu Estadual de História Política da Rússia.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный музей политической истории России. Госкаталог музейного фонда РФ": {
+   "t": "É armazenado no Museu Estadual de História Política da Rússia. Estado catálogo do fundo de museus da RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Государственный центральный музей современной истории России. Госкаталог музейного фонда РФ": {
+   "t": "É armazenado no Museu Central de História Moderna da Rússia. Estado catálogo do fundo de museus da RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета.": {
+   "t": "É armazenado no Museu-Arquivo de D. I. Mendeleev da Universidade Estadual de São Petersburgo.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета. Госкаталог музейного фонда РФ": {
+   "t": "É armazenado no Museu-Arquivo de D. I. Mendeleev da Universidade Estadual de São Petersburgo. Estado catálogo do fundo de museus da RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Хранится: Музей-заповедник Д. И. Менделеева и А. А. Блока. Госкаталог музейного фонда РФ": {
+   "t": "Conservado: Museu-reserva de D. I. Mendeleev e A. Estado catálogo do fundo de museus da RF",
+   "iz": "izobreteniya-02-08"
+  },
+  "Цветная таблица элементов: клетки с символами и весами, справа портрет Менделеева": {
+   "t": "Tabela colorida dos elementos: células com símbolos e pesos, à direita o retrato de Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через 15 лет германий взвесили - 72,32": {
+   "t": "Depois de 15 anos, os alemães pesaram 72,32",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через 15 лет германий взвесили - 72,32.": {
+   "t": "Depois de 15 anos, os alemães pesaram 72,32.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Через пятнадцать лет германий взвесили - семьдесят две целых тридцать две сотых.": {
+   "t": "Quinze anos depois, os alemães foram pesados — setenta e dois, um total de trinta e dois centésimos.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что открыли": {
+   "t": "O que descobriram",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что сделано: Менделеев первым в мире по закону предсказал элементы, которых никто не видел, - и их нашли ровно такими.": {
+   "t": "O que foi feito: Mendeleev foi o primeiro do mundo a prever de forma legítima elementos que ninguém tinha visto — e encontrá-los exatamente como estavam.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Что сделать сейчас: выбери найденный элемент и нажми на клетку, которую Менделеев для него оставил.": {
+   "t": "O que fazemos agora é selecionar o elemento encontrado e clicar na caixa que Mendeleev deixou para ele.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор": {
+   "t": "O sueco Nilsson discutiu com Mendeleev sobre a berília e ele mesmo encontrou o Ecabor previsto por ele",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швед Нильсон спорил с Менделеевым о бериллии - и сам же нашел предсказанный им экабор, скандий.": {
+   "t": "O sueco Nilsson discutiu com Mendeleev sobre a berília — e ele mesmo encontrou o ecábor, escândio, predito por ele.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Швеция": {
+   "t": "Suécia",
+   "iz": "izobreteniya-02-08"
+  },
+  "Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой": {
+   "t": "O Ekamarganês foi \"descoberto\" no Japão e na Alemanha, deram-lhe nomes — e acabou por ser um erro",
+   "iz": "izobreteniya-02-08"
+  },
+  "Экамарганец \"открывали\" в Японии и Германии, давали имена - и все оказалось ошибкой.": {
+   "t": "O ecamarganês foi \"descoberto\" no Japão e na Alemanha, deram-lhe nomes — e tudo se revelou um erro.",
+   "iz": "izobreteniya-02-08"
+  },
+  "Элементы стоят по росту атомного веса": {
+   "t": "Os elementos estão de acordo com o crescimento do seu peso atómico",
+   "iz": "izobreteniya-02-08"
+  },
+  "автор не указан; лаборатория полупроводников ФИАН": {
+   "t": "Autor não indicado; Laboratório de Semicondutores da FIAN",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес германия по опыту": {
+   "t": "Peso do germânio por experiência",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес экасилиция по Менделееву": {
+   "t": "peso da exasilência de Mendeleev",
+   "iz": "izobreteniya-02-08"
+  },
+  "вес экасилиция по Менделееву; германий взвесили - 72,32": {
+   "t": "O peso de Mendeleiev é escacilício; germânio pesado — 72,32",
+   "iz": "izobreteniya-02-08"
+  },
+  "весами": {
+   "t": "com pesos",
+   "iz": "izobreteniya-02-08"
+  },
+  "единицы атомного веса": {
+   "t": "unidades de peso atômico",
+   "iz": "izobreteniya-02-08"
+  },
+  "кон.": {
+   "t": "Um cavalo.",
+   "iz": "izobreteniya-02-08"
+  },
+  "кон. XIX - нач. XX в.": {
+   "t": "Um cavalo. XIX — início. Século XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "конец XIX - начало XX вв.": {
+   "t": "final do século XIX — início do século XX.",
+   "iz": "izobreteniya-02-08"
+  },
+  "марсий": {
+   "t": "Marcílio",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден галлий - экаалюминий Менделеева": {
+   "t": "Encontrado gallium — ecaalumínio de Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден германий - экасилиций Менделеева": {
+   "t": "Encontrado germânio — Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "найден скандий - экабор Менделеева": {
+   "t": "Encontraram um escândalo — o Ecabor de Mendeleiev",
+   "iz": "izobreteniya-02-08"
+  },
+  "не установлена; в Госкаталоге предмет датирован концом XIX - началом XX века": {
+   "t": "não está estabelecida; no Catálogo do Estado, o objeto é datado do final do século XIX — início do século XX",
+   "iz": "izobreteniya-02-08"
+  },
+  "нептуний": {
+   "t": "não-ptúnio",
+   "iz": "izobreteniya-02-08"
+  },
+  "по 17": {
+   "t": "Por 17",
+   "iz": "izobreteniya-02-08"
+  },
+  "по миллиону": {
+   "t": "por milhão",
+   "iz": "izobreteniya-02-08"
+  },
+  "по тысяче": {
+   "t": "Por mil",
+   "iz": "izobreteniya-02-08"
+  },
+  "спектроскопом": {
+   "t": "com um espectroscópio",
+   "iz": "izobreteniya-02-08"
+  },
+  "таблица составлена": {
+   "t": "A tabela está completa",
+   "iz": "izobreteniya-02-08"
+  },
+  "телескопом": {
+   "t": "com um telescópio",
+   "iz": "izobreteniya-02-08"
+  },
+  "уралий": {
+   "t": "O urâlio",
+   "iz": "izobreteniya-02-08"
+  },
+  "химический факультет МГУ": {
+   "t": "Faculdade de Química da MSU",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Галлий: история открытия\"": {
+   "t": "Faculdade de Química da Universidade Estadual de Moscou, \"Gallium: história da descoberta\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Германий: история открытия\"": {
+   "t": "Faculdade de Medicina da Universidade Estadual de Moscou, \"Alemanha: história da descoberta\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Менделевий: история открытия\"": {
+   "t": "Faculdade de Medicina da Universidade Estadual de Moscou, \"Mendelevius: a história da descoberta\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "химфак МГУ, \"Скандий: история открытия\"": {
+   "t": "Faculdade de Medicina da Universidade Estadual de Moscou, \"Escandinávia: história da descoberta\"",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный Эрмитаж · Госкаталог": {
+   "t": "citação para fins científicos e de ensino (artigo 1274 do C.A. da RF) · O Hermitage do Estado · Catálogo do Estado",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный исторический музей · Госкаталог": {
+   "t": "citação para fins científicos e de ensino (artigo 1274 do C.G. da RF) · Museu Histórico Estadual · Catálogo do Estado",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный музей политической истории России · Госкаталог": {
+   "t": "citação para fins científicos e de ensino (artigo 1274 do C.A. da RF) · Museu Estadual de História Política da Rússia · Catálogo do Estado",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный центральный музей современной истории России · Госкаталог": {
+   "t": "citação para fins científicos e de ensino (artigo 1274 do CGI da RF) · Museu Central Estadual de História Moderna da Rússia",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей-архив Д. И. Менделеева Санкт-Петербургского государственного университета · Госкаталог": {
+   "t": "citação em fins científicos e de ensino (art. 1274 do CGI da RF) · Museu-arquivo D. I. Mendeleiev da Universidade Estadual de São Petersburgo ·",
+   "iz": "izobreteniya-02-08"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей-заповедник Д. И. Менделеева и А. А. Блока · Госкаталог": {
+   "t": "citação para fins científicos e de ensino (art. 1274 do CGI da RF) · Museu-reserva de D. I. Mendeleiev e A",
+   "iz": "izobreteniya-02-08"
+  },
+  "элементов в таблице сегодня": {
+   "t": "elementos na tabela hoje",
+   "iz": "izobreteniya-02-08"
+  },
+  "🎮 Пустые клетки - найденные элементы": {
+   "t": "Células vazias — elementos encontrados",
+   "iz": "izobreteniya-02-08"
+  }
+ }
+}

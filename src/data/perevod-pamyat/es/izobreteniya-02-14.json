@@ -1,0 +1,881 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Аэропоезд из 1933-го\"": {
+   "t": "\"El tren aéreo de 1933\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Аэропоезд из 1933-го\" - \"За рулем\"": {
+   "t": "\"El tren aéreo de 1933\" — \"Al volante\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Гирокар - дитя костромского губернатора Шиловского\"": {
+   "t": "\"Hirocar es el hijo del gobernador de Kostroma, Shilovsky\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Гирокар - дитя костромского губернатора Шиловского\" - \"Колеса.ру\", 18.06.2015": {
+   "t": "\"Girocar es el hijo del gobernador de Kostroma, Shilovsky\" — \"Colosas.ru\", 18.06.2015",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"За рулем\"": {
+   "t": "En el volante",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Инструкция по борьбе с плохими дорогами: кто придумал монорельс\" - \"Сноб\"": {
+   "t": "\"Instrucciones para luchar contra los malos caminos: quién inventó el monorrillo\" — \"Snob\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Колеса.ру\", 18.06.2015": {
+   "t": "\"Las ruedas.ru\", 18.06.2015",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Монорельс в России\"": {
+   "t": "\"El monocarril en Rusia\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Москва.": {
+   "t": "\"Estoy en Moscú.",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Москва. Прогулка\"": {
+   "t": "\"Estoy en Moscú. Un paseo\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Первая подвесная железная дорога\" - PetersburgLike": {
+   "t": "\"El primer ferrocarril colgante\" — PetersburgLike",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эльмановская дорожка на столбах\"": {
+   "t": "\"El camino de Elman en las columnas\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эльмановская дорожка на столбах\" - \"Москва.": {
+   "t": "\"El camino de Elman en los pilares\" — \"Moscú.",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эльмановская дорожка на столбах\" - \"Москва. Прогулка\"": {
+   "t": "\"El camino de Elman en los pilares\" — \"Moscú. Un paseo\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эпоха акробатов: однорельсовые железные дороги\" - \"Техинсайдер\"": {
+   "t": "\"La era de los acrobatas: las vías férreas de un solo carril\" — \"Tehinsider\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "120 км/ч": {
+   "t": "120 kilómetros por hora",
+   "iz": "izobreteniya-02-14"
+  },
+  "14 февраля - день музея; дорогу на столбах Эльманов построил около 1820 года.": {
+   "t": "El 14 de febrero es el día del museo; El camino en los pilares fue construido por Elmanov alrededor de 1820.",
+   "iz": "izobreteniya-02-14"
+  },
+  "14 февраля - день музея; точная дата постройки дороги Эльманова неизвестна, ее относят к 1820 году.": {
+   "t": "El 14 de febrero es el día del museo; la fecha exacta después de la Troika de Elmanov no se conoce, pero se cree que fue en 1820.",
+   "iz": "izobreteniya-02-14"
+  },
+  "14 февраля · Первый в мире монорельс": {
+   "t": "14 de febrero · El primer monorreles del mundo",
+   "iz": "izobreteniya-02-14"
+  },
+  "1820 · Мячково под Москвой": {
+   "t": "1820 · Myachkovo cerca de Moscú",
+   "iz": "izobreteniya-02-14"
+  },
+  "2,75 тонны": {
+   "t": "2,75 toneladas por año",
+   "iz": "izobreteniya-02-14"
+  },
+  "27 тонн": {
+   "t": "27 toneladas",
+   "iz": "izobreteniya-02-14"
+  },
+  "275 килограммов": {
+   "t": "275 kilogramos de peso",
+   "iz": "izobreteniya-02-14"
+  },
+  "420 км/ч": {
+   "t": "420 kilómetros por hora",
+   "iz": "izobreteniya-02-14"
+  },
+  "5 лет": {
+   "t": "5 años",
+   "iz": "izobreteniya-02-14"
+  },
+  "51 км": {
+   "t": "51 kilómetros",
+   "iz": "izobreteniya-02-14"
+  },
+  "511 км": {
+   "t": "511 kilómetros",
+   "iz": "izobreteniya-02-14"
+  },
+  "5110 км": {
+   "t": "5110 kilómetros",
+   "iz": "izobreteniya-02-14"
+  },
+  "А в тысяча девятьсот одиннадцатом году в Томске Вайнберг возил вагончик на магнитах и мечтал о тысяче километров в час в трубе.": {
+   "t": "Y en el año mil novecientos once, en Tomsk, Weinberg conducía un vagón con imanes y soñaba con mil kilómetros por hora en tubos.",
+   "iz": "izobreteniya-02-14"
+  },
+  "А в тысяча девятьсот пятьдесят четвертом на Камчатке задумали самый длинный монорельс в мире - пятьсот одиннадцать километров.": {
+   "t": "Y en el año mil novecientos cincuenta y cuatro, en Kamchatka se ideó el monorriel más largo del mundo: cincocientos once kilómetros.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Акварельный рисунок: над набережной на тонких опорах летит длинный обтекаемый вагон, внизу автомобили и прохожие, в небе дирижабль": {
+   "t": "Dibujo en acuarela: un largo vagón sobre el muelle vuela sobre soportes finos, abajo hay automóviles y transeúntes, en el cielo un dirigible",
+   "iz": "izobreteniya-02-14"
+  },
+  "Англичанин взял патент на такую дорогу только через год.": {
+   "t": "El inglés no obtuvo la patente de este camino hasta un año después.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд Вальднера": {
+   "t": "El tren aéreo de Waldner",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд Вальднера придумал музыкант-самоучка, его модель неслась в парке Горького со скоростью сто двадцать километров в час.": {
+   "t": "El tren aéreo de Waldner fue inventado por un músico autodidacta, su modelo se deslizó en el parque Gorky a una velocidad de ciento veinte kilómetros por hora.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд Вальднера придумал музыкант-самоучка, его модель неслась в парке Горького со скоростью сто двадцать километров в час. Циолковский придумал поезд без колес на семьсот двадцать километров в час и первым в мире предложил ему \"юбку\". В тысяча девятьсот тридцать четвертом году в нижегородской тайге пустили монорельс на пятьдесят километров, и он пятнадцать лет возил лес. А в тысяча девятьсот пятьдесят четвертом на Камчатке задумали самый длинный монорельс в мире - пятьсот одиннадцать километров.": {
+   "t": "El tren aéreo de Waldner fue inventado por un músico autodidacta, su modelo se deslizó en el parque Gorky a una velocidad de ciento veinte kilómetros por hora. Tsiolkovsky inventó un tren sin ruedas a sietecientos veinte kilómetros por hora y fue el primero en ofrecerle una \"falda\". En el año mil novecientos treinta y cuatro, en la taiga de Nizhny Novgorod se inauguró un monorriel de cincuenta kilómetros, que condujo el bosque durante quince años. Y en el año mil novecientos cincuenta y cuatro, en Kamchatka se ideó el monorriel más largo del mundo: cincocientos once kilómetros.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд придумал музыкант-самоучка, его модель неслась в парке Горького 120 км/ч": {
+   "t": "El tren aéreo fue inventado por un músico autodidacta, su modelo se deslizó en el parque Gorky a 120 km/h",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд придумал музыкант-самоучка, его модель неслась в парке Горького 120 км/ч.": {
+   "t": "El tren aéreo fue inventado por un músico autodidacta, su modelo se deslizó en el parque Gorky a 120 km/h.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд, тайга и Камчатка": {
+   "t": "El tren aéreo, la taiga y Kamchatka",
+   "iz": "izobreteniya-02-14"
+  },
+  "Баландин Еварест Александрович": {
+   "t": "Balandín Evarest Alexandróvich",
+   "iz": "izobreteniya-02-14"
+  },
+  "Бреннан, строивший гиропоезд в Англии, прокатился у Шиловского и признал: сам не додумался": {
+   "t": "Brennan, que construyó un tren giratorio en Inglaterra, pasó por Shilovsky y admitió que no lo había pensado",
+   "iz": "izobreteniya-02-14"
+  },
+  "Бреннан, строивший гиропоезд в Англии, прокатился у Шиловского и признал: сам не додумался.": {
+   "t": "Brennan, que construía un tren giratorio en Inglaterra, pasó por Shilovsky y admitió: él no lo había pensado.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\", 1905": {
+   "t": "El folleto \"Ferrocarril eléctrico de un solo carril suspendido de alta velocidad\", 1905",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\".": {
+   "t": "El folleto \"El ferrocarril eléctrico de un solo carril suspendido de alta velocidad\".",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II": {
+   "t": "El folleto \"El ferrocarril eléctrico de un solo carril suspendido de alta velocidad\". La segunda parte",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "El folleto \"El ferrocarril eléctrico de un solo carril suspendido de alta velocidad\". Parte II, 1905, Museo Estatal de Historia de San Petersburgo — El catálogo estatal del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II, 1905. Хранит Государственный музей истории Санкт-Петербурга.": {
+   "t": "El folleto \"El ferrocarril eléctrico de un solo carril suspendido de alta velocidad\". La segunda parte, 1905. Se encuentra en el Museo Estatal de Historia de San Petersburgo.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III": {
+   "t": "El folleto \"El ferrocarril eléctrico de un solo carril suspendido de alta velocidad\". La tercera parte",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "El folleto \"El ferrocarril eléctrico de un solo carril suspendido de alta velocidad\". Parte III, 1905, Museo Estatal de Historia de San Petersburgo — El catálogo estatal del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III, 1905. Хранит Государственный музей истории Санкт-Петербурга.": {
+   "t": "El folleto \"El ferrocarril eléctrico de un solo carril suspendido de alta velocidad\". La tercera parte, 1905. Se encuentra en el Museo Estatal de Historia de San Petersburgo.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\"": {
+   "t": "El folleto \"El tren aéreo del sistema Waldner\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\", 1933, Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "El folleto \"El tren aéreo del sistema de Waldner\", 1933, Museo central estatal de historia moderna de Rusia — el catálogo del fondo del museo de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\", 1933.": {
+   "t": "El folleto \"El tren aéreo del sistema Waldner\", 1933.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\", 1933. Хранит Государственный центральный музей современной истории России.": {
+   "t": "El folleto \"El tren aéreo del sistema Waldner\", 1933. Es conservado por el Museo central estatal de historia moderna de Rusia.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1835 году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать": {
+   "t": "En 1835 se calculó que en el camino de Elmanov un caballo tiraba por dieciséis",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1835 году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать.": {
+   "t": "En 1835, se calculó: en el camino de Elmanov, un caballo tira por dieciséis.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1900 году вагон Романова при торможении возвращал ток обратно в сеть": {
+   "t": "En 1900, el vagón de Romanov al frenar devolvía la corriente a la red",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1904 году Романов обещал поезд Петербург - Москва на 200 км/ч, и министерство одобрило": {
+   "t": "En 1904, Romanov prometió el tren Petersburgo — Moscú a 200 km / h, y el ministerio aprobó",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1905 году Романов предложил монорельс Аляска - Сибирь с тоннелем под Беринговым проливом": {
+   "t": "En 1905, Romanov propuso el monorel de Alaska a Siberia con un túnel bajo el estrecho de Bering",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1911 году в Томске Вайнберг возил вагончик на магнитах и мечтал о 1000 км/ч в трубе": {
+   "t": "En 1911, en Tomsk, Weinberg conducía un vagón con imanes y soñaba con 1000 km/h en una tubería",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1914 году в Лондоне двухколесная машина Шиловского в 2,75 тонны стояла и не падала": {
+   "t": "En 1914, en Londres, la máquina de dos ruedas de Shilovsky de 2,75 toneladas estaba parada y no se cayó",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1914 году в Лондоне двухколесная машина Шиловского в 2,75 тонны стояла и не падала.": {
+   "t": "En 1914, en Londres, la máquina de dos ruedas de Shilovsky de 2,75 toneladas estaba parada y no se cayó.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1921 году за четыре месяца под Петроградом проложили 12 км пути для гиропоезда": {
+   "t": "En 1921 en cuatro meses cerca de Petrogrado se construyeron 12 kilómetros de vías para el giro",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1934 году в нижегородской тайге пустили монорельс на 50 км, и он возил лес 15 лет": {
+   "t": "En 1934, en la taiga de Nizhny Novgorod, se inició un monorriel de 50 km y condujo el bosque durante 15 años",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1934 году в нижегородской тайге пустили монорельс на 50 км, и он возил лес 15 лет.": {
+   "t": "En 1934, en la taiga de Nizhny Novgorod, se inició un monorel de 50 km y condujo el bosque durante 15 años.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1954 году на Камчатке задумали самый длинный монорельс в мире - 511 км": {
+   "t": "En 1954 en Kamchatka se ideó el monorelco más largo del mundo: 511 km",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1954 году на Камчатке задумали самый длинный монорельс в мире - 511 км.": {
+   "t": "En 1954, en Kamchatka se ideó el monorelco más largo del mundo, de 511 km.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча восемьсот тридцать пятом году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать.": {
+   "t": "En el año mil ochocientos treinta y cinco se calculó que en el camino de Elmanov un caballo tira por dieciséis.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятисотом году вагон Романова при торможении возвращал ток обратно в сеть.": {
+   "t": "En el año mil novecientos, el vagón de Romanov al frenar devolvía la corriente a la red.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятисотом году вагон Романова при торможении возвращал ток обратно в сеть. В тысяча девятьсот четвертом Романов обещал поезд Петербург - Москва на двести километров в час, и министерство одобрило. В тысяча девятьсот пятом Романов предложил монорельс Аляска - Сибирь с тоннелем под Беринговым проливом. А в тысяча девятьсот одиннадцатом году в Томске Вайнберг возил вагончик на магнитах и мечтал о тысяче километров в час в трубе.": {
+   "t": "En el año mil novecientos, el vagón de Romanov al frenar devolvía la corriente a la red. En mil novecientos cuatro, Romanov prometió un tren de Petersburgo a Moscú a doscientos kilómetros por hora, y el ministerio lo aprobó. En el año mil novecientos cinco, Romanov propuso un monorriel de Alaska a Siberia con un túnel bajo el estrecho de Bering. Y en el año mil novecientos once, en Tomsk, Weinberg conducía un vagón con imanes y soñaba con mil kilómetros por hora en tubos.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятьсот двадцать первом году за четыре месяца под Петроградом проложили двенадцать километров пути для гиропоезда.": {
+   "t": "En el año mil novecientos veintiuno, en cuatro meses se construyeron doce kilómetros de caminos para giros.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятьсот пятом Романов предложил монорельс Аляска - Сибирь с тоннелем под Беринговым проливом.": {
+   "t": "En el año mil novecientos cinco, Romanov propuso un monorriel de Alaska a Siberia con un túnel bajo el estrecho de Bering.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятьсот тридцать четвертом году в нижегородской тайге пустили монорельс на пятьдесят километров, и он пятнадцать лет возил лес.": {
+   "t": "En el año mil novecientos treinta y cuatro, en la taiga de Nizhny Novgorod se inauguró un monorriel de cincuenta kilómetros, que condujo el bosque durante quince años.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятьсот четвертом Романов обещал поезд Петербург - Москва на двести километров в час, и министерство одобрило.": {
+   "t": "En mil novecientos cuatro, Romanov prometió un tren de Petersburgo a Moscú a doscientos kilómetros por hora, y el ministerio lo aprobó.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров": {
+   "t": "V. Izmerov también",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров, \"Монорельс в России\", часть 1": {
+   "t": "V. Izmerov, \"El monorelso en Rusia\", parte 1",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров, \"Монорельс в России\", часть 2": {
+   "t": "V. Izmerov, \"El monorelso en Rusia\", parte 2",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров, \"Монорельс в России\", часть 3": {
+   "t": "V. Izmerov, \"Los monorreles en Rusia\", la parte 3",
+   "iz": "izobreteniya-02-14"
+  },
+  "Вальднер разгонял вагон винтом": {
+   "t": "Waldner aceleró el vagón con un tornillo",
+   "iz": "izobreteniya-02-14"
+  },
+  "Вдоль дороги ставят ряд столбов": {
+   "t": "Una serie de columnas a lo largo del camino",
+   "iz": "izobreteniya-02-14"
+  },
+  "Гирокар Шиловского": {
+   "t": "Girócar de Shilovski",
+   "iz": "izobreteniya-02-14"
+  },
+  "Гиропоезд Шиловского рассчитывал Жуковский - сам отец русской авиации": {
+   "t": "El giro de Shilovsky fue planeado por Zhukovsky, el padre de la aviación rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Гиропоезд Шиловского рассчитывал Жуковский - сам отец русской авиации.": {
+   "t": "El giro de Shilovski fue planeado por Zhukovsky, el mismo padre de la aviación rusa.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Главный инженер монорельса": {
+   "t": "Ingeniero jefe del monorelco",
+   "iz": "izobreteniya-02-14"
+  },
+  "Голос ведет по залу первого монорельса: от дороги Эльманова на столбах через поезда Романова и гирокар Шиловского к лесному монорельсу в тайге.": {
+   "t": "La voz conduce por la sala del primer monorelco: desde el camino de Elmanov en las columnas a través de los trenes de Romanov y el girokar de Shilovsky hasta el monorelco forestal en la taiga.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Голос ведет по залу первого монорельса: от дороги Эльманова на столбах через поезда Романова и гирокар Шиловского к лесному монорельсу в тайге. Четыре остановки.": {
+   "t": "La voz conduce por la sala del primer monorelco: desde el camino de Elmanov en las columnas a través de los trenes de Romanov y el girokar de Shilovsky hasta el monorelco forestal en la taiga. Hay cuatro paradas.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\".": {
+   "t": "El catálogo estatal del fondo de museos de la Federación Rusa, el folleto \"Ferrocarril eléctrico suspendido de un solo carril de alta velocidad\".",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II": {
+   "t": "El catálogo estatal del fondo de museos de la Federación Rusa, el folleto \"Ferrocarril eléctrico suspendido de un solo carril de alta velocidad\". La segunda parte",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III": {
+   "t": "El catálogo estatal del fondo de museos de la Federación Rusa, el folleto \"Ferrocarril eléctrico suspendido de un solo carril de alta velocidad\". La tercera parte",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Буклет \"Аэропоезд системы Вальднера\"": {
+   "t": "El catálogo estatal del fondo de museos de la Federación Rusa, el folleto \"Aeropuerto del sistema Waldner\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Книга К. Э. Циолковского \"Космические ракетные поезда\"": {
+   "t": "El catálogo estatal del fondo de museos de la Federación Rusa, el libro de K. E",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Лабас А. А., \"Аэропоезд С. С. Вальднера\"": {
+   "t": "Estatalólogo del fondo de museos de la Federación Rusa, Labas A. A., \"El aeropuerto de S",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Модель действующая \"Аэропоезд Вальднера\"": {
+   "t": "El catálogo estatal del fondo de museos de la Federación Rusa, el modelo actual \"Aeropuerto Waldner\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\"": {
+   "t": "El catálogo estatal del fondo de museos de la Federación Rusa, Fotocopia de \"Stahanovci suspendidos por el ferrocarril unireloso de Churilovo\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Групповой снимок: около тридцати рабочих в кепках и ватниках сидят и стоят у бревенчатой стены": {
+   "t": "Imagen de grupo: cerca de treinta trabajadores con gorras y sombreros sentados y parados junto a una pared de madera",
+   "iz": "izobreteniya-02-14"
+  },
+  "Двухколесная машина Шиловского весом две и три четверти тонны стоит и не падает.": {
+   "t": "La máquina de dos ruedas de Shilovsky, que pesa dos y tres cuartos de tonelada, está de pie y no se cae.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Для викторины нужен JavaScript. Ответы: шестнадцать; 2,75 тонны; 15 лет; 120 км/ч; 511 км.": {
+   "t": "El cuestionario requiere JavaScript. Las respuestas: dieciséis; 2,75 toneladas; 15 años; 120 km/h; 511 km.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Ивана Эльманова в Мячкове под Москвой, 1820 год, - первый в мире монорельс: повозка катилась по одному брусу на столбах.": {
+   "t": "El camino de Ivan Elmanov en Myachkov, cerca de Moscú, 1820, es el primer monorelso del mundo: el carruaje rodó por un solo poste sobre los pilares.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Ивана Эльманова в Мячкове под Москвой, 1820 год, - первый в мире монорельс: повозка катилась по одному брусу на столбах. Англичанин взял патент на такую дорогу только через год.": {
+   "t": "El camino de Ivan Elmanov en Myachkov, cerca de Moscú, 1820, es el primer monorelso del mundo: el carruaje rodó por un solo poste sobre los pilares. El inglés no obtuvo la patente de este camino hasta un año después.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Эльманова": {
+   "t": "El camino de Elmanov",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Эльманова на столбах": {
+   "t": "El camino de Elmanov en las columnas",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дороги": {
+   "t": "Los caminos",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дороги на одном рельсе": {
+   "t": "Los caminos en un solo carril",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорогу до Москвы, на которую купцы дали денег, он так и не довел.": {
+   "t": "El camino a Moscú, por el que los comerciantes le dieron dinero, nunca lo terminó.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Еще 5 - про поезда на одном рельсе": {
+   "t": "Otros cinco son de trenes en el mismo carril",
+   "iz": "izobreteniya-02-14"
+  },
+  "Желтая бумажная обложка книги Циолковского \"Космические ракетные поезда\", Калуга": {
+   "t": "La cubierta de papel amarillo del libro de Tsiolkovsky \"Los trenes de cohetes espaciales\", Kaluga",
+   "iz": "izobreteniya-02-14"
+  },
+  "За сколько лошадей тянет одна на дороге Эльманова?": {
+   "t": "¿Cuántos caballos trae una en el camino de Elmanova?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Здравствуйте. Мы в зале первого в мире монорельса. Мячково под Москвой, около тысяча восемьсот двадцатого года. Мастер Иван Эльманов пустил повозку по одному брусу на столбах, а англичанин взял патент на такую дорогу только через год. Повозка Эльманова - три яруса и двадцать один метр длины, и все на одном брусе. На модели Эльманова повозку с десятью пудами гирь катали одним пальцем. В тысяча восемьсот тридцать пятом году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать.": {
+   "t": "¿Cómo está? Estamos en el primer monocarril del mundo. Ballkovo, cerca de Moscú, alrededor del año mil ochocientos veinte. El maestro Ivan Elmanov puso en marcha un carruaje con una barra sobre los pilares, y el inglés obtuvo la patente de tal camino solo un año después. El carro de Elmanov tiene tres pisos y veintiún metros de largo, todo en un solo poste. En el modelo de Elmanov, un carruaje con diez pudos se rodeaba con un dedo. En el año mil ochocientos treinta y cinco se calculó que en el camino de Elmanov un caballo tira por dieciséis.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Как повозка встала на один брус": {
+   "t": "Como el carro se puso de pie",
+   "iz": "izobreteniya-02-14"
+  },
+  "Какой длины монорельс задумали на Камчатке в 1954 году?": {
+   "t": "¿Cuál fue la longitud del monorel de Kamchatka en 1954?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Картина · Аэропоезд": {
+   "t": "Cuadro · El tren aéreo",
+   "iz": "izobreteniya-02-14"
+  },
+  "Картина А. А. Лабаса \"Аэропоезд С. С. Вальднера\", 1934": {
+   "t": "Pintura de A. A. Labas \"El aeropuerto de S. S. Waldner\", 1934",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\"": {
+   "t": "El libro de K. E. Tsiolkovsky \"Los trenes de cohetes espaciales\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\", 1929, Музей К. Э. Циолковского - Госкаталог музейного фонда РФ": {
+   "t": "El libro de K. E. Tsiolkovskogo \"Los trenes de cohetes espaciales\", 1929, el Museo de K",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\", 1929.": {
+   "t": "El libro de K. E. Tsiolkovskiy \"Los trenes de cohetes espaciales\", 1929.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\", 1929. Хранит Музей К. Э. Циолковского.": {
+   "t": "El libro de K. E. Tsiolkovskiy \"Los trenes de cohetes espaciales\", 1929. Se encuentra en el Museo de K. E. Tsiolkovsky.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Колеса катятся по брусу, и лошадь тянет груз почти без трения": {
+   "t": "Las ruedas se deslizan sobre la barra, y el caballo empuja la carga casi sin fricción",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\"": {
+   "t": "Labas A. A., \"El tren aéreo de S. S. Waldner\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934": {
+   "t": "Labas A. A., \"El aeropuerto de S. S. Waldner\", 1934",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934, Государственная Третьяковская галерея - Госкаталог музейного фонда РФ": {
+   "t": "Labas A. A., \"El aeropuerto de S. S. Valdner\", 1934, La Galería Estatal Tretiakov — El catálogo del fondo del museo de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934.": {
+   "t": "Labas A. A., \"El aeropuerto de S. S. Waldner\", 1934.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934. Хранит Государственная Третьяковская галерея.": {
+   "t": "Labas A. A., \"El aeropuerto de S. S. Waldner\", 1934. Se encuentra en La Galería Estatal Tretiakov.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас Александр Аркадьевич": {
+   "t": "Labas Alexander Arkadyevich es uno de los",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лондон": {
+   "t": "Londres es su capital",
+   "iz": "izobreteniya-02-14"
+  },
+  "МБУК \"ТМО\"": {
+   "t": "El MBUK \"TMO\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Иван Эльманов построил в Мячкове под Москвой дорогу на столбах: повозка катилась по одному брусу.": {
+   "t": "El maestro Ivan Elmanov construyó en Myachkov, cerca de Moscú, un camino sobre pilares: el carruaje rodó por una barra.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Иван Эльманов построил в Мячкове под Москвой дорогу на столбах: повозка катилась по одному брусу. Через сто лет в России строили гиропоезд Шиловского, аэропоезд Вальднера и лесные монорельсы в тайге.": {
+   "t": "El maestro Ivan Elmanov construyó en Myachkov, cerca de Moscú, un camino sobre pilares: el carruaje rodó por una barra. Cien años más tarde, en Rusia se construyeron el giro de Shilovsky, el aeropuerto de Waldner y los monorreles forestales en la taiga.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Иван Эльманов пустил повозку по одному брусу на столбах, а англичанин взял патент на такую дорогу только через год.": {
+   "t": "El maestro Ivan Elmanov puso en marcha un carruaje con una barra sobre los pilares, y el inglés obtuvo la patente de tal camino solo un año después.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Эльманов пустил повозку по одному брусу на столбах; век спустя в России строили гиропоезд Шиловского, аэропоезд Вальднера и лесные монорельсы.": {
+   "t": "El maestro Elmanov lanzó el carruaje por un solo poste en los pilares; un siglo más tarde, en Rusia se construyeron el giropuerto de Shilovsky, el aeropuerto de Waldner y los monorreles forestales.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Машинист гиропоезда": {
+   "t": "Maquinista de un tren giratorio",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель аэропоезда темно-зеленого цвета: два обтекаемых корпуса с окнами, перемычка-крыло между ними и воздушный винт впереди": {
+   "t": "Modelo de aeropuerto de color verde oscuro: dos cuerpos con ventanas que fluyen, un cruce-ala entre ellos y un tornillo aéreo en la parte delantera",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\"": {
+   "t": "El modelo en funcionamiento del \"Aeropuerto Waldner\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934": {
+   "t": "Modelo en funcionamiento del \"Aeropuerto Waldner\", 1934",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934, Центральный музей железнодорожного транспорта Российской Федерации - Госкаталог музейного фонда РФ": {
+   "t": "Modelo en funcionamiento \"Aeropuerto de Valdner\", 1934, Museo Central del Transporte Ferroviario de la Federación Rusa — El catálogo estatal del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934.": {
+   "t": "Modelo en funcionamiento del \"Aeropuerto Waldner\", 1934.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934. Хранит Центральный музей железнодорожного транспорта Российской Федерации.": {
+   "t": "Modelo en funcionamiento del \"Aeropuerto Waldner\", 1934. Se conserva en el Museo Central del Transporte Ferroviario de la Federación Rusa.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Монорельсы Романова и Вайнберга": {
+   "t": "Los monorreles de Romanov y Weinberg",
+   "iz": "izobreteniya-02-14"
+  },
+  "Музей К. Э. Циолковского": {
+   "t": "El museo de K. E. Ciolkowski",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мы в зале первого в мире монорельса.": {
+   "t": "Estamos en el primer monocarril del mundo.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мячково": {
+   "t": "Es una pelota",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мячково под Москвой, около тысяча восемьсот двадцатого года.": {
+   "t": "Ballkovo, cerca de Moscú, alrededor del año mil ochocientos veinte.",
+   "iz": "izobreteniya-02-14"
+  },
+  "На модели Эльманова повозку с десятью пудами гирь катали одним пальцем": {
+   "t": "En el modelo de Elmanov, un carruaje con diez pudos de hierro se rodeaba con un dedo",
+   "iz": "izobreteniya-02-14"
+  },
+  "На модели Эльманова повозку с десятью пудами гирь катали одним пальцем.": {
+   "t": "En el modelo de Elmanov, un carruaje con diez pudos se rodeaba con un dedo.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Нижегородская область": {
+   "t": "La región de Nizhny Novgorod",
+   "iz": "izobreteniya-02-14"
+  },
+  "Обложка второй части брошюры о подвесной однорельсовой дороге с чертежом решетчатой опоры и подвешенного вагона": {
+   "t": "Portada de la segunda parte del folleto sobre el camino suspendido de un solo carril con el dibujo del soporte en forma de rejilla y el vagón colgado",
+   "iz": "izobreteniya-02-14"
+  },
+  "Ответы: шестнадцать; 2,75 тонны; 15 лет; 120 км/ч; 511 км.": {
+   "t": "Las respuestas: dieciséis; 2,75 toneladas; 15 años; 120 km/h; 511 km.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Первый в мире монорельс": {
+   "t": "El primer monocarril del mundo",
+   "iz": "izobreteniya-02-14"
+  },
+  "Первый в мире монорельс, 1820 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "El primer monorelso del mundo, 1820 — Museo \"Lo que los rusos inventaron primero en el mundo\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Первый в мире монорельс: в 1820 году мастер Эльманов пустил повозку по одному брусу на столбах - англичанин взял патент только через год": {
+   "t": "El primer monocarril del mundo: en 1820 el maestro Elmanov puso un carruaje de una sola barra en los pilares, el inglés obtuvo la patente solo un año después",
+   "iz": "izobreteniya-02-14"
+  },
+  "Петербург": {
+   "t": "La ciudad de San Pedro",
+   "iz": "izobreteniya-02-14"
+  },
+  "Поверх столбов кладут один длинный брус": {
+   "t": "Por encima de las columnas se coloca un brazo largo",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка Эльманова - три яруса и 21 метр длины, и все на одном брусе": {
+   "t": "El carro de Elmanov tiene tres pisos y 21 metros de largo, todo en un solo poste",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка Эльманова - три яруса и 21 метр длины, и все на одном брусе.": {
+   "t": "El carro de Elmanov tiene tres pisos y 21 metros de largo, todo en un solo poste.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка Эльманова - три яруса и двадцать один метр длины, и все на одном брусе.": {
+   "t": "El carro de Elmanov tiene tres pisos y veintiún metros de largo, todo en un solo poste.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка висит на брусе по обе стороны, как переметная сума": {
+   "t": "El carruaje se cuelga de la barra a ambos lados, como si fuera una bolsa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Прогулка\"": {
+   "t": "Un paseo\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Путеец эстакады": {
+   "t": "El viajero de la escalera",
+   "iz": "izobreteniya-02-14"
+  },
+  "С какой скоростью неслась модель аэропоезда в парке Горького?": {
+   "t": "¿A qué velocidad viajaba el modelo de tren aéreo en Gorky Park?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Сколько весила машина Шиловского в Лондоне?": {
+   "t": "¿Cuánto pesaba el coche de Shilovsky en Londres?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Сколько лет возил лес нижегородский монорельс?": {
+   "t": "¿Cuántos años llevaba en el bosque el monorriel de Nijmegen?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Сколько лошадей заменяет одна на дороге Эльманова?": {
+   "t": "¿Cuántos caballos reemplaza una en el camino de Elmanov?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Статья о гирокаре и гиропоезде Шиловского - блог МТС на \"Хабре\"": {
+   "t": "Artículo sobre el girocarro y el giro-tren de Shilovsky — blog del MTS en \"Habre\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Титульный лист брошюры \"Подвесная электрическая однорельсовая дорога большой скорости\" с чертежом вагона под эстакадой": {
+   "t": "Hoja de título del folleto \"Carretera eléctrica monorriel suspendida de alta velocidad\" con un dibujo del vagón bajo la escalera",
+   "iz": "izobreteniya-02-14"
+  },
+  "Ты прошел зал дорог на одном рельсе.": {
+   "t": "Pasaste el pasillo en un solo carril.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Тысяча девятьсот четырнадцатый год, Лондон.": {
+   "t": "El año mil novecientos catorce, Londres.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Тысяча девятьсот четырнадцатый год, Лондон. Двухколесная машина Шиловского весом две и три четверти тонны стоит и не падает. Бреннан, строивший гиропоезд в Англии, прокатился у Шиловского и признал: сам не додумался. Гиропоезд Шиловского рассчитывал Жуковский - сам отец русской авиации. В тысяча девятьсот двадцать первом году за четыре месяца под Петроградом проложили двенадцать километров пути для гиропоезда.": {
+   "t": "El año mil novecientos catorce, Londres. La máquina de dos ruedas de Shilovsky, que pesa dos y tres cuartos de tonelada, está de pie y no se cae. Brennan, que construía un tren giratorio en Inglaterra, pasó por Shilovsky y admitió: él no lo había pensado. El giro de Shilovski fue planeado por Zhukovsky, el mismo padre de la aviación rusa. En el año mil novecientos veintiuno, en cuatro meses se construyeron doce kilómetros de caminos para giros.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\"": {
+   "t": "Fotocopia de \"Los estajanos del ferrocarril suspendido de un solo carril de Churilov\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\", 1936, МБУК \"ТМО\" - Госкаталог музейного фонда РФ": {
+   "t": "Fotocopia de \"Los estajanos del ferrocarril suspendido de un solo carril de Churilovskaya\", 1936, MBUK \"TMO\" — El catálogo estatal del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\", 1936.": {
+   "t": "Fotocopia de \"Los estajanos del ferrocarril suspendido de un solo carril de Churilov\", 1936.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\", 1936. Хранит МБУК \"ТМО\".": {
+   "t": "Fotocopia de \"Los estajanos del ferrocarril suspendido de un solo carril de Churilov\", 1936. Se almacena en el MBUK \"TMO\".",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Государственная Третьяковская галерея.": {
+   "t": "Se encuentra en La Galería Estatal Tretiakov.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Государственный музей истории Санкт-Петербурга.": {
+   "t": "Se encuentra en el Museo Estatal de Historia de San Petersburgo.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит МБУК \"ТМО\".": {
+   "t": "Se almacena en el MBUK \"TMO\".",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Музей К. Э. Циолковского.": {
+   "t": "Se encuentra en el Museo de K. E. Tsiolkovsky.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Центральный музей железнодорожного транспорта Российской Федерации.": {
+   "t": "Se conserva en el Museo Central del Transporte Ferroviario de la Federación Rusa.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Государственная Третьяковская галерея. Госкаталог музейного фонда РФ": {
+   "t": "Se encuentra en la Galería Estatal Tretiakov. El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: МБУК \"ТМО\".": {
+   "t": "Se almacena en el MBUK \"TMO\".",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: МБУК \"ТМО\". Госкаталог музейного фонда РФ": {
+   "t": "Se almacena en el MBUK \"TMO\". El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Музей К. Э. Циолковского.": {
+   "t": "Se conserva en el Museo de K. E. Tsiolkovsky.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Музей К. Э. Циолковского. Госкаталог музейного фонда РФ": {
+   "t": "Se conserva en el Museo de K. E. Tsiolkovsky. El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Центральный музей железнодорожного транспорта Российской Федерации.": {
+   "t": "Se conserva en el Museo Central del Transporte Ferroviario de la Federación Rusa.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Центральный музей железнодорожного транспорта Российской Федерации. Госкаталог музейного фонда РФ": {
+   "t": "Se conserva en el Museo Central del Transporte Ferroviario de la Federación Rusa. El catálogo del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Центральный музей железнодорожного транспорта Российской Федерации": {
+   "t": "Museo Central del Transporte Ferroviario de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Циолковский Константин Эдуардович": {
+   "t": "Ciolkowski, Constantino Eduardovich. ¿Qué es lo que quiere decir?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Циолковский придумал поезд без колес на 720 км/ч и первым в мире предложил ему \"юбку\"": {
+   "t": "Tsiolkovsky inventó un tren sin ruedas a 720 km/h y fue el primero en ofrecerle una \"falda\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Циолковский придумал поезд без колес на семьсот двадцать километров в час и первым в мире предложил ему \"юбку\".": {
+   "t": "Tsiolkovsky inventó un tren sin ruedas a sietecientos veinte kilómetros por hora y fue el primero en ofrecerle una \"falda\".",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть II": {
+   "t": "La segunda parte",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть II, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "Parte II, 1905, Museo Estatal de Historia de San Petersburgo — El catálogo estatal del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть II, 1905.": {
+   "t": "La segunda parte, 1905.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть III": {
+   "t": "La tercera parte",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть III, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "Parte III, 1905, Museo Estatal de Historia de San Petersburgo — El catálogo estatal del fondo de museos de la Federación Rusa",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть III, 1905.": {
+   "t": "La tercera parte, 1905.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Через сто лет в России строили гиропоезд Шиловского, аэропоезд Вальднера и лесные монорельсы в тайге.": {
+   "t": "Cien años más tarde, en Rusia se construyeron el giro de Shilovsky, el aeropuerto de Waldner y los monorreles forestales en la taiga.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Черная обложка буклета с золотой надписью \"Аэропоезд системы Вальднера С. С.\", Москва": {
+   "t": "La cubierta negra de un folleto con la inscripción dorada \"Aeropuerto del sistema Waldner S. S\"., Moscú",
+   "iz": "izobreteniya-02-14"
+  },
+  "Что придумали": {
+   "t": "¿Qué se te ocurrió?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Что сделать сейчас: выбери изобретателя и нажми на машину, которую он придумал.": {
+   "t": "Lo que hacemos ahora es elegir a un inventor y pulsar en la máquina que ha inventado.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Шиловский держал машину гироскопом": {
+   "t": "Shilovsky mantuvo el coche con un giroscopio",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов не строил монорельс с мотором: его повозку тянули лошади.": {
+   "t": "Elmanov no construyó un monocarril con motor: su carruaje era tirado por caballos.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов не строил монорельс с мотором: его повозку тянули лошади. Дорогу до Москвы, на которую купцы дали денег, он так и не довел.": {
+   "t": "Elmanov no construyó un monocarril con motor: su carruaje era tirado por caballos. El camino a Moscú, por el que los comerciantes le dieron dinero, nunca lo terminó.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов строил под Москвой - ему досталась дорога на брусе": {
+   "t": "Elmanov construía cerca de Moscú y se quedó con la carretera en el poste",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов, мастер из подмосковного Мячкова": {
+   "t": "Elmanov, el maestro de la región de Moscú Myachkov",
+   "iz": "izobreteniya-02-14"
+  },
+  "гирокар Шиловского": {
+   "t": "el girógrafo de Shilovsky",
+   "iz": "izobreteniya-02-14"
+  },
+  "дорога Эльманова на столбах": {
+   "t": "Elmanov en las columnas",
+   "iz": "izobreteniya-02-14"
+  },
+  "за столько тянет одна лошадь на дороге Эльманова - расчет 1835 года": {
+   "t": "Eso es lo que lleva un caballo en el camino de Elmanov, un cálculo de 1835",
+   "iz": "izobreteniya-02-14"
+  },
+  "кадр": {
+   "t": "El cuadro",
+   "iz": "izobreteniya-02-14"
+  },
+  "км - камчатский проект 1954 года": {
+   "t": "km — proyecto kamchatka de 1954",
+   "iz": "izobreteniya-02-14"
+  },
+  "км лесного монорельса в нижегородской тайге": {
+   "t": "km de monocarril forestal en la región de Nizhny Novgorod",
+   "iz": "izobreteniya-02-14"
+  },
+  "лесной монорельс на 50 км": {
+   "t": "Monorelco forestal de 50 kilómetros",
+   "iz": "izobreteniya-02-14"
+  },
+  "лошадей": {
+   "t": "de los caballos",
+   "iz": "izobreteniya-02-14"
+  },
+  "лошадей заменяет одна на дороге Эльманова": {
+   "t": "Los caballos son reemplazados por uno en el camino de Elmanov",
+   "iz": "izobreteniya-02-14"
+  },
+  "проект Романова Петербург - Москва": {
+   "t": "El proyecto de Romanov, Peterburgo — Moscú",
+   "iz": "izobreteniya-02-14"
+  },
+  "сто": {
+   "t": "Un centenar",
+   "iz": "izobreteniya-02-14"
+  },
+  "тонны - гирокар Шиловского стоял на двух колесах": {
+   "t": "Toneladas — el girocar de Shilovsky estaba en dos ruedas",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственная Третьяковская галерея · Госкаталог": {
+   "t": "citación con fines científicos y educativos (art. 1274 del Código Civil de la Federación Rusa) · La Galería Estatal Tretiakov · El catálogo estatal",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный музей истории Санкт-Петербурга · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (art. 1274 del Código Civil de la Federación Rusa) · Museo Estatal de Historia de San Petersburgo · El catálogo estatal",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · МБУК \"ТМО\" · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (art. 1274 del Código Civil de la Federación Rusa) · MBUC \"TMO\" ·",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей К. Э. Циолковского · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (art. 1274 del Código Civil de la Federación Rusa) · Museo K. E. Tsiolkovskogo ·",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Центральный музей железнодорожного транспорта Российской Федерации · Госкаталог": {
+   "t": "citación con fines científicos y de enseñanza (art. 1274 del Código Civil de la Federación Rusa) · Museo Central del Transporte Ferroviario de la Federación Rusa · Catálogo Estatal",
+   "iz": "izobreteniya-02-14"
+  },
+  "шестнадцать": {
+   "t": "Dieciséis",
+   "iz": "izobreteniya-02-14"
+  },
+  "🎮 Чья это дорога": {
+   "t": "¿De quién es el camino?",
+   "iz": "izobreteniya-02-14"
+  }
+ }
+}

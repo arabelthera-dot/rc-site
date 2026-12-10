@@ -1,0 +1,793 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Бессмертный барак\"": {
+   "t": "\"Căn trại bất tử\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"В России запущен первый в мире метеорологический радиозонд\" - rus.team": {
+   "t": "\"Trung Quốc đã phóng tàu thăm dò khí tượng đầu tiên trên thế giới\" — rus.team",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\"": {
+   "t": "\"Vào dịp kỷ niệm 90 năm phóng tàu thăm dò đầu tiên\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\" - ГГО им. А. И. Воейкова": {
+   "t": "\"Vào kỷ niệm 90 năm phóng tàu thăm dò vô tuyến đầu tiên\" A. I. Voeykov",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\" - \"Бессмертный барак\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\" — \"Hà trại bất tử\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Павел Молчанов - отец мировой метеорологии\" - ratnik.tv": {
+   "t": "\"Pavel Molchanov — cha đẻ của khí tượng học thế giới\" — ratnik.tv",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\"": {
+   "t": "\"Người tiên phong của tầng khí quyển cao\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\" - Ростех": {
+   "t": "\"Người tiên phong của tầng khí quyển cao\" — Rostec",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\"": {
+   "t": "\"Trạm khí tượng tự động đầu tiên cho Bắc Cực\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\" - \"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"Trạm khí tượng tự động đầu tiên cho Bắc Cực\" — \"Vấn đề của Bắc Cực và Nam Cực\" (AANI)",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"Vấn đề của Bắc cực và Nam Cực\" (AANI)",
+   "iz": "izobreteniya-02-16"
+  },
+  "1,5 км": {
+   "t": "1,5 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "10,5 км": {
+   "t": "10,5 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "105 км": {
+   "t": "105 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля - день музея; первый в мире радиозонд Молчанов выпустил в Павловске 30 января 1930 года.": {
+   "t": "Ngày 16 tháng 2 là ngày của bảo tàng; Molchanov phát sóng vô tuyến đầu tiên trên thế giới tại Pavlovsk vào ngày 30 tháng 1 năm 1930.",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля · Первый в мире радиозонд": {
+   "t": "16 tháng 2 · Máy thăm dò vô tuyến đầu tiên trên thế giới",
+   "iz": "izobreteniya-02-16"
+  },
+  "1958 г.": {
+   "t": "Năm 1958.",
+   "iz": "izobreteniya-02-16"
+  },
+  "3 часа": {
+   "t": "3 giờ",
+   "iz": "izobreteniya-02-16"
+  },
+  "30 января 1930 · Павловск": {
+   "t": "30 tháng 1 năm 1930 · Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "32 минуты": {
+   "t": "32 phút",
+   "iz": "izobreteniya-02-16"
+  },
+  "А. И. Воейкова": {
+   "t": "A. I. Voeykov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Арктика": {
+   "t": "Bắc Cực",
+   "iz": "izobreteniya-02-16"
+  },
+  "Бухта Тихая": {
+   "t": "Vịnh Thái Bình",
+   "iz": "izobreteniya-02-16"
+  },
+  "Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "Chọn góc bắn và nhấn nó, bạn sẽ đưa quả bóng qua hành lang đúng chiều cao?",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им.": {
+   "t": "GGO họ.",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им. А. И. Воейкова": {
+   "t": "GGO họ. A. I. Voeykov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Главный аэролог": {
+   "t": "Chuyên gia khí học trưởng",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день.": {
+   "t": "Tiếng nói dẫn dắt trong phòng phát thanh: từ một quả cầu trên Pavlovsky qua một chiếc trực thăng trên Bắc Cực đến tám trăm tàu thăm dò mỗi ngày.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день. Четыре остановки.": {
+   "t": "Tiếng nói dẫn dắt trong phòng phát thanh: từ một quả cầu trên Pavlovsky qua một chiếc trực thăng trên Bắc Cực đến tám trăm tàu thăm dò mỗi ngày. Bốn điểm dừng.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "Nhà nghiên cứu quốc gia của Quỹ bảo tàng Liên bang Nga, Cấu trúc sóng vô tuyến bằng sừng của giáo sư P. A",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Датчик радиозонда системы профессора Молчанова": {
+   "t": "Nhà phân tích nhà nước của Quỹ bảo tàng Nga, Bộ cảm biến sóng phát thanh hệ thống của giáo sư Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "Thư ký nhà nước của Quỹ bảo tàng Nga, Đài phát thanh RZ-049 với bộ truyền tín hiệu (Molchanov)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "Nhà thư ký nhà nước của Quỹ bảo tàng Liên bang Nga, Ảnh: \"Dirijabl \"Graf Ceppelin\" trong khu vực đảo New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "Nhà phân tích nhà nước của Quỹ bảo tàng Nga, Ảnh \"Đưa lên hệ thống sóng vô tuyến của giáo sư Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенка и цифровой код": {
+   "t": "Mã số và dấu gọn",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции П. А. Молчанова, 1939": {
+   "t": "Máy dò phát thanh có sườn được thiết kế bởi P. A. Molchanov, 1939",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "Máy thăm dò radio có sườn được thiết kế bởi giáo sư P. A. Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939, Ледокол \"Красин\" - филиал Музея Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "Máy dò radio có nếp nhăn được thiết kế bởi giáo sư P. A. Molchanov, 1939, Thủy thạch băng \"Krasin\" — chi nhánh của Bảo tàng Đại dương Thế giới — Khảo sát nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939.": {
+   "t": "Máy dò phát thanh có sườn được thiết kế bởi giáo sư P. A. Molchanov, 1939.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939. Хранит Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "Máy dò phát thanh có sườn được thiết kế bởi giáo sư P. A. Molchanov, 1939. Bảo quản Bãi băng \"Krasin\" — chi nhánh của Bảo tàng Đại dương Thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова": {
+   "t": "Máy cảm biến của hệ thống phóng xạ Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938": {
+   "t": "Bộ cảm biến của hệ thống sóng vô tuyến của giáo sư Molchanov, 1938",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938, Центральный музей связи имени А. С. Попова - Госкаталог музейного фонда РФ": {
+   "t": "Bộ cảm biến sóng vô tuyến của hệ thống giáo sư Molchanov, 1938, Bảo tàng liên lạc trung ương tên A. S. Popov — Nhà phân tích của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938.": {
+   "t": "Bộ cảm biến của hệ thống sóng vô tuyến của giáo sư Molchanov, 1938.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938. Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "Bộ cảm biến của hệ thống sóng vô tuyến của giáo sư Molchanov, 1938. Bảo quản bảo tàng liên lạc trung ương tên A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Десятки радиозондов разных стран построены на его принципах.": {
+   "t": "Hàng chục tàu thăm dò vô tuyến trên khắp thế giới được xây dựng dựa trên nguyên tắc này.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Десятки радиозондов разных стран построены на принципах Молчанова": {
+   "t": "Hàng chục đài phát thanh của các nước khác nhau được xây dựng theo nguyên tắc Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Для викторины нужен JavaScript. Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "Câu đố này cần JavaScript. Câu trả lời: 32 phút; -40,7 °C; 27; 10,5 km; khoảng 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Долгопрудненский историко-художественный музей": {
+   "t": "Bảo tàng Lịch sử và Nghệ thuật Long Prudno",
+   "iz": "izobreteniya-02-16"
+  },
+  "Еще 5 - про зонды над Арктикой": {
+   "t": "5 cái nữa là về các tàu thăm dò ở Bắc Cực",
+   "iz": "izobreteniya-02-16"
+  },
+  "Здравствуйте. Мы в зале первого в мире радиозонда. Тысяча девятьсот тридцатый год, тридцатое января, Павловск под Ленинградом. Павел Александрович Молчанов выпускает в небо шар с приборами. Передатчик для этого зонда он собрал своими руками. Шар поднялся на семь и восемь десятых километра и сам сообщил по радио: за бортом минус сорок и семь десятых градуса. Через тридцать две минуты после старта в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Xin chào. Chúng ta đang ở trong phòng của chiếc máy dò vô tuyến đầu tiên thế giới. Một ngàn chín trăm ba mươi năm, ba mươi tháng một, Pavlovsk gần Leningrad. Pavel Aleksandrovich Molchanov thả một quả bóng với các thiết bị lên bầu trời. Ông ta tự lắp đặt bộ truyền tín hiệu cho tàu thăm dò này. Quả cầu bay lên tới bảy và tám phần mười cây số và tự mình thông báo qua đài: bên ngoài là âm bốn mươi bảy phần mười độ. Ba mươi hai phút sau khi khởi động, báo cáo thời tiết từ trên cao đầu tiên trên thế giới đã được gửi đến Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд": {
+   "t": "Máy thăm dò",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд 1930 года передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки": {
+   "t": "Một tàu thăm dò năm 1930 đã truyền tải thời tiết bằng mã số: một con mũi tên nhảy qua răng của một con sừng",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд Молчанова почти 30 лет работал без переделок, а сменщика \"Волну\" пришлось переделывать": {
+   "t": "Máy thăm dò Molchanov đã hoạt động gần 30 năm mà không có sự thay đổi, và người thay thế \"Làn sóng\" đã phải làm lại",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "Tàu thăm dò đã hoạt động không thay đổi trong gần 30 năm, và chiếc máy thay thế có tên là \"Làn sóng\" đã phải được sửa đổi.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля": {
+   "t": "Các tàu thăm dò của Molchanov đã được phóng từ \"Graf Zeppelin\" trên Bắc Cực, và quả cầu được thổi khí hydro lên trực thăng",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля.": {
+   "t": "Các tàu thăm dò của Molchanov được phóng từ \"Graf Zeppelin\" trên Bắc Cực, và quả cầu được thổi khí hydro lên cho phi cơ.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля.": {
+   "t": "Các tàu thăm dò của Molchanov được phóng từ phi cơ \"Graf Zeppelin\" trên Bắc Cực, và quả cầu được thổi khí hydro lên chính phi cơ.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля. Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами. С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут. Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах. Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Các tàu thăm dò của Molchanov được phóng từ phi cơ \"Graf Zeppelin\" trên Bắc Cực, và quả cầu được thổi khí hydro lên chính phi cơ. Trước tiên, nó được thả xuống trước khi bị cắt đứt bởi một chiếc máy giày có đồng hồ. Từ phi cơ, tàu thăm dò có thể đi xa 15 đến 20 km và người ta nghe thấy giọng nói của nó trong khoảng 50 phút. Những tàu thăm dò này cho thấy rằng trên khắp Bắc Cực, tầng bình lưu bắt đầu từ 10 dặm rưỡi. Krenkel gọi tàu thăm dò Molchanov là một món quà tuyệt vời cho nhân loại.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\"": {
+   "t": "Các tàu thăm dò từ \"Graf Zeppelin\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км": {
+   "t": "Các tàu thăm dò từ Graf Zeppelin đã chỉ ra rằng trên toàn Bắc Cực, tầng bình lưu bắt đầu ở độ cao 10,5 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км.": {
+   "t": "Các tàu thăm dò của \"Graf Zeppelin\" đã chỉ ra rằng trên toàn bộ Bắc Cực, tầng bình lưu bắt đầu từ 10,5 km.",
+   "iz": "izobreteniya-02-16"
+  },
+  "И сегодня мир каждый день выпускает около восьмисот радиозондов - потомков зонда из Павловска.": {
+   "t": "Và ngày nay, thế giới đang phát ra khoảng 800 đầu dò radio mỗi ngày — con cháu của đầu dò Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Интинский краеведческий музей": {
+   "t": "Bảo tàng địa phương học Inta",
+   "iz": "izobreteniya-02-16"
+  },
+  "История ЦАО - Центральная аэрологическая обсерватория": {
+   "t": "Lịch sử của Trung tâm thiên văn học trung ương",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть": {
+   "t": "Đến năm 1937, 27 trạm của đất nước đã nâng lên các tàu thăm Molchanov — mạng lưới đầu tiên trên thế giới",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "Đến năm 1937, 27 trạm của đất nước đã nâng lên các tàu thăm Molchanov — mạng lưới đầu tiên trên thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "К тысяча девятьсот тридцать седьмому году его зонды поднимали двадцать семь станций страны - первая в мире сеть.": {
+   "t": "Đến năm 1937, 27 trạm thăm dò của ông đã được nâng lên, một mạng lưới đầu tiên trên thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска": {
+   "t": "Mỗi ngày, thế giới phát ra khoảng 800 tàu thăm dò vô tuyến — con cháu của tàu thăm dò ở Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска.": {
+   "t": "Mỗi ngày, thế giới phát ra khoảng 800 tàu thăm dò vô tuyến — con cháu của tàu thăm dò ở Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей?": {
+   "t": "Làm thế nào để tàu thăm dò nói chuyện với trái đất?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей? Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал. Самые первые зонды Молчанова мерили почти так же точно, как нынешние. Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "Làm thế nào để tàu thăm dò nói chuyện với trái đất? Nó đã truyền tải thời tiết bằng mã số: mũi tên nhảy qua các răng của con sừng, và mỗi răng phát ra tín hiệu riêng. Các tàu thăm dò Molchanov đầu tiên cũng đo chính xác như hiện tại. Tàu thăm dò đã hoạt động không thay đổi trong gần 30 năm, và chiếc máy thay thế có tên là \"Làn sóng\" đã phải được sửa đổi.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как шар заговорил с землей": {
+   "t": "Khi quả cầu nói chuyện với trái đất",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как это работало дальше: К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "Làm thế nào nó hoạt động tiếp theo: Đến năm 1937, các tàu thăm Molchanov đã được nâng lên 27 trạm của đất nước — mạng lưới đầu tiên trên thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Какую температуру передал первый зонд с высоты 7,8 км?": {
+   "t": "Nhiệt độ của tàu thăm dò đầu tiên ở độ cao 7,8 km là bao nhiêu?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\"": {
+   "t": "Cuốn sách của E. S. Selezneva và E. A. Tudorovskaya \"P",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\", 1958. Хранит Интинский краеведческий музей.": {
+   "t": "Cuốn sách của E. S. Selezneva và E. A. Tudorovskaya \"P. Bảo tàng địa phương học của Intinsky.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\"": {
+   "t": "Cuốn sách của P. A. Molchanov \"Bầu không khí đại dương\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924.": {
+   "t": "Cuốn sách của P. A. Molchanov \"Bầu không khí đại dương\", 1924.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924. Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "Cuốn sách của P. A. Molchanov \"Bầu không khí đại dương\", 1924. Bảo tàng Lịch sử và Nghệ thuật Long Prudence.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова \"прекрасным даром человечеству\"": {
+   "t": "Krenkel gọi tàu thăm dò Molchanov là \"món quà tuyệt vời cho nhân loại\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Krenkel gọi tàu thăm dò Molchanov là một món quà tuyệt vời cho nhân loại.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ледокол \"Красин\" - филиал Музея Мирового океана": {
+   "t": "Bể băng \"Krasin\" — chi nhánh của Bảo tàng Đại dương Thế giới",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом 1933-го в бухте Тихой заработала первая в мире автоматическая метеостанция - Молчанова": {
+   "t": "Mùa hè năm 1933, ở vịnh Thái Bình, trạm khí tượng tự động đầu tiên trên thế giới bắt đầu hoạt động",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом тысяча девятьсот тридцать третьего года в бухте Тихой заработала первая в мире автоматическая метеостанция - тоже Молчанова.": {
+   "t": "Vào mùa hè năm 1933, trạm khí tượng tự động đầu tiên trên thế giới — cũng của Molchanova — đã hoạt động tại vịnh Bình tĩnh.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом тысяча девятьсот тридцать третьего года в бухте Тихой заработала первая в мире автоматическая метеостанция - тоже Молчанова. К тысяча девятьсот тридцать седьмому году его зонды поднимали двадцать семь станций страны - первая в мире сеть. Десятки радиозондов разных стран построены на его принципах. И сегодня мир каждый день выпускает около восьмисот радиозондов - потомков зонда из Павловска.": {
+   "t": "Vào mùa hè năm 1933, trạm khí tượng tự động đầu tiên trên thế giới — cũng của Molchanova — đã hoạt động tại vịnh Bình tĩnh. Đến năm 1937, 27 trạm thăm dò của ông đã được nâng lên, một mạng lưới đầu tiên trên thế giới. Hàng chục tàu thăm dò vô tuyến trên khắp thế giới được xây dựng dựa trên nguyên tắc này. Và ngày nay, thế giới đang phát ra khoảng 800 đầu dò radio mỗi ngày — con cháu của đầu dò Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.": {
+   "t": "Silchanov P.A.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.. Хранится: Муниципальное бюджетное учреждение \"Долгопрудненский историко-художественный музей\". Госкаталог": {
+   "t": "Silchanov, P.A. Bảo quản: Cơ quan ngân sách thành phố \"Bảo tàng Lịch sử và Nghệ thuật Long Phương\". Thư mục nhà nước",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов выпустил в Павловске первый в мире радиозонд: шар сам передал по радио погоду с высоты, и через 32 минуты сводка ушла в Москву.": {
+   "t": "Molchanov đã đưa ra ở Pavlovsk radio đầu tiên trên thế giới: quả bóng tự mình truyền qua đài thời tiết từ độ cao, và sau 32 phút báo cáo đã đi đến Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Москва - Петроград": {
+   "t": "Moscow — Petrograd",
+   "iz": "izobreteniya-02-16"
+  },
+  "Мы в зале первого в мире радиозонда.": {
+   "t": "Chúng ta đang ở trong phòng của chiếc máy dò vô tuyến đầu tiên thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "На земле сигналы принимают по радио и пересчитывают в сводку погоды на высоте": {
+   "t": "Trên mặt đất, các tín hiệu được nhận qua đài phát thanh và đếm lại thành một bản tóm tắt thời tiết ở độ cao",
+   "iz": "izobreteniya-02-16"
+  },
+  "На какой высоте над Арктикой начинается стратосфера по зондам с \"Графа Цеппелина\"?": {
+   "t": "Ở độ cao nào trên Bắc Cực, tầng bình lưu bắt đầu theo các tàu thăm dò của \"Graf Zeppelin\"?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Наблюдатель станции": {
+   "t": "Quan sát viên trạm",
+   "iz": "izobreteniya-02-16"
+  },
+  "Над Арктикой": {
+   "t": "Trên Bắc Cực",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новая Земля": {
+   "t": "Trái đất mới",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новость о первом радиозонде Молчанова - Росгидромет": {
+   "t": "Tin tức về thăm dò radio đầu tiên của Molchanov — Roshydromet",
+   "iz": "izobreteniya-02-16"
+  },
+  "Нужная высота - 7,8 км, высота первого в мире радиозонда": {
+   "t": "Độ cao cần thiết là 7,8 km, độ cao của đầu tiên trên thế giới radio probe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал.": {
+   "t": "Nó đã truyền tải thời tiết bằng mã số: mũi tên nhảy qua các răng của con sừng, và mỗi răng phát ra tín hiệu riêng.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "Câu trả lời: 32 phút; -40,7 °C; 27; 10,5 km; khoảng 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Александрович Молчанов выпускает в небо шар с приборами.": {
+   "t": "Pavel Aleksandrovich Molchanov thả một quả bóng với các thiết bị lên bầu trời.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов выпустил в Павловске под Ленинградом первый в мире радиозонд: шар с приборами и передатчиком поднялся на 7,8 км и сам передал по радио давление и температуру. Через 32 минуты сводка ушла в Москву.": {
+   "t": "Pavel Molchanov đã đưa ra ở Pavlovsk gần Leningrad đầu tiên trên thế giới sóng vô tuyến: quả cầu với các thiết bị và bộ truyền đạt tăng lên 7,8 km và tự mình truyền tải qua đài phát thanh áp suất và nhiệt độ. 32 phút sau, cuộc gọi đến Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов, аэролог из Павловска": {
+   "t": "Pavel Molchanov, một nhà khí học từ Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павловск": {
+   "t": "Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд": {
+   "t": "Máy thăm dò vô tuyến đầu tiên trên thế giới",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду.": {
+   "t": "Máy quét vô tuyến đầu tiên trên thế giới đã leo lên 7,8 km và tự nó truyền tải thời tiết.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду. Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "Máy quét vô tuyến đầu tiên trên thế giới đã leo lên 7,8 km và tự nó truyền tải thời tiết. Chọn góc bắn và nhấn nó, bạn sẽ đưa quả bóng qua hành lang đúng chiều cao?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд, 1930 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Đài phát thanh đầu tiên trên thế giới, 1930 — Bảo tàng \"Những gì người Nga đã phát minh ra đầu tiên trên thế giới\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C": {
+   "t": "Tàu thăm dò đầu tiên thông báo qua radio từ độ cao 7,8 km: bên ngoài tàu −40,7 °C",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C.": {
+   "t": "Tàu thăm dò đầu tiên thông báo qua đài phát thanh từ độ cao 7,8 km: phía sau tàu là −40,7 °C.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками": {
+   "t": "Molchanov đã tự tay lắp đặt bộ truyền phát đầu tiên trên thế giới",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками.": {
+   "t": "Molchanov đã tự tay lắp đặt bộ truyền phát cho chiếc sóng vô tuyến đầu tiên trên thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для этого зонда он собрал своими руками.": {
+   "t": "Ông ta tự lắp đặt bộ truyền tín hiệu cho tàu thăm dò này.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пожелтевшая бумажная обложка в черной рамке с пятнами; красным - \"Воздушный океан\", над заглавием - \"П. А. Молчанов, заведывающий Павловской аэрологической обсерваторией\", внизу - \"Молодая гвардия, Москва - Петроград, 1924\"": {
+   "t": "Bìa bìa giấy màu vàng trong khung đen với các vết; màu đỏ — \"Vô khí đại dương\", trên tiêu đề — \"P. A. Molchanov, người đứng đầu đài quan sát hàng không Pavlovskaya\", bên dưới — \"Đội vệ binh trẻ, Moscow — Petrograd, 1924\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прибор: над алюминиевой коробкой с прозрачной янтарной стенкой стоит стержень с четырьмя квадратными лопастями, внутри видны шестеренки и изогнутая пластина-гребенка": {
+   "t": "Thiết bị: trên một hộp nhôm với tường hổ phách trong suốt, có một sợi trụ với bốn cánh tay vuông, bên trong có thể nhìn thấy bánh răng và tấm nếp cong",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пройди коридор - передатчик передаст давление и температуру, через 32 минуты сводка уйдет в Москву": {
+   "t": "Đi qua hành lang, máy phát sẽ báo hiệu áp suất và nhiệt độ. 32 phút sau, thông tin sẽ được chuyển đến Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прямоугольная коробка с алюминиевым верхом и корпусом из слюды, над ней крест из стержней с четырьмя круглыми металлическими лопастями": {
+   "t": "Hộp góc thẳng với đầu bằng nhôm và thân bằng thạch cao, trên đó là một cây thánh giá làm từ các cột có bốn cánh kim loại tròn",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "Máy dò phát thanh RZ-049 với bộ truyền (máy dò Molchanov)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е": {
+   "t": "Máy dò phát thanh RZ-049 với bộ truyền (máy dò của Molchanov), những năm 1950",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е, Политехнический музей - Госкаталог музейного фонда РФ": {
+   "t": "Máy dò phát thanh RZ-049 với bộ truyền (máy dò của Molchanov), những năm 1950, Bảo tàng kỹ thuật — Thư mục nhà nước của quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е.": {
+   "t": "Máy dò phát thanh RZ-049 với bộ truyền (máy dò Molchanov), những năm 1950.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е. Хранит Политехнический музей.": {
+   "t": "Máy dò phát thanh RZ-049 với bộ truyền (máy dò Molchanov), những năm 1950. Được bảo quản bởi Bảo tàng Công nghệ.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радист зонда": {
+   "t": "Máy phát thanh thăm dò",
+   "iz": "izobreteniya-02-16"
+  },
+  "Раскрытый белый картонный корпус радиозонда, внутри металлическая рамка, катушка и цилиндр": {
+   "t": "Khung vỏ bông trắng mở của máy phát thanh, bên trong là khung kim loại, cuộn và xi lanh",
+   "iz": "izobreteniya-02-16"
+  },
+  "Резиновый шар надувают и подвешивают к нему легкий ящик с приборами и передатчиком": {
+   "t": "Quả bóng cao su được thổi lên và treo một cái hộp nhẹ với các thiết bị và bộ truyền",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ростех": {
+   "t": "Rostec",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на 15-20 км, а его голос слушали до 50 минут": {
+   "t": "Từ phi cơ, tàu thăm dò có thể đi xa hơn 15 đến 20 km và tiếng nói của nó được nghe tới 50 phút",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут.": {
+   "t": "Từ phi cơ, tàu thăm dò có thể đi xa 15 đến 20 km và người ta nghe thấy giọng nói của nó trong khoảng 50 phút.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние": {
+   "t": "Những tàu thăm dò Molchanov đầu tiên đã đo chính xác như các tàu thăm dò hiện nay",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние.": {
+   "t": "Các tàu thăm dò Molchanov đầu tiên cũng đo chính xác như hiện tại.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Светло-зеленая обложка с синей рамкой и завитками по углам; крупно - \"П. А. Молчанов, выдающийся советский аэролог\", внизу - флюгер-эмблема и \"Гидрометеоиздат, 1958\"": {
+   "t": "Bìa bìa màu xanh lá cây sáng với khung màu xanh và cuộn quanh các góc; lớn — \"P. A. Molchanov, nhà hàng không học nổi tiếng của Liên Xô\", bên dưới là biểu tượng fluger và \"Hydrometeopublishment, 1958\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сводка в Москву": {
+   "t": "Ghi lại Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Селезнева Е. С., Тудоровская Е. А.": {
+   "t": "Selesneva E.S., Tudorovskaya EA",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сеть станций и потомки": {
+   "t": "Mạng lưới các trạm và con cháu",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько радиозондов мир выпускает каждый день?": {
+   "t": "Thế giới có bao nhiêu tàu thăm dò vô tuyến phát ra mỗi ngày?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько станций поднимали зонды Молчанова к 1937 году?": {
+   "t": "Có bao nhiêu trạm được thám hiểm bởi tàu thăm dò Molchanov vào năm 1937?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старт в Павловске": {
+   "t": "Bắt đầu ở Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: дирижабль низко висит над тихой арктической водой и отражается в ней, слева темная скала, вдали заснеженный берег": {
+   "t": "Bức ảnh cũ: chiếc phi cơ lơ lửng trên vùng nước yên tĩnh của Bắc Cực và phản chiếu trong đó, bên trái là một tảng đá tối, phía xa là bờ biển phủ tuyết",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: над палубой судна поднимается связка из десятка резиновых шаров, внизу люди и матрос в тельняшке, за ними гавань с лодками": {
+   "t": "Bức ảnh cũ: trên boong tàu có hàng chục quả bóng cao su bay lên, bên dưới là người và một thủy thủ trong chiếc vỏ bọc, phía sau là cảng với những chiếc thuyền",
+   "iz": "izobreteniya-02-16"
+  },
+  "Стрелка прибора скользит по зубцам гребенки, и каждый зубец дает свой радиосигнал": {
+   "t": "Chiếc mũi tên của thiết bị trượt qua các răng của con sừng, và mỗi răng phát ra tín hiệu vô tuyến",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ты прошел зал первого в мире радиозонда.": {
+   "t": "Anh vừa đi qua phòng phát thanh đầu tiên trên thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Тысяча девятьсот тридцатый год, тридцатое января, Павловск под Ленинградом.": {
+   "t": "Một ngàn chín trăm ba mươi năm, ba mươi tháng một, Pavlovsk gần Leningrad.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фото · Подъем радиозонда": {
+   "t": "Bức ảnh: Nhấc sóng vô tuyến",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "Hình ảnh \"Dirijable\" Bá tước Ceppelin \"ở khu vực đảo New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Hình ảnh \"Dirijabl \"Graf Tseppelin\" trong khu vực đảo New Earth\", 1931, Bảo tàng hải quân trung ương tên của hoàng đế Peter the Great — Thư mục quốc gia của quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931.": {
+   "t": "Hình ảnh \"Dirijabl \"Graf Ceppelin\" trong khu vực đảo New Earth\", 1931.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Hình ảnh \"Dirijabl \"Graf Ceppelin\" trong khu vực đảo New Earth\", 1931. Bảo tàng Hải quân Trung ương của Hoàng đế Peter Đại đế.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "Hình ảnh \"Đưa lên hệ thống sóng vô tuyến của giáo sư Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е": {
+   "t": "Hình ảnh \"Đưa lên hệ thống sóng vô tuyến của giáo sư Molchanov\", những năm 1930",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Hình ảnh \"Đưa lên hệ thống sóng vô tuyến của giáo sư Molchanov\", những năm 1930, Bảo tàng Hải quân Trung ương nhân danh hoàng đế Peter the Great — Thư mục quốc gia của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е.": {
+   "t": "Hình ảnh \"Đưa lên hệ thống sóng vô tuyến của giáo sư Molchanov\", những năm 1930.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Hình ảnh \"Đưa lên hệ thống sóng vô tuyến của giáo sư Molchanov\", những năm 1930. Bảo tàng Hải quân Trung ương của Hoàng đế Peter Đại đế.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "Bảo tàng Lịch sử và Nghệ thuật Long Prudence.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "Bảo quản Bãi băng \"Krasin\" — chi nhánh của Bảo tàng Đại dương Thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Политехнический музей.": {
+   "t": "Được bảo quản bởi Bảo tàng Công nghệ.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "Bảo quản bảo tàng liên lạc trung ương tên A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "Được lưu trữ: Bể băng \"Krasin\" — chi nhánh của Bảo tàng Đại dương Thế giới.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана. Госкаталог музейного фонда РФ": {
+   "t": "Được lưu trữ: Bể băng \"Krasin\" — chi nhánh của Bảo tàng Đại dương Thế giới. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\".": {
+   "t": "Được lưu trữ: Cơ quan ngân sách đô thị văn hóa \"Nhà bảo tàng địa phương học Intinsky\".",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\". Госкаталог": {
+   "t": "Được lưu trữ: Cơ quan ngân sách đô thị văn hóa \"Nhà bảo tàng địa phương học Intinsky\". Thư mục nhà nước",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей.": {
+   "t": "Bảo quản: Bảo tàng Công nghệ cao.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей. Госкаталог музейного фонда РФ": {
+   "t": "Bảo quản: Bảo tàng Công nghệ cao. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова.": {
+   "t": "Được lưu trữ: Bảo tàng Liên lạc Trung ương tên A. S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова. Госкаталог музейного фонда РФ": {
+   "t": "Được lưu trữ: Bảo tàng Liên lạc Trung ương tên A. S. Popov. Thư mục nhà nước của Quỹ bảo tàng Nga",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чем круче угол - тем выше поднимется шар": {
+   "t": "Càng góc càng nhọn, quả bóng sẽ bay cao hơn",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты": {
+   "t": "32 phút sau khi phóng tàu thăm dò, báo cáo thời tiết đầu tiên trên thế giới được gửi đến Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "32 phút sau khi phóng tàu thăm dò, báo cáo thời tiết đầu tiên trên thế giới được gửi đến Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта в Москву ушла первая в мире сводка с высоты?": {
+   "t": "Bao nhiêu phút sau khi khởi động, chuyến bay đầu tiên của thế giới từ trên cao đến Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта зонда в Москву ушла первая в мире сводка с высоты?": {
+   "t": "Bao nhiêu phút sau khi phóng tàu thăm dò, chuyến bay đầu tiên của thế giới đến Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через тридцать две минуты после старта в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Ba mươi hai phút sau khi khởi động, báo cáo thời tiết từ trên cao đầu tiên trên thế giới đã được gửi đến Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Что сделано: Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Những gì đã được thực hiện: 32 phút sau khi phóng tàu thăm dò, báo cáo thời tiết từ trên cao đầu tiên trên thế giới được gửi đến Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт дирижабля, его сначала роняли вниз, а груз отрезала гильотина с часами": {
+   "t": "Để không cho tàu thăm dò đâm vào cánh quạt, đầu tiên nó được thả xuống và hàng hóa bị cắt bởi một cây ghim có đồng hồ",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами.": {
+   "t": "Trước tiên, nó được thả xuống trước khi bị cắt đứt bởi một chiếc máy giày có đồng hồ.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар Молчанова поднялся на 7,8 километра и сам рассказал по радио, что творится наверху, - так начался прогноз погоды": {
+   "t": "Char Molchanova đã leo lên 7,8 km và tự mình nói trên đài về những gì đang xảy ra ở trên, — đó là cách dự báo thời tiết bắt đầu",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар над Павловском": {
+   "t": "Bóng bay trên Pavlovsky",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар поднимается, а датчики меряют давление и температуру воздуха": {
+   "t": "Quả cầu bay lên, và các cảm biến đo áp suất và nhiệt độ",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар поднялся на семь и восемь десятых километра и сам сообщил по радио: за бортом минус сорок и семь десятых градуса.": {
+   "t": "Quả cầu bay lên tới bảy và tám phần mười cây số và tự mình thông báo qua đài: bên ngoài là âm bốn mươi bảy phần mười độ.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар с радио": {
+   "t": "Bóng với radio",
+   "iz": "izobreteniya-02-16"
+  },
+  "Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах.": {
+   "t": "Những tàu thăm dò này cho thấy rằng trên khắp Bắc Cực, tầng bình lưu bắt đầu từ 10 dặm rưỡi.",
+   "iz": "izobreteniya-02-16"
+  },
+  "выпускает мир каждый день - потомков зонда из Павловска": {
+   "t": "Phát hành thế giới mỗi ngày — con cháu của tàu thăm dò từ Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "зонды с \"Графа Цеппелина\"": {
+   "t": "Các tàu thăm dò từ \"Graf Zeppelin\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "минуты - и сводка с высоты ушла в Москву": {
+   "t": "Một vài phút sau đó, bức ảnh từ trên cao đã được chuyển đến Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 8": {
+   "t": "Khoảng 8",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 80 000": {
+   "t": "Khoảng 80.000",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 800": {
+   "t": "Khoảng 800",
+   "iz": "izobreteniya-02-16"
+  },
+  "первая в мире автоматическая метеостанция": {
+   "t": "Trạm khí tượng tự động đầu tiên trên thế giới",
+   "iz": "izobreteniya-02-16"
+  },
+  "первый в мире радиозонд Молчанова": {
+   "t": "Máy phát thanh đầu tiên trên thế giới của Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "передал первый зонд с высоты 7,8 км": {
+   "t": "Chuyến bay đầu tiên từ độ cao 7,8 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов": {
+   "t": "Máy phát thanh",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов в день выпускает мир сегодня": {
+   "t": "radio thăm dò một ngày phát hành thế giới hôm nay",
+   "iz": "izobreteniya-02-16"
+  },
+  "сеть из 27 станций": {
+   "t": "Mạng lưới 27 trạm",
+   "iz": "izobreteniya-02-16"
+  },
+  "станций поднимали зонды к 1937 году": {
+   "t": "các trạm nâng lên thăm dò đến năm 1937",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Ледокол \"Красин\" - филиал Музея Мирового океана · Госкаталог": {
+   "t": "trích dẫn trong các mục đích khoa học và giảng dạy (Điều 1274 của Bộ luật pháp Nga) · Bể băng \"Krasin\" — chi nhánh của Bảo tàng Đại dương Thế giới",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Политехнический музей · Госкаталог": {
+   "t": "trích dẫn trong mục đích khoa học và học tập (Điều 1274 của Bộ luật Hình sự Liên bang Nga)",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Центральный музей связи имени А. С. Попова · Госкаталог": {
+   "t": "trích dẫn trong mục đích khoa học và học tập (Điều 1274 của Bộ luật pháp Nga) · Bảo tàng liên lạc trung ương tên A. S. Popov · Nhà phân tích quốc gia",
+   "iz": "izobreteniya-02-16"
+  },
+  "🎈 Запусти радиозонд": {
+   "t": "Khởi động sóng vô tuyến",
+   "iz": "izobreteniya-02-16"
+  }
+ }
+}
