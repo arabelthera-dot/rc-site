@@ -1,0 +1,861 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Амбарчик\" на войне": {
+   "t": "\"Ambarcik\" in de oorlog",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Амбарчики\"": {
+   "t": "De Ambarchiks",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Амбарчики\", \"Независимое военное обозрение\", 27.04.2018": {
+   "t": "\"Ambarchiki\", \"Onafhankelijk militair overzicht\", 27.04.2018",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Версия\", \"Во время летных испытаний на самолете А-40 было установлено 148 мировых рекордов\"": {
+   "t": "\"Versie\", \"Tijdens de vliegproeven op het vliegtuig A-40 werden 148 wereldrecords ingesteld\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Во время летных испытаний на самолете А-40 было установлено 148 мировых рекордов\" - \"Версия\"": {
+   "t": "\"Tijdens de testvluchten van de A-40 werden 148 wereldrecords vastgelegd\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Легкий самолет-амфибия Бе-103\" - \"Моделист-конструктор\"": {
+   "t": "\"Lichte amfibie-vliegtuig Be-103\" — \"Modellist-constructeur\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Мировой пожарный\"": {
+   "t": "De brandweerman van de wereld",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Мировой пожарный\", \"Российская газета\", 05.03.2025": {
+   "t": "\"Wereldbrandweerman\", \"Russische krant\", 05.03.2025",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Мировой рекорд скорости реактивного гидросамолета Бе-10\" - Центральный музей ВВС": {
+   "t": "\"Wereldsnelheidsrecord van de reactieve watervliegtuig Be-10\" — Centraal museum van de luchtmacht",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Моделист-конструктор\", \"Легкий самолет-амфибия Бе-103\"": {
+   "t": "\"Modellist-constructeur\", \"Lichte amfibievliegtuig Be-103\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"НВО\", 27.04.2018, \"Амбарчики\"": {
+   "t": "\"NVO\", 27.04.2018, \"Ambarchiki\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"НВО\", 27.07.2018, о Бе-12": {
+   "t": "\"NVO\", 27.07.2018, over Be-12",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Независимое военное обозрение\", 27.04.2018": {
+   "t": "\" Onafhankelijk militair overzicht \", 27.04.2018",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Отвага\", \"Прерванный взлет \"Альбатроса\"\"": {
+   "t": "'Durf', 'De onderbroken start van de Albatross'",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Прерванный взлет \"Альбатроса\"\" - \"Отвага\"": {
+   "t": "\"De onderbroken start van de Albatross\" — \"Durf\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Российская газета\", 05.03.2025": {
+   "t": "\"Russische krant\", 05.03.2025",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"Российская газета\", 05.03.2025, \"Мировой пожарный\"": {
+   "t": "\"Russische krant\", 05.03.2025, \"Wereldbrandweerman\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"У истоков гидроавиации: легендарные люди и машины ТАНТК им.": {
+   "t": "\"Bij de oorsprong van de watervaart: legendarische mensen en machines TANTK hen.",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"У истоков гидроавиации: легендарные люди и машины ТАНТК им. Г. М. Бериева\"": {
+   "t": "\"Bij de oorsprong van de watervaart: legendarische mensen en machines TANTK hen. G. M. Berieva\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "\"У истоков гидроавиации: легендарные люди и машины ТАНТК им. Г. М. Бериева\" - aviation21.ru": {
+   "t": "\"Bij de oorsprong van de watervaart: legendarische mensen en machines TANTK hen. G. M. Berieva\" — aviation21.ru",
+   "iz": "izobreteniya-02-13"
+  },
+  "1 минута 20 секунд": {
+   "t": "1 minuut 20 seconden",
+   "iz": "izobreteniya-02-13"
+  },
+  "12 секунд": {
+   "t": "12 seconden",
+   "iz": "izobreteniya-02-13"
+  },
+  "13 февраля - день музея; рекорд скорости Бе-10 поставлен 7 августа 1961 года.": {
+   "t": "13 februari is het museumdag; de snelheidsrecord van Be-10 werd op 7 augustus 1961 gezet.",
+   "iz": "izobreteniya-02-13"
+  },
+  "13 февраля · Амфибии \"Бе\"": {
+   "t": "13 februari · Amfibieën \"Be\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "1912 км/ч": {
+   "t": "1912 km/uur",
+   "iz": "izobreteniya-02-13"
+  },
+  "1961 · Таганрог, КБ Бериева": {
+   "t": "1961 · Taganrog, KB Berieva",
+   "iz": "izobreteniya-02-13"
+  },
+  "512 км/ч": {
+   "t": "512 km/uur",
+   "iz": "izobreteniya-02-13"
+  },
+  "912 км/ч": {
+   "t": "912 km/uur",
+   "iz": "izobreteniya-02-13"
+  },
+  "aviation21.ru, \"У истоков гидроавиации\"": {
+   "t": "aviation21.ru, \"Bij de oorsprong van de watervaart\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "testpilot.ru, статья о Бе-10": {
+   "t": "testpilot.ru, artikel over Be-10",
+   "iz": "izobreteniya-02-13"
+  },
+  "testpilot.ru, статья о Р-1": {
+   "t": "testpilot.ru, artikel over R-1",
+   "iz": "izobreteniya-02-13"
+  },
+  "А-40 \"Альбатрос\"": {
+   "t": "A-40 \"Albatros\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "А-40 \"Альбатрос\" прозвали \"Мисс Париж\"": {
+   "t": "De A-40 \"Albatros\" kreeg de bijnaam \"Miss Paris\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "АвиаПорт, Бе-200 в Греции, 2021": {
+   "t": "AviaPort, Be-200 in Griekenland, 2021",
+   "iz": "izobreteniya-02-13"
+  },
+  "АвиаПорт, история ТАНТК имени Бериева": {
+   "t": "AviaPort, de geschiedenis van Beriev TANTC",
+   "iz": "izobreteniya-02-13"
+  },
+  "АвиаПорт, рекорды Осипенко": {
+   "t": "AviaPort, de records van Osipenko",
+   "iz": "izobreteniya-02-13"
+  },
+  "АвиаПорт, сертификаты Бе-200 и Бе-103, 2002": {
+   "t": "AviaPort, Be-200 en Be-103 certificaten, 2002",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-10": {
+   "t": "Be-10",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-10 - testpilot.ru": {
+   "t": "Be-10 — testpilot.ru",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-10 - первый в мире серийный гидросамолет с реактивными двигателями и стреловидным крылом.": {
+   "t": "De Be-10 is's werelds eerste massaproductie-watervliegtuig met reactieve motoren en een spitsvleugel.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-10 - реактивная лодка, ему досталась скорость": {
+   "t": "Be-10 is een straalboot, hij heeft snelheid",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-10 - рекорд скорости 912 км/ч": {
+   "t": "Be-10 — snelheidsrecord van 912 km/u",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-10 не был первым гидросамолетом и первым реактивным гидросамолетом вообще: до него уже летал опытный реактивный Р-1 того же КБ Бериева.": {
+   "t": "De Be-10 was niet het eerste watervliegtuig en in het algemeen ook niet het eerste reactieve watervliegtuig: vóór hem vloog al een ervaren reactieve P-1 van hetzelfde KB Beriev.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-10 не был первым гидросамолетом и первым реактивным гидросамолетом вообще: до него уже летал опытный реактивный Р-1 того же КБ Бериева. Первенство - в серийной машине. Рекорд 912 км/ч 1961 года - отдельная заслуга, а не первенство.": {
+   "t": "De Be-10 was niet het eerste watervliegtuig en in het algemeen ook niet het eerste reactieve watervliegtuig: vóór hem vloog al een ervaren reactieve P-1 van hetzelfde KB Beriev. Het kampioenschap is in een seriewagen. Het record van 912 km/u in 1961 is een eer, geen kampioenschap.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-103 получил сертификат США - три машины привезли на авиашоу в Ошкош на \"Руслане\"": {
+   "t": "De Be-103 kreeg het certificaat van de VS — drie auto's werden meegenomen naar een vliegshow in Oshkosh op de Ruslan",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-12 - охотник за подлодками": {
+   "t": "Be-12, duikboot jager",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-12 летит над морем, внизу идут корабли": {
+   "t": "Be-12 vliegt over zee, er zijn schepen onderweg",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-12 летит низко над всплывшей атомной подводной лодкой": {
+   "t": "Be-12 vliegt laag boven een opgedoken nucleaire onderzeeër",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200": {
+   "t": "Be-200",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 - 14 сбросов за сутки": {
+   "t": "Be-200 — 14 stortingen per dag",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 - пожарный, ему досталась вода": {
+   "t": "Be-200 is een brandweerman, hij heeft water",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 в Греции - АвиаПорт, 2021": {
+   "t": "Be-200 in Griekenland — AviaPort, 2021",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 в Греции - ТАСС, 2021": {
+   "t": "Be-200 in Griekenland — TASS, 2021",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 в Израиле - РИА Новости, 25.11.2016": {
+   "t": "Be-200 in Israël — RIA Novosti, 25.11.2016",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 на скольжении опускает заборники и черпает воду в баки": {
+   "t": "Be-200 op glijbaan laat de afdichtingen zakken en put water in de tanks",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 набирает 12 тонн воды за 12 секунд - прямо на ходу, скользя по морю": {
+   "t": "De Be-200 haalt 12 ton water op in 12 seconden, terwijl hij door de zee glijdt",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бе-200 набирает 12 тонн воды за 12 секунд - прямо на ходу, скользя по морю.": {
+   "t": "De Be-200 haalt 12 ton water op in 12 seconden, terwijl hij door de zee glijdt.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бело-сине-красная модель легкой амфибии Бе-103": {
+   "t": "Wit-blauw-rood model van de lichte amfibie Be-103",
+   "iz": "izobreteniya-02-13"
+  },
+  "Бериев получил задание на реактивную летающую лодку Бе-10": {
+   "t": "Beriev kreeg een opdracht voor de jetvliegboot Be-10",
+   "iz": "izobreteniya-02-13"
+  },
+  "В 1937-м Осипенко на лодке Бериева побила рекорд итальянки сразу на 3310 метров": {
+   "t": "In 1937 versloeg Osipenko op de boot van Beriev het Italiaanse record met 3310 meter",
+   "iz": "izobreteniya-02-13"
+  },
+  "В 1943-м бомба с \"амбарчика\" подожгла немецкий пароход - немцы затопили его сами": {
+   "t": "In 1943 brandde een bom uit de \"Ambarchik\" een Duitse stoomboot in. De Duitsers hebben hem zelf laten verdrinken",
+   "iz": "izobreteniya-02-13"
+  },
+  "В 1944-м \"амбарчик\" вывез из болот англичан, сбитых после удара по \"Тирпицу\"": {
+   "t": "In 1944 haalde de 'ambarchist' de Engelsen uit het moeras, die neergeslagen waren na een aanval op de Tirpitz",
+   "iz": "izobreteniya-02-13"
+  },
+  "В 1961-м Бе-10 разогнали до 912 км/ч - рекорд летающих лодок не побит до сих пор": {
+   "t": "In 1961 werd de Be-10 tot 912 km/u versneld, een record dat nog steeds niet is overtroffen",
+   "iz": "izobreteniya-02-13"
+  },
+  "В 1961-м Бе-10 разогнали до 912 км/ч - рекорд летающих лодок не побит до сих пор.": {
+   "t": "In 1961 werd de Be-10 tot 912 km/u versneld, een record dat nog steeds niet is overtroffen.",
+   "iz": "izobreteniya-02-13"
+  },
+  "В Греции сомневались в русском самолете - Бе-200 сделал 18 сбросов за 2 часа": {
+   "t": "In Griekenland twijfelden ze aan het Russische vliegtuig. De Be-200 maakte 18 afzetsingen in 2 uur",
+   "iz": "izobreteniya-02-13"
+  },
+  "В Греции сомневались в русском самолете - Бе-200 сделал 18 сбросов за 2 часа.": {
+   "t": "In Griekenland twijfelden ze aan het Russische vliegtuig — de Be-200 maakte 18 afzetsingen in 2 uur.",
+   "iz": "izobreteniya-02-13"
+  },
+  "В Греции сомневались в русском самолете, а он сделал восемнадцать сбросов за два часа.": {
+   "t": "Grieken twijfelden aan een Russisch vliegtuig, maar het maakte achttien landingen in twee uur.",
+   "iz": "izobreteniya-02-13"
+  },
+  "В Ле-Бурже-1991 А-40 прозвали \"Мисс Париж\", на борт поднялся сам президент Миттеран": {
+   "t": "In Le Bourget in 1991 werd de A-40 \"Miss Parijs\" genoemd, met president Mitterrand aan boord",
+   "iz": "izobreteniya-02-13"
+  },
+  "В тысяча девятьсот шестьдесят первом году реактивную лодку Бе-10 разогнали до девятисот двенадцати километров в час.": {
+   "t": "In 1961 werd de Be-10 met een snelheid van 912 kilometer per uur versneld.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Г. М. Бериева\"": {
+   "t": "G. M. Berieva\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Г. М. Бериева\" - aviation21.ru": {
+   "t": "G. M. Berieva\" — aviation21.ru",
+   "iz": "izobreteniya-02-13"
+  },
+  "Георгий Михайлович Бериев, конструктор летающих лодок, и его таганрогское КБ": {
+   "t": "Georgi Mihailovich Beriev, constructeur van vliegende boten, en zijn Taganrog KB",
+   "iz": "izobreteniya-02-13"
+  },
+  "Главный конструктор летающих лодок": {
+   "t": "Hoofdconstructeur vliegende boten",
+   "iz": "izobreteniya-02-13"
+  },
+  "Голос ведет по залу летающих лодок Бериева: от рекорда Бе-10 через \"Альбатрос\" и Бе-200 - к охотнику за подлодками и \"амбарчику\" войны.": {
+   "t": "De stem voert Beriev door de zaal van vliegende boten: van het record Be-10 via \"Albatros\" en Be-200 — naar de jager op onderzeeërs en de oorlogs-ambarchist.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Голос ведет по залу летающих лодок Бериева: от рекорда Бе-10 через \"Альбатрос\" и Бе-200 - к охотнику за подлодками и \"амбарчику\" войны. Пять остановок.": {
+   "t": "De stem voert Beriev door de zaal van vliegende boten: van het record Be-10 via \"Albatros\" en Be-200 — naar de jager op onderzeeërs en de oorlogs-ambarchist. Vijf haltes.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Госкаталог музейного фонда РФ: негатив \"Бе-12 на взлете\", 1972, Центральный военно-морской музей": {
+   "t": "Staatscatalogus van het museumfonds van de Russische Federatie: negatief \"Be-12 in vlucht\", 1972, Centraal Militair Zeemuseum",
+   "iz": "izobreteniya-02-13"
+  },
+  "Дальше - противолодочная амфибия Бе-12.": {
+   "t": "Vervolgens de anti-boot amfibie Be-12.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Дальше - противолодочная амфибия Бе-12. За один тысяча девятьсот восемьдесят девятый год ее экипажи нашли двадцать девять чужих подводных лодок. На снимке рядом Бе-12 идет низко над всплывшей атомной подлодкой.": {
+   "t": "Vervolgens de anti-boot amfibie Be-12. In 1989 vonden haar bemanningen 29 onderzeeboten. In de nabijgelegen foto loopt Be-12 laag boven een opgedoken nucleaire onderzeeër.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Две машины - сто сорок восемь рекордов": {
+   "t": "Twee auto's, 148 records",
+   "iz": "izobreteniya-02-13"
+  },
+  "Двенадцать тонн за двенадцать секунд": {
+   "t": "Twaalf ton in twaalf seconden",
+   "iz": "izobreteniya-02-13"
+  },
+  "Для викторины нужен JavaScript. Ответы: 912 км/ч; 148; 12 секунд; 29; 18.": {
+   "t": "Je hebt JavaScript nodig voor deze quiz. Antwoorden: 912 km/u; 148; 12 seconden; 29; 18.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Днище самолета сделано как лодка - с острым килем и уступом-реданом": {
+   "t": "De bodem van het vliegtuig is gemaakt als een boot — met een scherpe keil en een helling",
+   "iz": "izobreteniya-02-13"
+  },
+  "До какой скорости разогнали Бе-10 в 1961 году?": {
+   "t": "Hoe snel werd de Be-10 in 1961 versneld?",
+   "iz": "izobreteniya-02-13"
+  },
+  "Еще 5 - про лодки Бериева": {
+   "t": "Nog vijf over de boten van Beriev",
+   "iz": "izobreteniya-02-13"
+  },
+  "За один 1989 год экипажи Бе-12 нашли 29 чужих подводных лодок": {
+   "t": "In 1989 vonden de bemanningen van Be-12 29 onderzeeboten",
+   "iz": "izobreteniya-02-13"
+  },
+  "За один 1989 год экипажи Бе-12 нашли 29 чужих подводных лодок.": {
+   "t": "In 1989 vonden de bemanningen van Be-12 29 andere onderzeeboten.",
+   "iz": "izobreteniya-02-13"
+  },
+  "За один тысяча девятьсот восемьдесят девятый год ее экипажи нашли двадцать девять чужих подводных лодок.": {
+   "t": "In 1989 vonden haar bemanningen 29 onderzeeboten.",
+   "iz": "izobreteniya-02-13"
+  },
+  "За сколько секунд Бе-200 набирает 12 тонн воды?": {
+   "t": "In hoeveel seconden haalt de Be-200 12 ton water op?",
+   "iz": "izobreteniya-02-13"
+  },
+  "Здравствуйте. Мы в зале летающих лодок Георгия Бериева. Таганрог, конструкторское бюро у самого моря. В тысяча девятьсот шестьдесят первом году реактивную лодку Бе-10 разогнали до девятисот двенадцати километров в час. Этот рекорд летающих лодок не побит до сих пор.": {
+   "t": "Hoe gaat het? We zijn in de zaal van Georg Beriev's vliegende boten. Taganrog, het ontwerpbureau bij de zee. In 1961 werd de Be-10 met een snelheid van 912 kilometer per uur versneld. Dat vliegende bootrecord is nog steeds ongeëvenaard.",
+   "iz": "izobreteniya-02-13"
+  },
+  "И последняя остановка - война.": {
+   "t": "En de laatste stop is oorlog.",
+   "iz": "izobreteniya-02-13"
+  },
+  "И последняя остановка - война. Летающая лодка МБР-2, которую звали \"амбарчиком\", в тысяча девятьсот сорок четвертом году вывезла из болот англичан, сбитых после удара по линкору \"Тирпиц\". Спасибо, что прошли зал с нами.": {
+   "t": "En de laatste stop is oorlog. De vliegende boot MBR-2, die 'ambarchist' heette, haalde in het jaar negentienhonderd vier en veertig de Engelsen uit het moeras die waren neergeschoten na een aanval op de lincoor Tirpitz. Bedankt voor het meegaan.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Израиль": {
+   "t": "Israël",
+   "iz": "izobreteniya-02-13"
+  },
+  "Израиль сам попросил Бе-200: за сутки 14 сбросов, почти 170 тонн воды на огонь": {
+   "t": "Israël heeft zelf om Be-200 gevraagd: 14 stortingen per dag, bijna 170 ton water op het vuur",
+   "iz": "izobreteniya-02-13"
+  },
+  "Иркутск": {
+   "t": "Irkutsk",
+   "iz": "izobreteniya-02-13"
+  },
+  "Иркутский областной краеведческий музей имени Н. Н. Муравьева-Амурского": {
+   "t": "Irkutsk Regionaal Museum voor Landschapswetenschappen van N.N.Muravyov-Amursky",
+   "iz": "izobreteniya-02-13"
+  },
+  "История ТАНТК имени Г. М. Бериева - АвиаПорт": {
+   "t": "Geschiedenis van de TANTK van G. M. Beriev — Aviaport",
+   "iz": "izobreteniya-02-13"
+  },
+  "Как самолет научился жить на воде": {
+   "t": "Hoe vliegtuigen op water leren leven",
+   "iz": "izobreteniya-02-13"
+  },
+  "Ле-Бурже": {
+   "t": "Le Bourget",
+   "iz": "izobreteniya-02-13"
+  },
+  "Летающая лодка МБР-2, которую звали \"амбарчиком\", в тысяча девятьсот сорок четвертом году вывезла из болот англичан, сбитых после удара по линкору \"Тирпиц\".": {
+   "t": "De vliegende boot MBR-2, die 'ambarchist' heette, haalde in het jaar negentienhonderd vier en veertig de Engelsen uit het moeras die waren neergeschoten na een aanval op de lincoor Tirpitz.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Летающие лодки Бе-6 летали прямо сквозь облака ядерных взрывов над Новой Землей": {
+   "t": "De vliegende boten van Be-6 vlogen dwars door de wolken van nucleaire explosies boven Nieuwe Aarde",
+   "iz": "izobreteniya-02-13"
+  },
+  "Летающие лодки и амфибии Бериева": {
+   "t": "Vliegende boten en amfibieën van Beriev",
+   "iz": "izobreteniya-02-13"
+  },
+  "Летчик-испытатель Таганрога": {
+   "t": "Testvlieger van Taganrog",
+   "iz": "izobreteniya-02-13"
+  },
+  "Машины": {
+   "t": "Auto's",
+   "iz": "izobreteniya-02-13"
+  },
+  "Машины Бериева": {
+   "t": "De auto's van Beriev",
+   "iz": "izobreteniya-02-13"
+  },
+  "Механик гидроаэродрома": {
+   "t": "Mechanist van het hydro-luchtvaartterrein",
+   "iz": "izobreteniya-02-13"
+  },
+  "Мировой рекорд скорости реактивного гидросамолета Бе-10": {
+   "t": "Wereldsnelheidsrecord van de Be-10",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель легкого самолета-амфибии \"Бе-103\"": {
+   "t": "Model van het lichte amfibie-vliegtuig \"Be-103\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель легкого самолета-амфибии \"Бе-103\", 1996": {
+   "t": "Model van een lichte amfibie-vliegtuig \"Be-103\", 1996",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель легкого самолета-амфибии \"Бе-103\", 1996.": {
+   "t": "Model van het lichte amfibie-vliegtuig \"Be-103\", 1996.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель легкого самолета-амфибии \"Бе-103\", 1996. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Model van het lichte amfibie-vliegtuig \"Be-103\", 1996. Bewaart het Centraal Militair-Zeemuseum van keizer Peter de Grote.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель реактивной летающей лодки Бе-10 светлого цвета на подставке": {
+   "t": "Model van de lichtgekleurde reactieve vliegende boot Be-10 op een onderstel",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель самолета \"Бе-10\"": {
+   "t": "Model van het vliegtuig \"Be-10\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель самолета \"Бе-10\", вторая половина XX века.": {
+   "t": "Model van het vliegtuig \"Be-10\", tweede helft van de XX eeuw.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель самолета \"Бе-10\", вторая половина XX века. Хранит Центральный музей Военно-воздушных сил.": {
+   "t": "Model van het vliegtuig \"Be-10\", tweede helft van de XX eeuw. Bewaart het Centraal Museum van de Luchtmacht.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель самолета Бе-6": {
+   "t": "Model van het vliegtuig Be-6",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель самолета Бе-6, 2006": {
+   "t": "Model van het vliegtuig Be-6, 2006",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель самолета Бе-6, 2006.": {
+   "t": "Model van het vliegtuig Be-6, 2006.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Модель самолета Бе-6, 2006. Хранит Музей боевой славы воинов-сибиряков Дома офицеров Новосибирского гарнизона.": {
+   "t": "Model van het vliegtuig Be-6, 2006. Het bewaart het Museum van de krijgsglorie van de Siberische strijders en het Officershuis van het Novosibirsk Garnizoen.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Музей боевой славы воинов-сибиряков Дома офицеров Новосибирского гарнизона": {
+   "t": "Museum van de strijdbare glorie van de Siberische krijgers Het Officershuis van het Novosibirsk Garnizoen",
+   "iz": "izobreteniya-02-13"
+  },
+  "Мы в зале летающих лодок Георгия Бериева.": {
+   "t": "We zijn in de zaal van Georg Beriev's vliegende boten.",
+   "iz": "izobreteniya-02-13"
+  },
+  "На А-40 \"Альбатрос\" поставили 148 мировых рекордов, а построили всего две машины": {
+   "t": "De A-40 \"Albatros\" heeft 148 wereldrecords opgesteld, maar slechts twee auto's gebouwd",
+   "iz": "izobreteniya-02-13"
+  },
+  "На А-40 \"Альбатрос\" поставили 148 мировых рекордов, а построили всего две машины.": {
+   "t": "Op de A-40 \"Albatros\" werden 148 wereldrecords neergezet, maar slechts twee auto's werden gebouwd.",
+   "iz": "izobreteniya-02-13"
+  },
+  "На Западе Бе-200 прозвали \"русским зверем\": он вдвое мощнее канадского соперника": {
+   "t": "In het Westen noemde men de Be-200 \"het Russische beest\": hij is twee keer zo krachtig als zijn Canadese tegenstander",
+   "iz": "izobreteniya-02-13"
+  },
+  "На Западе его прозвали \"русским зверем\".": {
+   "t": "In het Westen werd hij 'het Russische beest' genoemd.",
+   "iz": "izobreteniya-02-13"
+  },
+  "На авиасалоне в Ле-Бурже в тысяча девятьсот девяносто первом году ее прозвали \"Мисс Париж\", и на борт поднялся сам президент Франции.": {
+   "t": "Op de luchtvaartbeurs van Le Bourget in het jaar negentienhonderd één en negentig werd ze \"Miss Parijs\" genoemd, en de president van Frankrijk zat aan boord.",
+   "iz": "izobreteniya-02-13"
+  },
+  "На разбеге редан отрывает днище от воды, и самолет глиссирует": {
+   "t": "De radon scheidt de bodem van het water en het vliegtuig glijdt",
+   "iz": "izobreteniya-02-13"
+  },
+  "На снимке рядом Бе-12 идет низко над всплывшей атомной подлодкой.": {
+   "t": "In de nabijgelegen foto loopt Be-12 laag boven een opgedoken nucleaire onderzeeër.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Атомная ракетная подводная лодка проекта 667А и противолодочный самолет-амфибия Бе-12\"": {
+   "t": "Negatief \"Atomaire raketten onderzeeboot project 667A en anti-boot amfibie vliegtuig Be-12\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Атомная ракетная подводная лодка проекта 667А и противолодочный самолет-амфибия Бе-12\", начало 1970-х.": {
+   "t": "Negatief \"Atomaire raket onderzeeboot van project 667A en anti-boot vliegtuig-amfibie Be-12\", begin jaren 1970.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Атомная ракетная подводная лодка проекта 667А и противолодочный самолет-амфибия Бе-12\", начало 1970-х. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Negatief \"Atomaire raket onderzeeboot van project 667A en anti-boot vliegtuig-amfibie Be-12\", begin jaren 1970. Bewaart het Centraal Militair-Zeemuseum van keizer Peter de Grote.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Бе-12 на взлете\"": {
+   "t": "Negatieve Be-12 op weg",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Бе-12 на взлете\", 1972": {
+   "t": "Negatief van \"Be-12 in de lucht\", 1972",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Бе-12 на взлете\", 1972, Центральный военно-морской музей - Госкаталог музейного фонда РФ": {
+   "t": "Negatief \"Be-12 in de lucht\", 1972, Centraal Militair Zeemuseum — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Бе-12 на взлете\", 1972.": {
+   "t": "Negatief van \"Be-12 in de lucht\", 1972.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Бе-12 на взлете\", 1972. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Negatief van \"Be-12 in de lucht\", 1972. Bewaart het Centraal Militair-Zeemuseum van keizer Peter de Grote.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Учение в море.": {
+   "t": "Negatief \"Onderwijs op zee.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Учение в море. Противолодочный самолет-амфибия Бе-12\"": {
+   "t": "Negatief \"Onderwijs op zee. Het amfibie-vliegtuig Be-12\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Негатив \"Учение в море. Противолодочный самолет-амфибия Бе-12\", середина 1960-х. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Negatief \"Onderwijs op zee. Een amfibie-vliegtuig tegen schepen, Be-12\", midden jaren zestig. Bewaart het Centraal Militair-Zeemuseum van keizer Peter de Grote.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Новость об А-40 \"Альбатрос\" - Центральный военно-морской музей": {
+   "t": "Nieuws over A-40 \"Albatros\" — Centraal Militair Zeemuseum",
+   "iz": "izobreteniya-02-13"
+  },
+  "Он скользит по морю и на ходу набирает двенадцать тонн воды за двенадцать секунд.": {
+   "t": "Hij glijdt over de zee en haalt twaalf ton water op in twaalf seconden.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Ответы: 912 км/ч; 148; 12 секунд; 29; 18.": {
+   "t": "Antwoorden: 912 km/u; 148; 12 seconden; 29; 18.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Охотник за подлодками": {
+   "t": "Onderzeeër jager",
+   "iz": "izobreteniya-02-13"
+  },
+  "Первенство - в серийной машине.": {
+   "t": "Het kampioenschap is in een seriewagen.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Первый в мире серийный реактивный гидросамолет - Бе-10": {
+   "t": "Werelds eerste massaproductie-reactief watervliegtuig — Be-10",
+   "iz": "izobreteniya-02-13"
+  },
+  "Первый в мире серийный реактивный гидросамолет - Бе-10, 1961 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Werelds eerste seriële reactieve watervliegtuig — Be-10, 1961 — Museum \"Wat hebben de Russen als eersten in de wereld uitgevonden\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Первый в мире серийный реактивный гидросамолет построили в Таганроге: Бе-10 со стреловидным крылом в 1961 году разогнали до 912 км/ч": {
+   "t": "De eerste serie-reactieve watervliegtuig ter wereld werd gebouwd in Taganrog: de Be-10 met een pijlvormige vleugel versnelde in 1961 tot 912 km/u",
+   "iz": "izobreteniya-02-13"
+  },
+  "Поплавки под крыльями не дают завалиться на волне": {
+   "t": "De zwembaden onder de vleugels zorgen ervoor dat je niet op een golf valt",
+   "iz": "izobreteniya-02-13"
+  },
+  "Построили всего две машины, а мировых рекордов на них поставили сто сорок восемь.": {
+   "t": "Slechts twee auto's werden gebouwd en er werden 148 wereldrecords op gesteld.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Противолодочная амфибия Бе-12 - \"Независимое военное обозрение\", 27.07.2018": {
+   "t": "Tegenboot amfibie Be-12 — \"Onafhankelijk militair overzicht\", 27.07.2018",
+   "iz": "izobreteniya-02-13"
+  },
+  "Противолодочный самолет-амфибия Бе-12\"": {
+   "t": "Het amfibie-vliegtuig Be-12\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Противолодочный самолет-амфибия Бе-12\", середина 1960-х.": {
+   "t": "Een amfibie-vliegtuig tegen schepen, Be-12\", midden jaren zestig.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Р-1 - testpilot.ru": {
+   "t": "R-1 — testpilot.ru",
+   "iz": "izobreteniya-02-13"
+  },
+  "Р-1 на посадке подпрыгивал на 4 метра и зарывался в воду - укротили за 215 пробежек": {
+   "t": "R-1 sprong 4 meter op de landing en stortte in het water",
+   "iz": "izobreteniya-02-13"
+  },
+  "РИА Новости, 25.11.2016, Бе-200 в Израиле": {
+   "t": "RIA Novosti, 25.11.2016, Be-200 in Israël",
+   "iz": "izobreteniya-02-13"
+  },
+  "Рекорд 912 км/ч 1961 года - отдельная заслуга, а не первенство.": {
+   "t": "Het record van 912 km/u in 1961 is een eer, geen kampioenschap.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Рекорд Бе-10": {
+   "t": "Rekord Be-10",
+   "iz": "izobreteniya-02-13"
+  },
+  "Рекорд скорости Бе-10 поставили 7 августа 1961 года.": {
+   "t": "Het snelheidsrecord van de Be-10 werd op 7 augustus 1961 gezet.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Рекорды Полины Осипенко - АвиаПорт": {
+   "t": "De records van Polina Osipenko — AviaPort",
+   "iz": "izobreteniya-02-13"
+  },
+  "С. Куликов": {
+   "t": "S. Kulikov",
+   "iz": "izobreteniya-02-13"
+  },
+  "С. Куликов, \"Авиация и ядерные испытания\"": {
+   "t": "S. Kulikov, \"Aviatie en kernproeven\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "С. Куликов, \"Авиация и ядерные испытания\" - Военная литература": {
+   "t": "S. Kulikov, \"Aviatie en nucleaire proeven\" — Militaire literatuur",
+   "iz": "izobreteniya-02-13"
+  },
+  "Самолет-амфибия Бе-12 разбегается по воде на взлете, за ним тянется белый пенный след": {
+   "t": "Het amfibievliegtuig Be-12 vliegt weg over het water, gevolgd door een witte schuimtrail",
+   "iz": "izobreteniya-02-13"
+  },
+  "Серая модель летающей лодки Бе-6 с красными звездами на подставке": {
+   "t": "Een grijs model van de vliegende boot Be-6 met rode sterren op het onderstel",
+   "iz": "izobreteniya-02-13"
+  },
+  "Сертификаты Бе-200 и Бе-103 - АвиаПорт, 2002": {
+   "t": "Be-200 en Be-103 certificaten — AviaPort, 2002",
+   "iz": "izobreteniya-02-13"
+  },
+  "Сколько воды набирает Бе-200 за 12 секунд?": {
+   "t": "Hoeveel water haalt de Be-200 op in 12 seconden?",
+   "iz": "izobreteniya-02-13"
+  },
+  "Сколько мировых рекордов поставили на А-40 \"Альбатрос\"?": {
+   "t": "Hoeveel wereldrecords heeft de A-40 Albatross?",
+   "iz": "izobreteniya-02-13"
+  },
+  "Сколько сбросов сделал Бе-200 в Греции за 2 часа?": {
+   "t": "Hoeveel landingen heeft de Be-200 in Griekenland gemaakt in twee uur?",
+   "iz": "izobreteniya-02-13"
+  },
+  "Сколько чужих подлодок нашли экипажи Бе-12 за 1989 год?": {
+   "t": "Hoeveel buitenaardse duikboten vond de bemanning van Be-12 in 1989?",
+   "iz": "izobreteniya-02-13"
+  },
+  "Следующая машина - амфибия А-40 \"Альбатрос\".": {
+   "t": "De volgende auto is een A-40 Albatross.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Следующая машина - амфибия А-40 \"Альбатрос\". Построили всего две машины, а мировых рекордов на них поставили сто сорок восемь. На авиасалоне в Ле-Бурже в тысяча девятьсот девяносто первом году ее прозвали \"Мисс Париж\", и на борт поднялся сам президент Франции.": {
+   "t": "De volgende auto is een A-40 Albatross. Slechts twee auto's werden gebouwd en er werden 148 wereldrecords op gesteld. Op de luchtvaartbeurs van Le Bourget in het jaar negentienhonderd één en negentig werd ze \"Miss Parijs\" genoemd, en de president van Frankrijk zat aan boord.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Спасибо, что прошли зал с нами.": {
+   "t": "Bedankt voor het meegaan.",
+   "iz": "izobreteniya-02-13"
+  },
+  "ТАСС, Бе-200 в Греции, 2021": {
+   "t": "TASS, Be-200 in Griekenland, 2021",
+   "iz": "izobreteniya-02-13"
+  },
+  "Таганрог": {
+   "t": "Taganrog",
+   "iz": "izobreteniya-02-13"
+  },
+  "Таганрог, конструкторское бюро у самого моря.": {
+   "t": "Taganrog, het ontwerpbureau bij de zee.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Таганрогская школа Бериева: Бе-10 с рекордом 912 км/ч, А-40 со 148 мировыми рекордами и Бе-200, что набирает 12 тонн воды за 12 секунд.": {
+   "t": "Beriev's Taganrogse school: Be-10 met een record van 912 km/uur, A-40 met 148 wereldrecords en Be-200 die 12 ton water opneemt in 12 seconden.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Таганрогское КБ Георгия Бериева строило летающие лодки и амфибии: Бе-10 в 1961 году разогнали до 912 км/ч, А-40 поставил 148 мировых рекордов, Бе-200 набирает 12 тонн воды за 12 секунд.": {
+   "t": "Het Taganrogse KB van Georgij Beriev bouwde vliegende boten en amfibieën: Be-10 werd in 1961 tot 912 km/u versneld, A-40 zette 148 wereldrecords op, Be-200 verzamelt 12 ton water in 12 seconden.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Теперь пожарный Бе-200.": {
+   "t": "Nu de brandweerman Be-200.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Теперь пожарный Бе-200. Он скользит по морю и на ходу набирает двенадцать тонн воды за двенадцать секунд. На Западе его прозвали \"русским зверем\". В Греции сомневались в русском самолете, а он сделал восемнадцать сбросов за два часа.": {
+   "t": "Nu de brandweerman Be-200. Hij glijdt over de zee en haalt twaalf ton water op in twaalf seconden. In het Westen werd hij 'het Russische beest' genoemd. Grieken twijfelden aan een Russisch vliegtuig, maar het maakte achttien landingen in twee uur.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Ты прошел зал летающих лодок Бериева.": {
+   "t": "Je bent voorbij de vliegende boot van Beriev.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Фото · Бе-12 на взлете": {
+   "t": "Foto · Be-12 in de lucht",
+   "iz": "izobreteniya-02-13"
+  },
+  "Фотография \"Пожарный самолет Бе-200\"": {
+   "t": "Fotografie \"Beiervliegtuig Be-200\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Фотография \"Пожарный самолет Бе-200\", 1999.": {
+   "t": "Foto \"Brandvliegtuig Be-200\", 1999.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Фотография \"Пожарный самолет Бе-200\", 1999. Хранит Иркутский областной краеведческий музей имени Н. Н. Муравьева-Амурского.": {
+   "t": "Foto \"Brandvliegtuig Be-200\", 1999. Bewaart het Irkutsk Regionaal Museum voor Landschapswetenschappen van N.N.Muraviev-Amurski.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранит Иркутский областной краеведческий музей имени Н. Н. Муравьева-Амурского.": {
+   "t": "Bewaart het Irkutsk Regionaal Museum voor Landschapswetenschappen van N.N.Muraviev-Amurski.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранит Музей боевой славы воинов-сибиряков Дома офицеров Новосибирского гарнизона.": {
+   "t": "Het bewaart het Museum van de krijgsglorie van de Siberische strijders en het Officershuis van het Novosibirsk Garnizoen.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранит Центральный музей Военно-воздушных сил.": {
+   "t": "Bewaart het Centraal Museum van de Luchtmacht.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранится: Иркутский областной краеведческий музей имени Н. Н. Муравьева-Амурского.": {
+   "t": "Bewaard: Irkutsk Regionaal Museum voor Landschapswetenschappen van N.N.Muraviev-Amurski.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранится: Иркутский областной краеведческий музей имени Н. Н. Муравьева-Амурского. Госкаталог музейного фонда РФ": {
+   "t": "Bewaard: Irkutsk Regionaal Museum voor Landschapswetenschappen van N.N.Muraviev-Amurski. Staatscatalogus van het museumfonds",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранится: Музей боевой славы воинов-сибиряков Дома офицеров Новосибирского гарнизона.": {
+   "t": "Bewaard: Museum van de strijdbare glorie van Siberische strijders Huis van officieren van het Novosibirsk garnizoen.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранится: Музей боевой славы воинов-сибиряков Дома офицеров Новосибирского гарнизона. Госкаталог музейного фонда РФ": {
+   "t": "Bewaard: Museum van de strijdbare glorie van Siberische strijders Huis van officieren van het Novosibirsk garnizoen. Staatscatalogus van het museumfonds",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранится: Центральный музей Военно-воздушных сил.": {
+   "t": "Bewaarplaats: Centraal Museum van de Luchtmacht.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Хранится: Центральный музей Военно-воздушных сил. Госкаталог музейного фонда РФ": {
+   "t": "Bewaarplaats: Centraal Museum van de Luchtmacht. Staatscatalogus van het museumfonds",
+   "iz": "izobreteniya-02-13"
+  },
+  "Цветная фотография в раме: Бе-200 летит низко над бухтой с яхтами": {
+   "t": "Kleurfoto in een frame: Be-200 vliegt laag over de baai met jachten",
+   "iz": "izobreteniya-02-13"
+  },
+  "Центральный военно-морской музей, новость об А-40": {
+   "t": "Centraal Maritiem Museum, nieuws over de A-40",
+   "iz": "izobreteniya-02-13"
+  },
+  "Центральный музей ВВС": {
+   "t": "Centraal museum van de luchtmacht",
+   "iz": "izobreteniya-02-13"
+  },
+  "Центральный музей ВВС, \"Мировой рекорд скорости реактивного гидросамолета Бе-10\"": {
+   "t": "Centraal Museum van de Luchtmacht, \"Wereldsnelheidsrecord van de reactieve watervliegtuig Be-10\"",
+   "iz": "izobreteniya-02-13"
+  },
+  "Что сделать сейчас: выбери машину и нажми на подвиг, который она совершила.": {
+   "t": "Wat je nu moet doen is een auto kiezen en op de prestatie klikken die ze heeft verricht.",
+   "iz": "izobreteniya-02-13"
+  },
+  "Экипаж немецкой лодки BV-138 сдался в плен по наводке нашего МБР-2": {
+   "t": "De bemanning van de Duitse boot BV-138 heeft zich overgegeven op aanwijzing van onze ICBM-2",
+   "iz": "izobreteniya-02-13"
+  },
+  "Этот рекорд летающих лодок не побит до сих пор.": {
+   "t": "Dat vliegende bootrecord is nog steeds ongeëvenaard.",
+   "iz": "izobreteniya-02-13"
+  },
+  "за 12 минут": {
+   "t": "voor 12 minuten",
+   "iz": "izobreteniya-02-13"
+  },
+  "за 12 секунд": {
+   "t": "voor 12 seconden",
+   "iz": "izobreteniya-02-13"
+  },
+  "за 2 минуты": {
+   "t": "voor 2 minuten",
+   "iz": "izobreteniya-02-13"
+  },
+  "км/ч - рекорд Бе-10": {
+   "t": "km/u — Be-10 record",
+   "iz": "izobreteniya-02-13"
+  },
+  "мировых рекордов А-40": {
+   "t": "Wereldrecords A-40",
+   "iz": "izobreteniya-02-13"
+  },
+  "начало 1970-х": {
+   "t": "Begin jaren zeventig",
+   "iz": "izobreteniya-02-13"
+  },
+  "не установлена; в Госкаталоге предмет датирован второй половиной XX века": {
+   "t": "niet vastgesteld; in de Staatscatalogus is het voorwerp gedateerd op de tweede helft van de XX eeuw",
+   "iz": "izobreteniya-02-13"
+  },
+  "подлодок нашли Бе-12 за 1989 год": {
+   "t": "Onderzeeër gevonden Be-12 voor 1989",
+   "iz": "izobreteniya-02-13"
+  },
+  "рекорд скорости Бе-10 в 1961 году - для летающих лодок не побит до сих пор": {
+   "t": "Het snelheidsrecord van de Be-10 uit 1961 is nog steeds onverslaanbaar voor vliegende boten",
+   "iz": "izobreteniya-02-13"
+  },
+  "середина 1960-х": {
+   "t": "Midden jaren zestig",
+   "iz": "izobreteniya-02-13"
+  },
+  "тонн воды за 12 секунд у Бе-200": {
+   "t": "ton water per 12 seconden bij Be-200",
+   "iz": "izobreteniya-02-13"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Иркутский областной краеведческий музей имени Н. Н. Муравьева-Амурского · Госкаталог": {
+   "t": "citatie in wetenschappelijke en onderwijsdoeleinden (artikel 1274 van het RF-VK) · N.N.Muravjev-Amurskij naam Irkutsk Regionaal Museum voor Landschapswetenschappen · Staatscatalogus",
+   "iz": "izobreteniya-02-13"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей боевой славы воинов-сибиряков Дома офицеров Новосибирского гарнизона · Госкаталог": {
+   "t": "citatie in wetenschappelijke en onderwijsdoeleinden (artikel 1274 van het RF-VK) · Museum van de krijgsglorie van de Siberische strijders Het Officershuis van het Novosibirsk Garnizoen · Staatscatalogus",
+   "iz": "izobreteniya-02-13"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Центральный музей Военно-воздушных сил · Госкаталог": {
+   "t": "citatie in wetenschappelijke en onderwijsdoeleinden (artikel 1274 van het RF-VK) · Centraal museum van de Luchtmacht · Staatscatalogus",
+   "iz": "izobreteniya-02-13"
+  },
+  "🎮 Чей это подвиг": {
+   "t": "Van wie is dit?",
+   "iz": "izobreteniya-02-13"
+  }
+ }
+}

@@ -1,0 +1,941 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Аэросани \"Амфибия\" проходимы по снегу, воде, тонкому льду\"": {
+   "t": "\"Aerosat Amphibia berjalan di atas salju, air, es tipis\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани \"Амфибия\" проходимы по снегу, воде, тонкому льду\" (Чукотка), 1966.": {
+   "t": "\"Aerosani \"Amfibia\" berjalan di atas salju, air, es tipis\" (Chukotka), 1966.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани \"Амфибия\" проходимы по снегу, воде, тонкому льду\" (Чукотка), 1966. Хранит Музейный центр \"Наследие Чукотки\", Анадырь.": {
+   "t": "\"Aerosani \"Amfibia\" berjalan di atas salju, air, es tipis\" (Chukotka), 1966. Menyimpan Pusat Museum \"Warisan Chukotka\", Anadyr.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани в России\"": {
+   "t": "\"Aerosani di Rusia\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани в боях за Родину\"": {
+   "t": "\"Aerosani dalam Pertempuran untuk Tanah Air\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани в боях за Родину\", \"Моделист-конструктор\"": {
+   "t": "\"Aerosani dalam pertarungan untuk tanah air\", \"Model-konstruktor\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани конструкции Неждановского.": {
+   "t": "\"Aerosol konstruksi Nejdanovsky.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани конструкции Неждановского. Изучение работы пропеллеров\"": {
+   "t": "\"Aerosol konstruksi Nejdanovsky. Mempelajari pekerjaan propeller \"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани конструкции Неждановского. Изучение работы пропеллеров\". Хранит Историко-краеведческий музей г. Балашихи, Балашиха.": {
+   "t": "\"Aerosol konstruksi Nejdanovsky. \"Melajari cara kerja propeller\". Disimpan oleh Museum Sejarah dan Pengetahuan Daerah. Balashih, Balashih.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани проходят через город Гжатск\"": {
+   "t": "\"Aerosani melewati kota Gjatsk\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани проходят через город Гжатск\", март 1943.": {
+   "t": "\"Aerosani melewati kota Gjatsk\", Maret 1943.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани проходят через город Гжатск\", март 1943. Хранит Музей современной истории России, Москва.": {
+   "t": "\"Aerosani melewati kota Gjatsk\", Maret 1943. Disimpan di Museum Sejarah Modern Rusia, Moskow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани уходят в дозор\"": {
+   "t": "\"Aerosans pergi berjaga-jaga\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани уходят в дозор\" (Ленинград), 1941-1944. Хранит Государственный мемориальный музей обороны и блокады Ленинграда, Санкт-Петербург.": {
+   "t": "\"Aerosani pergi ke penjaga\" (Leningrad), 1941-1944. Menyimpan Museum Pertahanan dan Blokade Negara Leningrad, St. Petersburg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани уходят в дозор\", Ленинград, 1941-1944": {
+   "t": "\"Aerosani pergi ke penjaga\", Leningrad, 1941-1944",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Аэросани\", \"Коммерсантъ\"": {
+   "t": "\"Aerosani\", \"Komersant\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Винт от аэросаней\"": {
+   "t": "\"Angin dari Aerosauna\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Винт от аэросаней\" (Нижний Новгород), 1930-е. Хранит Краеведческий музей г. Ломоносова, Ломоносов.": {
+   "t": "\"Angin dari aerosan\" (Nizhny Novgorod), 1930-an. Disimpan di Museum Ilmu Pengetahuan Daerah. Lomonosov, Lomonosov. Apa yang terjadi?",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Винт от аэросаней\", 1930-е": {
+   "t": "\"Angin dari Aerosauna\", tahun 1930-an",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Волховский фронт.": {
+   "t": "\"Volkhov Front.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Волховский фронт. Аэросани для транспортировки раненых бойцов\"": {
+   "t": "\"Volkhov Front. Aerosani untuk mengangkut prajurit yang terluka\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Волховский фронт. Аэросани для транспортировки раненых бойцов\", зима 1942. Хранит Государственный музей истории Санкт-Петербурга, Санкт-Петербург.": {
+   "t": "\"Volkhov Front. Aerosani untuk mengangkut prajurit yang terluka\", musim dingin 1942. Ini disimpan di Museum Sejarah Negeri St. Petersburg, St. Petersburg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Капитан Прохотилов ставит боевую задачу экипажам аэросаней\"": {
+   "t": "\"Kapten Prokhotilov menempatkan tugas tempur untuk awak aerosan\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Капитан Прохотилов ставит боевую задачу экипажам аэросаней\", январь 1944.": {
+   "t": "\"Kapten Prokhotilov mengajukan tugas tempur kepada awak pesawat udara\", Januari 1944.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Капитан Прохотилов ставит боевую задачу экипажам аэросаней\", январь 1944. Хранит Музей современной истории России, Москва.": {
+   "t": "\"Kapten Prokhotilov mengajukan tugas tempur kepada awak pesawat udara\", Januari 1944. Disimpan di Museum Sejarah Modern Rusia, Moskow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Коммерсантъ\"": {
+   "t": "Kommersant",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Музеи города Юрьевца\"": {
+   "t": "\"Museum kota Yurievts\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"На Ладоге\"": {
+   "t": "\"Di Ladoga\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Снежные танки на лыжах - к победе\"": {
+   "t": "\"Tank salju di atas ski — untuk kemenangan\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Снежные танки на лыжах - к победе\", History.ru": {
+   "t": "\"Tank salju di atas ski — untuk kemenangan\", History.ru",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Солдатский долг\"": {
+   "t": "\"Kewajiban Tentara\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Солдатский долг\", глава 9": {
+   "t": "\"Tugas Tentara\", Bab 9",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Туполев\"": {
+   "t": "\"Tupolev\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Участники Всесоюзного аэросанного пробега при осмотре аэросаней на р.": {
+   "t": "\"Para peserta dari All-Union Aerobike Run saat memeriksa aerobik di r.",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Участники Всесоюзного аэросанного пробега при осмотре аэросаней на р. Волге\"": {
+   "t": "\"Para peserta dari All-Union Aerobike Run saat memeriksa aerobik di r. Volga\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "\"Участники Всесоюзного аэросанного пробега при осмотре аэросаней на р. Волге\" (г. Юрьевец, река Волга), 1929. Хранит \"Музеи города Юрьевца\", Юрьевец.": {
+   "t": "\"Para peserta dari All-Union Aerobike Run saat memeriksa aerobik di r. Volga\" (d. Yuryevets, Sungai Volga), 1929. Menyimpan \"Museum kota Yurievets\", Yurievets.",
+   "iz": "izobreteniya-02-10"
+  },
+  "1 минута 30 секунд": {
+   "t": "1 menit 30 detik",
+   "iz": "izobreteniya-02-10"
+  },
+  "10 февраля - день музея; точный день, когда Неждановский построил аэросани в 1904 году, в источниках не назван.": {
+   "t": "10 Februari — hari museum; hari yang tepat ketika Nejdanavskiy membangun aerosan pada tahun 1904, tidak disebutkan dalam sumber.",
+   "iz": "izobreteniya-02-10"
+  },
+  "10 февраля · Аэросани": {
+   "t": "10 Februari · Aerosani",
+   "iz": "izobreteniya-02-10"
+  },
+  "1904 · Россия, инженер С. С. Неждановский": {
+   "t": "1904 · Rusia, insinyur S",
+   "iz": "izobreteniya-02-10"
+  },
+  "2,1 тысячи": {
+   "t": "2,1 ribu",
+   "iz": "izobreteniya-02-10"
+  },
+  "20 км/ч": {
+   "t": "20 km/jam",
+   "iz": "izobreteniya-02-10"
+  },
+  "200 км/ч": {
+   "t": "200 km/jam",
+   "iz": "izobreteniya-02-10"
+  },
+  "39 сек": {
+   "t": "39 detik",
+   "iz": "izobreteniya-02-10"
+  },
+  "74,7 км/ч": {
+   "t": "74,7 km/jam",
+   "iz": "izobreteniya-02-10"
+  },
+  "II-А-1220 н": {
+   "t": "II-A-1220 n",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани \"Амфибия\" с закрытой кабиной на снегу": {
+   "t": "Aerosani \"Amphibia\" dengan kabin tertutup di atas salju",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани АНТ-III стали первыми цельнометаллическими санями.": {
+   "t": "Aerosani ANT-III menjadi sledge pertama yang terbuat dari logam.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани АНТ-IV экспонировались на международной выставке в Берлине в 1928 году.": {
+   "t": "Aerosani ANT-IV dipamerkan di pameran internasional di Berlin pada tahun 1928.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани Неждановского": {
+   "t": "Aerosani dari Nejdanovsky",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани для транспортировки раненых бойцов\"": {
+   "t": "Aerosani untuk mengangkut prajurit yang terluka\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани, первые в мире · начало XX века": {
+   "t": "Aerosani, yang pertama di dunia · awal abad ke-20",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросани, первые в мире · начало XX века - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Aerosani, yang pertama di dunia · awal abad XX — Museum \"Apa yang diciptakan orang Rusia pertama di dunia\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Аэросанная рота из четырнадцати пулеметов с ходу разметала двести немецких лыжников, а батальон за одну ночь прошел по льду Ладоги в тыл врага и вывез разведчиков с пленными.": {
+   "t": "Aerasi perusahaan dari empat belas peluru senapan dengan berjalan menyebar dua ratus pemain ski Jerman, dan batalyon dalam satu malam melewati es Ladoga ke belakang musuh dan membawa pengintai dengan tawanan.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Балашихи (БИКМ КП-576, инв. № ФАВ-159).": {
+   "t": "No FAV-159).",
+   "iz": "izobreteniya-02-10"
+  },
+  "Балашихи, Балашиха.": {
+   "t": "Balashih, Balashih.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Боевая машина при необходимости могла тащить на буксире до двух десятков лыжников.": {
+   "t": "Jika perlu, mobil tempur dapat menyeret hingga dua lusin pemain ski.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Боевые аэросани с пропеллером сзади уходят по снегу в дозор": {
+   "t": "Pesawat udara tempur dengan baling-baling di belakang pergi melalui salju ke patroli",
+   "iz": "izobreteniya-02-10"
+  },
+  "Боевые сани НКЛ-двадцать шесть придумал Наркомлес, а сердце им дал мотор учебного самолета У-два.": {
+   "t": "Lari tempur NKL-dua puluh enam diciptakan oleh Narkomles, dan jantungnya diberikan oleh motor pesawat latihan U-2.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В 1904 г. инженером С.С. Неждановским был сконструирован аппарат, ставший вскоре незаменимым транспортным средством для передвижения по снежным покровам.": {
+   "t": "Pada tahun 1904, insinyur S.S. Nejdanovsky merancang sebuah mesin yang segera menjadi alat transportasi untuk bergerak di atas salju.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В 1926 году он принял участие в пробеге Москва - Ленинград - Москва за штурвалом аэросаней АНТ-V.": {
+   "t": "Pada tahun 1926 ia mengambil bagian dalam lari Moskow — Leningrad — Moskow di belakang setir pesawat terbang ANT-V.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В голодном девятнадцатом году под аэросани за четыре дня создали целую комиссию КОМПАС и дали девять миллионов рублей, а заказ ЦАГИ подкрепили пайком - едой платили за машины.": {
+   "t": "Pada tahun ke-19 yang kelaparan, di bawah Aerosan dalam empat hari mereka membentuk seluruh komisi KOMPAS dan memberikan sembilan juta rubel, dan pesanan TsAGI didukung dengan jatah — makanan dibayar untuk mobil.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В каком году Неждановский построил первые в мире аэросани?": {
+   "t": "Pada tahun apa Nejdanovsky membangun aerosan pertama di dunia?",
+   "iz": "izobreteniya-02-10"
+  },
+  "В тысяча девятьсот десятом году студент Сикорский разогнал сани до семидесяти четырех и семи десятых километра в час на моторе в тридцать сил.": {
+   "t": "Pada tahun 1910, mahasiswa Sikorsky mengayuh kereta luncur hingga tujuh puluh empat kilometer per jam dengan motor tiga puluh kekuatan.",
+   "iz": "izobreteniya-02-10"
+  },
+  "В тысяча девятьсот десятом году студент Сикорский разогнал сани до семидесяти четырех и семи десятых километра в час на моторе в тридцать сил. В голодном девятнадцатом году под аэросани за четыре дня создали целую комиссию КОМПАС и дали девять миллионов рублей, а заказ ЦАГИ подкрепили пайком - едой платили за машины. Туполев сделал цельнометаллические сани АНТ-третий раньше, чем свои металлические самолеты, и сам сел за руль в пробеге Москва - Ленинград - Москва тысяча девятьсот двадцать шестого года.": {
+   "t": "Pada tahun 1910, mahasiswa Sikorsky mengayuh kereta luncur hingga tujuh puluh empat kilometer per jam dengan motor tiga puluh kekuatan. Pada tahun ke-19 yang kelaparan, di bawah Aerosan dalam empat hari mereka membentuk seluruh komisi KOMPAS dan memberikan sembilan juta rubel, dan pesanan TsAGI didukung dengan jatah — makanan dibayar untuk mobil. Tupolev membuat sleigh ANT-tiga dari logam utuh lebih awal daripada pesawat logamnya, dan dia sendiri mengemudi di Moscow — Leningrad — Moskow pada tahun seribu sembilan ratus dua puluh enam.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Взятые в этой стычке пленные в один голос говорили, что эта атака их ошеломила: они приняли аэросани за танки и были поражены, почему же машины как будто летят по глубокому снегу.": {
+   "t": "Para tawanan dalam pertempuran itu mengatakan bahwa mereka terkejut dengan serangan tersebut, karena mereka mengira pesawat-pesawat ini adalah tank dan bertanya-tanya mengapa mobil-mobil itu seolah-olah terbang di atas salju yang dalam.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Винт толкает воздух назад, и сани скользят вперед по насту": {
+   "t": "Angin memaksa udara mundur, dan kereta luncur meluncur ke depan",
+   "iz": "izobreteniya-02-10"
+  },
+  "Водитель аэросанного батальона": {
+   "t": "Pemandu batalyon aerosan",
+   "iz": "izobreteniya-02-10"
+  },
+  "Волге\"": {
+   "t": "Volga\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Волге\" (г.": {
+   "t": "Volga\" (d.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Волховский фронт": {
+   "t": "Front Volkhov",
+   "iz": "izobreteniya-02-10"
+  },
+  "Всего в 1941-1944 гг. было сформировано 70 аэросанных боевых и транспортных батальонов - это 2,1 тыс. машин.": {
+   "t": "Hanya pada tahun 1941-1944 dibentuk 70 batalion tempur dan transportasi aerosan — ini 2,1 ribu mesin.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Вы должны провести в эту точку аэросанный батальон, посадить на сани разведчиков и пленных и возвратиться тем же маршрутом…": {
+   "t": "Kau harus mengantarkan batalyon udara ke tempat ini, pasang pengintai dan tawanan di atas kereta luncur dan kembali dengan rute yang sama...",
+   "iz": "izobreteniya-02-10"
+  },
+  "Где граница: первым в мире стал аппарат Неждановского 1904 года; схема с толкающим винтом сзади стала главной в аэросаностроении позже.": {
+   "t": "Di mana batasnya: pertama di dunia adalah aparat Nejdanavsky tahun 1904; skema dengan sekrup dorong dari belakang menjadi yang utama dalam konstruksi udara kemudian.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Гжатск": {
+   "t": "Gjatsk",
+   "iz": "izobreteniya-02-10"
+  },
+  "Голос ведет по залу аэросаней: от первых в мире саней Неждановского через рекорд студента Сикорского и лед Кронштадта - к семидесяти батальонам войны.": {
+   "t": "Suara mengantarkan ke ruang aerosan: dari yang pertama di dunia, Nedjanovsky, melalui rekor siswa Sikorski dan es Kronstadt — hingga tujuh puluh batalyon perang.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Голос ведет по залу аэросаней: от первых в мире саней Неждановского через рекорд студента Сикорского и лед Кронштадта - к семидесяти батальонам войны. Четыре остановки.": {
+   "t": "Suara mengantarkan ke ruang aerosan: dari yang pertama di dunia, Nedjanovsky, melalui rekor siswa Sikorski dan es Kronstadt — hingga tujuh puluh batalyon perang. Empat pemberhentian.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Госкаталог музейного фонда РФ: фото и предметы об аэросанях": {
+   "t": "Daftar Negara Museum Dana Rusia: foto dan benda-benda tentang aerosan",
+   "iz": "izobreteniya-02-10"
+  },
+  "ДФ1 5": {
+   "t": "DF1 5",
+   "iz": "izobreteniya-02-10"
+  },
+  "Двое саней погибли, попав в проруби.": {
+   "t": "Dua orang meninggal karena terjatuh ke jurang.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Для викторины нужен JavaScript. Ответы: в 1904 году; 74,7 км/ч; за танки; 70; сами сани.": {
+   "t": "Javascript diperlukan untuk membuat kuis ini. Jawaban: pada tahun 1904; 74,7 km/jam; untuk tank; 70; mereka sendiri.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Для проведения работы выделяется 9 миллионов рублей, из них один миллион - немедленно.": {
+   "t": "Untuk melakukan pekerjaan ini, 9 juta rubel dialokasikan, dari itu satu juta — segera.",
+   "iz": "izobreteniya-02-10"
+  },
+  "До какой скорости Сикорский разогнал сани в 1910 году?": {
+   "t": "Seberapa cepat Sikorsky menggerakkan kereta luncurnya pada tahun 1910?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Еще 28 августа 1919 года Совет обороны предложил ЦАГИ построить серию аэросаней, подтвердив заказ не только революционной необходимостью, но и существенным пайком, так необходимым в голодной тогда стране.": {
+   "t": "Pada tanggal 28 Agustus 1919, Dewan Pertahanan mengusulkan kepada TsAGI untuk membangun serangkaian aerosan, menegaskan pesanan tidak hanya sebagai kebutuhan revolusioner, tetapi juga sebagai bagian penting yang sangat diperlukan di negara yang kelaparan saat itu.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Еще 5 - про сани Туполева и войну": {
+   "t": "5 lainnya adalah tentang Tupolev dan perang",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали 70 аэросанных батальонов - 2,1 тысячи машин от Москвы до Сталинграда": {
+   "t": "Selama perang mengumpulkan 70 batalion aerosan — 2,1 ribu mobil dari Moskow ke Stalingrad",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали 70 аэросанных батальонов - 2,1 тысячи машин от Москвы до Сталинграда.": {
+   "t": "Selama perang mengumpulkan 70 batalion aerosan — 2,1 ribu mobil dari Moskow ke Stalingrad.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали семьдесят аэросанных батальонов - две тысячи сто машин от Москвы до Сталинграда.": {
+   "t": "Selama perang mengumpulkan tujuh puluh battalion aerosan — dua ribu seratus mobil dari Moskow ke Stalingrad.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За войну собрали семьдесят аэросанных батальонов - две тысячи сто машин от Москвы до Сталинграда. Боевые сани НКЛ-двадцать шесть придумал Наркомлес, а сердце им дал мотор учебного самолета У-два. Одни такие сани тащили за собой на буксире до двух десятков лыжников. Игра - наверху страницы, ниже - викторина и источники. Спасибо, что были с нами.": {
+   "t": "Selama perang mengumpulkan tujuh puluh battalion aerosan — dua ribu seratus mobil dari Moskow ke Stalingrad. Lari tempur NKL-dua puluh enam diciptakan oleh Narkomles, dan jantungnya diberikan oleh motor pesawat latihan U-2. Beberapa kereta luncur seperti itu ditarik hingga dua lusin pemain ski. Permainan ada di bagian atas halaman, pertanyaan dan sumbernya ada di bagian bawah. Terima kasih sudah berkunjung.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За танки, летящие по глубокому снегу.": {
+   "t": "Untuk tank terbang di atas salju yang dalam.",
+   "iz": "izobreteniya-02-10"
+  },
+  "За что пленные немцы приняли аэросани?": {
+   "t": "Mengapa tawanan Jerman mengambil aerosol?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Здравствуйте. Мы в зале аэросаней. Там, где есть только снег, Россия сделала машину без колес и гусениц: пропеллер гонит сани по насту быстрее автомобиля. Первые в мире аэросани построил русский инженер Неждановский в тысяча девятьсот четвертом году.": {
+   "t": "Halo, ada apa? Kami berada di ruang aerobik. Di tempat yang hanya ada salju, Rusia membuat mobil tanpa roda dan ulat: baling-baling mengejar kereta luncur lebih cepat dari mobil. Aerosan pertama di dunia dibangun oleh seorang insinyur Rusia Nejdanovsky pada tahun seribu sembilan ratus empat.",
+   "iz": "izobreteniya-02-10"
+  },
+  "И.И. Сикорский и Ф.И. Былинкин построили аэросани с авиационным двигателем воздушного охлаждения \"Анзани\" мощностью в 30 л. с., что позволило развить скорость до 74,7 км/ч.": {
+   "t": "I.I. Sikorski dan F.I. Bylinkin membangun aerosan dengan mesin pendingin udara \"Anzani\" berkapasitas 30 lps, yang memungkinkan untuk mengembangkan kecepatan hingga 74,7 km / jam.",
+   "iz": "izobreteniya-02-10"
+  },
+  "ИТ ЛКМ-37": {
+   "t": "IT LKM-37",
+   "iz": "izobreteniya-02-10"
+  },
+  "Изучение работы пропеллеров\"": {
+   "t": "Mempelajari pekerjaan propeller \"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Изучение работы пропеллеров\".": {
+   "t": "\"Melajari cara kerja propeller\".",
+   "iz": "izobreteniya-02-10"
+  },
+  "Инженер Неждановский в 1904 году построил первые в мире аэросани: пропеллер гонит сани по снегу без колес и гусениц.": {
+   "t": "Insinyur Nezdyanovsky pada tahun 1904 membangun aerosan pertama di dunia: sebuah propeller mengusir saninya melalui salju tanpa roda dan caterpillar.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Инженер С. С. Неждановский построил первые в мире аэросани - сани с воздушным винтом для передвижения по снегу.": {
+   "t": "Insinyur S.S.Nedzhdanovsky membangun aerosan pertama di dunia, yaitu saninya dengan sekrup udara untuk bergerak di atas salju.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Историко-краеведческий музей г. Балашихи": {
+   "t": "Museum sejarah dan geografi Balashihi",
+   "iz": "izobreteniya-02-10"
+  },
+  "История в 39 секунд": {
+   "t": "Cerita dalam 39 detik",
+   "iz": "izobreteniya-02-10"
+  },
+  "К. К. Рокоссовский": {
+   "t": "K. K. Rokossovsky",
+   "iz": "izobreteniya-02-10"
+  },
+  "К. К. Рокоссовский, \"Солдатский долг\"": {
+   "t": "K. K. Rokossovsky, \"Tugas Tentara\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Как появились аэросани": {
+   "t": "Bagaimana Aerosanitas Berasal",
+   "iz": "izobreteniya-02-10"
+  },
+  "Киев": {
+   "t": "kota Kiev",
+   "iz": "izobreteniya-02-10"
+  },
+  "Колонна аэросаней идет по заснеженной улице города": {
+   "t": "Kolom aerobik berjalan di jalanan kota yang tertutup salju",
+   "iz": "izobreteniya-02-10"
+  },
+  "Командир стоит перед строем экипажей у аэросаней на снегу": {
+   "t": "Komandan berdiri di depan barisan kru di atas salju",
+   "iz": "izobreteniya-02-10"
+  },
+  "Краеведческий музей г. Ломоносова": {
+   "t": "Museum sejarah kota Lomonosova",
+   "iz": "izobreteniya-02-10"
+  },
+  "Кто начал первым - тот и первый в мире": {
+   "t": "Siapa yang memulai pertama, dialah yang pertama di dunia",
+   "iz": "izobreteniya-02-10"
+  },
+  "Кто получил орден Красного Знамени под Кронштадтом?": {
+   "t": "Siapa yang menerima Order of the Red Banner di Kronstadt?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Лед Кронштадта и Ладоги": {
+   "t": "Es Kronstadt dan Ladoga",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ломоносов": {
+   "t": "Lomonosov",
+   "iz": "izobreteniya-02-10"
+  },
+  "Люди в зимней одежде осматривают аэросани на льду Волги": {
+   "t": "Orang-orang dengan pakaian musim dingin memeriksa aerosol di es Volga",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке": {
+   "t": "M. B. Saucke",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке, \"Аэросани в России\"": {
+   "t": "M. B. Saukke, \"Aerosani di Rusia\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке.": {
+   "t": "M. B. Saucke.",
+   "iz": "izobreteniya-02-10"
+  },
+  "М. Б. Саукке. \"Аэросани в России\"": {
+   "t": "M. B. Saucke. \"Aerosani di Rusia\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Мастер аэросаней": {
+   "t": "Master aerobik",
+   "iz": "izobreteniya-02-10"
+  },
+  "Машина без колес": {
+   "t": "Mobil tanpa roda",
+   "iz": "izobreteniya-02-10"
+  },
+  "Металл Туполев сначала проверял на санях": {
+   "t": "Tupolev pertama kali memeriksa logamnya di atas kereta luncur",
+   "iz": "izobreteniya-02-10"
+  },
+  "Механик пропеллера": {
+   "t": "Mekanik propeller",
+   "iz": "izobreteniya-02-10"
+  },
+  "Мы в зале аэросаней.": {
+   "t": "Kami berada di ruang aerobik.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин": {
+   "t": "N. G. Bodrichin",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин, \"Туполев\"": {
+   "t": "N. G. Bodrichin, \"Tupolev\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин.": {
+   "t": "N. G. Bodrichin.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Н. Г. Бодрихин. \"Туполев\"": {
+   "t": "N. G. Bodrichin. \"Tupolev\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Наркомлес - это лесной наркомат военных лет": {
+   "t": "Narkomles adalah narkomat hutan tahun-tahun perang",
+   "iz": "izobreteniya-02-10"
+  },
+  "Одни такие сани тащили за собой на буксире до двух десятков лыжников.": {
+   "t": "Beberapa kereta luncur seperti itu ditarik hingga dua lusin pemain ski.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Орденом Красного Знамени наградили сами аэросани, прорвавшиеся по льду в Кронштадт.": {
+   "t": "Orde Bendera Merah dianugerahi oleh para aerosan yang menerobos es di Kronstadt.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ответы: в 1904 году; 74,7 км/ч; за танки; 70; сами сани.": {
+   "t": "Jawaban: pada tahun 1904; 74,7 km/jam; untuk tank; 70; mereka sendiri.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Первые в мире аэросани Неждановский построил в 1904 году.": {
+   "t": "Aerosan pertama di dunia dibangun oleh Nejdanavsky pada tahun 1904.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Первые в мире аэросани построил русский инженер Неждановский в 1904 году": {
+   "t": "Aerosan pertama di dunia dibangun oleh insinyur Rusia Nejdanovsky pada tahun 1904",
+   "iz": "izobreteniya-02-10"
+  },
+  "Первые в мире аэросани построил русский инженер Неждановский в 1904 году.": {
+   "t": "Aerosan pertama di dunia dibangun oleh insinyur Rusia Nejdanovsky pada tahun 1904.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Первые в мире аэросани построил русский инженер Неждановский в тысяча девятьсот четвертом году.": {
+   "t": "Aerosan pertama di dunia dibangun oleh seorang insinyur Rusia Nejdanovsky pada tahun seribu sembilan ratus empat.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Пленные немцы приняли аэросани за танки, летящие по глубокому снегу.": {
+   "t": "Para tawanan Jerman mengira pesawat-pesawat itu adalah tank yang terbang di atas salju.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Под Кронштадтом двое саней ушли под лед, третьи прорвались с боеприпасами.": {
+   "t": "Di dekat Kronstadt, dua gerobak lari ke bawah es, yang ketiga menerobos dengan amunisi.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Под Кронштадтом двое саней ушли под лед, третьи прорвались с боеприпасами. Орденом Красного Знамени наградили сами аэросани, прорвавшиеся по льду в Кронштадт. Пленные немцы приняли аэросани за танки, летящие по глубокому снегу. Аэросанная рота из четырнадцати пулеметов с ходу разметала двести немецких лыжников, а батальон за одну ночь прошел по льду Ладоги в тыл врага и вывез разведчиков с пленными.": {
+   "t": "Di dekat Kronstadt, dua gerobak lari ke bawah es, yang ketiga menerobos dengan amunisi. Orde Bendera Merah dianugerahi oleh para aerosan yang menerobos es di Kronstadt. Para tawanan Jerman mengira pesawat-pesawat itu adalah tank yang terbang di atas salju. Aerasi perusahaan dari empat belas peluru senapan dengan berjalan menyebar dua ratus pemain ski Jerman, dan batalyon dalam satu malam melewati es Ladoga ke belakang musuh dan membawa pengintai dengan tawanan.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Позади у него располагался авиамотор М-11 от учебного самолета У-2.": {
+   "t": "Di belakangnya terdapat mesin M-11 dari pesawat latihan U-2.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ранние аэросани Неждановского с пропеллером на раме": {
+   "t": "Aerosanis awal Nejdyanovsky dengan propeller pada rangka",
+   "iz": "izobreteniya-02-10"
+  },
+  "Рекорд Сикорского и сани Туполева": {
+   "t": "Rekor Sikorski dan Tupolev",
+   "iz": "izobreteniya-02-10"
+  },
+  "Рота моментально выдвинулась в район, занятый немецкими лыжниками, развернулась и с ходу атаковала, ведя огонь из четырнадцати своих пулеметов.": {
+   "t": "Perusahaan segera bergerak ke daerah yang diduduki oleh para pemain ski Jerman, berbalik dan langsung menyerang, menembakkan api dari empat belas peluru senjatanya.",
+   "iz": "izobreteniya-02-10"
+  },
+  "С. Я. Бунаков": {
+   "t": "S. Ya. Bunakov",
+   "iz": "izobreteniya-02-10"
+  },
+  "С. Я. Бунаков, \"На Ладоге\"": {
+   "t": "S. Ya. Bunakov, \"Di Ladoga\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сани идут в бой": {
+   "t": "Sunni pergi berperang",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сани с пропеллером": {
+   "t": "Sepeda dengan baling-baling",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сани стоят на лыжах - им не нужны ни колеса, ни гусеницы": {
+   "t": "Truk berdiri di atas ski — mereka tidak perlu roda atau caterpillar",
+   "iz": "izobreteniya-02-10"
+  },
+  "Санитарные аэросани на снегу, привязанные тросом к грузовику": {
+   "t": "Saluran udara sanitasi di atas salju, terikat dengan tali pada truk",
+   "iz": "izobreteniya-02-10"
+  },
+  "Семьдесят батальонов": {
+   "t": "Tujuh puluh Batalyon",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сергей Сергеевич Неждановский, инженер": {
+   "t": "Sergey Sergeyevich Nejdanovsky, seorang insinyur",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сзади на раме стоит мотор с воздушным винтом": {
+   "t": "Di belakang pada rangka ada motor dengan sekrup udara",
+   "iz": "izobreteniya-02-10"
+  },
+  "Сколько аэросанных батальонов собрали за войну?": {
+   "t": "Berapa banyak batalion udara yang kita kumpulkan selama perang?",
+   "iz": "izobreteniya-02-10"
+  },
+  "Студент Сикорский в 1910 разогнал сани до 74,7 км/ч на моторе в 30 сил": {
+   "t": "Mahasiswa Sikorski pada tahun 1910 merobek sleigh hingga 74,7 km / jam dengan motor 30 tenaga",
+   "iz": "izobreteniya-02-10"
+  },
+  "Студент Сикорский в 1910 разогнал сани до 74,7 км/ч на моторе в 30 сил.": {
+   "t": "Mahasiswa Sikorski pada tahun 1910 menggerakkan kereta luncur hingga 74,7 km / jam dengan motor 30 tenaga.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Студенческий рекорд": {
+   "t": "Rekor Mahasiswa",
+   "iz": "izobreteniya-02-10"
+  },
+  "Так вот, НКЛ это Наркомлес, Народный комиссариат лесной промышленности…": {
+   "t": "Jadi, NKL adalah Narkomles, Komisioner Rakyat Industri Kehutanan...",
+   "iz": "izobreteniya-02-10"
+  },
+  "Так вот, НКЛ это Наркомлес, Народный комиссариат лесной промышленности… Позади у него располагался авиамотор М-11 от учебного самолета У-2.": {
+   "t": "Jadi, NKL adalah Narkomles, Komisioner Rakyat Industri Kehutanan... Di belakangnya terdapat mesin M-11 dari pesawat latihan U-2.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Там, где есть только снег, Россия сделала машину без колес и гусениц: пропеллер гонит сани по насту быстрее автомобиля": {
+   "t": "Di tempat yang hanya ada salju, Rusia membuat mobil tanpa roda dan caterpillar: baling-baling mengejar kereta luncur lebih cepat dari mobil",
+   "iz": "izobreteniya-02-10"
+  },
+  "Там, где есть только снег, Россия сделала машину без колес и гусениц: пропеллер гонит сани по насту быстрее автомобиля.": {
+   "t": "Di tempat yang hanya ada salju, Rusia membuat mobil tanpa roda dan ulat: baling-baling mengejar kereta luncur lebih cepat dari mobil.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Третьи сани, которые вошли в Кронштадт, были награждены орденом Красного Знамени.": {
+   "t": "Trem ketiga yang masuk ke Kronstadt, dianugerahi Orde Bendera Merah.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Туполев сделал цельнометаллические сани АНТ-третий раньше, чем свои металлические самолеты, и сам сел за руль в пробеге Москва - Ленинград - Москва тысяча девятьсот двадцать шестого года.": {
+   "t": "Tupolev membuat sleigh ANT-tiga dari logam utuh lebih awal daripada pesawat logamnya, dan dia sendiri mengemudi di Moscow — Leningrad — Moskow pada tahun seribu sembilan ratus dua puluh enam.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ты прошел зал аэросаней.": {
+   "t": "Kau melewati ruang aerobik.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Ф-1768": {
+   "t": "F-1768 (dalam bahasa Inggris)",
+   "iz": "izobreteniya-02-10"
+  },
+  "ФАВ-159": {
+   "t": "FAV-159",
+   "iz": "izobreteniya-02-10"
+  },
+  "ФФ 1681": {
+   "t": "FF 1681",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото \"Аэросани конструкции Неждановского\", Историко-краеведческий музей г. Балашихи, БИКМ КП-576 - Госкаталог музейного фонда РФ": {
+   "t": "Foto \"Aerosani Konstruksi Nezdyanovsky\", Museum Sejarah dan Pengetahuan Daerah Balashihi, BIKM KP-576 — Daftar Negara Museum Dana Rusia",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото \"Аэросани конструкции Неждановского.": {
+   "t": "Foto \"Aerosani Konstruksi Nedjanovsky.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото \"Аэросани конструкции Неждановского. Изучение работы пропеллеров\"": {
+   "t": "Foto \"Aerosani Konstruksi Nedjanovsky. Mempelajari pekerjaan propeller \"",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото · аэросани под Ленинградом": {
+   "t": "Foto · aerosan di dekat Leningrad",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото предмета: автор не указан. Хранится: Краеведческий музей г. Ломоносова (ЛКМ": {
+   "t": "Foto objek: tidak disebutkan pengarang. Tersimpan di: Museum Ilmu Pengetahuan Daerah Lomonosova (LKM)",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: Г. И. Чертов. Хранится: Государственный музей истории Санкт-Петербурга (ГМИ СПб 222148, инв. № II-А-1220 н). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Foto oleh G.I. Chertov disimpan di: Museum Sejarah Negara St. Petersburg (GMI SPb 222148, inv. No II-A-1220 n). Daftar Negara Museum Dana Rusia, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: \"Музеи города Юрьевца\" (ЮКМ 134/3, инв. № ДФ1 5). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Foto: tidak disebutkan penulisnya. Tersimpan di: \"Museum kota Yurievtse\" (YKM 134/3, inv. No DF1 5). Daftar Negara Museum Dana Rusia, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Государственный мемориальный музей обороны и блокады Ленинграда (ГММОБЛ": {
+   "t": "Foto: tidak disebutkan penulisnya. disimpan di: Museum Pertahanan dan Blokade Negara Leningrad (GMMOBL)",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Историко-краеведческий музей г. Балашихи (БИКМ КП-576, инв. № ФАВ-159). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Foto: tidak disebutkan penulisnya. Disimpan di: Museum Sejarah dan Pengetahuan Daerah Balashihi (BIKM KP-576, inv. No FAV-159). Daftar Negara Museum Dana Rusia, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Музей современной истории России (18787/61). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Foto: tidak disebutkan penulisnya. disimpan: Museum sejarah modern Rusia (18787/61). Daftar Negara Museum Dana Rusia, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Музей современной истории России (ГЦМСИР": {
+   "t": "Foto: tidak disebutkan penulisnya. Disimpan: Museum Sejarah Modern Rusia (GTSIR)",
+   "iz": "izobreteniya-02-10"
+  },
+  "Фото: автор не указан. Хранится: Музейный центр \"Наследие Чукотки\" (ЧОКМ-2755/741, инв. № Ф-1768). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Foto: tidak disebutkan penulisnya. Tersimpan di: Pusat Museum \"Warisan Chukotka\" (CHOKM-2755/741, inv. No F-1768). Daftar Negara Museum Dana Rusia, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит \"Музеи города Юрьевца\", Юрьевец.": {
+   "t": "Menyimpan \"Museum kota Yurievets\", Yurievets.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Историко-краеведческий музей г.": {
+   "t": "Disimpan oleh Museum Sejarah dan Pengetahuan Daerah.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Музей современной истории России, Москва.": {
+   "t": "Disimpan di Museum Sejarah Modern Rusia, Moskow.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранит Музейный центр \"Наследие Чукотки\", Анадырь.": {
+   "t": "Menyimpan Pusat Museum \"Warisan Chukotka\", Anadyr.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранится: Историко-краеведческий музей г.": {
+   "t": "Disimpan di: Museum Sejarah dan Pengetahuan Daerah Balashihi (BIKM KP-576, inv.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Хранится: Музей современной истории России (ГЦМСИР": {
+   "t": "Disimpan: Museum Sejarah Modern Rusia (GTSIR)",
+   "iz": "izobreteniya-02-10"
+  },
+  "Чем легче сани и сильнее мотор, тем быстрее они идут по снегу": {
+   "t": "Semakin ringan sleigh dan mesin yang lebih kuat, semakin cepat mereka pergi di atas salju",
+   "iz": "izobreteniya-02-10"
+  },
+  "Черный двухлопастный деревянный винт от аэросаней": {
+   "t": "Screw kayu berbiji hitam dari aerosauna",
+   "iz": "izobreteniya-02-10"
+  },
+  "Чертов Г. И.": {
+   "t": "Sialan G.I.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Что сделано: Первые в мире аэросани построил русский инженер Неждановский в 1904 году.": {
+   "t": "Apa yang telah dilakukan: Aerosan pertama di dunia dibangun oleh insinyur Rusia Nejdanovsky pada tahun 1904.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Что сделать сейчас: выбери сани и нажми на то, чем они прославились.": {
+   "t": "Sekarang, pilihlah sebuah kereta luncur dan klik pada apa yang membuat mereka terkenal.",
+   "iz": "izobreteniya-02-10"
+  },
+  "Чукотка": {
+   "t": "Chukotka",
+   "iz": "izobreteniya-02-10"
+  },
+  "Юрьевец, река Волга": {
+   "t": "Yuryevets, Sungai Volga",
+   "iz": "izobreteniya-02-10"
+  },
+  "Юрьевец, река Волга), 1929.": {
+   "t": "Yuryevets, Sungai Volga), 1929.",
+   "iz": "izobreteniya-02-10"
+  },
+  "аэросани инженера С. С. Неждановского": {
+   "t": "Aerosanis dari insinyur S.S.Nejdanovsky",
+   "iz": "izobreteniya-02-10"
+  },
+  "аэросанных батальонов за войну": {
+   "t": "Batalyon aerosan untuk perang",
+   "iz": "izobreteniya-02-10"
+  },
+  "батальонов": {
+   "t": "Batalyon",
+   "iz": "izobreteniya-02-10"
+  },
+  "боевых и транспортных машин": {
+   "t": "mesin tempur dan transportasi",
+   "iz": "izobreteniya-02-10"
+  },
+  "в 1904 году": {
+   "t": "Pada tahun 1904",
+   "iz": "izobreteniya-02-10"
+  },
+  "в 1924 году": {
+   "t": "Pada tahun 1924",
+   "iz": "izobreteniya-02-10"
+  },
+  "в 1941 году": {
+   "t": "Pada tahun 1941",
+   "iz": "izobreteniya-02-10"
+  },
+  "воспоминания, глава 2": {
+   "t": "kenangan, bab 2",
+   "iz": "izobreteniya-02-10"
+  },
+  "г.": {
+   "t": "Aku tahu.",
+   "iz": "izobreteniya-02-10"
+  },
+  "г. Юрьевец, река Волга": {
+   "t": "Aku tahu. Yuryevets, Sungai Volga",
+   "iz": "izobreteniya-02-10"
+  },
+  "журнал \"Моделист-конструктор\"": {
+   "t": "majalah \"Modelist-konstruktor\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "за грузовики": {
+   "t": "untuk truk",
+   "iz": "izobreteniya-02-10"
+  },
+  "за самолеты": {
+   "t": "untuk pesawat terbang",
+   "iz": "izobreteniya-02-10"
+  },
+  "за танки": {
+   "t": "Untuk tank",
+   "iz": "izobreteniya-02-10"
+  },
+  "завод": {
+   "t": "Pabrik",
+   "iz": "izobreteniya-02-10"
+  },
+  "зима 1942": {
+   "t": "Musim dingin 1942",
+   "iz": "izobreteniya-02-10"
+  },
+  "инв. № ИТ ЛКМ-37). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Inv. No IT LKM-37). Daftar Negara Museum Dana Rusia, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "инв. № ФФ 1681).": {
+   "t": "No FF 1681).",
+   "iz": "izobreteniya-02-10"
+  },
+  "инв. № ФФ 1681). Госкаталог музейного фонда РФ, рег.": {
+   "t": "No FF 1681). Daftar Negara Museum Dana Rusia, reg.",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы автомобиль для снега придумали раньше, чем дороги для автомобиля": {
+   "t": "Seolah-olah mobil salju diciptakan sebelum jalan untuk mobil",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы горстка машин за минуты разогнала целый батальон": {
+   "t": "Seolah-olah segelintir mobil bisa menghalau satu batalyon dalam hitungan menit",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы танку поставили сердце от учебной \"кукурузницы\"": {
+   "t": "Seakan-akan tangki itu terbuat dari jantung jagung",
+   "iz": "izobreteniya-02-10"
+  },
+  "как если бы целый автопарк большого города встал на лыжи": {
+   "t": "Seolah-olah seluruh parkiran mobil di kota besar sedang bermain ski",
+   "iz": "izobreteniya-02-10"
+  },
+  "конструктор": {
+   "t": "Konstruktor",
+   "iz": "izobreteniya-02-10"
+  },
+  "март 1943": {
+   "t": "Maret 1943",
+   "iz": "izobreteniya-02-10"
+  },
+  "не указан": {
+   "t": "Tidak disebutkan",
+   "iz": "izobreteniya-02-10"
+  },
+  "не указано": {
+   "t": "Tidak disebutkan",
+   "iz": "izobreteniya-02-10"
+  },
+  "они приняли аэросани за танки и были поражены, почему же машины как будто летят по глубокому снегу": {
+   "t": "mereka menganggap aerosan sebagai tank dan bertanya-tanya mengapa mobil seperti terbang di atas salju yang dalam",
+   "iz": "izobreteniya-02-10"
+  },
+  "первые в мире аэросани": {
+   "t": "Aerosan pertama di dunia",
+   "iz": "izobreteniya-02-10"
+  },
+  "сами сани": {
+   "t": "Sendiri",
+   "iz": "izobreteniya-02-10"
+  },
+  "сани Сикорского и Былинкина - 74,7 км/ч": {
+   "t": "Ski Sikor dan Bylinka — 74,7 km / jam",
+   "iz": "izobreteniya-02-10"
+  },
+  "сани Сикорского, 1910": {
+   "t": "Sanis Sikorski, 1910",
+   "iz": "izobreteniya-02-10"
+  },
+  "серия \"Жизнь замечательных людей\"": {
+   "t": "\"Kehidupan Orang-orang Hebat\"",
+   "iz": "izobreteniya-02-10"
+  },
+  "столько аэросанных батальонов собрали за войну": {
+   "t": "Berapa banyak batalyon udara yang kita kumpulkan selama perang",
+   "iz": "izobreteniya-02-10"
+  },
+  "фронт": {
+   "t": "depan",
+   "iz": "izobreteniya-02-10"
+  },
+  "цельнометаллические сани АНТ-III Туполева": {
+   "t": "Senar logam utuh ANT-III Tupolev",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · Г. И. Чертов · Государственный музей истории Санкт-Петербурга · Госкаталог": {
+   "t": "mengutip untuk tujuan informasi dengan menunjukkan penulis dan sumbernya (Pasal 1274 dari KU RF) · G. I. Chertov · Museum Sejarah Negeri St Petersburg · Daftar Negara",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · \"Музеи города Юрьевца\" · Госкаталог": {
+   "t": "mengutip untuk tujuan informasi dengan menunjukkan penulis dan sumbernya (Pasal 1274 dari KU RF) · penulis tidak tercantum · \"Museum kota Yurievts\" · Daftar Negara",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Государственный мемориальный музей обороны и блокады Ленинграда · Госкаталог": {
+   "t": "mengutip untuk tujuan informasi dengan menunjukkan penulis dan sumbernya (Pasal 1274 dari KU RF) · penulis tidak disebutkan · Museum Pertahanan Negara dan Blokade Leningrad · Daftar negara",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Историко-краеведческий музей г. Балашихи · Госкаталог": {
+   "t": "mengutip untuk tujuan informasi dengan menunjukkan penulis dan sumbernya (pasal 1274 dari KU RF) · penulis tidak disebutkan · Museum Sejarah dan Pengetahuan Daerah Balashihi · Daftar Negara",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Краеведческий музей г. Ломоносова · Госкаталог": {
+   "t": "mengutip untuk tujuan informasi dengan menunjukkan penulis dan sumbernya (Pasal 1274 dari KU RF) · penulis tidak disebutkan · Museum Ilmu Pengetahuan Daerah Lomonosova · Daftar Negara",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Музей современной истории России · Госкаталог": {
+   "t": "mengutip untuk tujuan informasi dengan menunjukkan penulis dan sumbernya (Pasal 1274 KU RF) · penulis tidak disebutkan · Museum Sejarah Modern Rusia · Daftar Negara",
+   "iz": "izobreteniya-02-10"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Музейный центр \"Наследие Чукотки\" · Госкаталог": {
+   "t": "mengutip untuk tujuan informasi dengan menunjukkan penulis dan sumber (Pasal 1274 dari KU RF) · penulis tidak disebutkan · Pusat Museum \"Warisan Chukotka\" · Daftar Negara",
+   "iz": "izobreteniya-02-10"
+  },
+  "январь 1944": {
+   "t": "Januari 1944",
+   "iz": "izobreteniya-02-10"
+  },
+  "🎮 Трое саней - у каждых своя слава": {
+   "t": "Tiga gerobak — masing-masing memiliki kemasyhuran",
+   "iz": "izobreteniya-02-10"
+  }
+ }
+}

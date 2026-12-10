@@ -1,0 +1,897 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Вклад русских ученых и моряков в изучение морей и океанов\", Морская библиотека": {
+   "t": "\"De bijdrage van Russische wetenschappers en zeelieden aan de studie van zeeën en oceanen\", Zeebibliotheek",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Каспийский вестник\"": {
+   "t": "De Kaspische Krant",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Коммерсантъ\", 03.11.2023, обзор печати РАН": {
+   "t": "\"Kommersant\", 03.11.2023, overzicht van de RAS-pers",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Ленц Эмилий Христианович\"": {
+   "t": "\"Lenz, Emilij Christijanovich\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Ленц на Эльбрусе\"": {
+   "t": "\"Lens op de Elbrus\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Ленц на Эльбрусе\", Mountain.RU, 2015": {
+   "t": "\"Lens op de Elbrus\", Mountain.RU, 2015",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Люди русской науки\", 1948": {
+   "t": "\"Mensen van de Russische wetenschap\", 1948",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Открытая физика\"": {
+   "t": "Open Natuurkunde",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Открытая физика\", § 1.20 \"Электромагнитная индукция\"": {
+   "t": "\"Open fysica\", § 1.20 \"Elektromagnetische inductie\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\"": {
+   "t": "\"Portret van natuurkundige E.H. Lenz\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\", Нижегородский государственный художественный музей - Госкаталог музейного фонда РФ": {
+   "t": "\"Portrait of physicist E. H. Lenz\", Staatskunstmuseum Nizhny Novgorod — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\", офорт И. К. Эйзенгардта, 1866": {
+   "t": "\"Portret van de fysicus E. H. Lenz\", afdruk van I. K. Eisengarth, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Портрет физика Э. Х. Ленца\", офорт, 1866.": {
+   "t": "\"Portret van de fysicus E. H. Lenz\", afdruk, 1866.",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Физик в океане\"": {
+   "t": "\"Een natuurkundige in de oceaan\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Физик в океане\", \"Коммерсантъ\", 03.11.2023, обзор печати РАН": {
+   "t": "\"Fysicus in de oceaan\", \"Kommersant\", 03.11.2023, overzicht van de RAS-pers",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Фотокопия плана лагеря экспедиции на Эльбрус, 1829 г.\", Ставропольский музей-заповедник - Госкаталог музейного фонда РФ": {
+   "t": "\"Fotocopie van het plan van het kamp van de expeditie naar de Elbrus, 1829\", Stavropol Museum-reservaat — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Шлюп \"Предприятие\" О. Е. Коцебу. 1823 г.\", Музей Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "\"Shlyup \"onderneming\" O. E. Kocebu, 1823\", Museum van de Wereldzee — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Электродвигатель Якоби, 1834 г.\", Центральный музей связи имени А. С. Попова - Госкаталог музейного фонда РФ": {
+   "t": "\"Elektromotor van Jacobi, 1834\", Centraal Museum voor Communicatie van A. S. Popov — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-12"
+  },
+  "\"Эмилий Христианович Ленц\", RusCable.Ru": {
+   "t": "\"Emilij Lenz\", RusCable.Ru",
+   "iz": "izobreteniya-02-12"
+  },
+  "12 февраля - день рождения Эмилия Христиановича Ленца (1804); правило Ленца он доложил в Академии наук 29 ноября 1833 года.": {
+   "t": "12 februari is de geboortedag van Emilius Christianius Lenz (1804); op 29 november 1833 legde hij de Lenz-regel voor aan de Academie van Wetenschappen.",
+   "iz": "izobreteniya-02-12"
+  },
+  "12 февраля 1804 года родился Ленц; правило он доложил 29 ноября 1833 года.": {
+   "t": "Op 12 februari 1804 werd Lenz geboren; hij legde de regel op 29 november 1833.",
+   "iz": "izobreteniya-02-12"
+  },
+  "12 февраля · Закон Ленца": {
+   "t": "12 februari · Wet van Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "1829 г.": {
+   "t": "1829 jaar",
+   "iz": "izobreteniya-02-12"
+  },
+  "1833 · Санкт-Петербург, Академия наук": {
+   "t": "1833 · Sint-Petersburg, Academie van Wetenschappen",
+   "iz": "izobreteniya-02-12"
+  },
+  "1950-1960-е": {
+   "t": "1950-1960-er jaren",
+   "iz": "izobreteniya-02-12"
+  },
+  "1950-1960-е гг.": {
+   "t": "1950-1960-er jaren",
+   "iz": "izobreteniya-02-12"
+  },
+  "1980-е гг.": {
+   "t": "De jaren tachtig.",
+   "iz": "izobreteniya-02-12"
+  },
+  "30,5 м": {
+   "t": "30,5 m",
+   "iz": "izobreteniya-02-12"
+  },
+  "30,5 метра": {
+   "t": "30,5 meter",
+   "iz": "izobreteniya-02-12"
+  },
+  "А потом показал: если крутить вал двигателя Якоби, двигатель сам дает ток.": {
+   "t": "En toen liet ik zien dat als je de as van een Jacobi motor draait, de motor zelf stroom produceert.",
+   "iz": "izobreteniya-02-12"
+  },
+  "А. Меньшиков.": {
+   "t": "A. Menshikov.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Адмирал Макаров потом написал: наблюдения Ленца в океане первые и по времени, и по качеству.": {
+   "t": "Admiraal Makarov schreef later: \"Lenz' observaties in de oceaan zijn de eersten qua tijd en kwaliteit\".",
+   "iz": "izobreteniya-02-12"
+  },
+  "Адмирал Макаров: наблюдения Ленца в океане первые и по времени, и по качеству": {
+   "t": "Admiraal Makarov: Lenz' waarnemingen in de oceaan zijn de eersten qua tijd en kwaliteit",
+   "iz": "izobreteniya-02-12"
+  },
+  "Адмирал С. О. Макаров": {
+   "t": "Admiraal S.O. Makarov",
+   "iz": "izobreteniya-02-12"
+  },
+  "Академия наук": {
+   "t": "De Academie van Wetenschappen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Акварель: Б. М. Стародубцев, Е. В. Войшвилло. Хранится: Музей Мирового океана (ММО 1": {
+   "t": "Waterverf: B. M. Starodubtsev, E. Bewaarplaats: Museum van de Wereldzee (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Б. М. Стародубцев, Е. В. Войшвилло. \"Шлюп \"Предприятие\" О. Е. Коцебу. 1823 г.\"": {
+   "t": "B. M. Starodubtsev, E. \"Shlyup 'Bedrijf' van O.E. Kocebu, 1823\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Б. М. Стародубцев, Е. В. Войшвилло. \"Шлюп \"Предприятие\" О. Е. Коцебу. 1823 г.\", акварель, 1986. Хранит Музей Мирового океана, Калининград.": {
+   "t": "B. M. Starodubtsev, E. \"Shlyup \"Bedrijf\" O. E. Kocebu, 1823\", waterverf, 1986. Bewaart het Museum van de Wereldzee, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Барометром Ленц выяснил: Каспий на 30,5 метра ниже Черного моря": {
+   "t": "Met een barometer ontdekte Lenz dat de Kaspische Zee 30,5 meter lager ligt dan de Zwarte Zee",
+   "iz": "izobreteniya-02-12"
+  },
+  "Барометром Ленц выяснил: Каспий на 30,5 метра ниже Черного моря.": {
+   "t": "Met een barometer ontdekte Lenz dat de Kaspische Zee 30,5 meter lager ligt dan de Zwarte Zee.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр гидрологический": {
+   "t": "Hydrologische batometer",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр гидрологический, ГДР, 1980-е.": {
+   "t": "Hydrologische batometer, DDR, jaren tachtig.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр гидрологический, ГДР, 1980-е. Хранит Музей Мирового океана, Калининград.": {
+   "t": "Hydrologische batometer, DDR, jaren tachtig. Bewaart het Museum van de Wereldzee, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр морской БМ-48": {
+   "t": "Batometer van de BM-48",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр морской БМ-48, 1950-1960-е.": {
+   "t": "Batometer van de maritieme BM-48, 1950-1960.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометр морской БМ-48, 1950-1960-е. Хранит Музей Мирового океана, Калининград.": {
+   "t": "Batometer van de maritieme BM-48, 1950-1960. Bewaart het Museum van de Wereldzee, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Батометры и океанографические приборы": {
+   "t": "Batometers en oceanografische instrumenten",
+   "iz": "izobreteniya-02-12"
+  },
+  "Белый металлический цилиндр с затворами на обоих концах и рычагами": {
+   "t": "Witte metalen cilinder met sluiten aan beide uiteinden en hefbomen",
+   "iz": "izobreteniya-02-12"
+  },
+  "В 1838 году Ленц заморозил воду электрическим током": {
+   "t": "In 1838 bevroor Lenz het water met een elektrische stroom",
+   "iz": "izobreteniya-02-12"
+  },
+  "В 1838 году Ленц заморозил воду электрическим током.": {
+   "t": "In 1838 bevroor Lenz het water met een elektrische stroom.",
+   "iz": "izobreteniya-02-12"
+  },
+  "В тропиках на глубине километра Ленц намерил +2,2° - рекордный холод того времени": {
+   "t": "In de tropen, op een diepte van een kilometer vond Lenz +2,2° — een recordkoers voor die tijd",
+   "iz": "izobreteniya-02-12"
+  },
+  "В тропиках на глубине километра Ленц намерил +2,2° - рекордный холод того времени.": {
+   "t": "In de tropen, op een diepte van een kilometer, vond Lenz +2,2° — de recordkoudheid van die tijd.",
+   "iz": "izobreteniya-02-12"
+  },
+  "В тропиках на глубине километра он намерил плюс два и две десятых градуса - рекордный холод того времени.": {
+   "t": "In de tropen, op een diepte van een kilometer, vond hij minus twee en twee tienden graden — het record van die tijd.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Вместе с Якоби Ленц первым в мире научился рассчитывать электромагниты для машин.": {
+   "t": "Samen met Jacobi Lenz leerde hij als eerste ter wereld elektromagneten voor machines te berekenen.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Все считали индукционный ток особым - Ленц один опытом доказал, что он обычный": {
+   "t": "Iedereen dacht dat de inductie stroom speciaal was, maar Lenz bewees in een experiment dat het gewoon was",
+   "iz": "izobreteniya-02-12"
+  },
+  "Высоту и глубину суши мерят давлением воздуха": {
+   "t": "De hoogte en diepte van het land worden gemeten met de luchtdruk",
+   "iz": "izobreteniya-02-12"
+  },
+  "ГДР": {
+   "t": "De DDR",
+   "iz": "izobreteniya-02-12"
+  },
+  "ГКП-167064": {
+   "t": "GKP-167064",
+   "iz": "izobreteniya-02-12"
+  },
+  "Где граница: закон нагрева током носит два имени - Ленц нашел его сам, без Джоуля.": {
+   "t": "Waar de grens ligt: de verwarmingswet heeft twee namen — Lenz vond het zelf, zonder Joël.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Голос ведет по залу Эмилия Ленца: от правила 1833 года через двигатель Якоби к первому в мире взгляду в глубину океана.": {
+   "t": "De stem leidt door de zaal van Emile Lenz: van het 1833 reglement, via een Jacobi-motor naar's werelds eerste blik in de diepten van de oceaan.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Госкаталог музейного фонда РФ: портрет Ленца и предметы к фактам дня": {
+   "t": "Staatscatalogus van het museumfonds van de Russische Federatie: een portret van Lenz en voorwerpen om de feiten van de dag",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гр-94": {
+   "t": "Gr-94",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравированный погрудный портрет немолодого мужчины в очках, сюртуке и шейном платке, под портретом - подпись-автограф": {
+   "t": "Gegraveerd borstportret van een oudere man in bril, jurk en halsdoek, onder het portret — handtekening-autograaf",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравюра · портрет Ленца, 1866": {
+   "t": "Gravering · portret van Lenz, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравюра машины: на деревянной раме вал с катушками-электромагнитами и диском, внизу - батарея пластин": {
+   "t": "Gravering van de machine: op het houten frame een wal met elektromagnetspoelen en een schijf, onderaan — een batterij van platen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Гравюра: И. К. Эйзенгардт. Хранится: Нижегородский государственный художественный музей (НГХМ КП-6790, инв. № НГХМ-Гр-347). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Gekerfd door I. K. Eisengaardt. Bewaard: Staatskunstmuseum Nizhny Novgorod (NGHM KP-6790, inv. No NGHM-Gr-347). Staatscatalogus van het Russische Museumfonds, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Двигатель дает ток": {
+   "t": "De motor geeft stroom",
+   "iz": "izobreteniya-02-12"
+  },
+  "Для викторины нужен JavaScript. Ответы: на 14 лет; на 30,5 метра; заморозил воду; редактор главного физического журнала; +2,2°.": {
+   "t": "Je hebt JavaScript nodig voor deze quiz. Antwoorden: 14 jaar; 30,5 meter; water bevroren; redacteur van het belangrijkste fysische tijdschrift; +2,2°.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Его лебедку и батометр мир потом знал под чужими именами - Томсона и Нансена": {
+   "t": "Zijn loper en batometer werden later bekend onder de namen Thomson en Nansen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Еще 5 - про ток и океан": {
+   "t": "Nog vijf over de stroom en de oceaan",
+   "iz": "izobreteniya-02-12"
+  },
+  "Желтый пробоотборник: прозрачная труба с металлическими крышками и рычагами": {
+   "t": "Geel monster: een doorzichtige buis met metalen doppen en hefbomen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Закон Ленца": {
+   "t": "Wet van Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "Закон Ленца, 1833 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Wet van Lenz, 1833 — Museum \"Wat de Russen als eerste in de wereld hebben uitgevonden\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Закон нагрева током Ленц нашел сам, без Джоуля, - и измерил точнее него": {
+   "t": "Lenz ontdekte de verwarmingswet zelf, zonder Joël... en heeft het beter gemeten dan hij",
+   "iz": "izobreteniya-02-12"
+  },
+  "Здравствуйте. Мы в зале Эмилия Ленца. Двенадцатого февраля тысяча восемьсот четвертого года родился физик, который первым в мире записал формулой, что природа сопротивляется вмешательству. Двадцать девятого ноября тысяча восемьсот тридцать третьего года он доложил в Петербургской академии наук: индукционный ток всегда направлен так, чтобы мешать своей причине. Это случилось за четырнадцать лет до закона сохранения энергии.": {
+   "t": "Hoe gaat het? We zijn in de zaal van Emilia Lenz. Op 12 februari 1884 werd de natuurkundige geboren die als eerste in de wereld vastlegde dat de natuur zich verzet tegen ingrijpen. Op 29 november 1833, rapporteerde hij aan de St. Petersburg Academie van Wetenschappen... dat een inductie-stroom altijd gericht is op het belemmeren van zijn oorzaak. Dat was veertien jaar voor de wet van behoud van energie.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Знаток правила Ленца": {
+   "t": "Kennis van de Lenz-regel",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт.": {
+   "t": "I. K. Eisengaardt.",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт. \"Портрет физика Э. Х. Ленца\"": {
+   "t": "I. K. Eisengaardt. \"Portret van natuurkundige E.H. Lenz\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт. \"Портрет физика Э. Х. Ленца\", офорт, 1866. Хранит Нижегородский государственный художественный музей, Нижний Новгород.": {
+   "t": "I. K. Eisengaardt. \"Portret van de fysicus E. H. Lenz\", afdruk, 1866. Behoudt Staatskunstmuseum Nizhny Novgorod, Nizhny Novgorod.",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. К. Эйзенгардт. Портрет физика Э. Х. Ленца, 1866": {
+   "t": "I. K. Eisengaardt. Portret van natuurkundige E. H. Lenz, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша": {
+   "t": "I. Pasha",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша, \"Ленц на Эльбрусе\"": {
+   "t": "I. Pasha, \"Lens op de Elbrus\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша.": {
+   "t": "Ik ben Pasja.",
+   "iz": "izobreteniya-02-12"
+  },
+  "И. Паша. \"Ленц на Эльбрусе\"": {
+   "t": "Ik ben Pasja. \"Lens op de Elbrus\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "Индукционный ток всегда мешает тому, что его вызвало": {
+   "t": "Inductieve stroom verhindert altijd wat het veroorzaakt",
+   "iz": "izobreteniya-02-12"
+  },
+  "Как физик из океана открыл правило тока": {
+   "t": "Hoe een natuurkundige uit de oceaan de stroomwet ontdekte",
+   "iz": "izobreteniya-02-12"
+  },
+  "Каспий ниже Черного моря": {
+   "t": "De Kaspische Zee onder de Zwarte Zee",
+   "iz": "izobreteniya-02-12"
+  },
+  "Кто не сразу решился напечатать опыты Ленца?": {
+   "t": "Wie durfde niet meteen Lenz' experimenten te publiceren?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Куда течет глубинная вода океана?": {
+   "t": "Waar stroomt de diepzee naartoe?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц Эмилий Христианович, Русский биографический словарь, т. 10": {
+   "t": "Lenz, Emilius Christianius, Russisch biografisch woordenboek, deel 10",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц доказал: крутишь вал двигателя Якоби - и он сам дает ток": {
+   "t": "Lenz bewees dat als je de motor van Jacobi draait, het zelf stroom geeft",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц доказал: крутишь вал двигателя Якоби - и он сам дает ток.": {
+   "t": "Lenz heeft bewezen dat als je de motor van een Jacobi schroefdraaien, het zelf stroom geeft.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц и Якоби первыми в мире научились рассчитывать электромагниты для машин": {
+   "t": "Lenz en Jacobi waren de eersten die elektromagneten voor auto's konden berekenen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц один опытом доказал, что он обычный.": {
+   "t": "Lenz heeft één keer bewezen dat hij normaal is.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире заглянул в глубины океана - отсюда началась океанография": {
+   "t": "Lenz was de eerste die in de diepten van de oceaan keek",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире заглянул в глубины океана - отсюда началась океанография.": {
+   "t": "Lenz was de eerste die de diepten van de oceaan doorzocht, het begin van oceanografie.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире записал формулой, что природа сопротивляется вмешательству, - на его правиле стоит каждый электродвигатель": {
+   "t": "Lenz was de eerste die schreef dat de natuur zich verzet tegen inmenging",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире понял: глубинная вода течет от полюсов к экватору": {
+   "t": "Lenz was de eerste die begreep dat diep water van de polen naar de evenaar stroomt",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц первым в мире понял: глубинная вода течет от полюсов к экватору.": {
+   "t": "Lenz was de eerste die begreep dat diep water van de polen naar de evenaar stroomt.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ленц предсказал теплую воду в глубине Ледовитого океана за 60 лет до Нансена": {
+   "t": "Lenz voorspelde warm water in de diepste IJszee 60 jaar voor Nansen",
+   "iz": "izobreteniya-02-12"
+  },
+  "ММО 1": {
+   "t": "MMO 1",
+   "iz": "izobreteniya-02-12"
+  },
+  "Магнит двигают к катушке - в катушке рождается ток": {
+   "t": "De magneet wordt naar de spoel gestuurd en er ontstaat een stroom",
+   "iz": "izobreteniya-02-12"
+  },
+  "Машину, что крутится от тока, можно крутить руками": {
+   "t": "Een machine die door stroom wordt gedreven, kan met je handen worden gedraaid",
+   "iz": "izobreteniya-02-12"
+  },
+  "Морская библиотека": {
+   "t": "Zeebibliotheek",
+   "iz": "izobreteniya-02-12"
+  },
+  "Музей истории города Микунь": {
+   "t": "Museum voor de geschiedenis van de stad Mikun",
+   "iz": "izobreteniya-02-12"
+  },
+  "НГХМ-Гр-347": {
+   "t": "NGHM-Gr-347",
+   "iz": "izobreteniya-02-12"
+  },
+  "На его правиле стоит каждый электродвигатель.": {
+   "t": "Hij regelt elke elektrische motor.",
+   "iz": "izobreteniya-02-12"
+  },
+  "На сколько лет правило Ленца опередило закон сохранения энергии?": {
+   "t": "Met hoeveel jaar is de Lenz-regel vooruitgegaan op de wet van de energiebehoud?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Наблюдения Ленца не только первые в хронологическом отношении, но первые и в качественном, и я ставлю их выше своих наблюдений и выше наблюдений \"Челленджера\"": {
+   "t": "Lenz' waarnemingen zijn niet alleen de eerste in chronologische volgorde, maar ook de eerste qua kwaliteit. Ik plaats ze boven mijn eigen waarnemingen en boven die van Challenger",
+   "iz": "izobreteniya-02-12"
+  },
+  "Насколько Каспий ниже Черного моря по барометру Ленца?": {
+   "t": "Hoe ver is de Kaspische Zee onder de Zwarte Zee volgens Lenz' barometer?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Но физик Ленц начинал в океане.": {
+   "t": "Maar de natuurkundige Lenz begon in de oceaan.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Но физик Ленц начинал в океане. Он первым в мире заглянул в его глубины, и отсюда началась океанография. В тропиках на глубине километра он намерил плюс два и две десятых градуса - рекордный холод того времени. Адмирал Макаров потом написал: наблюдения Ленца в океане первые и по времени, и по качеству.": {
+   "t": "Maar de natuurkundige Lenz begon in de oceaan. Hij was de eerste die in zijn diepten keek, en dat was het begin van oceanografie. In de tropen, op een diepte van een kilometer, vond hij minus twee en twee tienden graden — het record van die tijd. Admiraal Makarov schreef later: \"Lenz' observaties in de oceaan zijn de eersten qua tijd en kwaliteit\".",
+   "iz": "izobreteniya-02-12"
+  },
+  "Он первым в мире заглянул в его глубины, и отсюда началась океанография.": {
+   "t": "Hij was de eerste die in zijn diepten keek, en dat was het begin van oceanografie.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ответы: на 14 лет; на 30,5 метра; заморозил воду; редактор главного физического журнала; +2,2°.": {
+   "t": "Antwoorden: 14 jaar; 30,5 meter; water bevroren; redacteur van het belangrijkste fysische tijdschrift; +2,2°.",
+   "iz": "izobreteniya-02-12"
+  },
+  "П. Бухарицин": {
+   "t": "P. Boekharitsyn",
+   "iz": "izobreteniya-02-12"
+  },
+  "П. Бухарицин, \"К началу 2030-х годов уровень Каспия вновь будет на подъеме\", \"Каспийский вестник\"": {
+   "t": "P. Bukharitsyn, \"Tegen het begin van de jaren 2030 zal het niveau van de Kaspische Zee opnieuw stijgen\", \"Caspian Herald\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "П. Бухарицин, \"Каспийский вестник\"": {
+   "t": "P. Boekharitsyn, \"Caspische krant\"",
+   "iz": "izobreteniya-02-12"
+  },
+  "ПР-1029": {
+   "t": "PB-1029",
+   "iz": "izobreteniya-02-12"
+  },
+  "Плакат: Э. И. Расовский, худ.": {
+   "t": "Poster: E. I. Rasovski, kunstenaar.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Плакат: Э. И. Расовский, худ. А. Меньшиков. Хранится: Микуньский филиал \"Музей истории города Микунь\" Усть-Вымского межпоселенческого музейного объединения (инв.": {
+   "t": "Poster: E. I. Rasovski, kunstenaar. A. Menshikov. Bewaard wordt gehouden in het \"Museum van de geschiedenis van de stad Mikun\" van de Oost-Vymkse interkoloniale museumvereniging (inv.",
+   "iz": "izobreteniya-02-12"
+  },
+  "План лагеря экспедиции на Эльбрус": {
+   "t": "Campingplan van de expeditie naar Elbrus",
+   "iz": "izobreteniya-02-12"
+  },
+  "План лагеря экспедиции на Эльбрус, 1829.": {
+   "t": "Campingplan van de expeditie naar Elbrus, 1829.",
+   "iz": "izobreteniya-02-12"
+  },
+  "План лагеря экспедиции на Эльбрус, 1829. Фотокопия из картографического фонда В. Г. Гниловского. Хранит Ставропольский музей-заповедник, Ставрополь.": {
+   "t": "Campingplan van de expeditie naar Elbrus, 1829. Fotokopie uit het cartografische fonds van V. G. Gnilovski. Bewaart het Stavropol Museum-reservaat, Stavropol.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Портрет физика Э. Х. Ленца, 1866": {
+   "t": "Portret van natuurkundige E. H. Lenz, 1866",
+   "iz": "izobreteniya-02-12"
+  },
+  "Поэтому вал генератора под нагрузкой крутить тяжело - сила рук уходит в ток": {
+   "t": "Daarom is het lastig om de schacht van de generator onder druk te draaien — de kracht van je handen gaat naar stroom",
+   "iz": "izobreteniya-02-12"
+  },
+  "Правило 1833 года": {
+   "t": "De regel van 1833",
+   "iz": "izobreteniya-02-12"
+  },
+  "Правило Ленца появилось в 1833-м - за 14 лет до закона сохранения энергии": {
+   "t": "De Lenz-regel is ontstaan in 1833, 14 jaar voor de energiebesparingswet",
+   "iz": "izobreteniya-02-12"
+  },
+  "Правило Ленца появилось в 1833-м - за 14 лет до закона сохранения энергии.": {
+   "t": "De Lenz-regel is ontstaan in 1833, veertien jaar voor de wet van de energiebehoud.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр гидрологический.": {
+   "t": "Onderwerp: hydrologische batometer.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр гидрологический. Хранится: Музей Мирового океана (ММО 1": {
+   "t": "Onderwerp: hydrologische batometer. Bewaarplaats: Museum van de Wereldzee (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр морской БМ-48.": {
+   "t": "Onderwerp: Batometer BM-48.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Предмет: батометр морской БМ-48. Хранится: Музей Мирового океана (ММО 1": {
+   "t": "Onderwerp: Batometer BM-48. Bewaarplaats: Museum van de Wereldzee (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Расовский Э. И.": {
+   "t": "E.I.Rasovskij",
+   "iz": "izobreteniya-02-12"
+  },
+  "Редактор главного физического журнала не сразу решился напечатать опыты Ленца": {
+   "t": "De hoofdredacteur van een vooraanstaand fysisch tijdschrift durfde Lenz ' experimenten niet meteen te publiceren",
+   "iz": "izobreteniya-02-12"
+  },
+  "Редактор главного физического журнала не сразу решился напечатать опыты Ленца.": {
+   "t": "De hoofdredacteur van een vooraanstaand fysisch tijdschrift durfde Lenz' experimenten niet meteen te publiceren.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Русский биографический словарь": {
+   "t": "Russisch biografisch woordenboek",
+   "iz": "izobreteniya-02-12"
+  },
+  "Русский биографический словарь, т. 10": {
+   "t": "Russisch biografisch woordenboek, deel 10",
+   "iz": "izobreteniya-02-12"
+  },
+  "С 1 февраля 1837-го по просьбе Ленца в Баку мерят Каспий - отсюда счет всех измерений": {
+   "t": "Sinds 1 februari 1837 wordt op verzoek van Lenz in Baku de Kaspijn gemeten — vandaar het aantal metingen",
+   "iz": "izobreteniya-02-12"
+  },
+  "СГМЗ ОФ 22356/9": {
+   "t": "Gezondheidszorg 22356/9",
+   "iz": "izobreteniya-02-12"
+  },
+  "Сколько градусов Ленц намерил на глубине километра в тропиках?": {
+   "t": "Hoeveel graden heeft Lenz gevonden op een kilometer diepte in de tropen?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ставропольский музей-заповедник": {
+   "t": "Museum-reservaat van Stavropol",
+   "iz": "izobreteniya-02-12"
+  },
+  "Старинный гравированный план: горные хребты, река и значки палаток лагеря": {
+   "t": "Oud gegraveerd plan: bergruggen, rivier en kentekens van de tenten van het kamp",
+   "iz": "izobreteniya-02-12"
+  },
+  "Стародубцев Б. М., Войшвилло Е. В.": {
+   "t": "B. M. Starodubtsev, E.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Тогда все считали индукционный ток особым.": {
+   "t": "In die tijd vonden ze de inductie-stroom bijzonder.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Тогда все считали индукционный ток особым. Ленц один опытом доказал, что он обычный. А потом показал: если крутить вал двигателя Якоби, двигатель сам дает ток. Вместе с Якоби Ленц первым в мире научился рассчитывать электромагниты для машин. На его правиле стоит каждый электродвигатель.": {
+   "t": "In die tijd vonden ze de inductie-stroom bijzonder. Lenz heeft één keer bewezen dat hij normaal is. En toen liet ik zien dat als je de as van een Jacobi motor draait, de motor zelf stroom produceert. Samen met Jacobi Lenz leerde hij als eerste ter wereld elektromagneten voor machines te berekenen. Hij regelt elke elektrische motor.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ток делает катушку магнитом, и этот магнит отталкивает пришедший": {
+   "t": "De stroom maakt van de spoel een magneet, en die magneet stoot de komende",
+   "iz": "izobreteniya-02-12"
+  },
+  "Трехмачтовый парусник под всеми парусами идет по волнам, над ним чайки": {
+   "t": "Een zeilboot met drie masten onder alle zeilen gaat over de golven, boven hem zeehonden",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ты прошел зал Эмилия Ленца.": {
+   "t": "Je hebt de zaal van Emilio Lenz gepasseerd.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Учебная таблица \"Закон Ленца - Джоуля\"": {
+   "t": "\"Lenz-Joel wet\" lestabel",
+   "iz": "izobreteniya-02-12"
+  },
+  "Учебная таблица \"Закон Ленца - Джоуля\", 1952.": {
+   "t": "Leertabel \"De wet van Lenz — Joule\", 1952.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Учебная таблица: рисунки электрокамина, плиток, утюга, электросварщика и измерительных приборов с формулами": {
+   "t": "Opleidingstabel: tekeningen van elektrokamines, tegels, ijzer, elektrische lasers en meetinstrumenten met formules",
+   "iz": "izobreteniya-02-12"
+  },
+  "Ученик Ленца": {
+   "t": "Leerling van Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "Физик в океане": {
+   "t": "Een natuurkundige in de oceaan",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фото с рисунка.": {
+   "t": "Foto van de tekening.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фото с рисунка. Хранится: Центральный музей связи имени А. С. Попова (ГКП-167064). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Foto van de tekening. Bewaard in het Centraal Museum voor communicatie van A. S. Popov (GKP-167064). Staatscatalogus van het Russische Museumfonds, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фотокопия из картографического фонда В. Г. Гниловского.": {
+   "t": "Fotokopie uit het cartografische fonds van V. G. Gnilovski.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фотокопия плана.": {
+   "t": "Een fotokopie van het plan.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Фотокопия плана. Хранится: Ставропольский музей-заповедник (СГМЗ ОФ 22356/9). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Een fotokopie van het plan. Bewaard: Stavropol Museum-reservaat (SGMZ OF 22356/9). Staatscatalogus van het Russische Museumfonds, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Музей Мирового океана, Калининград.": {
+   "t": "Bewaart het Museum van de Wereldzee, Kaliningrad.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Музей истории города Микунь, Республика Коми.": {
+   "t": "Bewaart het Museum voor de geschiedenis van de stad Mikun, Republiek Komi.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Нижегородский государственный художественный музей, Нижний Новгород.": {
+   "t": "Behoudt Staatskunstmuseum Nizhny Novgorod, Nizhny Novgorod.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранит Ставропольский музей-заповедник, Ставрополь.": {
+   "t": "Bewaart het Stavropol Museum-reservaat, Stavropol.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Микуньский филиал \"Музей истории города Микунь\" Усть-Вымского межпоселенческого музейного объединения (инв.": {
+   "t": "Bewaard wordt gehouden in het \"Museum van de geschiedenis van de stad Mikun\" van de Oost-Vymkse interkoloniale museumvereniging (inv.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Музей Мирового океана (ММО 1": {
+   "t": "Bewaarplaats: Museum van de Wereldzee (MMO 1)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Ставропольский музей-заповедник (СГМЗ ОФ 22356/9).": {
+   "t": "Bewaard: Stavropol Museum-reservaat (SGMZ OF 22356/9).",
+   "iz": "izobreteniya-02-12"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова (ГКП-167064).": {
+   "t": "Bewaard in het Centraal Museum voor communicatie van A. S. Popov (GKP-167064).",
+   "iz": "izobreteniya-02-12"
+  },
+  "Что Ленц сделал электрическим током в 1838 году?": {
+   "t": "Wat deed Lenz met de stroom in 1838?",
+   "iz": "izobreteniya-02-12"
+  },
+  "Что сделано: правило Ленца 1833 года - первое в мире правило направления индукционного тока, за 14 лет до закона сохранения энергии.": {
+   "t": "Wat werd gedaan: Lenz's regel van 1833, de eerste inductie-stroomrichtingsregel ter wereld, veertien jaar voor de wet van behoud van energie.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Что сделать сейчас: выбери прибор и нажми на открытие, которое он помог сделать.": {
+   "t": "Wat je nu moet doen is het apparaat kiezen en op de ontdekking klikken die hij heeft helpen maken.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Чтобы узнать воду на глубине, ее надо оттуда поднять": {
+   "t": "Om het water van de diepte te herkennen, moet je het omhoog tillen",
+   "iz": "izobreteniya-02-12"
+  },
+  "Штурман шлюпа \"Предприятие\"": {
+   "t": "Kapitein van de Enterprise",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский, худ.": {
+   "t": "E. I. Rasovski, kunstenaar.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский, худ. А. Меньшиков. Учебная таблица \"Закон Ленца - Джоуля\", 1952. Хранит Музей истории города Микунь, Республика Коми.": {
+   "t": "E. I. Rasovski, kunstenaar. A. Menshikov. Leertabel \"De wet van Lenz — Joule\", 1952. Bewaart het Museum voor de geschiedenis van de stad Mikun, Republiek Komi.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский.": {
+   "t": "E. I. Rasovski.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. И. Расовский. Учебная таблица \"Закон Ленца - Джоуля\"": {
+   "t": "E. I. Rasovski. \"Lenz-Joel wet\" lestabel",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. Х. Ленц": {
+   "t": "E. H. Lenz",
+   "iz": "izobreteniya-02-12"
+  },
+  "Э. Х. Ленц, сборник \"Люди русской науки\", 1948": {
+   "t": "E. H. Lenz, verzameling \"Mensen van de Russische wetenschap\", 1948",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эйзенгардт И. К.": {
+   "t": "Eizengaardt I. K.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Электродвигатель Якоби, 1834 (фотография с рисунка)": {
+   "t": "Elektromotor van Jacobi, 1834 (foto met tekening)",
+   "iz": "izobreteniya-02-12"
+  },
+  "Электродвигатель Якоби, 1834. Фотография с рисунка, 1970-е. Хранит Центральный музей связи имени А. С. Попова, Санкт-Петербург.": {
+   "t": "Elektromotor van Jacobi, 1834. Foto van de tekening, jaren '70. Bewaart het Centraal Museum voor communicatie van A. S. Popov, St. Petersburg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эмилий Ленц доложил в Петербургской академии наук правило: индукционный ток всегда направлен так, чтобы мешать своей причине.": {
+   "t": "Emilius Lenz heeft in de St. Petersburg Academie van Wetenschappen een regel opgesteld: Inductiestroom is altijd gericht om zijn oorzaak te verstoren.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эмилий Ленц записал правило, по которому индукционный ток всегда мешает своей причине, - за 14 лет до закона сохранения энергии.": {
+   "t": "Emile Lenz schreef de regel dat een inductie stroom altijd zijn oorzaak in de weg staat, 14 jaar voor de wet van de energiebehoud.",
+   "iz": "izobreteniya-02-12"
+  },
+  "Эмилий Христианович Ленц, физик, академик Петербургской академии наук": {
+   "t": "Lenz, fysicus, academici van de St. Petersburgse Academie van Wetenschappen",
+   "iz": "izobreteniya-02-12"
+  },
+  "барометр на Эльбрусе": {
+   "t": "Barometer op de Elbrus",
+   "iz": "izobreteniya-02-12"
+  },
+  "батометр гидрологический, Музей Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "hydrologische batometer, Museum van de Wereldzee — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-12"
+  },
+  "батометр морской БМ-48, Музей Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "Batometer van de zeeschip BM-48, Museum van de Wereldzee — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-12"
+  },
+  "зажег лампу": {
+   "t": "Hij heeft de lamp aangestoken",
+   "iz": "izobreteniya-02-12"
+  },
+  "заморозил воду": {
+   "t": "Ik heb het water bevroren",
+   "iz": "izobreteniya-02-12"
+  },
+  "инв. № Гр-94). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Nr. GR-94). Staatscatalogus van het Russische Museumfonds, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "инв. № ПР-1029).": {
+   "t": "PB nr. 1029).",
+   "iz": "izobreteniya-02-12"
+  },
+  "инв. № ПР-1029). Госкаталог музейного фонда РФ, рег.": {
+   "t": "PB nr. 1029). Staatscatalogus van het Russische Museumfonds, reg.",
+   "iz": "izobreteniya-02-12"
+  },
+  "как работает правило": {
+   "t": "Hoe werkt de regel?",
+   "iz": "izobreteniya-02-12"
+  },
+  "книга \"\"Витязь\" и Тихий океан\"; приводит RusCable.Ru": {
+   "t": "Het boek \"Vityaz\" en de Stille Oceaan; RusCable.Ru citeert",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 14 лет": {
+   "t": "voor 14 jaar",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 3 метра": {
+   "t": "op 3 meter",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 30,5 метра": {
+   "t": "op 30,5 meter",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 300 метров": {
+   "t": "op 300 meter",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 4 года": {
+   "t": "voor 4 jaar",
+   "iz": "izobreteniya-02-12"
+  },
+  "на 40 лет": {
+   "t": "voor 40 jaar",
+   "iz": "izobreteniya-02-12"
+  },
+  "на глубине километра в тропиках": {
+   "t": "op een kilometer diepte in de tropen",
+   "iz": "izobreteniya-02-12"
+  },
+  "на столько правило Ленца опередило закон сохранения энергии": {
+   "t": "De Lenz-regel is zo ver vooruit gegaan op de energiebesparingswet",
+   "iz": "izobreteniya-02-12"
+  },
+  "не сразу напечатал": {
+   "t": "Ik heb niet meteen getypt",
+   "iz": "izobreteniya-02-12"
+  },
+  "обзор печати РАН": {
+   "t": "Persbericht van de RAS",
+   "iz": "izobreteniya-02-12"
+  },
+  "общественное достояние (1829) · Ставропольский музей-заповедник · Госкаталог": {
+   "t": "publiek domein (1829) · Stavropol museum-reservaat · Staatscatalogus",
+   "iz": "izobreteniya-02-12"
+  },
+  "общественное достояние (автор умер в 1896) · Нижегородский государственный художественный музей · Госкаталог": {
+   "t": "publiek domein (auteur overleden in 1896) · Staatskunstmuseum Nizhny Novgorod · Staatscatalogus",
+   "iz": "izobreteniya-02-12"
+  },
+  "около минуты": {
+   "t": "Ongeveer een minuut",
+   "iz": "izobreteniya-02-12"
+  },
+  "первые в мире измерения глубинной воды океана": {
+   "t": "Werelds eerste metingen van het diepe water in de oceaan",
+   "iz": "izobreteniya-02-12"
+  },
+  "по просьбе Ленца начаты измерения уровня Каспия": {
+   "t": "Op verzoek van Lenz begonnen metingen van het niveau van de Kaspische Zee",
+   "iz": "izobreteniya-02-12"
+  },
+  "правило Ленца доложено в Академии наук": {
+   "t": "Lenzs regel is aan de Academie van Wetenschappen meegedeeld",
+   "iz": "izobreteniya-02-12"
+  },
+  "правило доложено в Академии наук": {
+   "t": "De regel is aan de Academie van Wetenschappen meegedeeld",
+   "iz": "izobreteniya-02-12"
+  },
+  "раньше закона сохранения энергии": {
+   "t": "Eerder dan de energiebehoudwet",
+   "iz": "izobreteniya-02-12"
+  },
+  "расплавил стекло": {
+   "t": "Hij heeft het glas gesmolten",
+   "iz": "izobreteniya-02-12"
+  },
+  "редактор главного физического журнала": {
+   "t": "redacteur hoofdfysisch tijdschrift",
+   "iz": "izobreteniya-02-12"
+  },
+  "сборник \"Люди русской науки\", 1948": {
+   "t": "verzameling \"Mensen van de Russische wetenschap\", 1948",
+   "iz": "izobreteniya-02-12"
+  },
+  "у подножия Эльбруса, на реке Малке": {
+   "t": "Aan de voet van de Elbrus, aan de rivier de Malke",
+   "iz": "izobreteniya-02-12"
+  },
+  "учебная таблица \"Закон Ленца - Джоуля\", Музей истории города Микунь - Госкаталог музейного фонда РФ": {
+   "t": "lestabel \"De wet van Lenz — Joule\", Museum voor de geschiedenis van de stad Mikun — Staatscatalogus van het museumfonds van de Russische Federatie",
+   "iz": "izobreteniya-02-12"
+  },
+  "факты дня и цитата": {
+   "t": "Feiten van de dag en citaat",
+   "iz": "izobreteniya-02-12"
+  },
+  "царь": {
+   "t": "De koning",
+   "iz": "izobreteniya-02-12"
+  },
+  "цитирование (ст. 1274 ГК) · Музей Мирового океана · Госкаталог": {
+   "t": "citaten (artikel 1274 VK) · Museum van de Wereldzee · Staatscatalogus",
+   "iz": "izobreteniya-02-12"
+  },
+  "цитирование (ст. 1274 ГК) · Музей истории города Микунь · Госкаталог": {
+   "t": "citatie (artikel 1274 VK) · Museum voor de geschiedenis van de stad Mikun · Staatscatalogus",
+   "iz": "izobreteniya-02-12"
+  },
+  "цитирование (ст. 1274 ГК) · Центральный музей связи имени А. С. Попова · Госкаталог": {
+   "t": "citatie (artikel 1274 VK) · Centraal museum voor communicatie van A. S. Popov · Staatscatalogus",
+   "iz": "izobreteniya-02-12"
+  },
+  "шлюп \"Предприятие\"": {
+   "t": "De Enterprise",
+   "iz": "izobreteniya-02-12"
+  },
+  "🎮 Три прибора Ленца - три открытия": {
+   "t": "Drie lenzen — drie ontdekkingen",
+   "iz": "izobreteniya-02-12"
+  }
+ }
+}
