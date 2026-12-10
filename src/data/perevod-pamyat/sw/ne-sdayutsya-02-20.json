@@ -1,0 +1,965 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"14 апреля раннее утро начиналось низовым туманом… в несколько минут матросы \"Авроры\" поставили паруса и быстро подняли якорь.\"": {
+   "t": "\"Aprili 14 asubuhi mapema ilianza na ukungu wa chini... dakika chache baadaye, mabaharia wa Aurora waliweka tanga zao na kuinua nanga haraka\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Аврора\" ускользнула в тумане из Кальяо - мимо английской и французской эскадр": {
+   "t": "\"Aurora\" alitoroka katika ukungu kutoka Callao — akipita kikosi cha Kiingereza na Kifaransa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Аврора\" ускользнула в тумане из Кальяо - мимо английской и французской эскадр.": {
+   "t": "\"Aurora\" alitoroka kutoka Callao katika ukungu, akipita vikosi vya Kiingereza na Kifaransa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Аида\"": {
+   "t": "\"Aida\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"В марте 1854-го на Камчатку с попутным американским судном прислал письмо король Гавайских островов Камеамеа III… Он предупреждал: Петропавловску надо ждать нападения.\"": {
+   "t": "\"Mwezi wa Machi mwaka wa 1854, barua kutoka kwa Mfalme Kamehameha wa Tatu wa Visiwa vya Hawaii iliwasili Kamchatka pamoja na meli ya Marekani iliyokuwa ikiandamana nayo. Alionya: Petro Pavlovsk lazima inatarajiwa kushambuliwa. \"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Велика сила идет, но Бог за нас\": 170 лет назад малая русская рать отстояла Камчатку": {
+   "t": "\"Nguvu Kubwa Zinakaribia, Lakini Mungu Yuko Upande Wetu\": Miaka 170 Iliyopita Kikosi Kidogo cha Warusi Kililinda Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Год литературы\"": {
+   "t": "\"Mwaka wa Fasihi\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Год литературы\".": {
+   "t": "\"Mwaka wa Fasihi\".",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Год литературы\". Петропавловск в августе, или Крымская война на Камчатке": {
+   "t": "\"Mwaka wa Fasihi\". Petropavlovsk katika Agosti, au vita vya Crimea juu ya Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Камчадалы\".": {
+   "t": "\"Kamchadalas\".",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Камчадалы\". Георгиевские кавалеры - оборона Петропавловского порта 1854 года": {
+   "t": "\"Kamchadalas\". Cavaliers ya George — ulinzi wa bandari ya Petro Pavlovsk mwaka 1854",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Камчадалы\". Герои Петропавловской обороны": {
+   "t": "\"Kamchadalas\". Mashujaa wa Petro Pavlovsk ulinzi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Кармен\"": {
+   "t": "\"Carmen\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Культура\".": {
+   "t": "Utamaduni.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Культура\". \"Велика сила идет, но Бог за нас\": 170 лет назад малая русская рать отстояла Камчатку": {
+   "t": "Utamaduni. \"Nguvu Kubwa Zinakaribia, Lakini Mungu Yuko Upande Wetu\": Miaka 170 Iliyopita Kikosi Kidogo cha Warusi Kililinda Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Мы в крови, как в луже\"": {
+   "t": "\"Tumegandamana Katika Damu\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Он, тяжело раненный в руку, один вытащил наверх пушку, свалившуюся в ров, и выпалил по неприятелю.\"": {
+   "t": "\"Akiwa amejeruhiwa vibaya mkononi, aliinua bunduki iliyokuwa imeanguka na kumpiga adui\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Рамблер\".": {
+   "t": "Wimbo wa Rambler.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Рамблер\". \"Мы в крови, как в луже\"": {
+   "t": "Wimbo wa Rambler. \"Tumegandamana Katika Damu\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Таймс\" про уход Завойко: \"Два черных пятна - их не смыть водами океанов\"": {
+   "t": "\"Times\" kuhusu kuondoka kwa Zavoyko: \"Maeneo mawili meusi — maji ya bahari hayawezi kuyafuta\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Таймс\" про уход Завойко: \"Два черных пятна - их не смыть водами океанов\".": {
+   "t": "Gazeti la The Times lilisema kuhusu kifo cha Zavoyko: \"Kuna madoa mawili meusi ambayo hayawezi kufutwa na maji ya bahari\".",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Травиата\"": {
+   "t": "\"Traviata\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Эрнани\"": {
+   "t": "\"Ernani\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Это знамя было взято в качестве трофея защитниками Петропавловского порта 24 августа (5 сентября) 1854 года\"": {
+   "t": "\"Bendera hii ilichukuliwa kama nyara na walinzi wa bandari ya Petro Pavlovsk Agosti 24 (Septemba 5) mwaka 1854\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…Сунцов, подполз из-под горы и пулею прострелил - из-под бороды в череп - голову английского… Паркера.\"": {
+   "t": "\"...Suntsov, alipanda kutoka chini ya mlima na kupiga risasi — kutoka kwa ndevu hadi kwenye fuvu — kichwa cha Kiingereza... Parker. \"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…а в кармане - состав высаженного десанта, афишку из театра Франциско в Калифорнии об опере \"Эрнани\" и пометку на ней карандашом.\"": {
+   "t": "\"Na mfukoni mwangu mlikuwa na orodha ya wanajeshi waliopigwa risasi, kibandiko kutoka kwa jumba la maonyesho la San Francisco huko California kuhusu opera inayoitwa 'Ernani' kilichoandikwa kwa kalamu\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…англо-французская эскадра из 12 кораблей, вооруженных в общей сложности 420 орудиями. Не найдя никого в городе, захватчики подожгли несколько зданий\"": {
+   "t": "\"... Kikosi cha Waingereza na Wafaransa chenye meli 12 zenye silaha 420 kwa jumla. Kwa kuwa hakukuwa na mtu yeyote jijini, wavamizi hao walichoma moto majengo kadhaa\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…всего же около 900 человек; десант этот был отражен и сброшен с горы малыми отдельными отрядами, в которых считалось 290 нижних чинов\"": {
+   "t": "\"...jumla ya watu wapatao 900; kikosi hicho kilipingwa na kusukumwa kutoka mlimani na vikundi vidogo vya watu binafsi, ambavyo vilihesabiwa kuwa vyeo vya chini 290\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…командуемая им батарея": {
+   "t": "\"Battery anayoiongoza",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…матрос 47-го флотского экипажа Семен Удалов бросается за борт неприятельского брига Obligado, чтобы не служить врагу против своих\"": {
+   "t": "\"...nahodha wa kikosi cha 47 Semen Udalov anarudi nyuma ya meli ya adui Obligado ili asiwe mtumishi wa adui dhidi ya wenzake\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…нанесла нашему британскому флагу два черных пятна, которые не могут быть смыты никакими водами океанов вовеки\"": {
+   "t": "\"...aliweka juu ya bendera yetu ya Uingereza madoa mawili ambayo hayawezi kuondolewa na maji yoyote ya bahari milele\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…напомнил себе захватить побольше кандалов для будущих пленных из Петропавловска.\"": {
+   "t": "\"...alijikumbusha kunyakua minyororo mingi kwa ajili ya wafungwa wa baadaye kutoka Petropavlovsk\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…одни были сброшены с утеса штыками, другие сами бросались вниз, надеясь спуститься к берегу… на берег падали только обезображенные трупы.\"": {
+   "t": "\"Wengine waliangushwa kwenye mwamba kwa kutumia silaha za vita, wengine walijitupa wenyewe chini wakitumaini kuteremka pwani... maiti zilizoharibiwa tu ndizo zilizokuwa zikiporomoka\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…он первый вызвал в охотники 17-ти человек броситься в центр неприятеля, растянувшагося по горе…\"": {
+   "t": "\"...alikuwa wa kwanza kuwaita wawindaji 17 waingie katikati ya maadui waliokuwa wametanda mlima\"..",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…умер английский контр-адмирал Прайс, что будто бы он застрелился по неосторожности на верхней палубе в то время, когда наши батареи открыли огонь.\"": {
+   "t": "\"...amekufa Rear Admiral wa Uingereza Price, kwamba inaonekana yeye risasi mwenyewe carelessly juu ya ngazi ya juu wakati betri yetu kufunguliwa moto\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "1860 год": {
+   "t": "Mwaka wa 1860",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "1959 год": {
+   "t": "Mwaka wa 1959",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "20 февраля - день музея; событие - оборона Петропавловского порта от англо-французской эскадры 18-27 августа 1854 года (даты по старому стилю).": {
+   "t": "Februari 20 — siku ya makumbusho; tukio — ulinzi wa Petro Pavlovsk bandari kutoka Kiingereza-Kifaransa squadron 18-27 Agosti 1854 (tarehe kwa mtindo wa zamani).",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "21 · Василиса Кожина": {
+   "t": "21 · Vasilis Kojin",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "А. П. Арбузов, \"Морской сборник\", 1860": {
+   "t": "A. P. Arbuzov, \"Mkusanyiko wa Bahari\", 1860",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "А. Ф. Винокуров": {
+   "t": "A. F. Vinokurov",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Американский президент": {
+   "t": "Rais wa Marekani",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский адмирал Прайс застрелился перед штурмом - эскадру повел француз": {
+   "t": "Admiral Price wa Uingereza alijiua kabla ya kushambuliwa — kikosi kilikuwa kikiongozwa na Mfaransa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский адмирал Прайс застрелился перед штурмом - эскадру повел француз.": {
+   "t": "Admiral Price wa Uingereza alijiua kabla ya kushambuliwa — kikosi kilikuwa kikiongozwa na Mfaransa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский капитан взял на десант кандалы для пленных - в плен попали англичане": {
+   "t": "Nahodha Mwingereza alichukua minyororo kwa ajili ya mateka — Waingereza walikamatwa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский капитан взял на десант кандалы для пленных - в плен попали англичане.": {
+   "t": "Nahodha Mwingereza alichukua minyororo kwa ajili ya wafungwa — Waingereza walikamatwa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Арбузов А. П. Оборона Петропавловского порта в 1854 году против англо-французской эскадры (\"Морской сборник\", 1860)": {
+   "t": "Arbuzov A. P. Ulinzi wa Petro Pavlovsk bandari katika 1854 dhidi ya Kiingereza-Kifaransa squadron (\"Bahari mkusanyiko\", 1860)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Афишка была из театра в Сан-Франциско, план десанта набросан на ней карандашом.": {
+   "t": "Ilitoka kwenye jumba la maonyesho huko San Francisco, na ilikuwa na ramani ya kijeshi iliyoandikwa kwa kalamu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея": {
+   "t": "Betri",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея князя Дмитрия Максутова восемь часов держала огонь 80 орудий трех фрегатов": {
+   "t": "Batri ya Prince Dmitry Maksutov kwa saa nane iliweka moto wa bunduki 80 za vikosi vitatu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея князя Дмитрия Максутова восемь часов держала огонь 80 орудий трех фрегатов.": {
+   "t": "Batri ya mkuu Dmitry Maksutov iliendelea kuwaka kwa muda wa saa nane, ikiwa na makombora 80 ya vikosi vitatu vya kivita.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея князя Дмитрия Максутова восемь часов держала огонь восьмидесяти орудий трех фрегатов.": {
+   "t": "Battery ya Prince Dmitry Maksutov kwa saa nane alishikilia moto wa bunduki themanini za frigates tatu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Боцман Спылихин с 17 охотниками кинулся в самый центр вражеского десанта": {
+   "t": "Bocman Spylichin na wawindaji 17 waliingia katikati kabisa mwa jeshi la maadui",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Боцман Спылихин с семнадцатью охотниками кинулся в самый центр вражеского десанта.": {
+   "t": "Bocman Spylichin na wawindaji kumi na saba waliingia katikati kabisa mwa jeshi la adui.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, англо-французская эскадра напала на Петропавловский порт на Камчатке.": {
+   "t": "Mnamo Agosti 1854, wakati wa Vita vya Crimea, kikosi cha Uingereza na Ufaransa kilishambulia bandari ya Petro Pavlovsk huko Kamchatka.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, англо-французская эскадра напала на Петропавловский порт на Камчатке. Гарнизон Василия Завойко, моряки фрегата \"Аврора\" и камчатские добровольцы отбили обстрел батарей и сбросили с Никольской сопки около девятисот десантников; эскадра ушла.": {
+   "t": "Mnamo Agosti 1854, wakati wa Vita vya Crimea, kikosi cha Uingereza na Ufaransa kilishambulia bandari ya Petro Pavlovsk huko Kamchatka. Garrison ya Vasily Zavoyko, mabaharia wa \"Aurora\" na wajitoleaji wa Kamchatka walipinga shambulio la betri na kutupa karibu askari mia tisa kutoka mteremko wa Nikolska; kikosi kiliondoka.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, к Петропавловскому порту на Камчатке подошла англо-французская эскадра.": {
+   "t": "Mnamo Agosti 1854, wakati wa vita vya Crimea, kikosi cha Waingereza na Wafaransa kilikaribia bandari ya Petro Pavlovsk huko Kamchatka.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, к Петропавловскому порту на Камчатке подошла англо-французская эскадра. Весть о ней пришла заранее: Камчатку предупредил король Гавайских островов Камеамеа Третий. Фрегат \"Аврора\" успел прийти в порт - он ускользнул от английских и французских кораблей в тумане перуанского порта Кальяо.": {
+   "t": "Mnamo Agosti 1854, wakati wa vita vya Crimea, kikosi cha Waingereza na Wafaransa kilikaribia bandari ya Petro Pavlovsk huko Kamchatka. Kamchatka alipewa onyo mapema na Kameameamea wa Tatu, mfalme wa Visiwa vya Hawaii. Frigate \"Aurora\" ilifika bandarini baada ya kutoroka meli za Kiingereza na Kifaransa katika ukungu wa bandari ya Peru iliyoitwa Callao.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В апреле 1855 года Петропавловск эвакуировали по приказу генерал-губернатора Николая Муравьева.": {
+   "t": "Mnamo Aprili 1855, Petropavlovsk ilihamishwa kwa amri ya gavana mkuu Nikolai Muravyov.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Василий Степанович Завойко, военный губернатор Камчатки и командир Петропавловского порта.": {
+   "t": "Vasily Stepanovich Zavoiko, gavana wa kijeshi wa Kamchatka na kamanda wa bandari ya Petro Pavlovsk.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Василий Степанович Завойко, военный губернатор Камчатки и командир Петропавловского порта. Литография по рисунку Дейнерта, 1860 год. Хранится в музее-заповеднике Л. Н. Толстого.": {
+   "t": "Vasily Stepanovich Zavoiko, gavana wa kijeshi wa Kamchatka na kamanda wa bandari ya Petro Pavlovsk. Litografia iliyochorwa na Dainert, mwaka wa 1860. Ni kuhifadhiwa katika makumbusho ya hifadhi ya L. N. Tolstoy.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Весной 1854 года \"Аврора\" зашла в перуанский порт Кальяо - там стояли английский и французский фрегаты под адмиральскими флагами.": {
+   "t": "Katika masika ya mwaka wa 1854, \"Aurora\" iliingia katika bandari ya Peru huko Callao, ambako meli za kivita za Uingereza na Ufaransa zilikuwa zikibeba bendera za majemadari.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Весной 1855 года русские корабли ушли из Петропавловска в залив Де-Кастри, пока враг искал их в тумане у Авачинской губы.": {
+   "t": "Katika majira ya kuchipua ya 1855, meli za Kirusi ziliondoka kutoka Petropavlovsk kwenda Ghuba ya De-Kastra, wakati adui alikuwa akiwatafuta katika ukungu karibu na mdomo wa Avacha.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Весть о ней пришла заранее: Камчатку предупредил король Гавайских островов Камеамеа Третий.": {
+   "t": "Kamchatka alipewa onyo mapema na Kameameamea wa Tatu, mfalme wa Visiwa vya Hawaii.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Внизу лежит горка той же картечи на треугольной подставке.": {
+   "t": "Chini kuna mteremko unaofanana na huo ulio juu ya nguzo yenye pembe tatu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Военная литература.": {
+   "t": "Vitabu vya kijeshi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Военная литература. Тихоокеанский флот. Оборона Петропавловска-Камчатского": {
+   "t": "Vitabu vya kijeshi. Jeshi la Wanamaji la Pasifiki. Ulinzi wa Petropavlovsk-Kamchatsky",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Восемь часов": {
+   "t": "Saa Nane",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Враги сами прыгали с обрыва Никольской сопки - вниз падали уже мертвыми": {
+   "t": "Maadui wenyewe waliruka kutoka kwenye mwamba wa Mlima Nicholas — wakaanguka chini wakiwa wamekufa tayari",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Выставка \"Петропавловская оборона\"": {
+   "t": "Maonyesho \"Ulinzi wa Petropavlovsk\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Выстрел рассеял первый взвод колонны, которая атаковала батарею.": {
+   "t": "Risasi hiyo ilitawanya jeshi la kwanza lililokuwa likishambulia betri.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Гарнизон Василия Завойко, моряки фрегата \"Аврора\" и камчатские добровольцы отбили обстрел батарей и сбросили с Никольской сопки около девятисот десантников; эскадра ушла.": {
+   "t": "Garrison ya Vasily Zavoyko, mabaharia wa \"Aurora\" na wajitoleaji wa Kamchatka walipinga shambulio la betri na kutupa karibu askari mia tisa kutoka mteremko wa Nikolska; kikosi kiliondoka.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Гарнизон Петропавловского порта: 47-й флотский экипаж, Камчатский флотский экипаж, моряки фрегата \"Аврора\" и транспорта \"Двина\", добровольцы": {
+   "t": "Garrison Petro Pavlovsky bandari: 47 meli ya wafanyakazi, Kamchatka meli ya wafanyakazi, mabaharia wa fregi \"Aurora\" na usafiri \"Dvina\", kujitolea",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Георгиевские кавалеры - оборона Петропавловского порта 1854 года": {
+   "t": "Cavaliers ya George — ulinzi wa bandari ya Petro Pavlovsk mwaka 1854",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Герои Петропавловской обороны": {
+   "t": "Mashujaa wa Petro Pavlovsk ulinzi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Голос ведет от тумана Кальяо через батарею Максутова и Никольскую сопку - к пустому городу: пять остановок.": {
+   "t": "Sauti inaongoza kutoka kwa ukungu wa Kalyao kupitia betri ya Maksutov na mlima wa Nikolska — hadi mji tupu: vituo vitano.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Государственный мемориальный музей А. В. Суворова, Санкт-Петербург": {
+   "t": "Jimbo kumbukumbu ya makumbusho A. V. Suvorov, St Petersburg",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Государственный музей-заповедник Л. Н. Толстого \"Ясная Поляна\", Тульская область": {
+   "t": "L. N. Tolstoy Jimbo makumbusho-hifadhi ya \"Yasnaya Polyana\", Tula mkoa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Гродекова, Госкаталог": {
+   "t": "Grodekova, Daftari la Serikali",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Дата условная: 20 февраля - день музея; событие - оборона Петропавловского порта от англо-французской эскадры 18-27 августа 1854 года (даты по старому стилю).": {
+   "t": "Tarehe masharti: Februari 20 — siku ya makumbusho; tukio — ulinzi wa Petro Pavlovsk bandari kutoka Kiingereza-Kifaransa squadron 18-27 Agosti 1854 (tarehe kwa mtindo wa zamani).",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Двадцатого августа батарея лейтенанта князя Дмитрия Максутова восемь часов держала огонь восьмидесяти орудий трех фрегатов.": {
+   "t": "Agosti ya ishirini, betri ya Luteni mkuu Dmitry Maksutov kwa muda wa saa nane alisimama moto wa bunduki themanini tatu frigates.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Двадцатого августа батарея лейтенанта князя Дмитрия Максутова восемь часов держала огонь восьмидесяти орудий трех фрегатов. Двадцать четвертого августа враг высадил на Никольскую сопку около девятисот человек. Их сбросили с горы малые отряды, где было всего двести девяносто наших солдат. Пятидесятник Карандашев с раненой рукой вытащил пушку изо рва и выстрелил, боцман Спылихин с семнадцатью охотниками кинулся в самый центр десанта.": {
+   "t": "Agosti ya ishirini, betri ya Luteni mkuu Dmitry Maksutov kwa muda wa saa nane alisimama moto wa bunduki themanini tatu frigates. Mnamo Agosti 24, adui alisafirisha watu wapatao mia tisa hadi kwenye Mlima Nikola. Waliangushwa kutoka mlimani na vikosi vidogo, ambavyo vilikuwa na wanajeshi wetu 290 tu. Karandashev mwenye umri wa miaka hamsini alitoa bunduki yake kutoka kwenye shimo na kuifyatua risasi kwa mkono wake uliokuwa umejeruhiwa, Spylichin aliyekuwa akitembea kwa mashua pamoja na wawindaji wengine kumi na saba waliingia katikati kabisa ya uvamizi huo.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Двадцать четвертого августа враг высадил на Никольскую сопку около девятисот человек.": {
+   "t": "Mnamo Agosti 24, adui alisafirisha watu wapatao mia tisa hadi kwenye Mlima Nikola.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Дейнерт (рисунок)": {
+   "t": "Dennert (picha)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "День 20 · Оборона Петропавловска-Камчатского": {
+   "t": "Siku ya 20 · Ulinzi wa Petropavlovsk-Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "День 20 · февраль · Петропавловский порт, Камчатка, 1854 год": {
+   "t": "Siku 20 · Februari · Bandari ya Petro Pavlovsk, Kamchatka, 1854",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал и бросил знамя британской морской пехоты - трофей повезли в Петербург": {
+   "t": "Jeshi la wanamaji alikimbia na kutupa bendera ya jeshi la majini la Uingereza — nyara ilipelekwa Petersburg",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал и бросил знамя британской морской пехоты - трофей повезли в Петербург.": {
+   "t": "Jeshi la wanamaji lilikimbia na kutupa bendera ya jeshi la majini la Uingereza — tuzo ilipelekwa Petersburg.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал и бросил знамя британской морской пехоты - трофей повезли в Петербург. У убитого английского капитана в кармане - план десанта на афише оперы \"Эрнани\". Английский капитан взял на десант кандалы для пленных - в плен попали англичане.": {
+   "t": "Jeshi la wanamaji lilikimbia na kutupa bendera ya jeshi la majini la Uingereza — tuzo ilipelekwa Petersburg. Kapteni Mwingereza aliyeuawa alikuwa na ramani ya shambulio kwenye bango la opera ya Ernani mfukoni mwake. Nahodha Mwingereza alichukua minyororo kwa ajili ya wafungwa — Waingereza walikamatwa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал к кораблям и бросил знамя британской морской пехоты.": {
+   "t": "Jeshi la wanamaji lilikimbilia kwenye meli na kutupa bendera ya jeshi la wanamaji la Uingereza.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал к кораблям и бросил знамя британской морской пехоты. Через год двенадцать вражеских кораблей пришли мстить, но нашли пустой город: гарнизон Василия Завойко ушел морем в Де-Кастри. Лондонская \"Таймс\" написала о двух черных пятнах на британском флаге.": {
+   "t": "Jeshi la wanamaji lilikimbilia kwenye meli na kutupa bendera ya jeshi la wanamaji la Uingereza. Mwaka mmoja baadaye, meli kumi na mbili za adui zilikuja kulipiza kisasi, lakini zilipata mji ukiwa: ngome ya Vasily Zavoyko iliondoka baharini kwenda De-Kastry. Gazeti The Times la London liliandika kuhusu madoa mawili meusi kwenye bendera ya Uingereza.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "За бой 20 августа 1854 года лейтенант князь Дмитрий Максутов получил орден Святого Георгия 4-й степени.": {
+   "t": "Kwa ajili ya vita Agosti 20, 1854, Luteni mkuu Dmitry Maksutov alipokea cheo cha George Mtakatifu wa daraja la 4.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Засаду в бухте": {
+   "t": "Walivamia Ghuba",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Защитники Петропавловска · гарнизон порта, моряки фрегата \"Аврора\" и транспорта \"Двина\", камчатские добровольцы": {
+   "t": "Watetezi wa Petro Pavlovsk · ngome ya bandari, mabaharia wa fregi \"Aurora\" na usafiri \"Dvina\", kujitolea Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Знамя": {
+   "t": "Bendera",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Знамя взяли 24 августа 1854 года, по новому стилю - 5 сентября.": {
+   "t": "Bendera ilichukuliwa Agosti 24, 1854, kwa mtindo mpya — Septemba 5.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 г. Фрегат \"Аврора\"\"": {
+   "t": "Alama \"Ulinzi wa Petropavlovsk-Kamchatsky 1854 Frigate \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 г. Фрегат \"Аврора\"\", 1970-1980-е годы. Хранится в Камчатском краевом объединенном музее.": {
+   "t": "Alama \"Ulinzi wa Petropavlovsk-Kamchatsky 1854 Frigate \"Aurora\", miaka ya 1970-1980. Imehifadhiwa katika Makumbusho ya Umoja wa Kanda ya Kamchatka.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года.": {
+   "t": "Alama ya \"Ulinzi wa Petropavlovsk-Kamchatsky mwaka 1854.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года. Фрегат \"Аврора\"\"": {
+   "t": "Alama ya \"Ulinzi wa Petropavlovsk-Kamchatsky mwaka 1854. Frigate \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года. Фрегат \"Аврора\"\", 1974": {
+   "t": "Alama ya \"Ulinzi wa Petropavlovsk-Kamchatsky mwaka 1854. Frigate \"Aurora\", 1974",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года. Фрегат \"Аврора\"\", 1974 год. Хранится в Камчатском краевом объединенном музее.": {
+   "t": "Alama ya \"Ulinzi wa Petropavlovsk-Kamchatsky mwaka 1854. Frigate ya \"Aurora\", 1974 Imehifadhiwa katika Makumbusho ya Umoja wa Kanda ya Kamchatka.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Иван Сунцов стал кавалером знака отличия военного ордена Святого Георгия Победоносца.": {
+   "t": "Ivan Suntsov akawa kavalier wa ishara ya tofauti ya amri ya kijeshi ya Mtakatifu George Mshindi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Их сбросили с горы малые отряды, где было всего двести девяносто наших солдат.": {
+   "t": "Waliangushwa kutoka mlimani na vikosi vidogo, ambavyo vilikuwa na wanajeshi wetu 290 tu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Камчатский краевой объединенный музей": {
+   "t": "Makumbusho ya Umoja wa Wilaya ya Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Камчатский краевой объединенный музей, Госкаталог": {
+   "t": "Makumbusho ya Umoja wa Wilaya ya Kamchatka, Daftari la Serikali",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Камчатский краевой объединенный музей, Петропавловск-Камчатский": {
+   "t": "Makumbusho ya Umoja wa Wilaya ya Kamchatka, Petropavlovsk-Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Картина \"Оборона Петропавловска на Камчатке 18-24 августа 1854 г.\", копия с картины А. П. Боголюбова": {
+   "t": "Picha \"Ulinzi wa Petropavlovsk katika Kamchatka 18-24 Agosti 1854\", nakala ya A. P. Bogolyubov",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Китайский император": {
+   "t": "Maliki wa China",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Константин Мровинский, капитан, единственный военный инженер Петропавловска, участник обороны порта в августе 1854 года.": {
+   "t": "Konstantin Mrovinsky, nahodha, pekee wa kijeshi mhandisi Petro Pavlovsk, mshiriki wa ulinzi wa bandari katika Agosti 1854.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Константин Мровинский, капитан, единственный военный инженер Петропавловска, участник обороны порта в августе 1854 года. Фотопортрет ателье \"Бычков и Жданов\", Москва. Хранится в Хабаровском краевом музее имени Н. И. Гродекова.": {
+   "t": "Konstantin Mrovinsky, nahodha, pekee wa kijeshi mhandisi Petro Pavlovsk, mshiriki wa ulinzi wa bandari katika Agosti 1854. Picha ya picha katika studio \"Bychkov na Zhdanov\", Moscow. Imehifadhiwa katika Makumbusho ya Wilaya ya Khabarovsk ya jina la N. I. Grodekova.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Копия неизвестного художника с картины Алексея Боголюбова, холст, масло.": {
+   "t": "Nakala ya mchoraji asiyejulikana kutoka kwa picha ya Aleksey Bogolyubov, Kitambaa, mafuta.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев": {
+   "t": "Mfalme wa Hawaii",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев за полгода предупредил Камчатку: летом придут англичане и французы": {
+   "t": "Mfalme wa Hawaii alimwonya Kamchatka kwa miezi sita: Waingereza na Wafaransa watakuja wakati wa kiangazi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев за полгода предупредил Камчатку: летом придут англичане и французы.": {
+   "t": "Mfalme wa Hawaii alikuwa amemwonya Kamchatka kwa miezi sita kwamba Waingereza na Wafaransa wangekuja wakati wa kiangazi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев за полгода предупредил Камчатку: летом придут англичане и французы. \"Аврора\" ускользнула в тумане из Кальяо - мимо английской и французской эскадр. Английский адмирал Прайс застрелился перед штурмом - эскадру повел француз.": {
+   "t": "Mfalme wa Hawaii alikuwa amemwonya Kamchatka kwa miezi sita kwamba Waingereza na Wafaransa wangekuja wakati wa kiangazi. \"Aurora\" alitoroka kutoka Callao katika ukungu, akipita vikosi vya Kiingereza na Kifaransa. Admiral Price wa Uingereza alijiua kabla ya kushambuliwa — kikosi kilikuwa kikiongozwa na Mfaransa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крест из картечи": {
+   "t": "Msalaba wa Carteche",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крошечный гарнизон отразил эскадру - десант сбросили с сопки": {
+   "t": "Kikosi kidogo cha askari-jeshi kiliwazuia wanajeshi hao wasishambulie",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крошечный гарнизон отразил эскадру - десант сбросили с сопки.": {
+   "t": "Kikosi hicho kidogo cha askari kiliwazuia wanajeshi hao.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Круглый значок с белой и голубой эмалью: парусный фрегат на фоне крейсера, по кругу надпись.": {
+   "t": "Alama ya mviringo yenye enamel nyeupe na bluu: mashua ya kusafiri juu ya msingi wa cruiser, maandishi katika duara.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крымская (Восточная) война, Тихий океан, август 1854 года": {
+   "t": "Vita vya Crimea (Mashariki), Bahari ya Pasifiki, Agosti 1854",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Кто за полгода предупредил Камчатку, что летом придут англичане и французы?": {
+   "t": "Ni nani aliyemwonya Kamchatka kwa miezi sita kwamba Waingereza na Wafaransa wangekuja wakati wa kiangazi?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Литография Р. Гундризера, чертил лейтенант Федоровский.": {
+   "t": "Litografia ya R. Gundrizer, iliyochorwa na Luteni Fedorovsky.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Литография по рисунку Дейнерта, 1860 год.": {
+   "t": "Litografia iliyochorwa na Dainert, mwaka wa 1860.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Лондонская \"Таймс\" написала о двух черных пятнах на британском флаге.": {
+   "t": "Gazeti The Times la London liliandika kuhusu madoa mawili meusi kwenye bendera ya Uingereza.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Место батареи Александра Максутова, отличившейся при обороне Петропавловска-Камчатского, снимок 1959 года.": {
+   "t": "Eneo la betri ya Alexander Maksutov, ambayo ilikuwa maarufu wakati wa ulinzi wa Petro Pavlovsk-Kamchatsky, picha ya mwaka 1959.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Место батареи Александра Максутова, отличившейся при обороне Петропавловска-Камчатского, снимок 1959 года. Хранится в Центральном военно-морском музее.": {
+   "t": "Eneo la betri ya Alexander Maksutov, ambayo ilikuwa maarufu wakati wa ulinzi wa Petro Pavlovsk-Kamchatsky, picha ya mwaka 1959. Ni kuhifadhiwa katika Makumbusho ya Kati Naval.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Металлический значок с красным рисунком: крейсер под флагом и парусный фрегат на волнах.": {
+   "t": "Nembo ya chuma yenye picha nyekundu: meli ya vita inayobeba bendera na mashua ya baharini inayotembea juu ya mawimbi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Музей Суворова, Госкаталог": {
+   "t": "Makumbusho ya Suvorov, Daftari la Serikali",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Музей им. Гродекова, Госкаталог": {
+   "t": "Jumba la kumbukumbu. Grodekova, Daftari la Serikali",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Музей-заповедник Л. Н. Толстого, Госкаталог": {
+   "t": "Makumbusho ya hifadhi ya L. N. Tolstoy, State Catalog",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "На афише какой оперы был план десанта в кармане убитого английского капитана?": {
+   "t": "Ni karatasi ya opera gani iliyokuwa na ramani ya mashambulizi katika mfuko wa Kapteni Mwingereza aliyeuawa?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Никольская сопка": {
+   "t": "Mlima wa Nikol",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Новобранец из Забайкалья Сунцов одной пулей убил командира вражеского десанта": {
+   "t": "Mwanajeshi mpya kutoka Transbaikalia Suntzov alimuua kamanda wa kikosi cha askari maadui kwa risasi moja",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Новобранец из Забайкалья Сунцов одной пулей убил командира вражеского десанта.": {
+   "t": "Mwanajeshi mpya kutoka Transbaikalia Suntzov alimuua kamanda wa kikosi cha askari adui kwa risasi moja.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Новые батареи": {
+   "t": "Betri Mpya",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска на Камчатке 18-24 августа 1854 года.": {
+   "t": "Ulinzi wa Petropavlovsk katika Kamchatka 18-24 Agosti 1854.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска на Камчатке 18-24 августа 1854 года. Копия неизвестного художника с картины Алексея Боголюбова, холст, масло. Хранится в Центральном военно-морском музее.": {
+   "t": "Ulinzi wa Petropavlovsk katika Kamchatka 18-24 Agosti 1854. Nakala ya mchoraji asiyejulikana kutoka kwa picha ya Aleksey Bogolyubov, Kitambaa, mafuta. Ni kuhifadhiwa katika Makumbusho ya Kati Naval.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска-Камчатского": {
+   "t": "Ulinzi wa Petropavlovsk-Kamchatsky",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска-Камчатского - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Ulinzi wa Petropavlovsk-Kamchatsky — \"Urusi haitoi\" — Urusi ustaarabu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска-Камчатского - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Ulinzi wa Petropavlovsk-Kamchatsky — Makumbusho ya uvumilivu na ushujaa \"Warusi hawaachi\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловского порта в 1854 году против англо-французской эскадры": {
+   "t": "Ulinzi wa bandari ya Petro Pavlovsk mwaka 1854 dhidi ya kikosi cha Kiingereza-Kifaransa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловского порта от англо-французской эскадры": {
+   "t": "Ulinzi wa bandari ya Petro Pavlovsk kutoka kwa kikosi cha Kiingereza-Kifaransa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Объединенной эскадрой командовал английский контр-адмирал Прайс, французским отрядом - контр-адмирал Феврие де Пуант.": {
+   "t": "Kikosi hicho kilikuwa kikielekezwa na kamanda Mwingereza aliyeitwa kontr-admiral Price, na kikosi cha Ufaransa kiliongozwa na kontr-admiral Février de Poant.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Один час": {
+   "t": "Saa moja",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 100": {
+   "t": "Karibu 100",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 300": {
+   "t": "Karibu 300",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 5000": {
+   "t": "Karibu 5,000",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 900": {
+   "t": "Karibu 900",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 900 десантников сбросили с сопки отряды, где было всего 290 наших солдат": {
+   "t": "Wanajeshi wapatao 900 walishambulia kikosi chetu cha askari 290 tu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 900 десантников сбросили с сопки отряды, где было всего 290 наших солдат.": {
+   "t": "Wanajeshi wapatao 900 walishambulia kikosi chetu kilichokuwa na wanajeshi 290 tu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около девятисот": {
+   "t": "Karibu mia tisa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около девятисот десантников сбросили с сопки отряды, где было всего двести девяносто наших солдат.": {
+   "t": "Wanajeshi wapatao 900 waliangusha kikosi hicho kilichokuwa na wanajeshi 290 tu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около девятисот десантников сбросили с сопки отряды, где было всего двести девяносто наших солдат. Пятидесятник Карандашев с раненой рукой один вытащил пушку изо рва и выстрелил. Боцман Спылихин с семнадцатью охотниками кинулся в самый центр вражеского десанта. Новобранец из Забайкалья Сунцов одной пулей убил командира вражеского десанта.": {
+   "t": "Wanajeshi wapatao 900 waliangusha kikosi hicho kilichokuwa na wanajeshi 290 tu. Karandashev, aliyekuwa katika kikundi cha watu 50 na ambaye alikuwa amejeruhiwa mkono, alitoa bunduki yake kutoka kwenye shimo na kuifungua. Bocman Spylichin na wawindaji kumi na saba waliingia katikati kabisa mwa jeshi la adui. Mwanajeshi mpya kutoka Transbaikalia Suntzov alimuua kamanda wa kikosi cha askari adui kwa risasi moja.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Ответы: 1 - около 900; 2 - король Гавайских островов; 3 - опера \"Эрнани\"; 4 - восемь часов; 5 - пустой город.": {
+   "t": "Majibu: 1 — karibu 900; 2 — mfalme wa Visiwa vya Hawaii; 3 — opera \"Ernani\"; 4 — saa nane; 5 — mji tupu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пейзаж с высокого берега: зеленые холмы, внизу просторная бухта, в ней парусные корабли в пороховом дыму; на переднем плане на траве группы людей.": {
+   "t": "Mandhari kutoka pwani ya juu: vilima vya kijani kibichi, chini ya ghuba pana, meli za kusafiri ndani yake katika moshi wa poda; mbele kuna vikundi vya watu kwenye nyasi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Перед боем капитан Паркер набросал план десанта на обороте афиши и сделал записи на память.": {
+   "t": "Kabla ya mapigano, Kapteni Parker alichora ramani ya kutua kwenye ukurasa wa nyuma wa mabango na kuandika mambo fulani akilini.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Петропавловск в августе, или Крымская война на Камчатке": {
+   "t": "Petropavlovsk katika Agosti, au vita vya Crimea juu ya Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Петропавловск-Камчатский": {
+   "t": "Petropavlovsk — Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Петропавловск-Камчатский, Камчатский край": {
+   "t": "Petropavlovsk-Kamchatka, mkoa wa Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Письмо короля Камеамеа Третьего пришло на Камчатку с попутным американским судном.": {
+   "t": "Barua kutoka kwa Mfalme Kameameo wa Tatu ilifika Kamchatka pamoja na meli nyingine ya Marekani.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пленный матрос Удалов прыгнул с вражеского брига в море, лишь бы не стрелять по своим": {
+   "t": "baharia mateka Udalov aliruka kutoka kikosi adui katika bahari, tu ili si risasi juu ya wake",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Погрудный портрет мужчины средних лет в мундире с эполетами и орденом на шее, волосы зачесаны набок.": {
+   "t": "Picha ya kifuani ya mwanamume mwenye umri wa kati aliyevalia sare za kijeshi, akiwa na medali shingoni mwake, nywele zake zikiwa zimepigwa upande mmoja.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Портрет В. С. Завойко, литография по рисунку Дейнерта": {
+   "t": "Picha ya V. S. Zavoyko, lithography kulingana na mchoro wa Dennert",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Портрет В. С. Завойко, литография по рисунку Дейнерта, 1860": {
+   "t": "Picha ya V. S. Zavoiko, litografia kulingana na mchoro wa Dainert, 1860",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Предупреждение": {
+   "t": "Onyo",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Президентская библиотека.": {
+   "t": "Maktaba ya Rais.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Президентская библиотека. Оборона Петропавловска-Камчатского": {
+   "t": "Maktaba ya Rais. Ulinzi wa Petropavlovsk-Kamchatsky",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Приблизь крест: он сложен из картечи, собранной там, где в 1854 году шли бои за Петропавловск.": {
+   "t": "Karibu na msalaba: imeundwa kutoka karatasi zilizokusanywa mahali ambapo vita vya Petropavlovsk vilifanyika mwaka wa 1854.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Приблизь крест: он сложен из картечи, собранной там, где в 1854 году шли бои за Петропавловск. Внизу лежит горка той же картечи на треугольной подставке.": {
+   "t": "Karibu na msalaba: imeundwa kutoka karatasi zilizokusanywa mahali ambapo vita vya Petropavlovsk vilifanyika mwaka wa 1854. Chini kuna mteremko unaofanana na huo ulio juu ya nguzo yenye pembe tatu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пустой город": {
+   "t": "Jiji Lisilo na Watu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пятидесятник Карандашев с раненой рукой вытащил пушку изо рва и выстрелил, боцман Спылихин с семнадцатью охотниками кинулся в самый центр десанта.": {
+   "t": "Karandashev mwenye umri wa miaka hamsini alitoa bunduki yake kutoka kwenye shimo na kuifyatua risasi kwa mkono wake uliokuwa umejeruhiwa, Spylichin aliyekuwa akitembea kwa mashua pamoja na wawindaji wengine kumi na saba waliingia katikati kabisa ya uvamizi huo.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пятидесятник Карандашев с раненой рукой один вытащил пушку изо рва и выстрелил": {
+   "t": "Karandashev mwenye miaka hamsini na mkono uliouawa mmoja alitoa bunduki kutoka kwenye shimo na kupiga risasi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пятидесятник Карандашев с раненой рукой один вытащил пушку изо рва и выстрелил.": {
+   "t": "Karandashev, aliyekuwa katika kikundi cha watu 50 na ambaye alikuwa amejeruhiwa mkono, alitoa bunduki yake kutoka kwenye shimo na kuifungua.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Рапорт В. С. Завойко об обороне Петропавловского порта": {
+   "t": "Ripoti ya V. S. Zavoyko juu ya ulinzi wa bandari ya Petro Pavlovsk",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Рапорт В. С. Завойко об обороне Петропавловского порта, 1854 год.": {
+   "t": "Ripoti ya V. S. Zavoyko kuhusu ulinzi wa bandari ya Petro Pavlovsk, 1854.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Рапорт В. С. Завойко об обороне Петропавловского порта, 1854 год. Сайт правительства Камчатского края": {
+   "t": "Ripoti ya V. S. Zavoyko kuhusu ulinzi wa bandari ya Petro Pavlovsk, 1854. Tovuti ya serikali Kamchatka wilaya",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Русскую эскадру": {
+   "t": "Kikosi cha Urusi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сайт правительства Камчатского края": {
+   "t": "Tovuti ya serikali Kamchatka wilaya",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Склон, поросший деревьями; на переднем плане старая пушка на постаменте, вокруг - цепи на столбиках.": {
+   "t": "Mteremko wenye miti; mbele kuna bunduki ya zamani iliyowekwa kwenye nguzo, na minyororo iliyozungukwa na nguzo.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сколько вражеских десантников сбросили с Никольской сопки защитники Петропавловска?": {
+   "t": "Ni askari wangapi wa jeshi la adui walioangushwa na walinzi wa Petropavlovsk?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сколько вражеских десантников сбросили с Никольской сопки отряды, где было всего 290 наших солдат?": {
+   "t": "Ni askari wangapi wa jeshi la adui waliangushwa na kikosi cha askari 290 tu kutoka kwenye Mlima Nicholas?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сколько часов батарея князя Дмитрия Максутова держала огонь 80 орудий трех фрегатов?": {
+   "t": "Ni kwa saa ngapi betri ya Prince Dmitry Maksutov ilidumisha moto wa bunduki 80 za vikosi vitatu?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Старая фотография на картоне: молодой офицер с усами сидит в мундире с эполетами, в руке сабля; внизу на паспарту название фотоателье.": {
+   "t": "Picha ya zamani kwenye kadi: afisa mchanga na ndevu ameketi katika sare ya kijeshi iliyo na epollet, upanga mkononi; chini juu ya paspartate jina la studio ya picha.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Стрелов.": {
+   "t": "Mishale.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Стрелов. Тихоокеанский флот: ветераны. Фрегат \"Аврора\"": {
+   "t": "Mishale. Jeshi la Wanamaji la Pasifiki: maveterani. Frigate \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Так доносил о бое 24 августа 1854 года военный губернатор Камчатки Василий Завойко.": {
+   "t": "Hivi ndivyo alivyoripoti juu ya vita mnamo Agosti 24, 1854, gavana wa kijeshi wa Kamchatka Vasily Zavoyko.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Так описал конец штыкового боя на Никольской сопке Василий Завойко.": {
+   "t": "Ndivyo alivyosema Vasily Zavoiko kuhusu mwisho wa mapigano ya mlima Nikolskaya.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Так сказано в приказе камчатского военного губернатора": {
+   "t": "Ndivyo inavyosema amri ya gavana wa kijeshi wa Kamchatka",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Тихоокеанский флот.": {
+   "t": "Jeshi la Wanamaji la Pasifiki.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Тихоокеанский флот: ветераны.": {
+   "t": "Jeshi la Wanamaji la Pasifiki: maveterani.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Три часа": {
+   "t": "Saa tatu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Тульская область": {
+   "t": "Wilaya ya Tula",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "У убитого английского капитана в кармане - план десанта на афише оперы \"Эрнани\"": {
+   "t": "Kapteni Mwingereza aliyeuawa alikuwa na ramani ya shambulio kwenye bango la opera \"Ernani\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "У убитого английского капитана в кармане - план десанта на афише оперы \"Эрнани\".": {
+   "t": "Kapteni Mwingereza aliyeuawa alikuwa na ramani ya shambulio kwenye bango la opera ya Ernani mfukoni mwake.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фотография \"Батарея А. Максутова, отличившаяся при обороне Петропавловска-Камчатского в 1854-1855 гг.\"": {
+   "t": "Picha ya \"Battery A. Maqsutov, bora katika ulinzi wa Petropavlovsk-Kamchatsky mwaka 1854-1855\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фотопортрет К. И. Мровинского, ателье \"Бычков и Жданов\"": {
+   "t": "Picha ya picha ya K. I. Mrovinsky, studio \"Bychkov na Zhdanov\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фотопортрет ателье \"Бычков и Жданов\", Москва.": {
+   "t": "Picha ya picha katika studio \"Bychkov na Zhdanov\", Moscow.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\"": {
+   "t": "Frigate \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" после боя": {
+   "t": "Frigate Aurora baada ya vita",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" после нападения англо-французской эскадры на Петропавловск в 1854 году: цифрами отмечены пробоины.": {
+   "t": "Frigate \"Aurora\" baada ya mashambulizi ya kikosi cha Kiingereza-Kifaransa kwa Petropavlovsk katika 1854: digrii alama mashimo.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" после нападения англо-французской эскадры на Петропавловск в 1854 году: цифрами отмечены пробоины. Литография Р. Гундризера, чертил лейтенант Федоровский. Хранится в Музее Суворова.": {
+   "t": "Frigate \"Aurora\" baada ya mashambulizi ya kikosi cha Kiingereza-Kifaransa kwa Petropavlovsk katika 1854: digrii alama mashimo. Litografia ya R. Gundrizer, iliyochorwa na Luteni Fedorovsky. Imehifadhiwa katika Makumbusho ya Suvorov.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" успел прийти в порт - он ускользнул от английских и французских кораблей в тумане перуанского порта Кальяо.": {
+   "t": "Frigate \"Aurora\" ilifika bandarini baada ya kutoroka meli za Kiingereza na Kifaransa katika ukungu wa bandari ya Peru iliyoitwa Callao.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\"\"": {
+   "t": "Frigate \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\"\", 1974": {
+   "t": "Frigate \"Aurora\", 1974",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хабаровский краевой музей имени Н. И. Гродекова, Хабаровск": {
+   "t": "Makumbusho ya Wilaya ya Khabarovsk ya jina la N. I. Grodekov, Khabarovsk",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хранится в Музее Суворова.": {
+   "t": "Imehifadhiwa katika Makumbusho ya Suvorov.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хранится в Хабаровском краевом музее имени Н. И. Гродекова.": {
+   "t": "Imehifadhiwa katika Makumbusho ya Wilaya ya Khabarovsk ya jina la N. I. Grodekova.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хранится в музее-заповеднике Л. Н. Толстого.": {
+   "t": "Ni kuhifadhiwa katika makumbusho ya hifadhi ya L. N. Tolstoy.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "ЦВММ, Госкаталог": {
+   "t": "CVMM, Daftari la Serikali",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Центральный военно-морской музей имени императора Петра Великого, Санкт-Петербург": {
+   "t": "Makumbusho ya Kati ya Jeshi la Majini la Mfalme Peter Mkuu, St. Petersburg",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Центральный военно-морской музей.": {
+   "t": "Makumbusho ya Kati ya Jeshi la Wanamaji.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Центральный военно-морской музей. Выставка \"Петропавловская оборона\"": {
+   "t": "Makumbusho ya Kati ya Jeshi la Wanamaji. Maonyesho \"Ulinzi wa Petropavlovsk\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год 12 вражеских кораблей с 420 пушками пришли мстить - и нашли пустой город": {
+   "t": "Mwaka mmoja baadaye, meli 12 za adui zikiwa na bunduki 420 zilikuja kulipiza kisasi — na kupata jiji likiwa tupu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год 12 вражеских кораблей с 420 пушками пришли мстить - и нашли пустой город.": {
+   "t": "Mwaka mmoja baadaye, meli 12 za adui zikiwa na bunduki 420 zilikuja kulipiza kisasi — na kupata jiji likiwa tupu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год двенадцать вражеских кораблей пришли мстить, но нашли пустой город: гарнизон Василия Завойко ушел морем в Де-Кастри.": {
+   "t": "Mwaka mmoja baadaye, meli kumi na mbili za adui zilikuja kulipiza kisasi, lakini zilipata mji ukiwa: ngome ya Vasily Zavoyko iliondoka baharini kwenda De-Kastry.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год двенадцать вражеских кораблей с четырьмястами двадцатью пушками пришли мстить - и нашли пустой город.": {
+   "t": "Mwaka mmoja baadaye, meli 12 za adui zikiwa na makombora 420 zilikuja kulipiza kisasi — na kupata jiji likiwa tupu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год двенадцать вражеских кораблей с четырьмястами двадцатью пушками пришли мстить - и нашли пустой город. \"Таймс\" про уход Завойко: \"Два черных пятна - их не смыть водами океанов\". Крошечный гарнизон отразил эскадру - десант сбросили с сопки.": {
+   "t": "Mwaka mmoja baadaye, meli 12 za adui zikiwa na makombora 420 zilikuja kulipiza kisasi — na kupata jiji likiwa tupu. Gazeti la The Times lilisema kuhusu kifo cha Zavoyko: \"Kuna madoa mawili meusi ambayo hayawezi kufutwa na maji ya bahari\". Kikosi hicho kidogo cha askari kiliwazuia wanajeshi hao.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Чертеж \"Фрегат Аврора после нападения англо-французской эскадры на Петропавловск в 1854 г.\"": {
+   "t": "Mchoro \"Aurora Frigate baada ya shambulio la kikosi cha Kiingereza-Kifaransa kwa Petropavlovsk katika 1854\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Чертеж \"Фрегат Аврора после нападения англо-французской эскадры на Петропавловск в 1854 г.\", вторая половина XIX века": {
+   "t": "Mchoro \"Aurora Frigate baada ya mashambulizi ya kikosi cha Kiingereza-Kifaransa katika Petropavlovsk mwaka 1854\", nusu ya pili ya karne ya XIX",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Чертеж парусного фрегата сбоку: три мачты без парусов, на корпусе и рангоуте цифрами отмечены места попаданий, внизу столбцы пояснений.": {
+   "t": "Mchoro wa meli ya baharini upande: nguzo tatu bila matanga, juu ya mwili na rankhout alama za nambari mahali pa kugonga, chini safu ya ufafanuzi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Что нашли 12 вражеских кораблей, которые через год пришли мстить?": {
+   "t": "Meli 12 za adui zilipata nini ziliporudi mwaka mmoja baadaye ili kulipiza kisasi?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Это было в 1855 году: Семен Удалов, матрос 47-го флотского экипажа, не пошел к пушке по зову командира-француза.": {
+   "t": "Ilikuwa mwaka wa 1855: Semyon Udalov, baharia katika kikosi cha 47 cha jeshi la wanamaji, alikataa kutumia bunduki kwa mwito wa kamanda Mfaransa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Японский сегун": {
+   "t": "Shogun wa Japani",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "ателье \"Бычков и Жданов\"": {
+   "t": "Jumba la Maonyesho la \"Ng'ombe na Mdudu\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "вражеских орудий против батареи": {
+   "t": "bunduki za adui dhidi ya betri",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "вторая половина XIX века": {
+   "t": "Nusu ya pili ya karne ya 19",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "выдерживала в продолжении 8 часов огонь 80 орудий трех фрегатов и бомбических орудий парохода\"": {
+   "t": "Kwa muda wa saa nane, meli hiyo iliweza kuhimili makombora 80 ya vikosi vitatu vya wanamaji na makombora yenye mabomu kutoka kwa meli ya majini\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "десантников сбросили с сопки": {
+   "t": "Wapiganaji waliangushwa kutoka kwenye mlima",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 1, 5, 11, 14": {
+   "t": "ukweli 1, 5, 11, 14",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 1, 9, 10": {
+   "t": "ukweli 1, 9, 10",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 10, 13": {
+   "t": "kwa mambo ya 10, 13",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 2, 6, 8": {
+   "t": "kwa mambo ya 2, 6, 8",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 7, 15": {
+   "t": "kwa mambo ya hakika 7, 15",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "лейтенант Федоровский (чертеж), Р. Гундризер (литография)": {
+   "t": "lieutenant Fedorovsky (mchoro), R. Gundrizer (litografia)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "наших солдат в отрядах": {
+   "t": "askari wetu katika makundi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "неизвестный художник (копия с картины А. П. Боголюбова)": {
+   "t": "Msanii asiyejulikana (nakala kutoka kwa picha ya A. P. Bogolyubov)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "от 5 марта 1855 года.": {
+   "t": "ya Machi 5, 1855.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "сбросили с Никольской сопки защитники Петропавловска": {
+   "t": "Petro Pavlovsk walinzi wa kutupwa kutoka Nikolsky mlima",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "часов держала огонь батарея": {
+   "t": "saa kushikilia moto betri",
+   "iz": "ne-sdayutsya-02-20"
+  }
+ }
+}

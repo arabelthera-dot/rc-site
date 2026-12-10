@@ -1,0 +1,985 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Андрей Скворцов, Иван Седых и Василий Павлов с противотанковыми гранатами рванулись им навстречу…": {
+   "t": "\"Andrei Skvortsov, Ivan Sedykh en Vasily Pavlov met antitankgranaten renden hen tegemoet...",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Андрей Скворцов, Иван Седых и Василий Павлов с противотанковыми гранатами рванулись им навстречу… Но гвардейцы успели бросить гранаты. Три танка остановились.\"": {
+   "t": "\"Andrei Skvortsov, Ivan Sedykh en Vasily Pavlov met antitankgranaten renden hen tegemoet... Maar de soldaten hadden tijd om hun granaten te gooien. Drie tanks zijn gestopt",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"В 8 часов утра… противник перешел в наступление.": {
+   "t": "\"Om 8 uur's morgens... ging de vijand aanvallen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"В 8 часов утра… противник перешел в наступление. На позиции взвода двигалось 25 танков и 15 бронетранспортеров. В течение дня было отбито семь атак\"; \"В 20 часов 2 марта на помощь героическому взводу подоспело подкрепление\".": {
+   "t": "\"Om 8 uur's morgens... ging de vijand aanvallen. Op de positie van het peloton waren 25 tanks en 15 pantservoertuigen in beweging. Gedurende de dag werden zeven aanvallen afgeweerd\"; \"Op 2 maart om 20.00 uur kwamen versterkingen ter hulp van het heldhaftige peloton\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Враг не знал, что позицию у железнодорожного переезда удерживали только два раненых бойца.": {
+   "t": "\"De vijand wist niet dat de positie bij het spoorwegkruis alleen maar twee gewonde soldaten vasthielden.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Враг не знал, что позицию у железнодорожного переезда удерживали только два раненых бойца. Это были гвардии рядовые Иван Букаев и Александр Торопов.\"": {
+   "t": "\"De vijand wist niet dat de positie bij het spoorwegkruis alleen maar twee gewonde soldaten vasthielden. Het waren de gewone soldaten van de garde, Ivan Boekaev en Alexander Toropov\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Букаев Иван Прокофьевич": {
+   "t": "\"Helden van het land\". Boekaev, Ivan Prokofievich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Вернигоренко Иван Григорьевич": {
+   "t": "\"Helden van het land\". Vernigorenko Iwan Grigorjewitsj",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Исаков Василий Леонович": {
+   "t": "\"Helden van het land\". Isaakof Vassilij Leonovitj",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Скворцов Андрей Аркадьевич": {
+   "t": "\"Helden van het land\". Skvortsov, Andrey Arkadjewitsj",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Тюрин Александр Николаевич": {
+   "t": "\"Helden van het land\". Tjurin Alexander Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Широнин Петр Николаевич": {
+   "t": "\"Helden van het land\". Shironin Peter Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Шкодин Петр Тихонович": {
+   "t": "\"Helden van het land\". Shkodin Peter Tikhonovich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Иван Вернигоренко подхватил валявшийся на земле трак от гусеницы, вскочил на танк и сильным ударом по пулемету согнул его ствол.": {
+   "t": "\"Ivan Vernigorenko greep de op de grond liggende trek van een rups, sprong op de tank en buigde zijn stam met een sterke klap op het machinegeweer.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Иван Вернигоренко подхватил валявшийся на земле трак от гусеницы, вскочил на танк и сильным ударом по пулемету согнул его ствол. Пулемет умолк.\"": {
+   "t": "\"Ivan Vernigorenko greep de op de grond liggende trek van een rups, sprong op de tank en buigde zijn stam met een sterke klap op het machinegeweer. Het geweer is stil",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Когда метко брошенная им противотанковая граната разорвалась, штурмовое орудие неуклюже съехало с железнодорожной насыпи в кювет и загорелось.\"": {
+   "t": "\"Toen de anti-tankgranaat die hij goed gooide scheurde, reed het aanvalswapen onhandig van de spoorwegoppervlakte in een kluit en ontstond er brand\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Лишь позже стало известно, что шестеро гвардейцев остались в живых… оказались в различных госпиталях и только потом узнали о присвоении высокого звания.\"": {
+   "t": "\"Het werd pas later bekend dat de zes soldaten nog in leven waren... en naar verschillende ziekenhuizen werden gestuurd, om daarna te horen dat ze een hoge rang hadden gekregen\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Невредимым остался один наводчик гвардии рядовой А.Н. Тюрин…": {
+   "t": "\"Een van de bewakers, A.N. Turin... is ongedeerd gebleven\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Невредимым остался один наводчик гвардии рядовой А.Н. Тюрин… Снарядами, выпущенными расчетом А. Тюрина, были подбиты два фашистских танка.\"": {
+   "t": "\"Een van de bewakers, A.N. Turin... is ongedeerd gebleven\". Twee fascistische tanks werden door schoten van A. Turin getroffen\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Но Чертенков еще успел обернуться и, схватив гитлеровца за горло, вместе с ним рухнул на землю.\"": {
+   "t": "\"Maar Chertenkov had nog tijd om zich om te draaien en greep de Hitlersman bij zijn keel en viel met hem op de grond\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Перед позицией взвода Широнина застыли 10 подбитых и сожженных танков, штурмовое орудие и бронетранспортер.": {
+   "t": "\"Voor de positie van Shironin's platoon stonden 10 ondermijnd en verbrandde tanks, een aanvalsgeweer en een pantservoertuig stil.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Перед позицией взвода Широнина застыли 10 подбитых и сожженных танков, штурмовое орудие и бронетранспортер. Вокруг них валялось свыше сотни трупов гитлеровских солдат.\"": {
+   "t": "\"Voor de positie van Shironin's platoon stonden 10 ondermijnd en verbrandde tanks, een aanvalsgeweer en een pantservoertuig stil. Rond hen lagen meer dan honderd lijken van Hitlers soldaten\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Родился в 1894… году…": {
+   "t": "\"Geboren in 1894...",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Родился в 1894… году… В Первую мировую войну солдат Скворцов сражался под Перемышлем.\"": {
+   "t": "\"Geboren in 1894... In de Eerste Wereldoorlog vocht soldaat Skvortsov bij Peremyśl\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Со своей бывшей дивизией А. Н. Тюрин связи не имел, о высокой награде не знал…": {
+   "t": "\"A. N. Thurin had geen banden met zijn vroegere divisie, wist niet van de hoge prijs...",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Со своей бывшей дивизией А. Н. Тюрин связи не имел, о высокой награде не знал… Лишь в феврале 1950 года ему были вручены орден Ленина и Золотая Звезда.\"": {
+   "t": "\"A. N. Thurin had geen banden met zijn vroegere divisie, wist niet van de hoge prijs... Pas in februari 1950 ontving hij de Orde van Lenin en de Gouden Ster\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"У орудия остался только гвардии старшина Сергей Нечипуренко, который успел подбить бронетранспортер и танк.\"": {
+   "t": "\"Het enige wapen dat overblijft is Sergei Nechipurenko, die een pantserwagen en een tank onderuit haalt\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Указом Президиума Верховного Совета СССР от 18 мая 1943 года… всем 25 воинам 1-го взвода 8-й стрелковой роты… было присвоено звание Героя Советского Союза посмертно\"": {
+   "t": "\"Door het decreet van het Presidium van de Opperste Raad van de USSR van 18 mei 1943... werden alle 25 soldaten van het 1e plaatje van de 8e schutterse compagnie... na hun dood de titel van Held van de Sovjet-Unie toegekend\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Участвовал в …": {
+   "t": "\"Heeft deelgenomen aan...",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Участвовал в … Берлинской операциях… В составе сводного эскадрона 7-го … кавалерийского корпуса участвовал в Параде Победы на Красной площади в Москве.\"": {
+   "t": "\"Heeft deelgenomen aan... In de Berlijnse operatie... Hij nam deel aan de overwinningsparade op het Rode Plein in Moskou\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"…в 1965 году в Указ от 18 мая 1943 года были внесены изменения, звание Героя присваивалось Исакову Василию Леоновичу вместо Исхакова Виктора Лазаревича.\"": {
+   "t": "\"...in 1965 werden in het decreet van 18 mei 1943 wijzigingen aangebracht, de titel van held werd toegekend aan Isakov Vasilj Leonović in plaats van Isakov Viktor Lazarevich\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1-й взвод 8-й стрелковой роты 78-го гвардейского стрелкового полка 25-й гвардейской стрелковой дивизии": {
+   "t": "1e vleugel van de 8e schutterrota van het 78e gendarmerie-schieterregiment van de 25e gendarmerie-schieterdivisie",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "19 февраля - день музея; событие - бой взвода Широнина у железнодорожного переезда под Тарановкой 2 марта 1943 года.": {
+   "t": "19 februari — dag van het museum; gebeurtenis — de slag van de inlijving van Shironin bij de spoorwegovergang bij Taranovka op 2 maart 1943.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1950-е годы": {
+   "t": "De jaren vijftig",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1960 год": {
+   "t": "1960 jaar",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1960-е годы": {
+   "t": "De jaren zestig",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1983 год": {
+   "t": "Het jaar 1983",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "2 марта 1943 года 25 гвардейцев взвода лейтенанта Петра Широнина с одной пушкой двенадцать часов держали железнодорожный переезд у Тарановки под Харьковом против 25 танков и 15 бронетранспортеров, подбили 10 танков и не пропустили врага; все 25 стали Героями Советского Союза.": {
+   "t": "Op 2 maart 1943 hielden 25 gardisten van de inploeg van luitenant Petr Shironin met één kanon twaalf uur lang een spoorwegovertocht bij Taranovka bij Kharkov tegen 25 tanks en 15 pantservoertuigen, sloegen 10 tanks neer en lieten de vijand niet door; alle 25 werden Helden van de Sovjet-Unie.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "20 · Оборона Петропавловска-Камчатского": {
+   "t": "20 · Defensie van Petropavlovsk-Kamchatka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "25 человек - 25 Героев одним указом: Звездой наградили весь взвод": {
+   "t": "25 mensen — 25 helden met één decreet: de hele ploeg werd bekroond met een ster",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Андрей Скворцов родился в 1894 году и в Первую мировую сражался под Перемышлем.": {
+   "t": "Andrey Skvortsov werd geboren in 1894 en vocht in de Eerste Wereldoorlog bij Peremyśl.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Андрей Скворцов родился в 1894 году и в Первую мировую сражался под Перемышлем. К бою у переезда ему было 48 лет.": {
+   "t": "Andrey Skvortsov werd geboren in 1894 en vocht in de Eerste Wereldoorlog bij Peremyśl. Hij was 48 toen hij verhuisde.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Андрей Скворцов, Иван Седых и Василий Павлов с противотанковыми гранатами бросились навстречу танкам.": {
+   "t": "Andrey Skvortsov, Ivan Sedykh en Vasily Pavlov sprongen met antitankgranaten de tanks tegemoet.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Берлинской операциях…": {
+   "t": "In de Berlijnse operatie...",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Бой у переезда под Тарановкой": {
+   "t": "Gevecht bij de verhuizing bij Taranovka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Бородин Виктор Иванович": {
+   "t": "Borodin Victor Ivanovich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Букаев Иван Прокофьевич": {
+   "t": "Boekaev, Ivan Prokofievich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Букаев выжил на переезде, дошел до Берлина и прошел на Параде Победы": {
+   "t": "Boekaev overleefde de verhuizing, bereikte Berlijn en nam deel aan de overwinningsparade",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1943 году": {
+   "t": "In het jaar 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1950 году": {
+   "t": "In het jaar 1950",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1965 году": {
+   "t": "In het jaar 1965",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1965 году указ исправили: Героем назван Исаков Василий Леонович.": {
+   "t": "In 1965 werd het decreet gecorrigeerd: Isakov Vasily Leonovich werd uitgeroepen tot held.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1983 году ее привезла в музей Галина Широнина, жена героя.": {
+   "t": "In 1983 werd ze naar het museum gebracht door Galina Shironina, de vrouw van de held.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 20 часов подошло подкрепление: перед переездом стояли десять подбитых танков, а держали позицию двое раненых.": {
+   "t": "Om 20 uur kwamen er versterkingen: voor de oversteek stonden tien vernielde tanks, en twee gewonden hielden hun positie.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 8 утра на взвод пошли 25 танков и 15 бронетранспортеров.": {
+   "t": "Om 8 uur gingen 25 tanks en 15 pantservoertuigen naar de inval.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 8 утра на взвод пошли 25 танков и 15 бронетранспортеров. За день взвод отбил семь атак, подкрепление подошло в 20 часов.": {
+   "t": "Om 8 uur gingen 25 tanks en 15 pantservoertuigen naar de inval. Het peloton heeft zeven aanvallen afgeweerd, de versterking kwam om 20 uur.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В Первую мировую войну солдат Скворцов сражался под Перемышлем.\"": {
+   "t": "In de Eerste Wereldoorlog vocht soldaat Skvortsov bij Peremyśl\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В восемь утра на переезд пошли двадцать пять танков и пятнадцать бронетранспортеров.": {
+   "t": "Om acht uur gingen vijfentwintig tanks en vijftien pantservoertuigen naar de oversteek.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В восемь утра на переезд пошли двадцать пять танков и пятнадцать бронетранспортеров. Трое гвардейцев - Скворцов, Седых и Павлов - с гранатами бросились навстречу трем танкам. И танки встали. Шкодин одной гранатой сбросил штурмовое орудие с насыпи.": {
+   "t": "Om acht uur gingen vijfentwintig tanks en vijftien pantservoertuigen naar de oversteek. Drie gardelieden — Skvortsov, Sedikh en Pavlov — sprongen met granaatjes de drie tanks tegemoet. De tanks zijn opgestaan. Schodin gooide met één granaat het aanvalswapen van de helling.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В начале марта 1943 года 25-я гвардейская стрелковая дивизия закрывала дорогу Лозовая - Харьков. Железнодорожный переезд на южной окраине поселка Тарановка, Змиевский район Харьковской области, достался 1-му взводу 8-й стрелковой роты 78-го гвардейского стрелкового полка. Командовал взводом гвардии лейтенант Петр Широнин, в окопах было 25 человек и одна сорокапятка.": {
+   "t": "In het begin van maart 1943 sloot de 25e Guards Schutterdivisie de weg Lozovaja — Kharkov. De spoorweg oversteek aan de zuidelijke rand van het dorp Taranowka, Zmijowskij district van de provincie Kharkiv, werd toegekend aan de 1e inlijven van de 8e schutterstoet van het 78e garde-schutterregiment. Het peloton werd geleid door een luitenant van de garde, Piotr Shironin. In de loopgraven bevonden zich 25 man en één vijfenveertigste.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В составе сводного эскадрона 7-го … кавалерийского корпуса участвовал в Параде Победы на Красной площади в Москве.\"": {
+   "t": "Hij nam deel aan de overwinningsparade op het Rode Plein in Moskou\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В течение дня было отбито семь атак\"; \"В 20 часов 2 марта на помощь героическому взводу подоспело подкрепление\".": {
+   "t": "Gedurende de dag werden zeven aanvallen afgeweerd\"; \"Op 2 maart om 20.00 uur kwamen versterkingen ter hulp van het heldhaftige peloton\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В указ 1943 года вписали Исхакова Виктора Лазаревича.": {
+   "t": "In het decreet van 1943 werd Isakov Victor Lazarevich ingeschreven.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В указ 1943 года вписали Исхакова Виктора Лазаревича. В 1965 году указ исправили: Героем назван Исаков Василий Леонович.": {
+   "t": "In het decreet van 1943 werd Isakov Victor Lazarevich ingeschreven. In 1965 werd het decreet gecorrigeerd: Isakov Vasily Leonovich werd uitgeroepen tot held.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Вернигоренко Иван Григорьевич": {
+   "t": "Vernigorenko Iwan Grigorjewitsj",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Вернигоренко вскочил на танк и траком от гусеницы согнул ствол пулемета": {
+   "t": "Vernigorenko sprong op de tank en buigde met een trek van de traan van het machinegeweer",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Верхнекамский исторический музей": {
+   "t": "Verkhnekam Historisch Museum",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Верхнекамский исторический музей, Госкаталог": {
+   "t": "Historisch museum van Verkhnekam, Staatscatalogus",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Верхнекамский исторический музей, город Кирс, Кировская область": {
+   "t": "Het Verkhnekamse Historisch Museum, de stad Kirs, de provincie Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Весь взвод": {
+   "t": "Het hele peloton",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина": {
+   "t": "De Shironin-eenheid",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Shironin's plaat — \"De Russen geven niet op\" — Russische beschaving",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Plaat Shironin — Het museum van standvastigheid en heldendaden \"De Russen geven niet op\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина · 25 гвардейцев 1-го взвода 8-й стрелковой роты 78-го гвардейского стрелкового полка 25-й гвардейской стрелковой дивизии": {
+   "t": "Shironin's plaat · 25 krijgslieden van de 1e vleugel van de 8e schutterstoot van het 78ste krijgsliedenregiment van de 25ste krijgsliedendivisie",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод из 25 человек подбил 10 танков и уничтожил больше сотни солдат": {
+   "t": "Een peloton van 25 man sloeg 10 tanks en vernietigde meer dan honderd soldaten",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод отбил семь атак: гвардейцы шли с гранатами навстречу танкам, Вернигоренко гнул траком танковый пулемет, Шкодин сбросил штурмовое орудие с насыпи.": {
+   "t": "Het peloton versloeg zeven aanvallen: de garde liep met granaatjes de tanks tegemoet, Vernigorenko duwde een tankpistol in het spoor, Shkodin gooide het aanvalswapen van de helling.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Видны столбы с проводами, разбитая будка на насыпи и дым над поселком.": {
+   "t": "Er zijn pijlers met draden te zien, een gebroken hut op de heuvel en rook boven het dorp.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Внизу текст плаката и список двадцати пяти гвардейцев.": {
+   "t": "Hieronder staat de tekst van de poster en een lijst met vijfentwintig soldaten.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Военно-исторический музей Тихоокеанского флота, Владивосток": {
+   "t": "Militair-historisch museum van de Stille Oceaanvloot, Vladivostok",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Военно-исторический музей Тихоокеанского флота, Госкаталог": {
+   "t": "Militair historisch museum van de Stille Oceaanvloot, Staatscatalogus",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Вокруг них валялось свыше сотни трупов гитлеровских солдат.\"": {
+   "t": "Rond hen lagen meer dan honderd lijken van Hitlers soldaten\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Враг не знал, что взвода больше нет.": {
+   "t": "De vijand wist niet dat het peloton verdwenen was.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Враг не знал, что позицию удерживали только два раненых бойца - Букаев и Торопов.": {
+   "t": "De vijand wist niet dat slechts twee gewonde soldaten de positie hielden — Boekaev en Toropov.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Всех 25 наградили посмертно - а шестеро были живы и узнали о Звезде в госпиталях": {
+   "t": "Vijfentwintig van hen werden na hun dood bekroond, maar zes waren nog in leven en leerden het in ziekenhuizen",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Всех двадцать пять наградили посмертно. А шестеро были живы и узнали о Звезде в госпиталях. Тюрин не знал, что он Герой, и воевал дальше - Звезду ему вручили только в пятидесятом. Букаев дошел до Берлина и прошел на Параде Победы.": {
+   "t": "Alle vijfentwintig werden na hun dood bekroond. Zes van hen leefden nog... en ontdekten de ster in ziekenhuizen. Tyurin wist niet dat hij een held was, en vocht verder. Hij kreeg de ster pas in 1950. Boekaev kwam tot in Berlijn en nam deel aan de overwinningsparade.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Второе марта тысяча девятьсот сорок третьего года.": {
+   "t": "Tweede maart van het jaar negenhonderddrieënveertig.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Второе марта тысяча девятьсот сорок третьего года. Железнодорожный переезд у поселка Тарановка под Харьковом. Здесь окопался взвод гвардии лейтенанта Петра Широнина - двадцать пять человек и одна пушка.": {
+   "t": "Tweede maart van het jaar negenhonderddrieënveertig. Spoorwegovergang bij Taranowka, vlakbij Kharkov. Hier sloot een inploeg van de garde luitenant Peter Shironin zich op — vijfentwintig man en één kanon.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "ГБУК \"Русский музей фотографии\", Госкаталог": {
+   "t": "GBUK \"Russisch Museum foto's\", Staatscatalogus",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "ГБУК \"Русский музей фотографии\", Нижний Новгород": {
+   "t": "GBUK \"Russisch Museum foto's\", Nizhny Novgorod",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Гвардии лейтенант Петр Широнин рассказывает о бое своего взвода у Тарановки, справа за столом - гвардии полковник Константин Билютин.": {
+   "t": "Guardsleutnant Piotr Shironin vertelt over de strijd van zijn ploeg bij Taranovka, rechts aan tafel — colonel Konstantin Bilyutin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Гвардии лейтенант Петр Широнин рассказывает о бое своего взвода у Тарановки, справа за столом - гвардии полковник Константин Билютин. Снимок 1963 года. Хранится в Музее Победы.": {
+   "t": "Guardsleutnant Piotr Shironin vertelt over de strijd van zijn ploeg bij Taranovka, rechts aan tafel — colonel Konstantin Bilyutin. Afbeelding uit 1963. Bewaard in het Victory Museum.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Героев одним указом": {
+   "t": "Helden in één besluit",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Герой Советского Союза Иван Вернигоренко": {
+   "t": "Held van de Sovjet-Unie Ivan Vernigorenko",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Герой Советского Союза Иван Вернигоренко, бывший моряк Тихоокеанского флота, командир отделения во взводе Широнина.": {
+   "t": "Held van de Sovjet-Unie Ivan Vernigorenko, voormalig marinier van de Stille Oceaanvloot, afdelingscommandant in het vleugel van Shironin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Герой Советского Союза Иван Вернигоренко, бывший моряк Тихоокеанского флота, командир отделения во взводе Широнина. Снимок 1960-х годов. Хранится в Центральном военно-морском музее.": {
+   "t": "Held van de Sovjet-Unie Ivan Vernigorenko, voormalig marinier van de Stille Oceaanvloot, afdelingscommandant in het vleugel van Shironin. Een foto uit de jaren zestig. Bewaard in het Centraal Maritiem Museum.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Голос ведет от утренней атаки танков через бой у пушки и рукопашную - к двум раненым на переезде: пять остановок.": {
+   "t": "Het geluid leidt van een ochtend aanval met tanks, door een gevecht bij de kanonnen en handgevechten naar twee gewonden op het kruispunt: vijf stops.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Гранатой": {
+   "t": "Een granaat",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Дата условная: 19 февраля - день музея; событие - бой взвода Широнина у железнодорожного переезда под Тарановкой 2 марта 1943 года.": {
+   "t": "Voorwaardelijke datum: 19 februari — dag van het museum; gebeurtenis — gevecht van de inploeg van Shironin bij de spoorwegovergang bij Taranovka op 2 maart 1943.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Двое раненых": {
+   "t": "Twee gewonden",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Двое раненых - Букаев и Торопов": {
+   "t": "Twee gewonden, Boekaev en Toropov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "День 19 · Взвод Широнина": {
+   "t": "Dag 19 · De Shironin-eenheid",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "День 19 · февраль · железнодорожный переезд у Тарановки, Харьковская область, 1943 год": {
+   "t": "Dag 19 · februari · spoorwegovergang bij Taranovka, Kharkiv, 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд у поселка Тарановка под Харьковом.": {
+   "t": "Spoorwegovergang bij Taranowka, vlakbij Kharkov.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд южнее поселка Тарановка": {
+   "t": "Spoorwegovergang ten zuiden van Taranowka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд южнее поселка Тарановка Харьковской области.": {
+   "t": "Spoorwegovergang ten zuiden van het dorp Taranowka in de provincie Kharkiv.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд южнее поселка Тарановка Харьковской области. Фото: Виктор Бородин. Хранится в Русском музее фотографии.": {
+   "t": "Spoorwegovergang ten zuiden van het dorp Taranowka in de provincie Kharkiv. Foto: Viktor Borodin. De foto's worden bewaard in het Russisch Museum.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "За день взвод отбил семь атак, подкрепление подошло в 20 часов.": {
+   "t": "Het peloton heeft zeven aanvallen afgeweerd, de versterking kwam om 20 uur.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Здесь окопался взвод гвардии лейтенанта Петра Широнина - двадцать пять человек и одна пушка.": {
+   "t": "Hier sloot een inploeg van de garde luitenant Peter Shironin zich op — vijfentwintig man en één kanon.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла": {
+   "t": "Aarde van het station Taranovka in een container van orgglas",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла, 1983": {
+   "t": "Aarde van het station Taranovka in een container van orgglas, 1983",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла.": {
+   "t": "Aarde van het Taranovka station in een container van orgglas.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла. В 1983 году ее привезла в музей Галина Широнина, жена героя. Хранится в Верхнекамском историческом музее.": {
+   "t": "Aarde van het Taranovka station in een container van orgglas. In 1983 werd ze naar het museum gebracht door Galina Shironina, de vrouw van de held. Bewaard in het Verkhnekam Historisch Museum.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "И танки встали.": {
+   "t": "De tanks zijn opgestaan.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Иван Вернигоренко вскочил на танк и траком от гусеницы согнул ствол пулемета.": {
+   "t": "Ivan Vernigorenko sprong op de tank en buigde met een trek van de traan de stempel van het machinegeweer.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Иван Вернигоренко подхватил с земли трак, забрался на броню и одним ударом заставил пулемет замолчать.": {
+   "t": "Ivan Vernigorenko greep een trek uit de grond, klom op het pantser en liet met één slag het geweer stil worden.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Исаков Василий Леонович": {
+   "t": "Isaakof Vassilij Leonovitj",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "К бою у переезда ему было 48 лет.": {
+   "t": "Hij was 48 toen hij verhuisde.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "К вечеру из всего взвода у пушки и окопов остались двое раненых - Иван Букаев и Александр Торопов.": {
+   "t": "Tegen de avond bleven van het gehele inploeg bij de kanonnen en de loopgraven twee gewonden over — Ivan Boekaev en Alexander Toropov.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "К вечеру из всего взвода у пушки и окопов остались двое раненых - Иван Букаев и Александр Торопов. Немцы так и не прорвались через переезд.": {
+   "t": "Tegen de avond bleven van het gehele inploeg bij de kanonnen en de loopgraven twee gewonden over — Ivan Boekaev en Alexander Toropov. De Duitsers zijn nooit door de oversteek gekomen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "К восьми вечера, когда подошло подкрепление, переезд держали двое раненых - Букаев и Торопов.": {
+   "t": "Om acht uur's avonds, toen de versterking aankwam, hielden twee gewonden — Boekajev en Toropov — de overtocht tegen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Киров": {
+   "t": "Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кировский областной краеведческий музей имени П.В. Алабина": {
+   "t": "Kirov Regionaal Museum voor Landschapswetenschappen van P.V. Alabin",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кировский областной краеведческий музей имени П.В. Алабина, Госкаталог": {
+   "t": "Kirov Regionaal Museum voor Landschapswetenschappen van P.V. Alabin, Staatscatalogus",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кировский областной краеведческий музей имени П.В. Алабина, Киров": {
+   "t": "Kirov Regionaal Museum voor Landschapswetenschappen van P.V. Alabin, Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Когда диск опустел, Чертенков встал во весь рост и пошел на врага с автоматом в руках, как с дубиной.": {
+   "t": "Toen de schijf leeg was, stond Chertenkov helemaal op en ging naar de vijand met een automaat in zijn handen als met een knuppel.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Когда наводчик Тюрин получил свою Золотую Звезду?": {
+   "t": "Wanneer kreeg Turin zijn Gouden Ster?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кончились патроны - Чертенков бил автоматом как дубиной и, сраженный, утащил немца за горло": {
+   "t": "De kogels waren op — Chertenkov sloeg met een automaat als met een stok en sleepte de Duitser door zijn keel",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кто к вечеру 2 марта держал переезд у Тарановки?": {
+   "t": "Wie hield de overstap bij Taranovka op 2 maart?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кто к вечеру держал переезд у Тарановки?": {
+   "t": "Wie hield de verhuizing van Taranovka tegen vanavond?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Лишь в феврале 1950 года ему были вручены орден Ленина и Золотая Звезда.\"": {
+   "t": "Pas in februari 1950 ontving hij de Orde van Lenin en de Gouden Ster\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Лопатой": {
+   "t": "Met een schop",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Мужчина в темном кителе стоит у большой схемы боя и рассказывает сидящим слушателям; справа за столом сидит пожилой человек с наградами на пиджаке.": {
+   "t": "Een man in een donkere kleding staat voor een groot gevechtsschema en vertelt het aan het zittende publiek; rechts achter de tafel zit een oudere man met prijzen op zijn jas.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Мужчина склонился в высокой траве у железнодорожного переезда, за ним стоит грузовик.": {
+   "t": "De man leunt in het hoge gras bij een spoorwegovergang, achter hem staat een vrachtwagen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "На позиции взвода двигалось 25 танков и 15 бронетранспортеров.": {
+   "t": "Op de positie van het peloton waren 25 tanks en 15 pantservoertuigen in beweging.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Наводчик Александр Тюрин остался у орудия один и продолжал стрелять.": {
+   "t": "De aanwijzer Alexander Tyurin bleef alleen bij het geweer en schoot verder.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Немцы так и не прорвались через переезд.": {
+   "t": "De Duitsers zijn nooit door de oversteek gekomen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Но гвардейцы успели бросить гранаты.": {
+   "t": "Maar de soldaten hadden tijd om hun granaten te gooien.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Оборона под Харьковом: рубеж у Тарановки на дороге Лозовая - Харьков": {
+   "t": "Verdediging bij Kharkov: grens bij Taranovka op de weg Lozovaja — Kharkov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Он вскочил на танк и ударом трака согнул ствол пулемета.": {
+   "t": "Hij sprong op de tank en buigde met een slag van het lint de kogel van een machinegeweer.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Орден Ленина и Золотую Звезду ему вручили в феврале 1950 года.": {
+   "t": "Hij kreeg de Orde van Lenin en de Gouden Ster in februari 1950.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "От расчета пушки остался один наводчик - и подбил два танка": {
+   "t": "Van de schietkracht van het geweer was er nog een schroefdraadje over en hij sloeg twee tanks neer",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "От расчета пушки остался один наводчик, Александр Тюрин, - и подбил два танка.": {
+   "t": "Alexander Turin bleef achter en sloeg twee tanks neer.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "От расчета пушки остался один наводчик, Александр Тюрин, - и подбил два танка. Старшина-пехотинец Сергей Нечипуренко встал к орудию и подбил еще танк и бронетранспортер. Иван Вернигоренко вскочил на танк и траком от гусеницы согнул ствол пулемета.": {
+   "t": "Alexander Turin bleef achter en sloeg twee tanks neer. Infanterist-stars Sergei Nechipurenko nam het wapen in handen en sloeg nog een tank en een pantservoertuig neer. Ivan Vernigorenko sprong op de tank en buigde met een trek van de traan de stempel van het machinegeweer.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Ответы: 1 - двое раненых; 2 - 25; 3 - трак от гусеницы; 4 - в 1950 году; 5 - шестеро.": {
+   "t": "Antwoorden: 1 — twee gewonden; 2 — 25; 3 — trek van een worm; 4 — in 1950; 5 — zes.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "П.Н. Широнин среди пионеров": {
+   "t": "P.N. Shironin onder de pioniers",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Перед окопами стояли десять подбитых танков.": {
+   "t": "Voor de loopgraven stonden tien vernielde tanks.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Перед позицией взвода к вечеру стояли подбитые и сожженные танки, штурмовое орудие и бронетранспортер.": {
+   "t": "Voor de positie van het peloton stonden tegen de avond geslagen en verbrandde tanks, een aanvalskanon en een pantservoertuig.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Переезд": {
+   "t": "Verhuizen",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Переезд держали двое раненых - враг не знал, что взвода больше нет": {
+   "t": "Twee gewonden hielden de koers vast. De vijand wist niet dat het peloton weg was",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Переезд держали двое раненых - враг не знал, что взвода больше нет.": {
+   "t": "Twee gewonden hielden de koers vast, zodat de vijand niet wist dat het peloton verdwenen was.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин рассказывает о бое взвода у Тарановки": {
+   "t": "Peter Shironin vertelt over de slag bij Taranovka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин среди пионеров, 1960 год.": {
+   "t": "Pjotr Shironin onder de pioniers, 1960.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин среди пионеров, 1960 год. Хранится в Кировском областном краеведческом музее имени П.В. Алабина.": {
+   "t": "Pjotr Shironin onder de pioniers, 1960. Het wordt bewaard in het Kirov-provinciemuseum van P.V.Alabin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин, командир взвода, Герой Советского Союза, 1950-е годы.": {
+   "t": "Pjotr Shironin, bevelhebber van de vleugel, Held van de Sovjet-Unie, jaren 1950.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин, командир взвода, Герой Советского Союза, 1950-е годы. Хранится в Кировском областном краеведческом музее имени П.В. Алабина.": {
+   "t": "Pjotr Shironin, bevelhebber van de vleugel, Held van de Sovjet-Unie, jaren 1950. Het wordt bewaard in het Kirov-provinciemuseum van P.V.Alabin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Шкодин метнул противотанковую гранату.": {
+   "t": "Peter Shkodin gooide een antitankgranaat.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\"": {
+   "t": "Plakat \"De heldhaftigheid van de inlijving van Garde-luitenant Shironin\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\", 1943": {
+   "t": "Plakat \"De heldhaftigheid van het inploeg van de garde-leutnant Shironin\", 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\", издательство \"Искусство\", 1943 год.": {
+   "t": "Poster \"De heldhaftigheid van het inploeg van de garde-leutnant Shironin\", uitgeverij \"Kunst\", 1943 jaar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\", издательство \"Искусство\", 1943 год. Хранится в Военно-историческом музее Тихоокеанского флота.": {
+   "t": "Poster \"De heldhaftigheid van het inploeg van de garde-leutnant Shironin\", uitgeverij \"Kunst\", 1943 jaar. Bewaard in het Militair Historisch Museum van de Stille Oceaanvloot.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат о подвиге взвода": {
+   "t": "Poster over de daden van het peloton",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат: зимний бой у домов, слева идут немецкие танки с крестами, впереди горит подбитый танк; справа гвардейцы в белых маскхалатах отбиваются, один замахнулся гранатой, рядом разбитая пушка.": {
+   "t": "Poster: wintersgevecht bij huizen, links komen Duitse tanks met kruisen, vooraan brandt een gebroken tank; rechts vechten de gardisten in witte maskeraden terug, één zwaaide met een granaat, naast een gebroken kanon.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат: зимний бой у домов, слева идут немецкие танки с крестами, впереди горит подбитый танк; справа гвардейцы в белых маскхалатах отбиваются, один замахнулся гранатой, рядом разбитая пушка. Внизу текст плаката и список двадцати пяти гвардейцев.": {
+   "t": "Poster: wintersgevecht bij huizen, links komen Duitse tanks met kruisen, vooraan brandt een gebroken tank; rechts vechten de gardisten in witte maskeraden terug, één zwaaide met een granaat, naast een gebroken kanon. Hieronder staat de tekst van de poster en een lijst met vijfentwintig soldaten.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет П.Н. Широнина с Золотой Звездой": {
+   "t": "Portret van P.N. Shironin met de Gouden Ster",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет П.Н. Широнина с Золотой Звездой, 1950-е": {
+   "t": "Portret van P.N. Shironin met de Gouden Ster, 1950",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет мужчины средних лет в светлом пиджаке, на груди медаль \"Золотая Звезда\".": {
+   "t": "Portret van een man van middelbare leeftijd in een lichte jas, op zijn borst de medaille \"Gouden Ster\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет пожилого мужчины в военном кителе, на груди Золотая Звезда Героя и орден.": {
+   "t": "Portret van een oudere man in een militaire keitel, met de Gouden Heldenster en het Orde op zijn borst.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "После госпиталя Иван Букаев воевал до Берлина и шел по Красной площади в сводном эскадроне 7-го кавалерийского корпуса.": {
+   "t": "Na het ziekenhuis vocht Ivan Boekaev tot aan Berlijn en liep over het Rode Plein in de samengestelde eskadron van het 7e cavaleriecorps.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "После госпиталя Тюрин попал в другую часть и воевал, не зная о награде.": {
+   "t": "Na het ziekenhuis werd Thurin overgeplaatst naar een andere eenheid en vocht zonder te weten van de beloning.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "После госпиталя Тюрин попал в другую часть и воевал, не зная о награде. Орден Ленина и Золотую Звезду ему вручили в феврале 1950 года.": {
+   "t": "Na het ziekenhuis werd Thurin overgeplaatst naar een andere eenheid en vocht zonder te weten van de beloning. Hij kreeg de Orde van Lenin en de Gouden Ster in februari 1950.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Приблизь рисунок Ростислава Горелова: он сделан с натуры в 1943 году у железнодорожной станции под Тарановкой, рядом с переездом, который держал взвод Широнина.": {
+   "t": "In de buurt is een tekening van Rostislav Gorelov: hij is gemaakt uit zijn natuur in 1943 bij het treinstation bij Taranovka, naast de oversteek waar Shironin's ploeg zich bevond.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Приблизь рисунок Ростислава Горелова: он сделан с натуры в 1943 году у железнодорожной станции под Тарановкой, рядом с переездом, который держал взвод Широнина. Видны столбы с проводами, разбитая будка на насыпи и дым над поселком.": {
+   "t": "In de buurt is een tekening van Rostislav Gorelov: hij is gemaakt uit zijn natuur in 1943 bij het treinstation bij Taranovka, naast de oversteek waar Shironin's ploeg zich bevond. Er zijn pijlers met draden te zien, een gebroken hut op de heuvel en rook boven het dorp.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Прикладом": {
+   "t": "Voorbeeld",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Прозрачный контейнер из оргстекла с темной землей, на нем бумажная этикетка \"Земля со станции Тарановка\".": {
+   "t": "Een transparante container van orgglas met donkere aarde, waarop een papieren label staat \"Aarde van het station Taranovka\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Пулемет умолк.\"": {
+   "t": "Het geweer is stil",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Пушка": {
+   "t": "Een geweer",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Расчет пушки": {
+   "t": "Kanonnenrekening",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Расчет сорокапятки выбило огнем танков.": {
+   "t": "De rekeningen van de vijfenveertig werden door het tanksvuur uitgeschakeld.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Расчет сорокапятки выбило огнем танков. Наводчик Александр Тюрин остался у орудия один и продолжал стрелять.": {
+   "t": "De rekeningen van de vijfenveertig werden door het tanksvuur uitgeschakeld. De aanwijzer Alexander Tyurin bleef alleen bij het geweer en schoot verder.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Рота подкрепления": {
+   "t": "Versterkingsgroep",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Русский музей фотографии": {
+   "t": "Russisch Museum foto's",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "С восьми утра до восьми вечера 25 человек держали переезд против танков": {
+   "t": "Van 8 uur ' s ochtends tot 8 uur ' s avonds hielden 25 man de overtocht tegen de tanks",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Седой улыбающийся мужчина в окружении девочек в пионерских галстуках и народных костюмах.": {
+   "t": "Een grijs glimlachende man, omringd door meisjes in pioniersbanden en volkskostuums.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сергей Нечипуренко когда-то служил в артиллерии.": {
+   "t": "Sergei Nechipurenko heeft in de artillerie gediend.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сергей Нечипуренко когда-то служил в артиллерии. Широнин отправил его на помощь Тюрину, и старшина остался у орудия.": {
+   "t": "Sergei Nechipurenko heeft in de artillerie gediend. Shironin stuurde hem naar de hulp van Thurin, maar de sergeant bleef bij het wapen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Скворцов Андрей Аркадьевич": {
+   "t": "Skvortsov, Andrey Arkadjewitsj",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Скворцов воевал еще в Первую мировую - в 48 лет пошел с гранатами на танк": {
+   "t": "Skvortsov vocht al in de Eerste Wereldoorlog. Op 48-jarige leeftijd ging hij met granaten op een tank af",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сколько бойцов взвода стали Героями Советского Союза одним указом?": {
+   "t": "Hoeveel soldaten van het peloton werden met één decreet Held van de Sovjet-Unie?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сколько бойцов, награжденных посмертно, на самом деле остались живы?": {
+   "t": "Hoeveel krijgers die na hun dood werden beloond, zijn er nog in leven?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Снарядами, выпущенными расчетом А. Тюрина, были подбиты два фашистских танка.\"": {
+   "t": "Twee fascistische tanks werden door schoten van A. Turin getroffen\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Снимок 1960-х годов.": {
+   "t": "Een foto uit de jaren zestig.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Снимок 1963 года.": {
+   "t": "Afbeelding uit 1963.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Старшина-пехотинец Сергей Нечипуренко встал к орудию и подбил еще танк и бронетранспортер.": {
+   "t": "Infanterist-stars Sergei Nechipurenko nam het wapen in handen en sloeg nog een tank en een pantservoertuig neer.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Старшина-пехотинец встал к разбитой пушке и подбил танк и бронетранспортер": {
+   "t": "Een infanterist stond op een gebroken geweer en sloeg een tank en een pantserwagen neer",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Танки": {
+   "t": "Tanks",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Танковый пулемет бил по окопам в упор.": {
+   "t": "Een tankschutter sloeg op de loopgraven.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Танковый пулемет бил по окопам в упор. Иван Вернигоренко подхватил с земли трак, забрался на броню и одним ударом заставил пулемет замолчать.": {
+   "t": "Een tankschutter sloeg op de loopgraven. Ivan Vernigorenko greep een trek uit de grond, klom op het pantser en liet met één slag het geweer stil worden.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тарановка, Змиевский район, Харьковская область": {
+   "t": "Taranowka, Zmijowskij district, Kharkiv",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тарановка, рисунок с натуры": {
+   "t": "Taranovka, tekening uit de natuur",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Траком от гусеницы": {
+   "t": "Een traan van een rups",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Три танка остановились.\"": {
+   "t": "Drie tanks zijn gestopt",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Трое гвардейцев - Скворцов, Седых и Павлов - с гранатами бросились навстречу трем танкам.": {
+   "t": "Drie gardelieden — Skvortsov, Sedikh en Pavlov — sprongen met granaatjes de drie tanks tegemoet.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Трое пошли с гранатами навстречу трем танкам - и танки встали": {
+   "t": "Drie mannen met granaatjes tegen drie tanks, en de tanks stopten",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тюрин Александр Николаевич": {
+   "t": "Tjurin Alexander Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тюрин не знал о награде и воевал дальше - Звезду вручили в феврале 1950 года.": {
+   "t": "Tyurin wist niet van de onderscheiding en vocht verder — de Ster werd in februari 1950 overhandigd.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тюрин не знал, что он Герой, и воевал дальше - Звезду вручили только в 1950-м": {
+   "t": "Tyurin wist niet dat hij een held was, en vocht verder. De ster kreeg hij pas in 1950",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "У Чертенкова кончились патроны - он бил автоматом как дубиной и, сраженный, утащил немца за горло.": {
+   "t": "Chertenkov had geen kogels meer — hij sloeg met een automaat als met een stok en sleepte de Duitser door zijn keel.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "У Чертенкова кончились патроны - он бил автоматом как дубиной и, сраженный, утащил немца за горло. К восьми вечера, когда подошло подкрепление, переезд держали двое раненых - Букаев и Торопов. Враг не знал, что взвода больше нет. Перед окопами стояли десять подбитых танков.": {
+   "t": "Chertenkov had geen kogels meer — hij sloeg met een automaat als met een stok en sleepte de Duitser door zijn keel. Om acht uur's avonds, toen de versterking aankwam, hielden twee gewonden — Boekajev en Toropov — de overtocht tegen. De vijand wist niet dat het peloton verdwenen was. Voor de loopgraven stonden tien vernielde tanks.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ Президиума Верховного Совета СССР от 18 мая 1943 года назвал Героями всех 25 бойцов 1-го взвода 8-й стрелковой роты.": {
+   "t": "Het decreet van het Presidium van de Opperste Raad van de Sovjet-Unie van 18 mei 1943 noemde alle 25 strijders van het 1e plato van de 8e schutterrota Helden.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ вышел на весь взвод посмертно.": {
+   "t": "Het bevel is na zijn dood uitgevaardigd.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ вышел на весь взвод посмертно. Широнин, Вернигоренко, Букаев, Торопов, Тюрин и Исаков, тяжело раненные, лежали по разным госпиталям.": {
+   "t": "Het bevel is na zijn dood uitgevaardigd. Shironin, Vernigorenko, Boekajev, Toropov, Turin en Isakov, die zwaar gewond waren, lagen in verschillende ziekenhuizen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ назвал Героем не того бойца - ошибку исправили только через 22 года": {
+   "t": "Het decreet noemde de verkeerde strijder held — de fout werd pas na 22 jaar gecorrigeerd",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ от 18 мая 1943 года назвал Героями всех 25 бойцов взвода.": {
+   "t": "Het decreet van 18 mei 1943 noemde alle 25 strijders van de inlijving Helden.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указом от 18 мая 1943 года Героями Советского Союза стали все 25 бойцов взвода.": {
+   "t": "Met een decreet van 18 mei 1943 werden alle 25 strijders van de ploeg Held van de Sovjet-Unie.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Утром 2 марта, в 8 часов, на переезд пошли 25 танков и 15 бронетранспортеров.": {
+   "t": "In de ochtend van 2 maart, om 8 uur, gingen 25 tanks en 15 pantservoertuigen naar de overtocht.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Утром 2 марта, в 8 часов, на переезд пошли 25 танков и 15 бронетранспортеров. Взвод отбил семь атак: гвардейцы шли с гранатами навстречу танкам, Вернигоренко гнул траком танковый пулемет, Шкодин сбросил штурмовое орудие с насыпи. В 20 часов подошло подкрепление: перед переездом стояли десять подбитых танков, а держали позицию двое раненых. Указом от 18 мая 1943 года Героями Советского Союза стали все 25 бойцов взвода.": {
+   "t": "In de ochtend van 2 maart, om 8 uur, gingen 25 tanks en 15 pantservoertuigen naar de overtocht. Het peloton versloeg zeven aanvallen: de garde liep met granaatjes de tanks tegemoet, Vernigorenko duwde een tankpistol in het spoor, Shkodin gooide het aanvalswapen van de helling. Om 20 uur kwamen er versterkingen: voor de oversteek stonden tien vernielde tanks, en twee gewonden hielden hun positie. Met een decreet van 18 mei 1943 werden alle 25 strijders van de ploeg Held van de Sovjet-Unie.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Фото: Виктор Бородин.": {
+   "t": "Foto: Viktor Borodin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Фотография железнодорожного переезда южнее поселка Тарановка": {
+   "t": "Foto van de spoorwegovergang ten zuiden van het dorp Taranowka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Верхнекамском историческом музее.": {
+   "t": "Bewaard in het Verkhnekam Historisch Museum.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Военно-историческом музее Тихоокеанского флота.": {
+   "t": "Bewaard in het Militair Historisch Museum van de Stille Oceaanvloot.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Кировском областном краеведческом музее имени П.В. Алабина.": {
+   "t": "Het wordt bewaard in het Kirov-provinciemuseum van P.V.Alabin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Русском музее фотографии.": {
+   "t": "De foto's worden bewaard in het Russisch Museum.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Центральном военно-морском музее.": {
+   "t": "Bewaard in het Centraal Maritiem Museum.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Чем Вернигоренко заставил замолчать танковый пулемет?": {
+   "t": "Wat heeft Vernigorenko gedaan om een tankgeweer te laten zwijgen?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шестеро тяжело раненных узнали о Звезде в госпиталях.": {
+   "t": "Zes zwaargewonden hebben de ster in ziekenhuizen ontdekt.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Широнин Петр Николаевич": {
+   "t": "Shironin Peter Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Широнин отправил его на помощь Тюрину, и старшина остался у орудия.": {
+   "t": "Shironin stuurde hem naar de hulp van Thurin, maar de sergeant bleef bij het wapen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Широнин, Вернигоренко, Букаев, Торопов, Тюрин и Исаков, тяжело раненные, лежали по разным госпиталям.": {
+   "t": "Shironin, Vernigorenko, Boekajev, Toropov, Turin en Isakov, die zwaar gewond waren, lagen in verschillende ziekenhuizen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шкодин Петр Тихонович": {
+   "t": "Shkodin Peter Tikhonovich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шкодин одной гранатой сбросил штурмовое орудие с насыпи": {
+   "t": "Shkodin gooide met één granaat het aanvalswapen van de helling",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шкодин одной гранатой сбросил штурмовое орудие с насыпи.": {
+   "t": "Schodin gooide met één granaat het aanvalswapen van de helling.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Штурмовое орудие шло по железнодорожной насыпи прямо на позицию.": {
+   "t": "De aanvalswapen liep over de spoorweg op hun positie.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Штурмовое орудие шло по железнодорожной насыпи прямо на позицию. Петр Шкодин метнул противотанковую гранату.": {
+   "t": "De aanvalswapen liep over de spoorweg op hun positie. Peter Shkodin gooide een antitankgranaat.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Это были гвардии рядовые Иван Букаев и Александр Торопов.\"": {
+   "t": "Het waren de gewone soldaten van de garde, Ivan Boekaev en Alexander Toropov\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Юго-Западный фронт, 6-я армия, Харьковская область, март 1943 года": {
+   "t": "Zuidwestfront, 6e leger, Kharkiv, maart 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "бойцов во взводе": {
+   "t": "De soldaten in het peloton",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "город Кирс, Кировская область": {
+   "t": "de stad Kirs, de provincie Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "и 15 бронетранспортеров шли на взвод из 25 человек": {
+   "t": "En 15 pantserwagens gingen naar een peloton van 25 man",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13": {
+   "t": "aan de feiten 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 2, 11": {
+   "t": "aan de feiten 2, 11",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 3, 5": {
+   "t": "naar de feiten 3, 5",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 9, 15": {
+   "t": "De feiten 9, 15",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "переезд южнее поселка Тарановка, Харьковская область": {
+   "t": "verhuizing ten zuiden van Taranowka, Kharkiv",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "танков и 15 бронетранспортеров против взвода": {
+   "t": "Tanken en 15 pantservoertuigen tegen een pluton",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "часов боя у переезда": {
+   "t": "uur gevecht bij de verhuizing",
+   "iz": "ne-sdayutsya-02-19"
+  }
+ }
+}

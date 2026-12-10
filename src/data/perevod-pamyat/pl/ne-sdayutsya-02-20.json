@@ -1,0 +1,965 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"14 апреля раннее утро начиналось низовым туманом… в несколько минут матросы \"Авроры\" поставили паруса и быстро подняли якорь.\"": {
+   "t": "\"Wczesny poranek 14 kwietnia rozpoczął się od mgły... w ciągu kilku minut żeglarze z Aurory położyli szyby i szybko podnieśli kotwicę\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Аврора\" ускользнула в тумане из Кальяо - мимо английской и французской эскадр": {
+   "t": "\"Aurora\" wymknęła się w mgle z Callao — obok angielskiej i francuskiej eskadry",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Аврора\" ускользнула в тумане из Кальяо - мимо английской и французской эскадр.": {
+   "t": "\"Aurora\" wymknęła się w mgle z Callao — obok angielskiej i francuskiej eskadry.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Аида\"": {
+   "t": "\"Aida\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"В марте 1854-го на Камчатку с попутным американским судном прислал письмо король Гавайских островов Камеамеа III…": {
+   "t": "\"W marcu 1854 roku na Kamczatce, wraz z towarzyszącym statkiem amerykańskim, wysłał list król Wysp Hawajskich Kameamea III...",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"В марте 1854-го на Камчатку с попутным американским судном прислал письмо король Гавайских островов Камеамеа III… Он предупреждал: Петропавловску надо ждать нападения.\"": {
+   "t": "\"W marcu 1854 roku na Kamczatce, wraz z towarzyszącym statkiem amerykańskim, wysłał list król Wysp Hawajskich Kameamea III... Ostrzegał: \"Petropawłowskę należy oczekiwać ataku\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Год литературы\"": {
+   "t": "\"Rok literatury\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Год литературы\".": {
+   "t": "\"Rok literatury\".",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Год литературы\". Петропавловск в августе, или Крымская война на Камчатке": {
+   "t": "\"Rok literatury\". Petropavlovsk w sierpniu, czyli wojna krymska na Kamczatce",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Камчадалы\".": {
+   "t": "Kamczady.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Камчадалы\". Георгиевские кавалеры - оборона Петропавловского порта 1854 года": {
+   "t": "Kamczady. Kawalerzy georgiańscy — obrona portu petropawłowskiego w 1854 roku",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Камчадалы\". Герои Петропавловской обороны": {
+   "t": "Kamczady. Bohaterowie obrony petropawłowskiej",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Кармен\"": {
+   "t": "\"Carmen\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Культура\". \"Велика сила идет, но Бог за нас\": 170 лет назад малая русская рать отстояла Камчатку": {
+   "t": "\"Kultura\". 170 lat temu mała rosyjska armia broniła Kamczaty",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Мы в крови, как в луже\"": {
+   "t": "\"Jesteśmy w krwi jak w kałuży\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Он, тяжело раненный в руку, один вытащил наверх пушку, свалившуюся в ров, и выпалил по неприятелю.\"": {
+   "t": "\"On, ciężko ranny w rękę, wyciągnął na górę pistolet, który spadł do rowu i strzelił do nieprzyjaciela\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Рамблер\".": {
+   "t": "\"Rambler\".",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Рамблер\". \"Мы в крови, как в луже\"": {
+   "t": "\"Rambler\". \"Jesteśmy w krwi jak w kałuży\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Таймс\" про уход Завойко: \"Два черных пятна - их не смыть водами океанов\"": {
+   "t": "\"Times\" o odejściu Zawojka: \"Dwa czarne plamy — nie zmyje ich woda oceanów\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Таймс\" про уход Завойко: \"Два черных пятна - их не смыть водами океанов\".": {
+   "t": "\"The Times\" o odejściu Zawojka: \"Dwie czarne plamy, których nie zmyje ocean\".",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Травиата\"": {
+   "t": "\"Trawiata\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Эрнани\"": {
+   "t": "\"Ernani\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"Это знамя было взято в качестве трофея защитниками Петропавловского порта 24 августа (5 сентября) 1854 года\"": {
+   "t": "\"Flaga ta została wzięta jako trofeum przez obrońców portu petropawłowskiego 24 sierpnia (5 września) 1854 roku\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…Сунцов, подполз из-под горы и пулею прострелил - из-под бороды в череп - голову английского… Паркера.\"": {
+   "t": "\"Słoneczko, schodząc z góry i strzelając kulą — od podbrody do czaszki — głowę Anglika... Parker. \"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…а в кармане - состав высаженного десанта, афишку из театра Франциско в Калифорнии об опере \"Эрнани\" и пометку на ней карандашом.\"": {
+   "t": "\"...a w kieszeni — skład lądowania, plakat z teatru Francisco w Kalifornii o operze \"Ernani\" i notatka na nim ołówkiem\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…англо-французская эскадра из 12 кораблей, вооруженных в общей сложности 420 орудиями.": {
+   "t": "\"... anglo-francuska eskadra z 12 okrętów uzbrojonych w łącznie 420 działa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…англо-французская эскадра из 12 кораблей, вооруженных в общей сложности 420 орудиями. Не найдя никого в городе, захватчики подожгли несколько зданий\"": {
+   "t": "\"... anglo-francuska eskadra z 12 okrętów uzbrojonych w łącznie 420 działa. Nie mając nikogo w mieście, najeźdźcy podpalili kilka budynków\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…всего же около 900 человек; десант этот был отражен и сброшен с горы малыми отдельными отрядами, в которых считалось 290 нижних чинов\"": {
+   "t": "\"...w sumie około 900 ludzi; desant ten został odwrócony i zrzucony z góry przez małe, odrębne oddziały liczące 290 niższych rang\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…командуемая им батарея": {
+   "t": "\"...bateria, którą dowodził",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…матрос 47-го флотского экипажа Семен Удалов бросается за борт неприятельского брига Obligado, чтобы не служить врагу против своих\"": {
+   "t": "\"...matrosz 47-go okrętu wojennego Semjon Udalov rzuca się za burtę wroga brygady Obligado, by nie służyć wrogowi przeciwko swoim\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…нанесла нашему британскому флагу два черных пятна, которые не могут быть смыты никакими водами океанов вовеки\"": {
+   "t": "\"...zawiodła na naszej fladze brytyjskiej dwie czarne plamy, które nie zostaną zmyte przez żaden ocean\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…напомнил себе захватить побольше кандалов для будущих пленных из Петропавловска.\"": {
+   "t": "\"...przypomniał sobie, żeby zabrać więcej kajdanek dla przyszłych jeńców z Petropawłowa\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…одни были сброшены с утеса штыками, другие сами бросались вниз, надеясь спуститься к берегу… на берег падали только обезображенные трупы.\"": {
+   "t": "\"...niektórzy byli zrzucani ze skały sztyftami, inni sami rzucali się w dół, mając nadzieję dotrzeć do brzegu... na brzeg spadało tylko zdeformowane ciała\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…он первый вызвал в охотники 17-ти человек броситься в центр неприятеля, растянувшагося по горе…\"": {
+   "t": "\"...powołał siedemnaście myśliwych, by rzucili się na centrum wroga rozciągającego się po górach\"..",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "\"…умер английский контр-адмирал Прайс, что будто бы он застрелился по неосторожности на верхней палубе в то время, когда наши батареи открыли огонь.\"": {
+   "t": "\"...zmarł angielski kontradmirał Price, który najwyraźniej popełnił samobójstwo na górnym pokładzie w momencie, gdy nasze baterie otworzyły ogień\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "1860 год": {
+   "t": "Rok 1860",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "1959 год": {
+   "t": "Rok 1959",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "20 февраля - день музея; событие - оборона Петропавловского порта от англо-французской эскадры 18-27 августа 1854 года (даты по старому стилю).": {
+   "t": "20 lutego — dzień muzeum; wydarzenie — obrona portu petropawłowskiego od anglo-francuskiej eskadry 18-27 sierpnia 1854 roku (daty według starego stylu).",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "21 · Василиса Кожина": {
+   "t": "21 · Wasilis Kożyn",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "А. П. Арбузов, \"Морской сборник\", 1860": {
+   "t": "A. P. Arbuzow, \"Zbiór morski\", 1860",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "А. Ф. Винокуров": {
+   "t": "A. F. Winochorów",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Американский президент": {
+   "t": "Amerykański prezydent",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский адмирал Прайс застрелился перед штурмом - эскадру повел француз": {
+   "t": "Brytyjski admirał Price zastrzelił się przed atakiem",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский адмирал Прайс застрелился перед штурмом - эскадру повел француз.": {
+   "t": "Angielski admirał Price zastrzelił się przed zaatakowaniem — eskadrę prowadził Francuz.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский капитан взял на десант кандалы для пленных - в плен попали англичане": {
+   "t": "Angielski kapitan zabrał na lądowanie kajdany dla jeńców",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Английский капитан взял на десант кандалы для пленных - в плен попали англичане.": {
+   "t": "Angielski kapitan zabrał na desant kajdany dla jeńców — Anglicy zostali schwytani.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Арбузов А. П. Оборона Петропавловского порта в 1854 году против англо-французской эскадры (\"Морской сборник\", 1860)": {
+   "t": "Arbuzow A. P. Obrona portu petropawłowskiego w 1854 roku przeciwko anglo-francuskiej eskadrze (\"Zbiór morski\", 1860)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Афишка была из театра в Сан-Франциско, план десанта набросан на ней карандашом.": {
+   "t": "Plakat pochodził z teatru w San Francisco, a na nim był plan inwazji.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея": {
+   "t": "Bateria",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея князя Дмитрия Максутова восемь часов держала огонь 80 орудий трех фрегатов": {
+   "t": "Bateria księcia Dmitrija Maksutova przez osiem godzin trzymała ogień z 80 armat trzech fregat",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея князя Дмитрия Максутова восемь часов держала огонь 80 орудий трех фрегатов.": {
+   "t": "Bateria księcia Dmitrija Maksutova przez osiem godzin podtrzymywała ogień 80 armat trzech fregat.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Батарея князя Дмитрия Максутова восемь часов держала огонь восьмидесяти орудий трех фрегатов.": {
+   "t": "Bateria księcia Dmitrija Maksutova przez osiem godzin podtrzymywała ogień osiemdziesięciu armat trzech fregat.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Боцман Спылихин с 17 охотниками кинулся в самый центр вражеского десанта": {
+   "t": "Bocman Spylichin z 17 myśliwymi rzucił się w środek wrogiego desantu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Боцман Спылихин с семнадцатью охотниками кинулся в самый центр вражеского десанта.": {
+   "t": "Bocman Spylichin z siedemnastoma łowcami rzucił się w samym centrum desantu wrogiego.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, англо-французская эскадра напала на Петропавловский порт на Камчатке.": {
+   "t": "W sierpniu 1854 roku, podczas wojny krymskiej, anglo-francuska eskadra zaatakowała port Petropawłowski na Kamczatce.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, англо-французская эскадра напала на Петропавловский порт на Камчатке. Гарнизон Василия Завойко, моряки фрегата \"Аврора\" и камчатские добровольцы отбили обстрел батарей и сбросили с Никольской сопки около девятисот десантников; эскадра ушла.": {
+   "t": "W sierpniu 1854 roku, podczas wojny krymskiej, anglo-francuska eskadra zaatakowała port Petropawłowski na Kamczatce. Garnizon W. Zawojki, marynarze fregaty \"Aurora\" i kamczascy wolontariusze odrzucili ostrzał baterii i zrzucili z Nikolskiej Spoki około dziewięciuset desantników; eskadra odeszła.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, к Петропавловскому порту на Камчатке подошла англо-французская эскадра.": {
+   "t": "W sierpniu 1854 roku, podczas wojny krymskiej, do portu petropawłowskiego na Kamczatce podeszła anglo-francuska eskadra.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В августе 1854 года, в Крымскую войну, к Петропавловскому порту на Камчатке подошла англо-французская эскадра. Весть о ней пришла заранее: Камчатку предупредил король Гавайских островов Камеамеа Третий. Фрегат \"Аврора\" успел прийти в порт - он ускользнул от английских и французских кораблей в тумане перуанского порта Кальяо.": {
+   "t": "W sierpniu 1854 roku, podczas wojny krymskiej, do portu petropawłowskiego na Kamczatce podeszła anglo-francuska eskadra. Wiadomość o niej przyszła z wyprzedzeniem, gdy ostrzegł ją hawajski król Kamehameha III. Fregata \"Aurora\" zdołała przedostać się do portu, uciekając przed angielskimi i francuskimi okrętami w mgle peruwiańskiego portu Callao.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "В апреле 1855 года Петропавловск эвакуировали по приказу генерал-губернатора Николая Муравьева.": {
+   "t": "W kwietniu 1855 roku Petropawłowsk został ewakuowany na rozkaz generała-gubernatora Nikołaja Murawiewa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Василий Степанович Завойко, военный губернатор Камчатки и командир Петропавловского порта.": {
+   "t": "Zawojko, wojskowy gubernator Kamczatki i komandor portu petropawłowskiego.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Василий Степанович Завойко, военный губернатор Камчатки и командир Петропавловского порта. Литография по рисунку Дейнерта, 1860 год. Хранится в музее-заповеднике Л. Н. Толстого.": {
+   "t": "Zawojko, wojskowy gubernator Kamczatki i komandor portu petropawłowskiego. Litografia na rysunku Dennerta, 1860 r. Przechowywany jest w muzeum-zabezpieczeniu L. N. Tolstoya.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Весной 1854 года \"Аврора\" зашла в перуанский порт Кальяо - там стояли английский и французский фрегаты под адмиральскими флагами.": {
+   "t": "Wiosną 1854 roku \"Aurora\" weszła do peruwiańskiego portu Callao — stały tam brytyjskie i francuskie fregaty pod flagami admirałów.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Весной 1855 года русские корабли ушли из Петропавловска в залив Де-Кастри, пока враг искал их в тумане у Авачинской губы.": {
+   "t": "Wiosną 1855 roku rosyjskie okręty wycofały się z Petropawłowska do zatoki De-Kastry, podczas gdy wróg szukał ich w mgle u tzw.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Весть о ней пришла заранее: Камчатку предупредил король Гавайских островов Камеамеа Третий.": {
+   "t": "Wiadomość o niej przyszła z wyprzedzeniem, gdy ostrzegł ją hawajski król Kamehameha III.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Внизу лежит горка той же картечи на треугольной подставке.": {
+   "t": "Poniżej leży górka tej samej kartetki na trójkątnym podkładzie.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Военная литература.": {
+   "t": "Literatura wojskowa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Военная литература. Тихоокеанский флот. Оборона Петропавловска-Камчатского": {
+   "t": "Literatura wojskowa. Pacyficzna Flota. Obrona Petropawłowsko-Kamczatskiego",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Восемь часов": {
+   "t": "Osiem godzin",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Враги сами прыгали с обрыва Никольской сопки - вниз падали уже мертвыми": {
+   "t": "Nieprzyjaciele sami skakają ze wzgórza — spadają już martwi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Выставка \"Петропавловская оборона\"": {
+   "t": "Wystawa \"Petropawłowska obrona\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Выстрел рассеял первый взвод колонны, которая атаковала батарею.": {
+   "t": "Strzał rozproszył pierwszy pluton kolony, który zaatakował baterię.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Гарнизон Василия Завойко, моряки фрегата \"Аврора\" и камчатские добровольцы отбили обстрел батарей и сбросили с Никольской сопки около девятисот десантников; эскадра ушла.": {
+   "t": "Garnizon W. Zawojki, marynarze fregaty \"Aurora\" i kamczascy wolontariusze odrzucili ostrzał baterii i zrzucili z Nikolskiej Spoki około dziewięciuset desantników; eskadra odeszła.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Гарнизон Петропавловского порта: 47-й флотский экипаж, Камчатский флотский экипаж, моряки фрегата \"Аврора\" и транспорта \"Двина\", добровольцы": {
+   "t": "Garnizon portu petropawłowskiego: 47-ty załogę floty, załogę floty kamczatskiej, marynarzy fregaty \"Aurora\" i transportu \"Dwina\", wolontariusze",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Георгиевские кавалеры - оборона Петропавловского порта 1854 года": {
+   "t": "Kawalerzy georgiańscy — obrona portu petropawłowskiego w 1854 roku",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Герои Петропавловской обороны": {
+   "t": "Bohaterowie obrony petropawłowskiej",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Голос ведет от тумана Кальяо через батарею Максутова и Никольскую сопку - к пустому городу: пять остановок.": {
+   "t": "Głos prowadzi od mgły Kalyao przez baterię Maksutova i Wzgórze Mikołaja do pustego miasta: pięć przystanków.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Государственный мемориальный музей А. В. Суворова, Санкт-Петербург": {
+   "t": "Państwowe Muzeum Memoriałowe A. V. Suworova, Sankt-Peterburg",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Государственный музей-заповедник Л. Н. Толстого \"Ясная Поляна\", Тульская область": {
+   "t": "Państwowe muzeum-zabezpieczenie L. N. Tolstoya \"Jasna Polana\", Tułska Obwód",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Гродекова, Госкаталог": {
+   "t": "Grodekova, Państwowy katalog",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Дата условная: 20 февраля - день музея; событие - оборона Петропавловского порта от англо-французской эскадры 18-27 августа 1854 года (даты по старому стилю).": {
+   "t": "Warunkowa data: 20 lutego — dzień muzeum; wydarzenie — obrona portu petropawłowskiego od anglo-francuskiej eskadry 18-27 sierpnia 1854 roku (daty według starego stylu).",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Двадцатого августа батарея лейтенанта князя Дмитрия Максутова восемь часов держала огонь восьмидесяти орудий трех фрегатов.": {
+   "t": "W dniu dwudziestego sierpnia bateria księcia lejtnant Dmitrija Maksutova przez osiem godzin utrzymywała ogień osiemdziesięciu armat trzech fregat.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Двадцатого августа батарея лейтенанта князя Дмитрия Максутова восемь часов держала огонь восьмидесяти орудий трех фрегатов. Двадцать четвертого августа враг высадил на Никольскую сопку около девятисот человек. Их сбросили с горы малые отряды, где было всего двести девяносто наших солдат. Пятидесятник Карандашев с раненой рукой вытащил пушку изо рва и выстрелил, боцман Спылихин с семнадцатью охотниками кинулся в самый центр десанта.": {
+   "t": "W dniu dwudziestego sierpnia bateria księcia lejtnant Dmitrija Maksutova przez osiem godzin utrzymywała ogień osiemdziesięciu armat trzech fregat. Dwadzieścia czwartego sierpnia wróg wywiózł na Wzgórze Nikolajskie około dziewięciuset ludzi. Zostali zrzuceni z góry przez niewielkie oddziały, w których było tylko 290 naszych żołnierzy. Pięćdziesiątnik Karandaszew z raną ręką wyciągnął pistolet z rowu i strzelił, bocman Spylichin z siedemnastoma łowcami rzucił się w samym centrum desantu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Двадцать четвертого августа враг высадил на Никольскую сопку около девятисот человек.": {
+   "t": "Dwadzieścia czwartego sierpnia wróg wywiózł na Wzgórze Nikolajskie około dziewięciuset ludzi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Дейнерт (рисунок)": {
+   "t": "Dennert (rysunek)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "День 20 · Оборона Петропавловска-Камчатского": {
+   "t": "Dzień 20 · Obrona Petropavlovska-Kamczetskiego",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "День 20 · февраль · Петропавловский порт, Камчатка, 1854 год": {
+   "t": "Dzień 20 · luty · Port petropawłowski, Kamczatka, 1854 rok",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал и бросил знамя британской морской пехоты - трофей повезли в Петербург": {
+   "t": "Desant uciekł i rzucił flagę brytyjskiej piechoty morskiej — trofeum zostało zabrane do Petersburga",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал и бросил знамя британской морской пехоты - трофей повезли в Петербург.": {
+   "t": "Desant uciekł i rzucił flagę brytyjskiej piechoty morskiej — trofeum zostało zabrane do Petersburga.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал и бросил знамя британской морской пехоты - трофей повезли в Петербург. У убитого английского капитана в кармане - план десанта на афише оперы \"Эрнани\". Английский капитан взял на десант кандалы для пленных - в плен попали англичане.": {
+   "t": "Desant uciekł i rzucił flagę brytyjskiej piechoty morskiej — trofeum zostało zabrane do Petersburga. W kieszeni zamordowanego brytyjskiego kapitana jest plan ataku z opery Ernani. Angielski kapitan zabrał na desant kajdany dla jeńców — Anglicy zostali schwytani.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал к кораблям и бросил знамя британской морской пехоты.": {
+   "t": "Desant uciekł do statków i rzucił flagę brytyjskiej marynarki wojennej.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Десант бежал к кораблям и бросил знамя британской морской пехоты. Через год двенадцать вражеских кораблей пришли мстить, но нашли пустой город: гарнизон Василия Завойко ушел морем в Де-Кастри. Лондонская \"Таймс\" написала о двух черных пятнах на британском флаге.": {
+   "t": "Desant uciekł do statków i rzucił flagę brytyjskiej marynarki wojennej. Rok później dwanaście wrogich okrętów przyszło zemścić się, ale znaleźli pusty miasto: garnizon Wasilija Zawojki odszedł morzem do De-Kastry. Londyńska \"Times\" napisała o dwóch czarnych plamkach na fladze brytyjskiej.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "За бой 20 августа 1854 года лейтенант князь Дмитрий Максутов получил орден Святого Георгия 4-й степени.": {
+   "t": "Za bitwę w dniu 20 sierpnia 1854 roku książę Dmitrij Maksutov otrzymał Order Świętego Jerzego IV stopnia.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Засаду в бухте": {
+   "t": "Zasadzka w zatoce",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Защитники Петропавловска · гарнизон порта, моряки фрегата \"Аврора\" и транспорта \"Двина\", камчатские добровольцы": {
+   "t": "Obrońcy Petropawłowa · garnizon portu, marynarze fregaty \"Aurora\" i transportu \"Dwina\", wolontariusze z Kamczatu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Знамя": {
+   "t": "Flaga",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Знамя взяли 24 августа 1854 года, по новому стилю - 5 сентября.": {
+   "t": "Flaga została przyjęta 24 sierpnia 1854 roku, w nowym stylu — 5 września.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 г.": {
+   "t": "Znaczka \"Obrona Petropawłowsko-Kamczetskiego 1854 r.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 г. Фрегат \"Аврора\"\"": {
+   "t": "Znaczka \"Obrona Petropawłowsko-Kamczetskiego 1854 r. Fregata \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 г. Фрегат \"Аврора\"\", 1970-1980-е годы. Хранится в Камчатском краевом объединенном музее.": {
+   "t": "Znaczka \"Obrona Petropawłowsko-Kamczetskiego 1854 r. Fregata \"Aurora\", lata 1970-1980. Przechowywany jest w Zjednoczonym Muzeum Kraju Kamczaty.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года.": {
+   "t": "Znaczka \"Obrona Petropawłowsko-Kamczetskiego w 1854 roku.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года. Фрегат \"Аврора\"\"": {
+   "t": "Znaczka \"Obrona Petropawłowsko-Kamczetskiego w 1854 roku. Fregata \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года. Фрегат \"Аврора\"\", 1974": {
+   "t": "Znaczka \"Obrona Petropawłowsko-Kamczetskiego w 1854 roku. Fregata \"Aurora\", 1974",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Значок \"Оборона Петропавловска-Камчатского 1854 года. Фрегат \"Аврора\"\", 1974 год. Хранится в Камчатском краевом объединенном музее.": {
+   "t": "Znaczka \"Obrona Petropawłowsko-Kamczetskiego w 1854 roku. Fregata \"Aurora\", rok 1974. Przechowywany jest w Zjednoczonym Muzeum Kraju Kamczaty.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Иван Сунцов стал кавалером знака отличия военного ордена Святого Георгия Победоносца.": {
+   "t": "Ivan Suntsow został kawalerem znaku wyróżnienia wojskowego Orderu Świętego Jerzego Zwycięzcy.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Их сбросили с горы малые отряды, где было всего двести девяносто наших солдат.": {
+   "t": "Zostali zrzuceni z góry przez niewielkie oddziały, w których było tylko 290 naszych żołnierzy.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Камчатский краевой объединенный музей": {
+   "t": "Muzeum Zjednoczonej Krainy Kamczaty",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Камчатский краевой объединенный музей, Госкаталог": {
+   "t": "Muzeum Zjednoczonej Krainy Kamczaty, Państwowy katalog",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Камчатский краевой объединенный музей, Петропавловск-Камчатский": {
+   "t": "Muzeum Zjednoczonej Krainy Kamczaty, Petropawłowsko-Kamczatowski",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Картина \"Оборона Петропавловска на Камчатке 18-24 августа 1854 г.\", копия с картины А. П. Боголюбова": {
+   "t": "Obraz \"Obrona Petropawłowa na Kamczatce 18-24 sierpnia 1854 r\"., kopia z obrazu A",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Китайский император": {
+   "t": "Cesarz Chin",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Константин Мровинский, капитан, единственный военный инженер Петропавловска, участник обороны порта в августе 1854 года. Фотопортрет ателье \"Бычков и Жданов\", Москва. Хранится в Хабаровском краевом музее имени Н. И. Гродекова.": {
+   "t": "Konstantyn Mrowinski, kapitan, jedyny inżynier wojskowy Petropawłowa, uczestnik obrony portu w sierpniu 1854 roku. Fotoportret atelier \"Bychków i Żdanów\", Moskwa. Przechowywany jest w Muzeum Krajowym im. N. I. Grodekowa.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Копия неизвестного художника с картины Алексея Боголюбова, холст, масло.": {
+   "t": "Kopia nieznanego artysty z obrazu Alekseja Bogolubova, Tkanina, olej.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев": {
+   "t": "Król Hawajów",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев за полгода предупредил Камчатку: летом придут англичане и французы": {
+   "t": "Król Hawajów sześć miesięcy temu ostrzegł Kamczatę, że latem przyjadą Anglicy i Francuzi",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев за полгода предупредил Камчатку: летом придут англичане и французы.": {
+   "t": "Król Hawajów sześć miesięcy wcześniej ostrzegł Kamczatę, że w lecie przybędą Anglicy i Francuzi.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Король Гавайев за полгода предупредил Камчатку: летом придут англичане и французы. \"Аврора\" ускользнула в тумане из Кальяо - мимо английской и французской эскадр. Английский адмирал Прайс застрелился перед штурмом - эскадру повел француз.": {
+   "t": "Król Hawajów sześć miesięcy wcześniej ostrzegł Kamczatę, że w lecie przybędą Anglicy i Francuzi. \"Aurora\" wymknęła się w mgle z Callao — obok angielskiej i francuskiej eskadry. Angielski admirał Price zastrzelił się przed zaatakowaniem — eskadrę prowadził Francuz.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крест из картечи": {
+   "t": "Krzyż z karetki",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крошечный гарнизон отразил эскадру - десант сбросили с сопки": {
+   "t": "Mały garnizon odparł eskadrę — desant został zrzucony z góry",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крошечный гарнизон отразил эскадру - десант сбросили с сопки.": {
+   "t": "Mały garnizon odparł eskadrę — desant został zrzucony z kopca.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Круглый значок с белой и голубой эмалью: парусный фрегат на фоне крейсера, по кругу надпись.": {
+   "t": "Okrągły znak z białą i niebieską emalią: żaglowy fregat na tle krejsera, po okręgu napis.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Крымская (Восточная) война, Тихий океан, август 1854 года": {
+   "t": "Wojna Krymska (Wschodnia), Ocean Spokojny, sierpień 1854 roku",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Кто за полгода предупредил Камчатку, что летом придут англичане и французы?": {
+   "t": "Kto sześć miesięcy temu ostrzegł Kamczatu, że w lecie przyjdą Anglicy i Francuzi?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Литография Р. Гундризера, чертил лейтенант Федоровский.": {
+   "t": "Litografia R. Gundrizera, rysunek wykonany przez porucznika Fedorovskiego.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Литография по рисунку Дейнерта, 1860 год.": {
+   "t": "Litografia na rysunku Dennerta, 1860 r.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Лондонская \"Таймс\" написала о двух черных пятнах на британском флаге.": {
+   "t": "Londyńska \"Times\" napisała o dwóch czarnych plamkach na fladze brytyjskiej.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Место батареи Александра Максутова, отличившейся при обороне Петропавловска-Камчатского, снимок 1959 года.": {
+   "t": "Miejsce baterii Aleksandra Macsutowa, która wyróżniała się podczas obrony Petropawłowska-Kamczatskiego, zdjęcie z 1959 roku.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Место батареи Александра Максутова, отличившейся при обороне Петропавловска-Камчатского, снимок 1959 года. Хранится в Центральном военно-морском музее.": {
+   "t": "Miejsce baterii Aleksandra Macsutowa, która wyróżniała się podczas obrony Petropawłowska-Kamczatskiego, zdjęcie z 1959 roku. Przechowywany jest w Centralnym Muzeum Marynarki Wojennej.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Металлический значок с красным рисунком: крейсер под флагом и парусный фрегат на волнах.": {
+   "t": "Metalowy znak z czerwonym rysunkiem: krążownik pod flagą i żaglowa fregata na falach.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Музей Суворова, Госкаталог": {
+   "t": "Muzeum Suworova, Państwowy katalog",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Музей им. Гродекова, Госкаталог": {
+   "t": "Muzeum im. Grodekova, Państwowy katalog",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Музей-заповедник Л. Н. Толстого, Госкаталог": {
+   "t": "Muzeum-zabezpieczenie L. N. Tolstoya, Państwowy katalog",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "На афише какой оперы был план десанта в кармане убитого английского капитана?": {
+   "t": "Która opera miała plan lądowania w kieszeni zamordowanego angielskiego kapitana?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Не найдя никого в городе, захватчики подожгли несколько зданий\"": {
+   "t": "Nie mając nikogo w mieście, najeźdźcy podpalili kilka budynków\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Никольская сопка": {
+   "t": "Wzgórze Nikolskie",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Новобранец из Забайкалья Сунцов одной пулей убил командира вражеского десанта": {
+   "t": "Zabajkalski żołnierz Suntsow jednym strzałem zabił dowódcę desantu wroga",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Новобранец из Забайкалья Сунцов одной пулей убил командира вражеского десанта.": {
+   "t": "Zabajkalski żołnierz Suntsow jednym strzałem zabił dowódcę desantu wroga.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Новые батареи": {
+   "t": "Nowe baterie",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска на Камчатке 18-24 августа 1854 года.": {
+   "t": "Obrona Petropavlovska na Kamczatce 18-24 sierpnia 1854 roku.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска на Камчатке 18-24 августа 1854 года. Копия неизвестного художника с картины Алексея Боголюбова, холст, масло. Хранится в Центральном военно-морском музее.": {
+   "t": "Obrona Petropavlovska na Kamczatce 18-24 sierpnia 1854 roku. Kopia nieznanego artysty z obrazu Alekseja Bogolubova, Tkanina, olej. Przechowywany jest w Centralnym Muzeum Marynarki Wojennej.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска-Камчатского": {
+   "t": "Obrona Petropawłowsko-Kamczatskiego",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска-Камчатского - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Obrona Petropawłowsko-Kamczatskiego — \"Ruscy się nie poddają\" — Rosyjska cywilizacja",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловска-Камчатского - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Obrona Petropavlovska-Kamczatskiego — Muzeum Wytrwałości i Wydarzenia \"Ruscy się nie poddają\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловского порта в 1854 году против англо-французской эскадры": {
+   "t": "Obrona portu petropawłowskiego w 1854 roku przeciwko anglo-francuskiej eskadrze",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Оборона Петропавловского порта от англо-французской эскадры": {
+   "t": "Obrona portu petropawłowskiego przed angielsko-francuską eskadrą",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Объединенной эскадрой командовал английский контр-адмирал Прайс, французским отрядом - контр-адмирал Феврие де Пуант.": {
+   "t": "Zjednoczoną eskadrą dowodził angielski kontradmirał Price, francuskim oddziałem — kontradmirał Fevriere de Poant.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Один час": {
+   "t": "Jedna godzina",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 100": {
+   "t": "Około 100",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 300": {
+   "t": "Około 300",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 5000": {
+   "t": "Około 5000",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 900": {
+   "t": "Około 900",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 900 десантников сбросили с сопки отряды, где было всего 290 наших солдат": {
+   "t": "Około 900 żołnierzy lądowych zrzuciło oddział, gdzie było tylko 290 naszych żołnierzy",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около 900 десантников сбросили с сопки отряды, где было всего 290 наших солдат.": {
+   "t": "Około 900 żołnierzy lądowych zrzuciło oddział, w którym było tylko 290 naszych żołnierzy.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около девятисот": {
+   "t": "Około dziewięćset",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около девятисот десантников сбросили с сопки отряды, где было всего двести девяносто наших солдат.": {
+   "t": "Około dziewięciuset desantników zrzuciło oddział, w którym było tylko dwustu dziewięćdziesięciu naszych żołnierzy.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Около девятисот десантников сбросили с сопки отряды, где было всего двести девяносто наших солдат. Пятидесятник Карандашев с раненой рукой один вытащил пушку изо рва и выстрелил. Боцман Спылихин с семнадцатью охотниками кинулся в самый центр вражеского десанта. Новобранец из Забайкалья Сунцов одной пулей убил командира вражеского десанта.": {
+   "t": "Około dziewięciuset desantników zrzuciło oddział, w którym było tylko dwustu dziewięćdziesięciu naszych żołnierzy. Pięćdziesiątnik Karandaszew z raną w ręce wyciągnął pistolet i strzelił. Bocman Spylichin z siedemnastoma łowcami rzucił się w samym centrum desantu wrogiego. Zabajkalski żołnierz Suntsow jednym strzałem zabił dowódcę desantu wroga.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Он предупреждал: Петропавловску надо ждать нападения.\"": {
+   "t": "Ostrzegał: \"Petropawłowskę należy oczekiwać ataku\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Ответы: 1 - около 900; 2 - король Гавайских островов; 3 - опера \"Эрнани\"; 4 - восемь часов; 5 - пустой город.": {
+   "t": "Odpowiedzi: 1 — około 900; 2 — król Wysp Hawajskich; 3 — opera \"Ernani\"; 4 — osiem godzin; 5 — puste miasto.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пейзаж с высокого берега: зеленые холмы, внизу просторная бухта, в ней парусные корабли в пороховом дыму; на переднем плане на траве группы людей.": {
+   "t": "Krajobraz z wysokiego brzegu: zielone wzgórza, poniżej rozległa zatoka, w której statki żaglowe w dymie prochu; na pierwszym planie grupy ludzi na trawie.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Перед боем капитан Паркер набросал план десанта на обороте афиши и сделал записи на память.": {
+   "t": "Przed walką kapitan Parker narysował plan desantu na odwrocie afiszy i robił notatki na pamięć.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Петропавловск в августе, или Крымская война на Камчатке": {
+   "t": "Petropavlovsk w sierpniu, czyli wojna krymska na Kamczatce",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Петропавловск-Камчатский": {
+   "t": "Petropawłowska-Kamczata",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Петропавловск-Камчатский, Камчатский край": {
+   "t": "Petropawłowsko-Kamczatowski, Kraj Kamczaty",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Письмо короля Камеамеа Третьего пришло на Камчатку с попутным американским судном.": {
+   "t": "List króla Kamemeya III dotarł na Kamczatę z towarzyszącym mu amerykańskim statkiem.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пленный матрос Удалов прыгнул с вражеского брига в море, лишь бы не стрелять по своим": {
+   "t": "Zatrzymany marynarz Udalov skoczył z wrogiej brygady na morze, aby nie strzelać do swoich",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Погрудный портрет мужчины средних лет в мундире с эполетами и орденом на шее, волосы зачесаны набок.": {
+   "t": "Portret w klatce piersiowej mężczyzny w średnim wieku w mundirze z epletami i orderem na szyi, włosy czesane na bok.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Портрет В. С. Завойко, литография по рисунку Дейнерта": {
+   "t": "Portret W. S. Zawojko, litografia na rysunku Dennerta",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Портрет В. С. Завойко, литография по рисунку Дейнерта, 1860": {
+   "t": "Portret W. S. Zawojko, litografia na rysunku Dennerta, 1860",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Предупреждение": {
+   "t": "Ostrzeżenie",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Президентская библиотека.": {
+   "t": "Biblioteka prezydencka.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Президентская библиотека. Оборона Петропавловска-Камчатского": {
+   "t": "Biblioteka prezydencka. Obrona Petropawłowsko-Kamczatskiego",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Приблизь крест: он сложен из картечи, собранной там, где в 1854 году шли бои за Петропавловск.": {
+   "t": "W pobliżu krzyż: jest złożony z kartetki zebranej tam, gdzie w 1854 roku toczyły się walki o Petropawłowskę.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Приблизь крест: он сложен из картечи, собранной там, где в 1854 году шли бои за Петропавловск. Внизу лежит горка той же картечи на треугольной подставке.": {
+   "t": "W pobliżu krzyż: jest złożony z kartetki zebranej tam, gdzie w 1854 roku toczyły się walki o Petropawłowskę. Poniżej leży górka tej samej kartetki na trójkątnym podkładzie.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пустой город": {
+   "t": "Puste miasto",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пятидесятник Карандашев с раненой рукой вытащил пушку изо рва и выстрелил, боцман Спылихин с семнадцатью охотниками кинулся в самый центр десанта.": {
+   "t": "Pięćdziesiątnik Karandaszew z raną ręką wyciągnął pistolet z rowu i strzelił, bocman Spylichin z siedemnastoma łowcami rzucił się w samym centrum desantu.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пятидесятник Карандашев с раненой рукой один вытащил пушку изо рва и выстрелил": {
+   "t": "Pięćdziesięciolatek Karandaszew z raną w ręce wyciągnął pistolet i strzelił",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Пятидесятник Карандашев с раненой рукой один вытащил пушку изо рва и выстрелил.": {
+   "t": "Pięćdziesiątnik Karandaszew z raną w ręce wyciągnął pistolet i strzelił.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Рапорт В. С. Завойко об обороне Петропавловского порта": {
+   "t": "Raport W. S. Zawojko o obronie portu petropawłowskiego",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Рапорт В. С. Завойко об обороне Петропавловского порта, 1854 год.": {
+   "t": "Raport W. S. Zawojko o obronie portu petropawłowskiego, 1854 r.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Рапорт В. С. Завойко об обороне Петропавловского порта, 1854 год. Сайт правительства Камчатского края": {
+   "t": "Raport W. S. Zawojko o obronie portu petropawłowskiego, 1854 r. Strona rządu Kraju Kamczaty",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Русскую эскадру": {
+   "t": "Rosyjska eskadra",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сайт правительства Камчатского края": {
+   "t": "Strona rządu Kraju Kamczaty",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Склон, поросший деревьями; на переднем плане старая пушка на постаменте, вокруг - цепи на столбиках.": {
+   "t": "Wzgórze pokryte drzewami; na pierwszym planie stara armatka, wokół — łańcuchy na kolumnach.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сколько вражеских десантников сбросили с Никольской сопки защитники Петропавловска?": {
+   "t": "Jak wielu wrogich desantników zrzucili obrońcy Petropawłowa z Nikoleńskiej Górki?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сколько вражеских десантников сбросили с Никольской сопки отряды, где было всего 290 наших солдат?": {
+   "t": "Ilu wrogich desantów zrzuciło oddział z Wzgórza Mikołaja, gdzie było tylko 290 naszych żołnierzy?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Сколько часов батарея князя Дмитрия Максутова держала огонь 80 орудий трех фрегатов?": {
+   "t": "Ile godzin bateria księcia Dmitrija Maksutova wytrzymała ogień 80 armat trzech fregat?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Старая фотография на картоне: молодой офицер с усами сидит в мундире с эполетами, в руке сабля; внизу на паспарту название фотоателье.": {
+   "t": "Stare zdjęcie na kartonie: młody oficer z wąsem siedzi w mundirze z epletami, miecz w ręku; na dole na pasparcie nazwa fotoatelier.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Стрелов. Тихоокеанский флот: ветераны. Фрегат \"Аврора\"": {
+   "t": "Strzały. /Flota Pacyficzna: weterani. Fregata \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Так доносил о бое 24 августа 1854 года военный губернатор Камчатки Василий Завойко.": {
+   "t": "Tak donosił o bitwie 24 sierpnia 1854 roku wojskowy gubernator Kamczatki, Waszylij Zawojko.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Так описал конец штыкового боя на Никольской сопке Василий Завойко.": {
+   "t": "Tak opisał zakończenie sztykowej walki na Wzgórzu Nikolskim Waszyl Zawojko.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Так сказано в приказе камчатского военного губернатора": {
+   "t": "Tak jest napisane w rozkazie gubernatora wojskowego Kamczatu",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Тихоокеанский флот.": {
+   "t": "Pacyficzna Flota.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Три часа": {
+   "t": "Trzy godziny",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Тульская область": {
+   "t": "Obwód Tulski",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "У убитого английского капитана в кармане - план десанта на афише оперы \"Эрнани\"": {
+   "t": "W kieszeni zamordowanego brytyjskiego kapitana jest plan desantu z opery Ernani",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "У убитого английского капитана в кармане - план десанта на афише оперы \"Эрнани\".": {
+   "t": "W kieszeni zamordowanego brytyjskiego kapitana jest plan ataku z opery Ernani.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фотография \"Батарея А. Максутова, отличившаяся при обороне Петропавловска-Камчатского в 1854-1855 гг.\"": {
+   "t": "Fotografia \"Baterii A. Maksutova, wyróżniającej się przy obronie Petropawłowska-Kamczatskiego w latach 1854-1855\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фотопортрет К. И. Мровинского, ателье \"Бычков и Жданов\"": {
+   "t": "Fotoportret K. I. Mrowinskiego, atelier \"Byczków i Żdanów\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" после боя": {
+   "t": "Fregata \"Aurora\" po bitwie",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" после нападения англо-французской эскадры на Петропавловск в 1854 году: цифрами отмечены пробоины.": {
+   "t": "Fregat \"Aurora\" po ataku angielsko-francuskiej eskadry na Petropawłowskę w 1854 roku: liczbami oznaczone dziury.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" после нападения англо-французской эскадры на Петропавловск в 1854 году: цифрами отмечены пробоины. Литография Р. Гундризера, чертил лейтенант Федоровский. Хранится в Музее Суворова.": {
+   "t": "Fregat \"Aurora\" po ataku angielsko-francuskiej eskadry na Petropawłowskę w 1854 roku: liczbami oznaczone dziury. Litografia R. Gundrizera, rysunek wykonany przez porucznika Fedorovskiego. Przechowywany w Muzeum Suworova.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\" успел прийти в порт - он ускользнул от английских и французских кораблей в тумане перуанского порта Кальяо.": {
+   "t": "Fregata \"Aurora\" zdołała przedostać się do portu, uciekając przed angielskimi i francuskimi okrętami w mgle peruwiańskiego portu Callao.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\"\"": {
+   "t": "Fregata \"Aurora\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\"\", 1970-1980-е годы.": {
+   "t": "Fregata \"Aurora\", lata 1970-1980.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\"\", 1974": {
+   "t": "Fregata \"Aurora\", 1974",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Фрегат \"Аврора\"\", 1974 год.": {
+   "t": "Fregata \"Aurora\", rok 1974.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хабаровский краевой музей имени Н. И. Гродекова, Хабаровск": {
+   "t": "Muzeum Krajowe im. N. I. Grodekowa, Chbabrowska",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хранится в Камчатском краевом объединенном музее.": {
+   "t": "Przechowywany jest w Zjednoczonym Muzeum Kraju Kamczaty.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хранится в Музее Суворова.": {
+   "t": "Przechowywany w Muzeum Suworova.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Хранится в музее-заповеднике Л. Н. Толстого.": {
+   "t": "Przechowywany jest w muzeum-zabezpieczeniu L. N. Tolstoya.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "ЦВММ, Госкаталог": {
+   "t": "CWMM, Państwowy Katalog",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Центральный военно-морской музей имени императора Петра Великого, Санкт-Петербург": {
+   "t": "Centralne Muzeum Marynarki Wojennej im. cesarza Piotra Wielkiego, Sankt-Peterburg",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Центральный военно-морской музей.": {
+   "t": "Centralne Muzeum Marynarki Wojennej.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Центральный военно-морской музей. Выставка \"Петропавловская оборона\"": {
+   "t": "Centralne Muzeum Marynarki Wojennej. Wystawa \"Petropawłowska obrona\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год 12 вражеских кораблей с 420 пушками пришли мстить - и нашли пустой город": {
+   "t": "Rok później 12 wrogich okrętów z 420 armatami przybyło na zemstę — i znalazło opuszczone miasto",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год 12 вражеских кораблей с 420 пушками пришли мстить - и нашли пустой город.": {
+   "t": "Rok później, 12 wrogich okrętów z 420 działami przybyło na zemstę i odnalazło opuszczone miasto.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год двенадцать вражеских кораблей пришли мстить, но нашли пустой город: гарнизон Василия Завойко ушел морем в Де-Кастри.": {
+   "t": "Rok później dwanaście wrogich okrętów przyszło zemścić się, ale znaleźli pusty miasto: garnizon Wasilija Zawojki odszedł morzem do De-Kastry.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год двенадцать вражеских кораблей с четырьмястами двадцатью пушками пришли мстить - и нашли пустой город.": {
+   "t": "Rok później, dwanaście wrogich okrętów z czterema stu dwudziestoma armatami przybyło na zemstę i odnalazło opuszczone miasto.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Через год двенадцать вражеских кораблей с четырьмястами двадцатью пушками пришли мстить - и нашли пустой город. \"Таймс\" про уход Завойко: \"Два черных пятна - их не смыть водами океанов\". Крошечный гарнизон отразил эскадру - десант сбросили с сопки.": {
+   "t": "Rok później, dwanaście wrogich okrętów z czterema stu dwudziestoma armatami przybyło na zemstę i odnalazło opuszczone miasto. \"The Times\" o odejściu Zawojka: \"Dwie czarne plamy, których nie zmyje ocean\". Mały garnizon odparł eskadrę — desant został zrzucony z kopca.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Чертеж \"Фрегат Аврора после нападения англо-французской эскадры на Петропавловск в 1854 г.\"": {
+   "t": "Rysunek \"Fregata Aurora po ataku angielsko-francuskiej eskadry na Petropavlovsk w 1854 r\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Чертеж \"Фрегат Аврора после нападения англо-французской эскадры на Петропавловск в 1854 г.\", вторая половина XIX века": {
+   "t": "Rysunek \"Fregata Aurora po ataku angielsko-francuskiej eskadry na Petropawłowsk w 1854 roku\", druga połowa XIX wieku",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Чертеж парусного фрегата сбоку: три мачты без парусов, на корпусе и рангоуте цифрами отмечены места попаданий, внизу столбцы пояснений.": {
+   "t": "Rysunek żaglowej fregaty z boku: trzy maszty bez żagielów, na korpusie i rankoucie cyfrymi oznaczone miejsca uderzeń, u dołu kolumny wyjaśnień.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Что нашли 12 вражеских кораблей, которые через год пришли мстить?": {
+   "t": "Co znaleźli 12 wrogich okrętów, które przybyły po roku z zemstą?",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Это было в 1855 году: Семен Удалов, матрос 47-го флотского экипажа, не пошел к пушке по зову командира-француза.": {
+   "t": "To było w 1855 roku: Semjon Udalov, marynarz 47 floty, nie poszedł do armaty na wezwanie francuskiego dowódcy.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "Японский сегун": {
+   "t": "Japoński szogun",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "ателье \"Бычков и Жданов\"": {
+   "t": "Atelier \"Byków i Żdanów\"",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "вражеских орудий против батареи": {
+   "t": "broni przeciwnika przeciwko baterii",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "вторая половина XIX века": {
+   "t": "druga połowa XIX wieku",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "выдерживала в продолжении 8 часов огонь 80 орудий трех фрегатов и бомбических орудий парохода\"": {
+   "t": "Wytrzymała przez 8 godzin ogień 80 armat trzech fregat i bombardowania statku",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "десантников сбросили с сопки": {
+   "t": "/ Desantnicy zostali zrzuceni z góry",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 1, 5, 11, 14": {
+   "t": "do faktów 1, 5, 11, 14",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 1, 9, 10": {
+   "t": "do faktów 1, 9, 10",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 10, 13": {
+   "t": "do faktów 10, 13",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 2, 6, 8": {
+   "t": "do faktów 2, 6, 8",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "к фактам 7, 15": {
+   "t": "do faktów 7, 15",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "лейтенант Федоровский (чертеж), Р. Гундризер (литография)": {
+   "t": "porucznik Fedorowski (rysunek), R. Gundrizer (litografia)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "наших солдат в отрядах": {
+   "t": "Nasi żołnierze są w oddziałach",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "неизвестный художник (копия с картины А. П. Боголюбова)": {
+   "t": "nieznany artysta (kopia z obrazu A. P. Bogolubova)",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "от 5 марта 1855 года.": {
+   "t": "5 marca 1855 roku.",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "сбросили с Никольской сопки защитники Петропавловска": {
+   "t": "Z Nikolskiej Sopicy zrzucili obrońców Petropawłowa",
+   "iz": "ne-sdayutsya-02-20"
+  },
+  "часов держала огонь батарея": {
+   "t": "Od kilku godzin ogień pali się z baterii",
+   "iz": "ne-sdayutsya-02-20"
+  }
+ }
+}
