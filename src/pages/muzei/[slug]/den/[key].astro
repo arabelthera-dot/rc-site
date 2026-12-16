@@ -54,10 +54,9 @@ export async function getStaticPaths() {
   return [...full, ...empty];
 }
 const { d, m, prev, next, keys, own, empty = false, shablon } = Astro.props;
-// Общий шаблон дня по музею (r602): карточка с `adres: den` рисуется им.
-// Свой layout — только у изобретений и «Не сдаются» (Р1042); любой другой музей с карточкой дня — общий шаблон (Р1179).
-const SHABLONY_DNYA = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya };
-const ShablonDnya = shablon && (SHABLONY_DNYA[shablon.muzei] ?? DenObshchiy);
+// Собственный layout задан в каталоге музея; без layout_dnya любой музей рисуется общим шаблоном (Р1179).
+const LAYOUTY_DNYA = { DenIzobreteniya, DenNeSdayutsya };
+const ShablonDnya = shablon && (LAYOUTY_DNYA[m.layout_dnya] ?? DenObshchiy);
 // Р798 п.4: ссылки на соседние дни у шаблонного дня — машиной из карточек соседей (src/lib/sosedi-dnya.mjs).
 const shablonNav = navDnya(shablon, prev, next, import.meta.env.BASE_URL);
 const base = import.meta.env.BASE_URL;
