@@ -105,7 +105,8 @@ jobs:
             # Явный список после слияния берёт свежий dist main: архив старой ветки не содержит следующих коммитов main
             # и не пройдёт проверку свежести ниже. Без списка сохраняется прежний ручной перезапуск заявки.
             if [ -n "$STRANICY_RUCHNYE" ]; then
-              ZAPROS="repos/$REPO/actions/workflows/proverka.yml/runs?branch=main&event=push"
+              # proverka.yml не имеет события push: свежий dist main даёт её ручной пуск.
+              ZAPROS="repos/$REPO/actions/workflows/proverka.yml/runs?branch=main&event=workflow_dispatch"
             else
               SHA=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
               ZAPROS="repos/$REPO/actions/workflows/proverka.yml/runs?head_sha=$SHA&event=pull_request"
@@ -115,7 +116,7 @@ jobs:
             for R in $(gh api "$ZAPROS" --jq '.workflow_runs[].id'); do
               [ "$(gh api "repos/$REPO/actions/runs/$R/artifacts" --jq '[.artifacts[]|select(.name=="dist" and (.expired|not))]|length')" = 1 ] && { RUN_ID=$R; break; }
             done
-            [ -n "$RUN_ID" ] || { echo "::error::нет proverka с dist для ручного превью — подождать сборку"; exit 1; }
+            [ -n "$RUN_ID" ] || { echo "::error::нет proverka с dist для ручного превью — запустить: gh workflow run proverka.yml --ref main"; exit 1; }
             SHA=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .head_sha)
           else
             PR=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '[.[]|select(.state=="open")][0].number // empty')
