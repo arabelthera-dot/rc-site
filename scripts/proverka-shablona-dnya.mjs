@@ -1,37 +1,45 @@
-// Шаблон дня — одна общая версия (Р1035, мера 4 разбора заплаток 05.12). Каждый день музея искусства с карточкой
-// adres: den (src/content/dni-shablon/iskusstvo/ММ-ДД.yaml) в dist нарисован общим шаблоном: <meta name="rc-shablon">
-// с версией из src/lib/shablon-dnya.mjs; на русской странице подписи шаблона — строки src/data/stroki/ru.json, а не копия
-// из карточки дня («Расставь»/«Расставьте» между ветками); число в заголовке фактов — сколько фактов на странице
-// («Пятнадцать фактов» при десяти); «Найдите деталь · N» и «Найдите сами (N)» — одно число. Плюс заморозка шаблона
-// до эталонных дней (src/data/shablon-dnya-zamorozka.json). Находка — ::error и код выхода 1.
+// Общий шаблон дня — одна версия (Р1035, Р1179). Для каждого музея без layout_dnya в каталоге проверяются все выпущенные
+// карточки adres: den: <meta name="rc-shablon"> содержит <музей>@<версия>, русские подписи совпадают с карточкой или общими
+// строками, числа в заголовках фактов и в игре «Найдите деталь» верны. Собственные layout не проверяются этим сценарием.
+// Общие файлы шаблона по-прежнему защищены записью заморозки iskusstvo; новому музею своя запись не нужна.
 // Запуск: node scripts/proverka-shablona-dnya.mjs --proba && node scripts/proverka-shablona-dnya.mjs --dist dist
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { PODPISI_SHABLONA, versiyaShablona, zamorozka } from '../src/lib/shablon-dnya.mjs';
+import yaml from 'js-yaml';
+import { PODPISI_OBSHCHIE, PODPISI_SHABLONA, versiyaShablona, zamorozka } from '../src/lib/shablon-dnya.mjs';
 import { vyshel } from '../src/lib/vyhod.mjs';
 
-const MUZEI = 'iskusstvo';
 const args = process.argv.slice(2);
 const DIST = args.includes('--dist') ? args[args.indexOf('--dist') + 1] : 'dist';
+const KARTOCHKI = 'src/content/dni-shablon';
 // раздел страницы → поле карточки (подпись шаблона)
 const RAZDELY = { zoom: 'zum.kicker', poryadok: 'poryadok.kicker', kompoziciya: 'kompoziciya.kicker', quiz: 'quiz.kicker', result: 'result.kicker', calendar: 'kalendar.kicker' };
 const tekst = (h) => h.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+const pole = (d, put) => put.split('.').reduce((o, k) => o?.[k], d);
 const razdel = (html, id) => {
   const i = html.search(new RegExp(`<section\\b[^>]*\\bid="${id}"`));
   return i < 0 ? null : html.slice(i, html.indexOf('</section>', i) + 1 || undefined);
 };
 
-// Находки одной страницы дня: versiya — версия шаблона сборки, stroki — строки языка (null — подписи не сверяются).
-export function nahodkiDnya(html, versiya, stroki) {
+// Единственный перечень особых layout — компоненты страниц; их музей задаёт каталог, а не этот сценарий.
+export function muzeiObshchegoShablona(katalog, koren = process.cwd()) {
+  return katalog.filter((m) => !m.layout_dnya && fs.existsSync(path.join(koren, KARTOCHKI, m.slug))).map((m) => m.slug);
+}
+
+// Находки одной страницы дня. У музея без своих подписей русская подпись сначала берётся из карточки, как в podpisShablona().
+export function nahodkiDnya(html, versiya, stroki, muzei, kartochka = {}) {
   const out = [];
   const meta = /<meta\b[^>]*\bname="rc-shablon"[^>]*\bcontent="([^"]*)"/.exec(html)?.[1];
-  if (meta !== `${MUZEI}@${versiya}`) out.push(`нарисован не общим шаблоном: rc-shablon=${meta ?? '(нет)'} ≠ ${MUZEI}@${versiya}`);
+  if (meta !== `${muzei}@${versiya}`) out.push(`нарисован не общим шаблоном: rc-shablon=${meta ?? '(нет)'} ≠ ${muzei}@${versiya}`);
   if (stroki) for (const [id, put] of Object.entries(RAZDELY)) {
     const r = razdel(html, id);
     if (!r) continue;
     const k = /<div class="kicker">([\s\S]*?)<\/div>/.exec(r)?.[1];
-    const nado = stroki[PODPISI_SHABLONA[MUZEI][put]];
-    if (k === undefined || tekst(k) !== nado) out.push(`#${id}: подпись «${k === undefined ? '(нет)' : tekst(k)}» ≠ общей «${nado}»`);
+    const svoi = PODPISI_SHABLONA[muzei];
+    const klyuch = (svoi ?? PODPISI_OBSHCHIE)[put];
+    const nado = svoi ? stroki[klyuch] : pole(kartochka, put) ?? stroki[klyuch];
+    if (nado !== undefined && (k === undefined || tekst(k) !== nado)) out.push(`#${id}: подпись «${k === undefined ? '(нет)' : tekst(k)}» ≠ общей «${nado}»`);
   }
   const vsego = (html.match(/<li id="fakt-\d+"/g) ?? []).length;
   const chasti = html.split('<h2 class="fakty-zag">').slice(1);
@@ -49,46 +57,72 @@ export function nahodkiDnya(html, versiya, stroki) {
   return out;
 }
 
-const KARTOCHKI = 'src/content/dni-shablon/' + MUZEI;
-const dniShablona = () => fs.readdirSync(KARTOCHKI).filter((f) => /^\d\d-\d\d\.yaml$/.test(f) && /^adres:\s*den\s*$/m.test(fs.readFileSync(path.join(KARTOCHKI, f), 'utf8'))).map((f) => f.slice(0, 5))
-  // День, который сборка не выпускает (skryt_do_da до «да» Сергея, будущая дата при RC_PO_DATE), рисуется «День готовится» —
-  // судим только выпущенные, по той же vyshel(), что и сайт (src/lib/vyhod.mjs).
-  .filter((key) => vyshel({ muzei: MUZEI, key }));
+const dniShablona = (muzei) => fs.readdirSync(path.join(KARTOCHKI, muzei))
+  .filter((f) => /^\d\d-\d\d\.yaml$/.test(f))
+  .map((f) => ({ key: f.slice(0, 5), kartochka: yaml.load(fs.readFileSync(path.join(KARTOCHKI, muzei, f), 'utf8')) }))
+  .filter((d) => d.kartochka.adres === 'den')
+  // День, который сборка не выпускает (skryt_do_da до «да» Сергея, будущая дата при RC_PO_DATE), рисуется «День готовится».
+  .filter((d) => vyshel({ muzei, key: d.key }));
 
 if (args.includes('--proba')) {
   const v = 'abc123', st = { iskPoryadokKicker: 'Расставьте по порядку', iskQuizKicker: 'Проверьте себя' };
-  const str = (o = {}) => `<meta name="rc-shablon" content="${o.meta ?? 'iskusstvo@' + v}">`
+  const str = (o = {}) => `<meta name="rc-shablon" content="${o.meta ?? (o.muzei ?? 'iskusstvo') + '@' + v}">`
     + `<section class="block" id="poryadok"><div class="wrap"><div class="kicker">${o.por ?? 'Расставьте по порядку'}</div></div></section>`
     + `<section id="f"><h2 class="fakty-zag">${o.zag ?? '3 фактов'}</h2><ol class="udary"><li id="fakt-1"></li><li id="fakt-2"></li></ol></section>`
     + `<section id="f2"><h2 class="fakty-zag">Ещё ${o.esh ?? 1} фактов</h2><ol class="udary"><li id="fakt-3"></li></ol></section>`
     + `<p><button class="btn gold" id="gstart" type="button">Найдите деталь · ${o.n ?? 4} за 60 секунд</button></p><p id="gceli">Золотые точки — подсказки (3). Найдите сами (4): а, б</p>`;
-  const horoshie = [str(), str({ zag: 'Картина и художник' })];
-  const plohie = [str({ meta: 'iskusstvo@old' }), str({ por: 'Расставь по порядку' }), str({ zag: '15 фактов' }), str({ esh: 2 }), str({ n: 3 }), str().replace(/<meta[^>]*>/, '')];
-  const ne = [...horoshie.filter((h) => nahodkiDnya(h, v, st).length), ...plohie.filter((h) => !nahodkiDnya(h, v, st).length)];
+  const horoshie = [
+    { html: str(), muzei: 'iskusstvo' }, { html: str({ zag: 'Картина и художник' }), muzei: 'iskusstvo' },
+    { html: str({ muzei: 'probnyy' }), muzei: 'probnyy' },
+    { html: str({ muzei: 'probnyy', por: 'Порядок событий' }), muzei: 'probnyy', kartochka: { poryadok: { kicker: 'Порядок событий' } } },
+  ];
+  const plohie = [
+    { html: str({ meta: 'iskusstvo@old' }), muzei: 'iskusstvo' }, { html: str({ por: 'Расставь по порядку' }), muzei: 'iskusstvo' },
+    { html: str({ zag: '15 фактов' }), muzei: 'iskusstvo' }, { html: str({ esh: 2 }), muzei: 'iskusstvo' },
+    { html: str({ n: 3 }), muzei: 'iskusstvo' }, { html: str().replace(/<meta[^>]*>/, ''), muzei: 'iskusstvo' },
+    { html: str({ muzei: 'probnyy', meta: 'iskusstvo@' + v }), muzei: 'probnyy' },
+    { html: str({ muzei: 'probnyy', por: 'Чужая подпись' }), muzei: 'probnyy' },
+  ];
+  const n = (d) => nahodkiDnya(d.html, v, st, d.muzei, d.kartochka);
+  const ne = [...horoshie.filter((d) => n(d).length), ...plohie.filter((d) => !n(d).length)];
   const z = { versiya: v, etalony_nuzhno: 3, etalony: [] };
   const et = (k, w = { 390: 'a.png', 1280: 'b.png' }) => ({ key: k, versiya: v, ...w });
-  if (zamorozka(MUZEI, z, v) || !zamorozka(MUZEI, z, 'novaya') || zamorozka(MUZEI, { ...z, etalony: [et('01-01'), et('01-02'), et('01-03')] }, 'novaya')
-    || !zamorozka(MUZEI, { ...z, etalony: [et('01-01'), et('01-02'), et('01-03', { 390: 'a.png' })] }, 'novaya')) ne.push('заморозка');
+  if (zamorozka('iskusstvo', z, v) || !zamorozka('iskusstvo', z, 'novaya') || zamorozka('iskusstvo', { ...z, etalony: [et('01-01'), et('01-02'), et('01-03')] }, 'novaya')
+    || !zamorozka('iskusstvo', { ...z, etalony: [et('01-01'), et('01-02'), et('01-03', { 390: 'a.png' })] }, 'novaya')) ne.push('заморозка');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rc-shablon-proba-'));
+  try {
+    for (const m of ['probnyy', 'osobennyy']) fs.mkdirSync(path.join(dir, KARTOCHKI, m), { recursive: true });
+    const spisok = muzeiObshchegoShablona([{ slug: 'probnyy' }, { slug: 'osobennyy', layout_dnya: 'DenOsobennyy' }, { slug: 'net-kartochek' }], dir);
+    if (spisok.join(',') !== 'probnyy') ne.push(`обход каталога: ${spisok.join(',')}`);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   if (ne.length) { console.error('proverka-shablona-dnya --proba: проверка ошиблась на', ne); process.exit(1); }
-  console.log(`proverka-shablona-dnya --proba: ${plohie.length + 2} заведомо плохих пойманы, ${horoshie.length + 2} хороших пропущены`);
+  console.log(`proverka-shablona-dnya --proba: ${plohie.length + 2} заведомо плохих пойманы, ${horoshie.length + 2} хороших пропущены; обход каталога проверен`);
   process.exit(0);
 }
 
-const versiya = versiyaShablona(MUZEI);
-const nahodki = [];
-const zam = zamorozka(MUZEI, JSON.parse(fs.readFileSync('src/data/shablon-dnya-zamorozka.json', 'utf8'))[MUZEI], versiya);
-if (zam) nahodki.push(zam);
+const katalog = JSON.parse(fs.readFileSync('src/data/museums.json', 'utf8')).museums;
+const zamorozki = JSON.parse(fs.readFileSync('src/data/shablon-dnya-zamorozka.json', 'utf8'));
 const stroki = JSON.parse(fs.readFileSync('src/data/stroki/ru.json', 'utf8'));
 const ruStroki = stroki.ru ?? stroki;
-// русская страница — dist/muzei/…, переводные — dist/<язык>/muzei/…; подписи сверяются только у русской
-const korni = ['', ...fs.readdirSync(DIST, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(path.join(DIST, e.name, 'muzei', MUZEI, 'den'))).map((e) => e.name)];
+const nahodki = [];
 let stranic = 0;
-for (const key of dniShablona()) for (const k of korni) {
-  const f = path.join(DIST, k, 'muzei', MUZEI, 'den', key, 'index.html');
-  if (!fs.existsSync(f)) { if (!k) nahodki.push(`${MUZEI}/${key}: нет страницы ${f}`); continue; }
-  stranic++;
-  for (const n of nahodkiDnya(fs.readFileSync(f, 'utf8'), versiya, k ? null : ruStroki)) nahodki.push(`${path.relative(DIST, f)}: ${n}`);
+const poMuzeyam = [];
+for (const muzei of muzeiObshchegoShablona(katalog)) {
+  const versiya = versiyaShablona(muzei);
+  // Общий layout имеет один отпечаток и одну исходную запись заморозки; отдельная запись новому slug не нужна.
+  const zam = zamorozka(muzei, zamorozki[muzei] ?? zamorozki.iskusstvo, versiya);
+  if (zam) nahodki.push(zam);
+  // русская страница — dist/muzei/…, переводные — dist/<язык>/muzei/…; подписи сверяются только у русской
+  const korni = ['', ...fs.readdirSync(DIST, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(path.join(DIST, e.name, 'muzei', muzei, 'den'))).map((e) => e.name)];
+  let uMuzeya = 0;
+  for (const { key, kartochka } of dniShablona(muzei)) for (const k of korni) {
+    const f = path.join(DIST, k, 'muzei', muzei, 'den', key, 'index.html');
+    if (!fs.existsSync(f)) { if (!k) nahodki.push(`${muzei}/${key}: нет страницы ${f}`); continue; }
+    stranic++; uMuzeya++;
+    for (const n of nahodkiDnya(fs.readFileSync(f, 'utf8'), versiya, k ? null : ruStroki, muzei, kartochka)) nahodki.push(`${path.relative(DIST, f)}: ${n}`);
+  }
+  poMuzeyam.push(`${muzei}: ${uMuzeya}`);
 }
 for (const n of nahodki) console.log(`::error::${n}`);
-console.log(`proverka-shablona-dnya: ${stranic} страниц дней ${MUZEI}, версия шаблона ${versiya}, находок ${nahodki.length}`);
+console.log(`proverka-shablona-dnya: ${stranic} страниц дней (${poMuzeyam.join(', ')}), находок ${nahodki.length}`);
 if (nahodki.length) process.exit(1);

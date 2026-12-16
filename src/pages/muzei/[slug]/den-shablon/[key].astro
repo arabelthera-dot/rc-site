@@ -15,7 +15,7 @@ export async function getStaticPaths() {
   });
 }
 const { d, museum } = Astro.props;
-// Свой layout — у изобретений и «Не сдаются» (Р1042), остальные музеи — общий шаблон (Р1179).
-const Layout = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya }[d.muzei] ?? DenObshchiy;
+// Собственный layout задан в каталоге музея; без layout_dnya любой музей рисуется общим шаблоном (Р1179).
+const Layout = { DenIzobreteniya, DenNeSdayutsya }[museum.layout_dnya] ?? DenObshchiy;
 ---
 <Layout d={d} museum={museum} />
