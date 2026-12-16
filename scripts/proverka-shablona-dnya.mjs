@@ -9,6 +9,7 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 import { PODPISI_OBSHCHIE, PODPISI_SHABLONA, versiyaShablona, zamorozka } from '../src/lib/shablon-dnya.mjs';
 import { vyshel } from '../src/lib/vyhod.mjs';
+import { obrazecOn } from '../src/lib/obrazec-r1191.mjs';
 
 const args = process.argv.slice(2);
 const DIST = args.includes('--dist') ? args[args.indexOf('--dist') + 1] : 'dist';
@@ -57,6 +58,15 @@ export function nahodkiDnya(html, versiya, stroki, muzei, kartochka = {}) {
   return out;
 }
 
+// Включённый образец Р1191 не должен молча заменяться обычной или старой страницей. Пустые необязательные поля не требуем.
+export function nahodkiObrazca(html, d) {
+  const out = [];
+  if (!/<html\b[^>]*\bdata-obrazec="r1191"/.test(html)) out.push('нет data-obrazec="r1191"');
+  const bloki = [['sohranit', true], ['svyaz-segodnya', d.svyaz_segodnya], ['dokument-epohi', d.dokument_epohi]];
+  for (const [id, nuzhen] of bloki) if (nuzhen && !new RegExp(`<section\\b[^>]*\\bid="${id}"`).test(html)) out.push(`нет блока #${id}`);
+  return out;
+}
+
 const dniShablona = (muzei) => fs.readdirSync(path.join(KARTOCHKI, muzei))
   .filter((f) => /^\d\d-\d\d\.yaml$/.test(f))
   .map((f) => ({ key: f.slice(0, 5), kartochka: yaml.load(fs.readFileSync(path.join(KARTOCHKI, muzei, f), 'utf8')) }))
@@ -95,8 +105,17 @@ if (args.includes('--proba')) {
     const spisok = muzeiObshchegoShablona([{ slug: 'probnyy' }, { slug: 'osobennyy', layout_dnya: 'DenOsobennyy' }, { slug: 'net-kartochek' }], dir);
     if (spisok.join(',') !== 'probnyy') ne.push(`обход каталога: ${spisok.join(',')}`);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  const obr = '<html data-obrazec="r1191"><section id="sohranit"></section><section id="svyaz-segodnya"></section><section id="dokument-epohi"></section></html>';
+  const denObrazca = { svyaz_segodnya: 'связь', dokument_epohi: 'документ' };
+  if (nahodkiObrazca(obr, denObrazca).length || nahodkiObrazca(obr, {}).length) ne.push('исправный образец не пропущен');
+  for (const [chto, html] of [['признак', '<html><section id="sohranit"></section><section id="svyaz-segodnya"></section><section id="dokument-epohi"></section></html>'],
+    ['альбом', '<html data-obrazec="r1191"><section id="svyaz-segodnya"></section><section id="dokument-epohi"></section></html>'],
+    ['связь', '<html data-obrazec="r1191"><section id="sohranit"></section><section id="dokument-epohi"></section></html>'],
+    ['документ', '<html data-obrazec="r1191"><section id="sohranit"></section><section id="svyaz-segodnya"></section></html>']]) {
+    if (!nahodkiObrazca(html, denObrazca).length) ne.push(`образец без ${chto} пропущен`);
+  }
   if (ne.length) { console.error('proverka-shablona-dnya --proba: проверка ошиблась на', ne); process.exit(1); }
-  console.log(`proverka-shablona-dnya --proba: ${plohie.length + 2} заведомо плохих пойманы, ${horoshie.length + 2} хороших пропущены; обход каталога проверен`);
+  console.log(`proverka-shablona-dnya --proba: ${plohie.length + 6} заведомо плохих пойманы, ${horoshie.length + 3} хороших пропущены; обход каталога и образец проверены`);
   process.exit(0);
 }
 
@@ -119,7 +138,11 @@ for (const muzei of muzeiObshchegoShablona(katalog)) {
     const f = path.join(DIST, k, 'muzei', muzei, 'den', key, 'index.html');
     if (!fs.existsSync(f)) { if (!k) nahodki.push(`${muzei}/${key}: нет страницы ${f}`); continue; }
     stranic++; uMuzeya++;
-    for (const n of nahodkiDnya(fs.readFileSync(f, 'utf8'), versiya, k ? null : ruStroki, muzei, kartochka)) nahodki.push(`${path.relative(DIST, f)}: ${n}`);
+    const html = fs.readFileSync(f, 'utf8');
+    for (const n of nahodkiDnya(html, versiya, k ? null : ruStroki, muzei, kartochka)) nahodki.push(`${path.relative(DIST, f)}: ${n}`);
+    if (!k && obrazecOn({ ...kartochka, muzei, key }, true)) {
+      for (const n of nahodkiObrazca(html, kartochka)) nahodki.push(`${path.relative(DIST, f)}: образец Р1191: ${n}`);
+    }
   }
   poMuzeyam.push(`${muzei}: ${uMuzeya}`);
 }
