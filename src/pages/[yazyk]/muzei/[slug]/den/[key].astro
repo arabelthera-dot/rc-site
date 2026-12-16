@@ -16,8 +16,8 @@ import { PAPKA_DNYA, chitat } from '../../../../../lib/perevod-papki.mjs';
 import { gidYazyka } from '../../../../../lib/audiogid-yazyki.mjs';
 import { navDnya, sosediNaYazyke } from '../../../../../lib/sosedi-dnya.mjs';
 
-// Свой layout — только у изобретений и «Не сдаются» (Р1042); остальные музеи — общий шаблон (Р1179).
-const SHABLONY_DNYA = { izobreteniya: DenIzobreteniya, 'ne-sdayutsya': DenNeSdayutsya };
+// Собственный layout задан в каталоге музея; без layout_dnya любой музей рисуется общим шаблоном (Р1179).
+const LAYOUTY_DNYA = { DenIzobreteniya, DenNeSdayutsya };
 
 // Память не растёт с числом языков (Р1127, 07.12.2026): Astro держит props всех адресов до конца сборки, поэтому
 // в props — только ссылка на общую русскую карточку; копия с переводом собирается при выводе своей страницы
@@ -50,6 +50,6 @@ const adres = new URL(putNaYazyke(`muzei/${d.muzei}/den/${d.key}/`, yazyk, impor
 // Гид на языке страницы (r1109) — его mp3 и остановки, если mp3 уже на сайте; иначе русский (src/lib/audiogid-yazyki.mjs).
 const sYazykom = { ...gidYazyka(d, yazyk), yazyk, video: d.video && { ...d.video, yazyk } };
 const den = d.head ? { ...sYazykom, head: { ...d.head, canonical: adres, og: d.head.og ? { ...d.head.og, url: adres } : d.head.og } } : sYazykom;
-const ShablonDnya = (SHABLONY_DNYA[d.muzei] ?? DenObshchiy);
+const ShablonDnya = LAYOUTY_DNYA[m.layout_dnya] ?? DenObshchiy;
 ---
 <ShablonDnya d={den} museum={m} />

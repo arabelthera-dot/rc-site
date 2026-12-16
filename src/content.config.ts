@@ -27,6 +27,7 @@ const museums = defineCollection({
     merged_into: z.string().optional(),
     // Р1179: признаки музея из каталога — страницы читают их с m; без строки здесь Zod их отрезает (pasport в #2614 пропал).
     konveyer: z.boolean().optional(),
+    layout_dnya: z.string().optional(),
     perevod_pervym: z.boolean().optional(),
     pasport: z.boolean().optional(),
     title_istorii: z.boolean().optional(),
