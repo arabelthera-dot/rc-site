@@ -137,6 +137,8 @@ jobs:
           # dni-shablon целиком — все музеи с konveyer (Р1179).
           sparse-checkout: |
             tests/smoke
+            scripts/poryadok-muzeev.mjs
+            src/data/museums.json
             src/content/days
             src/content/dni-shablon
             data/gody
@@ -225,6 +227,9 @@ jobs:
           done
           echo "::error::сервер не забрал сборку за 20 минут — на $SAYT/sborka.txt «${zhivoy:-нет маркера}», ждали «$zhdem» (забор — scripts/server/zabrat-sayt.sh, журнал /var/log/zabrat-sayt.log)"
           exit 1
+      - name: витрины музеев — порядок Р1180–Р1182
+        if: steps.zabor.outputs.novee != '1'
+        run: node scripts/poryadok-muzeev.mjs --proba && node scripts/poryadok-muzeev.mjs
       - name: дни на живом сайте
         if: steps.zabor.outputs.novee != '1'
         working-directory: tests/smoke
