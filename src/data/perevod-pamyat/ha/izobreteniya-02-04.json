@@ -1,0 +1,977 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"В ходе вечерней программы теленовостей американской компании NBC ведущий Т.Брокау сообщил, что \"русские космонавты с помощью гигантского зеркала вновь выходят на лидирующие позиции в деле освоения космоса\"\".": {
+   "t": "\"A cikin shirin talabijin na yammacin kamfanin NBC na Amurka, mai gabatar da T. Brokaw ya ba da rahoton cewa\" 'yan saman jannati na Rasha tare da taimakon babban madubi sun sake kasancewa a matsayi na gaba wajen sarrafa sararin samaniya \".",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Знамя-2\"": {
+   "t": "\"Sanarwa ta biyu\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Знамя-2\" - первое в мире космическое зеркало": {
+   "t": "\"Flag-2\" — madubi na farko a duniya",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Знамя-2\" - русское зеркало в космосе - впервые в мире зажгло ночь над Европой.": {
+   "t": "\"Znaya-2\" — madubi na Rasha a sararin samaniya — ya haskaka dare a Turai a karon farko a duniya.",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Знамя-2\" - русское зеркало в космосе впервые в мире зажгло ночь над Европой": {
+   "t": "\"Znaya-2\" — madubi na Rasha a sararin samaniya ya fara haskaka dare a Turai",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Знамя-2\" раскрыли 4 февраля 1993 года.": {
+   "t": "An gano \"Flag-2\" a ranar 4 ga Fabrairu, 1993.",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Знамя-2\" раскрылось с \"Прогресса М-15\"": {
+   "t": "\"Flag-2\" ya buɗe tare da \"Ci gaban M-15\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Знамя-2\", 1993 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "\"Banner-2\", 1993 — Gidan Tarihi \"Abin da Rasha ta fara ƙirƙirawa a duniya\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"История освоения космоса. 1993 год - эксперимент \"Знамя-2\"\"": {
+   "t": "\"Tarihin binciken sararin samaniya. 1993 — gwajin\" Flag-2 \"\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"История освоения космоса. 1993 год - эксперимент \"Знамя-2\"\", 2017": {
+   "t": "\"Tarihin cinikin sararin samaniya. 1993 — gwajin\" Alamar-2 \"\", 2017",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Коммерсантъ\", \"Российское космическое зеркало разбилось о \"Прогресс\"\", 05.02.1999": {
+   "t": "\"Kommersant\", \"Madubi na sararin samaniya na Rasha ya rushe a kan\" Ci gaba \", 05.02.1999",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Коммерсантъ\", 05.02.1999": {
+   "t": "\"Kommersant\", 5 ga Fabrairu, shekara ta 1999",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Коммерсантъ\", 05.02.1999: \"космонавтам, маневрируя \"грузовиком\", предстояло \"поймать\" солнечные лучи и направить их на Землю\".": {
+   "t": "\"Kommersant\", 05.02.1999: \"masu binciken sararin samaniya, suna motsawa a cikin\" motar mota \", dole ne su kama hasken rana kuma su tura su zuwa Duniya\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Коммерсантъ\", 05.02.1999: \"космонавтам, маневрируя \"грузовиком\", предстояло \"поймать\" солнечные лучи и направить их на Землю\". Опыт \"Знамя-2,5\" должны были провести Геннадий Падалка и Сергей Авдеев.": {
+   "t": "\"Kommersant\", 05.02.1999: \"masu binciken sararin samaniya, suna motsawa a cikin\" motar mota \", dole ne su kama hasken rana kuma su tura su zuwa Duniya\". Gwajin \"Salama-2,5\" ya kamata a gudanar da Gennady Padalka da Sergey Avdeev.",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Космические исследования\", 1994": {
+   "t": "\"Binciken sararin samaniya\", 1994",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Новости космонавтики\"": {
+   "t": "\"Labarin Jirgin Sama\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Новости космонавтики\", 1993": {
+   "t": "\"Labarin Jirgin Sama\", 1993",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Расстыковка КК \"Прогресс М-15\" и эксперимент \"Знамя-2\"\"": {
+   "t": "\"Binciken Cibiyar Bincike ta M-15 da kuma gwajin Flag-2\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Солнечный зайчик\" мчался по Земле со скоростью 8 км в секунду": {
+   "t": "\"Sunny Bunny\" ya yi tafiyar mil biyar a kowace daƙiƙa",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Солнечный зайчик\" мчался по Земле со скоростью 8 км в секунду.": {
+   "t": "Sun Bunny yana gudu a duniya da gudun mil biyar a sakan ɗaya.",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Солнечный зайчик\" мчался по Земле со скоростью восемь километров в секунду.": {
+   "t": "Sun Bunny ya yi tafiyar mil biyar a kowace daƙiƙa.",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Станция \"Мир\": от триумфа до…\"": {
+   "t": "Gidan Rediyon Duniya: Daga Nasara Zuwa..",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"Станция \"Мир\": от триумфа до…\", глава \"Уникальные эксперименты, проведенные на ОК \"Мир\"\"": {
+   "t": "\"Tashar\" Duniya: daga nasara zuwa \"..., babi na \"Na musamman gwaje-gwajen da aka gudanar a kan OK \"Duniya\"\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"вес солнечного паруса без напыления рекламы составил всего 4,2 кг\".": {
+   "t": "\"Irin wannan jirgin ruwa mai amfani da hasken rana ba tare da tallar tallace-tallace ba ya kai kilo 4 da rabi\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"вес солнечного паруса без напыления рекламы составил всего 4,2 кг\". Мельников и соавторы, 2022: \"Центробежная конструкция из пленки майлар была диаметром 20 м и весила 4 кг\".": {
+   "t": "\"Irin wannan jirgin ruwa mai amfani da hasken rana ba tare da tallar tallace-tallace ba ya kai kilo 4 da rabi\". Melnikov da masu haɗin gwiwa, 2022: \"Tsarin tsakiya daga fim ɗin mailar yana da diamita 20 m kuma nauyinsa 4 kg\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"густая облачность, закрывшая небо, свела к минимуму ожидаемый эффект\".": {
+   "t": "\"girgije mai yawa da ya rufe sararin sama ya rage tasirin da ake tsammani\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "\"густая облачность, закрывшая небо, свела к минимуму ожидаемый эффект\". Свет из космоса все равно заметили: газета \"Индепендент\" привела свидетельства немецких метеорологов и наблюдателей в Тулузе.": {
+   "t": "\"girgije mai yawa da ya rufe sararin sama ya rage tasirin da ake tsammani\". Duk da haka, an lura da hasken daga sararin samaniya: jaridar \"Independent\" ta kawo shaidar masana kimiyyar yanayi na Jamus da masu sa ido a Toulouse.",
+   "iz": "izobreteniya-02-04"
+  },
+  "); кадр обрезан по краю пленки.": {
+   "t": "); an yanke hoton a gefen fim ɗin.",
+   "iz": "izobreteniya-02-04"
+  },
+  ". С. 186-193.": {
+   "t": "Ka tuna da wannan. Shafi na 186 zuwa 193.",
+   "iz": "izobreteniya-02-04"
+  },
+  "20 м": {
+   "t": "20 m zuwa sama",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 кг": {
+   "t": "4 kilogiram",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 килограмма": {
+   "t": "4 kilogiram",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 февраля 1993": {
+   "t": "4 ga Fabrairu, shekara ta 1993",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 февраля 1993 · орбита, станция \"Мир\"": {
+   "t": "4 ga watan Fabrairun 1993 · orbit, tashar \"Duniya\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 февраля 1999": {
+   "t": "4 ga Fabrairu, shekara ta 1999",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 февраля 1999 года: второе зеркало, \"Знамя-2,5\", зацепилось за антенну": {
+   "t": "4 ga Fabrairu, 1999: madubi na biyu, \"Banner-2,5\", ya rataye a kan eriya",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 февраля · \"Знамя-2\"": {
+   "t": "4 ga Fabrairu · \"Sanarwa-2\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 февраля.": {
+   "t": "Ranar 4 ga Fabrairu.",
+   "iz": "izobreteniya-02-04"
+  },
+  "4 февраля. \"Знамя-2\" - русское зеркало в космосе впервые в мире зажгло ночь над Европой": {
+   "t": "Ranar 4 ga Fabrairu. \"Znaya-2\" — madubi na Rasha a sararin samaniya ya fara haskaka dare a Turai",
+   "iz": "izobreteniya-02-04"
+  },
+  "40 килограммов": {
+   "t": "Nau'in kilo 40",
+   "iz": "izobreteniya-02-04"
+  },
+  "400 килограммов": {
+   "t": "400 kilogiram",
+   "iz": "izobreteniya-02-04"
+  },
+  "5 км": {
+   "t": "5 kilomita daga nan",
+   "iz": "izobreteniya-02-04"
+  },
+  "5 метров": {
+   "t": "Mita biyar",
+   "iz": "izobreteniya-02-04"
+  },
+  "500 км": {
+   "t": "500 kilomita",
+   "iz": "izobreteniya-02-04"
+  },
+  "NASA в обзоре солнечных парусов 2014 года первым называет русский опыт: в 1993 году \"Знамя-2\" раскрылось в космосе.": {
+   "t": "NASA a cikin nazarin hasken rana na shekara ta 2014 ya fara kiran kwarewar Rasha: a 1993 \"Banner-2\" ya buɗe a sararin samaniya.",
+   "iz": "izobreteniya-02-04"
+  },
+  "NASA в обзоре солнечных парусов 2014 года первым называет русский опыт: в 1993 году \"Знамя-2\" раскрылось в космосе. Роскосмос: \"1993 год - эксперимент \"Знамя-2\"\".": {
+   "t": "NASA a cikin nazarin hasken rana na shekara ta 2014 ya fara kiran kwarewar Rasha: a 1993 \"Banner-2\" ya buɗe a sararin samaniya. Roscosmos: \"Shekara ta 1993 — gwajin\" Alamar-2 \".",
+   "iz": "izobreteniya-02-04"
+  },
+  "NASA о \"Знамени-2\" как о первом в мире раскрытии пленочного паруса-зеркала в космосе": {
+   "t": "NASA game da \"Flag-2\" a matsayin na farko a duniya ya bayyana wani nau'i na madubi mai haske a sararin samaniya",
+   "iz": "izobreteniya-02-04"
+  },
+  "NASA признало: первый в мире солнечный парус в космосе раскрыли русские, в 1993 году": {
+   "t": "NASA ta yarda cewa Rasha ce ta fara amfani da hasken rana a sararin samaniya a shekara ta 1993",
+   "iz": "izobreteniya-02-04"
+  },
+  "NASA, L. Johnson и др., \"Solar and Drag Sail Propulsion: From Theory to Mission Implementation\", 2014": {
+   "t": "NASA, L. Johnson da sauransu, \"Solar da Drag Sail Propulsion: Daga Ka'idar zuwa Aiwatar da Ofishin Jakadancin\", 2014",
+   "iz": "izobreteniya-02-04"
+  },
+  "Американское телевидение NBC: русские с гигантским зеркалом снова лидируют в космосе": {
+   "t": "Gidan talabijin na Amurka NBC: Rasha ta sake jagorantar sararin samaniya tare da babban madubi",
+   "iz": "izobreteniya-02-04"
+  },
+  "Андрогинно-периферийный стыковочный агрегат (АПАС) корабля \"Союз-19\", 1975 год, созданный под руководством В. С. Сыромятникова. Хранится в Мемориальном музее космонавтики (Госкаталог": {
+   "t": "Androgyno-peripheral haɗewa naúrar (APAS) jirgin \"Soyuz-19\", 1975 shekara, halitta a karkashin jagorancin V. An adana shi a cikin Gidan Tarihi na Tunawa da Jirgin Sama (Gaskatalog",
+   "iz": "izobreteniya-02-04"
+  },
+  "Андрогинно-периферийный стыковочный агрегат в музейном зале: металлическое кольцо с тремя направляющими лепестками, штоки и механизмы, корпус в зеленой ткани": {
+   "t": "Androgyno-peripheral haɗewa naúrar a cikin gidan kayan gargajiya zauren: karfe zobe da uku shiryarwa petals, takalmin kwalliya da kuma inji, jiki a kore masana'anta",
+   "iz": "izobreteniya-02-04"
+  },
+  "Без каркаса": {
+   "t": "Ba tare da frame ba",
+   "iz": "izobreteniya-02-04"
+  },
+  "Без каркаса: барабан крутился, и пленку растянула центробежная сила": {
+   "t": "Ba tare da wani sashi ba: drum ya juya, kuma ƙarfin centrifugal ya shimfiɗa fim ɗin",
+   "iz": "izobreteniya-02-04"
+  },
+  "Без каркаса: барабан крутился, и пленку растянула центробежная сила.": {
+   "t": "Ba tare da wani sashi ba, na'urar tana juyawa kuma ƙarfin centrifugal ya miƙa fim ɗin.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Бескаркасное \"Знамя\" проверили там, где ему работать, - на орбите.": {
+   "t": "An bincika jirgin \"The Flag\" a inda ya kamata ya yi aiki, wato, a sararin samaniya.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Бузулук": {
+   "t": "Ƙungiyar Buzuluk",
+   "iz": "izobreteniya-02-04"
+  },
+  "Бузулукский краеведческий музей": {
+   "t": "Gidan Tarihi na Kasa da Kasa",
+   "iz": "izobreteniya-02-04"
+  },
+  "Бузулукский краеведческий музей (Оренбургская обл.), инв.": {
+   "t": "Gidan Tarihi na Kasa da Kasa (Yankin Orenburg), inv.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Бузулукский краеведческий музей · Госкаталог": {
+   "t": "Gidan Tarihi na Kasa da Kasa",
+   "iz": "izobreteniya-02-04"
+  },
+  "В. А. Гапонов, А. Б. Железняков.": {
+   "t": "V. A. Gaponov, AB Zelenyakov.",
+   "iz": "izobreteniya-02-04"
+  },
+  "В. А. Гапонов, А. Б. Железняков. \"Станция \"Мир\": от триумфа до…\"": {
+   "t": "V. A. Gaponov, AB Zelenyakov. Gidan Rediyon Duniya: Daga Nasara Zuwa..",
+   "iz": "izobreteniya-02-04"
+  },
+  "В. А. Гапонов, А. Б. Железняков. \"Станция \"Мир\": от триумфа до…\", глава \"Уникальные эксперименты, проведенные на ОК \"Мир\"\"": {
+   "t": "V. A. Gaponov, AB Zelenyakov. \"Tashar\" Duniya: daga nasara zuwa \"..., babi na \"Na musamman gwaje-gwajen da aka gudanar a kan OK \"Duniya\"\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "В. М. Мельников, В. П. Мельников, А. Г. Милованов, \"Космические солнечные электростанции и системы освещения районов Заполярья отраженным с орбиты солнечным светом\", 2022": {
+   "t": "V. M. Melnikov, V. P. Melnikov, A. G. Milovanov, \"Cosmic hasken rana tashoshin wutar lantarki da kuma tsarin haskakawa na yankunan Kudancin Polar da aka nuna ta hanyar hasken rana\", 2022",
+   "iz": "izobreteniya-02-04"
+  },
+  "Веб-архив": {
+   "t": "Taskar Yanar Gizo",
+   "iz": "izobreteniya-02-04"
+  },
+  "Время раскрытия паруса составляет порядка 3 минут": {
+   "t": "Lokacin buɗewa na jirgin ruwa shine kimanin minti 3",
+   "iz": "izobreteniya-02-04"
+  },
+  "Всего 4 килограмма.": {
+   "t": "Yana da nauyin kilo huɗu.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Вымпел \"Грузовой космический корабль \"Прогресс-М\"\".": {
+   "t": "\"Jirgin Jirgin Sama na Progress-M\" ya fito.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Вымпел \"Грузовой космический корабль \"Прогресс-М\"\". С такого \"грузовика\", \"Прогресса М-15\", в 1993 году раскрыли \"Знамя-2\". Хранит Мемориальный музей космонавтики (Госкаталог": {
+   "t": "\"Jirgin Jirgin Sama na Progress-M\" ya fito. Daga irin wannan \"mai ɗaukar kaya\", Progress M-15, a cikin 1993 an gano \"Banner-2\". An ajiye shi a Gidan Tarihi na Tunawa (Gaskatalog)",
+   "iz": "izobreteniya-02-04"
+  },
+  "Где граница: Сыромятников успехом был недоволен: зеркало вышло \"как помятая пленка\".": {
+   "t": "A ina ne iyaka: Chezromyatnikov ba shi da farin ciki game da nasararsa: madubi ya fito \"kamar fim mai banƙyama\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Голос ведет по залу \"Знамени-2\": от зеркала, раскрытого без каркаса, через пятно света над Европой к второму зеркалу 1999 года.": {
+   "t": "Muryar tana kaiwa ta zauren \"Flags-2\": daga madubi da aka buɗe ba tare da katako ba, ta hanyar haske a kan Turai zuwa madubi na biyu na 1999.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Госкаталог Музейного фонда РФ, goskatalog.ru": {
+   "t": "Gidan kayan tarihi na gidan kayan gargajiya na Rasha, goskatalog.ru",
+   "iz": "izobreteniya-02-04"
+  },
+  "Государственный музей истории космонавтики имени К. Э. Циолковского (Калуга)": {
+   "t": "Ciolkovsky (Kaluga) Gidan Tarihi na Tarihin Kasuwanci",
+   "iz": "izobreteniya-02-04"
+  },
+  "Грузовой корабль \"Прогресс\" с раскрытыми солнечными батареями и антенной на носу у орбитальной станции, на фоне звездного неба; снимок сделан со станции": {
+   "t": "Jirgin ruwa mai ɗaukar kaya \"Ci gaba\" tare da batirin hasken rana da aka buɗe da kuma eriya a hanci kusa da tashar sararin samaniya, a kan tauraron sama; an dauki hoton daga tashar",
+   "iz": "izobreteniya-02-04"
+  },
+  "Грузовой корабль \"Прогресс\" у орбитальной станции - корабль того же семейства, что \"Прогресс М-15\" и \"Прогресс М-40\", с которых раскрывали \"Знамя-2\" и \"Знамя-2,5\".": {
+   "t": "Jirgin ruwa mai ɗaukar kaya \"Ci gaba\" a kusa da tashar sararin samaniya — jirgin sama na wannan iyali kamar \"Ci gaban M-15\" da kuma \"Cigaba M-40\", wanda ya bayyana \"Banner-2\" da \"Banner-2.5\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Грузовой корабль \"Прогресс\" у орбитальной станции - корабль того же семейства, что \"Прогресс М-15\" и \"Прогресс М-40\", с которых раскрывали \"Знамя-2\" и \"Знамя-2,5\". Снимок опубликован Музеем космонавтики.": {
+   "t": "Jirgin ruwa mai ɗaukar kaya \"Ci gaba\" a kusa da tashar sararin samaniya — jirgin sama na wannan iyali kamar \"Ci gaban M-15\" da kuma \"Cigaba M-40\", wanda ya bayyana \"Banner-2\" da \"Banner-2.5\". Gidan Tarihi na Sararin Samaniya ne ya wallafa hoton.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Двадцатиметровое зеркало раскрылось в космосе за три минуты": {
+   "t": "An buɗe madubi mai tsawon kafa 80 a sararin samaniya cikin minti uku",
+   "iz": "izobreteniya-02-04"
+  },
+  "Двадцатиметровое зеркало раскрылось в космосе за три минуты.": {
+   "t": "A cikin minti uku, madubi mai tsawon kafa 80 ya buɗe a sararin samaniya.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Десять фактов о \"Знамени-2\"": {
+   "t": "Gaskiya Goma Game da \"Flag-2\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Для викторины нужен JavaScript. Ответы: 4 килограмма; 5 км; центробежная сила; за три минуты; с полной Луной.": {
+   "t": "Wannan jarrabawa tana buƙatar JavaScript. Amsar ita ce: 4 kilogiram; 5 km; ƙarfin gudu daga tsakiya; a cikin minti uku; tare da cikakken wata.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Е. И. Старовойтов, \"Выбор металлизации для отражателей космической системы орбитального освещения поверхности Земли\", Труды МАИ, 2017": {
+   "t": "E. I. Starovoytov, \"Zaɓin ƙarfe don masu nunawa na tsarin sararin samaniya na hasken hasken duniya\", Ayyukan MAI, 2017",
+   "iz": "izobreteniya-02-04"
+  },
+  "За сколько раскрылось зеркало?": {
+   "t": "A wane lokaci ne aka buɗe madubi?",
+   "iz": "izobreteniya-02-04"
+  },
+  "За три дня": {
+   "t": "A cikin kwana uku",
+   "iz": "izobreteniya-02-04"
+  },
+  "За три минуты": {
+   "t": "A cikin minti uku",
+   "iz": "izobreteniya-02-04"
+  },
+  "За три часа": {
+   "t": "A cikin sa'o'i uku",
+   "iz": "izobreteniya-02-04"
+  },
+  "Зайчик над Европой": {
+   "t": "Zomo a kan Turai",
+   "iz": "izobreteniya-02-04"
+  },
+  "Здравствуйте. Мы в зале \"Знамени-2\". Четвертое февраля тысяча девятьсот девяносто третьего года. \"Знамя-2\" - русское зеркало в космосе - впервые в мире зажгло ночь над Европой. Раскрытие зеркала нельзя было проверить на Земле - узнали, сработает ли, только на орбите. Без каркаса: барабан крутился, и пленку растянула центробежная сила. Двадцатиметровое зеркало раскрылось в космосе за три минуты. Парус в двадцать метров шириной весил всего четыре килограмма.": {
+   "t": "Barka dai. Mu ne a cikin Hall of Flags 2. Fabrairu huɗu, shekara dubu tara da ɗari tara da uku. \"Znaya-2\" — madubi na Rasha a sararin samaniya — ya haskaka dare a Turai a karon farko a duniya. Ba za mu iya gwada buɗe madubi a duniya ba, sai mun je sararin samaniya don mu ga ko zai yi aiki. Ba tare da wani sashi ba, na'urar tana juyawa kuma ƙarfin centrifugal ya miƙa fim ɗin. A cikin minti uku, madubi mai tsawon kafa 80 ya buɗe a sararin samaniya. Jirgin ruwa mai faɗin kafa ashirin yana da nauyin kilo huɗu kawai.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Зеркало без каркаса": {
+   "t": "Madubin da ba shi da katako",
+   "iz": "izobreteniya-02-04"
+  },
+  "Источник: Госкаталог Музейного фонда РФ, goskatalog.ru.": {
+   "t": "Madogararsa: Gidauniyar gidan kayan gargajiya ta Rasha, goskatalog.ru",
+   "iz": "izobreteniya-02-04"
+  },
+  "Источник: Музей космонавтики, kosmo-museum.ru.": {
+   "t": "Tushen: Gidan Tarihi na Sararin Samaniya, kosmo-museum.ru",
+   "iz": "izobreteniya-02-04"
+  },
+  "Как раскрыли \"Знамя-2\"": {
+   "t": "Yadda aka gano \"Banner-2\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Какой ширины было пятно света на Земле?": {
+   "t": "Yaya faɗin haske yake a duniya?",
+   "iz": "izobreteniya-02-04"
+  },
+  "Каркас из трубок": {
+   "t": "Jirgin da aka yi da bututu",
+   "iz": "izobreteniya-02-04"
+  },
+  "ММК-III-Д-3557; Госкаталог рег.": {
+   "t": "MMK-III-D-3557; Gwamnatin kasa da kasa Reg.",
+   "iz": "izobreteniya-02-04"
+  },
+  "ММК-IV-Н-1241": {
+   "t": "MMK-IV-N-1241 Ƙarƙashin ƙasa",
+   "iz": "izobreteniya-02-04"
+  },
+  "ММК-VI-М-113": {
+   "t": "Ƙungiyar MMK-VI-M-113",
+   "iz": "izobreteniya-02-04"
+  },
+  "ММК-VIII-Н-5200; Госкаталог рег.": {
+   "t": "MMK-VIII-N-5200; Kasuwancin Kasuwanci",
+   "iz": "izobreteniya-02-04"
+  },
+  "Машинописный лист с подписями: решение ГОГУ-111 от 10 января 1993 года по обеспечению проведения эксперимента \"Знамя-2\", гриф \"Утверждаю\"": {
+   "t": "Shafin rubutu tare da sa hannu: yanke shawara na GOGU-111 na 10 ga Janairu, 1993 don tabbatar da gwajin \"Salama-2\", alamar \"Na tabbatar\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мельников и соавторы, 2022: \"Солнечный \"зайчик\" фиксировался космонавтами на заснеженной территории Белоруссии\".": {
+   "t": "Melnikov da masu haɗin gwiwa, 2022: \"Masu binciken sararin samaniya sun lura da 'rabbit' na rana a kan yankin Belarus mai dusar ƙanƙara\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мельников и соавторы, 2022: \"Центробежная конструкция из пленки майлар была диаметром 20 м и весила 4 кг\".": {
+   "t": "Melnikov da masu haɗin gwiwa, 2022: \"Tsarin tsakiya daga fim ɗin mailar yana da diamita 20 m kuma nauyinsa 4 kg\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мельников и соавторы, 2022: отражатель \"создавался как модель солнечного паруса и не требовал высоких отражающих свойств\"; на снимке видна волнистость металлизированной пленки.": {
+   "t": "Melnikov da masu haɗin gwiwa, 2022: mai nunawa \"an ƙirƙira shi azaman samfurin jirgin ruwa na hasken rana kuma baya buƙatar manyan halaye masu tunani\"; a cikin hoton ana iya ganin raƙuman ruwa na fim ɗin ƙarfe.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мемориальный музей космонавтики, Москва": {
+   "t": "Gidan tarihi na tunawa da sararin samaniya, Moscow",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мемориальный музей космонавтики, Москва, инв.": {
+   "t": "Memorial gidan kayan gargajiya na cosmonautics, Moscow, inc.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мемориальный музей космонавтики, Москва, инв. ММК-IV-Н-1241": {
+   "t": "Memorial gidan kayan gargajiya na cosmonautics, Moscow, inc. MMK-IV-N-1241 Ƙarƙashin ƙasa",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мемориальный музей космонавтики, Москва, инв. ММК-VI-М-113": {
+   "t": "Memorial gidan kayan gargajiya na cosmonautics, Moscow, inc. Ƙungiyar MMK-VI-M-113",
+   "iz": "izobreteniya-02-04"
+  },
+  "Металлический вымпел с эмалью: рельефный грузовой корабль \"Прогресс-М\" с солнечными батареями на синем фоне со звездами, по краю надпись": {
+   "t": "Metal wimpel tare da enamel: jirgin ruwa mai ɗaukar kaya \"Ci gaba-M\" tare da batirin hasken rana a kan taurari masu launin shuɗi, a gefen rubutu",
+   "iz": "izobreteniya-02-04"
+  },
+  "Моклецов Александр Степанович": {
+   "t": "Mokletsov Aleksandr Stepanovich, wanda aka haife shi",
+   "iz": "izobreteniya-02-04"
+  },
+  "Музей космонавтики (публикация на сайте)": {
+   "t": "Gidan kayan tarihi na sararin samaniya (bugawa a shafin)",
+   "iz": "izobreteniya-02-04"
+  },
+  "Музей космонавтики, kosmo-museum.ru": {
+   "t": "Gidan kayan tarihi na sararin samaniya, kosmo-museum.ru",
+   "iz": "izobreteniya-02-04"
+  },
+  "Мы в зале \"Знамени-2\".": {
+   "t": "Mu ne a cikin Hall of Flags 2.",
+   "iz": "izobreteniya-02-04"
+  },
+  "НПО \"Энергия\", Владимир Сыромятников · корабль \"Прогресс М-15\", станция \"Мир\"": {
+   "t": "NPO \"Energy\", Vladimir Syromyatnikov · jirgin ruwa \"Ci gaban M-15\", tashar \"Duniya\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Над Канадой и в научном журнале": {
+   "t": "Sama da Kanada kuma a cikin mujallar kimiyya",
+   "iz": "izobreteniya-02-04"
+  },
+  "Надувные баллоны": {
+   "t": "Balloon da za a iya hurawa",
+   "iz": "izobreteniya-02-04"
+  },
+  "Немецкие метеорологи измерили яркость светового пятна, и она оказалась сопоставимой по яркости с полной Луной": {
+   "t": "Masu binciken yanayi na Jamus sun auna hasken wannan wuri kuma ya yi kama da cikakken wata",
+   "iz": "izobreteniya-02-04"
+  },
+  "Немецкие метеорологи сами замерили наш \"зайчик\": ярок, как полная Луна": {
+   "t": "Masana kimiyyar yanayi na Jamus sun auna \"rabbit\" ɗinmu da kansu: mai haske kamar cikakken wata",
+   "iz": "izobreteniya-02-04"
+  },
+  "Немецкие метеорологи сами замерили наш \"зайчик\": ярок, как полная Луна.": {
+   "t": "Masana kimiyyar yanayi na Jamus da kansu sun auna \"rabbit\" ɗinmu, mai haske kamar cikakken wata.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Оно прошло через ряд европейских городов\".": {
+   "t": "Ya ratsa birane da yawa a Turai\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Оператор ЦУП": {
+   "t": "Mai Gudanar da Cibiyar Kula da Ayyuka",
+   "iz": "izobreteniya-02-04"
+  },
+  "Опыт \"Знамя-2,5\" должны были провести Геннадий Падалка и Сергей Авдеев.": {
+   "t": "Gwajin \"Salama-2,5\" ya kamata a gudanar da Gennady Padalka da Sergey Avdeev.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Опыт описали сами разработчики в научном журнале \"Космические исследования\", 1994": {
+   "t": "Masu bincike sun bayyana gwajin a cikin mujallar kimiyya \"Space Studies\", 1994",
+   "iz": "izobreteniya-02-04"
+  },
+  "Орбита, станция \"Мир\"": {
+   "t": "Tashar jirgin sama ta duniya",
+   "iz": "izobreteniya-02-04"
+  },
+  "Орбитальная станция \"Мир\" и корабль на подлете, снимок с орбиты с автографом космонавта.": {
+   "t": "Tashar jirgin sama ta duniya da jirgi a cikin jirgin, hoto daga sararin samaniya tare da sa hannun ɗan saman jannati.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Орбитальная станция \"Мир\" и корабль на подлете, снимок с орбиты с автографом космонавта. Хранит Государственный музей истории космонавтики имени К. Э. Циолковского (Госкаталог": {
+   "t": "Tashar jirgin sama ta duniya da jirgi a cikin jirgin, hoto daga sararin samaniya tare da sa hannun ɗan saman jannati. An adana shi ne a Gidan Tarihi na Tarihin Tarihi na K. E. Ciolkovsky (Gaskatalog",
+   "iz": "izobreteniya-02-04"
+  },
+  "Ответы: 4 килограмма; 5 км; центробежная сила; за три минуты; с полной Луной.": {
+   "t": "Amsar ita ce: 4 kilogiram; 5 km; ƙarfin gudu daga tsakiya; a cikin minti uku; tare da cikakken wata.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Парус в 20 метров шириной весил всего 4 килограмма": {
+   "t": "Jirgin ruwa mai tsawon kafa 20 yana da nauyin kilo 4",
+   "iz": "izobreteniya-02-04"
+  },
+  "Парус в 20 метров шириной весил всего 4 килограмма.": {
+   "t": "Jirgin yana da faɗin kafa 65 kuma nauyinsa kilogiram 4 ne kawai.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Парус в двадцать метров шириной весил всего четыре килограмма.": {
+   "t": "Jirgin ruwa mai faɗin kafa ashirin yana da nauyin kilo huɗu kawai.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Пленка почти ничего не весит": {
+   "t": "Fim ɗin ba shi da nauyi sosai",
+   "iz": "izobreteniya-02-04"
+  },
+  "Подлинник хранит Мемориальный музей космонавтики (Госкаталог": {
+   "t": "An adana ainihin littafin a Gidan Tarihi na Tunawa da Jirgin Sama (Gaskatalog",
+   "iz": "izobreteniya-02-04"
+  },
+  "Помятая пленка и второе зеркало": {
+   "t": "Fim ɗin da aka yanka da kuma madubi na biyu",
+   "iz": "izobreteniya-02-04"
+  },
+  "Пятно на Земле - шире паруса": {
+   "t": "Wannan tabo a duniya ya fi faɗin jirgin ruwa faɗi",
+   "iz": "izobreteniya-02-04"
+  },
+  "Пятно света над Европой": {
+   "t": "Haske a Kan Ƙasar Turai",
+   "iz": "izobreteniya-02-04"
+  },
+  "Пятно света шириной 5 км, яркое, как полная Луна, ночью пробежало по Европе до Белоруссии": {
+   "t": "Haske mai faɗin kilomita 5, yana haskakawa kamar cikakken wata, a cikin dare ya ratsa Turai har zuwa Belarus",
+   "iz": "izobreteniya-02-04"
+  },
+  "Пятно света шириной 5 км, яркое, как полная Луна, ночью пробежало по Европе до Белоруссии.": {
+   "t": "Haske mai faɗin kilomita 5, yana haskakawa kamar cikakken wata, a cikin dare ya ratsa Turai har zuwa Belarus.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Пятно света шириной пять километров, яркое, как полная Луна, ночью пробежало по Европе до Белоруссии.": {
+   "t": "Haske mai faɗin kilomita biyar, yana haskakawa kamar cikakken wata, a cikin dare ya ratsa Turai har zuwa Belarus.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Пятно света шириной пять километров, яркое, как полная Луна, ночью пробежало по Европе до Белоруссии. \"Солнечный зайчик\" мчался по Земле со скоростью восемь километров в секунду. Тучи закрыли пол-Европы, а вспышку из космоса все равно увидели. Немецкие метеорологи сами замерили наш \"зайчик\": ярок, как полная Луна. Уже отстреленное, зеркало еще два витка сияло в небе над Канадой.": {
+   "t": "Haske mai faɗin kilomita biyar, yana haskakawa kamar cikakken wata, a cikin dare ya ratsa Turai har zuwa Belarus. Sun Bunny ya yi tafiyar mil biyar a kowace daƙiƙa. Ruwan sama ya rufe rabin Turai, amma duk da haka an ga walƙiya daga sararin samaniya. Masana kimiyyar yanayi na Jamus da kansu sun auna \"rabbit\" ɗinmu, mai haske kamar cikakken wata. Bayan an harbe shi, madubi ya sake juyawa sau biyu yana haskakawa a kan Kanada.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Раскрытие зеркала нельзя было проверить на Земле - узнали, сработает ли, только на орбите": {
+   "t": "Ba za mu iya gwada buɗe madubi a duniya ba, sai mun je sararin samaniya don mu ga ko zai yi aiki",
+   "iz": "izobreteniya-02-04"
+  },
+  "Раскрытие зеркала нельзя было проверить на Земле - узнали, сработает ли, только на орбите.": {
+   "t": "Ba za mu iya gwada buɗe madubi a duniya ba, sai mun je sararin samaniya don mu ga ko zai yi aiki.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Решение Главной оперативной группы управления ГОГУ-111 от 10 января 1993 года \"по обеспечению проведения эксперимента \"Знамя-2\"\": план работ экипажа и групп поддержки.": {
+   "t": "Hukuncin Babban Rukunin Gudanarwa na GGOU-111 na Janairu 10, 1993 \"don tabbatar da gwajin\" Flag-2 \": shirin aikin jirgin sama da ƙungiyoyin tallafi.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Решение Главной оперативной группы управления ГОГУ-111 от 10 января 1993 года \"по обеспечению проведения эксперимента \"Знамя-2\"\": план работ экипажа и групп поддержки. Подлинник хранит Мемориальный музей космонавтики (Госкаталог": {
+   "t": "Hukuncin Babban Rukunin Gudanarwa na GGOU-111 na Janairu 10, 1993 \"don tabbatar da gwajin\" Flag-2 \": shirin aikin jirgin sama da ƙungiyoyin tallafi. An adana ainihin littafin a Gidan Tarihi na Tunawa da Jirgin Sama (Gaskatalog",
+   "iz": "izobreteniya-02-04"
+  },
+  "Ровно через 6 лет": {
+   "t": "Shekara shida bayan haka",
+   "iz": "izobreteniya-02-04"
+  },
+  "Ровно через 6 лет, 4 февраля 1999-го, второе зеркало зацепилось за антенну своего же корабля": {
+   "t": "Shekaru shida bayan haka, a ranar 4 ga Fabrairu 1999, madubi na biyu ya makale da eriyar jirgin nasa",
+   "iz": "izobreteniya-02-04"
+  },
+  "Ровно через 6 лет, 4 февраля 1999-го, второе зеркало зацепилось за антенну своего же корабля.": {
+   "t": "Shekaru shida bayan haka, a ranar 4 ga Fabrairu 1999, madubi na biyu ya makale da eriyar jirgin nasa.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос": {
+   "t": "Jirgin sama na Rasha",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос, \"История освоения космоса. 1993 год - эксперимент \"Знамя-2\"\"": {
+   "t": "Roscosmos, \"Tarihin Masana'antar Sararin Samaniya. 1993 shekara — gwajin\" Alamar-2 \"\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос: \"\"Зеркало\" диаметром 25 м при раскрытии зацепилось за антенну транспортного грузового корабля \"Прогресс М-40\"\". \"Коммерсантъ\", 05.02.1999: \"пленка в момент развертывания намоталась на антенну системы стыковки \"Курс\" \"грузовика\"\".": {
+   "t": "Roscosmos: \"Madubi mai diamita mita 25 ya makale a kan eriyar jirgin ruwan jigilar kayayyaki na Progress M-40\". \"Kommersant\", 05.02.1999: \"a lokacin da aka buɗe fim ɗin, an nannade shi a kan eriyar tsarin haɗawa na\" Course \"na\" babbar mota. \"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос: \"1993 год - эксперимент \"Знамя-2\"\".": {
+   "t": "Roscosmos: \"Shekara ta 1993 — gwajin\" Alamar-2 \".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос: \"Немецкие метеорологи измерили яркость светового пятна, и она оказалась сопоставимой по яркости с полной Луной\".": {
+   "t": "Roskosmos ta ce: \"Masanin yanayi na Jamus sun auna hasken wannan wuri mai haske, kuma ya yi kama da cikakken wata\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос: \"Световое пятно, созданное парусом, имело диаметр 5 километров, двигалось со скоростью 8 км/с и было видно в течение 6 минут.": {
+   "t": "Roscosmos: \"Wurin hasken da jirgin ya yi, yana da nisan kilomita 5 a diamita kuma yana tafiyar kilomita 8 cikin sa'a guda.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос: \"Световое пятно, созданное парусом, имело диаметр 5 километров, двигалось со скоростью 8 км/с и было видно в течение 6 минут. Оно прошло через ряд европейских городов\". Мельников и соавторы, 2022: \"Солнечный \"зайчик\" фиксировался космонавтами на заснеженной территории Белоруссии\".": {
+   "t": "Roscosmos: \"Wurin hasken da jirgin ya yi, yana da nisan kilomita 5 a diamita kuma yana tafiyar kilomita 8 cikin sa'a guda. Ya ratsa birane da yawa a Turai\". Melnikov da masu haɗin gwiwa, 2022: \"Masu binciken sararin samaniya sun lura da 'rabbit' na rana a kan yankin Belarus mai dusar ƙanƙara\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос: \"Через два витка, когда отражатель уже был отстрелен от корабля, он все еще хорошо наблюдался в небе над Канадой\".": {
+   "t": "Roscosmos: \"Bayan juyi biyu, har yanzu ana iya ganin hasken a sararin samaniya na Kanada\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Роскосмос: световое пятно \"двигалось со скоростью 8 км/с и было видно в течение 6 минут\".": {
+   "t": "Roscosmos: Hasken haske \"ya yi tafiyar kilomita 8 a cikin dakika 6\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Русское зеркало \"Знамя-2\" в космосе впервые в мире зажгло ночь над Европой.": {
+   "t": "A karon farko a duniya, madubi na Rasha mai suna \"Znaya-2\" da ke sararin samaniya ya haskaka dare a Turai.",
+   "iz": "izobreteniya-02-04"
+  },
+  "С Венерой": {
+   "t": "Tare da Venus",
+   "iz": "izobreteniya-02-04"
+  },
+  "С Солнцем": {
+   "t": "Tare da Rana",
+   "iz": "izobreteniya-02-04"
+  },
+  "С грузового корабля \"Прогресс М-15\" у станции \"Мир\" раскрыли двадцатиметровое пленочное зеркало \"Знамя-2\" - первое в мире космическое зеркало; его \"солнечный зайчик\" пробежал ночью по Европе.": {
+   "t": "Daga jirgin ruwa mai ɗaukar kaya \"Ci-gaba M-15\" a kusa da tashar \"Duniya\" an buɗe madubi na fim mai tsawon mita ashirin \"Tanawa-2\" — madubi na farko na sararin samaniya a duniya; \"rabbit din rana\" ya gudu cikin dare a Turai.",
+   "iz": "izobreteniya-02-04"
+  },
+  "С кем сравнили яркость \"зайчика\" немецкие метеорологи?": {
+   "t": "Menene 'yan kimiyyar yanayi na Jamus suka kwatanta hasken \"rabbit\"?",
+   "iz": "izobreteniya-02-04"
+  },
+  "С полной Луной": {
+   "t": "Da cikakkiyar wata",
+   "iz": "izobreteniya-02-04"
+  },
+  "С такого \"грузовика\", \"Прогресса М-15\", в 1993 году раскрыли \"Знамя-2\".": {
+   "t": "Daga irin wannan \"mai ɗaukar kaya\", Progress M-15, a cikin 1993 an gano \"Banner-2\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "С. 186-193.": {
+   "t": "Shafi na 186 zuwa 193.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Самое быстрое - \"зайчик\"": {
+   "t": "Mafi sauri shi ne \"rabbit\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Свет из космоса все равно заметили: газета \"Индепендент\" привела свидетельства немецких метеорологов и наблюдателей в Тулузе.": {
+   "t": "Duk da haka, an lura da hasken daga sararin samaniya: jaridar \"Independent\" ta kawo shaidar masana kimiyyar yanayi na Jamus da masu sa ido a Toulouse.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Семенов Ю. П., Бранец В. Н., Сыромятников В. С. и др. \"Космический эксперимент по развертыванию пленочного бескаркасного отражателя D = 20 м (\"Знамя-2\")\" // Космические исследования. 1994. Т. 32": {
+   "t": "Semyonov Y. P., Brantz V. N., Syromyatnikov V. S. da dai sauransu \"Gwajin sararin samaniya don shimfiɗa fim ɗin da ba shi da ƙira D = 20 m (\"Salama-2\")\" // Nazarin sararin samaniya. 1994. T. 32",
+   "iz": "izobreteniya-02-04"
+  },
+  "Сколько весил двадцатиметровый парус?": {
+   "t": "Nawa ne nauyin jirgin ruwa mai tsawon kafa ashirin?",
+   "iz": "izobreteniya-02-04"
+  },
+  "Сколько весил парус \"Знамени-2\" шириной 20 метров?": {
+   "t": "Nawa ne nauyin jirgin ruwa mai nisan mita 20 da ake kira \"Flag 2\"?",
+   "iz": "izobreteniya-02-04"
+  },
+  "Следующим шагом Падалка должен был водить луч по Земле, поворачивая весь корабль с пульта на \"Мире\"": {
+   "t": "Mataki na gaba shi ne Puddle ya sa hasken wuta a duniya, yana juyar da jirgin daga kan Mir",
+   "iz": "izobreteniya-02-04"
+  },
+  "Снимок опубликован Музеем космонавтики.": {
+   "t": "Gidan Tarihi na Sararin Samaniya ne ya wallafa hoton.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Станция \"Мир\" с \"Квантом\" и \"Союзом ТМ-3\", 1987": {
+   "t": "Tashar \"Duniya\" tare da \"Quant\" da kuma \"Soyuz TM-3\", 1987",
+   "iz": "izobreteniya-02-04"
+  },
+  "Станция \"Мир\" с модулем \"Квант\" и кораблем \"Союз ТМ-3\" в полете, 1987 год.": {
+   "t": "Tashar \"Duniya\" tare da rukunin \"Quant\" da jirgin \"Soyuz TM-3\" a cikin jirgin, 1987.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Станция \"Мир\" с модулем \"Квант\" и кораблем \"Союз ТМ-3\" в полете, 1987 год. Фотография хранится в Бузулукском краеведческом музее (Госкаталог": {
+   "t": "Tashar \"Duniya\" tare da rukunin \"Quant\" da jirgin \"Soyuz TM-3\" a cikin jirgin, 1987. Ana adana hoton a cikin Gidan Tarihi na Kasa da Kasa (Gaskatalog)",
+   "iz": "izobreteniya-02-04"
+  },
+  "Станция \"Мир\" с модулем \"Квант\" и кораблем \"Союз ТМ-3\", фото 1987 года": {
+   "t": "Tashar \"Duniya\" tare da rukunin \"Quant\" da jirgin \"Soyuz TM-3\", hoto na 1987",
+   "iz": "izobreteniya-02-04"
+  },
+  "Стыковочный агрегат станции \"Мир\" в ЦПК имени Ю. А. Гагарина, январь 1987 года.": {
+   "t": "Haɗin haɗin tashar \"Duniya\" a cikin Cibiyar Harkokin Kasuwanci ta Gagarin, Janairu 1987.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Стыковочный агрегат станции \"Мир\" в ЦПК имени Ю. А. Гагарина, январь 1987 года. Цветной негатив А. С. Моклецова хранит Мемориальный музей космонавтики (Госкаталог": {
+   "t": "Haɗin haɗin tashar \"Duniya\" a cikin Cibiyar Harkokin Kasuwanci ta Gagarin, Janairu 1987. A. S. Mokletsov na launin launi yana adana Gidan Tarihin Tunawa da Cosmonautics (Gaskatalog",
+   "iz": "izobreteniya-02-04"
+  },
+  "Стыковочный агрегат станции \"Мир\", фото 1987 года": {
+   "t": "Ƙungiyar haɗawa ta tashar \"Duniya\", hoto na 1987",
+   "iz": "izobreteniya-02-04"
+  },
+  "Сыромятников успехом был недоволен: зеркало вышло \"как помятая пленка\"": {
+   "t": "Siromyatnikov bai yi farin ciki da nasarar ba: madubi ya fito \"kamar fim mai laushi\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "Сыромятников успехом был недоволен: зеркало вышло \"как помятая пленка\". Следующим шагом Падалка должен был водить луч по Земле, поворачивая весь корабль с пульта на \"Мире\". Ровно через шесть лет, четвертого февраля тысяча девятьсот девяносто девятого года, второе зеркало зацепилось за антенну своего же корабля. Опыт описали сами разработчики в научном журнале \"Космические исследования\", в тысяча девятьсот девяносто четвертом году. НАСА признало: первый в мире солнечный парус в космосе раскрыли русские, в тысяча девятьсот девяносто третьем году. Игра - наверху страницы, ниже - викторина и источники. Спасибо, что были с нами.": {
+   "t": "Syromyatnikov ba shi da farin ciki game da nasarar: madubi ya fito \"kamar fim mai laushi\". Mataki na gaba da Padalka zai ɗauka shi ne, ya tura haskensa zuwa duniya kuma ya juyar da jirgin daga kan Mir. Shekara shida bayan haka, a ranar 4 ga Fabrairu shekara ta 1 999, madubi na biyu ya makale da eriyar jirginsa. Masu bincike da kansu sun rubuta wannan gwaji a cikin mujallar kimiyya Space Exploration a shekara ta 1914. NASA ta yarda cewa Rasha ce ta fara amfani da hasken rana a sararin samaniya a shekara ta 1893 Wasan yana saman shafin, kuma a kasa akwai tambayoyin da kafofin. Na gode da kasancewa tare da mu.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Труды МАИ, 2017": {
+   "t": "Ayyukan MAI, 2017",
+   "iz": "izobreteniya-02-04"
+  },
+  "Труды МАИ, 2017, о больших раскрывающихся конструкциях: \"невозможность полномасштабной наземной отработки и учета всех воздействующих факторов на динамику процесса раскрытия\".": {
+   "t": "Ayyukan MAI, 2017, game da manyan gine-ginen da ke buɗewa: \"rashin yiwuwar cikakken aikin ƙasa da kuma la'akari da duk abubuwan da ke tasiri kan yanayin aiwatar da buɗewa\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Труды МАИ, 2017, о больших раскрывающихся конструкциях: \"невозможность полномасштабной наземной отработки и учета всех воздействующих факторов на динамику процесса раскрытия\". Бескаркасное \"Знамя\" проверили там, где ему работать, - на орбите.": {
+   "t": "Ayyukan MAI, 2017, game da manyan gine-ginen da ke buɗewa: \"rashin yiwuwar cikakken aikin ƙasa da kuma la'akari da duk abubuwan da ke tasiri kan yanayin aiwatar da buɗewa\". An bincika jirgin \"The Flag\" a inda ya kamata ya yi aiki, wato, a sararin samaniya.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Тучи закрыли пол-Европы, а вспышку из космоса все равно увидели": {
+   "t": "Ruwan sama ya rufe rabin Turai, duk da haka an ga walƙiya daga sararin samaniya",
+   "iz": "izobreteniya-02-04"
+  },
+  "Тучи закрыли пол-Европы, а вспышку из космоса все равно увидели.": {
+   "t": "Ruwan sama ya rufe rabin Turai, amma duk da haka an ga walƙiya daga sararin samaniya.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Ты прошел зал \"Знамени-2\".": {
+   "t": "Ka wuce ta cikin \"Flag-2\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "Уже отстреленное, зеркало еще два витка сияло в небе над Канадой": {
+   "t": "An riga an harbe shi, madubi ya sake juyawa sau biyu yana haskakawa sama a kan Kanada",
+   "iz": "izobreteniya-02-04"
+  },
+  "Уже отстреленное, зеркало еще два витка сияло в небе над Канадой.": {
+   "t": "Bayan an harbe shi, madubi ya sake juyawa sau biyu yana haskakawa a kan Kanada.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Ученик Сыромятникова": {
+   "t": "Ɗalibin Syromyatnikov",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фото · станция \"Мир\", 1987": {
+   "t": "Hoton tashar jirgin ruwa na \"Duniya\", 1987",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фото: А. С. Моклецов. Источник: Госкаталог Музейного фонда РФ, goskatalog.ru.": {
+   "t": "Hoton da A.S. Mokletsov ya dauka Madogararsa: Gidauniyar gidan kayan gargajiya ta Rasha, goskatalog.ru",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фото: автор не указан. Источник: Госкаталог Музейного фонда РФ, goskatalog.ru.": {
+   "t": "Ba a bayyana wanda ya wallafa hoton ba. Madogararsa: Gidauniyar gidan kayan gargajiya ta Rasha, goskatalog.ru",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фото: автор не указан. Источник: Музей космонавтики, kosmo-museum.ru.": {
+   "t": "Ba a bayyana wanda ya wallafa hoton ba. Tushen: Gidan Tarihi na Sararin Samaniya, kosmo-museum.ru",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фото: автор не указан. Хранится: Государственный музей истории космонавтики имени К. Э. Циолковского (Калуга). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Ba a bayyana wanda ya wallafa hoton ba. An adana shi: Gidan Tarihi na Tarihin Tarihi na K. E. Ciolkovsky (Kaluga). Gidan ajiyar kayan tarihi na gidan kayan gargajiya na Rasha, reg.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фото: автор не указан. Хранится: Мемориальный музей космонавтики (Москва) (ММК-III-Д-3557). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Ba a bayyana wanda ya wallafa hoton ba. An adana shi a cikin: Memorial Museum of Cosmonautics (Moskva) (MMK-III-D-3557). Gidan ajiyar kayan tarihi na gidan kayan gargajiya na Rasha, reg.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фото: автор не указан. Хранится: Мемориальный музей космонавтики (Москва) (ММК-VIII-Н-5200). Госкаталог музейного фонда РФ, рег.": {
+   "t": "Ba a bayyana wanda ya wallafa hoton ba. An adana a cikin: Memorial Museum of Cosmonautics (Moskva) (MMK-VIII-N-5200). Gidan ajiyar kayan tarihi na gidan kayan gargajiya na Rasha, reg.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Фотография хранится в Бузулукском краеведческом музее (Госкаталог": {
+   "t": "Ana adana hoton a cikin Gidan Tarihi na Kasa da Kasa (Gaskatalog)",
+   "iz": "izobreteniya-02-04"
+  },
+  "Хранит Государственный музей истории космонавтики имени К. Э. Циолковского (Госкаталог": {
+   "t": "An adana shi ne a Gidan Tarihi na Tarihin Tarihi na K. E. Ciolkovsky (Gaskatalog",
+   "iz": "izobreteniya-02-04"
+  },
+  "Хранит Мемориальный музей космонавтики (Госкаталог": {
+   "t": "An ajiye shi a Gidan Tarihi na Tunawa (Gaskatalog)",
+   "iz": "izobreteniya-02-04"
+  },
+  "Хранится: Государственный музей истории космонавтики имени К. Э. Циолковского (Калуга).": {
+   "t": "An adana shi: Gidan Tarihi na Tarihin Tarihi na K. E. Ciolkovsky (Kaluga).",
+   "iz": "izobreteniya-02-04"
+  },
+  "Хранится: Мемориальный музей космонавтики (Москва) (ММК-III-Д-3557).": {
+   "t": "An adana shi a cikin: Memorial Museum of Cosmonautics (Moskva) (MMK-III-D-3557).",
+   "iz": "izobreteniya-02-04"
+  },
+  "Хранится: Мемориальный музей космонавтики (Москва) (ММК-VIII-Н-5200).": {
+   "t": "An adana a cikin: Memorial Museum of Cosmonautics (Moskva) (MMK-VIII-N-5200).",
+   "iz": "izobreteniya-02-04"
+  },
+  "ЦПК им. Ю. А. Гагарина, Звездный городок": {
+   "t": "Hukumar Kula da Harkokin Kasuwanci Y. A. Gagarin, Garin Tauraruwa",
+   "iz": "izobreteniya-02-04"
+  },
+  "Цветной негатив А. С. Моклецова хранит Мемориальный музей космонавтики (Госкаталог": {
+   "t": "A. S. Mokletsov na launin launi yana adana Gidan Tarihin Tunawa da Cosmonautics (Gaskatalog",
+   "iz": "izobreteniya-02-04"
+  },
+  "Цветной снимок с орбиты: станция \"Мир\" с модулями и солнечными батареями над облаками Земли, слева корабль, на черном небе автограф": {
+   "t": "Hoton da aka ɗauko daga sararin samaniya: Tashar jirgin sama mai suna \"Mir\" tare da ɗakunan ajiya da kuma hasken rana a kan girgije na duniya, a gefen hagu akwai wani jirgi da ke ɗauke da takardar shaida",
+   "iz": "izobreteniya-02-04"
+  },
+  "Цветной снимок: стыковочный отсек станции \"Мир\" в цеху, крупный круглый стыковочный узел с белым кольцом, поручни и теплоизоляция на корпусе": {
+   "t": "Hoto mai launi: sashin haɗawa na tashar \"Duniya\" a cikin shagon, babban maɓallin kewayawa tare da zoben fari, hannayen hannu da kuma rufin zafi",
+   "iz": "izobreteniya-02-04"
+  },
+  "Центр управления полетами, Королев": {
+   "t": "Cibiyar kula da zirga-zirgar jiragen sama, Korolev",
+   "iz": "izobreteniya-02-04"
+  },
+  "Центробежная сила": {
+   "t": "Ƙarfin tsakiya",
+   "iz": "izobreteniya-02-04"
+  },
+  "Черно-белый снимок: орбитальная станция \"Мир\" с модулем \"Квант\" и кораблем \"Союз ТМ-3\" на фоне черного космоса, видны панели солнечных батарей и стыковочные узлы": {
+   "t": "Hoton baƙar fata da fari: tashar sararin samaniya ta \"Duniya\" tare da rukunin \"Quant\" da jirgin sama na \"Soyuz TM-3\" a bayan sararin samaniya mai duhu, ana iya ganin bangarorin batirin hasken rana da wuraren haɗuwa",
+   "iz": "izobreteniya-02-04"
+  },
+  "Четвертое февраля тысяча девятьсот девяносто третьего года.": {
+   "t": "Fabrairu huɗu, shekara dubu tara da ɗari tara da uku.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Что растянуло пленку зеркала?": {
+   "t": "Me ya shimfiɗa fim ɗin madubi?",
+   "iz": "izobreteniya-02-04"
+  },
+  "Что сделано: NASA признало: первый в мире солнечный парус в космосе раскрыли русские, в 1993 году.": {
+   "t": "Abin da aka cim ma: NASA ta yarda cewa Rasha ce ta fara amfani da hasken rana a sararin samaniya a shekara ta 1993.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Что сделать сейчас: выбери число и нажми на то, что оно измеряет.": {
+   "t": "Abin da za ku yi yanzu shi ne, ku zaɓi lamba kuma ku danna abin da lambar take nunawa.",
+   "iz": "izobreteniya-02-04"
+  },
+  "Штурман \"Знамени\"": {
+   "t": "Kyaftin jirgin ruwa na \"Flag\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "вес паруса": {
+   "t": "Nauyin jirgin ruwa",
+   "iz": "izobreteniya-02-04"
+  },
+  "второе зеркало зацепилось за антенну": {
+   "t": "madubi na biyu ya makale a kan eriya",
+   "iz": "izobreteniya-02-04"
+  },
+  "вымпел \"Грузовой космический корабль \"Прогресс-М\"\"": {
+   "t": "Ya fito da jirgin sama mai ɗauke da kaya na Progress-M",
+   "iz": "izobreteniya-02-04"
+  },
+  "год опыта": {
+   "t": "Shekarar kwarewa",
+   "iz": "izobreteniya-02-04"
+  },
+  "грузовой корабль \"Прогресс\"": {
+   "t": "Jirgin ruwa mai ɗaukar kaya na Progress",
+   "iz": "izobreteniya-02-04"
+  },
+  "книга о станции \"Мир\": эксперимент \"Знамя-2\" среди уникальных опытов на орбите": {
+   "t": "wani littafi game da tashar \"Duniya\": gwajin \"Banner-2\" a cikin gwaje-gwaje na musamman a sararin samaniya",
+   "iz": "izobreteniya-02-04"
+  },
+  "научная статья: \"Знамя-2\" - первое в мире раскрытое на орбите пленочное зеркало": {
+   "t": "Labarin kimiyya: \"Salama-2\" — madubi na farko a duniya da aka buɗe a cikin sarari",
+   "iz": "izobreteniya-02-04"
+  },
+  "научная статья: пленка отражателя и почему его нельзя было отработать на Земле": {
+   "t": "Labarin kimiyya: Fitilar mai nuna haske da kuma dalilin da ya sa ba za a iya yin amfani da ita a duniya ba",
+   "iz": "izobreteniya-02-04"
+  },
+  "новость 04.02.2017": {
+   "t": "Labarai na yau da kullum 04.02.2017",
+   "iz": "izobreteniya-02-04"
+  },
+  "обзор NASA, 2014": {
+   "t": "Nazarin NASA, shekara ta 2014",
+   "iz": "izobreteniya-02-04"
+  },
+  "около полутора минут": {
+   "t": "kimanin minti daya da rabi",
+   "iz": "izobreteniya-02-04"
+  },
+  "околоземная орбита": {
+   "t": "kewayen duniya",
+   "iz": "izobreteniya-02-04"
+  },
+  "орбитальная станция \"Мир\" и корабль": {
+   "t": "Jirgin da ake kira Mir",
+   "iz": "izobreteniya-02-04"
+  },
+  "отчет по горячим следам: раскрытие, вес пленки, путь \"зайчика\" над Европой, погода": {
+   "t": "Rahoton hotuna: buɗewa, nauyin fim ɗin, hanyar \"rabbit\" a kan Turai, yanayin",
+   "iz": "izobreteniya-02-04"
+  },
+  "официально: 4 февраля 1993 года, \"Прогресс М-15\", зеркало 20 метров, световое пятно над Европой": {
+   "t": "a hukumance: 4 ga Fabrairu, 1993, \"Ci gaban M-15\", madubi mai tsawon mita 20, tabo na haske akan Turai",
+   "iz": "izobreteniya-02-04"
+  },
+  "по материалам ЦУП": {
+   "t": "bisa ga abubuwan da aka samu a cibiyar",
+   "iz": "izobreteniya-02-04"
+  },
+  "по материалам ЦУП: \"Время раскрытия паруса составляет порядка 3 минут\".": {
+   "t": "\"Lokacin buɗewa na jirgin ruwa ya kai kimanin minti 3\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "пятно света на Земле": {
+   "t": "Haske a Duniya",
+   "iz": "izobreteniya-02-04"
+  },
+  "раскрытие пленки \"осуществляется или с помощью электростатики (эксперимент \"Знамя-1\"), или за счет центробежных сил при вращении конструкции (эксперимент \"Знамя-2\")\".": {
+   "t": "buɗe fim ɗin \"ana aiwatar da shi ko dai ta hanyar electrostatics (gwajin\" Alamar-1 \"), ko kuma ta hanyar ƙarfin tsakiya yayin juyawar ƙirar (gwajin\" Alamar-2 \")\".",
+   "iz": "izobreteniya-02-04"
+  },
+  "решение ГОГУ-111 по эксперименту \"Знамя-2\"": {
+   "t": "Ƙaddamarwa na GOPU-111 a kan gwajin \"Flag-2\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "станция \"Мир\" с \"Квантом\" и \"Союзом ТМ-3\"": {
+   "t": "tashar \"Duniya\" da \"Quantum\" da kuma \"Soyuz TM-3\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "статья 2022 года": {
+   "t": "labarin shekarar 2022",
+   "iz": "izobreteniya-02-04"
+  },
+  "стыковочный агрегат АПАС корабля \"Союз-19\"": {
+   "t": "Ƙungiyar haɗawa ta jirgin ruwa \"Soyuz-19\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "стыковочный агрегат станции \"Мир\"": {
+   "t": "Ƙungiyar haɗawa ta tashar \"Mir\"",
+   "iz": "izobreteniya-02-04"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · А. С. Моклецов · Госкаталог Музейного фонда РФ": {
+   "t": "faɗakarwa don dalilai na bayanai tare da nuna mawallafi da tushe (Mataki na 1274 na RF FCC) · A. S. Mokletsov · Gidauniyar Gidan Tarihi ta Gwamnatin Rasha",
+   "iz": "izobreteniya-02-04"
+  },
+  "цитирование в информационных целях с указанием автора и источника (ст. 1274 ГК РФ) · автор не указан · Госкаталог Музейного фонда РФ": {
+   "t": "faɗakarwa don dalilai na bayanai tare da nuna mawallafi da tushe (Mataki na 1274 na RF FCC) · ba a nuna marubucin ba",
+   "iz": "izobreteniya-02-04"
+  },
+  "цитирование в информационных целях с указанием источника (ст. 1274 ГК РФ) · Государственный музей истории космонавтики имени К. Э. Циолковского (Калуга)": {
+   "t": "faɗakarwa don dalilai na bayanai tare da nuna tushe (Mataki na 1274 na FCC RF) · Ciolkovsky State Museum of History of Cosmonautics (Kaluga)",
+   "iz": "izobreteniya-02-04"
+  },
+  "цитирование в информационных целях с указанием источника (ст. 1274 ГК РФ) · Мемориальный музей космонавтики (Москва)": {
+   "t": "ambato don dalilai na bayanai tare da nuna tushe (Mataki na 1274 na FCC RF) · Gidan tunawa da sararin samaniya (Moscow)",
+   "iz": "izobreteniya-02-04"
+  },
+  "цитирование в информационных целях с указанием источника (ст. 1274 ГК РФ) · автор не указан · Музей космонавтики": {
+   "t": "faɗakarwa don dalilai na bayanai tare da nuna tushe (Mataki na 1274 na FCC RF) · ba a nuna marubucin ba · Gidan Tarihi na Cosmonautics",
+   "iz": "izobreteniya-02-04"
+  },
+  "цитирование в информационных целях с указанием источника (ст. 1274 ГК РФ) · автор снимка не указан · Госкаталог Музейного фонда РФ": {
+   "t": "faɗakarwa don dalilai na bayanai tare da nuna tushe (Mataki na 1274 na RF FCC) · ba a nuna marubucin hoton ba",
+   "iz": "izobreteniya-02-04"
+  },
+  "ширина паруса": {
+   "t": "faɗin jirgin ruwa",
+   "iz": "izobreteniya-02-04"
+  },
+  "шириной было пятно света от зеркала, пробежавшее ночью по Европе": {
+   "t": "Haske ne daga madubi da ya haskaka Turai a cikin dare",
+   "iz": "izobreteniya-02-04"
+  },
+  "🎮 Числа \"Знамени-2\"": {
+   "t": "Lambobi na \"Flag-2\"",
+   "iz": "izobreteniya-02-04"
+  }
+ }
+}
