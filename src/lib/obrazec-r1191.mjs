@@ -92,7 +92,7 @@ html[data-obrazec="r1191"] .hero-fig .scene-cap-t{display:block;white-space:nowr
 html[data-obrazec="r1191"] .hero-fig .scene-cap summary{display:flex;gap:8px;align-items:center;min-width:0}
 html[data-obrazec="r1191"] .hero-fig .scene-cap-m .o{font-size:0}html[data-obrazec="r1191"] .hero-fig .scene-cap-m .o::before{content:"ⓘ";font-size:16px}
 html[data-obrazec="r1191"] .hero-fig .scene-hint{display:none}
-@media (max-width:520px){html[data-obrazec="r1191"] .hero-fig .hero-scene{max-height:42vh}html[data-obrazec="r1191"] .hero-lead h1{margin-top:6px}
+@media (max-width:520px){html[data-obrazec="r1191"] .hero-fig .hero-scene{max-height:32vh}html[data-obrazec="r1191"] .hero-lead h1{margin-top:6px}
 html[data-obrazec="r1191"] .hero-lead .date-origin,html[data-obrazec="r1191"] .hero-lead .who,html[data-obrazec="r1191"] .hero-lead .museum{display:none}}
 html[data-obrazec="r1191"] body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 html[data-obrazec="r1191"] #quiz,html[data-obrazec="r1191"] .wrap{scroll-margin-bottom:96px}
