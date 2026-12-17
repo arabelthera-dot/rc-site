@@ -270,7 +270,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
 
 <header class="top">
   <div class="b1">{s('portalImya')}</div>
-  <div class="b2">{s('portalSub')} · {s('slogan')}</div>
+  <div class="b2">{obr ? s('portalSub') : `${s('portalSub')} · ${s('slogan')}`}</div>
   <div class="b3">{muzeyName}</div>
   <div class="b4">{DEVIZ}</div>
   {/* Серия — в одной обёртке со счётом: обёртка берёт место счёта (header.top .score), плашки внутри — в ряд */}

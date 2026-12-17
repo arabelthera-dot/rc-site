@@ -9,6 +9,7 @@
 import { cspVkl, cspMeta } from '../lib/csp.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import YAML from 'yaml';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -613,6 +614,13 @@ export default function fullPages() {
           for (const k of kartochki()) if (k.muzei === museum && k.adres === 'den') {
             anketa.add(k.key);
             if (k.lead?.h1) h1Shablona.set(k.key, k.lead.h1.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+          }
+          // Скрытая или ещё не вышедшая карточка тоже выбирает представление дня. Иначе kartochki() её отфильтрует,
+          // а старый full-pages запишется поверх «Дня готовится» и покажет посетителю другое содержание (Р1196).
+          const shablonSrc = path.join('src/content/dni-shablon', museum);
+          for (const f of fs.existsSync(shablonSrc) ? fs.readdirSync(shablonSrc).filter((f) => f.endsWith('.yaml')) : []) {
+            const k = YAML.parse(fs.readFileSync(path.join(shablonSrc, f), 'utf8'));
+            if (k.adres === 'den') anketa.add(k.key);
           }
           const htmlKeys = fs.existsSync(path.join(SRC, museum)) ? fs.readdirSync(path.join(SRC, museum)).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)) : [];
           const jobs = [...new Set([...htmlKeys, ...anketa])].sort().flatMap((key) => {
