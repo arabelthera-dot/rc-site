@@ -272,7 +272,7 @@ const ZUM_JS = `(function(){var Z=window.RC_ZOOM;if(!Z)return;var AR=Z.h/Z.w;if(
   <div class="b1">{s('portalImya')}</div>
   <div class="b2">{obr ? s('portalSub') : `${s('portalSub')} · ${s('slogan')}`}</div>
   <div class="b3">{muzeyName}</div>
-  <div class="b4">{DEVIZ}</div>
+  {!obr && <div class="b4">{DEVIZ}</div>}
   {/* Серия — в одной обёртке со счётом: обёртка берёт место счёта (header.top .score), плашки внутри — в ряд */}
   {vspomni ? <div class="score rc-schet"><Fragment set:html={`<style>${seriyaCss}</style>`} /><div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div><Fragment set:html={seriyaHtml(s('denSeriyaTitle'))} /></div>
     : <div class="score" id="scoreBox" title={s('denBallyTitle')}>⭐ <span id="score">0</span> / 100</div>}
