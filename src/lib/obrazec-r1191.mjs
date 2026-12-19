@@ -86,14 +86,16 @@ export const sohranitHtml = (d) => `<section class="block" id="sohranit" data-de
 // «Ещё в этом зале»: оглавление разделов за путём; разделы сверх десяти открытых — свёрнуты, раскрываются по ссылке.
 export const zalHtml = () => `<nav class="block" id="eshche-v-zale" aria-label="Ещё в этом зале"><div class="wrap"><div class="kicker">Ещё в этом зале</div><ol id="zal-spisok"></ol></div></nav>`;
 
+// Подпись оставляет родные «ещё/свернуть»: font-size:0 + псевдоэлемент ⓘ ронял WebKit при раскладке сцены.
 export const OBRAZEC_CSS = `html[data-obrazec="r1191"] .crumbs{display:none}
 @media (min-width:700px){html[data-obrazec="r1191"] .crumbs{display:block}}
 html[data-obrazec="r1191"] .hero-fig .scene-cap-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-obrazec="r1191"] .hero-fig .scene-cap summary{display:flex;gap:8px;align-items:center;min-width:0}
-html[data-obrazec="r1191"] .hero-fig .scene-cap-m .o{font-size:0}html[data-obrazec="r1191"] .hero-fig .scene-cap-m .o::before{content:"ⓘ";font-size:16px}
 html[data-obrazec="r1191"] .hero-fig .scene-hint{display:none}
-@media (max-width:520px){html[data-obrazec="r1191"] .hero-fig .hero-scene{max-height:42vh}html[data-obrazec="r1191"] .hero-lead h1{margin-top:6px}
-html[data-obrazec="r1191"] .hero-lead .date-origin,html[data-obrazec="r1191"] .hero-lead .who,html[data-obrazec="r1191"] .hero-lead .museum{display:none}}
+@media (max-width:520px){html[data-obrazec="r1191"] .hero-fig .hero-scene{max-height:32vh}html[data-obrazec="r1191"] .hero-lead h1{margin-top:0}
+html[data-obrazec="r1191"] .hero-lead .hook{margin-top:2px}
+html[data-obrazec="r1191"] .hero-lead .date-origin,html[data-obrazec="r1191"] .hero-lead .who,html[data-obrazec="r1191"] .hero-lead .museum,html[data-obrazec="r1191"] .hero-lead .date-chip{display:none}}
+@media (max-width:520px) and (max-height:700px){html[data-obrazec="r1191"] .hero-fig .hero-scene{max-height:130px!important}}
 html[data-obrazec="r1191"] body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 html[data-obrazec="r1191"] #quiz,html[data-obrazec="r1191"] .wrap{scroll-margin-bottom:96px}
 html[data-obrazec="r1191"] #quiz .wrap,html[data-obrazec="r1191"] #stavka .wrap{padding-right:max(16px,64px)}
