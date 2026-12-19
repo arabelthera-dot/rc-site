@@ -1,0 +1,861 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Аэропоезд из 1933-го\"": {
+   "t": "\"1933 yil samolyot poyezdi\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Аэропоезд из 1933-го\" - \"За рулем\"": {
+   "t": "\"1933-yilgi samolyot\" — \"Rulda\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Гирокар - дитя костромского губернатора Шиловского\"": {
+   "t": "\"Girokar — Kostrom gubernatori Shilovskiyning farzandi\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Гирокар - дитя костромского губернатора Шиловского\" - \"Колеса.ру\", 18.06.2015": {
+   "t": "\"Girokar — Kostrom gubernatori Shilovskiyning farzandi\" — \"Kolosa.ru\", 18.06.2015",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"За рулем\"": {
+   "t": "\"Mashina haydayotganda\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Инструкция по борьбе с плохими дорогами: кто придумал монорельс\" - \"Сноб\"": {
+   "t": "\"Yomon yo'llarga qarshi kurash bo'yicha ko'rsatmalar: monorellarni kim ixtiro qilgan\" — \"Snob\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Колеса.ру\", 18.06.2015": {
+   "t": "\"Kelosa.ru\", 2015 yil 18 iyun",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Монорельс в России\"": {
+   "t": "\"Rossiyadagi monorel\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Москва.": {
+   "t": "\"Moskva.",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Москва. Прогулка\"": {
+   "t": "\"Moskva. Sayohat qilish\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Первая подвесная железная дорога\" - PetersburgLike": {
+   "t": "\"Birinchi osma temir yo'l\" — PetersburgLike",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эльмановская дорожка на столбах\"": {
+   "t": "\"Elmonning ustunlar ustidagi yo'li\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эльмановская дорожка на столбах\" - \"Москва.": {
+   "t": "\"Elman ustunlaridagi yo'lakcha\" — \"Moskva.",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эльмановская дорожка на столбах\" - \"Москва. Прогулка\"": {
+   "t": "\"Elman ustunlaridagi yo'lakcha\" — \"Moskva. Sayohat qilish\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "\"Эпоха акробатов: однорельсовые железные дороги\" - \"Техинсайдер\"": {
+   "t": "\"Akrobatlar davri: yagona temir yo'llar\" — \"Tehinsayder\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "120 км/ч": {
+   "t": "120 km / soat",
+   "iz": "izobreteniya-02-14"
+  },
+  "14 февраля - день музея; дорогу на столбах Эльманов построил около 1820 года.": {
+   "t": "14 fevral — muzey kuni; Elmanov ustunlar ustidagi yo'lni taxminan 1820 yilda qurgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "14 февраля - день музея; точная дата постройки дороги Эльманова неизвестна, ее относят к 1820 году.": {
+   "t": "14 fevral — muzey kuni; Elmanov yo'li Troyka postida aniq sanasi noma'lum, u 1820 yilga tegishli.",
+   "iz": "izobreteniya-02-14"
+  },
+  "14 февраля · Первый в мире монорельс": {
+   "t": "14 fevral · Dunyodagi birinchi monorel",
+   "iz": "izobreteniya-02-14"
+  },
+  "1820 · Мячково под Москвой": {
+   "t": "1820 · Moskva yaqinidagi Myachkov",
+   "iz": "izobreteniya-02-14"
+  },
+  "2,75 тонны": {
+   "t": "2,75 tonna",
+   "iz": "izobreteniya-02-14"
+  },
+  "27 тонн": {
+   "t": "27 tonna",
+   "iz": "izobreteniya-02-14"
+  },
+  "275 килограммов": {
+   "t": "275 kilogramm",
+   "iz": "izobreteniya-02-14"
+  },
+  "420 км/ч": {
+   "t": "420 km / soat",
+   "iz": "izobreteniya-02-14"
+  },
+  "5 лет": {
+   "t": "5 yil",
+   "iz": "izobreteniya-02-14"
+  },
+  "51 км": {
+   "t": "51 km uzoqlikda",
+   "iz": "izobreteniya-02-14"
+  },
+  "511 км": {
+   "t": "511 kilometr",
+   "iz": "izobreteniya-02-14"
+  },
+  "5110 км": {
+   "t": "5110 km",
+   "iz": "izobreteniya-02-14"
+  },
+  "А в тысяча девятьсот пятьдесят четвертом на Камчатке задумали самый длинный монорельс в мире - пятьсот одиннадцать километров.": {
+   "t": "O'n to'qqiz yuz ellik to'rtinchi yilda Kamchatkada dunyodagi eng uzun monorail — 511 kilometr loyihalashtirildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Акварельный рисунок: над набережной на тонких опорах летит длинный обтекаемый вагон, внизу автомобили и прохожие, в небе дирижабль": {
+   "t": "Akvarel rasm: qirg'oqda uzun vagon uchib o'tadi, quyida mashinalar va yo'lovchilar, osmonda dirijabl",
+   "iz": "izobreteniya-02-14"
+  },
+  "Англичанин взял патент на такую дорогу только через год.": {
+   "t": "Bir yil o'tgach inglizlar bunday yo'l uchun patent olishdi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд Вальднера": {
+   "t": "Waldner aeroporozi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд Вальднера придумал музыкант-самоучка, его модель неслась в парке Горького со скоростью сто двадцать километров в час.": {
+   "t": "Valdnerning samolyotini o'z-o'zini o'rgatgan musiqachi yaratgan, uning modeli Gorkiy bog'ida soatiga yuz yigirma kilometr tezlikda uchib yurgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд Вальднера придумал музыкант-самоучка, его модель неслась в парке Горького со скоростью сто двадцать километров в час. Циолковский придумал поезд без колес на семьсот двадцать километров в час и первым в мире предложил ему \"юбку\". В тысяча девятьсот тридцать четвертом году в нижегородской тайге пустили монорельс на пятьдесят километров, и он пятнадцать лет возил лес. А в тысяча девятьсот пятьдесят четвертом на Камчатке задумали самый длинный монорельс в мире - пятьсот одиннадцать километров.": {
+   "t": "Valdnerning samolyotini o'z-o'zini o'rgatgan musiqachi yaratgan, uning modeli Gorkiy bog'ida soatiga yuz yigirma kilometr tezlikda uchib yurgan. Tsiolkovskiy soatiga yetti yuz yigirma kilometr tezlikda harakatlanadigan g'ildiraksiz poyezdni ixtiro qildi va dunyodagi birinchi \"yupqa\" ni taklif qildi. Bir ming to'qqiz yuz o'ttiz to'rtinchi yilda Nigeorod tog'ida ellik kilometr uzunlikda monorelka ishga tushirildi va u o'n besh yil davomida o'rmonni boshqardi. O'n to'qqiz yuz ellik to'rtinchi yilda Kamchatkada dunyodagi eng uzun monorail — 511 kilometr loyihalashtirildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд придумал музыкант-самоучка, его модель неслась в парке Горького 120 км/ч": {
+   "t": "Aero-poyezd o'z-o'zini o'rgatgan musiqachi tomonidan ishlab chiqilgan, uning modeli Gorkiy bog'ida soatiga 120 km tezlikda uchib yurgan",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд придумал музыкант-самоучка, его модель неслась в парке Горького 120 км/ч.": {
+   "t": "Aero-poyezdni o'z-o'zini o'rgatgan musiqachi ixtiro qilgan, uning modeli Gorkiy bog'ida soatiga 120 km tezlikda uchib yurgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Аэропоезд, тайга и Камчатка": {
+   "t": "Samolyot, taiga va Kamchatka",
+   "iz": "izobreteniya-02-14"
+  },
+  "Баландин Еварест Александрович": {
+   "t": "Balandin Yevarest Aleksandrovich",
+   "iz": "izobreteniya-02-14"
+  },
+  "Бреннан, строивший гиропоезд в Англии, прокатился у Шиловского и признал: сам не додумался": {
+   "t": "Brennan Angliyada giro-poyezd qurgan, Shilovskiydan yurib o'tgan va tan olgan: o'zi o'ylamagan",
+   "iz": "izobreteniya-02-14"
+  },
+  "Бреннан, строивший гиропоезд в Англии, прокатился у Шиловского и признал: сам не додумался.": {
+   "t": "Brennan Angliyada giro-poyezd qurib, Shilovskiy bilan uchrashadi va tan oladi: o'zi bu haqda o'ylamagan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\", 1905": {
+   "t": "\"Yuqori tezlikdagi osma elektr bir relli temir yo'l\" risolasi, 1905",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\".": {
+   "t": "\"Katta tezlikdagi elektr tekis temir yo'li\" risolasi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II": {
+   "t": "\"Katta tezlikdagi elektr tekis temir yo'li\" risolasi. II qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "\"Katta tezlikdagi elektr tekis temir yo'li\" risolasi. II qism, 1905, Sankt-Peterburg tarixi davlat muzeyi — RF muzey fondining Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II, 1905. Хранит Государственный музей истории Санкт-Петербурга.": {
+   "t": "\"Katta tezlikdagi elektr tekis temir yo'li\" risolasi. II qism, 1905 yil. Sankt-Peterburg tarixi davlat muzeyi tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III": {
+   "t": "\"Katta tezlikdagi elektr tekis temir yo'li\" risolasi. uchinchi qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "\"Katta tezlikdagi elektr tekis temir yo'li\" risolasi. III qism, 1905, Sankt-Peterburg tarixi davlat muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III, 1905. Хранит Государственный музей истории Санкт-Петербурга.": {
+   "t": "\"Katta tezlikdagi elektr tekis temir yo'li\" risolasi. III qism, 1905 yil. Sankt-Peterburg tarixi davlat muzeyi tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\"": {
+   "t": "\"Valdner tizimi aeroporozi\" bukleti",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\", 1933, Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "\"Valdner tizimi aeroporozi\" bukleti, 1933, Rossiya zamonaviy tarixi davlat markaziy muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\", 1933.": {
+   "t": "\"Valdner tizimidagi aeropoyezd\" bukleti, 1933.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Буклет \"Аэропоезд системы Вальднера\", 1933. Хранит Государственный центральный музей современной истории России.": {
+   "t": "\"Valdner tizimidagi aeropoyezd\" bukleti, 1933. Rossiyaning zamonaviy tarixi davlat markaziy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1835 году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать": {
+   "t": "1835 yilda hisob-kitob qilingan: Elmanov yoʻlida bitta ot oʻn oltitaga tortadi",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1835 году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать.": {
+   "t": "1835 yilda hisob-kitob qilingan: Elmanov yo'lida bitta ot o'n oltitasini tortadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1900 году вагон Романова при торможении возвращал ток обратно в сеть": {
+   "t": "1900-yilda Romanov vagoni toraytirilganda elektrni qayta tarmoqqa qaytargan",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1904 году Романов обещал поезд Петербург - Москва на 200 км/ч, и министерство одобрило": {
+   "t": "1904 yilda Romanov Peterburg-Moskva poyezdini soatiga 200 km tezlikda yurishni va'da qilgan, vazirlik esa",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1905 году Романов предложил монорельс Аляска - Сибирь с тоннелем под Беринговым проливом": {
+   "t": "1905 yilda Romanov Alyaska — Sibir monorelkasini Bering boʻgʻozidagi tunnel bilan taklif qildi",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1911 году в Томске Вайнберг возил вагончик на магнитах и мечтал о 1000 км/ч в трубе": {
+   "t": "1911 yilda Tomskda Vaynberg magnitli vagonchaga minib, 1000 km/soat tezlikni orzu qilardi",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1914 году в Лондоне двухколесная машина Шиловского в 2,75 тонны стояла и не падала": {
+   "t": "1914 yilda Londonda Shilovskiyning 2,75 tonnalik ikki g'ildirakli mashinasi to'xtab qoldi va qulamadi",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1914 году в Лондоне двухколесная машина Шиловского в 2,75 тонны стояла и не падала.": {
+   "t": "1914 yilda Londonda Shilovskiyning 2,75 tonnalik ikki g'ildirakli mashinasi to'xtagan va yiqilib tushmagan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1921 году за четыре месяца под Петроградом проложили 12 км пути для гиропоезда": {
+   "t": "1921 yilda Petrogradda to ' rt oy ichida 12 kilometr yo ' l qurildi",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1934 году в нижегородской тайге пустили монорельс на 50 км, и он возил лес 15 лет": {
+   "t": "1934 yilda Nizhniy Novgorod taygasida 50 km uzunlikdagi monorelka ishga tushirildi va u o'rmonni 15 yil davomida boshqardi",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1934 году в нижегородской тайге пустили монорельс на 50 км, и он возил лес 15 лет.": {
+   "t": "1934 yilda Nizhniy Novgorod taygasida 50 km uzunlikdagi monorels ishga tushirilgan va u o'rmonni 15 yil davomida boshqargan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1954 году на Камчатке задумали самый длинный монорельс в мире - 511 км": {
+   "t": "1954 yilda Kamchatkada dunyodagi eng uzun monorels — 511 km loyihalashtirildi",
+   "iz": "izobreteniya-02-14"
+  },
+  "В 1954 году на Камчатке задумали самый длинный монорельс в мире - 511 км.": {
+   "t": "1954 yilda Kamchatkada dunyodagi eng uzun monorels — 511 km.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча восемьсот тридцать пятом году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать.": {
+   "t": "Bir ming sakkiz yuz o'ttiz beshinchi yilda hisoblab chiqildi: Elmanov yo'lida bitta ot o'n oltitaga tortadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятисотом году вагон Романова при торможении возвращал ток обратно в сеть. В тысяча девятьсот четвертом Романов обещал поезд Петербург - Москва на двести километров в час, и министерство одобрило. В тысяча девятьсот пятом Романов предложил монорельс Аляска - Сибирь с тоннелем под Беринговым проливом. А в тысяча девятьсот одиннадцатом году в Томске Вайнберг возил вагончик на магнитах и мечтал о тысяче километров в час в трубе.": {
+   "t": "1990 yilda Romanov vagoni to'xtatilganda elektr tarmog'iga qaytadi. 1400 yilda Romanov Peterburg-Moskva poyezdini soatiga ikki yuz kilometr tezlikda yurishni va'da qilgan edi, vazirlik buni ma'qulladi. 1990 yilda Romanov Bering bo'g'ozidagi tunnel bilan Alyaska — Sibir monorelkasini taklif qildi. To'qqiz yuz o'n birinchi yilda Tomskda Vaynberg magnitli vagon haydab, soatiga ming kilometr tezlikda harakatlanishni orzu qilgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятьсот двадцать первом году за четыре месяца под Петроградом проложили двенадцать километров пути для гиропоезда.": {
+   "t": "Bir ming to'qqiz yuz yigirma birinchi yilda Petrograd atrofida to'rt oy ichida giro poyezdlari uchun o'n ikki kilometr yo'l qurildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В тысяча девятьсот тридцать четвертом году в нижегородской тайге пустили монорельс на пятьдесят километров, и он пятнадцать лет возил лес.": {
+   "t": "Bir ming to'qqiz yuz o'ttiz to'rtinchi yilda Nigeorod tog'ida ellik kilometr uzunlikda monorelka ishga tushirildi va u o'n besh yil davomida o'rmonni boshqardi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров": {
+   "t": "V. Izmerov",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров, \"Монорельс в России\", часть 1": {
+   "t": "V. Izmerov, \"Rossiya monorelsi\", 1-qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров, \"Монорельс в России\", часть 2": {
+   "t": "V. Izmerov, \"Rossiyadagi monorel\", 2-qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "В. Измеров, \"Монорельс в России\", часть 3": {
+   "t": "V. Izmerov, \"Rossiyadagi monorel\", 3-qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "Вальднер разгонял вагон винтом": {
+   "t": "Waldner vagonni vint bilan tezlashtirgan",
+   "iz": "izobreteniya-02-14"
+  },
+  "Вдоль дороги ставят ряд столбов": {
+   "t": "Yoʻl boʻylab qator ustunlar oʻrnatilmoqda",
+   "iz": "izobreteniya-02-14"
+  },
+  "Гирокар Шиловского": {
+   "t": "Giroqar Shilovskiy",
+   "iz": "izobreteniya-02-14"
+  },
+  "Гиропоезд Шиловского рассчитывал Жуковский - сам отец русской авиации": {
+   "t": "Shilovskiyning giropoyezdi rus aviatsiyasining otasi Jukovskiyni kutib turardi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Гиропоезд Шиловского рассчитывал Жуковский - сам отец русской авиации.": {
+   "t": "Shilovskiyning giropoyezdi rus aviatsiyasining otasi Jukovskiyni kutib turardi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Главный инженер монорельса": {
+   "t": "Monorelsning bosh muhandisi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Голос ведет по залу первого монорельса: от дороги Эльманова на столбах через поезда Романова и гирокар Шиловского к лесному монорельсу в тайге.": {
+   "t": "Ovoz birinchi monorels zalini olib boradi: Elmanov yo'lidan ustunlarda Romanov va Shilovskiy poyezdlari orqali o'rmon monorelsigacha.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Голос ведет по залу первого монорельса: от дороги Эльманова на столбах через поезда Романова и гирокар Шиловского к лесному монорельсу в тайге. Четыре остановки.": {
+   "t": "Ovoz birinchi monorels zalini olib boradi: Elmanov yo'lidan ustunlarda Romanov va Shilovskiy poyezdlari orqali o'rmon monorelsigacha. To'rtta to'xtash joyi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\".": {
+   "t": "Rossiya Federatsiyasining muzey jamg'armasi davlat katalogi, \"Buyuk tezlikdagi elektr tekis temir yo'li\".",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть II": {
+   "t": "Rossiya Federatsiyasining muzey jamg'armasi davlat katalogi, \"Buyuk tezlikdagi elektr tekis temir yo'li\". II qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Брошюра \"Подвесная электрическая однорельсовая железная дорога большой скорости\". Часть III": {
+   "t": "Rossiya Federatsiyasining muzey jamg'armasi davlat katalogi, \"Buyuk tezlikdagi elektr tekis temir yo'li\". uchinchi qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Буклет \"Аэропоезд системы Вальднера\"": {
+   "t": "Rossiya Federatsiyasining muzey jamg'armasi davlat katalogi, \"Valdner tizimi aeroporozi\" bukleti",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Книга К. Э. Циолковского \"Космические ракетные поезда\"": {
+   "t": "RF muzey jamg'armasi davlat katalogi, K. E. Tsiolkovskiyning \"Kosmik raketa poyezdlari\" kitobi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Лабас А. А., \"Аэропоезд С. С. Вальднера\"": {
+   "t": "Rossiya Federatsiyasi muzey jamg'armasining davlat katalogchisi, A.A. Labas, \"S.S. Valdner aeropoyezdi\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Модель действующая \"Аэропоезд Вальднера\"": {
+   "t": "RF muzey jamg'armasining davlat katalogi, amaldagi \"Valdner aeropoyezdi\" modeli",
+   "iz": "izobreteniya-02-14"
+  },
+  "Госкаталог музейного фонда РФ, Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\"": {
+   "t": "Rossiya Federatsiyasining muzey jamg'armasi davlat katalogi, \"To'xtovli bitta relsli Churilovo temir yo'lining Stakhanovchilar\" fotokopisi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Групповой снимок: около тридцати рабочих в кепках и ватниках сидят и стоят у бревенчатой стены": {
+   "t": "Jamoa surati: taxminan oʻttiz ishchi kepka va qovurgʻoch kiygan holda yogʻoch devor yonida oʻtirib turibdi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Двухколесная машина Шиловского весом две и три четверти тонны стоит и не падает.": {
+   "t": "Shilovskiyning ikki va uch chorak tonna og'irlikdagi ikki g'ildirakli mashinasi turibdi va yiqilib tushmaydi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Для викторины нужен JavaScript. Ответы: шестнадцать; 2,75 тонны; 15 лет; 120 км/ч; 511 км.": {
+   "t": "Bu savollar uchun JavaScript kerak. Javoblar: o ' n olti; 2,75 tonna; 15 yil; 120 km/soat; 511 km.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Ивана Эльманова в Мячкове под Москвой, 1820 год, - первый в мире монорельс: повозка катилась по одному брусу на столбах.": {
+   "t": "Moskva yaqinidagi Myachkovdagi Ivan Elmanov yo'li, 1820 yil — dunyodagi birinchi monorels: arava ustunlar ustida bitta blokda aylanardi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Ивана Эльманова в Мячкове под Москвой, 1820 год, - первый в мире монорельс: повозка катилась по одному брусу на столбах. Англичанин взял патент на такую дорогу только через год.": {
+   "t": "Moskva yaqinidagi Myachkovdagi Ivan Elmanov yo'li, 1820 yil — dunyodagi birinchi monorels: arava ustunlar ustida bitta blokda aylanardi. Bir yil o'tgach inglizlar bunday yo'l uchun patent olishdi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Эльманова": {
+   "t": "Elmanov yo ' li",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорога Эльманова на столбах": {
+   "t": "Elmanov yoʻli ustunlar ustida",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дороги": {
+   "t": "Yoʻllar",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дороги на одном рельсе": {
+   "t": "Bir temir yo ' ldagi yo ' llar",
+   "iz": "izobreteniya-02-14"
+  },
+  "Дорогу до Москвы, на которую купцы дали денег, он так и не довел.": {
+   "t": "Savdogarlar sotib olgan Moskvaga olib boradigan yo'lni u qurib bo'lmaydi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Еще 5 - про поезда на одном рельсе": {
+   "t": "Yana 5 tasi — bitta temir yo ' ldagi poezdlar to ' g ' risida",
+   "iz": "izobreteniya-02-14"
+  },
+  "Желтая бумажная обложка книги Циолковского \"Космические ракетные поезда\", Калуга": {
+   "t": "Tsiolkovskiyning \"Kosmik raketa poyezdlari\" kitobining sariq qog'oz muqovasi, Kaluga",
+   "iz": "izobreteniya-02-14"
+  },
+  "За сколько лошадей тянет одна на дороге Эльманова?": {
+   "t": "Elmanov yo'lida bir kishiga qancha ot kerak bo'ladi?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Здравствуйте. Мы в зале первого в мире монорельса. Мячково под Москвой, около тысяча восемьсот двадцатого года. Мастер Иван Эльманов пустил повозку по одному брусу на столбах, а англичанин взял патент на такую дорогу только через год. Повозка Эльманова - три яруса и двадцать один метр длины, и все на одном брусе. На модели Эльманова повозку с десятью пудами гирь катали одним пальцем. В тысяча восемьсот тридцать пятом году посчитали: на дороге Эльманова одна лошадь тянет за шестнадцать.": {
+   "t": "Xush kelibsiz. Biz dunyodagi birinchi monorel ustida turibmiz. Moskva yaqinidagi Ballovo, taxminan ming sakkiz yuz yigirmanchi yil. Ustoz Ivan Elmanov ustunlar ustida bir-biriga bog'liq bo'lgan aravalarni ishga tushirdi, ingliz esa bunday yo'l uchun patentni faqat bir yildan so'ng oldi. Elmanovning aravachasi uch qavatli va yigirma bir metr uzunlikdagi bo'lib, hammasi bitta barda joylashgan. Elmanov modelida o'n pudli g'irlarni bir barmoq bilan aylantirish mumkin. Bir ming sakkiz yuz o'ttiz beshinchi yilda hisoblab chiqildi: Elmanov yo'lida bitta ot o'n oltitaga tortadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Как повозка встала на один брус": {
+   "t": "Qoʻriqchi minorasi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Какой длины монорельс задумали на Камчатке в 1954 году?": {
+   "t": "1954 yilda Kamchatkada monorelning uzunligi qancha bo'lishi kerak edi?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Картина · Аэропоезд": {
+   "t": "Rasm · Aeropoyezd",
+   "iz": "izobreteniya-02-14"
+  },
+  "Картина А. А. Лабаса \"Аэропоезд С. С. Вальднера\", 1934": {
+   "t": "A.A.Labasning \"S.S.Valdner aeropoyezdi\" rasmini, 1934",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\"": {
+   "t": "K. E. Tsiolkovskiyning \"Kosmik raketa poyezdlari\" kitobi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\", 1929, Музей К. Э. Циолковского - Госкаталог музейного фонда РФ": {
+   "t": "K. E. Tsiolkovskiyning \"Kosmik raketa poyezdlari\" kitobi, 1929, K",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\", 1929.": {
+   "t": "K. E. Tsiolkovskiyning \"Kosmik raketa poyezdlari\" kitobi, 1929.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Книга К. Э. Циолковского \"Космические ракетные поезда\", 1929. Хранит Музей К. Э. Циолковского.": {
+   "t": "K. E. Tsiolkovskiyning \"Kosmik raketa poyezdlari\" kitobi, 1929. K. E. Tsiolkovskiy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Колеса катятся по брусу, и лошадь тянет груз почти без трения": {
+   "t": "G'ildiraklar ustun ustida siljiydi, ot esa yukni deyarli tortishmasdan tortadi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\"": {
+   "t": "Labas A.A., \"S. S. Valdnerning aeroplani\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934": {
+   "t": "Labas A. A., \"S. S. Valdnerning aviakompaniyasi\", 1934",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934, Государственная Третьяковская галерея - Госкаталог музейного фонда РФ": {
+   "t": "Labas A. A., \"Aeropoyezd S. S. Valdner\", 1934, Davlat Tretyakov galereyasi — RF muzey jamg'armasi davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934.": {
+   "t": "Labas A. A., \"S. S. Valdnerning aviakompaniyasi\", 1934.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас А. А., \"Аэропоезд С. С. Вальднера\", 1934. Хранит Государственная Третьяковская галерея.": {
+   "t": "Labas A. A., \"S. S. Valdnerning aviakompaniyasi\", 1934. Davlat Tretyakov galereyasi tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лабас Александр Аркадьевич": {
+   "t": "Labas Aleksandr Arkadyevich",
+   "iz": "izobreteniya-02-14"
+  },
+  "Лондон": {
+   "t": "London shahri",
+   "iz": "izobreteniya-02-14"
+  },
+  "МБУК \"ТМО\"": {
+   "t": "MBUK \"TMO\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Иван Эльманов построил в Мячкове под Москвой дорогу на столбах: повозка катилась по одному брусу.": {
+   "t": "Usta Ivan Elmanov Moskva yaqinidagi Myachkovda ustunlar ustida yo'l qurgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Иван Эльманов построил в Мячкове под Москвой дорогу на столбах: повозка катилась по одному брусу. Через сто лет в России строили гиропоезд Шиловского, аэропоезд Вальднера и лесные монорельсы в тайге.": {
+   "t": "Usta Ivan Elmanov Moskva yaqinidagi Myachkovda ustunlar ustida yo'l qurgan. Yuz yil o'tgach, Rossiyada Shilovskiy giro poyezdlari, Valdner aeropoyezdlari va taiqada o'rmon monorelslari qurildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Иван Эльманов пустил повозку по одному брусу на столбах, а англичанин взял патент на такую дорогу только через год.": {
+   "t": "Ustoz Ivan Elmanov ustunlar ustida bir-biriga bog'liq bo'lgan aravalarni ishga tushirdi, ingliz esa bunday yo'l uchun patentni faqat bir yildan so'ng oldi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мастер Эльманов пустил повозку по одному брусу на столбах; век спустя в России строили гиропоезд Шиловского, аэропоезд Вальднера и лесные монорельсы.": {
+   "t": "Ustoz Elmanov poyezdni ustunlar ustida bittadan yo'naltirdi; bir asr o'tgach, Rossiyada Shilovskiy giropoyezdi, Valdner aeropoyezdi va o'rmon monorelslari qurildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Машинист гиропоезда": {
+   "t": "Giro poyezd mashinisti",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель аэропоезда темно-зеленого цвета: два обтекаемых корпуса с окнами, перемычка-крыло между ними и воздушный винт впереди": {
+   "t": "Qorong'i yashil rangdagi aeropoyezd modeli: derazalari bo'lgan ikkita oqib turadigan korpus, ularning o'rtasida parmak-qopqoq va old tomonda havo vint",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\"": {
+   "t": "\"Valdner aeroporozi\" ning amaldagi modeli",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934": {
+   "t": "Faoliyat ko'rsatadigan \"Valdner aeropoyezdi\" modeli, 1934",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934, Центральный музей железнодорожного транспорта Российской Федерации - Госкаталог музейного фонда РФ": {
+   "t": "\"Valdner aeropoyezdi\" ning amaldagi modeli, 1934, Rossiya Federatsiyasining Markaziy temir yo'l transporti muzeyi — RF muzey fondining davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934.": {
+   "t": "Faoliyat ko'rsatadigan \"Valdner aeropoyezdi\" modeli, 1934.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Модель действующая \"Аэропоезд Вальднера\", 1934. Хранит Центральный музей железнодорожного транспорта Российской Федерации.": {
+   "t": "Faoliyat ko'rsatadigan \"Valdner aeropoyezdi\" modeli, 1934. Rossiya Federatsiyasining Markaziy temir yo'l transporti muzeyi tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Монорельсы Романова и Вайнберга": {
+   "t": "Romanov va Vaynberg monoreyslari",
+   "iz": "izobreteniya-02-14"
+  },
+  "Музей К. Э. Циолковского": {
+   "t": "K. E. Tsiolkovskiy muzeyi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мы в зале первого в мире монорельса.": {
+   "t": "Biz dunyodagi birinchi monorel ustida turibmiz.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мячково": {
+   "t": "To ' plamli",
+   "iz": "izobreteniya-02-14"
+  },
+  "Мячково под Москвой, около тысяча восемьсот двадцатого года.": {
+   "t": "Moskva yaqinidagi Ballovo, taxminan ming sakkiz yuz yigirmanchi yil.",
+   "iz": "izobreteniya-02-14"
+  },
+  "На модели Эльманова повозку с десятью пудами гирь катали одним пальцем": {
+   "t": "Elmanov modelida oʻn pudli arava bitta barmoq bilan aylantirilardi",
+   "iz": "izobreteniya-02-14"
+  },
+  "На модели Эльманова повозку с десятью пудами гирь катали одним пальцем.": {
+   "t": "Elmanov modelida o'n pudli g'irlarni bir barmoq bilan aylantirish mumkin.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Нижегородская область": {
+   "t": "Nizhorod viloyati",
+   "iz": "izobreteniya-02-14"
+  },
+  "Обложка второй части брошюры о подвесной однорельсовой дороге с чертежом решетчатой опоры и подвешенного вагона": {
+   "t": "Torli tayanch va osib qo ' yilgan vagon chizmasi bo ' lgan osma bir rel yo ' li to ' g ' risidagi risola ikkinchi qismining muqovasi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Ответы: шестнадцать; 2,75 тонны; 15 лет; 120 км/ч; 511 км.": {
+   "t": "Javoblar: o ' n olti; 2,75 tonna; 15 yil; 120 km/soat; 511 km.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Первый в мире монорельс": {
+   "t": "Dunyodagi birinchi monorel",
+   "iz": "izobreteniya-02-14"
+  },
+  "Первый в мире монорельс, 1820 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Dunyodagi birinchi monorels, 1820 — \"Ruslar dunyoda birinchi bo'lib nimani ixtiro qilishgan\" muzeyi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Первый в мире монорельс: в 1820 году мастер Эльманов пустил повозку по одному брусу на столбах - англичанин взял патент только через год": {
+   "t": "Dunyodagi birinchi monorels: 1820-yilda usta Elmanov ustunlar ustida bitta bron bo ' yicha poyezdni ishga tushirdi — ingliz faqat bir yildan keyin patent oldi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Петербург": {
+   "t": "Peterburg shahri",
+   "iz": "izobreteniya-02-14"
+  },
+  "Поверх столбов кладут один длинный брус": {
+   "t": "Ustunlar ustiga bitta uzun burush qo ' yiladi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка Эльманова - три яруса и 21 метр длины, и все на одном брусе": {
+   "t": "Elmanovning aravachasi uch qavatli va 21 metr uzunlikdagi bo'lib, hammasi bitta ustun ustida",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка Эльманова - три яруса и 21 метр длины, и все на одном брусе.": {
+   "t": "Elmanovning aravachasi uch qavatli va 21 metr uzunlikdagi bo'lib, hammasi bitta barda joylashgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка Эльманова - три яруса и двадцать один метр длины, и все на одном брусе.": {
+   "t": "Elmanovning aravachasi uch qavatli va yigirma bir metr uzunlikdagi bo'lib, hammasi bitta barda joylashgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Повозка висит на брусе по обе стороны, как переметная сума": {
+   "t": "Aravacha har ikki tomondagi barga osib qo'yiladi, xuddi ko'chirilgan sumka kabi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Прогулка\"": {
+   "t": "Sayohat qilish\"",
+   "iz": "izobreteniya-02-14"
+  },
+  "Путеец эстакады": {
+   "t": "Estakada sayohatchisi",
+   "iz": "izobreteniya-02-14"
+  },
+  "С какой скоростью неслась модель аэропоезда в парке Горького?": {
+   "t": "Gorkiy bog'idagi samolyot poyezdining modeli qanday tezlikda uchgan?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Сколько весила машина Шиловского в Лондоне?": {
+   "t": "Shilovskiyning mashinasi Londonda qanchaga teng edi?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Сколько лет возил лес нижегородский монорельс?": {
+   "t": "O'rmonni necha yil davomida Nizgorod monorelkasi boshqargan?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Сколько лошадей заменяет одна на дороге Эльманова?": {
+   "t": "Elmanov yo'lida bitta otning o'rniga qancha ot bor?",
+   "iz": "izobreteniya-02-14"
+  },
+  "Статья о гирокаре и гиропоезде Шиловского - блог МТС на \"Хабре\"": {
+   "t": "Giro-kar va Shilovskiy giro poyezdi haqidagi maqola — MTSning \"Habre\"dagi blogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Титульный лист брошюры \"Подвесная электрическая однорельсовая дорога большой скорости\" с чертежом вагона под эстакадой": {
+   "t": "\"Katta tezlikdagi osma elektr bitta relsli yo'l\" risolasining sarlavha sahifasi, vagon chizmasi estakada ostida",
+   "iz": "izobreteniya-02-14"
+  },
+  "Ты прошел зал дорог на одном рельсе.": {
+   "t": "Siz yo'lni bitta temir yo'lda bosib o'tdingiz.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Тысяча девятьсот четырнадцатый год, Лондон.": {
+   "t": "Bir ming to'qqiz yuz o'n to'rtinchi yil, London.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Тысяча девятьсот четырнадцатый год, Лондон. Двухколесная машина Шиловского весом две и три четверти тонны стоит и не падает. Бреннан, строивший гиропоезд в Англии, прокатился у Шиловского и признал: сам не додумался. Гиропоезд Шиловского рассчитывал Жуковский - сам отец русской авиации. В тысяча девятьсот двадцать первом году за четыре месяца под Петроградом проложили двенадцать километров пути для гиропоезда.": {
+   "t": "Bir ming to'qqiz yuz o'n to'rtinchi yil, London. Shilovskiyning ikki va uch chorak tonna og'irlikdagi ikki g'ildirakli mashinasi turibdi va yiqilib tushmaydi. Brennan Angliyada giro-poyezd qurib, Shilovskiy bilan uchrashadi va tan oladi: o'zi bu haqda o'ylamagan. Shilovskiyning giropoyezdi rus aviatsiyasining otasi Jukovskiyni kutib turardi. Bir ming to'qqiz yuz yigirma birinchi yilda Petrograd atrofida to'rt oy ichida giro poyezdlari uchun o'n ikki kilometr yo'l qurildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\"": {
+   "t": "\"Churilovo temir yo'lining bitta relsli ustunidagi Stakhanovlar\" fotokopisi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\", 1936, МБУК \"ТМО\" - Госкаталог музейного фонда РФ": {
+   "t": "\"Churilovo temir yo'lining bitta relsli ustunidagi Staxanovlar\" fotosurati, 1936, MBUK \"TMO\" — RF Davlat muzey jamg'armasi katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\", 1936.": {
+   "t": "\"Churilovo temir yo'lining bitta relsli osma stanovkalari\" fotokopisi, 1936.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Фотокопия \"Стахановцы подвесной однорельсовой Чуриловской железной дороги\", 1936. Хранит МБУК \"ТМО\".": {
+   "t": "\"Churilovo temir yo'lining bitta relsli osma stanovkalari\" fotokopisi, 1936. \"TMO\" MBUK tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Государственная Третьяковская галерея.": {
+   "t": "Davlat Tretyakov galereyasi tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Государственный музей истории Санкт-Петербурга.": {
+   "t": "Sankt-Peterburg tarixi davlat muzeyi tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит МБУК \"ТМО\".": {
+   "t": "\"TMO\" MBUK tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Музей К. Э. Циолковского.": {
+   "t": "K. E. Tsiolkovskiy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранит Центральный музей железнодорожного транспорта Российской Федерации.": {
+   "t": "Rossiya Federatsiyasining Markaziy temir yo'l transporti muzeyi tomonidan saqlanadi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Государственная Третьяковская галерея. Госкаталог музейного фонда РФ": {
+   "t": "Davlat Tretyakov galereyasida saqlanadi. RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: МБУК \"ТМО\".": {
+   "t": "\"TMO\" MBUKda saqlanmoqda.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: МБУК \"ТМО\". Госкаталог музейного фонда РФ": {
+   "t": "\"TMO\" MBUKda saqlanmoqda. RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Музей К. Э. Циолковского.": {
+   "t": "K. E. Tsiolkovskiy muzeyi saqlanmoqda.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Музей К. Э. Циолковского. Госкаталог музейного фонда РФ": {
+   "t": "K. E. Tsiolkovskiy muzeyi saqlanmoqda. RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Центральный музей железнодорожного транспорта Российской Федерации.": {
+   "t": "Rossiya Federatsiyasining Markaziy temir yo'l transporti muzeyi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Хранится: Центральный музей железнодорожного транспорта Российской Федерации. Госкаталог музейного фонда РФ": {
+   "t": "Rossiya Federatsiyasining Markaziy temir yo'l transporti muzeyi. RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Центральный музей железнодорожного транспорта Российской Федерации": {
+   "t": "Rossiya Federatsiyasining Markaziy temir yo ' l transporti muzeyi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Циолковский Константин Эдуардович": {
+   "t": "Tsiolkovskiy Konstantin Eduardovich",
+   "iz": "izobreteniya-02-14"
+  },
+  "Циолковский придумал поезд без колес на 720 км/ч и первым в мире предложил ему \"юбку\"": {
+   "t": "Tsiolkovskiy 720 km/soat tezlikda harakatlanadigan g'ildiraksiz poyezdni ixtiro qildi va dunyodagi birinchi \"kiyim\" ni taklif qildi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Циолковский придумал поезд без колес на семьсот двадцать километров в час и первым в мире предложил ему \"юбку\".": {
+   "t": "Tsiolkovskiy soatiga yetti yuz yigirma kilometr tezlikda harakatlanadigan g'ildiraksiz poyezdni ixtiro qildi va dunyodagi birinchi \"yupqa\" ni taklif qildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть II": {
+   "t": "II qism",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть II, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "II qism, 1905, Sankt-Peterburg tarixi davlat muzeyi — RF muzey fondining Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть II, 1905.": {
+   "t": "II qism, 1905 yil.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть III, 1905, Государственный музей истории Санкт-Петербурга - Госкаталог музейного фонда РФ": {
+   "t": "III qism, 1905, Sankt-Peterburg tarixi davlat muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Часть III, 1905.": {
+   "t": "III qism, 1905 yil.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Через сто лет в России строили гиропоезд Шиловского, аэропоезд Вальднера и лесные монорельсы в тайге.": {
+   "t": "Yuz yil o'tgach, Rossiyada Shilovskiy giro poyezdlari, Valdner aeropoyezdlari va taiqada o'rmon monorelslari qurildi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Черная обложка буклета с золотой надписью \"Аэропоезд системы Вальднера С. С.\", Москва": {
+   "t": "Bukletning qora muqovasi oltin yozuv bilan \"S. S. Waldner tizimidagi Aeropoyezd\", Moskva",
+   "iz": "izobreteniya-02-14"
+  },
+  "Что придумали": {
+   "t": "Nimani oʻylab topishdi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Что сделать сейчас: выбери изобретателя и нажми на машину, которую он придумал.": {
+   "t": "Endi nima qilish kerak: ixtirochini tanlang va u yaratgan mashinani bosing.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Шиловский держал машину гироскопом": {
+   "t": "Shilovskiy mashinani giroskop bilan ushlab turdi",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов не строил монорельс с мотором: его повозку тянули лошади.": {
+   "t": "Elmanov dvigatelli monoreys qurmagan: uning arabasini otlar tortgan.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов не строил монорельс с мотором: его повозку тянули лошади. Дорогу до Москвы, на которую купцы дали денег, он так и не довел.": {
+   "t": "Elmanov dvigatelli monoreys qurmagan: uning arabasini otlar tortgan. Savdogarlar sotib olgan Moskvaga olib boradigan yo'lni u qurib bo'lmaydi.",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов строил под Москвой - ему досталась дорога на брусе": {
+   "t": "Elmanov Moskva yaqinida qurilish ishlarida qatnashgan — unga yoʻlning oʻzi yetib kelgan",
+   "iz": "izobreteniya-02-14"
+  },
+  "Эльманов, мастер из подмосковного Мячкова": {
+   "t": "Elmanov, Moskva yaqinidagi Myachkovdan kelgan usta",
+   "iz": "izobreteniya-02-14"
+  },
+  "гирокар Шиловского": {
+   "t": "Shilovskiy girokari",
+   "iz": "izobreteniya-02-14"
+  },
+  "дорога Эльманова на столбах": {
+   "t": "Elmanov yo ' li ustunlar ustida",
+   "iz": "izobreteniya-02-14"
+  },
+  "за столько тянет одна лошадь на дороге Эльманова - расчет 1835 года": {
+   "t": "Elmanov yo ' lidagi bitta ot shu qadar tortadi — 1835 yilgi hisob-kitob",
+   "iz": "izobreteniya-02-14"
+  },
+  "кадр": {
+   "t": "kadrlar",
+   "iz": "izobreteniya-02-14"
+  },
+  "км - камчатский проект 1954 года": {
+   "t": "km — 1954 yilgi Kamchatka loyihasi",
+   "iz": "izobreteniya-02-14"
+  },
+  "км лесного монорельса в нижегородской тайге": {
+   "t": "Quyi shahar taygasidagi o ' rmon monorelsi km",
+   "iz": "izobreteniya-02-14"
+  },
+  "лесной монорельс на 50 км": {
+   "t": "50 km darajadagi o ' rmon monorelsi",
+   "iz": "izobreteniya-02-14"
+  },
+  "лошадей": {
+   "t": "otlar",
+   "iz": "izobreteniya-02-14"
+  },
+  "лошадей заменяет одна на дороге Эльманова": {
+   "t": "Elmanov yo ' lidagi otlarning o ' rnini bitta ot egallaydi",
+   "iz": "izobreteniya-02-14"
+  },
+  "проект Романова Петербург - Москва": {
+   "t": "Romanov loyihasi Peterburg — Moskva",
+   "iz": "izobreteniya-02-14"
+  },
+  "сто": {
+   "t": "yuz",
+   "iz": "izobreteniya-02-14"
+  },
+  "тонны - гирокар Шиловского стоял на двух колесах": {
+   "t": "tonna — Shilovskiyning giyorokari ikki g ' ildirak ustida turardi",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственная Третьяковская галерея · Госкаталог": {
+   "t": "ilmiy va o ' quv maqsadlarida sitat keltirish (Rossiya Federatsiyasi FKning 1274-moddasi) · Davlat Tretyakov galereyasi · Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Государственный музей истории Санкт-Петербурга · Госкаталог": {
+   "t": "ilmiy va o ' quv maqsadlarida iqtiboslar keltirish (Rossiya FKning 1274-moddasi) · Sankt-Peterburg tarixi davlat muzeyi · Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · МБУК \"ТМО\" · Госкаталог": {
+   "t": "ilmiy va o'quv maqsadlarida iqtiboslar keltirish (Rossiya Federatsiyasining FK 1274 -moddasi) · \"TMO\" MBUK · Davlat katalog",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музей К. Э. Циолковского · Госкаталог": {
+   "t": "ilmiy va o ' quv maqsadlarida iqtiboslar keltirish (Rossiya Federatsiyasining FKning 1274-moddasi) · K. E. Tsiolkovskiy muzeyi · Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Центральный музей железнодорожного транспорта Российской Федерации · Госкаталог": {
+   "t": "ilmiy va o ' quv maqsadlarida iqtiboslar keltirish (Rossiya FKning 1274-moddasi) · Rossiya Federatsiyasining Markaziy temir yo ' l transporti muzeyi · Davlat katalogi",
+   "iz": "izobreteniya-02-14"
+  },
+  "шестнадцать": {
+   "t": "o ' n olti",
+   "iz": "izobreteniya-02-14"
+  },
+  "🎮 Чья это дорога": {
+   "t": "Bu yoʻl kimniki ?",
+   "iz": "izobreteniya-02-14"
+  }
+ }
+}

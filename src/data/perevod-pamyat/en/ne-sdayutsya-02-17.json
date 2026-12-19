@@ -1,0 +1,953 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"А дальше были крайние слова: \"Уходи в облака\"\"": {
+   "t": "\"And then there were the extreme words, 'Go to the clouds.'\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали!": {
+   "t": "\"I've been shot!",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали! Хорошо попали! Тяну на юг...\"": {
+   "t": "\"I've been shot! Good shot! Pulling south... \"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали…": {
+   "t": "\"I was shot...",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"В меня попали… Хорошо попали\" - так спокойно он доложил с горящим двигателем": {
+   "t": "\"I was shot... Good shot\", he reported calmly with the engine on fire",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Вызывай ПСО…": {
+   "t": "\"Call the PSO...",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Вызывай ПСО… (поисково-спасательный отряд)\"": {
+   "t": "\"Call the PSO... (search and rescue team) \"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Комсомольская правда\"": {
+   "t": "\"Komsomolskaya Pravda\" is a newspaper published in Russia",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Комсомольская правда\". Последние переговоры Романа Филипова с пилотом второго Су-25: \"В меня попали! Хорошо попали! Тяну на юг...\"": {
+   "t": "The truth of Komsomol. The last negotiations of Roman Filipov with the pilot of the second Su-25: \"I got shot! Good shot! Pulling south... \"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Комсомольская правда\". Почему пилот Су-25 перед смертью крикнул \"Это вам за пацанов\"": {
+   "t": "The truth of Komsomol. Why did the Su-25 pilot scream \"This is for you guys\" before he died?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Несколько террористов были убиты осколками\"": {
+   "t": "\"Several terrorists were killed by shrapnel\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Пистолет каждый выбирает сам.": {
+   "t": "\"Every man chooses his own gun.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Пистолет каждый выбирает сам. Когда мы летали, я выбрал себе пистолет Макарова. Он выбрал себе такой, который может стрелять очередями\"": {
+   "t": "\"Every man chooses his own gun. When we were flying, I chose the Makarov pistol. He picked one who can shoot in rows\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\".": {
+   "t": "\"Russian newspaper\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\". В Минобороны рассказали, как геройски погиб летчик в Сирии": {
+   "t": "\"Russian newspaper\". The Ministry of Defense told how a pilot died heroically in Syria",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\". В Сирии найдено место гибели Героя России Романа Филипова": {
+   "t": "\"Russian newspaper\". The place of death of the Hero of Russia Roman Filipov has been found in Syria",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Российская газета\". Минобороны РФ: удар нанесен по району, откуда был сбит Су-25": {
+   "t": "\"Russian newspaper\". Ministry of Defense of the Russian Federation: an attack was carried out on the area from where the Su-25 was shot down",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Тяну на юг...\"": {
+   "t": "To the south..",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Уходить пришлось с аварийным остатком топлива, хватавшим только дотянуть до аэродрома\"": {
+   "t": "\"We had to leave with only enough emergency fuel left to get us to the airfield\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\"": {
+   "t": "\"That's for the boys!\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\" - и граната в руке вместо плена": {
+   "t": "\"That's for the boys!\" and a grenade in his hand instead of a captive",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\" - и граната в руке вместо плена.": {
+   "t": "\"That's for the boys!\" And a grenade in his hand instead of a captive.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов!\": каким был Герой России Роман Филипов": {
+   "t": "\"This is for you guys!\": what was the Hero of Russia Roman Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"Это вам за пацанов\": на базе Хмеймим открыли памятник летчику Филиппову": {
+   "t": "\"This is for you guys\": a monument to pilot Filippov was opened at the Hmeimim base",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…когда освобождали Пальмиру, их командир с легкостью уводил самолет от удара зенитных установок\"": {
+   "t": "\"...when they were liberating Palmyra, their commander was able to easily steer the plane away from anti-aircraft fire\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…напечатали стоп-кадры с видео, которое распространяли террористы и сверяли \"каждый валун\"\"": {
+   "t": "\"...printed stop-motion footage from a video the terrorists were distributing and cross-checked \"every boulder\"\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…одну обойму офицер успел отстрелять полностью, а вторую - только наполовину\"": {
+   "t": "\"...one of the cartridges was completely shot off by an officer, and the other only half-shot\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…он продолжал передавать на командный пункт координаты, вызывал поисково-спасательную службу\"": {
+   "t": "\"...he continued to relay coordinates to the command post, calling for a search and rescue\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…отработал по машинам, которые приближались к оливковой роще… два автомобиля\"": {
+   "t": "\"...worked on cars that were approaching the olive grove... two cars\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…по данным радиоперехватов, в результате удара уничтожено более 30…\"": {
+   "t": "\"...according to radio intercepts, the impact destroyed more than 30\"..",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…по данным разведки, там скопились формирования числом до 3 тыс…\"": {
+   "t": "\"...according to intelligence, there are groups of up to 3,000\"..",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "\"…ранее обстрелов наших самолетов с земли там не было\"": {
+   "t": "\"there's been no shelling of our planes from the ground before\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "(поисково-спасательный отряд)\"": {
+   "t": "(search and rescue team) \"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "16 · Зина Портнова": {
+   "t": "16 by Zina Portnova",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "17 февраля - день музея; событие - последний бой майора Романа Филипова 3 февраля 2018 года.": {
+   "t": "February 17 — the day of the museum; event — the last battle of Major Roman Filipov on February 3, 2018.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "18 · Подольские курсанты": {
+   "t": "18 · The Podolsk cadets",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1978 год": {
+   "t": "It's 1978",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1980-1990-е годы": {
+   "t": "1980s and 1990s",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1990-е годы": {
+   "t": "The 1990s",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "1992 год": {
+   "t": "The year is 1992",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года два русских штурмовика Су-25 облетали зону деэскалации \"Идлиб\" в Сирии.": {
+   "t": "On 3 February 2018, two Russian Su-25 attack aircraft flew over the Idlib de-escalation zone in Syria.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года два русских штурмовика Су-25 облетали зону деэскалации \"Идлиб\" в Сирии. Ведущим был майор Роман Филипов. С земли по его самолету пустили ракету переносного зенитного комплекса. \"В меня попали! Хорошо попали! Тяну на юг...\" - спокойно доложил он ведомому. Через двадцать секунд он уже вызывал спасателей, а напарнику приказал уходить в облака.": {
+   "t": "On 3 February 2018, two Russian Su-25 attack aircraft flew over the Idlib de-escalation zone in Syria. The host was Major Roman Filipov. A portable anti-aircraft missile was fired from the ground at his plane. \"I've been shot! Good shot! \"I'm heading south\"... he calmly reported to the log. Twenty seconds later, he called for help and ordered his partner to go into the clouds.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года над сирийской провинцией Идлиб в штурмовик Су-25 майора Романа Филипова попала ракета.": {
+   "t": "On February 3, 2018, a missile hit the Su-25 of Major Roman Filipov over the Syrian province of Idlib.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года над сирийской провинцией Идлиб в штурмовик Су-25 майора Романа Филипова попала ракета. \"В меня попали! Хорошо попали! Тяну на юг...\" - спокойно доложил он.": {
+   "t": "On February 3, 2018, a missile hit the Su-25 of Major Roman Filipov over the Syrian province of Idlib. \"I've been shot! Good shot! I'm heading south\"... he reported calmly.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года штурмовик Су-25 майора Романа Филипова сбили ракетой при облете зоны деэскалации \"Идлиб\" в Сирии.": {
+   "t": "On February 3, 2018, the Su-25 attack aircraft of Major Roman Filipov was shot down by a missile while flying around the Idlib de-escalation zone in Syria.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "3 февраля 2018 года штурмовик Су-25 майора Романа Филипова сбили ракетой при облете зоны деэскалации \"Идлиб\" в Сирии. Летчик катапультировался, принял бой на земле и, окруженный боевиками, подорвал себя гранатой со словами \"Это вам за пацанов!\". Герой России (посмертно).": {
+   "t": "On February 3, 2018, the Su-25 attack aircraft of Major Roman Filipov was shot down by a missile while flying around the Idlib de-escalation zone in Syria. The pilot ejected, took the fight to the ground and, surrounded by militants, blew himself up with a grenade with the words \"This is for you guys!\". Hero of Russia (posthumously).",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "5 лет назад военный летчик Роман Филипов был сбит в Сирии и подорвал себя гранатой вместе с террористами": {
+   "t": "Five years ago, military pilot Roman Filipov was shot down in Syria and blew himself up with a grenade alongside terrorists",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "RT. \"Это вам за пацанов!\": каким был Герой России Роман Филипов": {
+   "t": "This is RT. \"This is for you guys!\": what was the Hero of Russia Roman Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "А напарнику приказал уходить в облака - спасал его, а не себя.": {
+   "t": "Telling his partner to go to the clouds was saving him, not himself.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина (АПС)": {
+   "t": "This is a Stechkin automatic pistol",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина (АПС) калибра 9 миллиметров, 1957 год.": {
+   "t": "The Stechkin automatic pistol (APS) is 9 millimeters in diameter and was manufactured in 1957.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина (АПС) калибра 9 миллиметров, 1957 год. Такой пистолет бьет очередями. Хранится в Военно-историческом музее артиллерии, инженерных войск и войск связи.": {
+   "t": "The Stechkin automatic pistol (APS) is 9 millimeters in diameter and was manufactured in 1957. It's a gun that shoots in rows. It is stored in the Military Historical Museum of Artillery, Engineering Troops and Communications Troops.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Автоматический пистолет Стечкина: длинный вороненый ствол, коричневые пластмассовые щечки на рукоятке.": {
+   "t": "Stechkin's automatic pistol: a long crowned barrel, with brown plastic cheeks on the handle.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Атаковать": {
+   "t": "Go for it",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В Минобороны рассказали, как геройски погиб летчик в Сирии": {
+   "t": "The Ministry of Defense told how a pilot died heroically in Syria",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В Сирии найдено место гибели Героя России Романа Филипова": {
+   "t": "The place of death of the Hero of Russia Roman Filipov has been found in Syria",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В переговорах - короткая команда ведомому: \"Вызывай ПСО\".": {
+   "t": "In negotiations — a short command to the recorder: \"Call the PSO\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В тот же день наши ракеты накрыли место, откуда стреляли, - больше 30 боевиков": {
+   "t": "That same day, our missiles covered the place where they fired — more than 30 militants",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "В тот же день наши ракеты накрыли место, откуда стреляли.": {
+   "t": "That same day, our missiles covered the firing site.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый": {
+   "t": "Known",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый в одиночку сжег две машины боевиков, мчавшиеся к роще, где был командир": {
+   "t": "A lone gunman torched two of the fighters' cars as they raced to the grove where the commander was",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый впервые ослушался своего командира.": {
+   "t": "It's the first time a vet disobeyed his commanding officer.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый вспоминал: голос командира не дрогнул.": {
+   "t": "The officer recalled that the commander's voice did not tremble.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый нарушил приказ \"Уходи в облака\" и остался над командиром на последнем топливе": {
+   "t": "The Veda violated the \"Go to the clouds\" order and remained above the commander on his last fuel",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый нарушил приказ и остался над командиром на последнем топливе.": {
+   "t": "The conductor disobeyed the order and remained above the commander on his last fuel.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый нарушил приказ и остался над командиром на последнем топливе. Он сжег две машины боевиков, мчавшиеся к роще, где был командир.": {
+   "t": "The conductor disobeyed the order and remained above the commander on his last fuel. He burned two of the fighters' cars as they raced to the grove where their commander was.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый ослушался приказа и остался над командиром на последнем топливе, сжег две машины, мчавшиеся к роще.": {
+   "t": "The conductor disobeyed the order and remained above the commander on the last fuel, burned two cars that were racing to the grove.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведомый остался в районе и выполнил несколько атак.": {
+   "t": "The unsub stayed in the area and carried out several attacks.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ведущим был майор Роман Филипов.": {
+   "t": "The host was Major Roman Filipov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Взрыв его гранаты унес и нескольких боевиков - плена они так и не получили": {
+   "t": "The explosion of his grenade took several fighters — captives they never got",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Взрыв унес и нескольких боевиков.": {
+   "t": "Several militants were killed in the blast.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Герой России (посмертно).": {
+   "t": "Hero of Russia (posthumously).",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Голос ведет от попадания ракеты через бой на земле - к последним словам: пять остановок.": {
+   "t": "The voice goes from the missile hit to the battle on the ground -- to the last words: five stops.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Дата условная: 17 февраля - день музея; событие - последний бой майора Романа Филипова 3 февраля 2018 года.": {
+   "t": "Conditional date: February 17 — the day of the museum; event — the last battle of Major Roman Filipov on February 3, 2018.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "День 17 · Роман Филипов": {
+   "t": "Day 17 is Roman Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "День 17 · февраль · окрестности Серакиба, провинция Идлиб, Сирия, 2018 год": {
+   "t": "The 17th day of February in the vicinity of Serakiba, Idlib province, Syria, 2018",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Доволенский историко-краеведческий музей, Госкаталог": {
+   "t": "Dowalensky historical and local history museum, the State Catalog",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Доволенский историко-краеведческий музей, Новосибирская область": {
+   "t": "Dowolensky historical and local history museum, Novosibirsk region",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ждать над ним": {
+   "t": "Waiting for him",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "За годы войны в Сирии первую ракету ПЗРК по нашим самолетам пустили в его штурмовик": {
+   "t": "In the years of war in Syria, the first missile from our planes was fired into his attack plane",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "За пацанов": {
+   "t": "For the boys",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Идлиб - зона ответственности Турции, и раньше наши самолеты там с земли не обстреливали.": {
+   "t": "Idlib is a Turkish zone of responsibility, and our planes haven't fired from the ground there before.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Имя погибшего в Сирии пилота Филипова присвоят штурмовику Су-25": {
+   "t": "The name of the pilot Filipov killed in Syria will be given to the Su-25 attack aircraft",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Как нашли место боя через два года?": {
+   "t": "How did they find the battlefield two years later?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло К-36ДМ": {
+   "t": "The K-36DM catapult chair",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло К-36ДМ, 1990-е годы.": {
+   "t": "Catapult chair K-36DM, from the 1990s.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло К-36ДМ, 1990-е годы. Такое кресло выбрасывает летчика из сбитого самолета. Хранится в Музее истории города Иркутска имени А. М. Сибирякова.": {
+   "t": "Catapult chair K-36DM, from the 1990s. That's the kind of chair that throws a pilot out of a downed plane. It is stored in the Museum of History of the city of Irkutsk named after A. M. Sibiryakov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Катапультное кресло летчика К-36ДМ: черное кожаное сиденье, серые привязные ремни, сверху подголовник, сбоку трубы и рычаги механизма.": {
+   "t": "K-36DM pilot's catapult seat: black leather seat, gray straps, head restraint on top, side of the pipe and mechanism levers.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда враги окружили его, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой.": {
+   "t": "When the enemy surrounded him, he shouted \"This is for you boys!\" and blew himself up with a grenade.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда враги окружили летчика, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой.": {
+   "t": "When the enemy surrounded the pilot, he shouted \"This is for you guys!\" and blew himself up with a grenade.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда враги окружили летчика, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой. Взрыв унес и нескольких боевиков. В тот же день наши ракеты накрыли место, откуда стреляли.": {
+   "t": "When the enemy surrounded the pilot, he shouted \"This is for you guys!\" and blew himself up with a grenade. Several militants were killed in the blast. That same day, our missiles covered the firing site.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Когда мы летали, я выбрал себе пистолет Макарова.": {
+   "t": "When we were flying, I chose the Makarov pistol.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался - туда, где, по данным разведки, скопились до 3 тысяч боевиков.": {
+   "t": "The pilot ejected to a place where, according to intelligence, up to 3 thousand militants had gathered.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался - туда, где, по данным разведки, скопились до 3 тысяч боевиков. Ведомый ослушался приказа и остался над командиром на последнем топливе, сжег две машины, мчавшиеся к роще. На земле Филипов передавал координаты и отстреливался из пистолета: одну обойму целиком, вторую наполовину. Когда враги окружили его, он крикнул \"Это вам за пацанов!\" и подорвал себя гранатой. Взрыв унес и нескольких боевиков. В тот же день наши ракеты накрыли место, откуда стреляли.": {
+   "t": "The pilot ejected to a place where, according to intelligence, up to 3 thousand militants had gathered. The conductor disobeyed the order and remained above the commander on the last fuel, burned two cars that were racing to the grove. On the ground, Filipov transmitted coordinates and fired from a pistol: one whole shell, the other half. When the enemy surrounded him, he shouted \"This is for you boys!\" and blew himself up with a grenade. Several militants were killed in the blast. That same day, our missiles covered the firing site.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался туда, где, по данным разведки, скопились до 3 тысяч боевиков.": {
+   "t": "The pilot was catapulted to a place where, according to intelligence, up to 3 thousand militants had gathered.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался туда, где, по данным разведки, скопились до 3 тысяч боевиков. У него был только пистолет. Раненый, он отстрелял полторы обоймы и до конца передавал на командный пункт координаты.": {
+   "t": "The pilot was catapulted to a place where, according to intelligence, up to 3 thousand militants had gathered. All he had was a gun. Wounded, he fired one and a half volumes and transmitted the coordinates to the command post until the end.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик катапультировался, принял бой на земле и, окруженный боевиками, подорвал себя гранатой со словами \"Это вам за пацанов!\".": {
+   "t": "The pilot ejected, took the fight to the ground and, surrounded by militants, blew himself up with a grenade with the words \"This is for you guys!\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Летчик успел катапультироваться.": {
+   "t": "The pilot managed to eject.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Место боя нашли через два года по видео самих боевиков - сверяли каждый валун": {
+   "t": "They found the site of the battle two years later on video of the militants themselves — they checked every boulder",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Место боя нашли через два года по видео самих боевиков - сверяли каждый валун.": {
+   "t": "The battle site was found two years later by video of the militants themselves — checked every boulder.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Минобороны РФ: удар нанесен по району, откуда был сбит Су-25": {
+   "t": "Ministry of Defense of the Russian Federation: an attack was carried out on the area from where the Su-25 was shot down",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель самолета-штурмовика Су-25, 1992 год.": {
+   "t": "Model of the Su-25 attack aircraft, 1992 year.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель самолета-штурмовика Су-25, 1992 год. Сделали моделисты ОКБ имени П. О. Сухого, где создан этот штурмовик. Хранится в Центральном музее Военно-воздушных сил.": {
+   "t": "Model of the Su-25 attack aircraft, 1992 year. Made by the modelers of OKB named after P. O. Sukhoi, where this assault vehicle was created. It is kept in the Central Museum of the Air Force.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель самолета-штурмовика Су-25, ОКБ имени П. О. Сухого": {
+   "t": "Model of the Su-25 attack aircraft, OKB named after P. O. Sukhoi",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель самолета-штурмовика Су-25, ОКБ имени П. О. Сухого, 1992": {
+   "t": "Model of the Su-25 attack aircraft, OKB named after P. O. Sukhoi, 1992",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25": {
+   "t": "Model of the Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 - на таком самолете летал Роман Филипов. 1980-1990-е годы.": {
+   "t": "Model of the Su-25 attack aircraft — Roman Filipov flew on such a plane. 1980-1990-ies.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 - на таком самолете летал Роман Филипов. 1980-1990-е годы. Хранится в Шебекинском историко-художественном музее.": {
+   "t": "Model of the Su-25 attack aircraft — Roman Filipov flew on such a plane. 1980-1990-ies. It is stored in the Shebek Historical and Art Museum.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 в зелено-коричневом камуфляже: красные звезды на крыльях и киле, под крыльями подвешены ракеты и бомбы, на носу желтый номер 46.": {
+   "t": "Model of the Su-25 attack aircraft in green-brown camouflage: red stars on the wings and keel, missiles and bombs hanging under the wings, yellow number 46 on the nose.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25 в пятнистом зелено-коричневом камуфляже, на носу красный номер 05, на крыльях красные звезды.": {
+   "t": "Model of the Su-25 attack aircraft in spotted green-brown camouflage, on the nose red number 05, on the wings red stars.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Модель штурмовика Су-25, 1980-1990-е": {
+   "t": "Model of the Su-25 attack aircraft, 1980-1990s",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Монино, Московская область": {
+   "t": "Monino, Moscow area",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Музей истории города Иркутска имени А. М. Сибирякова": {
+   "t": "Museum of the history of the city of Irkutsk named after A. M. Sibiryakov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Музей истории города Иркутска имени А. М. Сибирякова, Госкаталог": {
+   "t": "Museum of the history of the city of Irkutsk named after A. M. Sibiryakov, State Catalog",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "НТВ. Имя погибшего в Сирии пилота Филипова присвоят штурмовику Су-25": {
+   "t": "The NTV. The name of the pilot Filipov killed in Syria will be given to the Su-25 attack aircraft",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На земле": {
+   "t": "On the ground",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На земле Филипов передавал координаты и отстреливался из пистолета: одну обойму целиком, вторую наполовину.": {
+   "t": "On the ground, Filipov transmitted coordinates and fired from a pistol: one whole shell, the other half.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На снимке пистолета видно: одна обойма отстреляна полностью, вторая - наполовину.": {
+   "t": "You can see from the gun shot that one bullet was fully discharged, and the other half.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На таком самолете летал Роман Филипов.": {
+   "t": "This is the plane that Roman Filippov was flying in.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "На таком самолете летал Роман Филипов. Приблизь штурмовик: звезда на киле, кабина летчика, ракетные блоки под крылом.": {
+   "t": "This is the plane that Roman Filippov was flying in. Close-up of the assailant: star on keel, pilot's cabin, missile blocks under the wing.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Окруженный на земле, он до конца передавал на командный пункт координаты": {
+   "t": "Surrounded on the ground, he transmitted the coordinates to the command post",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Он выбрал себе такой, который может стрелять очередями\"": {
+   "t": "He picked one who can shoot in rows\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Он вызывал поисково-спасательную службу и вел бой.": {
+   "t": "He called the search and rescue service and fought back.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Он сжег две машины боевиков, мчавшиеся к роще, где был командир.": {
+   "t": "He burned two of the fighters' cars as they raced to the grove where their commander was.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Операция Вооруженных Сил России в Сирии": {
+   "t": "Operation of the Russian Armed Forces in Syria",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ответы: 1 - до 3 тысяч; 2 - уходить в облака; 3 - полторы; 4 - через 20; 5 - по видео самих боевиков.": {
+   "t": "Answers: 1 — up to 3 thousand; 2 — going into the clouds; 3 — one and a half; 4 — through 20; 5 — by video of the militants themselves.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Пилот второго Су-25 рассказал, как прикрывал ведущего бой майора Филипова": {
+   "t": "The pilot of the second Su-25 told how he covered the leading fight Major Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Пистолет летчик выбирает сам: отец летал с Макаровым, а Роман взял Стечкин, бьющий очередями, - им и держал врага на земле": {
+   "t": "The pilot chooses the gun himself: his father flew with Makarov, and Roman took Stechkin, striking in rows — he kept the enemy on the ground",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По видео самих боевиков": {
+   "t": "From the video of the militants themselves",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По карте": {
+   "t": "On the map",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По письму": {
+   "t": "By mail",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По району, откуда сбили штурмовик, ударили высокоточным оружием.": {
+   "t": "The area where the assailant was shot down was hit with high-precision weapons.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "По следам": {
+   "t": "Follow the trail",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Под Пальмирой, вспоминают товарищи, он легко уводил штурмовик от зенитного огня": {
+   "t": "At Palmyra, comrades recall, he easily led a stormtrooper away from the anti-aircraft fire",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Поисковики напечатали стоп-кадры с видео боевиков и шли по ним, камень за камнем.": {
+   "t": "Search engines printed stop-motion footage from the militants' videos and followed them, stone by stone.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Полторы": {
+   "t": "Two and a half",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Последние переговоры Романа Филипова с пилотом второго Су-25": {
+   "t": "Roman Filipov's last negotiations with the pilot of the second Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Последние слова из кабины - \"Тяну на юг\".": {
+   "t": "The last words from the cockpit were \"Southbound\".",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Последние слова летчика - \"Это вам за пацанов!\".": {
+   "t": "The pilot's last words were, \"This is for the boys!\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Почему пилот Су-25 перед смертью крикнул \"Это вам за пацанов\"": {
+   "t": "Why did the Su-25 pilot scream \"This is for you guys\" before he died?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Приблизь штурмовик: звезда на киле, кабина летчика, ракетные блоки под крылом.": {
+   "t": "Close-up of the assailant: star on keel, pilot's cabin, missile blocks under the wing.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Приземлился туда, где разведка насчитала до 3 тысяч боевиков, - с одним пистолетом": {
+   "t": "Landed in a place where intelligence counted up to 3,000 fighters with one gun",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Приземлился туда, где разведка насчитала до 3 тысяч боевиков, - с одним пистолетом.": {
+   "t": "Landed in a place where intelligence counted up to 3,000 fighters, with one gun.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "РИА Новости. Пилот второго Су-25 рассказал, как прикрывал ведущего бой майора Филипова": {
+   "t": "I'm not sure. The pilot of the second Su-25 told how he covered the leading fight Major Filipov",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ракета": {
+   "t": "The missile",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Раненый, он отстрелял полторы обоймы и до конца передавал на командный пункт координаты.": {
+   "t": "Wounded, he fired one and a half volumes and transmitted the coordinates to the command post until the end.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Раненый, он отстрелял полторы обоймы и не подпускал врага, пока не окружили": {
+   "t": "Wounded, he fired one-and-a-half rounds and wouldn't let the enemy in until surrounded",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Раненый, он отстрелял полторы обоймы и не подпускал врага, пока не окружили.": {
+   "t": "Wounded, he fired one and a half volumes and did not let the enemy in until they were surrounded.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ровеньский краеведческий музей, Белгородская область": {
+   "t": "The Museum of Regional Studies in Rovno, Belgorod Region",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ровеньский краеведческий музей, Госкаталог": {
+   "t": "The Rivne museum of local history, the State Register",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов": {
+   "t": "Roman Filipov is",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "The novel of Filipov — \"Russians do not give up\" — Russian civilization",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Roman Filipov — Museum of endurance and heroism \"Russians do not give up\"",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Роман Филипов · майор, летчик-штурмовик, Герой России (посмертно)": {
+   "t": "Roman Filipov · major, fighter pilot, Hero of Russia (posthumously)",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная граната Ф-1: ржавый ребристый чугунный корпус, разделенный на квадратные дольки.": {
+   "t": "Hand grenade F-1: rusty ribbed cast iron body, divided into square shells.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная противопехотная граната Ф-1": {
+   "t": "Hand grenade against infantry F-1",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная противопехотная граната Ф-1, корпус без запала.": {
+   "t": "Hand grenade F-1, the body without a fuse.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Ручная противопехотная граната Ф-1, корпус без запала. Хранится в Ровеньском краеведческом музее.": {
+   "t": "Hand grenade F-1, the body without a fuse. It is kept in the Rivne Museum of Local History.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "С горящим правым двигателем, когда отказывал и левый, он тянул штурмовик на юг, к своим": {
+   "t": "With the right engine on fire, when the left one refused, he pulled the assault car south towards his",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "С земли по его самолету пустили ракету переносного зенитного комплекса.": {
+   "t": "A portable anti-aircraft missile was fired from the ground at his plane.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Садиться рядом": {
+   "t": "Sit next to each other",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Самолет-штурмовик Су-25": {
+   "t": "The Su-25 attack aircraft",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сбитый, он первым делом приказал напарнику уходить в облака - спасал его, а не себя": {
+   "t": "When he was beaten, the first thing he did was order his partner to go into the clouds — saving him instead of himself",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сбитый, он первым делом приказал напарнику уходить в облака - спасал его, а не себя.": {
+   "t": "When he was beaten, the first thing he did was order his partner to go into the clouds — saving him instead of himself.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сделали моделисты ОКБ имени П. О. Сухого, где создан этот штурмовик.": {
+   "t": "Made by the modelers of OKB named after P. O. Sukhoi, where this assault vehicle was created.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сирия, провинция Идлиб, февраль 2018 года": {
+   "t": "Syria, province of Idlib, February 2018",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сколько боевиков, по данным разведки, было в районе, куда приземлился летчик?": {
+   "t": "How many militants did intelligence say were in the area where the pilot landed?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Сколько обойм отстрелял раненый летчик?": {
+   "t": "How many rounds did the wounded pilot fire?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют ПС-М, 1978 год.": {
+   "t": "The rescue parachute is a PS-M, 1978.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют ПС-М, 1978 год. Такой парашют спасает летчика после катапультирования. Хранится в Доволенском историко-краеведческом музее.": {
+   "t": "The rescue parachute is a PS-M, 1978. A parachute like this saves a pilot after he's ejected. It is stored in the Dovolenko Historical Museum.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют ПС-М, серия 3": {
+   "t": "The rescue parachute PS-M, series 3",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Спасательный парашют летчика: оранжевые и белые полотнища купола и длинные белые стропы свисают с перекладины.": {
+   "t": "The pilot's rescue parachute: the orange and white canvases of the dome and long white straps hang from the parapet.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "ТВ Центр.": {
+   "t": "This is TV Center.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "ТВ Центр. \"Это вам за пацанов\": на базе Хмеймим открыли памятник летчику Филиппову": {
+   "t": "This is TV Center. \"This is for you guys\": a monument to pilot Filippov was opened at the Hmeimim base",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Так рассказал отец, военный летчик Николай Филипов.": {
+   "t": "That's what my father, military pilot Nikolai Filipov told me.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такое кресло выбрасывает летчика из сбитого самолета.": {
+   "t": "That's the kind of chair that throws a pilot out of a downed plane.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такой парашют спасает летчика после катапультирования.": {
+   "t": "A parachute like this saves a pilot after he's ejected.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такой пистолет бьет очередями.": {
+   "t": "It's a gun that shoots in rows.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Такой самолет вел Роман Филипов.": {
+   "t": "This plane was piloted by Roman Filipov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Тяну на юг...\" - спокойно доложил он ведомому.": {
+   "t": "\"I'm heading south\"... he calmly reported to the log.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Тяну на юг...\" - спокойно доложил он.": {
+   "t": "I'm heading south\"... he reported calmly.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "У него был только пистолет.": {
+   "t": "All he had was a gun.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Уходи в облака": {
+   "t": "Go to the clouds",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Уходил ведомый с аварийным остатком топлива - его хватило только дотянуть до аэродрома.": {
+   "t": "The driver left with the emergency fuel residue — he only had to be dragged to the airfield.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Уходить в облака": {
+   "t": "Gone to the clouds",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хорошо попали!": {
+   "t": "Good shot!",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хорошо попали\" - так спокойно он доложил с горящим двигателем": {
+   "t": "Good shot\", he reported calmly with the engine on fire",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Военно-историческом музее артиллерии, инженерных войск и войск связи.": {
+   "t": "It is stored in the Military Historical Museum of Artillery, Engineering Troops and Communications Troops.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Доволенском историко-краеведческом музее.": {
+   "t": "It is stored in the Dovolenko Historical Museum.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Музее истории города Иркутска имени А. М. Сибирякова.": {
+   "t": "It is stored in the Museum of History of the city of Irkutsk named after A. M. Sibiryakov.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Ровеньском краеведческом музее.": {
+   "t": "It is kept in the Rivne Museum of Local History.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Центральном музее Военно-воздушных сил.": {
+   "t": "It is kept in the Central Museum of the Air Force.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Хранится в Шебекинском историко-художественном музее.": {
+   "t": "It is stored in the Shebek Historical and Art Museum.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил - филиал Центрального музея Вооруженных Сил РФ": {
+   "t": "The Central Museum of the Air Force is a branch of the Central Museum of the Russian Armed Forces",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил - филиал Центрального музея Вооруженных Сил РФ, Госкаталог": {
+   "t": "The Central Museum of the Air Force — a branch of the Central Museum of the Armed Forces of the Russian Federation, the State Catalog",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил - филиал Центрального музея Вооруженных Сил РФ, Монино, Московская область": {
+   "t": "The Central Museum of the Air Force — a branch of the Central Museum of the Armed Forces of the Russian Federation, Monino, Moscow region",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Центральный музей Военно-воздушных сил, Госкаталог": {
+   "t": "Central Museum of the Air Force, State Registry",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 2": {
+   "t": "In two",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 20": {
+   "t": "In 20 years",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 200": {
+   "t": "In two hundred",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через 2000": {
+   "t": "After 2000",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд он уже вызывал спасателей, а напарнику приказал уходить в облака.": {
+   "t": "Twenty seconds later, he called for help and ordered his partner to go into the clouds.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания он уже вызывал спасателей.": {
+   "t": "Twenty seconds after being hit, he was calling for help.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания он уже вызывал спасателей. А напарнику приказал уходить в облака - спасал его, а не себя.": {
+   "t": "Twenty seconds after being hit, he was calling for help. Telling his partner to go to the clouds was saving him, not himself.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания ракеты он уже вызывал спасателей": {
+   "t": "Twenty seconds after the missile hit, he was already calling for rescue",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через двадцать секунд после попадания ракеты он уже вызывал спасателей.": {
+   "t": "Twenty seconds after the missile hit, he was already calling for rescue.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Через сколько секунд после попадания ракеты он вызывал спасателей?": {
+   "t": "How many seconds after the missile hit did he call for rescue?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Что крикнул Роман Филипов в последнем бою?": {
+   "t": "What did Roman Filippov shout in the last battle?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Что приказал командир ведомому, когда его самолет подбили?": {
+   "t": "What was the commander's order to Vedomou when his plane was shot down?",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекино, Белгородская область": {
+   "t": "Shebekino, the Belgorod region",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекинский историко-художественный музей": {
+   "t": "Shebeki historical and art museum",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекинский историко-художественный музей, Госкаталог": {
+   "t": "Shebek historical and art museum, the State Catalog",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Шебекинский историко-художественный музей, Шебекино, Белгородская область": {
+   "t": "Shebekino historical and art museum, Shebekino, Belgorod region",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25": {
+   "t": "It's a Su-25",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25 в зелено-песочном камуфляже стоит на траве под открытым небом, под крыльями подвешены блоки ракет, на борту красный номер 66.": {
+   "t": "The Su-25 assault fighter in green-sand camouflage stands on the grass under the open sky, under the wings are suspended blocks of missiles, on board a red number 66.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25, 1975 год, конструктор Павел Осипович Сухой.": {
+   "t": "The Su-25 was launched in 1975, designed by Pavel Osipovich Sukhoi.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик Су-25, 1975 год, конструктор Павел Осипович Сухой. Такой самолет вел Роман Филипов. Хранится в Центральном музее Военно-воздушных сил.": {
+   "t": "The Su-25 was launched in 1975, designed by Pavel Osipovich Sukhoi. This plane was piloted by Roman Filipov. It is kept in the Central Museum of the Air Force.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик сбили 3 февраля 2018 года при облете зоны деэскалации \"Идлиб\".": {
+   "t": "The assailant was shot down on 3 February 2018 during a flight around the Idlib de-escalation zone.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовик сбили 3 февраля 2018 года при облете зоны деэскалации \"Идлиб\". Летчик успел катапультироваться.": {
+   "t": "The assailant was shot down on 3 February 2018 during a flight around the Idlib de-escalation zone. The pilot managed to eject.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Штурмовой авиационный полк Воздушно-космических сил России": {
+   "t": "The assault aviation regiment of the Russian Aerospace Forces",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "Это была его вторая командировка в Сирию.": {
+   "t": "This was his second tour of duty in Syria.",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "боевиков - по данным разведки - в районе, куда он приземлился": {
+   "t": "Militants, according to intelligence, in the area where he landed",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "боевиков уничтожил ответный удар": {
+   "t": "The militants were destroyed by a retaliatory strike",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "время изготовления не указано": {
+   "t": "Time of manufacture not shown",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "до 3 тысяч": {
+   "t": "up to 3 thousand",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "до 30 тысяч": {
+   "t": "up to 30 thousand",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "до 3000": {
+   "t": "up to 3000",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "к фактам 1, 9": {
+   "t": "to facts 1, 9",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "к фактам 2, 7, 10, 11": {
+   "t": "to facts 2, 7, 10, 11",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "к фактам 5, 8, 13": {
+   "t": "to facts 5, 8, 13",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "конструктор Павел Осипович Сухой": {
+   "t": "Constructor Pavel Osipovich Dry",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "моделисты модельного цеха ОКБ имени П. О. Сухого": {
+   "t": "Modelers of the P. O. Sukhoi model shop",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "обоймы": {
+   "t": "by-passes",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "обоймы отстрелял раненым": {
+   "t": "Shoot the wounded",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "окрестности Серакиба, провинция Идлиб, Сирия": {
+   "t": "Located near Serakiba, Idlib Province, Syria",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "отстрелял раненый летчик, не подпуская врага": {
+   "t": "Shot down by a wounded pilot, not letting the enemy in",
+   "iz": "ne-sdayutsya-02-17"
+  },
+  "секунд - и он уже вызывал спасателей": {
+   "t": "Seconds later, he'd be calling for help",
+   "iz": "ne-sdayutsya-02-17"
+  }
+ }
+}

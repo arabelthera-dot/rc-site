@@ -1,0 +1,965 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Андрей Скворцов, Иван Седых и Василий Павлов с противотанковыми гранатами рванулись им навстречу…": {
+   "t": "\"Andrei Skvortsov, Ivan Sedykh da Vasily Pavlov tare da muggan bindigogi masu linzami sun gudu zuwa gare su...",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Андрей Скворцов, Иван Седых и Василий Павлов с противотанковыми гранатами рванулись им навстречу… Но гвардейцы успели бросить гранаты. Три танка остановились.\"": {
+   "t": "\"Andrei Skvortsov, Ivan Sedykh da Vasily Pavlov tare da muggan bindigogi masu linzami sun gudu zuwa gare su... Amma 'yan tsaron sun harba bindigogi. Tankuna uku sun tsaya\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"В 8 часов утра… противник перешел в наступление.": {
+   "t": "\"A misalin karfe 8 na safe abokan gaba suka fara kai hari.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"В 8 часов утра… противник перешел в наступление. На позиции взвода двигалось 25 танков и 15 бронетранспортеров. В течение дня было отбито семь атак\"; \"В 20 часов 2 марта на помощь героическому взводу подоспело подкрепление\".": {
+   "t": "\"A misalin karfe 8 na safe abokan gaba suka fara kai hari. A matsayi na platoon ya motsa 25 tankuna da kuma 15 armored transporters. \"A 20 hours na Maris 2 zuwa taimako ga jarumi platoon isa ƙarfafawa\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Враг не знал, что позицию у железнодорожного переезда удерживали только два раненых бойца.": {
+   "t": "\"Abokan gaba ba su san cewa 'yan bindiga biyu da suka ji rauni ne kawai ke riƙe da tashar jirgin kasa ba.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Враг не знал, что позицию у железнодорожного переезда удерживали только два раненых бойца. Это были гвардии рядовые Иван Букаев и Александр Торопов.\"": {
+   "t": "\"Abokan gaba ba su san cewa 'yan bindiga biyu da suka ji rauni ne kawai ke riƙe da tashar jirgin kasa ba. Su ne 'yan bindiga masu suna Ivan Bukayev da Alexander Toropov\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Букаев Иван Прокофьевич": {
+   "t": "\"Jarumi na Ƙasar\". Bukayev Iwan Prokofievich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Вернигоренко Иван Григорьевич": {
+   "t": "\"Jarumi na Ƙasar\". Vernigorenko Iwan Grigoryevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Исаков Василий Леонович": {
+   "t": "\"Jarumi na Ƙasar\". Isyakov Vasily Leonovich, wanda aka haife shi",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Скворцов Андрей Аркадьевич": {
+   "t": "\"Jarumi na Ƙasar\". Skvortsov Andrey Arkadyevich ya kasance mai ban sha'awa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Тюрин Александр Николаевич": {
+   "t": "\"Jarumi na Ƙasar\". Turin Alexander Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Широнин Петр Николаевич": {
+   "t": "\"Jarumi na Ƙasar\". Shironin Bitrus Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Герои страны\". Шкодин Петр Тихонович": {
+   "t": "\"Jarumi na Ƙasar\". Shkodin Bitrus Tikhonovich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Иван Вернигоренко подхватил валявшийся на земле трак от гусеницы, вскочил на танк и сильным ударом по пулемету согнул его ствол.": {
+   "t": "\"Ivan Vernigorenko ya kama wani jirgin ruwa mai tsalle-tsalle a ƙasa, ya yi tsalle a kan tanki kuma ya buga bindiga da karfi a jikinsa.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Иван Вернигоренко подхватил валявшийся на земле трак от гусеницы, вскочил на танк и сильным ударом по пулемету согнул его ствол. Пулемет умолк.\"": {
+   "t": "\"Ivan Vernigorenko ya kama wani jirgin ruwa mai tsalle-tsalle a ƙasa, ya yi tsalle a kan tanki kuma ya buga bindiga da karfi a jikinsa. Ka daina harbi\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Когда метко брошенная им противотанковая граната разорвалась, штурмовое орудие неуклюже съехало с железнодорожной насыпи в кювет и загорелось.\"": {
+   "t": "\"Sa'ad da makamin ya fashe, bindigar ta sauko daga kan titin jirgin ƙasa kuma ta ƙone\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Лишь позже стало известно, что шестеро гвардейцев остались в живых… оказались в различных госпиталях и только потом узнали о присвоении высокого звания.\"": {
+   "t": "\"Ba da daɗewa ba aka gano cewa 'yan tsaron guda shida sun tsira... an kai su asibitoci dabam-dabam kuma daga baya ne suka sami labarin samun babban mukami\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Невредимым остался один наводчик гвардии рядовой А.Н. Тюрин…": {
+   "t": "\"Wanda ba a ji masa rauni ba shi ne Soja A.N. Turin...",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Невредимым остался один наводчик гвардии рядовой А.Н. Тюрин… Снарядами, выпущенными расчетом А. Тюрина, были подбиты два фашистских танка.\"": {
+   "t": "\"Wanda ba a ji masa rauni ba shi ne Soja A.N. Turin... A. Turin ya harba bindigogi a cikin tankunan 'yan Nazi guda biyu\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Но Чертенков еще успел обернуться и, схватив гитлеровца за горло, вместе с ним рухнул на землю.\"": {
+   "t": "\"Amma Chertenkov ya juya, ya kama Hitler da wuyansa kuma ya fadi tare da shi\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Перед позицией взвода Широнина застыли 10 подбитых и сожженных танков, штурмовое орудие и бронетранспортер.": {
+   "t": "\"A gaban matsayin rundunar sojin Shironin, tankuna 10 da makamai masu linzami da motoci masu sulke sun tsaya cik.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Перед позицией взвода Широнина застыли 10 подбитых и сожженных танков, штурмовое орудие и бронетранспортер. Вокруг них валялось свыше сотни трупов гитлеровских солдат.\"": {
+   "t": "\"A gaban matsayin rundunar sojin Shironin, tankuna 10 da makamai masu linzami da motoci masu sulke sun tsaya cik. Gawarwakin sojoji na Hitler fiye da ɗari suna kwance kewaye da su\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Родился в 1894… году… В Первую мировую войну солдат Скворцов сражался под Перемышлем.\"": {
+   "t": "\"An haife shi a shekara ta 1894... A cikin yakin duniya na farko, soja Skvortsov ya yi yaƙi a Peremyshl. \"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Со своей бывшей дивизией А. Н. Тюрин связи не имел, о высокой награде не знал… Лишь в феврале 1950 года ему были вручены орден Ленина и Золотая Звезда.\"": {
+   "t": "\"A. N. Turin ba shi da wata alaƙa da tsohuwar rundunarsa, bai san game da babban lambar yabo ba... A watan Fabrairun 1950 ne kawai aka ba shi lambar yabo ta Lenin da kuma Tauraruwar Zinare. \"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"У орудия остался только гвардии старшина Сергей Нечипуренко, который успел подбить бронетранспортер и танк.\"": {
+   "t": "\"Abin da ya rage na bindiga shi ne Sergei Nechipurenko, wanda ya yi nasarar harba wani tanki mai ɗauke da makamai\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Указом Президиума Верховного Совета СССР от 18 мая 1943 года… всем 25 воинам 1-го взвода 8-й стрелковой роты… было присвоено звание Героя Советского Союза посмертно\"": {
+   "t": "\"Dangane da Dokar Shugabancin Majalisar Dattawa ta Tarayyar Soviet a ranar 18 ga Mayu, 1943, an ba wa sojoji 25 na rukuni na 1 na rundunar 'yan bindiga ta 8... lambar yabo ta Jarumin Tarayyar Soviet bayan rasuwarsu\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"Участвовал в … Берлинской операциях… В составе сводного эскадрона 7-го … кавалерийского корпуса участвовал в Параде Победы на Красной площади в Москве.\"": {
+   "t": "\"Ya yi aiki a... A cikin ayyukan Berlin... A cikin tawagar rundunar soja ta 7... na sojan doki sun shiga cikin Parade na Nasara a Red Square a Moscow. \"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "\"…в 1965 году в Указ от 18 мая 1943 года были внесены изменения, звание Героя присваивалось Исакову Василию Леоновичу вместо Исхакова Виктора Лазаревича.\"": {
+   "t": "\"... a shekara ta 1965, an yi canje-canje a cikin Dokar 18 ga Mayu, 1943, an ba da sunan Hero zuwa Isakov Vasily Leonovich maimakon Ishakov Viktor Lazarevich\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1-й взвод 8-й стрелковой роты 78-го гвардейского стрелкового полка 25-й гвардейской стрелковой дивизии": {
+   "t": "Rukunin soji na 1 na rukunin ' yan bindiga na 8 na rundunar' yan bindiga ta 78 na rundunar ' yan bindiga ta 25",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "19 февраля - день музея; событие - бой взвода Широнина у железнодорожного переезда под Тарановкой 2 марта 1943 года.": {
+   "t": "19 ga Fabrairu — ranar gidan kayan gargajiya; abin da ya faru shi ne yakin dakarun Shironin a tashar jirgin kasa kusa da Taranovka a ranar 2 ga Maris, 1943.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1950-е годы": {
+   "t": "Shekaru na 1950",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1960 год": {
+   "t": "Shekara ta 1960",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1960-е годы": {
+   "t": "Shekaru na 1960",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "1983 год": {
+   "t": "Shekarar 1983",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "2 марта 1943 года 25 гвардейцев взвода лейтенанта Петра Широнина с одной пушкой двенадцать часов держали железнодорожный переезд у Тарановки под Харьковом против 25 танков и 15 бронетранспортеров, подбили 10 танков и не пропустили врага; все 25 стали Героями Советского Союза.": {
+   "t": "A ranar 2 ga Maris, 1943, 'yan gwagwarmaya 25 na Lieutenant Petr Shironin tare da bindiga guda goma sha biyu sun ci gaba da tseren jirgin kasa a kusa da Taranovka a kusa da Harkovo a kan tankuna 25 da masu safarar makamai 15, suka harbe tankuna 10 kuma ba su bar abokan gaba ba; duk 25 sun zama Jaruman Soviet Union.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "20 · Оборона Петропавловска-Камчатского": {
+   "t": "20 · Tsaron Petropavlovsk da Kamchatka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "25 человек - 25 Героев одним указом: Звездой наградили весь взвод": {
+   "t": "Mutane 25 — Jarumawa 25 da umurni daya: An ba wa rundunar sojojin tauraruwa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "А шестеро были живы и узнали о Звезде в госпиталях.": {
+   "t": "Sauran shida suna da rai kuma sun koyi game da Star a asibitoci.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Андрей Скворцов родился в 1894 году и в Первую мировую сражался под Перемышлем.": {
+   "t": "An haifi Andrei Skvortsov a shekara ta 1894 kuma ya yi yaƙi a yakin duniya na farko kusa da Peremyshl.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Андрей Скворцов родился в 1894 году и в Первую мировую сражался под Перемышлем. К бою у переезда ему было 48 лет.": {
+   "t": "An haifi Andrei Skvortsov a shekara ta 1894 kuma ya yi yaƙi a yakin duniya na farko kusa da Peremyshl. Yana ɗan shekara 48 sa'ad da suka ƙaura.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Андрей Скворцов, Иван Седых и Василий Павлов с противотанковыми гранатами бросились навстречу танкам.": {
+   "t": "Andrey Skvortsov, Ivan Sedykh da Vasily Pavlov tare da bindigogi masu guba sun yi tsalle zuwa ga tankuna.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Бой у переезда под Тарановкой": {
+   "t": "Yaƙi a kusa da Taranovka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Бородин Виктор Иванович": {
+   "t": "Borodin Victor Iwanovich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Букаев Иван Прокофьевич": {
+   "t": "Bukayev Iwan Prokofievich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Букаев выжил на переезде, дошел до Берлина и прошел на Параде Победы": {
+   "t": "Bukayev ya tsira daga gudun hijira, ya isa Berlin kuma ya wuce a kan Parade Parade",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Букаев дошел до Берлина и прошел на Параде Победы.": {
+   "t": "Bukayev ya isa Berlin kuma ya shiga Parade na Nasara.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1943 году": {
+   "t": "A shekara ta 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1950 году": {
+   "t": "A shekara ta 1950",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1965 году": {
+   "t": "A shekara ta 1965",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1965 году указ исправили: Героем назван Исаков Василий Леонович.": {
+   "t": "A shekara ta 1965, an gyara umarnin: An kira Isakov Vasily Leonovich gwarzo.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 1983 году ее привезла в музей Галина Широнина, жена героя.": {
+   "t": "A shekara ta 1983 an kawo shi zuwa gidan kayan gargajiya na Galina Shironina, matar jarumi.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 20 часов подошло подкрепление: перед переездом стояли десять подбитых танков, а держали позицию двое раненых.": {
+   "t": "A karfe 8 na yamma, ƙarfafawa ya zo: akwai tankuna goma da aka rushe a gaban ƙofar, kuma biyu sun ji rauni.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 8 утра на взвод пошли 25 танков и 15 бронетранспортеров.": {
+   "t": "Da misalin karfe 8 na safe, tankuna 25 da manyan motoci 15 suka shiga cikin rundunar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В 8 утра на взвод пошли 25 танков и 15 бронетранспортеров. За день взвод отбил семь атак, подкрепление подошло в 20 часов.": {
+   "t": "Da misalin karfe 8 na safe, tankuna 25 da manyan motoci 15 suka shiga cikin rundunar. A rana ta biyu, rundunar 'yan bindiga ta dakile hare-hare har sau bakwai.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В восемь утра на переезд пошли двадцать пять танков и пятнадцать бронетранспортеров.": {
+   "t": "A karfe takwas na safe, tankuna ashirin da biyar da manyan motoci masu sulke goma sha biyar suka shiga hanyar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В восемь утра на переезд пошли двадцать пять танков и пятнадцать бронетранспортеров. Трое гвардейцев - Скворцов, Седых и Павлов - с гранатами бросились навстречу трем танкам. И танки встали. Шкодин одной гранатой сбросил штурмовое орудие с насыпи.": {
+   "t": "A karfe takwas na safe, tankuna ashirin da biyar da manyan motoci masu sulke goma sha biyar suka shiga hanyar. Sojoji uku — Skvortsov, Sedikh da Pavlov — tare da bindigogi sun shiga cikin tankuna uku. Kuma tankuna sun tashi. Shkodin ya harba bindigar da aka yi amfani da ita wajen kai hari.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В начале марта 1943 года 25-я гвардейская стрелковая дивизия закрывала дорогу Лозовая - Харьков.": {
+   "t": "A farkon watan Maris na 1943, rundunar 'yan bindiga ta 25 ta rufe hanyar Lozova — Kharkiv.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В начале марта 1943 года 25-я гвардейская стрелковая дивизия закрывала дорогу Лозовая - Харьков. Железнодорожный переезд на южной окраине поселка Тарановка, Змиевский район Харьковской области, достался 1-му взводу 8-й стрелковой роты 78-го гвардейского стрелкового полка. Командовал взводом гвардии лейтенант Петр Широнин, в окопах было 25 человек и одна сорокапятка.": {
+   "t": "A farkon watan Maris na 1943, rundunar 'yan bindiga ta 25 ta rufe hanyar Lozova — Kharkiv. Hanyar jirgin kasa a gefen kudancin garin Taranovka, Zmiyevsky na yankin Kharkiv, ya kai ga rundunar soji ta 1 na rundunar soji ta 8 na 78th. Kwamandan rundunar soja mai suna Lieutenant Peter Shironin ne, a cikin rami akwai mutane 25 da mutum arba'in da biyar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В течение дня было отбито семь атак\"; \"В 20 часов 2 марта на помощь героическому взводу подоспело подкрепление\".": {
+   "t": "\"A 20 hours na Maris 2 zuwa taimako ga jarumi platoon isa ƙarfafawa\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В указ 1943 года вписали Исхакова Виктора Лазаревича.": {
+   "t": "A cikin umarnin 1943 an rubuta Ishakov Victor Lazarevich.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "В указ 1943 года вписали Исхакова Виктора Лазаревича. В 1965 году указ исправили: Героем назван Исаков Василий Леонович.": {
+   "t": "A cikin umarnin 1943 an rubuta Ishakov Victor Lazarevich. A shekara ta 1965, an gyara umarnin: An kira Isakov Vasily Leonovich gwarzo.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Вернигоренко Иван Григорьевич": {
+   "t": "Vernigorenko Iwan Grigoryevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Вернигоренко вскочил на танк и траком от гусеницы согнул ствол пулемета": {
+   "t": "Vernigorenko ya yi tsalle a kan tanki kuma ya karkatar da bindiga daga bindigar",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Верхнекамский исторический музей": {
+   "t": "Gidan Tarihi na Upper Kam",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Верхнекамский исторический музей, Госкаталог": {
+   "t": "Gidan Tarihi na Tarihi na Upper Kam, Gidajen Bayanan Kasuwanci",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Верхнекамский исторический музей, город Кирс, Кировская область": {
+   "t": "Gidan Tarihi na Upper Kam, Birnin Kirs, yankin Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Весь взвод": {
+   "t": "Dukan tawagar",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина": {
+   "t": "Ƙungiyar Shironin",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Rukunin Shironin — \"Rashawa ba su daina\" — Ƙasar Rasha",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Rukunin Shironin — Gidan Tarihi na juriya da ƙarfin hali \"Rashawa ba su daina\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод Широнина · 25 гвардейцев 1-го взвода 8-й стрелковой роты 78-го гвардейского стрелкового полка 25-й гвардейской стрелковой дивизии": {
+   "t": "Rundunar Shironin · 25 ' yan gwagwarmaya na 1 na rundunar' yan bindiga ta 8 na 78th Guards Rifle Regiment na 25th Guards Rifle Division",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод из 25 человек подбил 10 танков и уничтожил больше сотни солдат": {
+   "t": "Rukunin sojoji 25 sun ragargaza tankuna 10 kuma suka kashe sojoji fiye da 100",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Взвод отбил семь атак: гвардейцы шли с гранатами навстречу танкам, Вернигоренко гнул траком танковый пулемет, Шкодин сбросил штурмовое орудие с насыпи.": {
+   "t": "Rundunar ta mayar da hare-haren guda bakwai: masu gadi suna tafiya tare da bindigogi don saduwa da tankuna, Vernigorenko ya kori bindiga na tank din, Shkodin ya jefa bindiga daga tudu.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Видны столбы с проводами, разбитая будка на насыпи и дым над поселком.": {
+   "t": "Ana iya ganin ginshiƙai tare da igiyoyi, ɗakin da aka rushe a kan tudu da hayaki a kan ƙauyen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Внизу текст плаката и список двадцати пяти гвардейцев.": {
+   "t": "A ƙasa akwai rubutun takardar da kuma jerin sunayen masu gadi ashirin da biyar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Военно-исторический музей Тихоокеанского флота, Владивосток": {
+   "t": "Gidan Tarihi na Tarihin Tarihi na Pacific, Vladivostok",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Военно-исторический музей Тихоокеанского флота, Госкаталог": {
+   "t": "Gidan Tarihi na Tarihin Tarihi na Pacific Fleet, Kasuwancin Kasuwanci",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Вокруг них валялось свыше сотни трупов гитлеровских солдат.\"": {
+   "t": "Gawarwakin sojoji na Hitler fiye da ɗari suna kwance kewaye da su\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Враг не знал, что взвода больше нет.": {
+   "t": "Magabtan ba su san cewa rundunarsu ta riga ta mutu ba.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Враг не знал, что позицию удерживали только два раненых бойца - Букаев и Торопов.": {
+   "t": "Abokan gaba ba su san cewa 'yan bindiga biyu da suka ji rauni ne kawai — Bukayev da Toropov.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Всех 25 наградили посмертно - а шестеро были живы и узнали о Звезде в госпиталях": {
+   "t": "Dukkanin 25 an ba su lambar yabo ne bayan sun mutu — kuma shida suna da rai kuma sun koyi game da Star a asibitoci",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Всех двадцать пять наградили посмертно.": {
+   "t": "Dukkanin mutane ashirin da biyar an ba su lambar yabo bayan sun mutu.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Всех двадцать пять наградили посмертно. А шестеро были живы и узнали о Звезде в госпиталях. Тюрин не знал, что он Герой, и воевал дальше - Звезду ему вручили только в пятидесятом. Букаев дошел до Берлина и прошел на Параде Победы.": {
+   "t": "Dukkanin mutane ashirin da biyar an ba su lambar yabo bayan sun mutu. Sauran shida suna da rai kuma sun koyi game da Star a asibitoci. Turin bai san cewa shi jarumi ba ne, kuma ya ci gaba da yaƙi — an ba shi Star a shekara ta hamsin. Bukayev ya isa Berlin kuma ya shiga Parade na Nasara.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Второе марта тысяча девятьсот сорок третьего года.": {
+   "t": "Ranar biyu ga watan Maris shekara dubu tara da arba'in da uku.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Второе марта тысяча девятьсот сорок третьего года. Железнодорожный переезд у поселка Тарановка под Харьковом. Здесь окопался взвод гвардии лейтенанта Петра Широнина - двадцать пять человек и одна пушка.": {
+   "t": "Ranar biyu ga watan Maris shekara dubu tara da arba'in da uku. Hanyar hanyar jirgin kasa a kusa da garin Taranovka kusa da Kharkov. A nan ne dakarun soja na Lieutenant Peter Shironin suka shiga — mutane ashirin da biyar da bindiga daya.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "ГБУК \"Русский музей фотографии\", Госкаталог": {
+   "t": "GBUK \"Gidan Tarihi na Rasha Hotuna\", Gidauniyar Gwamnati",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "ГБУК \"Русский музей фотографии\", Нижний Новгород": {
+   "t": "GBUK \"Gidan Tarihi na Rasha Hotuna\", Nizhny Novgorod",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Гвардии лейтенант Петр Широнин рассказывает о бое своего взвода у Тарановки, справа за столом - гвардии полковник Константин Билютин.": {
+   "t": "Laftanal mai tsaron gida Pyotr Shironin yana ba da labarin yaƙin rundunarsa a kusa da Taranovka, dama daga teburin — colonel colonel Konstantin Bilyutin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Гвардии лейтенант Петр Широнин рассказывает о бое своего взвода у Тарановки, справа за столом - гвардии полковник Константин Билютин. Снимок 1963 года. Хранится в Музее Победы.": {
+   "t": "Laftanal mai tsaron gida Pyotr Shironin yana ba da labarin yaƙin rundunarsa a kusa da Taranovka, dama daga teburin — colonel colonel Konstantin Bilyutin. Hoton da aka ɗauka a shekara ta 1963. An ajiye shi a Gidan Tarihi na Nasara.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Героев одним указом": {
+   "t": "Jarumawa da Umurni Ɗaya",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Герой Советского Союза Иван Вернигоренко": {
+   "t": "Jarumi na Tarayyar Soviet Ivan Vernigorenko",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Герой Советского Союза Иван Вернигоренко, бывший моряк Тихоокеанского флота, командир отделения во взводе Широнина.": {
+   "t": "Jarumin Tarayyar Soviet Ivan Vernigorenko, tsohon ma'aikacin jirgin ruwa na Pacific, kwamandan sashen a cikin rundunar sojojin Shironin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Герой Советского Союза Иван Вернигоренко, бывший моряк Тихоокеанского флота, командир отделения во взводе Широнина. Снимок 1960-х годов. Хранится в Центральном военно-морском музее.": {
+   "t": "Jarumin Tarayyar Soviet Ivan Vernigorenko, tsohon ma'aikacin jirgin ruwa na Pacific, kwamandan sashen a cikin rundunar sojojin Shironin. Hoton da aka dauka a shekarun 1960. An adana shi a Gidan Tarihi na Tsakiya.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Голос ведет от утренней атаки танков через бой у пушки и рукопашную - к двум раненым на переезде: пять остановок.": {
+   "t": "Muryar ta soma daga harin tankin da aka kai a safiyar yau, sai kuma bindigogi da makamai masu linzami zuwa ga wasu mutane biyu da aka ji wa rauni a wata hanya: tsayawa biyar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Гранатой": {
+   "t": "Ƙararrawa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Дата условная: 19 февраля - день музея; событие - бой взвода Широнина у железнодорожного переезда под Тарановкой 2 марта 1943 года.": {
+   "t": "Ranar da aka ƙayyade: 19 ga Fabrairu — ranar gidan kayan gargajiya; taron shine yakin na Shironin a tashar jirgin kasa kusa da Taranovka a ranar 2 ga Maris, 1943.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Двое раненых": {
+   "t": "Mutane biyu sun ji rauni",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Двое раненых - Букаев и Торопов": {
+   "t": "Mutum biyu da suka ji rauni — Bukayev da Toropov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "День 19 · Взвод Широнина": {
+   "t": "Rana ta 19 · Rundunar Sojin Shironin",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "День 19 · февраль · железнодорожный переезд у Тарановки, Харьковская область, 1943 год": {
+   "t": "Rana ta 19 · Fabrairu · hanyar jirgin kasa a kusa da Taranovka, yankin Kharkiv, 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд на южной окраине поселка Тарановка, Змиевский район Харьковской области, достался 1-му взводу 8-й стрелковой роты 78-го гвардейского стрелкового полка.": {
+   "t": "Hanyar jirgin kasa a gefen kudancin garin Taranovka, Zmiyevsky na yankin Kharkiv, ya kai ga rundunar soji ta 1 na rundunar soji ta 8 na 78th.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд у поселка Тарановка под Харьковом.": {
+   "t": "Hanyar hanyar jirgin kasa a kusa da garin Taranovka kusa da Kharkov.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд южнее поселка Тарановка": {
+   "t": "Hanyar jirgin kasa ta kudu da garin Taranovka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд южнее поселка Тарановка Харьковской области.": {
+   "t": "Tashar jirgin kasa ta kudu da garin Taranovka na yankin Kharkiv.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Железнодорожный переезд южнее поселка Тарановка Харьковской области. Фото: Виктор Бородин. Хранится в Русском музее фотографии.": {
+   "t": "Tashar jirgin kasa ta kudu da garin Taranovka na yankin Kharkiv. Hoto daga Victor Borodin. An adana hotuna a cikin Gidan Tarihi na Rasha.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "За день взвод отбил семь атак, подкрепление подошло в 20 часов.": {
+   "t": "A rana ta biyu, rundunar 'yan bindiga ta dakile hare-hare har sau bakwai.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Здесь окопался взвод гвардии лейтенанта Петра Широнина - двадцать пять человек и одна пушка.": {
+   "t": "A nan ne dakarun soja na Lieutenant Peter Shironin suka shiga — mutane ashirin da biyar da bindiga daya.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла": {
+   "t": "Ƙasa daga tashar Taranovka a cikin akwati na org-glass",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла, 1983": {
+   "t": "Ƙasa daga tashar Taranovka a cikin akwati na gilashin org, 1983",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла.": {
+   "t": "Ƙasa daga tashar Taranovka a cikin akwati na gilashin org.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Земля со станции Тарановка в контейнере из оргстекла. В 1983 году ее привезла в музей Галина Широнина, жена героя. Хранится в Верхнекамском историческом музее.": {
+   "t": "Ƙasa daga tashar Taranovka a cikin akwati na gilashin org. A shekara ta 1983 an kawo shi zuwa gidan kayan gargajiya na Galina Shironina, matar jarumi. An adana shi a cikin gidan tarihi na Verkhnekam.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "И танки встали.": {
+   "t": "Kuma tankuna sun tashi.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Иван Вернигоренко вскочил на танк и траком от гусеницы согнул ствол пулемета.": {
+   "t": "Ivan Vernigorenko ya yi tsalle a kan tanki kuma ya lanƙwasa bindigar bindiga.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Иван Вернигоренко подхватил с земли трак, забрался на броню и одним ударом заставил пулемет замолчать.": {
+   "t": "Ivan Vernigorenko ya ɗauki jirgin daga ƙasa, ya hau kan makamai kuma ya sa bindiga ta yi shiru.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Исаков Василий Леонович": {
+   "t": "Isyakov Vasily Leonovich, wanda aka haife shi",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "К бою у переезда ему было 48 лет.": {
+   "t": "Yana ɗan shekara 48 sa'ad da suka ƙaura.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "К вечеру из всего взвода у пушки и окопов остались двое раненых - Иван Букаев и Александр Торопов. Немцы так и не прорвались через переезд.": {
+   "t": "Da maraice daga cikin dukan platoon a kan bindigogi da trenches biyu suka ji rauni — Ivan Bukayev da kuma Alexander Toropov. 'Yan Nazi ba su taɓa shiga ƙofar ba.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "К восьми вечера, когда подошло подкрепление, переезд держали двое раненых - Букаев и Торопов.": {
+   "t": "Da karfe takwas na yamma, lokacin da aka zo da taimako, an kama wadanda suka ji rauni guda biyu — Bukayev da Toropov.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Киров": {
+   "t": "Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кировский областной краеведческий музей имени П.В. Алабина": {
+   "t": "Gidan kayan gargajiya na yankin Kirov mai suna P.V. Alabin",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кировский областной краеведческий музей имени П.В. Алабина, Госкаталог": {
+   "t": "Gidan kayan gargajiya na yankin Kirov da ake kira P.V. Alabin, Gidajen Tarihi na Jihar",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кировский областной краеведческий музей имени П.В. Алабина, Киров": {
+   "t": "Gidan kayan gargajiya na yankin Kirov mai suna P.V. Alabin, Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Когда диск опустел, Чертенков встал во весь рост и пошел на врага с автоматом в руках, как с дубиной.": {
+   "t": "Lokacin da faifan ya zama fanko, Chertenkov ya tashi tsaye kuma ya tafi kan abokan gaba tare da makami mai linzami a hannunsa kamar bulala.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Когда наводчик Тюрин получил свою Золотую Звезду?": {
+   "t": "Yaushe Turin ya sami lambar yabo ta Golden Star?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Командовал взводом гвардии лейтенант Петр Широнин, в окопах было 25 человек и одна сорокапятка.": {
+   "t": "Kwamandan rundunar soja mai suna Lieutenant Peter Shironin ne, a cikin rami akwai mutane 25 da mutum arba'in da biyar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кончились патроны - Чертенков бил автоматом как дубиной и, сраженный, утащил немца за горло": {
+   "t": "An gama bindigogi — Chertenkov ya buge shi da makami mai linzami kamar bulala kuma, a cikin damuwa, ya jawo dan Jamus ta hanyar wuyansa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кто к вечеру 2 марта держал переезд у Тарановки?": {
+   "t": "Wanene ya riƙe motar Taranovka a daren ranar 2 ga Maris?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Кто к вечеру держал переезд у Тарановки?": {
+   "t": "Wanene ya hana Taranovka canja wurin a daren yau?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Лопатой": {
+   "t": "Da ƙwanƙwasa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Мужчина в темном кителе стоит у большой схемы боя и рассказывает сидящим слушателям; справа за столом сидит пожилой человек с наградами на пиджаке.": {
+   "t": "Wani mutum sanye da rigar duhu yana tsaye a gaban wani babban shirin yaƙi, yana gaya wa masu sauraro abin da yake faruwa; kuma a gefen dama na teburin akwai wani dattijo da ke ɗauke da lambar yabo.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Мужчина склонился в высокой траве у железнодорожного переезда, за ним стоит грузовик.": {
+   "t": "Wani mutum yana kwance a cikin ciyawa mai tsayi kusa da hanyar jirgin ƙasa, wata babbar mota tana tsaye a bayansa.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "На позиции взвода двигалось 25 танков и 15 бронетранспортеров.": {
+   "t": "A matsayi na platoon ya motsa 25 tankuna da kuma 15 armored transporters.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Наводчик Александр Тюрин остался у орудия один и продолжал стрелять.": {
+   "t": "Mai ba da umarni Alexander Turin ya kasance tare da bindiga shi kaɗai kuma ya ci gaba da harbi.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Но гвардейцы успели бросить гранаты.": {
+   "t": "Amma 'yan tsaron sun harba bindigogi.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Оборона под Харьковом: рубеж у Тарановки на дороге Лозовая - Харьков": {
+   "t": "Tsaro a kusa da Kharkov: iyakar Taranovka a kan hanyar Lozova — Kharkov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Он вскочил на танк и ударом трака согнул ствол пулемета.": {
+   "t": "Ya yi tsalle a kan tankin kuma ya bugi bindigar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "От расчета пушки остался один наводчик - и подбил два танка": {
+   "t": "Daga lissafin bindiga ya bar daya harsashi — da kuma saukar da biyu tankuna",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "От расчета пушки остался один наводчик, Александр Тюрин, - и подбил два танка.": {
+   "t": "Daga lissafin bindigogi, mai kula da bindiga guda ɗaya, Alexander Turin, ya rage — kuma ya kashe tankuna biyu.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "От расчета пушки остался один наводчик, Александр Тюрин, - и подбил два танка. Старшина-пехотинец Сергей Нечипуренко встал к орудию и подбил еще танк и бронетранспортер. Иван Вернигоренко вскочил на танк и траком от гусеницы согнул ствол пулемета.": {
+   "t": "Daga lissafin bindigogi, mai kula da bindiga guda ɗaya, Alexander Turin, ya rage — kuma ya kashe tankuna biyu. Babban jami'in soja Sergei Nechipurenko ya yi amfani da bindiga kuma ya harbe wani tanki mai ɗauke da makamai. Ivan Vernigorenko ya yi tsalle a kan tanki kuma ya lanƙwasa bindigar bindiga.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Ответы: 1 - двое раненых; 2 - 25; 3 - трак от гусеницы; 4 - в 1950 году; 5 - шестеро.": {
+   "t": "Amsoshi: 1 — biyu da suka ji rauni; 2 — 25; 3 — wani trak daga caterpillar; 4 — a 1950; 5 — shida.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "П.Н. Широнин среди пионеров": {
+   "t": "P.N. Shironin daga cikin majagaba",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Перед окопами стояли десять подбитых танков.": {
+   "t": "A gaban sansanin sojoji akwai tankokin yaƙi guda goma.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Перед позицией взвода к вечеру стояли подбитые и сожженные танки, штурмовое орудие и бронетранспортер.": {
+   "t": "A gaban matsayi na platoon da yamma sun tsaya a cikin tankuna da aka ƙone, makamai masu linzami da kuma mai ɗaukar kaya.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Переезд": {
+   "t": "Na ƙaura",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Переезд держали двое раненых - враг не знал, что взвода больше нет": {
+   "t": "The motsi aka gudanar da biyu da suka ji rauni — makiya ba su san cewa platoon ya tafi",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Переезд держали двое раненых - враг не знал, что взвода больше нет.": {
+   "t": "Sojoji biyu da suka ji rauni sun riƙe motar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин рассказывает о бое взвода у Тарановки": {
+   "t": "Peter Shironin ya yi magana game da yakin da aka yi a Taranovka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин среди пионеров, 1960 год. Хранится в Кировском областном краеведческом музее имени П.В. Алабина.": {
+   "t": "Pyotr Shironin a cikin majagaba, 1960 An adana shi a gidan kayan gargajiya na yankin Kirov da ake kira P.V. Alabin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин, командир взвода, Герой Советского Союза, 1950-е годы.": {
+   "t": "Pyotr Shironin, kwamandan rundunar soji, Jarumin Tarayyar Soviet, shekarun 1950.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Широнин, командир взвода, Герой Советского Союза, 1950-е годы. Хранится в Кировском областном краеведческом музее имени П.В. Алабина.": {
+   "t": "Pyotr Shironin, kwamandan rundunar soji, Jarumin Tarayyar Soviet, shekarun 1950. An adana shi a gidan kayan gargajiya na yankin Kirov da ake kira P.V. Alabin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Петр Шкодин метнул противотанковую гранату.": {
+   "t": "Peter Shkodin ya harba wani makami mai linzami.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\"": {
+   "t": "Poster \"The ƙarfin hali na rundunar soja mai kula da Lieutenant Shironin\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\", 1943": {
+   "t": "Poster \"The ƙarfin hali na rundunar soja mai kula da Lieutenant Shironin\", 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\", издательство \"Искусство\", 1943 год.": {
+   "t": "Poster \"The ƙarfin hali na rundunar soja mai kula da Lieutenant Shironin\", wallafe-wallafen \"Art\", 1943 shekara.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат \"Подвиг взвода гвардии лейтенанта Широнина\", издательство \"Искусство\", 1943 год. Хранится в Военно-историческом музее Тихоокеанского флота.": {
+   "t": "Poster \"The ƙarfin hali na rundunar soja mai kula da Lieutenant Shironin\", wallafe-wallafen \"Art\", 1943 shekara. An ajiye shi a Gidan Tarihi na Sojojin Ruwa na Pacific.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат о подвиге взвода": {
+   "t": "Takardar sanarwa game da jaruntakar platoon",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат: зимний бой у домов, слева идут немецкие танки с крестами, впереди горит подбитый танк; справа гвардейцы в белых маскхалатах отбиваются, один замахнулся гранатой, рядом разбитая пушка.": {
+   "t": "Poster: gwagwarmayar hunturu kusa da gidaje, a gefen hagu akwai tankunan Jamus tare da gicciye, tankin da aka buge yana ƙonewa; dama masu gadi a cikin fararen masks suna fada, daya ya yi ta girgiza grenade, kusa da fashewar bindiga.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Плакат: зимний бой у домов, слева идут немецкие танки с крестами, впереди горит подбитый танк; справа гвардейцы в белых маскхалатах отбиваются, один замахнулся гранатой, рядом разбитая пушка. Внизу текст плаката и список двадцати пяти гвардейцев.": {
+   "t": "Poster: gwagwarmayar hunturu kusa da gidaje, a gefen hagu akwai tankunan Jamus tare da gicciye, tankin da aka buge yana ƙonewa; dama masu gadi a cikin fararen masks suna fada, daya ya yi ta girgiza grenade, kusa da fashewar bindiga. A ƙasa akwai rubutun takardar da kuma jerin sunayen masu gadi ashirin da biyar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет П.Н. Широнина с Золотой Звездой": {
+   "t": "Hoton P.N. Shironin tare da Tauraruwar Zinare",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет П.Н. Широнина с Золотой Звездой, 1950-е": {
+   "t": "Hoton P.N. Shironin tare da Tauraruwar Zinare, 1950s",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет мужчины средних лет в светлом пиджаке, на груди медаль \"Золотая Звезда\".": {
+   "t": "Hoton wani mutum mai matsakaicin shekaru a cikin jaket mai haske, a kan kirji yana da lambar \"Gold Star\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Портрет пожилого мужчины в военном кителе, на груди Золотая Звезда Героя и орден.": {
+   "t": "Hoton wani tsofaffi mutum a cikin kayan soja, a kan kirji Golden Star of Hero da kuma tsari.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "После госпиталя Иван Букаев воевал до Берлина и шел по Красной площади в сводном эскадроне 7-го кавалерийского корпуса.": {
+   "t": "Bayan asibitin, Ivan Bukayev ya yi yaƙi har zuwa Berlin kuma ya bi Red Square a cikin rundunar sojojin doki na 7.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "После госпиталя Тюрин попал в другую часть и воевал, не зная о награде. Орден Ленина и Золотую Звезду ему вручили в феврале 1950 года.": {
+   "t": "Bayan asibitin, Turin ya shiga wani ɓangare kuma ya yi yaƙi ba tare da sanin lambar yabo ta Lenin da Golden Star ba a watan Fabrairun 1950.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Приблизь рисунок Ростислава Горелова: он сделан с натуры в 1943 году у железнодорожной станции под Тарановкой, рядом с переездом, который держал взвод Широнина.": {
+   "t": "Kusa da zane-zane na Rostislav Gorelov: an yi shi ne daga yanayi a 1943 a tashar jirgin kasa kusa da Taranovka, kusa da hanyar wucewa, wanda ya rike rundunar sojojin Shironin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Приблизь рисунок Ростислава Горелова: он сделан с натуры в 1943 году у железнодорожной станции под Тарановкой, рядом с переездом, который держал взвод Широнина. Видны столбы с проводами, разбитая будка на насыпи и дым над поселком.": {
+   "t": "Kusa da zane-zane na Rostislav Gorelov: an yi shi ne daga yanayi a 1943 a tashar jirgin kasa kusa da Taranovka, kusa da hanyar wucewa, wanda ya rike rundunar sojojin Shironin. Ana iya ganin ginshiƙai tare da igiyoyi, ɗakin da aka rushe a kan tudu da hayaki a kan ƙauyen.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Прикладом": {
+   "t": "Ta Wurin Misali",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Прозрачный контейнер из оргстекла с темной землей, на нем бумажная этикетка \"Земля со станции Тарановка\".": {
+   "t": "A bayyane organ gilashin akwati tare da duhu ƙasa, a kan shi takarda lakabin \"ƙasa daga Taranovka tashar\".",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Пулемет умолк.\"": {
+   "t": "Ka daina harbi\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Пушка": {
+   "t": "Makami mai linzami",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Расчет пушки": {
+   "t": "Ƙididdigar bindiga",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Расчет сорокапятки выбило огнем танков.": {
+   "t": "Ƙungiyar 'yan bindiga arba'in da biyar ta yi nasara a kan tankokin yaƙi.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Расчет сорокапятки выбило огнем танков. Наводчик Александр Тюрин остался у орудия один и продолжал стрелять.": {
+   "t": "Ƙungiyar 'yan bindiga arba'in da biyar ta yi nasara a kan tankokin yaƙi. Mai ba da umarni Alexander Turin ya kasance tare da bindiga shi kaɗai kuma ya ci gaba da harbi.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Рота подкрепления": {
+   "t": "Ƙarfafawa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Русский музей фотографии": {
+   "t": "Gidan Tarihi na Rasha hotuna",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "С восьми утра до восьми вечера 25 человек держали переезд против танков": {
+   "t": "Daga karfe 8 na safe zuwa karfe 8 na dare, mutane 25 ne suka yi tsayayya da tankokin yaki",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Седой улыбающийся мужчина в окружении девочек в пионерских галстуках и народных костюмах.": {
+   "t": "Wani mutum mai murmushi a fuskarsa yana kewaye da 'yan mata sanye da taye-taye na majagaba da kuma kayan gargajiya.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сергей Нечипуренко когда-то служил в артиллерии.": {
+   "t": "Sergei Nechipurenko ya taɓa yin aiki a cikin bindiga.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сергей Нечипуренко когда-то служил в артиллерии. Широнин отправил его на помощь Тюрину, и старшина остался у орудия.": {
+   "t": "Sergei Nechipurenko ya taɓa yin aiki a cikin bindiga. Shironin ya aika da shi don taimakawa Turin, kuma sarkin ya kasance a gun.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Скворцов Андрей Аркадьевич": {
+   "t": "Skvortsov Andrey Arkadyevich ya kasance mai ban sha'awa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Скворцов воевал еще в Первую мировую - в 48 лет пошел с гранатами на танк": {
+   "t": "Skvortsov ya yi yaƙi a lokacin Yaƙin Duniya na ɗaya — yana ɗan shekara 48 da ya kai harin tanki",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сколько бойцов взвода стали Героями Советского Союза одним указом?": {
+   "t": "Sojoji nawa ne suka zama Jaruman Tarayyar Soviet bisa doka guda?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Сколько бойцов, награжденных посмертно, на самом деле остались живы?": {
+   "t": "Sojoji nawa ne da aka ba su lambar yabo bayan sun mutu suka tsira?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Снарядами, выпущенными расчетом А. Тюрина, были подбиты два фашистских танка.\"": {
+   "t": "A. Turin ya harba bindigogi a cikin tankunan 'yan Nazi guda biyu\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Снимок 1960-х годов.": {
+   "t": "Hoton da aka dauka a shekarun 1960.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Снимок 1963 года.": {
+   "t": "Hoton da aka ɗauka a shekara ta 1963.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Старшина-пехотинец Сергей Нечипуренко встал к орудию и подбил еще танк и бронетранспортер.": {
+   "t": "Babban jami'in soja Sergei Nechipurenko ya yi amfani da bindiga kuma ya harbe wani tanki mai ɗauke da makamai.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Старшина-пехотинец встал к разбитой пушке и подбил танк и бронетранспортер": {
+   "t": "Ɗan bindiga ya tsaya kusa da bindigar da ta fashe kuma ya kashe tanki mai ɗauke da makamai",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Танки": {
+   "t": "Tankunan yaƙi",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Танковый пулемет бил по окопам в упор.": {
+   "t": "Wani bindiga da aka harba daga tanki ya kai hari a kan ramin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Танковый пулемет бил по окопам в упор. Иван Вернигоренко подхватил с земли трак, забрался на броню и одним ударом заставил пулемет замолчать.": {
+   "t": "Wani bindiga da aka harba daga tanki ya kai hari a kan ramin. Ivan Vernigorenko ya ɗauki jirgin daga ƙasa, ya hau kan makamai kuma ya sa bindiga ta yi shiru.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тарановка, Змиевский район, Харьковская область": {
+   "t": "Taranovka, Yankin Zmiyev, yankin Kharkov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тарановка, рисунок с натуры": {
+   "t": "Taranovka, zane daga rayuwa",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Траком от гусеницы": {
+   "t": "Ƙarƙashin ƙwayar cuta",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Три танка остановились.\"": {
+   "t": "Tankuna uku sun tsaya\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Трое гвардейцев - Скворцов, Седых и Павлов - с гранатами бросились навстречу трем танкам.": {
+   "t": "Sojoji uku — Skvortsov, Sedikh da Pavlov — tare da bindigogi sun shiga cikin tankuna uku.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Трое пошли с гранатами навстречу трем танкам - и танки встали": {
+   "t": "Mutane uku da makamai masu linzami sun fuskanci tankuna uku — kuma tankunan suka tsaya",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тюрин Александр Николаевич": {
+   "t": "Turin Alexander Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тюрин не знал о награде и воевал дальше - Звезду вручили в феврале 1950 года.": {
+   "t": "Turin bai san game da lambar yabo ba kuma ya ci gaba da yaƙi — An ba shi Star a watan Fabrairun 1950.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тюрин не знал, что он Герой, и воевал дальше - Звезду вручили только в 1950-м": {
+   "t": "Turin bai san cewa shi Jarumi ba ne, kuma ya ci gaba da yaƙi — Ba a ba da Star ba har sai 1950",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Тюрин не знал, что он Герой, и воевал дальше - Звезду ему вручили только в пятидесятом.": {
+   "t": "Turin bai san cewa shi jarumi ba ne, kuma ya ci gaba da yaƙi — an ba shi Star a shekara ta hamsin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "У Чертенкова кончились патроны - он бил автоматом как дубиной и, сраженный, утащил немца за горло.": {
+   "t": "Chertenkov ba shi da sauran harsasai — ya yi amfani da makami mai linzami kamar bulala kuma, a cikin damuwa, ya janye dan Jamus ta hanyar makogwaro.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "У Чертенкова кончились патроны - он бил автоматом как дубиной и, сраженный, утащил немца за горло. К восьми вечера, когда подошло подкрепление, переезд держали двое раненых - Букаев и Торопов. Враг не знал, что взвода больше нет. Перед окопами стояли десять подбитых танков.": {
+   "t": "Chertenkov ba shi da sauran harsasai — ya yi amfani da makami mai linzami kamar bulala kuma, a cikin damuwa, ya janye dan Jamus ta hanyar makogwaro. Da karfe takwas na yamma, lokacin da aka zo da taimako, an kama wadanda suka ji rauni guda biyu — Bukayev da Toropov. Magabtan ba su san cewa rundunarsu ta riga ta mutu ba. A gaban sansanin sojoji akwai tankokin yaƙi guda goma.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ Президиума Верховного Совета СССР от 18 мая 1943 года назвал Героями всех 25 бойцов 1-го взвода 8-й стрелковой роты.": {
+   "t": "Umurnin Presidium na Majalisar Dokokin Tarayyar Soviet a ranar 18 ga Mayu, 1943 ya ba da lambar yabo ta Heroes ga dukan mayaƙan 25 na 1st Platoon na 8th Rifle Company.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ вышел на весь взвод посмертно.": {
+   "t": "An ba da umurni ga dukan rundunar bayan mutuwarsa.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ вышел на весь взвод посмертно. Широнин, Вернигоренко, Букаев, Торопов, Тюрин и Исаков, тяжело раненные, лежали по разным госпиталям.": {
+   "t": "An ba da umurni ga dukan rundunar bayan mutuwarsa. Shironin, Vernigorenko, Bukayev, Toropov, Turin da Isakov sun ji rauni sosai kuma suna kwance a asibitoci daban-daban.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ назвал Героем не того бойца - ошибку исправили только через 22 года": {
+   "t": "Dokar ta kira jarumin da bai dace ba — an gyara kuskuren ne bayan shekaru 22",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указ от 18 мая 1943 года назвал Героями всех 25 бойцов взвода.": {
+   "t": "Umurnin da aka bayar a ranar 18 ga Mayu, 1943 ya kira dukkan mayakan 25 na rundunar Jarumawa.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Указом от 18 мая 1943 года Героями Советского Союза стали все 25 бойцов взвода.": {
+   "t": "Tare da umurnin ranar 18 ga Mayu, 1943, dukkan mayaƙan 25 sun zama Jaruman Tarayyar Soviet.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Утром 2 марта, в 8 часов, на переезд пошли 25 танков и 15 бронетранспортеров.": {
+   "t": "A safiyar ranar 2 ga Maris, da karfe 8 na safe, tankuna 25 da motocin dakon kaya 15 suka shiga hanyar.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Утром 2 марта, в 8 часов, на переезд пошли 25 танков и 15 бронетранспортеров. Взвод отбил семь атак: гвардейцы шли с гранатами навстречу танкам, Вернигоренко гнул траком танковый пулемет, Шкодин сбросил штурмовое орудие с насыпи. В 20 часов подошло подкрепление: перед переездом стояли десять подбитых танков, а держали позицию двое раненых. Указом от 18 мая 1943 года Героями Советского Союза стали все 25 бойцов взвода.": {
+   "t": "A safiyar ranar 2 ga Maris, da karfe 8 na safe, tankuna 25 da motocin dakon kaya 15 suka shiga hanyar. Rundunar ta mayar da hare-haren guda bakwai: masu gadi suna tafiya tare da bindigogi don saduwa da tankuna, Vernigorenko ya kori bindiga na tank din, Shkodin ya jefa bindiga daga tudu. A karfe 8 na yamma, ƙarfafawa ya zo: akwai tankuna goma da aka rushe a gaban ƙofar, kuma biyu sun ji rauni. Tare da umurnin ranar 18 ga Mayu, 1943, dukkan mayaƙan 25 sun zama Jaruman Tarayyar Soviet.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Фото: Виктор Бородин.": {
+   "t": "Hoto daga Victor Borodin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Фотография железнодорожного переезда южнее поселка Тарановка": {
+   "t": "Hoto na hanyar jirgin kasa ta kudu da garin Taranovka",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Верхнекамском историческом музее.": {
+   "t": "An adana shi a cikin gidan tarihi na Verkhnekam.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Военно-историческом музее Тихоокеанского флота.": {
+   "t": "An ajiye shi a Gidan Tarihi na Sojojin Ruwa na Pacific.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Кировском областном краеведческом музее имени П.В. Алабина.": {
+   "t": "An adana shi a gidan kayan gargajiya na yankin Kirov da ake kira P.V. Alabin.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Русском музее фотографии.": {
+   "t": "An adana hotuna a cikin Gidan Tarihi na Rasha.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Хранится в Центральном военно-морском музее.": {
+   "t": "An adana shi a Gidan Tarihi na Tsakiya.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Чем Вернигоренко заставил замолчать танковый пулемет?": {
+   "t": "Ta yaya Wernigorenko ya sa bindiga mai ɗauke da makamai ta yi shuru?",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шестеро тяжело раненных узнали о Звезде в госпиталях.": {
+   "t": "Mutane shida da suka ji rauni sosai sun sami labarin Star a asibitoci.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Широнин Петр Николаевич": {
+   "t": "Shironin Bitrus Nikolaevich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Широнин отправил его на помощь Тюрину, и старшина остался у орудия.": {
+   "t": "Shironin ya aika da shi don taimakawa Turin, kuma sarkin ya kasance a gun.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Широнин, Вернигоренко, Букаев, Торопов, Тюрин и Исаков, тяжело раненные, лежали по разным госпиталям.": {
+   "t": "Shironin, Vernigorenko, Bukayev, Toropov, Turin da Isakov sun ji rauni sosai kuma suna kwance a asibitoci daban-daban.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шкодин Петр Тихонович": {
+   "t": "Shkodin Bitrus Tikhonovich",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шкодин одной гранатой сбросил штурмовое орудие с насыпи": {
+   "t": "Shkodin ya harba bindigar da aka yi amfani da ita wajen kai hari",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Шкодин одной гранатой сбросил штурмовое орудие с насыпи.": {
+   "t": "Shkodin ya harba bindigar da aka yi amfani da ita wajen kai hari.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Штурмовое орудие шло по железнодорожной насыпи прямо на позицию.": {
+   "t": "Makamin ya bi hanyar jirgin ƙasa zuwa inda suke.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Штурмовое орудие шло по железнодорожной насыпи прямо на позицию. Петр Шкодин метнул противотанковую гранату.": {
+   "t": "Makamin ya bi hanyar jirgin ƙasa zuwa inda suke. Peter Shkodin ya harba wani makami mai linzami.",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Это были гвардии рядовые Иван Букаев и Александр Торопов.\"": {
+   "t": "Su ne 'yan bindiga masu suna Ivan Bukayev da Alexander Toropov\"",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "Юго-Западный фронт, 6-я армия, Харьковская область, март 1943 года": {
+   "t": "Yankin Kudu maso Yamma, rundunar soja ta 6, yankin Kharkiv, Maris 1943",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "бойцов во взводе": {
+   "t": "'Yan fashi da makami",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "город Кирс, Кировская область": {
+   "t": "Birnin Kirs, yankin Kirov",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "и 15 бронетранспортеров шли на взвод из 25 человек": {
+   "t": "Sojoji 15 da ke ɗauke da makamai sun shiga cikin runduna mai mutum 25",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13": {
+   "t": "ga abubuwan da suka faru 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 2, 11": {
+   "t": "ga abubuwan da suka faru 2, 11",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 3, 5": {
+   "t": "ga abubuwan da suka faru na 3, 5",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "к фактам 9, 15": {
+   "t": "zuwa ga abubuwan da suka faru 9, 15",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "переезд южнее поселка Тарановка, Харьковская область": {
+   "t": "ƙaura zuwa kudancin ƙauyen Taranovka, yankin Kharkiv",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "танков и 15 бронетранспортеров против взвода": {
+   "t": "tankuna da kuma 15 makamai masu linzami a kan platoon",
+   "iz": "ne-sdayutsya-02-19"
+  },
+  "часов боя у переезда": {
+   "t": "An yi sa'o'i da yawa ana yaƙi a wurin",
+   "iz": "ne-sdayutsya-02-19"
+  }
+ }
+}

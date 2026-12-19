@@ -1,0 +1,617 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Вестник химической промышленности\"": {
+   "t": "\"Kimyo sanoati gazetasi\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "\"История каучука\"": {
+   "t": "\"Qovurg'a tarixi\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "\"История каучука\" - Воронежская областная научная библиотека": {
+   "t": "\"Kavuchuk tarixi\" — Voroneja viloyat ilmiy kutubxonasi",
+   "iz": "izobreteniya-02-26"
+  },
+  "\"Лебедев Сергей Васильевич (1874-1934 гг.)\"": {
+   "t": "\"Lebedev Sergey Vasilyevich (1874-1934 yillar) \"",
+   "iz": "izobreteniya-02-26"
+  },
+  "\"Лебедев Сергей Васильевич (1874-1934 гг.)\" - \"Вестник химической промышленности\"": {
+   "t": "\"Lebedev Sergey Vasilyevich (1874-1934 yillar) \" — \"Kimyo sanoati gazetasi\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "\"Невозможно\"": {
+   "t": "\"Imkoniyat yo'q\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "\"Покатили на картошке\"": {
+   "t": "\"Patatada aylanamiz\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "\"Покатили на картошке\" - \"Коммерсантъ\"": {
+   "t": "\"Kartof ustida aylanamiz\" — \"Kommersant\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "16 070 км": {
+   "t": "16 070 km",
+   "iz": "izobreteniya-02-26"
+  },
+  "16 070 км - это пробег первой шины": {
+   "t": "16 070 km — bu birinchi shina yurishi",
+   "iz": "izobreteniya-02-26"
+  },
+  "160 км": {
+   "t": "160 kilometr",
+   "iz": "izobreteniya-02-26"
+  },
+  "1607 км": {
+   "t": "1607 kilometr",
+   "iz": "izobreteniya-02-26"
+  },
+  "1932 · Ярославль": {
+   "t": "1932 · Yaroslavl",
+   "iz": "izobreteniya-02-26"
+  },
+  "2 кг": {
+   "t": "2 kilogramm",
+   "iz": "izobreteniya-02-26"
+  },
+  "2 кг - это конкурс 1928 года": {
+   "t": "2 kg — bu 1928 yilgi tanlov",
+   "iz": "izobreteniya-02-26"
+  },
+  "2 килограмма каучука Лебедева на конкурс": {
+   "t": "Lebedevning 2 kilogramm kauchuki tanlovga",
+   "iz": "izobreteniya-02-26"
+  },
+  "20 кг": {
+   "t": "20 kilogramm",
+   "iz": "izobreteniya-02-26"
+  },
+  "200 кг": {
+   "t": "200 kilogramm",
+   "iz": "izobreteniya-02-26"
+  },
+  "26 февраля - день музея; в 1932 году в Ярославле пошел первый в мире завод синтетического каучука по способу Сергея Лебедева.": {
+   "t": "26 fevral — muzey kuni; 1932 yilda Yaroslavlda Sergey Lebedev usulida dunyodagi birinchi sintetik kauchuk zavodi ishga tushirildi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "26 февраля · Каучук Лебедева": {
+   "t": "26 fevral · Kauchuk Lebedeva",
+   "iz": "izobreteniya-02-26"
+  },
+  "5 кг": {
+   "t": "5 kilogramm",
+   "iz": "izobreteniya-02-26"
+  },
+  "50 кг": {
+   "t": "50 kilogramm",
+   "iz": "izobreteniya-02-26"
+  },
+  "500 кг": {
+   "t": "500 kilogramm",
+   "iz": "izobreteniya-02-26"
+  },
+  "500 кг - это картофель на одну шину": {
+   "t": "500 kg — bu bir shina uchun kartoshka",
+   "iz": "izobreteniya-02-26"
+  },
+  "А первый в мире завод - у нас": {
+   "t": "Dunyodagi birinchi zavod esa bizda",
+   "iz": "izobreteniya-02-26"
+  },
+  "А первый в мире завод - у нас.": {
+   "t": "Bizda esa dunyodagi birinchi zavod bor.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Автопробег до Каракумов: шины из нашего каучука после \"зверских дорог\" - \"в прекрасном состоянии\"": {
+   "t": "Karakumovga qadar avtojorish: \"yovvoyi yo'llar\" dan so'ng bizning kauchuk shinalarimiz — \"ajoyib holatda\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "В 1909 году два года работы дали всего 19 граммов вещества и доклад на полчаса": {
+   "t": "1909 yilda ikki yillik ishda atigi 19 gramm modda va yarim soatlik ma ' ruza berildi",
+   "iz": "izobreteniya-02-26"
+  },
+  "В 1932 году в Ярославле пошел первый в мире завод синтетического каучука: Сергей Лебедев сделал каучук из спирта, и страна получила свою резину без колоний с гевеей.": {
+   "t": "1932 yilda Yaroslavlda dunyodagi birinchi sintetik kauchuk zavodi ishga tushirildi: Sergey Lebedev spirtdan kauchuk ishlab chiqardi va mamlakat geveya bilan koloniyasiz rezinni oldi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Воронеж": {
+   "t": "Voronej shahri",
+   "iz": "izobreteniya-02-26"
+  },
+  "Воронеж и Ефремов": {
+   "t": "Voronej va Yefremov",
+   "iz": "izobreteniya-02-26"
+  },
+  "Воронежская областная научная библиотека": {
+   "t": "Voronej viloyat ilmiy kutubxonasi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Восемь человек работали с 9 утра до 11 вечера, без выходных и без зарплаты - и обогнали мир": {
+   "t": "Sakkizta kishi ertalab soat to'qqizdan kechqurun soat o'n birgacha ishlamoqda, dam olish kunlari ham yo'q, maosh ham yo'q — va butun dunyoni ortda qoldirdi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Восемь человек работали с 9 утра до 11 вечера, без выходных и без зарплаты - и обогнали мир.": {
+   "t": "Sakkiz kishi ertalab soat to'qqizdan kechqurun soat o'n birgacha, dam olish kunlari va oylik ish haqisiz ishladi — va dunyoni ortda qoldirdi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Главный химик завода": {
+   "t": "Zavodning bosh kimyogari",
+   "iz": "izobreteniya-02-26"
+  },
+  "Голос ведет по залу каучука Лебедева: от двух килограммов к полуночи через шину со справкой к первому в мире заводу.": {
+   "t": "Ovoz Lebedevning zali bo'ylab olib boradi: ikki kilogrammdan yarim kechagacha dunyoning birinchi zavodiga oid ma'lumotnoma bilan birga.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Гонка до полуночи": {
+   "t": "Yarim kechagacha musobaqa",
+   "iz": "izobreteniya-02-26"
+  },
+  "Два килограмма каучука надо было сдать до полуночи 1 января 1928 года - Лебедев успел": {
+   "t": "Ikki kilogramm kauchukni 1928 yil 1 yanvar yarim tundan oldin topshirish kerak edi — Lebedev buni uddaladi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Два килограмма каучука надо было сдать до полуночи 1 января 1928 года - Лебедев успел.": {
+   "t": "Ikki kilogramm kauchukni 1928 yil 1 yanvar yarim tungacha topshirish kerak edi — Lebedev buni uddaladi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Два килограмма каучука надо было сдать до полуночи 1 января 1928 года - Лебедев успел. Восемь человек работали с 9 утра до 11 вечера, без выходных и без зарплаты - и обогнали мир. Условий конкурса не выдержал ни один образец лабораторий мира - премию получил один Лебедев.": {
+   "t": "Ikki kilogramm kauchukni 1928 yil 1 yanvar yarim tungacha topshirish kerak edi — Lebedev buni uddaladi. Sakkiz kishi ertalab soat to'qqizdan kechqurun soat o'n birgacha, dam olish kunlari va oylik ish haqisiz ishladi — va dunyoni ortda qoldirdi. Dunyo laboratoriyalarining birortasi ham tanlov shartlariga bardosh bermadi — mukofotni bitta Lebedev oldi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Дивинил с металлическим натрием сцепляется в длинные цепочки - это и есть каучук": {
+   "t": "Divinil va natriy metall uzun zanjirlarga birikadi — bu esa kauchukdir",
+   "iz": "izobreteniya-02-26"
+  },
+  "Для викторины нужен JavaScript. Ответы: 2 килограмма; 500 килограммов; 16 070 километров; 11,5 месяцев; 22 процента.": {
+   "t": "Bu savollar uchun JavaScript kerak. Javoblar: 2 kilogramm; 500 kilogramm; 16 070 kilometr; 11,5 oy; 22 foiz.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Ее надели на машину самого Лебедева - она прошла 16 070 километров.": {
+   "t": "U 16 070 kilometr masofani bosib o'tgan Lebedevning mashinasiga qo'yilgan.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Ефремов": {
+   "t": "Yefremov",
+   "iz": "izobreteniya-02-26"
+  },
+  "Еще 5 - о нашем каучуке": {
+   "t": "Yana beshtasi bizning kauchuk haqida",
+   "iz": "izobreteniya-02-26"
+  },
+  "За неполный год у нас пошли три завода синтетического каучука: Ярославль, Воронеж, Ефремов": {
+   "t": "Bir yil ichida bizda uchta sintetik kauchuk zavodi ishga tushdi: Yaroslavl, Voronej, Yefremov",
+   "iz": "izobreteniya-02-26"
+  },
+  "За неполный год у нас пошли три завода синтетического каучука: Ярославль, Воронеж, Ефремов.": {
+   "t": "Bir yil ichida bizda uchta sintetik kauchuk zavodi ishga tushdi: Yaroslavl, Voronej va Efremov.",
+   "iz": "izobreteniya-02-26"
+  },
+  "За сколько месяцев подняли Ярославский завод?": {
+   "t": "Yaroslavl zavodi necha oyda qurildi?",
+   "iz": "izobreteniya-02-26"
+  },
+  "Завод за 11,5 месяцев": {
+   "t": "Zavod 11,5 oy ichida",
+   "iz": "izobreteniya-02-26"
+  },
+  "Из картофеля получают спирт": {
+   "t": "Kartoshkadan spirt olinadi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Из каучука делают резину для шин": {
+   "t": "Kauchukdan shinalar uchun rezina tayyorlanadi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Из спирта получают газ дивинил": {
+   "t": "Spirtdan divinyl gazi olinadi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Как резину сделали из спирта": {
+   "t": "Spirtdan qanday qilib rezina yasash mumkin",
+   "iz": "izobreteniya-02-26"
+  },
+  "Как это работало дальше: за неполный год у нас пошли три завода синтетического каучука - Ярославль, Воронеж, Ефремов.": {
+   "t": "Bu qanday davom etdi: bir yildan kam vaqt ichida bizda uchta sintetik kauchuk zavodi ishga tushdi — Yaroslavl, Voronej, Efremov.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Какой выход насчитала экспертиза у Лебедева?": {
+   "t": "Lebedevning ekspertizasi qanday natija berdi?",
+   "iz": "izobreteniya-02-26"
+  },
+  "Каучук": {
+   "t": "Kavchuk",
+   "iz": "izobreteniya-02-26"
+  },
+  "Каучук Лебедева": {
+   "t": "Lebedev kauchigi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Лебедев обещал выход 20 %, экспертиза насчитала 22 % - сделал больше, чем заявил": {
+   "t": "Lebedev 20 foiz daromad va'da qilgan edi, ekspertiza esa 22 foizni ko'rsatdi — aytganidan ham ko'proq qildi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Мастер каучука": {
+   "t": "Kauchuk ustasi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Модель, а не расчет: цепочка синтеза - по шагам \"Как это работало\" карточки дня; числа финала - из фактов дня.": {
+   "t": "Modellashtirish emas, balki hisob-kitob qilish: kunlik kartalarning \"Bu qanday ishlagan\" bosqichlari bo'yicha sintez zanjiri; kunlik faktlardan yakuniy raqamlar.",
+   "iz": "izobreteniya-02-26"
+  },
+  "На одну автомобильную шину уходило 500 кг отборного картофеля": {
+   "t": "Bir avtomobil shinalariga 500 kg saralash kartoshkasi ketardi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Невинномысск": {
+   "t": "Navonomyssk",
+   "iz": "izobreteniya-02-26"
+  },
+  "Невинномысский историко-краеведческий музей": {
+   "t": "Nevinnomys tarixiy-o ' rtoqshunoslik muzeyi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Ответы: 2 килограмма; 500 килограммов; 16 070 километров; 11,5 месяцев; 22 процента.": {
+   "t": "Javoblar: 2 kilogramm; 500 kilogramm; 16 070 kilometr; 11,5 oy; 22 foiz.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первую шину из нашего каучука надели на машину самого Лебедева - она прошла 16 070 км": {
+   "t": "Rubiksimizdan tayyorlangan birinchi shina Lebedevning oʻz mashinasiga qoʻyildi — u 16 070 km yoʻl bosib oʻtdi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первую шину из синтетического каучука несли по городу со справкой, что она не краденая": {
+   "t": "Birinchi sun'iy kauchuk poyabzal shahar bo'ylab o'g'irlanmaganligi to'g'risida ma'lumotnoma bilan olib yurilgan",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первую шину из синтетического каучука несли по городу со справкой, что она не краденая.": {
+   "t": "Birinchi sun'iy kauchuk poyabzal shahar bo'ylab o'g'irlanmaganligi haqida ma'lumotnoma bilan olib yurilgan.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первую шину из синтетического каучука несли по городу со справкой, что она не краденая. Ее надели на машину самого Лебедева - она прошла 16 070 километров.": {
+   "t": "Birinchi sun'iy kauchuk poyabzal shahar bo'ylab o'g'irlanmaganligi haqida ma'lumotnoma bilan olib yurilgan. U 16 070 kilometr masofani bosib o'tgan Lebedevning mashinasiga qo'yilgan.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первые изделия из синтетического каучука, 1930-1933": {
+   "t": "Sintetik kauchukdan tayyorlangan dastlabki buyumlar, 1930-1933",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первый в мире промышленный синтетический каучук": {
+   "t": "Dunyodagi birinchi sanoat sintetik kauchuk",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первый в мире промышленный синтетический каучук · 1932": {
+   "t": "Dunyodagi birinchi sanoat sintetik kauchuk · 1932",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первый в мире промышленный синтетический каучук, 1932": {
+   "t": "Dunyodagi birinchi sanoat uchun sintetik kauchuk, 1932",
+   "iz": "izobreteniya-02-26"
+  },
+  "Первый в мире промышленный синтетический каучук, 1932 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Dunyodagi birinchi sanoat sintetik kauchuk, 1932 — \"Ruslar dunyoda birinchi bo'lib nimani ixtiro qilishdi\" muzeyi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Премия - 100 000 рублей, когда зарплата была 40-50 рублей в месяц": {
+   "t": "Mukofot oyiga 40-50 rubl bo'lganida mukofot — 100 000 rubl",
+   "iz": "izobreteniya-02-26"
+  },
+  "Санкт-Петербургское суворовское военное училище": {
+   "t": "Sankt-Peterburg Suvorov harbiy bilim yurti",
+   "iz": "izobreteniya-02-26"
+  },
+  "Своих колоний с гевеей у нас не было - Лебедев сделал каучук из спирта": {
+   "t": "Bizda geveya koloniyalari yoʻq edi — Lebedev spirtdan kauchuk ishlab chiqardi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Своих колоний с гевеей у нас не было - Лебедев сделал каучук из спирта.": {
+   "t": "Bizda geveya koloniyalari yo'q edi — Lebedev spirtdan kauchuk ishlab chiqardi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Своих колоний у страны не было, и Лебедев сделал каучук из спирта - первый в мире завод синтетической резины пошел у нас": {
+   "t": "Mamlakatning o'z koloniyasi yo'q edi, shuning uchun Lebedev spirtdan kauchuk ishlab chiqardi — dunyodagi birinchi sintetik rezina zavodi bizda ishga tushdi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Сергей Лебедев, химик": {
+   "t": "Sergey Lebedev, kimyogar",
+   "iz": "izobreteniya-02-26"
+  },
+  "Сколько картофеля уходило на одну автомобильную шину?": {
+   "t": "Bir mashina g'ildiragida qancha kartoshka bor edi?",
+   "iz": "izobreteniya-02-26"
+  },
+  "Сколько каучука надо было сдать до полуночи 1 января 1928 года?": {
+   "t": "1928 yil 1 yanvarda yarim tundan oldin qancha kauchuk topshirilgan?",
+   "iz": "izobreteniya-02-26"
+  },
+  "Сколько прошла первая шина из нашего каучука на машине Лебедева?": {
+   "t": "Qush mashinasining birinchi g'ildiragini qancha vaqt davomida ishlab chiqardik?",
+   "iz": "izobreteniya-02-26"
+  },
+  "Старая автомобильная шина лежит на деревянном полу": {
+   "t": "Eski avtomobil shinalari yog ' och polda yotadi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Старая панорама: заводские корпуса с высокими колоннами, перед ними дощатый забор": {
+   "t": "Eski panorama: baland ustunli zavod korpuslari, ularning oldida taxta devor",
+   "iz": "izobreteniya-02-26"
+  },
+  "Старая панорама: корпуса и трубы нового завода, перед ними - пустая стройплощадка": {
+   "t": "Eski panorama: yangi zavodning korpuslari va quvurlari, ularning oldida — bo'sh qurilish maydonchasi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Старая фотография: витрина, над ней горой лежат автомобильные шины, в стеклянных шкафах - резиновые изделия": {
+   "t": "Eski fotosurat: vitrina, uning ustida avtomobil shinalari yotadi, shisha do'konlarda — rezina buyumlar",
+   "iz": "izobreteniya-02-26"
+  },
+  "Старая фотография: многоэтажный корпус и высокие колонны завода, впереди - стройплощадка и забор": {
+   "t": "Eski fotosurat: ko'p qavatli korpus va zavodning baland ustunlari, old tomonda — qurilish maydonchasi va devor",
+   "iz": "izobreteniya-02-26"
+  },
+  "Старая фотография: мужчина с бородкой, в костюме и бабочке, сидит за столом, сложив руки": {
+   "t": "Qadimgi fotosurat: soqolli, kostyum va kapalak kiygan erkak stolda o'tirib, qo'llarini",
+   "iz": "izobreteniya-02-26"
+  },
+  "Старая фотография: мужчина с бородкой, в костюме и бабочке, сидит у лабораторного стола со стеклянными приборами": {
+   "t": "Eski fotosurat: soqolli, kostyum va kapalak kiygan erkak laboratoriya stolida shisha asboblar bilan o'tiradi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Тракторы на стройке завода работали по 20 часов в сутки - менялись только трактористы": {
+   "t": "sTroyka zavodidagi traktorlar kuniga 20 soat ishlagan — faqat traktorchilar almashgan",
+   "iz": "izobreteniya-02-26"
+  },
+  "Ты прошел зал каучука Лебедева.": {
+   "t": "Siz Labedevning kauchuk zalidan o'tdingiz.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Условий конкурса не выдержал ни один образец лабораторий мира - премию получил один Лебедев": {
+   "t": "Jahon laboratoriyalarining birortasi ham tanlov sharoitlariga bardosh bermadi — bitta Lebedev mukofotga sazovor boʻldi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Условий конкурса не выдержал ни один образец лабораторий мира - премию получил один Лебедев.": {
+   "t": "Dunyo laboratoriyalarining birortasi ham tanlov shartlariga bardosh bermadi — mukofotni bitta Lebedev oldi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фото · первые изделия": {
+   "t": "Foto · dastlabki mahsulotlar",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Воронежский завод синтетического каучука СК-2, готовящийся к пуску\"": {
+   "t": "\"Voronej SK-2 sintetik kauchuk zavodi ishga tushirishga tayyorlanmoqda\" fotosurati",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Воронежский завод синтетического каучука СК-2, готовящийся к пуску\", 1932": {
+   "t": "\"Sintetik kauchuk SK-2 Voronej zavodi ishga tushirishga tayyorlanmoqda\", 1932",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Воронежский завод синтетического каучука СК-2, готовящийся к пуску\", 1932.": {
+   "t": "\"Sintetik kauchuk SK-2 Voronej zavodi ishga tushirishga tayyorlanmoqda\" fotosurati, 1932.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Воронежский завод синтетического каучука СК-2, готовящийся к пуску\", 1932. Хранит Государственный центральный музей современной истории России.": {
+   "t": "\"Sintetik kauchuk SK-2 Voronej zavodi ishga tushirishga tayyorlanmoqda\" fotosurati, 1932. Rossiyaning zamonaviy tarixi davlat markaziy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Воронежский завод синтетического каучука СК-2, готовящийся к пуску\", Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "\"Sintetik SK-2 Voronej kauchuk zavodi ishga tushirishga tayyorlanmoqda\" fotosurati, Rossiya zamonaviy tarixi davlat markaziy muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор Военно-медицинской академии РККА\"": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, RKKA Harbiy-tibbiy akademiyasi professori\" fotosurati",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор Военно-медицинской академии РККА\", 1927.": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, RKKA Harbiy-tibbiy akademiyasi professori\" fotosurati, 1927.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор Военно-медицинской академии РККА\", 1927. Хранит Государственный центральный музей современной истории России.": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, RKKA Harbiy-tibbiy akademiyasi professori\" fotosurati, 1927. Rossiyaning zamonaviy tarixi davlat markaziy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор Военно-медицинской академии РККА\", Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, RKKA Harbiy-tibbiy akademiyasi professori\" fotosurati, Rossiya zamonaviy tarixi davlat markaziy muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор, в лаборатории Военно-медицинской академии\"": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, professor, Harbiy-tibbiy akademiya laboratoriyasida\" fotosurati",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор, в лаборатории Военно-медицинской академии\", 1927.": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, professor, Harbiy-tibbiy akademiya laboratoriyasida\" fotosurati, 1927.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор, в лаборатории Военно-медицинской академии\", 1927. Хранит Государственный центральный музей современной истории России.": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, professor, Harbiy-tibbiy akademiya laboratoriyasida\" fotosurati, 1927. Rossiyaning zamonaviy tarixi davlat markaziy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Лебедев Сергей Васильевич, советский химик, профессор, в лаборатории Военно-медицинской академии\", Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "\"Lebedev Sergey Vasilyevich, sovet kimyogari, professor, Harbiy-tibbiyot akademiyasi laboratoriyasida\" fotosurati, Rossiya zamonaviy tarixi davlat markaziy muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Панорама Ефремовского завода синтетического каучука\"": {
+   "t": "\"Efremov sintetik kauchuk zavodi panoramasi\" fotosurati",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Панорама Ефремовского завода синтетического каучука\", 1933.": {
+   "t": "\"Efremov sintetik kauchuk zavodi panoramasi\" fotosurati, 1933.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Панорама Ефремовского завода синтетического каучука\", 1933. Хранит Государственный центральный музей современной истории России.": {
+   "t": "\"Efremov sintetik kauchuk zavodi panoramasi\" fotosurati, 1933. Rossiyaning zamonaviy tarixi davlat markaziy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Панорама Ефремовского завода синтетического каучука\", Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "\"Efremov sintetik kauchuk zavodi panoramasi\" fotosurati, Rossiya zamonaviy tarixi davlat markaziy muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первые изделия из синтетического каучука\", 1930-1933": {
+   "t": "\"Sintetik kauchukdan tayyorlangan birinchi buyumlar\" fotografiyasi, 1930-1933",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первые изделия из синтетического каучука, способ получения которого разработал С. В. Лебедев\"": {
+   "t": "\"Sintetik kauchukdan tayyorlangan birinchi buyumlar, uni olish usuli S. V. Lebedev tomonidan ishlab chiqilgan\" fotosurati",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первые изделия из синтетического каучука, способ получения которого разработал С. В. Лебедев\", 1930-1933.": {
+   "t": "\"Sintetik kauchukdan tayyorlangan birinchi buyumlar, uni olish usuli S. V. Lebedev tomonidan ishlab chiqilgan\", 1930-1933.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первые изделия из синтетического каучука, способ получения которого разработал С. В. Лебедев\", 1930-1933. Хранит Государственный центральный музей современной истории России.": {
+   "t": "\"Sintetik kauchukdan tayyorlangan birinchi buyumlar, uni olish usuli S. V. Lebedev tomonidan ishlab chiqilgan\", 1930-1933. Rossiyaning zamonaviy tarixi davlat markaziy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первые изделия из синтетического каучука, способ получения которого разработал С. В. Лебедев\", Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "\"Sintetik kauchukdan tayyorlangan birinchi buyumlar, uni olish usuli S. V. Lebedev tomonidan ishlab chiqilgan\", Rossiya zamonaviy tarixi davlat markaziy muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первый завод синтетического каучука \"СК-1\"\"": {
+   "t": "\"SK-1\" sintetik kauchukning birinchi zavodi\" fotosurati",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первый завод синтетического каучука \"СК-1\"\", 1932.": {
+   "t": "\"SK-1\" sintetik kauchukning birinchi zavodi\" fotosurati, 1932.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первый завод синтетического каучука \"СК-1\"\", 1932. Хранит Государственный центральный музей современной истории России.": {
+   "t": "\"SK-1\" sintetik kauchukning birinchi zavodi\" fotosurati, 1932. Rossiyaning zamonaviy tarixi davlat markaziy muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"Первый завод синтетического каучука \"СК-1\"\", Государственный центральный музей современной истории России - Госкаталог музейного фонда РФ": {
+   "t": "\"SK-1\" sintetik kauchukning birinchi zavodi\", Rossiya zamonaviy tarixi davlat markaziy muzeyi — RF muzey jamg'armasi Davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография \"С. В. Лебедев в лаборатории Военно-медицинской академии\", 1927": {
+   "t": "\"S. V. Lebedev Harbiy-tibbiy akademiya laboratoriyasida\" fotosurati, 1927 yil",
+   "iz": "izobreteniya-02-26"
+  },
+  "Фотография. Первые изделия из синтетического каучука, 1930-1933": {
+   "t": "Rasm olish. Sintetik kauchukdan tayyorlangan dastlabki buyumlar, 1930-1933",
+   "iz": "izobreteniya-02-26"
+  },
+  "Хранит Невинномысский историко-краеведческий музей.": {
+   "t": "Nevinnomys tarixiy-vatanshunoslik muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Хранится: Невинномысский историко-краеведческий музей.": {
+   "t": "Nevinnoymys tarixiy-o'lkashunoslik muzeyi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Хранится: Невинномысский историко-краеведческий музей. Госкаталог музейного фонда РФ": {
+   "t": "Nevinnoymys tarixiy-o'lkashunoslik muzeyi. RF muzey jamg ' armasining davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Что сделано: в 1932 году в Ярославле пошел первый в мире завод синтетического каучука по способу Сергея Лебедева.": {
+   "t": "Nima qilingan: 1932 yilda Yaroslavlda Sergey Lebedev usulida dunyodagi birinchi sintetik kauchuk zavodi ishga tushirilgan.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Что сделать сейчас: нажимай кнопку превращения - проведи спирт по цепочке до резины.": {
+   "t": "Endi nima qilish kerak: o'zgaruvchan tugmani bosing — spirtni zanjir orqali rezinaga yetkazing.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Шина автомобильная": {
+   "t": "Avtomobil shinalari",
+   "iz": "izobreteniya-02-26"
+  },
+  "Шина автомобильная, XX век.": {
+   "t": "Avtomobil shinalari, XX asr.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Шина автомобильная, XX век. Хранит Невинномысский историко-краеведческий музей.": {
+   "t": "Avtomobil shinalari, XX asr. Nevinnomys tarixiy-vatanshunoslik muzeyi saqlaydi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Шина автомобильная, Невинномысский историко-краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "Avtomobil shinalari, Nevinnomys tarixiy-o'lka muzeyi — RF muzey jamg'armasining davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Шина со справкой": {
+   "t": "Ma ' lumotnomali shina",
+   "iz": "izobreteniya-02-26"
+  },
+  "Эдисон говорил: синтетический каучук невозможен, вести из Советов - ложь.": {
+   "t": "Edisonning aytishicha, sun'iy kauchuk ishlab chiqarilishi mumkin emas va sovetlardan xabarlar — yolg'on.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Эдисон говорил: синтетический каучук невозможен, вести из Советов - ложь. А первый в мире завод - у нас. Своих колоний с гевеей у нас не было - Лебедев сделал каучук из спирта.": {
+   "t": "Edisonning aytishicha, sun'iy kauchuk ishlab chiqarilishi mumkin emas va sovetlardan xabarlar — yolg'on. Bizda esa dunyodagi birinchi zavod bor. Bizda geveya koloniyalari yo'q edi — Lebedev spirtdan kauchuk ishlab chiqardi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Эдисон называл синтетический каучук невозможным, а первый в мире завод пошел у нас: Лебедев сделал каучук из спирта, Ярославский завод подняли за 11,5 месяцев.": {
+   "t": "Edison sintetik kauchukning iloji yo'q, deb aytgan edi, biz esa dunyodagi birinchi zavodni ishga tushirdik: Lebedev spirtdan kauchuk ishlab chiqardi, Yaroslavl zavodi 11,5 oyda qurildi.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Эдисон: \"синтетический каучук невозможен, вести из Советов - ложь\".": {
+   "t": "Edison: \"sintetik kauchuk mumkin emas, Sovetlardan olib borish — yolg'on\".",
+   "iz": "izobreteniya-02-26"
+  },
+  "Эдисон: \"синтетический каучук невозможен, вести из Советов - ложь\". А первый в мире завод - у нас": {
+   "t": "Edison: \"sintetik kauchuk mumkin emas, Sovetlardan olib borish — yolg'on\". Dunyodagi birinchi zavod esa bizda",
+   "iz": "izobreteniya-02-26"
+  },
+  "Ярославский завод подняли за 11,5 месяцев - 500 комсомольцев с лопатами и тачками": {
+   "t": "Yaroslavl zavodida 11,5 oyda 500 komsomolchi shovullar va aravachalar bilan koʻtarildi",
+   "iz": "izobreteniya-02-26"
+  },
+  "Ярославский завод подняли за одиннадцать с половиной месяцев - 500 комсомольцев с лопатами и тачками.": {
+   "t": "Yaroslavl zavodi o'n bir yarim oyda qurildi — 500 komsomolchilar shovullar va aravachalar bilan.",
+   "iz": "izobreteniya-02-26"
+  },
+  "Ярославский завод подняли за одиннадцать с половиной месяцев - 500 комсомольцев с лопатами и тачками. За неполный год у нас пошли три завода синтетического каучука: Ярославль, Воронеж, Ефремов.": {
+   "t": "Yaroslavl zavodi o'n bir yarim oyda qurildi — 500 komsomolchilar shovullar va aravachalar bilan. Bir yil ichida bizda uchta sintetik kauchuk zavodi ishga tushdi: Yaroslavl, Voronej va Efremov.",
+   "iz": "izobreteniya-02-26"
+  },
+  "еще два завода": {
+   "t": "yana ikkita zavod",
+   "iz": "izobreteniya-02-26"
+  },
+  "кг картофеля - на одну шину": {
+   "t": "kilogramm kartoshka — bir shinaga",
+   "iz": "izobreteniya-02-26"
+  },
+  "килограмма каучука - сдать к 1 января 1928 года": {
+   "t": "bir kilogramm kauchuk — 1928-yil 1-yanvargacha topshirilsin",
+   "iz": "izobreteniya-02-26"
+  },
+  "килограммов": {
+   "t": "kilogramm",
+   "iz": "izobreteniya-02-26"
+  },
+  "км прошла первая шина": {
+   "t": "km birinchi shina o ' tdi",
+   "iz": "izobreteniya-02-26"
+  },
+  "лекция 4 \"Лебедев С. В.\"": {
+   "t": "4 — ma'ruza \"S.V. Lebedev\"",
+   "iz": "izobreteniya-02-26"
+  },
+  "лекция 4 \"Лебедев С. В.\" - Санкт-Петербургское суворовское военное училище": {
+   "t": "4-ma'ruza \"S. V. Lebedev\" — Sankt-Peterburg Suvorov harbiy bilim yurti",
+   "iz": "izobreteniya-02-26"
+  },
+  "месяцев - стройка завода в Ярославле": {
+   "t": "oylar — Yaroslavldagi Troyka zavodidan",
+   "iz": "izobreteniya-02-26"
+  },
+  "опытный завод": {
+   "t": "tajriba zavodi",
+   "iz": "izobreteniya-02-26"
+  },
+  "первый в мире завод синтетического каучука": {
+   "t": "dunyodagi birinchi sintetik kauchuk zavodi",
+   "iz": "izobreteniya-02-26"
+  },
+  "столько отборного картофеля уходило на одну автомобильную шину": {
+   "t": "bir avtomobil shinalariga shuncha tanlangan kartoshka ketardi",
+   "iz": "izobreteniya-02-26"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Невинномысский историко-краеведческий музей · Госкаталог": {
+   "t": "ilmiy va o ' quv maqsadlarida iqtiboslar keltirish (Rossiya FKning 1274-moddasi) · Nevinomys tarixiy-o ' zbekistonga oid muzeyi · Davlat katalogi",
+   "iz": "izobreteniya-02-26"
+  },
+  "🧪 Каучук из спирта": {
+   "t": "Spirtli kauchuk",
+   "iz": "izobreteniya-02-26"
+  }
+ }
+}

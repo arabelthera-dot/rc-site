@@ -1,0 +1,929 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Амурская правда\"": {
+   "t": "\"Amur haqiqati\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Амурская правда\".": {
+   "t": "\"Amur haqiqati\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Амурская правда\". Мама Героя России Солнечникова": {
+   "t": "\"Amur haqiqati\". Rossiya Qahramoni Solnechnikovning onasi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"В комбата попало 32 осколка, спасти офицера не удалось.\"": {
+   "t": "\"Kombatga 32 ta parcha tushdi, ofitserni qutqarish imkoniyati bo'lmadi\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"В первый раз Сережа спас человека в 14 лет.\"": {
+   "t": "\"Serge birinchi marta 14 yoshida odamni qutqardi\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"В роковой день 28 марта по плану боевой подготовки в батальоне Солнечникова - ребята-срочники первый раз метали боевые гранаты.\"": {
+   "t": "\"28 mart kuni Solnechnikov batalonining jangovar tayyorgarlik rejasi bo'yicha muddatli harbiy xizmatchilar birinchi marta granata tashladilar\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Вести\"": {
+   "t": "\"Vesti\" nashri",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Вести\".": {
+   "t": "\"Xabarlar\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Вести\". Майор Солнечников накрыл гранату собой": {
+   "t": "\"Xabarlar\". Major Solnechnikov granatni oʻzi bilan qopladi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Всего четыре секунды было у майора Солнечникова для принятия решения.\"": {
+   "t": "\"Mayor Solnechnikov qaror qabul qilish uchun atigi to'rt soniyaga ega edi\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Герои страны\". Солнечников Сергей Александрович": {
+   "t": "\"Milliy qahramonlar\". Solnechnikov Sergey Aleksandrovich",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Готов на помощь, жил бы для себя... а он жил для других и на гранату эту, дурак, лег\"": {
+   "t": "\"Yordamga tayyor, o'zi uchun yashar edi... lekin u boshqalar uchun yashagan va bu granata ustida, ahmoq, yotgan\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"К вам присоединяется и \"Комсомольская правда\", тысячи наших читателей из разных уголков страны…\"": {
+   "t": "\"Sizga \"Komsomolskaya Pravda\" ham qo'shiladi, mamlakatning turli burchaklaridan kelgan minglab o'quvchilarimiz\"..",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Коммерсантъ\".": {
+   "t": "\"Kommersant\" nashri.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Коммерсантъ\". Спасенному рядовому грозит срок": {
+   "t": "\"Kommersant\" nashri. Qutqarilgan oddiy askarga jazo tayinlandi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\" - Амур.": {
+   "t": "\"Komsomolskaya pravda\" — Amur tomonidan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\" - Амур. Комбат накрыл собой гранату": {
+   "t": "\"Komsomolskaya pravda\" — Amur tomonidan. Kombat oʻzi bilan granata qopladi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\" - Амур. Последний статус комбата": {
+   "t": "\"Komsomolskaya pravda\" — Amur tomonidan. Oxirgi jang holati",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Комсомольская правда\". Комбат по имени Солнце": {
+   "t": "\"Komsomol haqiqatlari\". Quyosh nomli jang",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Мы обратили внимание, только когда наш комбат оттолкнул солдата и накрыл гранату собой\"": {
+   "t": "\"Biz faqat jangchi askarni qo'yib yuborganida va granata o'zidan qoplanganda e'tibor berdik\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Не волнуйся.": {
+   "t": "\"Xavotir olmang.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Не волнуйся. Комбат у нас правильный. Все могу ему рассказать.\"": {
+   "t": "\"Xavotir olmang. Bizning jangimiz to'g'ri. Unga hamma narsani aytib bera olaman\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Нельзя винить этого мальчишку.": {
+   "t": "\"Bu bolani ayblab bo'lmaydi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Нельзя винить этого мальчишку. Он же не специально. Если еще и ему жизнь перечеркнуть, зачем же погиб наш сын?\"": {
+   "t": "\"Bu bolani ayblab bo'lmaydi. U o'zboshimcha qilmadi. Agar uning hayoti ham yo'q bo'lsa, nega bizning o'g'limiz vafot etdi?\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Русская семерка\".": {
+   "t": "\"Rossiya yettiligi\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Русская семерка\". Ценой своей жизни спас солдат": {
+   "t": "\"Rossiya yettiligi\". Oʻz hayoti bahosida askarlarni qutqardi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Сегодня на Амуре\"": {
+   "t": "\"Amurdagi bugungi kun\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Счастье - это когда звезда упала, а загадать-то и нечего\".": {
+   "t": "\"Baxt — bu yulduz tushganida va hech qanday gumon yo'q\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Счастье - это когда звезда упала, а загадать-то и нечего\". Это последний статус, который Сергей Солнечников… оставил на своей страничке в соцсети.": {
+   "t": "\"Baxt — bu yulduz tushganida va hech qanday gumon yo'q\". Bu Sergey Solnechnikovning ijtimoiy tarmoqdagi sahifasida qoldirgan so'nggi maqolasi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Там же весь батальон был, больше ста человек\"": {
+   "t": "\"U yerda butun to'da, yuzdan ortiq odam bor edi\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Теперь спасенному рядовому Максиму Журавлеву грозит до пяти лет лишения свободы.\"": {
+   "t": "\"Endi qutqarilgan oddiy askar Maksim Juravlev besh yilgacha qamoq jazosiga duchor bo'lishi mumkin\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"Указом Президента Российской Федерации от 3 апреля 2012 года… присвоено звание Героя Российской Федерации (посмертно)\"": {
+   "t": "\"Rossiya Federatsiyasi Prezidentining 2012-yil 3-apreldagi farmoni bilan... Rossiya Federatsiyasi Qahramoni unvoni berildi (o'limidan keyin) \"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"…за присвоение высокого звания офицеру ходатайствовали матери срочников, которые остались невредимы лишь благодаря подвигу майора.\"": {
+   "t": "\"...ofitserga yuqori unvon berish to'g'risida muddatli xizmatchilarning onalari iltimos qilganlar, ular faqatgina mayorning fe'l-atvori tufayli zarar ko'rmagan\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "\"…находилось целое отделение, то есть около 10 человек.\"": {
+   "t": "\"...butun bo'lim, ya'ni taxminan 10 kishi bo'lgan\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "25 февраля - день музея; событие - подвиг майора Сергея Солнечникова 28 марта 2012 года.": {
+   "t": "25 fevral — muzey kuni; voqea — 2012 yil 28 martda mayor Sergey Solnechnikovning jasorati.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "26 февраля · Святитель Лука (Войно-Ясенецкий)": {
+   "t": "26 fevral · Sankt Lukas (Voyno-Yasenetskiy)",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "28 марта 2012 года ребята-срочники впервые метали боевые гранаты.": {
+   "t": "2012 yil 28 martda muddatli bolalar birinchi marta jangovar granatalarni tashladilar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "28 марта 2012 года ребята-срочники впервые метали боевые гранаты. Рядовой Максим Журавлев бросил РГД-5 неудачно: граната ударилась о край бруствера и скатилась в окоп, где стояло целое отделение. Майор оттолкнул солдата и накрыл гранату собой. В него попало 32 осколка. Он погиб. 3 апреля 2012 года ему присвоено звание Героя России посмертно.": {
+   "t": "2012 yil 28 martda muddatli bolalar birinchi marta jangovar granatalarni tashladilar. Serjant Maksim Juravlev RGD-5 ni muvaffaqiyatsiz tashladi: granata brustverning chetiga urildi va butun bo'linma turgan o'choqqa tushib ketdi. Mayor askarni chetga tortib, granatani o'zi bilan qopladi. Unga 32 ta parcha tegdi. U vafot etdi. 2012 yil 3 aprelda unga o'limidan keyin Rossiya Qahramoni unvoni berildi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "32 осколка": {
+   "t": "32 qismlar",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "32 осколка - весь взрыв он принял на себя одного.": {
+   "t": "32 ta parcha — u butun portlashni o'z zimmasiga oldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "V102.ru.": {
+   "t": "V102.ru saytida nashr etilgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "V102.ru. Волжанин Сергей Солнечников": {
+   "t": "V102.ru saytida nashr etilgan. Voljaynlik Sergey Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России С. А. Солнечникова, Госкаталог": {
+   "t": "Rossiya Qahramoni S. A. Solnechnikovning avtobiografiyasi, Davlat katalogi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России Сергея Солнечникова с портретом, 2012": {
+   "t": "Rossiya Qahramoni Sergey Solnechnikovning portretli avtobiografiyasi, 2012",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России Сергея Солнечникова, 2012": {
+   "t": "Rossiya Qahramoni Sergey Solnechnikovning avtobiografiyasi, 2012",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России майора Сергея Солнечникова, 2012 год: портрет и рассказ о жизни и подвиге.": {
+   "t": "Rossiya Qahramoni mayor Sergey Solnechnikovning avtobiografiyasi, 2012 yil: portreti va hayoti va jasorati haqida hikoya.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Автобиография Героя России майора Сергея Солнечникова, 2012 год: портрет и рассказ о жизни и подвиге. Хранится в Белогорском краеведческом музее имени Н. Г. Ельченинова.": {
+   "t": "Rossiya Qahramoni mayor Sergey Solnechnikovning avtobiografiyasi, 2012 yil: portreti va hayoti va jasorati haqida hikoya. N. G. Yelcheninov nomidagi Belogorsk o'lkashunoslik muzeyida saqlanmoqda.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Амур.инфо. Дело рядового Журавлева": {
+   "t": "Amur.info sayti oddiy askar Zuravlev ishi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорск": {
+   "t": "Belogorsk shahri",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорский краеведческий музей имени Н. Г. Ельченинова": {
+   "t": "N. G. Yelcheninov nomidagi Belogor oʻlkashunoslik muzeyi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорский краеведческий музей имени Н. Г. Ельченинова, Белогорск, Амурская область": {
+   "t": "N. G. Yelcheninov nomidagi Belogor o'lkashunoslik muzeyi, Belogorsk, Amur viloyati",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Белогорский краеведческий музей имени Н. Г. Ельченинова, Госкаталог": {
+   "t": "N. G. Yelcheninov nomidagi Belogor o'lkashunoslik muzeyi, Davlat katalog",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 10 лет": {
+   "t": "10 yoshimda",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 14 лет": {
+   "t": "14 yoshimda",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 14 лет он вытащил тонущую шестилетнюю девочку из речной воронки.": {
+   "t": "14 yoshida u to'layotgan olti yashar qizchani daryodan olib chiqdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 18 лет": {
+   "t": "18 yoshida",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В 25 лет": {
+   "t": "25 yoshida",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В каком возрасте Сергей Солнечников впервые спас человека?": {
+   "t": "Sergey Solnechnikov necha yoshida birinchi marta odamni qutqardi?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В комбата попало 32 осколка - весь взрыв он принял на себя одного.": {
+   "t": "Kombatga 32 ta parcha tushdi — butun portlashni u o'z zimmasiga oldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В комбата попало тридцать два осколка.": {
+   "t": "Kombatda o'ttiz ikkita parcha tushdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В него попало 32 осколка.": {
+   "t": "Unga 32 ta parcha tegdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "В окопе было целое отделение, около десяти человек.": {
+   "t": "Qo'rg'onda butun bir bo'linma, taxminan o'n kishi bor edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Волжанин Сергей Солнечников": {
+   "t": "Voljaynlik Sergey Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Восточный военный округ, Амурская область, мирное время": {
+   "t": "Sharqiy harbiy okrug, Amur viloyati, tinchlik vaqti",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Все могу ему рассказать.\"": {
+   "t": "Unga hamma narsani aytib bera olaman\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Всего четыре секунды - и ни одной он не потратил на себя.": {
+   "t": "To'rt soniyani o'zi uchun sarflamadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "ГАУК \"СИПК \"Музей боевой и трудовой славы\", Госкаталог": {
+   "t": "\"Jahon va mehnat shon-shuhrati muzeyi\" SIPK, Davlat katalog",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "ГАУК \"СИПК \"Музей боевой и трудовой славы\", Россия": {
+   "t": "\"Jahon va mehnat shon-shuhrati muzeyi\" SIPK, Rossiya",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Газета присоединилась к просьбе сослуживцев, друзей и матерей солдат.": {
+   "t": "Gazeta hamkasblari, do'stlari va askarlarning onalarining iltimosiga qo'shildi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Голос ведет от первого спасенного через учебные стрельбы и четыре секунды - к слову родителей: пять остановок.": {
+   "t": "Ovoz birinchi qutqaruvchidan o'quv otishmalarigacha davom etadi va to'rt soniya — ota-onaning so'ziga: besh to'xtash.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната РГД-5, инертная": {
+   "t": "RGD-5 granati, inert",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната РГД-5, инертная, XX век.": {
+   "t": "RGD-5 granati, inert, XX asr.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната РГД-5, инертная, XX век. Хранится в Национальном музее Республики Дагестан имени А. Тахо-Годи.": {
+   "t": "RGD-5 granati, inert, XX asr. A. Taxo-Godi nomidagi Dag'iston Respublikasi Milliy muzeyida saqlanmoqda.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната отскочила назад, в окоп.": {
+   "t": "Granata orqaga, cho'qqiga qaytdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Граната упала в метре от солдат - в окопе стояло целое отделение, около десяти человек.": {
+   "t": "Granata askarlardan bir metr uzoqlikda tushdi — xandaq ichida butun bo'linma, taxminan o'n kishi turgan edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Дата условная: 25 февраля - день музея; событие - подвиг майора Сергея Солнечникова 28 марта 2012 года.": {
+   "t": "Shartli sana: 25 fevral — muzey kuni; voqea — 2012 yil 28 martda mayor Sergey Solnechnikovning jasorati.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Двадцать восьмое марта две тысячи двенадцатого года.": {
+   "t": "Ikki ming o'n ikkinchi yil, yigirma sakkizinchi mart.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Двадцать восьмое марта две тысячи двенадцатого года. Первое в батальоне занятие с боевыми гранатами. Граната отскочила назад, в окоп. Она упала в метре от солдат - в окопе стояло целое отделение, около десяти человек.": {
+   "t": "Ikki ming o'n ikkinchi yil, yigirma sakkizinchi mart. Batalyonning birinchi mashg'ulotlari granatalar bilan. Granata orqaga, cho'qqiga qaytdi. U askarlardan bir metr uzoqda tushdi — xandaq ichida butun bo'linma, taxminan o'n kishi turgan edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "День 25 · Сергей Солнечников": {
+   "t": "25-kun · Sergey Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "День 25 · февраль · полигон под Белогорском, Амурская область, 2012 год": {
+   "t": "25 kun · fevral · Belogorsk shahri yaqinidagi poligon, Amur viloyati, 2012 yil",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Если еще и ему жизнь перечеркнуть, зачем же погиб наш сын?\"": {
+   "t": "Agar uning hayoti ham yo'q bo'lsa, nega bizning o'g'limiz vafot etdi?\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звание Героя России - через 6 дней после гибели: 28 марта погиб, 3 апреля указ.": {
+   "t": "Rossiya Qahramoni unvoni — vafot etganidan 6 kun o'tgach: 28 martda halok bo'ldi, 3 aprelda farmon.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звание Героя России - через шесть дней после гибели.": {
+   "t": "Rossiya Qahramoni unvoni — vafot etganidan olti kun o'tgach.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звание присвоено посмертно.": {
+   "t": "Bu unvon o'limidan so'ng berilgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звезда": {
+   "t": "Yulduz",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звезду Героя для комбата попросили матери спасенных срочников.": {
+   "t": "Qahramon yulduzini qutqarilgan muddatli mahbuslarning onalari so'ragan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Звезду дали ему.": {
+   "t": "Yulduzni unga berishdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Интерфакс.": {
+   "t": "Interfax orqali.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Интерфакс. Солдатские матери просят представить майора к званию Героя": {
+   "t": "Interfax orqali. Harbiy onalar mayorni Qahramon nomiga tavsiya etishni soʻrashmoqda",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Кандалакша": {
+   "t": "Qandalaksha",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Командир батальона майор Сергей Солнечников оттолкнул солдата и накрыл гранату собой, спас отделение и погиб; Герой России посмертно.": {
+   "t": "Batalyon komandiri mayor Sergey Solnechnikov askarni itarib yubordi va granatni o'zi bilan qopladi, bo'linmani qutqardi va halok bo'ldi; Rossiya Qahramoni vafot etganidan keyin.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат Солнце": {
+   "t": "Quyosh janglari",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат накрыл собой гранату": {
+   "t": "Kombat oʻzi bilan granata qopladi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат по имени Солнце": {
+   "t": "Quyosh nomli jang",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат у нас правильный.": {
+   "t": "Bizning jangimiz to'g'ri.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комбат успел оттолкнуть солдата и лечь на гранату.": {
+   "t": "Kombat askarni itarib, granata ustiga yotishga muvaffaq bo'ldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Комитет солдатских матерей обратился с просьбой представить майора к званию Героя России.": {
+   "t": "Askar onalar qo'mitasi mayorni Rossiya Qahramoni unvoniga taqdim etishni so'radi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Корпус учебно-тренировочной гранаты РГД-5": {
+   "t": "RGD-5 o ' quv-mashq granati korpusi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Корпус учебно-тренировочной гранаты РГД-5, XX век.": {
+   "t": "RGD-5 o'quv-mashq granati korpusi, XX asr.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Корпус учебно-тренировочной гранаты РГД-5, XX век. Хранится в Самарском областном историко-краеведческом музее имени П. В. Алабина.": {
+   "t": "RGD-5 o'quv-mashq granati korpusi, XX asr. P. V. Alabin nomidagi Samar viloyati tarix-o'lkashunoslik muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Лист \"Солнечников Сергей Александрович, Герой России\" с портретом и биографией": {
+   "t": "\"Sergey Aleksandrovich Solnechnikov, Rossiya Qahramoni\" sahifasi portret va tarjimai holi bilan",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Лист с биографией: слева вверху портрет офицера в форме, рядом и ниже - напечатанный текст, вверху крупно фамилия и годы жизни.": {
+   "t": "Tarjimai hol sahifasi: yuqori chap tomonda ofitserning uniformdagi portretini, yonida va pastda — bosma matnni, yuqorida katta harflarda familiyasi va umri.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "МБУ \"Музей истории города Кандалакша\", Госкаталог": {
+   "t": "\"Qandalaksh shahar tarixi muzeyi\" MBU, Davlat katalogi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "МБУ \"Музей истории города Кандалакша\", Кандалакша": {
+   "t": "\"Qandalaksha shahri tarixi muzeyi\" MBU, Qandalaksha",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор Солнечников накрыл гранату собой": {
+   "t": "Major Solnechnikov granatni oʻzi bilan qopladi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор лег на гранату грудью.": {
+   "t": "Mayor granata ustiga ko'ksiga yotdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор лег на гранату грудью. Осколки, которые разлетелись бы по окопу, остались в нем.": {
+   "t": "Mayor granata ustiga ko'ksiga yotdi. Xochga uchib ketishi mumkin bo'lgan parchalar u yerda qolgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Майор оттолкнул солдата и накрыл гранату собой.": {
+   "t": "Mayor askarni chetga tortib, granatani o'zi bilan qopladi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Мама Героя России Солнечникова": {
+   "t": "Rossiya Qahramoni Solnechnikovning onasi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Мама Героя России Солнечникова: \"Сережа в первый раз спас человека в 14 лет\"": {
+   "t": "Rossiya Qahramoni Solnechnikovning onasi: \"Sereja birinchi marta 14 yoshida odamni qutqardi\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Мать и отец погибшего комбата попросили не винить солдата.": {
+   "t": "O'lgan jangchining ota-onasi askarni ayblamaslikni so'rashdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Музей истории города Кандалакша": {
+   "t": "Qandalaksh shahar tarixi muzeyi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На полигоне в тот день был весь батальон - больше ста человек.": {
+   "t": "O'sha kuni poligonda butun to'da — yuzdan ortiq odam bor edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На решение у комбата было четыре секунды - он не потратил ни одной на себя.": {
+   "t": "Kombatning qaror qabul qilish uchun to'rt soniyasi bor edi — u hech birini o'ziga sarflamadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На решение у комбата было четыре секунды - он не потратил ни одной на себя. Солдаты даже не увидели гранату - увидели, как комбат уже лежит на ней. В комбата попало тридцать два осколка.": {
+   "t": "Kombatning qaror qabul qilish uchun to'rt soniyasi bor edi — u hech birini o'ziga sarflamadi. Askarlar hatto granata ham ko'rmadilar — kombat uning ustida yotganini ko'rishdi. Kombatda o'ttiz ikkita parcha tushdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На решение у него было четыре секунды - он не потратил ни одной на себя.": {
+   "t": "Uning qaror qabul qilish uchun to'rt soniyasi bor edi — hech birini o'ziga sarflamadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На рядового Максима Журавлева завели дело о нарушении правил обращения с опасными предметами.": {
+   "t": "oddiy askar Maksim Juravlevga nisbatan xavfli buyumlar bilan ishlash qoidalarini buzganlik uchun ish qo'zg'atildi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На учебных стрельбах под Белогорском граната РГД-5, неудачно брошенная рядовым, отскочила в окоп с солдатами.": {
+   "t": "Belogorsk yaqinidagi o'quv otishmasida oddiy askarlar tomonidan muvaffaqiyatsiz tashlangan RGD-5 granati askarlar bilan birga xandaqqa sakrab tushdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "На учебных стрельбах под Белогорском граната РГД-5, неудачно брошенная рядовым, отскочила в окоп с солдатами. Командир батальона майор Сергей Солнечников оттолкнул солдата и накрыл гранату собой, спас отделение и погиб; Герой России посмертно.": {
+   "t": "Belogorsk yaqinidagi o'quv otishmasida oddiy askarlar tomonidan muvaffaqiyatsiz tashlangan RGD-5 granati askarlar bilan birga xandaqqa sakrab tushdi. Batalyon komandiri mayor Sergey Solnechnikov askarni itarib yubordi va granatni o'zi bilan qopladi, bo'linmani qutqardi va halok bo'ldi; Rossiya Qahramoni vafot etganidan keyin.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Наверху колонки приведены слова указа о звании Героя России.": {
+   "t": "Ustunning yuqori qismida Rossiya Qahramoni unvoni haqidagi farmon so'zlari keltirilgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Накрыл собой боевую гранату - и спас солдат": {
+   "t": "O ' zini jangovar granata bilan qoplab, askarlarni qutqardi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Накрыл собой боевую гранату - и спас солдат.": {
+   "t": "O'zini jang granati bilan qoplab, askarlarni qutqardi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Национальный музей Республики Дагестан имени А. Тахо-Годи, Госкаталог": {
+   "t": "A. Taxo-Godi nomidagi Dag'iston Respublikasi Milliy muzeyi, Davlat katalog",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Национальный музей Республики Дагестан имени А. Тахо-Годи, Махачкала": {
+   "t": "A. Taxo-Godi nomidagi Dag'iston Respublikasi Milliy muzeyi, Mahachkala",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Оливковая граната РГД-5 лежит на светлом столе: виден запал с латунным кольцом и длинный рычаг.": {
+   "t": "RGD-5 ning zaytun granati yorug' stol ustida yotadi: mis halqa va uzun qovurg'a bilan yonilg'i ko'rinadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Оливковая ручная граната РГД-5 рычагом вверх на розовом каменном фоне.": {
+   "t": "RGD-5 oliva qo'l granati gul rangli tosh fonida ustuni yuqoriga ko'tariladi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Он же не специально.": {
+   "t": "U o'zboshimcha qilmadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Он погиб. 3 апреля 2012 года ему присвоено звание Героя России посмертно.": {
+   "t": "U vafot etdi. 2012 yil 3 aprelda unga o'limidan keyin Rossiya Qahramoni unvoni berildi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Она упала в метре от солдат - в окопе стояло целое отделение, около десяти человек.": {
+   "t": "U askarlardan bir metr uzoqda tushdi — xandaq ichida butun bo'linma, taxminan o'n kishi turgan edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Осколки, которые разлетелись бы по окопу, остались в нем.": {
+   "t": "Xochga uchib ketishi mumkin bo'lgan parchalar u yerda qolgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ответы: 1 - 4 секунды; 2 - 32 осколка; 3 - около 10 человек; 4 - 6 дней; 5 - в 14 лет.": {
+   "t": "Javoblar: 1 — 4 soniya; 2 — 32 ta parcha; 3 — taxminan 10 kishi; 4 — 6 kun; 5 — 14 yoshda.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Отдельный батальон связи 54-й бригады управления 35-й общевойсковой армии, войсковая часть 53790": {
+   "t": "35-umumqo'shin armiyasi boshqarmasi 54-brigadasi alohida aloqa bataloni, 53790 harbiy qism",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Отец майора Солнечникова": {
+   "t": "Mayor Solnechnikovning otasi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Отец: \"Жил бы для себя… а он жил для других - и на гранату эту лег\".": {
+   "t": "Otasi: \"O'zi uchun yashar edi... u esa boshqalar uchun yashardi — va bu granata ustiga yotdi\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первое в батальоне занятие с боевыми гранатами - и граната отскочила назад, в окоп.": {
+   "t": "Batalyonning birinchi jangovar granata mashg'uloti — va granata orqaga, o'ringa chiqdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первое в батальоне занятие с боевыми гранатами.": {
+   "t": "Batalyonning birinchi mashg'ulotlari granatalar bilan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в 14 лет - вытащил тонущую шестилетнюю девочку из речной воронки на Волге.": {
+   "t": "Sergey Solnechnikov o'zining birinchi hayotini 14 yoshida qutqardi — Volga daryosidagi cho'kib ketayotgan olti yashar qizchani chiqarib oldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в 14 лет - вытащил тонущую шестилетнюю девочку из речной воронки на Волге. Потом стал майором и командиром батальона связи. Солдаты звали его \"Комбат Солнце\".": {
+   "t": "Sergey Solnechnikov o'zining birinchi hayotini 14 yoshida qutqardi — Volga daryosidagi cho'kib ketayotgan olti yashar qizchani chiqarib oldi. Keyin mayor va aloqa batalonining komandiri bo'ldi. Askarlar uni \"Kombat Quyosh\" deb atashardi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в четырнадцать лет - вытащил тонущую шестилетнюю девочку из речной воронки.": {
+   "t": "Sergey Solnechnikov birinchi hayotini o'n to'rt yoshida qutqardi — u cho'kib ketayotgan olti yashar qizni daryo quduqidan chiqarib oldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь Сергей Солнечников спас в четырнадцать лет - вытащил тонущую шестилетнюю девочку из речной воронки. Через много лет он стал майором и командиром батальона связи под Белогорском.": {
+   "t": "Sergey Solnechnikov birinchi hayotini o'n to'rt yoshida qutqardi — u cho'kib ketayotgan olti yashar qizni daryo quduqidan chiqarib oldi. Ko'p yillar o'tgach, u Mayor va Belogorskiy yaqinidagi aloqa bataloni komandiri bo'ldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первую жизнь он спас в 14 лет - вытащил тонущую шестилетнюю девочку из речной воронки.": {
+   "t": "U 14 yoshida suvga cho'kayotgan olti yashar qizni qutqargan edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Первые гранаты": {
+   "t": "Birinchi granatalar",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Погиб 28 марта, указ - 3 апреля 2012 года.": {
+   "t": "28 martda vafot etdi, farmon — 2012 yil 3 aprel.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Полигон под Белогорском, Амурская область": {
+   "t": "Belogorsk shahri yaqinidagi poligon, Amur viloyati",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "После того как отпущен рычаг, запал РГД-5 горит три-четыре секунды.": {
+   "t": "RGD-5 dvigateli uch yoki to'rt soniya davomida yonadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "После того как отпущен рычаг, запал РГД-5 горит три-четыре секунды. Комбат успел оттолкнуть солдата и лечь на гранату.": {
+   "t": "RGD-5 dvigateli uch yoki to'rt soniya davomida yonadi. Kombat askarni itarib, granata ustiga yotishga muvaffaq bo'ldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата": {
+   "t": "Oxirgi jang holati",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата: \"Счастье - когда звезда упала, а загадать-то и нечего\".": {
+   "t": "Kombatning so'nggi holati: \"Baxt — yulduz tushganida va hech qanday gumon yo'q\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата: \"Счастье - когда звезда упала, а загадать-то и нечего\". Звезду Героя для комбата попросили матери спасенных срочников. Звание Героя России - через шесть дней после гибели.": {
+   "t": "Kombatning so'nggi holati: \"Baxt — yulduz tushganida va hech qanday gumon yo'q\". Qahramon yulduzini qutqarilgan muddatli mahbuslarning onalari so'ragan. Rossiya Qahramoni unvoni — vafot etganidan olti kun o'tgach.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Последний статус комбата: \"Счастье - когда звезда упала, а загадать-то и нечего\". Звезду дали ему.": {
+   "t": "Kombatning so'nggi holati: \"Baxt — yulduz tushganida va hech qanday gumon yo'q\". Yulduzni unga berishdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Потом стал майором и командиром батальона связи.": {
+   "t": "Keyin mayor va aloqa batalonining komandiri bo'ldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Православие.ру. Комбат Солнечников": {
+   "t": "Ortodokslik.ru sayti Quyoshchilar janglari",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Приблизь правую колонку белогорской газеты от 25 апреля 2012 года: в ней рассказано, как 24 апреля в городе открыли памятную стелу в честь майора Сергея Солнечникова.": {
+   "t": "Belogorsk gazetasining 2012 yil 25 apreldagi o'ng ustunini ko'rib chiqing: unda 24 aprelda mayor Sergey Solnechnikov sharafiga yodgorlik stellasi qanday ochilganligi haqida hikoya qilingan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Приблизь правую колонку белогорской газеты от 25 апреля 2012 года: в ней рассказано, как 24 апреля в городе открыли памятную стелу в честь майора Сергея Солнечникова. Наверху колонки приведены слова указа о звании Героя России.": {
+   "t": "Belogorsk gazetasining 2012 yil 25 apreldagi o'ng ustunini ko'rib chiqing: unda 24 aprelda mayor Sergey Solnechnikov sharafiga yodgorlik stellasi qanday ochilganligi haqida hikoya qilingan. Ustunning yuqori qismida Rossiya Qahramoni unvoni haqidagi farmon so'zlari keltirilgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Против рядового, чья граната отскочила в окоп, завели уголовное дело.": {
+   "t": "Granata o'ringa tushgani uchun oddiy askarga qarshi jinoyat ishi qo'zg'atildi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Против рядового, чья граната отскочила в окоп, завели уголовное дело. Мать и отец погибшего комбата попросили не винить солдата.": {
+   "t": "Granata o'ringa tushgani uchun oddiy askarga qarshi jinoyat ishi qo'zg'atildi. O'lgan jangchining ota-onasi askarni ayblamaslikni so'rashdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "РИА Новости. Отец майора Солнечникова": {
+   "t": "\"RIA Novosti\" nashri. Mayor Solnechnikovning otasi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ржавый корпус гранаты РГД-5 без запала: два полушария, перехваченные ободком, на песочном фоне.": {
+   "t": "RGD-5 granatasining zanglangan korpusida yonilg'i yo'q: ikkita yarimsharb, qumli fon ustida.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Родители": {
+   "t": "Ota-onalar",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Родители героя заступились за него: \"Если и ему жизнь перечеркнуть - зачем погиб наш сын?\" Отец сказал: \"Жил бы для себя… а он жил для других - и на гранату эту лег\".": {
+   "t": "Qahramonning ota-onasi uni himoya qilishdi: \"Agar uning hayoti ham yo'q bo'lsa, nega bizning o'g'limiz vafot etdi?\" Ota dedi: \"O'zi uchun yashar edi... u esa boshqalar uchun yashagan — va bu granataga yotdi\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Родители героя заступились за солдата: \"Если и ему жизнь перечеркнуть - зачем погиб наш сын?\"": {
+   "t": "Qahramonning ota-onasi askarni qo'llab-quvvatladilar: \"Agar uning hayoti ham o'chirilgan bo'lsa, nega bizning o'g'limiz vafot etdi?\"",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная": {
+   "t": "RGD-5 qo ' l granati, inert",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная, 1964": {
+   "t": "RGD-5 qo'l granati, inert, 1964 yil",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная, 1964 год.": {
+   "t": "RGD-5 qo'l granati, inert, 1964 yil.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, инертная, 1964 год. Такой гранатой на занятии и был ранен майор Солнечников. Хранится в Военно-историческом музее артиллерии, инженерных войск и войск связи.": {
+   "t": "RGD-5 qo'l granati, inert, 1964 yil. Mayor Solnechnikov ham darsda shunday granata bilan yaralangan. Artileriya, muhandislik qo'shinlari va aloqa qo'shinlarining harbiy-tarixiy muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная": {
+   "t": "RGD-5 qo ' l granati, o ' quv",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1976 год.": {
+   "t": "RGD-5 qo'l granati, o'quv, 1976 yil.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1976 год. Хранится в Музее боевой и трудовой славы.": {
+   "t": "RGD-5 qo'l granati, o'quv, 1976 yil. Jangovar va mehnat shon-shuhrati muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1990-е годы.": {
+   "t": "RGD-5 qo'l granati, o'quv, 1990-yillar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная граната РГД-5, учебная, 1990-е годы. Хранится в Музее боевой и трудовой славы.": {
+   "t": "RGD-5 qo'l granati, o'quv, 1990-yillar. Jangovar va mehnat shon-shuhrati muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная": {
+   "t": "RGD-5 qo ' lda ishlangan granata, o ' quv",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная, 1990-е": {
+   "t": "RGD-5 qo'lda ishlangan granata, o'quv, 1990-yillar",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная, 1990-е годы.": {
+   "t": "RGD-5 qo'lda ishlangan granata, o'quv, 1990-yillar.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ручная осколочная граната РГД-5, учебная, 1990-е годы. Хранится в Музее истории города Кандалакша.": {
+   "t": "RGD-5 qo'lda ishlangan granata, o'quv, 1990-yillar. Kandalaksha shahri tarixi muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядовой Максим Журавлев бросил РГД-5 неудачно: граната ударилась о край бруствера и скатилась в окоп, где стояло целое отделение.": {
+   "t": "Serjant Maksim Juravlev RGD-5 ni muvaffaqiyatsiz tashladi: granata brustverning chetiga urildi va butun bo'linma turgan o'choqqa tushib ketdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядовой Максим Журавлев звонил домой и рассказывал о службе.": {
+   "t": "Serjant Maksim Jo'ravlev uyga qo'ng'iroq qilib, xizmat haqida gapirdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядовой бросил гранату неудачно: она ударилась о край бруствера и скатилась обратно.": {
+   "t": "Sodda granatni noto'g'ri tashladi: u brustverning chetiga urildi va orqaga qaytib ketdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Рядом с солдатами в окопе был и сам комбат.": {
+   "t": "Oroldagi askarlar bilan birga jangchi ham bor edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников": {
+   "t": "Sergey Solnechnikov",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников - \"Русские не сдаются\" - Русская цивилизация": {
+   "t": "Sergey Solnechnikov — \"Ruslar taslim bo'lmaydi\" — Rus sivilizatsiyasi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников - Музей стойкости и подвига \"Русские не сдаются\"": {
+   "t": "Sergey Solnechnikov — \"Ruslar taslim bo'lmaydi\" jasorat va mardlik muzeyi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сергей Солнечников · майор, командир батальона связи 54-й бригады управления, Герой России": {
+   "t": "Sergey Solnechnikov · mayor, 54-brigada aloqa bataloni komandiri, Rossiya Qahramoni",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько осколков попало в комбата?": {
+   "t": "Qanchadan-qancha parchalar jangovar qurolga tushdi?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько осколков принял на себя майор Солнечников?": {
+   "t": "Major Solnechnikov qancha parchalarni o'z zimmasiga olgan?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько секунд было у комбата на решение?": {
+   "t": "Kombatning qaror qabul qilish uchun necha soniyasi bor edi?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Сколько человек стояло в окопе, куда скатилась граната?": {
+   "t": "Granata tushgan joyda nechta odam turgan?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдат, чья граната его убила, до того говорил отцу: \"Комбат у нас правильный\".": {
+   "t": "Uni o'ldirgan granata askaridan oldin otasiga: \"Bizda kombat to'g'ri\", deb aytgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдатские матери просят представить майора к званию Героя": {
+   "t": "Harbiy onalar mayorni Qahramon nomiga tavsiya etishni soʻrashmoqda",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдату грозило 5 лет - дело закрыли, и спасенный продолжил службу.": {
+   "t": "Askarga 5 yil jazosi bor edi — ish yopildi va qutqarilgan shaxs xizmatini davom ettirdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдату грозило пять лет.": {
+   "t": "Askarga besh yil bor edi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдату грозило пять лет. Родители героя заступились за него: \"Если и ему жизнь перечеркнуть - зачем погиб наш сын?\" Отец сказал: \"Жил бы для себя… а он жил для других - и на гранату эту лег\".": {
+   "t": "Askarga besh yil bor edi. Qahramonning ota-onasi uni himoya qilishdi: \"Agar uning hayoti ham yo'q bo'lsa, nega bizning o'g'limiz vafot etdi?\" Ota dedi: \"O'zi uchun yashar edi... u esa boshqalar uchun yashagan — va bu granataga yotdi\".",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдаты даже не увидели гранату - увидели, как комбат уже лежит на ней.": {
+   "t": "Askarlar hatto granata ham ko'rmadilar — kombat uning ustida yotganini ko'rishdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солдаты звали его \"Комбат Солнце\".": {
+   "t": "Askarlar uni \"Kombat Quyosh\" deb atashardi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Солнечников Сергей Александрович": {
+   "t": "Solnechnikov Sergey Aleksandrovich",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Спасенному рядовому грозит срок": {
+   "t": "Qutqarilgan oddiy askarga jazo tayinlandi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Стела в честь героя": {
+   "t": "Qahramon sharafiga stela",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Так рассказал офицер Сергей Фролов из части, где служил комбат; его слова приводит Православие.ру.": {
+   "t": "Bu haqda \"Ortodoksie.ru\" sayti ofitser Sergey Frolovga ma'lum qildi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Так рассказал солдат срочной службы Рустам Хисамов, который был в том окопе.": {
+   "t": "Bu gaplarni o'sha xandaqdagi muddatli harbiy xizmatchi Rustam Hissamov aytib berdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Такой гранатой на занятии и был ранен майор Солнечников.": {
+   "t": "Mayor Solnechnikov ham darsda shunday granata bilan yaralangan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Тысячи читателей \"Комсомолки\" написали: дайте комбату Героя.": {
+   "t": "\"Komsomolki\"ning minglab o'quvchilari: Kombatga Qahramon bering, deb yozishdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Указ Президента подписан 3 апреля 2012 года.": {
+   "t": "Prezident farmoni 2012 yil 3 aprelda imzolangan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Указ Президента подписан 3 апреля 2012 года. Звание присвоено посмертно.": {
+   "t": "Prezident farmoni 2012 yil 3 aprelda imzolangan. Bu unvon o'limidan so'ng berilgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Учебные стрельбы с боевыми гранатами на полигоне": {
+   "t": "Poligonda jangovar granatalar bilan o ' quv otishmalari",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Белогорском краеведческом музее имени Н. Г. Ельченинова.": {
+   "t": "N. G. Yelcheninov nomidagi Belogorsk o'lkashunoslik muzeyida saqlanmoqda.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Музее боевой и трудовой славы.": {
+   "t": "Jangovar va mehnat shon-shuhrati muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Музее истории города Кандалакша.": {
+   "t": "Kandalaksha shahri tarixi muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Национальном музее Республики Дагестан имени А. Тахо-Годи.": {
+   "t": "A. Taxo-Godi nomidagi Dag'iston Respublikasi Milliy muzeyida saqlanmoqda.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Хранится в Самарском областном историко-краеведческом музее имени П. В. Алабина.": {
+   "t": "P. V. Alabin nomidagi Samar viloyati tarix-o'lkashunoslik muzeyida saqlanadi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Ценой своей жизни спас солдат": {
+   "t": "Oʻz hayoti bahosida askarlarni qutqardi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Через много лет он стал майором и командиром батальона связи под Белогорском.": {
+   "t": "Ko'p yillar o'tgach, u Mayor va Belogorskiy yaqinidagi aloqa bataloni komandiri bo'ldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Через сколько дней после гибели вышел указ о звании Героя России?": {
+   "t": "O'limidan necha kun o'tgach, Rossiya Qahramoni unvoni haqida farmon chiqdi?",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Черная граната РГД-5 с запалом и красным рычагом, к кольцу привязан бумажный ярлык, под ней листок с номером.": {
+   "t": "RGD-5 qora granati, qizil ustun bilan, ringga qog'oz yorliq bog'langan, uning ostida raqamli varaq bor.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Черная граната РГД-5 стоит запалом вверх на холщовом фоне; на светлом рычаге выбиты буквы и цифры.": {
+   "t": "RGD-5 qora granati ko'zoynak fonida yuqoriga qaragan holda turadi; yorug' ustunda harflar va raqamlar o'yilgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Черная ручная граната РГД-5 с запалом и прижатым к корпусу рычагом на белом фоне.": {
+   "t": "RGD-5 qora qo'l granati oq fon ustida korpusga tortilgan va ustun bilan yopilgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Четыре секунды": {
+   "t": "Toʻrt soniya",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Эти слова Сергей Солнечников оставил на своей странице в соцсети.": {
+   "t": "Ushbu so'zlarni Sergey Solnechnikov o'zining ijtimoiy tarmoqdagi sahifasida qoldirdi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Эти слова Сергей Солнечников оставил на своей странице в соцсети. Солдаты звали его \"Комбат Солнце\".": {
+   "t": "Ushbu so'zlarni Sergey Solnechnikov o'zining ijtimoiy tarmoqdagi sahifasida qoldirdi. Askarlar uni \"Kombat Quyosh\" deb atashardi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Эти слова отец Сергея Солнечникова сказал журналистам на следующий день после гибели сына.": {
+   "t": "Bu so'zlarni Sergey Solnechnikovning otasi o'g'li vafot etganidan keyingi kuni jurnalistlarga aytgan.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Это было на Волге, в селе Пологое Займище: шестилетняя Маша прыгнула в воду и попала в яму.": {
+   "t": "Bu Volga daryosida, Pologoye Zaymiche qishlog'ida sodir bo'ldi: olti yoshli Masha suvga sakrab tushdi va chuqurlikka tushib qoldi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "Это последний статус, который Сергей Солнечников… оставил на своей страничке в соцсети.": {
+   "t": "Bu Sergey Solnechnikovning ijtimoiy tarmoqdagi sahifasida qoldirgan so'nggi maqolasi.",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "дней до указа о Герое": {
+   "t": "Qahramon to ' g ' risidagi farmonga qadar",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 1, 7, 13": {
+   "t": "1, 7, 13-faktlarga",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 1, 8, 10": {
+   "t": "1, 8, 10-faktlarga",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 2, 4": {
+   "t": "2, 4-faktlarga",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 5, 6": {
+   "t": "5, 6-faktlarga",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "к фактам 7, 10": {
+   "t": "7-, 10-faktlarga",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "осколка": {
+   "t": "parchalanish",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "осколка принял на себя": {
+   "t": "bir parcha o ' z zimmasiga oldi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "принял на себя комбат": {
+   "t": "jangni o ' z zimmasiga oldi",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "секунды на решение": {
+   "t": "echim uchun soniyalar",
+   "iz": "ne-sdayutsya-02-25"
+  },
+  "солдат в окопе": {
+   "t": "xandaqdagi askar",
+   "iz": "ne-sdayutsya-02-25"
+  }
+ }
+}

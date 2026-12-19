@@ -1,0 +1,737 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\" - Объединенный мемориальный музей Ю. А. Гагарина": {
+   "t": "\" — Jumba la kumbukumbu la Y. A. Gagarin",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"35 лет назад был выведен на орбиту базовый блок станции \"Мир\"\"": {
+   "t": "\"Miaka 35 iliyopita, kitengo cha msingi cha Mir kilipelekwa angani\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"35 лет назад был выведен на орбиту базовый блок станции \"Мир\"\" - \"Российская газета\", 2021": {
+   "t": "\"Miaka 35 iliyopita, kitengo cha msingi cha kituo cha Mir kilitolewa angani\" — Gazeti la Urusi, 2021",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"437 суток на орбите.": {
+   "t": "\"Siku 437 katika Mzunguko.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"437 суток на орбите. Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\"": {
+   "t": "\"Siku 437 katika Mzunguko. Msafiri wa angani Valery Polyakov, ambaye aliweka rekodi ya muda mrefu zaidi duniani katika safari za angani amekufa\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"437 суток на орбите. Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\" - журнал \"Родина\"": {
+   "t": "\"Siku 437 katika Mzunguko. Msafiri wa angani Valery Polyakov, ambaye aliweka rekodi ya muda mrefu zaidi duniani katika safari za angani amekufa\" — jarida la \"Rodina\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Год в космосе: 25 лет с начала первого годового полета\" - Центр подготовки космонавтов имени Ю. А. Гагарина": {
+   "t": "\"Mwaka katika nafasi: miaka 25 tangu mwanzo wa ndege ya kwanza ya kila mwaka\" — Kituo cha mafunzo ya cosmonauts jina la Y. A. Gagarin",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Звезда\" - сердце МКС - строилась как базовый блок для \"Мира-2\"": {
+   "t": "\"Zvezda\" — moyo wa ISS — ilijengwa kama kitengo cha msingi cha Mir-2",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"История космического туризма\" - РИА Новости, 2021": {
+   "t": "\"Historia ya Utalii wa Anga\" — RIA Novosti, 2021",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Как создавали и как топили советскую орбитальную станцию \"Мир\"\"": {
+   "t": "\"Jinsi Kituo cha Mzunguko wa Dunia cha Sovieti Kilivyojengwa na Kuzamishwa\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Как создавали и как топили советскую орбитальную станцию \"Мир\"\" - \"Российская газета\", 2025": {
+   "t": "\"Jinsi walivyounda na jinsi walivyotupa kituo cha orbital cha Soviet\" — Gazeti la Urusi, 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Космонавт Валерий Поляков: \"Я уже на Марс слетал!\"\" - \"Московский комсомолец\"": {
+   "t": "\"Cosmonaut Valery Polyakov: \"Mimi tayari kuruka kwa Mars!\" — \"Moscow Komsomolets\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Межорбитальный прорыв: страницы истории\" - Национальная библиотека имени А. М. Амур-Санана": {
+   "t": "\"Interorbital Breakthrough: Kurasa za Historia\" — Maktaba ya Taifa ya A. M. Amur-Sanan",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" собирали на орбите по модулю: 437 суток Полякова, первый в мире птенец, рожденный в космосе, и 15 лет полета вместо пяти.": {
+   "t": "\"Ulimwengu\" ulikusanywa kwenye mzunguko kwa moduli: siku 437 za Polyakov, mtoto wa kwanza ulimwenguni aliyezaliwa angani, na miaka 15 ya kuruka badala ya tano.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" строили на 5 лет, а он пролетал 15": {
+   "t": "Mir ilitengenezwa kwa miaka mitano, lakini iliruka miaka 15",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" строили на пять лет, а он пролетал пятнадцать.": {
+   "t": "Mir ilitengenezwa kwa miaka mitano, lakini iliruka miaka kumi na tano.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" строили на пять лет, а он пролетал пятнадцать. Стотридцатитонный \"Мир\" впервые в мире свели с орбиты управляемо - точно в заданный район океана.": {
+   "t": "Mir ilitengenezwa kwa miaka mitano, lakini iliruka miaka kumi na tano. Kwa mara ya kwanza ulimwenguni, meli yenye uzito wa tani 130 inayoitwa Mir ilishushwa kutoka kwenye mzunguko kwa njia inayodhibitiwa hadi eneo hususa la bahari.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Распад СССР встретил на орбите.": {
+   "t": "\"Nilipokutana na kuvunjika kwa Muungano wa Sovieti nikiwa angani.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Распад СССР встретил на орбите. Невероятная история космонавта Крикалева\" - РИА Новости, 2025": {
+   "t": "\"Nilipokutana na kuvunjika kwa Muungano wa Sovieti nikiwa angani. Hadithi ya kushangaza ya astronaut Krikalyov\" — RIA Novosti, 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Российская газета\", 2021": {
+   "t": "\"Gazeti la Urusi\", 2021",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Российская газета\", 2025": {
+   "t": "\"Gazeti la Urusi\", 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Соловьев Анатолий Яковлевич.": {
+   "t": "\"Solovyov Anatoly Yakovlevich.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Соловьев Анатолий Яковлевич. Космонавт": {
+   "t": "\"Solovyov Anatoly Yakovlevich. Msafiri angani",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Утечка ядовитого этиленгликоля, столкновение с \"Прогрессом\" и пожар: космонавт Александр Лазуткин подробно о самом сложном полете в истории\" - \"Комсомольская правда\"": {
+   "t": "\"Uvujaji wa sumu ya ethylene glycol, mgongano na maendeleo na moto: astronaut Alexander Lazutkin kwa undani juu ya safari ngumu zaidi katika historia\" — \"Komsomolskaya pravda\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Центрифуга, инкубатор, 48 яиц: зачем землянам космический эксперимент \"Перепел\"\" - \"Научная Россия\"": {
+   "t": "\"Centrifuge, incubator, 48 mayai: kwa nini Earthlings majaribio ya angani\" Turtle \"\" — \"Sayansi Urusi\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Чем напугало Европу космическое зеркало \"Знамя\", которое ракета из СССР вывела на орбиту\" - \"Культурология\"": {
+   "t": "\"Jinsi kioo cha angani \"Bendera\" kilivyoiogopesha Ulaya, ambacho kombora kutoka Urusi lilipeleka kwenye mzunguko wa dunia\" — \"Kulturolojia\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Эксперименты на станции \"Мир\": космическая пшеница\" - \"Химия и жизнь\", 2000": {
+   "t": "\"Majaribio kwenye kituo cha Mir: ngano ya anga\" — \"Kemia na Maisha\", 2000",
+   "iz": "izobreteniya-02-20"
+  },
+  "130 тонн": {
+   "t": "Tani 130",
+   "iz": "izobreteniya-02-20"
+  },
+  "130-тонный \"Мир\" впервые в мире свели с орбиты управляемо - точно в заданный район океана": {
+   "t": "Kwa mara ya kwanza, meli ya Mir yenye uzito wa tani 130 ilipelekwa kwenye eneo hususa la bahari",
+   "iz": "izobreteniya-02-20"
+  },
+  "15 лет - это полет \"Мира\"": {
+   "t": "Miaka 15 ya safari ya Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "15 лет вместо пяти": {
+   "t": "Miaka 15 badala ya miaka mitano",
+   "iz": "izobreteniya-02-20"
+  },
+  "16 раз - это выходы Соловьева": {
+   "t": "Mara 16 ni matokeo ya Solovyov",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля 1986 · Байконур": {
+   "t": "Februari 20, 1986 · Baikonur",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля 1986 года на орбиту вывели базовый блок станции \"Мир\".": {
+   "t": "Mnamo Februari 20, 1986, kitengo cha msingi cha kituo cha \"Ulimwengu\" kilipelekwa kwenye mzunguko.",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля 1986 года с Байконура вывели на орбиту базовый блок станции \"Мир\" - первой в мире станции, которую собирали на орбите по модулю; она пролетала 15 лет вместо пяти.": {
+   "t": "Februari 20, 1986 kutoka Baikonur, kitengo cha msingi cha kituo cha \"Ulimwengu\" kilitolewa kwenye mzunguko — kituo cha kwanza ulimwenguni kilichokusanywa kwenye mzunguko kwa moduli; iliruka miaka 15 badala ya tano.",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля · Станция \"Мир\"": {
+   "t": "Februari 20 · Kituo cha \"Ulimwengu\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "22 марта 1990 года на \"Мире\" вылупился первый в мире птенец, рожденный в космосе": {
+   "t": "Mnamo Machi 22, 1990, ndege wa kwanza ulimwenguni aliyezaliwa angani alianguliwa kwenye Mwezi",
+   "iz": "izobreteniya-02-20"
+  },
+  "311 суток": {
+   "t": "Siku 311",
+   "iz": "izobreteniya-02-20"
+  },
+  "365 суток": {
+   "t": "Siku 365",
+   "iz": "izobreteniya-02-20"
+  },
+  "437 суток": {
+   "t": "Siku 437",
+   "iz": "izobreteniya-02-20"
+  },
+  "437 суток - это рекорд Полякова": {
+   "t": "Siku 437 ni rekodi ya Polyakov",
+   "iz": "izobreteniya-02-20"
+  },
+  "437 суток Полякова на орбите": {
+   "t": "Siku 437 za Polyakov angani",
+   "iz": "izobreteniya-02-20"
+  },
+  "Белый приборный блок из десятков одинаковых ячеек с лампами стоит на столе": {
+   "t": "Kifaa cheupe kilicho na vipande kadhaa vya taa vilivyofanana kinasimama juu ya meza",
+   "iz": "izobreteniya-02-20"
+  },
+  "Бортинженер \"Мира\"": {
+   "t": "Mhandisi wa meli ya Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "Бузулукский краеведческий музей": {
+   "t": "Makumbusho ya akiolojia ya Buzuluk",
+   "iz": "izobreteniya-02-20"
+  },
+  "В 1986-м Кизим и Соловьев слетали с \"Мира\" на \"Салют-7\" и вернулись - такого больше не было": {
+   "t": "Mwaka 1986, Kizim na Solovyov walisafiri kutoka Mir hadi Salyut 7 na kurudi tena",
+   "iz": "izobreteniya-02-20"
+  },
+  "В 1993-м зеркало с \"Мира\" ночью пустило над Европой \"солнечный зайчик\" ярче полной Луны": {
+   "t": "Mnamo mwaka wa 1993, kioo kutoka kwa meli ya Mir kilisababisha \"mwenye sungura\" ang'ae juu ya Ulaya usiku kuliko mwezi kamili",
+   "iz": "izobreteniya-02-20"
+  },
+  "В 1997-м Лазуткин перочинным ножом резал кабели под током - и спас пробитый \"Мир\"": {
+   "t": "Mnamo mwaka wa 1997, Lazutkin alitumia kisu cha mviringo kukata nyaya za umeme na kuokoa meli iliyovunjika ya Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "В каком году на \"Мире\" вылупился первый в мире птенец, рожденный в космосе?": {
+   "t": "Ni mwaka gani mtoto wa kwanza aliyezaliwa angani alitolewa kwenye Mer?",
+   "iz": "izobreteniya-02-20"
+  },
+  "В тысяча девятьсот восемьдесят шестом Кизим и Соловьев слетали с \"Мира\" на \"Салют-7\" и вернулись - такого больше не было.": {
+   "t": "Mnamo 1886, Kizim na Solovyov walisafiri kutoka Mir hadi Salyut 7 na kurudi — haukuwahi kutokea tena.",
+   "iz": "izobreteniya-02-20"
+  },
+  "В тысяча девятьсот девяносто третьем зеркало с \"Мира\" ночью пустило над Европой \"солнечный зайчик\" ярче полной Луны.": {
+   "t": "Mnamo mwaka wa 1933, kioo cha Mir kilionyesha juu ya bara la Ulaya \"mwenye sungura\" mwenye mwangaza zaidi kuliko mwezi kamili.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Mtazamo wa Dunia kutoka angani kupitia Illuminator kubwa ya kitengo cha msingi cha \"Ulimwengu\", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991.": {
+   "t": "Mtazamo wa Dunia kutoka angani kupitia Illuminator kubwa ya msingi kitengo cha \"Ulimwengu\", 1991.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Вид Земли через большой иллюминатор базового блока \"Мира\", 1991, ГБУК \"Бийский городской краеведческий музей\" - Госкаталог музейного фонда РФ": {
+   "t": "Mtazamo wa Dunia kupitia kubwa Illuminator ya msingi block \"Ulimwengu\", 1991, GBUK \"Biyi mji wa akiolojia makumbusho\" — Daftari la Jimbo la makumbusho ya Mfuko wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "ГБУК \"Бийский городской краеведческий музей\"": {
+   "t": "GBUK \"Biyi mji wa akiolojia makumbusho\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "ГБУК г. Москвы \"Музей Москвы\"": {
+   "t": "GBUK mwaka Moscow \"Makumbusho ya Moscow\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Голос ведет по залу станции \"Мир\": от перелета на \"Салют-7\" через птенца и рекорд Полякова к пятнадцати годам полета.": {
+   "t": "Sauti inaongoza kwenye ukumbi wa kituo cha \"Amani\": kutoka kwa ndege ya \"Salut-7\" kupitia watoto na rekodi ya Polyakov hadi miaka kumi na tano ya kuruka.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Двадцать второго марта тысяча девятьсот девяностого года на \"Мире\" вылупился первый в мире птенец, рожденный в космосе.": {
+   "t": "Mnamo Machi 22, 1990, ndege wa kwanza aliyetoka angani alizaliwa kwenye sayari ya Mir.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Двадцать второго марта тысяча девятьсот девяностого года на \"Мире\" вылупился первый в мире птенец, рожденный в космосе. В тысяча девятьсот девяносто третьем зеркало с \"Мира\" ночью пустило над Европой \"солнечный зайчик\" ярче полной Луны.": {
+   "t": "Mnamo Machi 22, 1990, ndege wa kwanza aliyetoka angani alizaliwa kwenye sayari ya Mir. Mnamo mwaka wa 1933, kioo cha Mir kilionyesha juu ya bara la Ulaya \"mwenye sungura\" mwenye mwangaza zaidi kuliko mwezi kamili.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Для викторины нужен JavaScript. Ответы: 437 суток; 15 лет; 16 раз; 1990 год; 311 суток.": {
+   "t": "Jaribio hili linahitaji JavaScript. Majibu: Siku 437; miaka 15; mara 16; mwaka wa 1990; siku 311.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Дом на орбите": {
+   "t": "Nyumba Katika Mzunguko",
+   "iz": "izobreteniya-02-20"
+  },
+  "Еще 5 - о станции \"Мир\"": {
+   "t": "5 zaidi kuhusu kituo cha Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "К \"Салюту-7\" Соловьев подходил вручную, а расстояние мерил милицейским радаром": {
+   "t": "Solovyov alifika kwa mkono kwenye \"Salut-7\" na kupima umbali kwa rada ya polisi",
+   "iz": "izobreteniya-02-20"
+  },
+  "К его стыковочным узлам один за другим причаливают новые модули": {
+   "t": "Sehemu zake za kuunganisha zinakabiliwa na moduli mpya moja baada ya nyingine",
+   "iz": "izobreteniya-02-20"
+  },
+  "КГБУ \"Государственный мемориальный музей Г. С. Титова\"": {
+   "t": "KGBU \"Majumba ya kumbukumbu ya serikali ya G. S. Titov\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Каждый модуль добавляет свое: лаборатории, приборы, солнечные батареи": {
+   "t": "Kila moduli inaongeza yake: maabara, vifaa, paneli za jua",
+   "iz": "izobreteniya-02-20"
+  },
+  "Как \"Мир\" доказал, что в космосе можно жить": {
+   "t": "Jinsi Amani Ilivyothibitisha Kwamba Inawezekana Kuishi Katika Nafasi ya Mbali",
+   "iz": "izobreteniya-02-20"
+  },
+  "Как это работало дальше: \"Звезда\" - сердце МКС - строилась как базовый блок для \"Мира-2\".": {
+   "t": "Jinsi ilivyotumika baadaye: Zvezda, moyo wa ISS, ulijengwa kama kitengo cha msingi kwa ajili ya Mir-2.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Командир станции": {
+   "t": "Kamanda wa kituo",
+   "iz": "izobreteniya-02-20"
+  },
+  "Космонавт": {
+   "t": "Msafiri angani",
+   "iz": "izobreteniya-02-20"
+  },
+  "Крикалев улетел на \"Мир\" из СССР, а вернулся через 311 суток уже в Россию": {
+   "t": "Kricalyov akaruka kwa \"Amani\" kutoka USSR, na akarudi baada ya siku 311 katika Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Кронштейн из комплектации базового блока ОС \"Мир\", ГБУК г.": {
+   "t": "Kronstein kutoka kukamilisha kitengo cha msingi wa OS \"Ulimwengu\", GBUK g.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Кронштейн из комплектации базового блока ОС \"Мир\", ГБУК г. Москвы \"Музей Москвы\" - Госкаталог музейного фонда РФ": {
+   "t": "Kronstein kutoka kukamilisha kitengo cha msingi wa OS \"Ulimwengu\", GBUK g. Moscow \"Makumbusho ya Moscow\" — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Кронштейн из комплектации базового блока орбитальной станции \"Мир\", 1980-е": {
+   "t": "Kronstein kutoka kwa vifaa vya msingi wa kituo cha orbital \"Ulimwengu\", miaka ya 1980",
+   "iz": "izobreteniya-02-20"
+  },
+  "Курсант Звездного городка": {
+   "t": "Mwanafunzi wa Kijiji cha Nyota",
+   "iz": "izobreteniya-02-20"
+  },
+  "Москвы \"Музей Москвы\" - Госкаталог музейного фонда РФ": {
+   "t": "Moscow \"Makumbusho ya Moscow\" — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Музейно-выставочный центр Тамбовской области": {
+   "t": "Makumbusho-maonyesho kituo cha Tambov mkoa",
+   "iz": "izobreteniya-02-20"
+  },
+  "На \"Мире\" вырастили пшеницу из космических зерен - второе поколение": {
+   "t": "Shirika la Mir lilikuza ngano kutoka kwa mbegu za angani — kizazi cha pili",
+   "iz": "izobreteniya-02-20"
+  },
+  "Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\"": {
+   "t": "Msafiri wa angani Valery Polyakov, ambaye aliweka rekodi ya muda mrefu zaidi duniani katika safari za angani amekufa\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\" - журнал \"Родина\"": {
+   "t": "Msafiri wa angani Valery Polyakov, ambaye aliweka rekodi ya muda mrefu zaidi duniani katika safari za angani amekufa\" — jarida la \"Rodina\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Невероятная история космонавта Крикалева\" - РИА Новости, 2025": {
+   "t": "Hadithi ya kushangaza ya astronaut Krikalyov\" — RIA Novosti, 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Mawingu na bahari ya bluu chini ya kituo cha — mtazamo kupitia Illuminator kubwa ya msingi kitengo cha \"Ulimwengu\", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991.": {
+   "t": "Mawingu na bahari ya bluu chini ya kituo cha — mtazamo kupitia Illuminator kubwa ya msingi kitengo cha \"Ulimwengu\", 1991.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Объединенный мемориальный музей Ю. А. Гагарина": {
+   "t": "Jumba la kumbukumbu la Umoja wa Y. A. Gagarin",
+   "iz": "izobreteniya-02-20"
+  },
+  "Ответы: 437 суток; 15 лет; 16 раз; 1990 год; 311 суток.": {
+   "t": "Majibu: Siku 437; miaka 15; mara 16; mwaka wa 1990; siku 311.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первая в мире модульная орбитальная станция \"Мир\"": {
+   "t": "Kituo cha kwanza ulimwenguni kinachoitwa \"Miri\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первая в мире модульная орбитальная станция \"Мир\" · 1986": {
+   "t": "Dunia ya kwanza moduli orbital kituo cha \"Ulimwengu\" · 1986",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первая в мире модульная орбитальная станция \"Мир\", 1986 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "kwanza duniani modular orbital kituo cha \"Ulimwengu\", 1986 — Makumbusho \"Ni nini Urusi zuliwa kwanza katika dunia\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первый в мире журналист в космосе, японец, вел репортажи с нашего \"Мира\"": {
+   "t": "Mwandishi wa kwanza wa habari aliyeenda angani, Mjapani, aliripoti kutoka gazeti letu la Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первый экипаж станции \"Мир\" - Л. Д. Кизим (командир) и В. А. Соловьев (бортинженер), 1986": {
+   "t": "Timu ya kwanza ya kituo cha \"Ulimwengu\" — L. D. Kizim (kamanda) na V. A. Solovyov (mhandisi wa meli), 1986",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первый экипаж станции \"Мир\" - Л. Д. Кизим (командир) и В. А. Соловьев (бортинженер), 1986.": {
+   "t": "Timu ya kwanza ya kituo cha \"Ulimwengu\" — L. D. Kizim (kamanda) na V. A. Solovyov (mhandisi wa meli), 1986.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первый экипаж станции \"Мир\" - Л. Д. Кизим и В. А. Соловьев, 1986, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "Kikosi cha kwanza cha kituo cha \"Ulimwengu\" — L. D. Kizim na V. A. Solovyov, 1986, Makumbusho ya akiolojia ya Buzuluk — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Перелет между станциями": {
+   "t": "Kuruka kati ya vituo",
+   "iz": "izobreteniya-02-20"
+  },
+  "Перелет на \"Салют-7\"": {
+   "t": "Safari ya kwenda Salyut-7",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" 437 суток - мировой рекорд держится больше 30 лет": {
+   "t": "Kipolishi alikaa \"Dunia\" kwa siku 437 — rekodi ya dunia inashikilia zaidi ya miaka 30",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" 437 суток - мировой рекорд держится больше 30 лет.": {
+   "t": "Polyakov alikaa kwenye \"Dunia\" kwa siku 437 — rekodi ya ulimwengu inashikilia zaidi ya miaka 30.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" четыреста тридцать семь суток - мировой рекорд держится больше тридцати лет.": {
+   "t": "Kipolishi alikaa juu ya \"Dunia\" mia nne na thelathini na saba siku — rekodi ya dunia inashikilia zaidi ya miaka thelathini.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" четыреста тридцать семь суток - мировой рекорд держится больше тридцати лет. После этого он держался на ногах и шутил: \"Я уже на Марс слетал\".": {
+   "t": "Kipolishi alikaa juu ya \"Dunia\" mia nne na thelathini na saba siku — rekodi ya dunia inashikilia zaidi ya miaka thelathini. Baada ya hapo, alisimama na kusema kwa utani: \"Nimekwenda kwenye sayari ya Mars\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "После 437 суток на орбите Поляков держался на ногах и шутил: \"Я уже на Марс слетал\"": {
+   "t": "Baada ya siku 437 angani, Polyakov alisimama na kusema: \"Tayari nimesafiri kwenda sayari ya Mars\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "После этого он держался на ногах и шутил: \"Я уже на Марс слетал\".": {
+   "t": "Baada ya hapo, alisimama na kusema kwa utani: \"Nimekwenda kwenye sayari ya Mars\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Птенец и зеркало": {
+   "t": "Kifaranga na Kioo",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока ОК \"Мир\", Музейно-выставочный центр Тамбовской области - Госкаталог музейного фонда РФ": {
+   "t": "Pult ya kudhibiti ishara (PKS-1) ya kitengo cha msingi cha OK \"Ulimwengu\", Makumbusho-maonyesho kituo cha Tambov mkoa — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\"": {
+   "t": "Pult kudhibiti ishara (PKS-1) ya msingi kitengo cha orbital tata \"Ulimwengu\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\", XX век": {
+   "t": "Pult kudhibiti ishara (PKS-1) ya msingi kitengo cha orbital tata \"Ulimwengu\", karne ya XX",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\", XX век.": {
+   "t": "Pult ya kudhibiti ishara (PKS-1) ya msingi kitengo cha orbital tata \"Ulimwengu\", karne ya XX.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\", XX век. Хранит Музейно-выставочный центр Тамбовской области.": {
+   "t": "Pult ya kudhibiti ishara (PKS-1) ya msingi kitengo cha orbital tata \"Ulimwengu\", karne ya XX. Ni kuhifadhiwa na Makumbusho-maonyesho kituo cha Tambov mkoa.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пятнадцать лет вместо пяти": {
+   "t": "Miaka 15 badala ya miaka mitano",
+   "iz": "izobreteniya-02-20"
+  },
+  "С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988": {
+   "t": "S. K. Krykalyev na V. Polyakov kwenye bodi ya kituo cha \"Ulimwengu\" kufanya uchunguzi wa uso, 1988",
+   "iz": "izobreteniya-02-20"
+  },
+  "С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988.": {
+   "t": "S. K. Krikalyov na V. V. Polyakov kwenye bodi ya kituo cha \"Ulimwengu\" wanafanya uchunguzi wa uso, 1988.",
+   "iz": "izobreteniya-02-20"
+  },
+  "С. К. Крикалев и В. В. Поляков на борту станции \"Мир\", 1988, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "S. K. Krykalyev na V. Polyakov kwenye bodi ya kituo cha \"Ulimwengu\", 1988, Makumbusho ya akiolojia ya Buzuluk — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "СССР, Байконур": {
+   "t": "USSR, Baikonur",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сколько лет пролетал \"Мир\", построенный на 5 лет?": {
+   "t": "Ulimwengu ulichukua miaka mingapi kujengwa kwa miaka mitano?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сколько раз Анатолий Соловьев выходил в открытый космос?": {
+   "t": "Anatoly Solovyov alienda angani mara ngapi?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сколько суток Валерий Поляков пробыл на \"Мире\"?": {
+   "t": "Valery Polyakov alikaa siku ngapi kwenye Mir?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Служебный модуль \"Звезда\" - РКК \"Энергия\" имени С. П. Королева": {
+   "t": "Huduma ya moduli \"Zvezda\" — RCC \"Nishati\" jina la S. P. Korolev",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сначала на орбиту выводят базовый блок - в нем живут и управляют станцией": {
+   "t": "Kwanza, kitengo cha msingi huwekwa angani ili watu waishi na kusimamia kituo hicho",
+   "iz": "izobreteniya-02-20"
+  },
+  "Собери станцию: пристыковывай модули один за другим в правильном порядке, начиная с базового блока.": {
+   "t": "Tengeneza kituo: Weka moduli moja baada ya nyingine kwa utaratibu unaofaa, ukianza na kitengo cha msingi.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Советская космонавтика": {
+   "t": "Wanaanga wa Sovieti",
+   "iz": "izobreteniya-02-20"
+  },
+  "Соловьев вышел в открытый космос 16 раз - мировой рекорд не побит до сих пор": {
+   "t": "Solovyov alipaa angani mara 16 — rekodi ya dunia bado haijawahi kuvunjwa",
+   "iz": "izobreteniya-02-20"
+  },
+  "Станцию \"Мир\" собирали на орбите по модулю, и пятнадцать лет полета доказали: человек может жить в космосе годами": {
+   "t": "Kituo cha Mir kilitengenezwa kwa moduli, na miaka 15 ya safari ilionyesha kwamba mwanadamu anaweza kuishi angani kwa miaka mingi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Станция": {
+   "t": "Kituo cha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Станция растет прямо в полете, как конструктор, и живет дольше задуманного": {
+   "t": "Kituo hicho kinakua haraka kama mtengenezaji anavyofanya, na huishi muda mrefu kuliko ilivyokusudiwa",
+   "iz": "izobreteniya-02-20"
+  },
+  "Стотридцатитонный \"Мир\" впервые в мире свели с орбиты управляемо - точно в заданный район океана.": {
+   "t": "Kwa mara ya kwanza ulimwenguni, meli yenye uzito wa tani 130 inayoitwa Mir ilishushwa kutoka kwenye mzunguko kwa njia inayodhibitiwa hadi eneo hususa la bahari.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Титов и Манаров первыми в мире прожили в космосе целый год - 365 суток 22 часа": {
+   "t": "Titov na Manarov ndio watu wa kwanza duniani kuishi angani kwa mwaka mzima — siku 365 na saa 22",
+   "iz": "izobreteniya-02-20"
+  },
+  "Ты прошел зал станции \"Мир\".": {
+   "t": "Umepita kwenye ukumbi wa Mir.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото · Станция \"Мир\" из модулей": {
+   "t": "Picha · Kituo cha \"Ulimwengu\" kutoka moduli",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное.": {
+   "t": "Picha ni ya rangi.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Picha ni ya rangi. Mtazamo wa Dunia kutoka angani kupitia Illuminator kubwa ya kitengo cha msingi cha \"Ulimwengu\", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991. Хранит ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "Picha ni ya rangi. Mtazamo wa Dunia kutoka angani kupitia Illuminator kubwa ya msingi kitengo cha \"Ulimwengu\", 1991. Hifadhi ya GBUK \"Biyi mji wa akiolojia makumbusho\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Вид Земли через большой иллюминатор базового блока \"Мира\", 1991, ГБУК \"Бийский городской краеведческий музей\" - Госкаталог музейного фонда РФ": {
+   "t": "Picha ni ya rangi. Mtazamo wa Dunia kupitia kubwa Illuminator ya msingi block \"Ulimwengu\", 1991, GBUK \"Biyi mji wa akiolojia makumbusho\" — Daftari la Jimbo la makumbusho ya Mfuko wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Picha ni ya rangi. Mawingu na bahari ya bluu chini ya kituo cha — mtazamo kupitia Illuminator kubwa ya msingi kitengo cha \"Ulimwengu\", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991. Хранит ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "Picha ni ya rangi. Mawingu na bahari ya bluu chini ya kituo cha — mtazamo kupitia Illuminator kubwa ya msingi kitengo cha \"Ulimwengu\", 1991. Hifadhi ya GBUK \"Biyi mji wa akiolojia makumbusho\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото.": {
+   "t": "Picha.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. Первый экипаж станции \"Мир\" - Л. Д. Кизим (командир) и В. А. Соловьев (бортинженер), 1986": {
+   "t": "Picha. Timu ya kwanza ya kituo cha \"Ulimwengu\" — L. D. Kizim (kamanda) na V. A. Solovyov (mhandisi wa meli), 1986",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. Первый экипаж станции \"Мир\" - Л. Д. Кизим (командир) и В. А. Соловьев (бортинженер), 1986. Хранит Бузулукский краеведческий музей.": {
+   "t": "Picha. Timu ya kwanza ya kituo cha \"Ulimwengu\" — L. D. Kizim (kamanda) na V. A. Solovyov (mhandisi wa meli), 1986. Inatunza Makumbusho ya Akiolojia ya Buzuluk.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. Первый экипаж станции \"Мир\" - Л. Д. Кизим и В. А. Соловьев, 1986, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "Picha. Kikosi cha kwanza cha kituo cha \"Ulimwengu\" — L. D. Kizim na V. A. Solovyov, 1986, Makumbusho ya akiolojia ya Buzuluk — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988": {
+   "t": "Picha. S. K. Krykalyev na V. Polyakov kwenye bodi ya kituo cha \"Ulimwengu\" kufanya uchunguzi wa uso, 1988",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988. Хранит Бузулукский краеведческий музей.": {
+   "t": "Picha. S. K. Krikalyov na V. V. Polyakov kwenye bodi ya kituo cha \"Ulimwengu\" wanafanya uchunguzi wa uso, 1988. Inatunza Makumbusho ya Akiolojia ya Buzuluk.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. С. К. Крикалев и В. В. Поляков на борту станции \"Мир\", 1988, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "Picha. S. K. Krykalyev na V. Polyakov kwenye bodi ya kituo cha \"Ulimwengu\", 1988, Makumbusho ya akiolojia ya Buzuluk — Daftari la Jimbo la Mfuko wa Makumbusho wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991": {
+   "t": "Picha \"International Space Station\" Dunia \", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991, КГБУ \"Государственный мемориальный музей Г. С. Титова\" - Госкаталог музейного фонда РФ": {
+   "t": "Picha \"International space station\" Dunia \", 1991, KGB \"Serikali ya kumbukumbu ya makumbusho G. S. Titov\" — Daftari la serikali ya Makumbusho ya Shirikisho la Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991.": {
+   "t": "Picha ya \"International Space Station\" Dunia \", 1991.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991. Хранит КГБУ \"Государственный мемориальный музей Г. С. Титова\".": {
+   "t": "Picha ya \"International Space Station\" Dunia \", 1991. Inahifadhiwa na KGB \"Majumba ya kumbukumbu ya serikali ya G. S. Titov\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит Бузулукский краеведческий музей.": {
+   "t": "Inatunza Makumbusho ya Akiolojia ya Buzuluk.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "Hifadhi ya GBUK \"Biyi mji wa akiolojia makumbusho\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит КГБУ \"Государственный мемориальный музей Г. С. Титова\".": {
+   "t": "Inahifadhiwa na KGB \"Majumba ya kumbukumbu ya serikali ya G. S. Titov\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит Музейно-выставочный центр Тамбовской области.": {
+   "t": "Ni kuhifadhiwa na Makumbusho-maonyesho kituo cha Tambov mkoa.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Бузулукский краеведческий музей.": {
+   "t": "Imehifadhiwa na: Makumbusho ya Akiolojia ya Buzuluk.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Бузулукский краеведческий музей. Госкаталог музейного фонда РФ": {
+   "t": "Imehifadhiwa na: Makumbusho ya Akiolojia ya Buzuluk. Daftari la serikali ya hazina ya makumbusho ya Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "Imehifadhiwa: GBUK \"Biyi mji wa akiolojia makumbusho\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: ГБУК \"Бийский городской краеведческий музей\". Госкаталог музейного фонда РФ": {
+   "t": "Imehifadhiwa: GBUK \"Biyi mji wa akiolojia makumbusho\". Daftari la serikali ya hazina ya makumbusho ya Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: КГБУ \"Государственный мемориальный музей Г. С. Титова\".": {
+   "t": "Imehifadhiwa: KGBU \"Majumba ya kumbukumbu ya serikali ya G. S. Titov\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: КГБУ \"Государственный мемориальный музей Г. С. Титова\". Госкаталог музейного фонда РФ": {
+   "t": "Imehifadhiwa: KGBU \"Majumba ya kumbukumbu ya serikali ya G. S. Titov\". Daftari la serikali ya hazina ya makumbusho ya Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Музейно-выставочный центр Тамбовской области.": {
+   "t": "Imehifadhiwa: Kituo cha Makumbusho na Maonyesho ya Wilaya ya Tambov.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Музейно-выставочный центр Тамбовской области. Госкаталог музейного фонда РФ": {
+   "t": "Imehifadhiwa: Kituo cha Makumbusho na Maonyesho ya Wilaya ya Tambov. Daftari la serikali ya hazina ya makumbusho ya Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Цветной рисунок в раме: орбитальная станция из нескольких белых модулей с крыльями солнечных батарей на фоне звездного неба": {
+   "t": "Mchoro wa rangi katika fremu: kituo cha orbital kutoka moduli kadhaa nyeupe na mabawa ya betri za jua dhidi ya anga la nyota",
+   "iz": "izobreteniya-02-20"
+  },
+  "Цветной снимок: белый модуль станции слева, внизу - облака над Землей и тонкая голубая полоска атмосферы": {
+   "t": "Picha ya rangi: moduli nyeupe upande wa kushoto, chini — mawingu juu ya Dunia na ukanda nyembamba wa anga la bluu",
+   "iz": "izobreteniya-02-20"
+  },
+  "Цветной снимок: облака и синий океан под станцией, слева край модуля": {
+   "t": "Picha ya rangi: mawingu na bahari ya bluu chini ya kituo, upande wa kushoto wa moduli",
+   "iz": "izobreteniya-02-20"
+  },
+  "Через сколько суток Крикалев вернулся с \"Мира\" уже в Россию?": {
+   "t": "Baada ya siku ngapi, Krikalev alirudi Urusi akiwa na Mir?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Черно-белый снимок: двое в летных костюмах у иллюминатора внутри станции, вокруг кабели и приборы": {
+   "t": "Picha nyeusi na nyeupe: wawili wakiwa wamevalia mavazi ya ndege karibu na kioo cha taa ndani ya kituo, kuzunguka kebo na vifaa",
+   "iz": "izobreteniya-02-20"
+  },
+  "Черно-белый снимок: двое мужчин в летных шлемах с гарнитурами смотрят в одну сторону": {
+   "t": "Picha ya rangi nyeusi na nyeupe: wanaume wawili wakiwa wamevaa kofia za kivita, huku wakitazama upande mmoja",
+   "iz": "izobreteniya-02-20"
+  },
+  "Черный цилиндр объектива с ребрами и металлическими кольцами на подставке в музейном зале": {
+   "t": "Silinda nyeusi ya lensi iliyo na mbavu na pete za chuma kwenye safu katika ukumbi wa makumbusho",
+   "iz": "izobreteniya-02-20"
+  },
+  "Четыреста тридцать семь суток": {
+   "t": "Siku 437",
+   "iz": "izobreteniya-02-20"
+  },
+  "Что сделано: \"Мир\" строили на 5 лет, а он пролетал 15.": {
+   "t": "Kilichotokea: Mir ilitengenezwa kwa miaka mitano, lakini iliruka miaka 15.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения орбитальной станции \"Мир\", 1990-е": {
+   "t": "Kipengele cha mfumo wa orbital optical uchunguzi wa \"Ulimwengu\" orbital kituo, miaka ya 1990",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения орбитальной станции \"Мир\", 1990-е.": {
+   "t": "Sehemu ya mfumo wa orbital optical uchunguzi wa orbital kituo cha \"Ulimwengu\", 1990s.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения орбитальной станции \"Мир\", 1990-е. Хранит Музейно-выставочный центр Тамбовской области.": {
+   "t": "Sehemu ya mfumo wa orbital optical uchunguzi wa orbital kituo cha \"Ulimwengu\", 1990s. Ni kuhifadhiwa na Makumbusho-maonyesho kituo cha Tambov mkoa.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения станции \"Мир\", 1990-е": {
+   "t": "Sehemu ya mfumo wa orbital optical uchunguzi wa kituo cha \"Ulimwengu\", 1990",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения станции \"Мир\", Музейно-выставочный центр Тамбовской области - Госкаталог музейного фонда РФ": {
+   "t": "Element ya mfumo wa orbital optical uchunguzi wa kituo cha \"Ulimwengu\", Makumbusho-maonyesho kituo cha Tambov mkoa — Daftari la serikali ya makumbusho ya Mfuko wa Urusi",
+   "iz": "izobreteniya-02-20"
+  },
+  "базовый блок станции \"Мир\" на орбите": {
+   "t": "Kitengo cha msingi cha kituo cha Mir katika mzunguko",
+   "iz": "izobreteniya-02-20"
+  },
+  "выходов в открытый космос у Соловьева": {
+   "t": "kwenda katika nafasi ya wazi karibu Solovyov",
+   "iz": "izobreteniya-02-20"
+  },
+  "журнал \"Родина\"": {
+   "t": "gazeti la \"Rodina\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "лет полета вместо пяти": {
+   "t": "miaka ya kuruka badala ya tano",
+   "iz": "izobreteniya-02-20"
+  },
+  "первый в мире птенец, рожденный в космосе": {
+   "t": "Mtoto wa kwanza kuzaliwa angani",
+   "iz": "izobreteniya-02-20"
+  },
+  "перелет экипажа с \"Мира\" на \"Салют-7\" и обратно": {
+   "t": "safari ya abiria kutoka Mir hadi Salyut-7 na kurudi",
+   "iz": "izobreteniya-02-20"
+  },
+  "прожил на \"Мире\" Валерий Поляков - мировой рекорд": {
+   "t": "Valery Polyakov aliishi katika \"Ulimwengu\" — rekodi ya dunia",
+   "iz": "izobreteniya-02-20"
+  },
+  "станция \"Мир\"": {
+   "t": "Kituo cha Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "суток Полякова - мировой рекорд": {
+   "t": "Polyakov siku moja — rekodi ya ulimwengu",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Бузулукский краеведческий музей · Госкаталог": {
+   "t": "kunukuu kwa madhumuni ya kisayansi na masomo (kifungu cha 1274 cha Mkataba wa Sheria wa Shirikisho la Urusi) · Jumba la kumbukumbu la eneo la Buzuluk · Daftari la serikali",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · ГБУК \"Бийский городской краеведческий музей\" · Госкаталог": {
+   "t": "kunukuu kwa madhumuni ya kisayansi na mafunzo (kifungu cha 1274 cha RF CC) · GBUK \"Biyi mji wa akiolojia makumbusho\" ·",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · КГБУ \"Государственный мемориальный музей Г. С. Титова\" · Госкаталог": {
+   "t": "kunukuu kwa madhumuni ya kisayansi na masomo (kifungu cha 1274 cha RF CC) · KGBU \"Majumba ya kumbukumbu ya serikali ya G. S. Titov\" ·",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музейно-выставочный центр Тамбовской области · Госкаталог": {
+   "t": "kunukuu kwa madhumuni ya kisayansi na mafunzo (kifungu cha 1274 cha RF CC) · Kituo cha Makumbusho-Maonyesho cha Tambov Oblast · Daftari la Serikali",
+   "iz": "izobreteniya-02-20"
+  },
+  "🛰 Собери станцию \"Мир\"": {
+   "t": "Kukusanya kituo cha \"Ulimwengu\"",
+   "iz": "izobreteniya-02-20"
+  }
+ }
+}

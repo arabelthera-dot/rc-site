@@ -1,0 +1,813 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\"Бессмертный барак\"": {
+   "t": "\"Gidan Gida na Har abada\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"В России запущен первый в мире метеорологический радиозонд\" - rus.team": {
+   "t": "\"A Rasha an kaddamar da rediyo na farko a duniya\" — rus.team",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\"": {
+   "t": "\"An yi bikin cika shekaru 90 da kaddamar da na'urar bincike ta farko\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\" - ГГО им.": {
+   "t": "\"Don cika shekaru 90 da fara aikin rediyo na farko\" — GGO mai suna.",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"К 90-летию запуска первого радиозонда\" - ГГО им. А. И. Воейкова": {
+   "t": "\"Don cika shekaru 90 da fara aikin rediyo na farko\" — GGO mai suna. A. I. Voeykova da kuma",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\" da aka yi amfani da shi a cikin tarihin tarihi",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Молчанов Павел Александрович\" - \"Бессмертный барак\"": {
+   "t": "\"Molchanov Pavel Alexandrovich\" — \"Gidan da ba shi da mutuwa\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Павел Молчанов - отец мировой метеорологии\" - ratnik.tv": {
+   "t": "\"Pavel Molchanov — mahaifin yanayin duniya\" — ratnik.tv",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\"": {
+   "t": "\"Mutum na farko da ya shiga sararin samaniya\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первопроходец высоких слоев атмосферы\" - Ростех": {
+   "t": "\"Mutumin da Ya Fara Tafiya a Sama\" — Rostek",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\"": {
+   "t": "\"Matsayin Yanayi na atomatik na farko don Arctic\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Первые автоматические метеорологические станции для Арктики\" - \"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"Na farko atomatik meteorological tashoshin ga Arctic\" — \"Matsalar na Arctic da Antarctic\" (AANI)",
+   "iz": "izobreteniya-02-16"
+  },
+  "\"Проблемы Арктики и Антарктики\" (ААНИИ)": {
+   "t": "\"Matsalar Arctic da Antarctic\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "1,5 км": {
+   "t": "1,5 kilomita",
+   "iz": "izobreteniya-02-16"
+  },
+  "10,5 км": {
+   "t": "10,5 kilomita",
+   "iz": "izobreteniya-02-16"
+  },
+  "105 км": {
+   "t": "105 kilomita",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля - день музея; первый в мире радиозонд Молчанов выпустил в Павловске 30 января 1930 года.": {
+   "t": "Fabrairu 16 — ranar gidan kayan gargajiya; Molchanov ya saki rediyo na farko a duniya a Pavlovsk a ranar 30 ga Janairu, 1930.",
+   "iz": "izobreteniya-02-16"
+  },
+  "16 февраля · Первый в мире радиозонд": {
+   "t": "16 ga Fabrairu · Rediyo na farko a duniya",
+   "iz": "izobreteniya-02-16"
+  },
+  "1958 г.": {
+   "t": "A shekara ta 1958.",
+   "iz": "izobreteniya-02-16"
+  },
+  "3 часа": {
+   "t": "Sa'a uku",
+   "iz": "izobreteniya-02-16"
+  },
+  "30 января 1930 · Павловск": {
+   "t": "30 ga watan Janairu, 1930 · Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "32 минуты": {
+   "t": "Mintuna 32",
+   "iz": "izobreteniya-02-16"
+  },
+  "А. И. Воейкова": {
+   "t": "A. I. Voeykova da kuma",
+   "iz": "izobreteniya-02-16"
+  },
+  "Арктика": {
+   "t": "Yankin Arctic",
+   "iz": "izobreteniya-02-16"
+  },
+  "Бухта Тихая": {
+   "t": "Tekun Bakin Ruwa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "Zaɓi kusurwar da kake son ka harba kuma ka danna, shin za ka iya sa ƙwallo ta tsallake zuwa inda ya dace?",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им.": {
+   "t": "GGO da shi.",
+   "iz": "izobreteniya-02-16"
+  },
+  "ГГО им. А. И. Воейкова": {
+   "t": "GGO da shi. A. I. Voeykova da kuma",
+   "iz": "izobreteniya-02-16"
+  },
+  "Главный аэролог": {
+   "t": "Babban Masanin Jirgin Sama",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день.": {
+   "t": "Muryar tana magana a cikin zauren rediyo: daga wani jirgin sama mai saukar ungulu da ke Pavlovsky zuwa wani jirgi mai saukar ungulu da ke sararin samaniya a kan Arctic, ana yin bincike kusan sau 800 a kowace rana.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Голос ведет по залу радиозонда: от шара над Павловском через дирижабль над Арктикой к восьмистам зондам в день. Четыре остановки.": {
+   "t": "Muryar tana magana a cikin zauren rediyo: daga wani jirgin sama mai saukar ungulu da ke Pavlovsky zuwa wani jirgi mai saukar ungulu da ke sararin samaniya a kan Arctic, ana yin bincike kusan sau 800 a kowace rana. Tashoshi huɗu.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "Gidan kayan gargajiya na gidan kayan gargajiya na Rasha, Gidan rediyo mai kwakwalwa wanda aka tsara ta farfesa P. A. Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Датчик радиозонда системы профессора Молчанова": {
+   "t": "Gidan kayan tarihi na gidan kayan gargajiya na Rasha, Mai ba da labari na rediyo na tsarin Farfesa Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "Gidan ajiyar kayan tarihi na RF, RZ-049 radiyo tare da mai watsawa (Molchanov's probe)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "Gidan kayan tarihi na gidan kayan gargajiya na Rasha, Hoton \"Dirijable\" Count Ceppelin \"a kusa da tsibirin New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Госкаталог музейного фонда РФ, Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "Gidan kayan gargajiya na gidan kayan gargajiya na Rasha, Hoton \"Tashin tashar rediyo ta farfesa Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенка и цифровой код": {
+   "t": "Rage da lambar lambobi",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции П. А. Молчанова, 1939": {
+   "t": "A crested rediyo bincike da aka tsara ta P. A. Molchanov, 1939",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова": {
+   "t": "Kayan aikin rediyo mai kwakwalwa wanda farfesa P. A. Molchanov ya tsara",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939, Ледокол \"Красин\" - филиал Музея Мирового океана - Госкаталог музейного фонда РФ": {
+   "t": "Gwanin rediyo wanda farfesa P. A. Molchanov ya tsara, 1939, Kayan kankara \"Krasin\" — reshe na Gidan Tarihi na Tekun Duniya — Gidauniyar Gidauniyar Gidauniyar RF",
+   "iz": "izobreteniya-02-16"
+  },
+  "Гребенчатый радиозонд конструкции профессора П. А. Молчанова, 1939. Хранит Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "A crested rediyo bincike da aka tsara ta farfesa P. An adana Ice Shelf \"Krasin\" — reshe na Gidan Tarihi na Tekun Duniya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова": {
+   "t": "Na'urar daukar hoto ta rediyo na farfesa Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938": {
+   "t": "Sensor na rediyo na tsarin Farfesa Molchanov, 1938",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938, Центральный музей связи имени А. С. Попова - Госкаталог музейного фонда РФ": {
+   "t": "Sensor na rediyo na tsarin farfesa Molchanov, 1938, Cibiyar sadarwa ta tsakiya mai suna A. S. Popov — Gidan ajiyar kayan tarihi na RF",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938.": {
+   "t": "Mai ba da labari na rediyo na tsarin Farfesa Molchanov, 1938.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Датчик радиозонда системы профессора Молчанова, 1938. Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "Mai ba da labari na rediyo na tsarin Farfesa Molchanov, 1938. An adana shi a Gidan Tarihi na Sadarwa ta Tsakiya.Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Десятки радиозондов разных стран построены на его принципах.": {
+   "t": "An yi amfani da shi wajen gina tashoshin rediyo masu yawa a ƙasashe dabam-dabam.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Десятки радиозондов разных стран построены на принципах Молчанова": {
+   "t": "An gina tashoshin rediyo da yawa a ƙasashe dabam-dabam bisa ƙa'idodin Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "Для викторины нужен JavaScript. Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "Wannan jarrabawa tana buƙatar JavaScript. Amsar ita ce: 32 minutes; -40,7 °C; 27; 10,5 km; kimanin 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Долгопрудненский историко-художественный музей": {
+   "t": "Gidan Tarihi da Fasaha na Dolgoprudna",
+   "iz": "izobreteniya-02-16"
+  },
+  "Еще 5 - про зонды над Арктикой": {
+   "t": "Sauran biyar game da bincike a kan Arctic",
+   "iz": "izobreteniya-02-16"
+  },
+  "Здравствуйте. Мы в зале первого в мире радиозонда. Тысяча девятьсот тридцатый год, тридцатое января, Павловск под Ленинградом. Павел Александрович Молчанов выпускает в небо шар с приборами. Передатчик для этого зонда он собрал своими руками. Шар поднялся на семь и восемь десятых километра и сам сообщил по радио: за бортом минус сорок и семь десятых градуса. Через тридцать две минуты после старта в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Barka dai. Mu ne a cikin gidan rediyo na farko da aka yi amfani da shi. Shekara dubu tara da talatin, Janairu talatin, Pavlovsk kusa da Leningrad. Pavel Aleksandrovich Molchanov ya saki cikin sararin samaniya tare da kayan aiki. Ya gina na'urar watsa labaran da hannunsa. Ball ɗin ya yi tafiyar mil bakwai da digo takwas kuma ya sanar ta rediyo cewa zafin jiki a jirgin bai kai digiri arba'in da bakwai ba. Minti talatin da biyu bayan tashin jirgin sama, an aika wa Moscow rahoto na farko a duniya game da yanayin sama.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд": {
+   "t": "Bincike",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд 1930 года передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки": {
+   "t": "A shekara ta 1930, wani na'ura mai ba da labari ya yi amfani da lambar zamani don sanar da yanayin ƙasar",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд Молчанова почти 30 лет работал без переделок, а сменщика \"Волну\" пришлось переделывать": {
+   "t": "Rukunin binciken Molchanov ya yi kusan shekara 30 ba tare da an gyara shi ba, kuma dole ne a sake fasalin mai maye gurbin \"Wave\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "Wannan na'urar ta yi kusan shekara 30 ba tare da an sake yin amfani da ita ba, amma sai aka sake yin amfani da wata na'ura mai suna Wave.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля": {
+   "t": "Ana amfani da na'urar bincike ta Molchanov daga jirgin Graf Zeppelin a kan Arctic, kuma ana zuba hydrogen a cikin balloon",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с \"Графа Цеппелина\" над Арктикой, а шар надували водородом дирижабля.": {
+   "t": "Ana amfani da na'urar bincike ta Molchanov daga jirgin \"Graf Zeppelin\" a kan Arctic, kuma ana zuba hydrogen a cikin balloon.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля.": {
+   "t": "Masu binciken Molchanov sun tashi daga jirgin sama mai suna \"Graf Zeppelin\" a kan Arctic, kuma an yi amfani da hydrogen a cikin iska.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды Молчанова пускали с дирижабля \"Граф Цеппелин\" над Арктикой, а шар надували водородом самого дирижабля. Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами. С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут. Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах. Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Masu binciken Molchanov sun tashi daga jirgin sama mai suna \"Graf Zeppelin\" a kan Arctic, kuma an yi amfani da hydrogen a cikin iska. Don kada na'urar ta shiga cikin abin, sai a saukar da ita ƙasa kuma guillotine mai ɗauke da agogo ya cire kayan. Jirgin zai iya kai nisan mil 10 ko 15 daga inda yake, kuma za a iya sauraron muryarsa na tsawon minti 50. Waɗannan na'urori masu bincike sun nuna cewa a duk faɗin Arctic, sararin samaniya ya fara ne daga nisan mil shida. Krenkel ya ce wannan na'urar ta Molchanov kyauta ce ga 'yan Adam.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\"": {
+   "t": "Bincike daga \"Graf Zeppelin\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км": {
+   "t": "Jirgin sama mai suna Graf Zeppelin ya gano cewa a kan iyakar yankin Arctic, sararin samaniya yana da tsawon mil 10.5",
+   "iz": "izobreteniya-02-16"
+  },
+  "Зонды с \"Графа Цеппелина\" показали: над всей Арктикой стратосфера начинается на 10,5 км.": {
+   "t": "Jirgin sama mai suna Graf Zeppelin ya gano cewa sararin samaniya yana da tsawon kilomita 10.5 a kan iyakar yankin Arctic.",
+   "iz": "izobreteniya-02-16"
+  },
+  "И сегодня мир каждый день выпускает около восьмисот радиозондов - потомков зонда из Павловска.": {
+   "t": "A yau, duniya tana amfani da na'urorin bincike na rediyo wajen ɗari takwas kowace rana — zuriyar na'urar bincike ta Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Интинский краеведческий музей": {
+   "t": "Gidan Tarihi na Indiya",
+   "iz": "izobreteniya-02-16"
+  },
+  "История ЦАО - Центральная аэрологическая обсерватория": {
+   "t": "Tarihin Cibiyar Tsaro ta Tsakiya — Cibiyar Kula da Jirgin Sama",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть": {
+   "t": "A shekara ta 1937, cibiyoyin sadarwa 27 na ƙasar suka soma amfani da na'urar bincike mai suna Molchanov",
+   "iz": "izobreteniya-02-16"
+  },
+  "К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "A shekara ta 1937, cibiyoyin sadarwa 27 a ƙasar sun soma amfani da na'urar bincike ta Molchanov, kuma wannan ita ce hanyar sadarwa ta farko a duniya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "К тысяча девятьсот тридцать седьмому году его зонды поднимали двадцать семь станций страны - первая в мире сеть.": {
+   "t": "A shekara ta 1937 masu bincike 27 a dukan ƙasar sun soma amfani da na'urorinsa, kuma wannan ita ce hanyar sadarwa ta farko a duniya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска": {
+   "t": "Kowace rana, duniya tana amfani da na'urorin bincike na rediyo kusan 800 — zuriyar na'urar bincike ta Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Каждый день мир выпускает около 800 радиозондов - потомков зонда из Павловска.": {
+   "t": "Kowace rana, duniya tana yin amfani da na'urorin bincike na rediyo kusan 800 — zuriyar na'urar bincike ta Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей?": {
+   "t": "Ta yaya wannan na'urar ta yi magana da ƙasa?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как зонд говорил с землей? Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал. Самые первые зонды Молчанова мерили почти так же точно, как нынешние. Зонд почти тридцать лет работал без переделок, а сменщика по имени \"Волна\" пришлось переделывать.": {
+   "t": "Ta yaya wannan na'urar ta yi magana da ƙasa? Yana amfani da na'urorin zamani don ya san yanayin da ake ciki sa'ad da makiyayin yake tsalle a kan hakoran dabbar, kuma kowane hakori yana ba da saƙo. Na'urorin bincike na Molchanov da aka fara amfani da su sun yi daidai da na yanzu. Wannan na'urar ta yi kusan shekara 30 ba tare da an sake yin amfani da ita ba, amma sai aka sake yin amfani da wata na'ura mai suna Wave.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как шар заговорил с землей": {
+   "t": "Yadda Kwallon Ya Yi Magana da Ƙasa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Как это работало дальше: К 1937-му зонды Молчанова поднимали 27 станций страны - первая в мире сеть.": {
+   "t": "Ta yaya wannan ya ci gaba: A shekara ta 1937, tashoshin Molchanov guda 27 a ƙasar sun yi amfani da su, kuma wannan ita ce hanyar sadarwa ta farko a duniya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Какую температуру передал первый зонд с высоты 7,8 км?": {
+   "t": "Menene yawan zafin jiki da na'urar farko ta nuna daga nisan mil bakwai da rabi?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\"": {
+   "t": "Littafin E. S. Selezneva da E. A. Tudorovskaya \"P. A. Molchanov — fitaccen masanin jirgin saman Soviet\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\", 1958.": {
+   "t": "Littafin \"P. A. Molchanov — fitaccen masanin jirgin sama na Soviet\", 1958.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга Е. С. Селезневой и Е. А. Тудоровской \"П. А. Молчанов - выдающийся советский аэролог\", 1958. Хранит Интинский краеведческий музей.": {
+   "t": "Littafin \"P. A. Molchanov — fitaccen masanin jirgin sama na Soviet\", 1958. An adana shi a gidan kayan gargajiya na Intinsky.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\"": {
+   "t": "Littafin P. A. Molchanov \"Ruwa Ocean\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924.": {
+   "t": "Littafin P. A. Molchanov \"Ruwan iska\", 1924.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Книга П. А. Молчанова \"Воздушный океан\", 1924. Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "Littafin P. A. Molchanov \"Ruwan iska\", 1924. An adana shi a cikin Gidan Tarihi da Fasaha na Dolgoprudnaya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова \"прекрасным даром человечеству\"": {
+   "t": "Krenkel ya kira na'urar bincike ta Molchanov \"kyauta mai kyau ga 'yan Adam\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Кренкель назвал зонд Молчанова прекрасным даром человечеству.": {
+   "t": "Krenkel ya ce wannan na'urar ta Molchanov kyauta ce ga 'yan Adam.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ледокол \"Красин\" - филиал Музея Мирового океана": {
+   "t": "\"Krasin\" Icebreaker — wani reshe na Gidan Tarihi na Duniya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом 1933-го в бухте Тихой заработала первая в мире автоматическая метеостанция - Молчанова": {
+   "t": "A lokacin rani na shekara ta 1933 a bakin tekun nan mai suna Quiet Bay, an fara amfani da tashar iskar ƙanƙara ta farko a duniya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом тысяча девятьсот тридцать третьего года в бухте Тихой заработала первая в мире автоматическая метеостанция - тоже Молчанова.": {
+   "t": "A lokacin rani na shekara dubu daya da dari tara da talatin da uku, an fara aiki da tashar hasken rana ta farko a duniya — Molchanova.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Летом тысяча девятьсот тридцать третьего года в бухте Тихой заработала первая в мире автоматическая метеостанция - тоже Молчанова. К тысяча девятьсот тридцать седьмому году его зонды поднимали двадцать семь станций страны - первая в мире сеть. Десятки радиозондов разных стран построены на его принципах. И сегодня мир каждый день выпускает около восьмисот радиозондов - потомков зонда из Павловска.": {
+   "t": "A lokacin rani na shekara dubu daya da dari tara da talatin da uku, an fara aiki da tashar hasken rana ta farko a duniya — Molchanova. A shekara ta 1937 masu bincike 27 a dukan ƙasar sun soma amfani da na'urorinsa, kuma wannan ita ce hanyar sadarwa ta farko a duniya. An yi amfani da shi wajen gina tashoshin rediyo masu yawa a ƙasashe dabam-dabam. A yau, duniya tana amfani da na'urorin bincike na rediyo wajen ɗari takwas kowace rana — zuriyar na'urar bincike ta Pavlovsk.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.": {
+   "t": "Silchanov P. A. (a Turanci)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А..": {
+   "t": "Ka yi la'akari da wannan.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов П. А.. Хранится: Муниципальное бюджетное учреждение \"Долгопрудненский историко-художественный музей\". Госкаталог": {
+   "t": "Ka yi la'akari da wannan. Ana adanawa: Gidajen kasafin kuɗi na gari \"Gidan Tarihi da Fasaha na Dolgoprudnaya\". (a Turanci) Ƙididdigar Gida",
+   "iz": "izobreteniya-02-16"
+  },
+  "Молчанов выпустил в Павловске первый в мире радиозонд: шар сам передал по радио погоду с высоты, и через 32 минуты сводка ушла в Москву.": {
+   "t": "Molchanov ya saki a Pavlovsk na farko a duniya radiyo: ball da kansa ya ba da labari ta hanyar rediyo daga tsawo, kuma bayan minti 32 bayanan ya tafi Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Москва - Петроград": {
+   "t": "Moscow zuwa Petrograd",
+   "iz": "izobreteniya-02-16"
+  },
+  "Мы в зале первого в мире радиозонда.": {
+   "t": "Mu ne a cikin gidan rediyo na farko da aka yi amfani da shi.",
+   "iz": "izobreteniya-02-16"
+  },
+  "На земле сигналы принимают по радио и пересчитывают в сводку погоды на высоте": {
+   "t": "Sa'ad da suke a ƙasa, 'yan sandan suna amfani da rediyo don su san yanayin sama",
+   "iz": "izobreteniya-02-16"
+  },
+  "На какой высоте над Арктикой начинается стратосфера по зондам с \"Графа Цеппелина\"?": {
+   "t": "A wane tsayi ne a sama da Arctic za'a iya ganin yanayin sararin samaniya ta hanyar binciken \"Count Zeppelin\"?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Наблюдатель станции": {
+   "t": "Mai lura da tashar",
+   "iz": "izobreteniya-02-16"
+  },
+  "Над Арктикой": {
+   "t": "Sama da Tekun Arctic",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новая Земля": {
+   "t": "Sabuwar Duniya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Новость о первом радиозонде Молчанова - Росгидромет": {
+   "t": "Labari game da binciken rediyo na farko Molchanov — Roshydromet",
+   "iz": "izobreteniya-02-16"
+  },
+  "Нужная высота - 7,8 км, высота первого в мире радиозонда": {
+   "t": "Tsawon da ake bukata ya kai mil bakwai da rabi, wato nisan da aka yi amfani da na'urar bincike ta farko a duniya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Он передавал погоду уже цифровым кодом: стрелка прыгала по зубцам гребенки, и каждый зубец давал свой сигнал.": {
+   "t": "Yana amfani da na'urorin zamani don ya san yanayin da ake ciki sa'ad da makiyayin yake tsalle a kan hakoran dabbar, kuma kowane hakori yana ba da saƙo.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ответы: 32 минуты; −40,7 °C; 27; 10,5 км; около 800.": {
+   "t": "Amsar ita ce: 32 minutes; -40,7 °C; 27; 10,5 km; kimanin 800.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Александрович Молчанов выпускает в небо шар с приборами.": {
+   "t": "Pavel Aleksandrovich Molchanov ya saki cikin sararin samaniya tare da kayan aiki.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов выпустил в Павловске под Ленинградом первый в мире радиозонд: шар с приборами и передатчиком поднялся на 7,8 км и сам передал по радио давление и температуру.": {
+   "t": "Pavel Molchanov ya saki a Pavlovsk kusa da Leningrad radiyo na farko a duniya: ball tare da kayan aiki da mai watsawa ya tashi zuwa 7.8 km kuma shi kansa ya ba da matsin lamba da zafin jiki ta hanyar rediyo.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов выпустил в Павловске под Ленинградом первый в мире радиозонд: шар с приборами и передатчиком поднялся на 7,8 км и сам передал по радио давление и температуру. Через 32 минуты сводка ушла в Москву.": {
+   "t": "Pavel Molchanov ya saki a Pavlovsk kusa da Leningrad radiyo na farko a duniya: ball tare da kayan aiki da mai watsawa ya tashi zuwa 7.8 km kuma shi kansa ya ba da matsin lamba da zafin jiki ta hanyar rediyo. Bayan 'yan mintoci 32 sai aka aika da rahoto zuwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павел Молчанов, аэролог из Павловска": {
+   "t": "Pavel Molchanov, masanin kimiyyar iska daga Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Павловск": {
+   "t": "Birnin Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд": {
+   "t": "Na'urar Bincike na Rediyo ta Farko a Duniya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду.": {
+   "t": "Gidan rediyo na farko a duniya ya kai nisan mil bakwai da rabi kuma shi kansa ya ba da rahoto.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд поднялся на 7,8 км и сам передал погоду. Выбери угол запуска и нажми - проведешь шар через коридор нужной высоты?": {
+   "t": "Gidan rediyo na farko a duniya ya kai nisan mil bakwai da rabi kuma shi kansa ya ba da rahoto. Zaɓi kusurwar da kake son ka harba kuma ka danna, shin za ka iya sa ƙwallo ta tsallake zuwa inda ya dace?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый в мире радиозонд, 1930 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Na farko a duniya rediyo, 1930 — Gidan kayan gargajiya \"Abin da Rasha ta fara ƙirƙirawa a duniya\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C": {
+   "t": "Jirgin sama na farko da kansa ya ba da rahoto ta hanyar rediyo daga kilomita 7.8: -40,7 °C",
+   "iz": "izobreteniya-02-16"
+  },
+  "Первый зонд сам сообщил по радио с высоты 7,8 км: за бортом −40,7 °C.": {
+   "t": "Jirgin sama na farko da kansa ya ba da rahoto ta rediyo daga nisan kilomita 7.8: -40,7 °C a cikin jirgin.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками": {
+   "t": "Molchanov ya gina na'urar rediyo ta farko a duniya da hannunsa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для первого в мире радиозонда Молчанов собрал своими руками.": {
+   "t": "Moltchanov ya gina na'urar watsa labarai ta farko a duniya da hannunsa.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Передатчик для этого зонда он собрал своими руками.": {
+   "t": "Ya gina na'urar watsa labaran da hannunsa.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пожелтевшая бумажная обложка в черной рамке с пятнами; красным - \"Воздушный океан\", над заглавием - \"П. А. Молчанов, заведывающий Павловской аэрологической обсерваторией\", внизу - \"Молодая гвардия, Москва - Петроград, 1924\"": {
+   "t": "Rubutun takarda mai launin rawaya a cikin baƙar fata tare da tabo; ja — \"Air Ocean\", sama da taken — \"P. A. Molchanov, mai kula da Pavlovsk Aerological Observatory\", ƙasa — \"Young Guard, Moscow — Petrograd, 1924\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прибор: над алюминиевой коробкой с прозрачной янтарной стенкой стоит стержень с четырьмя квадратными лопастями, внутри видны шестеренки и изогнутая пластина-гребенка": {
+   "t": "Na'urar: a kan akwati na aluminum tare da bangon amber mai haske yana tsaye igiya tare da kusoshi huɗu masu murabba'i, a ciki ana iya ganin ƙafafun ƙafafu da ƙwanƙwasawa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Пройди коридор - передатчик передаст давление и температуру, через 32 минуты сводка уйдет в Москву": {
+   "t": "Ka bi ta wannan hanyar, za ka ji matsin lamba da kuma yawan zafin jiki. A cikin minti 32 za a aika da rahoto zuwa Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Прямоугольная коробка с алюминиевым верхом и корпусом из слюды, над ней крест из стержней с четырьмя круглыми металлическими лопастями": {
+   "t": "Akwati mai kusurwa huɗu da aka yi da aluminum a samansa kuma an ƙera shi daga ƙarfe, sama da shi akwai gicciye na igiya tare da zagaye guda huɗu na ƙarfe",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова)": {
+   "t": "Radiosonde RZ-049 tare da mai watsawa (sonde na Molchanov)",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е": {
+   "t": "Radiosonde RZ-049 tare da mai watsawa (Molchanov ta sonde), 1950s",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е, Политехнический музей - Госкаталог музейного фонда РФ": {
+   "t": "Rediyon RZ-049 tare da mai watsawa (Molchanov's probe), 1950s, Gidan kayan gargajiya na Polytechnic — Gidauniyar gidan kayan gargajiya ta Rasha",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е.": {
+   "t": "Gidan rediyo na RZ-049 tare da mai watsawa (Molchanov's probe), 1950s.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радиозонд РЗ-049 с передатчиком (зонд Молчанова), 1950-е. Хранит Политехнический музей.": {
+   "t": "Gidan rediyo na RZ-049 tare da mai watsawa (Molchanov's probe), 1950s. An adana shi a gidan kayan gargajiya na Polytechnic.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Радист зонда": {
+   "t": "Mai watsa shirye-shiryen bincike",
+   "iz": "izobreteniya-02-16"
+  },
+  "Раскрытый белый картонный корпус радиозонда, внутри металлическая рамка, катушка и цилиндр": {
+   "t": "Farar akwatin katako da aka buɗe na rediyo, a ciki akwai ƙirar ƙarfe, dunƙule da silinda",
+   "iz": "izobreteniya-02-16"
+  },
+  "Резиновый шар надувают и подвешивают к нему легкий ящик с приборами и передатчиком": {
+   "t": "Ana hura kwalliyar roba kuma a rataye mata akwati mai sauƙi da kayan aiki da na'urar watsawa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ростех": {
+   "t": "Rostekh da kuma",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на 15-20 км, а его голос слушали до 50 минут": {
+   "t": "Jirgin ya kai nisan mil 15 zuwa 20 daga inda yake, kuma mutane sun saurari muryarsa na tsawon minti 50",
+   "iz": "izobreteniya-02-16"
+  },
+  "С дирижабля зонд уходил на пятнадцать - двадцать километров, а его голос слушали до пятидесяти минут.": {
+   "t": "Jirgin zai iya kai nisan mil 10 ko 15 daga inda yake, kuma za a iya sauraron muryarsa na tsawon minti 50.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние": {
+   "t": "Na'urorin bincike na farko na Molchanov sun yi daidai da na yanzu",
+   "iz": "izobreteniya-02-16"
+  },
+  "Самые первые зонды Молчанова мерили почти так же точно, как нынешние.": {
+   "t": "Na'urorin bincike na Molchanov da aka fara amfani da su sun yi daidai da na yanzu.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Светло-зеленая обложка с синей рамкой и завитками по углам; крупно - \"П. А. Молчанов, выдающийся советский аэролог\", внизу - флюгер-эмблема и \"Гидрометеоиздат, 1958\"": {
+   "t": "Haske mai haske-kore tare da firam mai launin shuɗi kuma an rufe shi a kusurwa; babba — \"P. A. Molchanov, fitaccen masanin kimiyyar jirgin sama na Soviet\", a ƙasa — fluger-lambar da \"Hydrometeoedition, 1958\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сводка в Москву": {
+   "t": "An tattara su zuwa Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "Селезнева Е. С., Тудоровская Е. А.": {
+   "t": "Selesneva E. S., Tudor ta EA",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сеть станций и потомки": {
+   "t": "Tashoshin tashoshi da zuriya",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько радиозондов мир выпускает каждый день?": {
+   "t": "Nawa ne duniya take jefawa a kowace rana?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Сколько станций поднимали зонды Молчанова к 1937 году?": {
+   "t": "A shekara ta 1937, gidajen rediyo nawa ne 'yan leƙen asirin Molchanov suka kai?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старт в Павловске": {
+   "t": "Farawa a Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: дирижабль низко висит над тихой арктической водой и отражается в ней, слева темная скала, вдали заснеженный берег": {
+   "t": "Hoton da ya gabata: Jirgin sama mai saukar ungulu yana shawagi a kan ruwa mai sanyi na Arctic kuma yana haskakawa, dutse mai duhu a gefen hagu, rairayin bakin teku masu dusar ƙanƙara",
+   "iz": "izobreteniya-02-16"
+  },
+  "Старый снимок: над палубой судна поднимается связка из десятка резиновых шаров, внизу люди и матрос в тельняшке, за ними гавань с лодками": {
+   "t": "Hoton da aka ɗauko a dā: Ƙunƙarar ƙwallo goma sha biyu suna ta tashi daga jirgin, mutane da ma'aikacin jirgi suna tsaye a ƙasa, bayan su kuma akwai tashar jiragen ruwa mai cike da kwale-kwale",
+   "iz": "izobreteniya-02-16"
+  },
+  "Стрелка прибора скользит по зубцам гребенки, и каждый зубец дает свой радиосигнал": {
+   "t": "Sa'ad da na'urar take tafiya a kan hakoran dabbar, sai kowane hakori ya ba da saƙo ta rediyo",
+   "iz": "izobreteniya-02-16"
+  },
+  "Ты прошел зал первого в мире радиозонда.": {
+   "t": "Ka shiga cikin gidan rediyo na farko a duniya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Тысяча девятьсот тридцатый год, тридцатое января, Павловск под Ленинградом.": {
+   "t": "Shekara dubu tara da talatin, Janairu talatin, Pavlovsk kusa da Leningrad.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фото · Подъем радиозонда": {
+   "t": "Hoton da aka ɗaga na'urar rediyo",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\"": {
+   "t": "Hoton \"Dirijable\" Count Zeppelin \"a kusa da tsibirin New Earth\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Hoton \"Dirijable\" Graf Ceppelin \"a yankin tsibirin New Earth\", 1931, Babban Gidan Tarihi na Tsakiyar Tsakiya mai suna Sarkin sarakuna Peter Mai Girma — Gidauniyar Gidauniyar Gidauniyar RF",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931.": {
+   "t": "Hoton \"Dirijable\" Count Ceppelin \"a cikin yankin tsibirin New Earth\", 1931.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Дирижабль \"Граф Цеппелин\" в районе острова Новая Земля\", 1931. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Hoton \"Dirijable\" Count Ceppelin \"a cikin yankin tsibirin New Earth\", 1931. Ana ajiye shi a cikin Gidan Tarihi na Rundunar Sojan Ruwa ta Tsakiya mai suna Emperor Peter the Great.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\"": {
+   "t": "Hoton \"Tashin rediyo na tsarin Farfesa Molchanov\"",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е": {
+   "t": "Hoton \"Tashin tashar rediyo na farfesa Molchanov\", 1930s",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е, Центральный военно-морской музей имени императора Петра Великого - Госкаталог музейного фонда РФ": {
+   "t": "Hoton \"Tashin tashar rediyo ta farfesa Molchanov\", 1930s, Gidan Tarihi na Tsakiyar Tsakiya mai suna Peter Mai Girma — Gidauniyar Gidauniyar Gidauniyar Rasha",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е.": {
+   "t": "Hoton \"Tashin tashar rediyo na farfesa Molchanov\", 1930s.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Фотография \"Подъем радиозонда системы профессора Молчанова\", 1930-е. Хранит Центральный военно-морской музей имени императора Петра Великого.": {
+   "t": "Hoton \"Tashin tashar rediyo na farfesa Molchanov\", 1930s. Ana ajiye shi a cikin Gidan Tarihi na Rundunar Sojan Ruwa ta Tsakiya mai suna Emperor Peter the Great.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Долгопрудненский историко-художественный музей.": {
+   "t": "An adana shi a cikin Gidan Tarihi da Fasaha na Dolgoprudnaya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Интинский краеведческий музей.": {
+   "t": "An adana shi a gidan kayan gargajiya na Intinsky.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Политехнический музей.": {
+   "t": "An adana shi a gidan kayan gargajiya na Polytechnic.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранит Центральный музей связи имени А. С. Попова.": {
+   "t": "An adana shi a Gidan Tarihi na Sadarwa ta Tsakiya.Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана.": {
+   "t": "An adana shi: Icebreaker \"Krasin\" — reshe na Gidan Tarihi na Tekun Duniya.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Ледокол \"Красин\" - филиал Музея Мирового океана. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi: Icebreaker \"Krasin\" — reshe na Gidan Tarihi na Tekun Duniya. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение \"Долгопрудненский историко-художественный музей\".": {
+   "t": "Ana adanawa: Gidajen kasafin kuɗi na gari \"Gidan Tarihi da Fasaha na Dolgoprudnaya\".",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\".": {
+   "t": "An adana shi a: Cibiyar Al'adu ta Kasafin Kuɗi na \"Inti Museum Museum\".",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Муниципальное бюджетное учреждение культуры \"Интинский краеведческий музей\". Госкаталог": {
+   "t": "An adana shi a: Cibiyar Al'adu ta Kasafin Kuɗi na \"Inti Museum Museum\". (a Turanci) Ƙididdigar Gida",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей.": {
+   "t": "An adana shi a gidan kayan gargajiya na Polytechnic.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Политехнический музей. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi a gidan kayan gargajiya na Polytechnic. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова.": {
+   "t": "An adana shi: Gidan Tarihi na Sadarwa ta Tsakiya mai suna A.S. Popov.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Хранится: Центральный музей связи имени А. С. Попова. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi: Gidan Tarihi na Sadarwa ta Tsakiya mai suna A.S. Popov. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чем круче угол - тем выше поднимется шар": {
+   "t": "Yayin da kusurwar take da kaifi, za ta yi sama sosai",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты": {
+   "t": "Mintuna 32 bayan da aka harba na'urar a Moscow, an ba da rahoto game da yanayi daga sama",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Minti 32 bayan da aka ɗaga na'urar, an aika wa Moscow rahoto na farko a duniya game da yanayin sama.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через 32 минуты сводка ушла в Москву.": {
+   "t": "Bayan 'yan mintoci 32 sai aka aika da rahoto zuwa Moscow.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта в Москву ушла первая в мире сводка с высоты?": {
+   "t": "Minti nawa ne jirgin sama na farko a duniya ya tashi daga sama zuwa Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через сколько минут после старта зонда в Москву ушла первая в мире сводка с высоты?": {
+   "t": "Bayan 'yan mintoci nawa ne aka fara saukar da jirgin sama na farko a duniya zuwa Moscow?",
+   "iz": "izobreteniya-02-16"
+  },
+  "Через тридцать две минуты после старта в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Minti talatin da biyu bayan tashin jirgin sama, an aika wa Moscow rahoto na farko a duniya game da yanayin sama.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Что сделано: Через 32 минуты после старта зонда в Москву ушла первая в мире сводка погоды с высоты.": {
+   "t": "Abin da aka cim ma: Minti 32 bayan jirgin ya tashi, an aika wa Moscow rahoto na farko a duniya game da yanayin sama.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт дирижабля, его сначала роняли вниз, а груз отрезала гильотина с часами": {
+   "t": "Don kada na'urar ta shiga cikin jirgin, sai aka saukar da ita kuma aka cire abin da ke ciki",
+   "iz": "izobreteniya-02-16"
+  },
+  "Чтобы зонд не попал в винт, его сначала роняли вниз, а груз отрезала гильотина с часами.": {
+   "t": "Don kada na'urar ta shiga cikin abin, sai a saukar da ita ƙasa kuma guillotine mai ɗauke da agogo ya cire kayan.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар Молчанова поднялся на 7,8 километра и сам рассказал по радио, что творится наверху, - так начался прогноз погоды": {
+   "t": "Shar Molchanova ya hau kilomita 7.8 kuma shi da kansa ya ba da labarin abin da ke faruwa a sama, — haka ne yanayin yanayi ya fara",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар над Павловском": {
+   "t": "Bal a kan Pavlovsky",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар поднимается, а датчики меряют давление и температуру воздуха": {
+   "t": "Sa'ad da ƙwallon ya tashi, masu auna zafin jiki suna auna matsin da ke cikinsa",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар поднялся на семь и восемь десятых километра и сам сообщил по радио: за бортом минус сорок и семь десятых градуса.": {
+   "t": "Ball ɗin ya yi tafiyar mil bakwai da digo takwas kuma ya sanar ta rediyo cewa zafin jiki a jirgin bai kai digiri arba'in da bakwai ba.",
+   "iz": "izobreteniya-02-16"
+  },
+  "Шар с радио": {
+   "t": "Ball da rediyo",
+   "iz": "izobreteniya-02-16"
+  },
+  "Эти зонды показали: над всей Арктикой стратосфера начинается на десяти с половиной километрах.": {
+   "t": "Waɗannan na'urori masu bincike sun nuna cewa a duk faɗin Arctic, sararin samaniya ya fara ne daga nisan mil shida.",
+   "iz": "izobreteniya-02-16"
+  },
+  "выпускает мир каждый день - потомков зонда из Павловска": {
+   "t": "fitar da duniya a kowace rana — zuriyar ramin daga Pavlovsk",
+   "iz": "izobreteniya-02-16"
+  },
+  "зонды с \"Графа Цеппелина\"": {
+   "t": "'Yan bincike daga Graf Zeppelin",
+   "iz": "izobreteniya-02-16"
+  },
+  "минуты - и сводка с высоты ушла в Москву": {
+   "t": "'Yan mintoci kaɗan bayan haka, jirgin ya sauka a Moscow",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 8": {
+   "t": "kimanin 8",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 80 000": {
+   "t": "wajen mutane 80,000",
+   "iz": "izobreteniya-02-16"
+  },
+  "около 800": {
+   "t": "wajen mutane 800",
+   "iz": "izobreteniya-02-16"
+  },
+  "первая в мире автоматическая метеостанция": {
+   "t": "Na farko a duniya na atomatik meteorological tashar",
+   "iz": "izobreteniya-02-16"
+  },
+  "первый в мире радиозонд Молчанова": {
+   "t": "Na farko a duniya da ake kira Molchanov radiosonde",
+   "iz": "izobreteniya-02-16"
+  },
+  "передал первый зонд с высоты 7,8 км": {
+   "t": "ya aika da na farko daga 7.8 km",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов": {
+   "t": "masu bincike na rediyo",
+   "iz": "izobreteniya-02-16"
+  },
+  "радиозондов в день выпускает мир сегодня": {
+   "t": "na'urar daukar hotan takardu a rana fitar da duniya a yau",
+   "iz": "izobreteniya-02-16"
+  },
+  "сеть из 27 станций": {
+   "t": "cibiyar sadarwa na tashoshin 27",
+   "iz": "izobreteniya-02-16"
+  },
+  "станций поднимали зонды к 1937 году": {
+   "t": "tashoshin da aka ɗaga na'urori masu bincike don 1937",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Ледокол \"Красин\" - филиал Музея Мирового океана · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da ilimi (Mataki na 1274 na RF Civil Code) · Icebreaker \"Krasin\" — reshe na Gidan Tarihi na Tekun Duniya",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Политехнический музей · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da koyarwa (Mataki na 1274 na FCC RF) · Gidan kayan gargajiya na Polytechnic · Gidajen ajiyar kayan tarihi",
+   "iz": "izobreteniya-02-16"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Центральный музей связи имени А. С. Попова · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da koyarwa (Mataki na 1274 na FCC RF) · Gidan Tarihi na Tsakiya mai suna A. S. Popov · Gidajen Tarihi",
+   "iz": "izobreteniya-02-16"
+  },
+  "🎈 Запусти радиозонд": {
+   "t": "Fara binciken rediyo",
+   "iz": "izobreteniya-02-16"
+  }
+ }
+}

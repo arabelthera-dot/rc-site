@@ -1,0 +1,733 @@
+{
+ "_": "Память переводов по предложениям (Р968 п.5, src/lib/pamyat-segmentov.mjs). Пишет машина из принятых переводов; руками не правится.",
+ "segmenty": {
+  "\" - Объединенный мемориальный музей Ю. А. Гагарина": {
+   "t": "\" — Gidan Tarihi na Ƙungiyar Y. A. Gagarin",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"35 лет назад был выведен на орбиту базовый блок станции \"Мир\"\"": {
+   "t": "\"Shekaru talatin da biyar da suka shige, an ɗaga rukunin farko na tashar jirgin sama ta duniya\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"35 лет назад был выведен на орбиту базовый блок станции \"Мир\"\" - \"Российская газета\", 2021": {
+   "t": "\"Shekaru 35 da suka gabata an fitar da tushen tashar Mir zuwa sararin samaniya\" — Jaridar Rasha, 2021",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"437 суток на орбите.": {
+   "t": "\"Kwana 437 a sararin samaniya.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"437 суток на орбите. Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\"": {
+   "t": "\"Kwana 437 a sararin samaniya. Dan saman jannati Valery Polyakov, wanda ya kafa tarihin duniya na tsawon lokaci a cikin sararin samaniya ya mutu\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"437 суток на орбите. Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\" - журнал \"Родина\"": {
+   "t": "\"Kwana 437 a sararin samaniya. Dan saman jannati Valery Polyakov ya mutu, wanda ya kafa tarihin duniya na tsawon lokacin jirgin sama\" — mujallar \"Rodina\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Год в космосе: 25 лет с начала первого годового полета\" - Центр подготовки космонавтов имени Ю. А. Гагарина": {
+   "t": "\"Shekara a sararin samaniya: Shekaru 25 daga farkon shekara ta farko\" — Cibiyar horar da 'yan saman jannati mai suna Y. A. Gagarin",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Звезда\" - сердце МКС - строилась как базовый блок для \"Мира-2\"": {
+   "t": "An gina Zvezda, zuciyar Tashar Jirgin Sama ta Duniya a matsayin tushe na Mir-2",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"История космического туризма\" - РИА Новости, 2021": {
+   "t": "\"Tarihin yawon shakatawa na sararin samaniya\" — RIA News, 2021",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Как создавали и как топили советскую орбитальную станцию \"Мир\"\"": {
+   "t": "\"Yadda aka gina kuma aka nutsar da tashar jirgin sama ta Soviet mai suna Mir\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Как создавали и как топили советскую орбитальную станцию \"Мир\"\" - \"Российская газета\", 2025": {
+   "t": "\"Yadda aka ƙirƙira da kuma yadda aka nutsar da tashar sararin samaniya ta Soviet\" — Jaridar Rasha, 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Космонавт Валерий Поляков: \"Я уже на Марс слетал!\"\" - \"Московский комсомолец\"": {
+   "t": "\"Cosmonaut Valery Polyakov: Na riga na tashi zuwa Mars!\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Межорбитальный прорыв: страницы истории\" - Национальная библиотека имени А. М. Амур-Санана": {
+   "t": "\"Tsakanin sararin samaniya: shafuka na tarihi\" — A. M. Amur-Sanan National Library",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" собирали на орбите по модулю: 437 суток Полякова, первый в мире птенец, рожденный в космосе, и 15 лет полета вместо пяти.": {
+   "t": "\"Miru\" an tattara shi a cikin wani sashi: kwana 437 na Polyakov, ɗan tsuntsu na farko da aka haifa a sararin samaniya, kuma shekaru 15 na tashi maimakon biyar.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" строили на 5 лет, а он пролетал 15": {
+   "t": "An yi shekara biyar ana gina Mir, amma ya kai shekara sha biyar",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" строили на пять лет, а он пролетал пятнадцать.": {
+   "t": "An gina Mir na shekara biyar, amma ya yi shekaru goma sha biyar.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Мир\" строили на пять лет, а он пролетал пятнадцать. Стотридцатитонный \"Мир\" впервые в мире свели с орбиты управляемо - точно в заданный район океана.": {
+   "t": "An gina Mir na shekara biyar, amma ya yi shekaru goma sha biyar. Jirgin nan mai nauyin tan 130 da ake kira Mir, shi ne jirgin farko a duniya da aka taɓa saukar da shi daga sararin samaniya zuwa wani wuri a cikin teku.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Распад СССР встретил на орбите.": {
+   "t": "\"Na fuskanci rushewar Tarayyar Soviet a sararin samaniya.",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Распад СССР встретил на орбите. Невероятная история космонавта Крикалева\" - РИА Новости, 2025": {
+   "t": "\"Na fuskanci rushewar Tarayyar Soviet a sararin samaniya. Labari mai ban mamaki na dan sararin samaniya Krikalyov\" — RIA News, 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Российская газета\", 2021": {
+   "t": "\"Jaridar Rasha\", 2021",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Российская газета\", 2025": {
+   "t": "\"Jaridar Rasha\", 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Соловьев Анатолий Яковлевич.": {
+   "t": "\"Solovyov Anatoliy Yakovlevich, ba za ka iya yin amfani da shi ba\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Соловьев Анатолий Яковлевич. Космонавт": {
+   "t": "\"Solovyov Anatoliy Yakovlevich, ba za ka iya yin amfani da shi ba\". Jirgin sama",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Утечка ядовитого этиленгликоля, столкновение с \"Прогрессом\" и пожар: космонавт Александр Лазуткин подробно о самом сложном полете в истории\" - \"Комсомольская правда\"": {
+   "t": "\"Rashin guba na ethylene glycol, haɗuwa da ci gaba da wuta: Astronaut Alexander Lazutkin yayi bayani dalla-dalla game da mafi rikitarwa jirgin sama a tarihi\" — \"Komsomolskaya pravda\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Центрифуга, инкубатор, 48 яиц: зачем землянам космический эксперимент \"Перепел\"\" - \"Научная Россия\"": {
+   "t": "\"Centrifuge, incubator, 48 ƙwai: me yasa mutane suke amfani da gwajin sararin samaniya\" Pepper \"\" — \"Scientific Russia\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Чем напугало Европу космическое зеркало \"Знамя\", которое ракета из СССР вывела на орбиту\" - \"Культурология\"": {
+   "t": "\"Abin da ya tsoratar da Turai ta madubi na sararin samaniya\" Banner \", wanda wani makami mai linzami daga Tarayyar Soviet ya fitar da shi zuwa sarari\" — \"Al'adu\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "\"Эксперименты на станции \"Мир\": космическая пшеница\" - \"Химия и жизнь\", 2000": {
+   "t": "\"Gwaje-gwajen a tashar Mir: alkama na sararin samaniya\" — \"Chemistry da rayuwa\", 2000",
+   "iz": "izobreteniya-02-20"
+  },
+  "130 тонн": {
+   "t": "Tan 130 a shekara",
+   "iz": "izobreteniya-02-20"
+  },
+  "130-тонный \"Мир\" впервые в мире свели с орбиты управляемо - точно в заданный район океана": {
+   "t": "Jirgin ruwan nan mai nauyin tan 130 da ake kira Mir, shi ne jirgin farko a duniya da aka taɓa saukar da shi daga sararin samaniya zuwa wani wuri a cikin teku",
+   "iz": "izobreteniya-02-20"
+  },
+  "15 лет - это полет \"Мира\"": {
+   "t": "Shekaru 15 da jirgin Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "15 лет вместо пяти": {
+   "t": "Shekara 15 maimakon biyar",
+   "iz": "izobreteniya-02-20"
+  },
+  "16 раз - это выходы Соловьева": {
+   "t": "Sau goma sha shida shi ne abin da Solovyov ya yi",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля 1986 · Байконур": {
+   "t": "20 ga watan Fabrairun 1986 · Baikonur",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля 1986 года на орбиту вывели базовый блок станции \"Мир\".": {
+   "t": "A ranar 20 ga Fabrairu, 1986, an tura rukunin farko na tashar \"Duniya\" zuwa sararin samaniya.",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля 1986 года с Байконура вывели на орбиту базовый блок станции \"Мир\" - первой в мире станции, которую собирали на орбите по модулю; она пролетала 15 лет вместо пяти.": {
+   "t": "A ranar 20 ga Fabrairu, 1986, an fitar da rukunin tushe na tashar \"Duniya\" daga Baikonur zuwa sararin samaniya — tashar farko a duniya da aka tattara ta a cikin sararin samaniya; ya yi shekaru 15 maimakon biyar.",
+   "iz": "izobreteniya-02-20"
+  },
+  "20 февраля · Станция \"Мир\"": {
+   "t": "20 ga Fabrairu · Tashar \"Lafiya\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "22 марта 1990 года на \"Мире\" вылупился первый в мире птенец, рожденный в космосе": {
+   "t": "A ranar 22 ga Maris, 1990 ne aka haifi ɗan tsuntsu na farko da aka haifa a sararin samaniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "311 суток": {
+   "t": "Kwanaki 311",
+   "iz": "izobreteniya-02-20"
+  },
+  "365 суток": {
+   "t": "Kwanaki 365",
+   "iz": "izobreteniya-02-20"
+  },
+  "437 суток": {
+   "t": "Kwanaki 437",
+   "iz": "izobreteniya-02-20"
+  },
+  "437 суток - это рекорд Полякова": {
+   "t": "Kwanaki 437 — shi ne rikodin Polyakov",
+   "iz": "izobreteniya-02-20"
+  },
+  "437 суток Полякова на орбите": {
+   "t": "Kwanaki 437 na Polyakov a sararin samaniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "Белый приборный блок из десятков одинаковых ячеек с лампами стоит на столе": {
+   "t": "Akwai fararen kayan aiki da yawa tare da fitilu iri ɗaya a kan tebur",
+   "iz": "izobreteniya-02-20"
+  },
+  "Бортинженер \"Мира\"": {
+   "t": "Injiniyan jirgin ruwa na Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "Бузулукский краеведческий музей": {
+   "t": "Gidan Tarihi na Kasa da Kasa",
+   "iz": "izobreteniya-02-20"
+  },
+  "В 1986-м Кизим и Соловьев слетали с \"Мира\" на \"Салют-7\" и вернулись - такого больше не было": {
+   "t": "A shekara ta 1986, Kizim da Solovyov sun tashi daga Mir zuwa Salyut 7 kuma suka dawo",
+   "iz": "izobreteniya-02-20"
+  },
+  "В 1993-м зеркало с \"Мира\" ночью пустило над Европой \"солнечный зайчик\" ярче полной Луны": {
+   "t": "A shekara ta 1993, wani madubi daga jirgin ruwa mai suna Mir ya haskaka Turai da hasken rana fiye da cikakken wata",
+   "iz": "izobreteniya-02-20"
+  },
+  "В 1997-м Лазуткин перочинным ножом резал кабели под током - и спас пробитый \"Мир\"": {
+   "t": "A shekara ta 1997, Lazutkin ya yi amfani da wuka mai tsattsauran ra'ayi don yanke igiyoyin wutar lantarki — kuma ya ceci \"Mira\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "В каком году на \"Мире\" вылупился первый в мире птенец, рожденный в космосе?": {
+   "t": "A wace shekara ce aka haifi jariri na farko a sararin samaniya a duniya?",
+   "iz": "izobreteniya-02-20"
+  },
+  "В тысяча девятьсот восемьдесят шестом Кизим и Соловьев слетали с \"Мира\" на \"Салют-7\" и вернулись - такого больше не было.": {
+   "t": "A shekara ta 1886, Kizim da Solovyov sun tashi daga Mir zuwa Salyut 7 kuma suka dawo — ba a sake yin irin wannan ba.",
+   "iz": "izobreteniya-02-20"
+  },
+  "В тысяча девятьсот девяносто третьем зеркало с \"Мира\" ночью пустило над Европой \"солнечный зайчик\" ярче полной Луны.": {
+   "t": "A shekara ta dubu tara da casa'in da uku, madubi daga jirgin Mir ya haskaka Turai da \"rabbit na rana\" mai haske fiye da cikakkiyar wata.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Hoto na Duniya daga sararin samaniya ta hanyar babban mai haskakawa na rukunin tushe na \"Duniya\", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991.": {
+   "t": "Hoto na Duniya daga sararin samaniya ta hanyar babban hasken haske na ginin \"Duniya\", 1991.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Вид Земли через большой иллюминатор базового блока \"Мира\", 1991, ГБУК \"Бийский городской краеведческий музей\" - Госкаталог музейного фонда РФ": {
+   "t": "Ganin Duniya ta hanyar babban mai haskakawa na tushen tushe \"Duniya\", 1991, GBUK \"Biya birni gidajen tarihi\" — Gidan kayan tarihin gidan kayan gargajiya na Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "ГБУК \"Бийский городской краеведческий музей\"": {
+   "t": "DBUK \"Biyi birni gidajen tarihi na gida\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "ГБУК г. Москвы \"Музей Москвы\"": {
+   "t": "Ƙungiyar 'yan jarida ta GBUK Moscow \"Gidan Tarihi na Moscow\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Голос ведет по залу станции \"Мир\": от перелета на \"Салют-7\" через птенца и рекорд Полякова к пятнадцати годам полета.": {
+   "t": "Muryar tana jagorantar zauren tashar \"Duniya\": daga tashi zuwa \"Salut-7\" ta hanyar tsuntsaye da rikodin Polyakov zuwa shekaru goma sha biyar na jirgin.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Двадцать второго марта тысяча девятьсот девяностого года на \"Мире\" вылупился первый в мире птенец, рожденный в космосе.": {
+   "t": "A ranar ashirin da biyu ga watan Maris na shekara ta dubu tara da casa'in, an haifi ɗan tsuntsu na farko a sararin samaniya a duniyar \"Mira\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Двадцать второго марта тысяча девятьсот девяностого года на \"Мире\" вылупился первый в мире птенец, рожденный в космосе. В тысяча девятьсот девяносто третьем зеркало с \"Мира\" ночью пустило над Европой \"солнечный зайчик\" ярче полной Луны.": {
+   "t": "A ranar ashirin da biyu ga watan Maris na shekara ta dubu tara da casa'in, an haifi ɗan tsuntsu na farko a sararin samaniya a duniyar \"Mira\". A shekara ta dubu tara da casa'in da uku, madubi daga jirgin Mir ya haskaka Turai da \"rabbit na rana\" mai haske fiye da cikakkiyar wata.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Для викторины нужен JavaScript. Ответы: 437 суток; 15 лет; 16 раз; 1990 год; 311 суток.": {
+   "t": "Wannan jarrabawa tana buƙatar JavaScript. Amsar ita ce: kwana 437; shekara 15; sau 16; 1990; kwana 311.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Дом на орбите": {
+   "t": "Gidan da ke Sararin Samaniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "Еще 5 - о станции \"Мир\"": {
+   "t": "Sauran biyar game da tashar jirgin ruwa ta Mir",
+   "iz": "izobreteniya-02-20"
+  },
+  "К \"Салюту-7\" Соловьев подходил вручную, а расстояние мерил милицейским радаром": {
+   "t": "Solovyov ya isa \"Salut-7\" da hannu, amma ya auna nesa da radar na 'yan sanda",
+   "iz": "izobreteniya-02-20"
+  },
+  "К его стыковочным узлам один за другим причаливают новые модули": {
+   "t": "Ana saka sabbin kayayyaki a wurin da jirgin yake tsayawa",
+   "iz": "izobreteniya-02-20"
+  },
+  "КГБУ \"Государственный мемориальный музей Г. С. Титова\"": {
+   "t": "KGBU \"Gidan Tarihi na Gidajen Gidajen Gida\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Каждый модуль добавляет свое: лаборатории, приборы, солнечные батареи": {
+   "t": "Kowane rukuni yana da nasa lab, kayan aiki, hasken rana",
+   "iz": "izobreteniya-02-20"
+  },
+  "Как \"Мир\" доказал, что в космосе можно жить": {
+   "t": "Yadda Mir Ya Bayyana Cewa Zai Yiwu a Rayuwa a Sararin Samaniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "Как это работало дальше: \"Звезда\" - сердце МКС - строилась как базовый блок для \"Мира-2\".": {
+   "t": "Ta yaya wannan ya ci gaba: An gina Zvezda, zuciyar ISS, a matsayin tushe na Mir-2.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Командир станции": {
+   "t": "Kwamandan tashar",
+   "iz": "izobreteniya-02-20"
+  },
+  "Космонавт": {
+   "t": "Jirgin sama",
+   "iz": "izobreteniya-02-20"
+  },
+  "Крикалев улетел на \"Мир\" из СССР, а вернулся через 311 суток уже в Россию": {
+   "t": "Kricalyov ya tashi zuwa \"Duniya\" daga Tarayyar Soviet, kuma ya dawo bayan kwanaki 311 a Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Кронштейн из комплектации базового блока ОС \"Мир\", ГБУК г.": {
+   "t": "Kronstein daga kayan aikin tushe na OS \"Duniya\", GBUK g.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Кронштейн из комплектации базового блока ОС \"Мир\", ГБУК г. Москвы \"Музей Москвы\" - Госкаталог музейного фонда РФ": {
+   "t": "Kronstein daga kayan aikin tushe na OS \"Duniya\", GBUK g. Moscow \"Museum na Moscow\" — Gidauniyar gidan kayan gargajiya ta Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Кронштейн из комплектации базового блока орбитальной станции \"Мир\", 1980-е": {
+   "t": "Kronstein daga kayan aikin tushe na tashar sararin samaniya \"Duniya\", 1980s",
+   "iz": "izobreteniya-02-20"
+  },
+  "Курсант Звездного городка": {
+   "t": "Ɗalibin Kwalejin Star City",
+   "iz": "izobreteniya-02-20"
+  },
+  "Москвы \"Музей Москвы\" - Госкаталог музейного фонда РФ": {
+   "t": "Moscow \"Museum na Moscow\" — Gidauniyar gidan kayan gargajiya ta Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Музейно-выставочный центр Тамбовской области": {
+   "t": "Gidan kayan gargajiya da nune-nunen yankin Tambov",
+   "iz": "izobreteniya-02-20"
+  },
+  "На \"Мире\" вырастили пшеницу из космических зерен - второе поколение": {
+   "t": "\"Mira\" ta haifi alkama daga hatsi na sararin samaniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\"": {
+   "t": "Dan saman jannati Valery Polyakov, wanda ya kafa tarihin duniya na tsawon lokaci a cikin sararin samaniya ya mutu\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Не стало космонавта Валерия Полякова, установившего мировой рекорд по длительности космического полета\" - журнал \"Родина\"": {
+   "t": "Dan saman jannati Valery Polyakov ya mutu, wanda ya kafa tarihin duniya na tsawon lokacin jirgin sama\" — mujallar \"Rodina\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Невероятная история космонавта Крикалева\" - РИА Новости, 2025": {
+   "t": "Labari mai ban mamaki na dan sararin samaniya Krikalyov\" — RIA News, 2025",
+   "iz": "izobreteniya-02-20"
+  },
+  "Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Clouds da kuma blue teku a karkashin tashar — wani ra'ayi ta hanyar babban iluminator na tushe block na \"Duniya\" hadaddun, 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991.": {
+   "t": "Girgije da kuma blue teku a karkashin tashar — wani ra'ayi ta hanyar babban iluminator na tushe block na \"Duniya\" hadaddun, 1991.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Объединенный мемориальный музей Ю. А. Гагарина": {
+   "t": "Gidan Tarihi na Ƙungiyar Y. A. Gagarin",
+   "iz": "izobreteniya-02-20"
+  },
+  "Ответы: 437 суток; 15 лет; 16 раз; 1990 год; 311 суток.": {
+   "t": "Amsar ita ce: kwana 437; shekara 15; sau 16; 1990; kwana 311.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первая в мире модульная орбитальная станция \"Мир\"": {
+   "t": "Tashar sararin samaniya ta farko a duniya mai suna \"Mir\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первая в мире модульная орбитальная станция \"Мир\" · 1986": {
+   "t": "Na farko a duniya, tashar tashoshin \"Duniya\" · 1986",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первая в мире модульная орбитальная станция \"Мир\", 1986 - Музей \"Что изобрели русские первыми в мире\"": {
+   "t": "Tashar farko ta duniya \"Duniya\", 1986 — Gidan Tarihi \"Abin da Russia ta fara ƙirƙirawa a duniya\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первый в мире журналист в космосе, японец, вел репортажи с нашего \"Мира\"": {
+   "t": "Ɗan jarida na farko a duniya da ya je sararin samaniya ɗan ƙasar Japan ne, kuma ya yi rahoto daga jaridarmu ta \"Mira\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первый экипаж станции \"Мир\" - Л. Д. Кизим (командир) и В. А. Соловьев (бортинженер), 1986": {
+   "t": "Jirgin farko na tashar \"Duniya\" — L. D. Kizim (komandan) da V",
+   "iz": "izobreteniya-02-20"
+  },
+  "Первый экипаж станции \"Мир\" - Л. Д. Кизим и В. А. Соловьев, 1986, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "Jirgin farko na tashar \"Duniya\" — L. D. Kizim da V",
+   "iz": "izobreteniya-02-20"
+  },
+  "Перелет между станциями": {
+   "t": "Tafiya tsakanin tashoshin",
+   "iz": "izobreteniya-02-20"
+  },
+  "Перелет на \"Салют-7\"": {
+   "t": "Tafiyar zuwa Salyut-7",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" 437 суток - мировой рекорд держится больше 30 лет": {
+   "t": "Polyakov ya shafe kwanaki 437 a \"Duniya\" — rikodin duniya yana da fiye da shekaru 30",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" 437 суток - мировой рекорд держится больше 30 лет.": {
+   "t": "Polyakov ya yi kwana 437 a \"Duniya\" — rikodin duniya yana da fiye da shekaru 30.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" четыреста тридцать семь суток - мировой рекорд держится больше тридцати лет.": {
+   "t": "Polyakov ya zauna a \"Duniya\" hudu ɗari da talatin da bakwai kwana — duniya rikodin rike fiye da shekara talatin.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Поляков пробыл на \"Мире\" четыреста тридцать семь суток - мировой рекорд держится больше тридцати лет. После этого он держался на ногах и шутил: \"Я уже на Марс слетал\".": {
+   "t": "Polyakov ya zauna a \"Duniya\" hudu ɗari da talatin da bakwai kwana — duniya rikodin rike fiye da shekara talatin. Bayan haka, sai ya yi dariya yana cewa: \"Na taɓa zuwa duniyar Mars\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "После 437 суток на орбите Поляков держался на ногах и шутил: \"Я уже на Марс слетал\"": {
+   "t": "Bayan kwana 437 a sararin samaniya, Polyakov ya ci gaba da yin dariya: \"Na riga na yi tafiya zuwa duniyar Mars\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "После этого он держался на ногах и шутил: \"Я уже на Марс слетал\".": {
+   "t": "Bayan haka, sai ya yi dariya yana cewa: \"Na taɓa zuwa duniyar Mars\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Птенец и зеркало": {
+   "t": "Ɗan tsuntsu da madubi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока ОК \"Мир\", Музейно-выставочный центр Тамбовской области - Госкаталог музейного фонда РФ": {
+   "t": "Pult na kula da siginar (PKS-1) na tushe block na OK \"Duniya\", Museum-nuni cibiyar Tambov yankin — Gidajen ajiyar kayan tarihi na RF",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\"": {
+   "t": "Kwamitin kula da siginar (PKS-1) na rukunin tushe na tsarin \"Duniya\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\", XX век": {
+   "t": "Kwamitin kula da sigina (PKS-1) na rukunin tushe na tsarin sararin samaniya \"Duniya\", karni na XX",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\", XX век.": {
+   "t": "Kwamitin kula da siginar (PKS-1) na rukunin tushe na tsarin sararin samaniya \"Duniya\", karni na 20.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пульт контрольной сигнализации (ПКС-1) базового блока орбитального комплекса \"Мир\", XX век. Хранит Музейно-выставочный центр Тамбовской области.": {
+   "t": "Kwamitin kula da siginar (PKS-1) na rukunin tushe na tsarin sararin samaniya \"Duniya\", karni na 20. Ana adana shi a Cibiyar Gidan Tarihi da Nunin Tambov.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Пятнадцать лет вместо пяти": {
+   "t": "Shekaru goma sha biyar maimakon biyar",
+   "iz": "izobreteniya-02-20"
+  },
+  "С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988": {
+   "t": "S.Krikalyov da V.V. Polyakov a cikin tashar \"Duniya\" suna lura da farfajiyar, 1988",
+   "iz": "izobreteniya-02-20"
+  },
+  "С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988.": {
+   "t": "S. K. Krikalyov da V. V. Polyakov a cikin tashar \"Duniya\" suna lura da ƙasa, 1988.",
+   "iz": "izobreteniya-02-20"
+  },
+  "С. К. Крикалев и В. В. Поляков на борту станции \"Мир\", 1988, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "S. K. Krykalyev da V. Polyakov a cikin tashar \"Duniya\", 1988, Gidan Tarihi na Kasa na Buzulik — Gidauniyar Gidauniyar Kasuwancin Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "СССР, Байконур": {
+   "t": "Tarayyar Soviet, Baikonur",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сколько лет пролетал \"Мир\", построенный на 5 лет?": {
+   "t": "Shekara nawa ne aka yi ana gina \"Miru\" a shekara biyar?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сколько раз Анатолий Соловьев выходил в открытый космос?": {
+   "t": "Sau nawa ne Anatoly Solovyov ya shiga sararin samaniya?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сколько суток Валерий Поляков пробыл на \"Мире\"?": {
+   "t": "Kwana nawa ne Valery Polyakov ya yi a Mir?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Служебный модуль \"Звезда\" - РКК \"Энергия\" имени С. П. Королева": {
+   "t": "Ƙungiyar sabis na \"Star\" — RCC \"Energy\" mai suna S. P. Korolev",
+   "iz": "izobreteniya-02-20"
+  },
+  "Сначала на орбиту выводят базовый блок - в нем живут и управляют станцией": {
+   "t": "Abu na farko da za su yi shi ne su ɗora rukunin farko a sararin samaniya, inda 'yan Adam za su zauna kuma su riƙa kula da tashar",
+   "iz": "izobreteniya-02-20"
+  },
+  "Собери станцию: пристыковывай модули один за другим в правильном порядке, начиная с базового блока.": {
+   "t": "Ka haɗa tashar, ka haɗa su ɗaya bayan ɗaya a cikin tsari mai kyau, ka soma da tushe.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Советская космонавтика": {
+   "t": "Jirgin sama na Soviet",
+   "iz": "izobreteniya-02-20"
+  },
+  "Соловьев вышел в открытый космос 16 раз - мировой рекорд не побит до сих пор": {
+   "t": "Solovyov ya shiga sararin samaniya sau 16 — ba a taɓa karya rikodin duniya ba har yanzu",
+   "iz": "izobreteniya-02-20"
+  },
+  "Станцию \"Мир\" собирали на орбите по модулю, и пятнадцать лет полета доказали: человек может жить в космосе годами": {
+   "t": "An kafa tashar Mir a cikin wani rukuni, kuma bayan shekara goma sha biyar a sama, an tabbatar da cewa 'yan Adam za su iya zama a sararin samaniya na shekaru masu yawa",
+   "iz": "izobreteniya-02-20"
+  },
+  "Станция": {
+   "t": "Tashar jirgin ƙasa",
+   "iz": "izobreteniya-02-20"
+  },
+  "Станция растет прямо в полете, как конструктор, и живет дольше задуманного": {
+   "t": "Wannan tashar tana girma da sauri, kamar mai tsara ta, kuma tana rayuwa fiye da yadda aka tsara ta",
+   "iz": "izobreteniya-02-20"
+  },
+  "Стотридцатитонный \"Мир\" впервые в мире свели с орбиты управляемо - точно в заданный район океана.": {
+   "t": "Jirgin nan mai nauyin tan 130 da ake kira Mir, shi ne jirgin farko a duniya da aka taɓa saukar da shi daga sararin samaniya zuwa wani wuri a cikin teku.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Титов и Манаров первыми в мире прожили в космосе целый год - 365 суток 22 часа": {
+   "t": "Titov da Manarov sune na farko a duniya da suka zauna a sararin samaniya tsawon shekara guda — kwana 365 da awanni 22",
+   "iz": "izobreteniya-02-20"
+  },
+  "Ты прошел зал станции \"Мир\".": {
+   "t": "Ka wuce a zauren tashar jirgin ruwa na Mir.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото · Станция \"Мир\" из модулей": {
+   "t": "Hoto · Tashar \"Lafiya\" daga kayayyaki",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное.": {
+   "t": "Hoton yana da launi.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Hoton yana da launi. Hoto na Duniya daga sararin samaniya ta hanyar babban mai haskakawa na rukunin tushe na \"Duniya\", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Вид Земли из космоса через большой иллюминатор базового блока комплекса \"Мир\", 1991. Хранит ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "Hoton yana da launi. Hoto na Duniya daga sararin samaniya ta hanyar babban hasken haske na ginin \"Duniya\", 1991. Yana adana GBUK \"Biyi birni gidajen tarihi na gida\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Вид Земли через большой иллюминатор базового блока \"Мира\", 1991, ГБУК \"Бийский городской краеведческий музей\" - Госкаталог музейного фонда РФ": {
+   "t": "Hoton yana da launi. Ganin Duniya ta hanyar babban mai haskakawa na tushen tushe \"Duniya\", 1991, GBUK \"Biya birni gidajen tarihi\" — Gidan kayan tarihin gidan kayan gargajiya na Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991": {
+   "t": "Hoton yana da launi. Clouds da kuma blue teku a karkashin tashar — wani ra'ayi ta hanyar babban iluminator na tushe block na \"Duniya\" hadaddun, 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото цветное. Облака и синий океан под станцией - вид через большой иллюминатор базового блока комплекса \"Мир\", 1991. Хранит ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "Hoton yana da launi. Girgije da kuma blue teku a karkashin tashar — wani ra'ayi ta hanyar babban iluminator na tushe block na \"Duniya\" hadaddun, 1991. Yana adana GBUK \"Biyi birni gidajen tarihi na gida\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото.": {
+   "t": "Hoton da aka ɗauka.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. Первый экипаж станции \"Мир\" - Л. Д. Кизим (командир) и В. А. Соловьев (бортинженер), 1986": {
+   "t": "Hoton da aka ɗauka. Jirgin farko na tashar \"Duniya\" — L. D. Kizim (komandan) da V",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. Первый экипаж станции \"Мир\" - Л. Д. Кизим (командир) и В. А. Соловьев (бортинженер), 1986. Хранит Бузулукский краеведческий музей.": {
+   "t": "Hoton da aka ɗauka. Jirgin farko na tashar \"Duniya\" — L. D. Kizim (komandan) da V. Yana adana Gidan Tarihi na Kasa da Kasa.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. Первый экипаж станции \"Мир\" - Л. Д. Кизим и В. А. Соловьев, 1986, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "Hoton da aka ɗauka. Jirgin farko na tashar \"Duniya\" — L. D. Kizim da V",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988": {
+   "t": "Hoton da aka ɗauka. S.Krikalyov da V.V. Polyakov a cikin tashar \"Duniya\" suna lura da farfajiyar, 1988",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. С. К. Крикалев и В. В. Поляков на борту станции \"Мир\" проводят наблюдения за поверхностью, 1988. Хранит Бузулукский краеведческий музей.": {
+   "t": "Hoton da aka ɗauka. S. K. Krikalyov da V. V. Polyakov a cikin tashar \"Duniya\" suna lura da ƙasa, 1988. Yana adana Gidan Tarihi na Kasa da Kasa.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фото. С. К. Крикалев и В. В. Поляков на борту станции \"Мир\", 1988, Бузулукский краеведческий музей - Госкаталог музейного фонда РФ": {
+   "t": "Hoton da aka ɗauka. S. K. Krykalyev da V. Polyakov a cikin tashar \"Duniya\", 1988, Gidan Tarihi na Kasa na Buzulik — Gidauniyar Gidauniyar Kasuwancin Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991": {
+   "t": "Hoton \"Tashar sararin samaniya ta duniya\", 1991",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991, КГБУ \"Государственный мемориальный музей Г. С. Титова\" - Госкаталог музейного фонда РФ": {
+   "t": "Hoton \"Tashar sararin samaniya ta Duniya\", 1991, KGBU \"Gidan Tarihi na Gidajen Gidajen Gidajen Gidajen Gida\" — Ƙididdigar Gidajen Gidaje na RF",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991.": {
+   "t": "Hoton \"Tashar sararin samaniya ta Duniya\", 1991.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Фотография \"Международная космическая станция \"Мир\"\", 1991. Хранит КГБУ \"Государственный мемориальный музей Г. С. Титова\".": {
+   "t": "Hoton \"Tashar sararin samaniya ta Duniya\", 1991. An adana shi a KGBU \"Gidan Tarihi na Gidajen Gidajen Gida\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит Бузулукский краеведческий музей.": {
+   "t": "Yana adana Gidan Tarihi na Kasa da Kasa.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "Yana adana GBUK \"Biyi birni gidajen tarihi na gida\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит КГБУ \"Государственный мемориальный музей Г. С. Титова\".": {
+   "t": "An adana shi a KGBU \"Gidan Tarihi na Gidajen Gidajen Gida\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранит Музейно-выставочный центр Тамбовской области.": {
+   "t": "Ana adana shi a Cibiyar Gidan Tarihi da Nunin Tambov.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Бузулукский краеведческий музей.": {
+   "t": "An adana shi: Gidan Tarihi na Kasa da Kasa.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Бузулукский краеведческий музей. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi: Gidan Tarihi na Kasa da Kasa. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: ГБУК \"Бийский городской краеведческий музей\".": {
+   "t": "An adana shi a cikin GBUK \"Biyi City Museum of Geography\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: ГБУК \"Бийский городской краеведческий музей\". Госкаталог музейного фонда РФ": {
+   "t": "An adana shi a cikin GBUK \"Biyi City Museum of Geography\". Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: КГБУ \"Государственный мемориальный музей Г. С. Титова\".": {
+   "t": "An adana shi: KGBU \"Gidan Tarihi na Gidajen Gidajen Gida\".",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: КГБУ \"Государственный мемориальный музей Г. С. Титова\". Госкаталог музейного фонда РФ": {
+   "t": "An adana shi: KGBU \"Gidan Tarihi na Gidajen Gidajen Gida\". Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Музейно-выставочный центр Тамбовской области.": {
+   "t": "An adana shi: Cibiyar Gidan Tarihi da Nunin Tambov.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Хранится: Музейно-выставочный центр Тамбовской области. Госкаталог музейного фонда РФ": {
+   "t": "An adana shi: Cibiyar Gidan Tarihi da Nunin Tambov. Ƙididdigar Gidajen Tarihi na Ƙasar Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "Цветной рисунок в раме: орбитальная станция из нескольких белых модулей с крыльями солнечных батарей на фоне звездного неба": {
+   "t": "Hoto mai launi a cikin firam: tashar sararin samaniya daga wasu fararen kayayyaki tare da fuka-fuki na batirin hasken rana a kan tauraron sama",
+   "iz": "izobreteniya-02-20"
+  },
+  "Цветной снимок: белый модуль станции слева, внизу - облака над Землей и тонкая голубая полоска атмосферы": {
+   "t": "Hoto mai launi: fararen rukunin tashar a gefen hagu, a ƙasa — gajimare a kan Duniya da kuma layin yanayi mai launin shuɗi",
+   "iz": "izobreteniya-02-20"
+  },
+  "Цветной снимок: облака и синий океан под станцией, слева край модуля": {
+   "t": "Hoto mai launi: gajimare da kuma tekun shuɗi a ƙarƙashin tashar, gefen hagu na rukunin",
+   "iz": "izobreteniya-02-20"
+  },
+  "Через сколько суток Крикалев вернулся с \"Мира\" уже в Россию?": {
+   "t": "Bayan kwana nawa ne Kricalyov ya dawo daga Mir zuwa Rasha?",
+   "iz": "izobreteniya-02-20"
+  },
+  "Черно-белый снимок: двое в летных костюмах у иллюминатора внутри станции, вокруг кабели и приборы": {
+   "t": "Hoton baƙar fata da fari: mutane biyu a cikin tufafin jirgin sama kusa da hasken wuta a cikin tashar, kewaye da igiya da kayan aiki",
+   "iz": "izobreteniya-02-20"
+  },
+  "Черно-белый снимок: двое мужчин в летных шлемах с гарнитурами смотрят в одну сторону": {
+   "t": "Hoton baƙar fata da fari: Maza biyu sanye da kwalkwali na jirgin sama suna kallon gefe ɗaya",
+   "iz": "izobreteniya-02-20"
+  },
+  "Черный цилиндр объектива с ребрами и металлическими кольцами на подставке в музейном зале": {
+   "t": "Black silinda na ruwan tabarau tare da gefuna da karfe zobba a kan tsayarwa a cikin gidan kayan gargajiya zauren",
+   "iz": "izobreteniya-02-20"
+  },
+  "Четыреста тридцать семь суток": {
+   "t": "Kwanaki ɗari huɗu da talatin da bakwai",
+   "iz": "izobreteniya-02-20"
+  },
+  "Что сделано: \"Мир\" строили на 5 лет, а он пролетал 15.": {
+   "t": "Abin da aka yi: An gina Mir na shekara biyar, amma ya yi shekaru goma sha biyar.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения орбитальной станции \"Мир\", 1990-е": {
+   "t": "Wani ɓangare na tsarin kula da sararin samaniya na tashar \"Duniya\", 1990s",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения орбитальной станции \"Мир\", 1990-е.": {
+   "t": "Wani ɓangare na tsarin kallo na sararin samaniya na tashar \"Duniya\", 1990.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения орбитальной станции \"Мир\", 1990-е. Хранит Музейно-выставочный центр Тамбовской области.": {
+   "t": "Wani ɓangare na tsarin kallo na sararin samaniya na tashar \"Duniya\", 1990. Ana adana shi a Cibiyar Gidan Tarihi da Nunin Tambov.",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения станции \"Мир\", 1990-е": {
+   "t": "Wani ɓangare na tsarin kula da sararin samaniya na tashar \"Duniya\", 1990s",
+   "iz": "izobreteniya-02-20"
+  },
+  "Элемент системы орбитального оптического наблюдения станции \"Мир\", Музейно-выставочный центр Тамбовской области - Госкаталог музейного фонда РФ": {
+   "t": "Tsarin tsarin kulawa na sararin samaniya na tashar \"Duniya\", Cibiyar Gidajen Kasuwanci ta Tambov — Gidan kayan tarihi na gidan kayan gargajiya na Rasha",
+   "iz": "izobreteniya-02-20"
+  },
+  "базовый блок станции \"Мир\" на орбите": {
+   "t": "Ƙungiyar tushe ta tashar jirgin sama mai suna Mir a sararin samaniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "выходов в открытый космос у Соловьева": {
+   "t": "fita zuwa sararin samaniya a Solovyov",
+   "iz": "izobreteniya-02-20"
+  },
+  "журнал \"Родина\"": {
+   "t": "mujallar \"Rodina\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "лет полета вместо пяти": {
+   "t": "Shekaru na tafiya maimakon shekara biyar",
+   "iz": "izobreteniya-02-20"
+  },
+  "первый в мире птенец, рожденный в космосе": {
+   "t": "Jariri na farko da aka haifa a sararin samaniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "перелет экипажа с \"Мира\" на \"Салют-7\" и обратно": {
+   "t": "Jirgin ya tashi daga Mir zuwa Salyut 7 kuma ya dawo",
+   "iz": "izobreteniya-02-20"
+  },
+  "прожил на \"Мире\" Валерий Поляков - мировой рекорд": {
+   "t": "Valery Polyakov ya rayu a \"Duniya\" — rikodin duniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "станция \"Мир\"": {
+   "t": "tashar jirgin ruwa ta \"Mir\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "суток Полякова - мировой рекорд": {
+   "t": "Polyakov ya kafa tarihi a duniya",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Бузулукский краеведческий музей · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da koyarwa (Mataki na 1274 na FCC RF) · Gidan Tarihi na Kasa na Buzulik · Gidajen Bayanai na Jiha",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · ГБУК \"Бийский городской краеведческий музей\" · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da ilimi (Mataki na 1274 na RF GC) · GBUK \"Biyi birni gidajen tarihi kayan gargajiya\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · КГБУ \"Государственный мемориальный музей Г. С. Титова\" · Госкаталог": {
+   "t": "faɗakarwa a cikin kimiyya da kuma dalilai na ilimi (Mataki na 1274 na RF GC) · KGBU \"G. S. Titov State Memorial Museum\"",
+   "iz": "izobreteniya-02-20"
+  },
+  "цитирование в научных и учебных целях (ст. 1274 ГК РФ) · Музейно-выставочный центр Тамбовской области · Госкаталог": {
+   "t": "ambaton a cikin dalilai na kimiyya da koyarwa (Mataki na 1274 na FCC RF) · Cibiyar Gidan Tarihi-Nunin Tambov ta Yankin · Gidajen Bayanai na Jiha",
+   "iz": "izobreteniya-02-20"
+  },
+  "🛰 Собери станцию \"Мир\"": {
+   "t": "Tattara tashar \"Lafiya\"",
+   "iz": "izobreteniya-02-20"
+  }
+ }
+}
