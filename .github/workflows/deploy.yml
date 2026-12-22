@@ -448,7 +448,7 @@ jobs:
             echo "Прогноз роста: $prognoz."
           } >> "$GITHUB_STEP_SUMMARY"
       # Артефакт github-pages (dist как есть) — после релиза, прежде его до релиза выгружал withastro/action.
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
           name: github-pages
@@ -465,7 +465,7 @@ jobs:
           set -euo pipefail
           rm -rf zerkalo && cp -a dist zerkalo
           node scripts/zerkalo-podpapka.mjs zerkalo /rc-site
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: (steps.v_reliz.outputs.novee || steps.novee.outputs.novee) != 'false'
         with:
           path: zerkalo
